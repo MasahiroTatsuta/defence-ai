@@ -2,4 +2,4 @@
 
 | 日付 | ファイル | 中身 | 理由 | 結果 |
 |---|---|---|---|---|
-| 2026-09-05 | `baseline_phase0.5_sample_agent.zip` | `Agents/MyAgent`未改変（`BasicAACRuleBasedAgent01`をFixed設定で使うサンプルそのまま） | Phase 0.5: 投稿フロー（1日の投稿枠等）とリーダーボードの動きを掴むためのベースライン投稿 | (提出後に記入) |
+| 2026-09-05 | `baseline_phase0.5_sample_agent.zip` | `Agents/MyAgent`未改変（`BasicAACRuleBasedAgent01`をFixed設定で使うサンプルそのまま） | Phase 0.5: 投稿フロー（1日の投稿枠等）とリーダーボードの動きを掴むためのベースライン投稿 | **未提出**（2026-09-05時点でアップロード期間未開始。zipは準備済み、期間開始後にアップロード予定） |
