@@ -23,7 +23,14 @@
 import sys
 import yaml
 import ray
-from ray._private.ray_constants import NODE_DEFAULT_IP
+try:
+    from ray._private.ray_constants import NODE_DEFAULT_IP
+except ImportError:
+    # [local patch, 2026-09-05] NODE_DEFAULT_IP はray>=2.7.0の非公開定数で、
+    # このDockerイメージのray(pipで解決した最新版)では削除済み。
+    # 単に「未指定時のデフォルトIP=ループバック」を表す値なのでハードコードで代替する。
+    # 経緯は docs/decision_log.md 参照。
+    NODE_DEFAULT_IP = "127.0.0.1"
 from ASRCAISim1.plugins.HandyRLUtility.model import DummyInternalModel
 from r8_contest_sample.R8ContestTorchNNSampleForHandyRL import R8ContestTorchNNSampleForHandyRL
 from r8_contest_models.R8ContestTwoTeamCombatMatchMaker import R8ContestTwoTeamCombatMatchMaker
@@ -53,10 +60,14 @@ if __name__ == '__main__':
     head_ip_address=args.get("ray_args",{}).get("head_ip_address","auto")
     entrypoint_ip_address=args.get("ray_args",{}).get("entrypoint_ip_address",NODE_DEFAULT_IP)
     try:
-        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address)
+        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False)
     except:
         print("Warning: Failed to init with the given head_ip_address. A new cluster will be launched instead.")
-        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address)
+        # [local patch, 2026-09-05] include_dashboard=False: このDockerイメージはprotobufを
+        # 3.20.3へダウングレードしているため、rayのdashboardモジュール(新しいprotobuf runtime_version
+        # APIを要求)がcrashしてray.initがタイムアウトする。ダッシュボードは学習に必須ではないため無効化。
+        # 経緯は docs/decision_log.md 参照。
+        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False)
     node_ip_address=ray._private.services.get_node_ip_address()
     if not "ray_args" in args:
         args["ray_args"]={}
