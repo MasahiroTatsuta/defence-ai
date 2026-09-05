@@ -20,6 +20,7 @@
 # * 学習率を固定化可能に
 # * eval_rate(学習用と評価用のエピソードの割合)を固定化可能に
 
+import os
 import sys
 import yaml
 import ray
@@ -59,15 +60,21 @@ if __name__ == '__main__':
     namespace=args.get("ray_args",{}).get("namespace","ASRCAISim1")
     head_ip_address=args.get("ray_args",{}).get("head_ip_address","auto")
     entrypoint_ip_address=args.get("ray_args",{}).get("entrypoint_ip_address",NODE_DEFAULT_IP)
+    # [local patch, 2026-09-05] runtime_envでPYTHONPATHを明示的に全ワーカーへ配布する。
+    # r8_contest_sample等はpipインストールされたパッケージではなくPYTHONPATH経由で読み込む
+    # ローカルプラグインのため、rayが生成するLearner/Worker等の別プロセスにはこの環境変数が
+    # 自動継承されず、"XXX is not registered as a class name in the Factory"エラーになる。
+    # 経緯は docs/decision_log.md 参照。
+    _runtime_env={"env_vars": {"PYTHONPATH": os.environ.get("PYTHONPATH", "")}}
     try:
-        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False)
+        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False,runtime_env=_runtime_env)
     except:
         print("Warning: Failed to init with the given head_ip_address. A new cluster will be launched instead.")
         # [local patch, 2026-09-05] include_dashboard=False: このDockerイメージはprotobufを
         # 3.20.3へダウングレードしているため、rayのdashboardモジュール(新しいprotobuf runtime_version
         # APIを要求)がcrashしてray.initがタイムアウトする。ダッシュボードは学習に必須ではないため無効化。
         # 経緯は docs/decision_log.md 参照。
-        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False)
+        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False,runtime_env=_runtime_env)
     node_ip_address=ray._private.services.get_node_ip_address()
     if not "ray_args" in args:
         args["ray_args"]={}
