@@ -92,9 +92,21 @@ if __name__ == '__main__':
     import os
     cwd=os.getcwd()
     args["env_args"]["env_config"]["cwd"]=cwd
+    _extra_pythonpath = os.environ.get("PYTHONPATH", "")
     def importer():
         #バックグラウンドで走るSimulationManager用の追加初期化関数。
-        pass
+        # [local patch, 2026-09-05] rayが生成するLearner/Worker等の別プロセスは、
+        # 既にPythonインタプリタが起動済みの状態で使い回されるため、runtime_env経由で
+        # 環境変数PYTHONPATHを渡すだけではsys.pathに反映されない(sys.pathはインタプリタ
+        # 起動時に一度だけPYTHONPATHから構築されるため)。このフックはワーカー内で
+        # SimulationManager初期化前に呼ばれるので、ここで直接sys.pathへ追加し、
+        # r8_contest_sample(Reward/Agent等のFactory登録元)を明示的にimportする。
+        # 経緯は docs/decision_log.md 参照。
+        import sys
+        for _p in _extra_pythonpath.split(os.pathsep):
+            if _p and _p not in sys.path:
+                sys.path.insert(0, _p)
+        import r8_contest_sample  # noqa: F401
     args["env_args"]["env_config"]["additionalInitializer"]=importer
 
     from handyrl.train import train_main as main
