@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>はじめてのClaude Code設定集（ECC）完全ガイド</title>
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e222d; --ink:#e7e9ee; --muted:#a3a9b8;
+    --brand:#d97757; --brand2:#e89b7f; --line:#2a2f3a; --green:#5ad19a; --yellow:#e6c46b;
+    --blue:#6aa9ff; --code:#0b0d13; --codeink:#dfe4ee;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",Meiryo,sans-serif;
+    line-height:1.85; font-size:16px;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px; display:grid; grid-template-columns:260px 1fr; gap:36px;}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr} nav.toc{position:static !important; height:auto !important;}}
+  header.hero{
+    background:linear-gradient(160deg,#1a1420,#141821 60%,#101722);
+    border-bottom:1px solid var(--line); padding:54px 20px 40px;
+  }
+  header.hero .inner{max-width:1180px; margin:0 auto;}
+  .badge{display:inline-block; font-size:12px; letter-spacing:.08em; color:var(--brand2);
+    border:1px solid var(--brand); border-radius:999px; padding:4px 12px; margin-bottom:18px;}
+  h1{font-size:34px; line-height:1.3; margin:0 0 12px;}
+  .sub{color:var(--muted); font-size:17px; max-width:760px;}
+  nav.toc{position:sticky; top:20px; align-self:start; height:calc(100vh - 40px); overflow:auto; padding:24px 0;}
+  nav.toc h4{font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin:18px 0 8px;}
+  nav.toc a{display:block; color:var(--muted); text-decoration:none; font-size:14px; padding:5px 10px; border-radius:8px; border-left:2px solid transparent;}
+  nav.toc a:hover{color:var(--ink); background:var(--panel); border-left-color:var(--brand);}
+  main{padding:30px 0 90px; min-width:0;}
+  section{margin-bottom:52px; scroll-margin-top:20px;}
+  h2{font-size:26px; margin:0 0 6px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+  h2 .num{color:var(--brand); font-size:18px; margin-right:10px;}
+  h3{font-size:19px; margin:30px 0 8px; color:#fff;}
+  h4{font-size:16px; margin:20px 0 6px;}
+  p{margin:10px 0;}
+  a{color:var(--blue);}
+  code{background:var(--panel2); color:var(--codeink); padding:2px 6px; border-radius:5px; font-size:14px;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;}
+  pre{background:var(--code); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow:auto;
+    font-size:13.5px; line-height:1.65; margin:14px 0;}
+  pre code{background:none; padding:0; color:var(--codeink);}
+  .cmt{color:#6f7891;}
+  .kw{color:var(--brand2);}
+  .str{color:var(--green);}
+  .callout{border-radius:12px; padding:16px 18px; margin:16px 0; border:1px solid var(--line); background:var(--panel);}
+  .callout .t{font-weight:700; margin-bottom:4px; display:flex; align-items:center; gap:8px;}
+  .callout.tip{border-left:4px solid var(--green);}
+  .callout.warn{border-left:4px solid var(--yellow);}
+  .callout.info{border-left:4px solid var(--blue);}
+  .callout.note{border-left:4px solid var(--brand);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:16px 0;}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .card h4{margin:0 0 6px; color:var(--brand2);}
+  .card p{margin:0; font-size:14.5px; color:var(--muted);}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:14.5px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top;}
+  th{background:var(--panel2); color:#fff;}
+  td code{white-space:nowrap;}
+  .lead{font-size:17px; color:var(--ink);}
+  .step{display:flex; gap:14px; margin:14px 0; align-items:flex-start;}
+  .step .n{flex:none; width:30px; height:30px; border-radius:50%; background:var(--brand); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px;}
+  .step .b{flex:1; min-width:0;}
+  .pill{display:inline-block; font-size:12px; background:var(--panel2); border:1px solid var(--line);
+    border-radius:6px; padding:2px 8px; margin:2px 4px 2px 0; color:var(--muted);}
+  .analogy{background:linear-gradient(135deg,#20161c,#161b24); border:1px dashed var(--brand); border-radius:12px; padding:14px 18px; margin:14px 0;}
+  .analogy .t{color:var(--brand2); font-weight:700; font-size:13px; letter-spacing:.05em; margin-bottom:4px;}
+  footer{border-top:1px solid var(--line); padding:26px 20px; text-align:center; color:var(--muted); font-size:13.5px;}
+  hr{border:none; border-top:1px solid var(--line); margin:30px 0;}
+  .kbd{font-size:13px; background:var(--panel2); border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 7px;}
+  ul.clean{list-style:none; padding-left:0;}
+  ul.clean li{padding:6px 0 6px 26px; position:relative;}
+  ul.clean li:before{content:"▸"; color:var(--brand); position:absolute; left:6px;}
+  .toc-mini{font-size:13px; color:var(--muted); margin:6px 0 0;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <span class="badge">初心者エンジニア向け・完全ガイド</span>
+    <h1>はじめての「Everything Claude Code（ECC）」設定集</h1>
+    <p class="sub">Anthropicハッカソン優勝者が公開したClaude Codeの設定集を、プログラミングを始めたばかりの人でも扱えるように、前提知識からインストール、実際の使い方まで一つずつ丁寧に解説する説明書です。AI/LLM関連の仕事をする人向けの活用章（Part 4）も収録しています。</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <h4>目次</h4>
+    <a href="#intro">0. この説明書の使い方</a>
+    <h4>Part 1 — 前提知識</h4>
+    <a href="#what-cc">1. Claude Codeとは</a>
+    <a href="#terms">2. 5つの基本用語</a>
+    <a href="#setup-cc">3. 環境を整える</a>
+    <h4>Part 2 — ECCを使う</h4>
+    <a href="#what-ecc">4. ECCとは何か</a>
+    <a href="#install">5. インストール手順</a>
+    <a href="#firstrun">6. はじめての実行</a>
+    <a href="#structure">7. 中身を理解する</a>
+    <h4>Part 3 — 深掘り</h4>
+    <a href="#ts-py">8. TS / Python 別の使い方</a>
+    <a href="#context">9. コンテキスト管理のコツ</a>
+    <a href="#extra">10. 知っておくべき+α</a>
+    <a href="#trouble">11. つまずき対処集</a>
+    <h4>Part 4 — AI/LLMエンジニア向け</h4>
+    <a href="#ai-llm">12. AI/LLM開発での活用</a>
+    <a href="#glossary">用語辞典</a>
+  </nav>
+
+  <main>
+
+  <!-- 0 -->
+  <section id="intro">
+    <h2><span class="num">00</span>この説明書の使い方</h2>
+    <p class="lead">この文書は大きく4部構成です。急いで動かしたい人は Part 2 から読んでも構いませんが、用語が分からなくなったら <a href="#terms">2章</a> や巻末の<a href="#glossary">用語辞典</a>に戻ってください。</p>
+    <div class="grid">
+      <div class="card"><h4>Part 1 前提知識</h4><p>「そもそもClaude Codeって何？」から。ECCを触る前に押さえる土台。</p></div>
+      <div class="card"><h4>Part 2 ECCを使う</h4><p>設定集ECCのインストールと最初の一歩。コピペで進められます。</p></div>
+      <div class="card"><h4>Part 3 深掘り</h4><p>言語別の使い分け、事故を防ぐコツ、+αの知識とトラブル対処。</p></div>
+      <div class="card"><h4>Part 4 AI/LLM開発</h4><p>AI/LLMエンジニアとして働く人向け。評価・コスト管理・学習ループの実務活用。</p></div>
+    </div>
+    <div class="callout note">
+      <div class="t">🎯 到達目標</div>
+      読み終えると「ECCをインストールして、<code>/plan</code> や <code>/tdd</code> などのコマンドを自分のプロジェクトで安全に使える」状態になります。
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section id="what-cc">
+    <h2><span class="num">01</span>そもそも Claude Code とは</h2>
+    <p><strong>Claude Code</strong> は、AnthropicのAI「Claude」をあなたのPCのターミナル（コマンドを打つ黒い画面）から使うための開発ツールです。普通のチャットと違い、あなたのプロジェクトの<strong>ファイルを直接読んで、書き換えて、テストを実行して、Gitにコミットする</strong>ところまでできます。いわば「ターミナルの中で一緒に作業してくれるAIエンジニア」です。</p>
+
+    <div class="analogy">
+      <div class="t">たとえるなら</div>
+      チャット版のClaudeが「相談に乗ってくれる同僚」だとすると、Claude Codeは「あなたのPCに座って、実際にキーボードを叩いてコードを書いてくれる同僚」です。だからこそ、どう振る舞ってほしいかの<strong>ルールや設定</strong>が重要になります。ECCはまさにその設定集です。</div>
+
+    <h3>なぜ「設定」が大事なのか</h3>
+    <p>AIは指示の仕方で結果が大きく変わります。毎回「テストを先に書いて」「console.logは消して」「セキュリティも見て」と手で打つのは大変です。そこでClaude Codeには、<strong>振る舞いをあらかじめ仕込んでおく仕組み</strong>が用意されています。それが次章で説明する5つの用語です。ECCは、この仕組みを使ってプロ品質の設定を「まるごと配布」しているわけです。</p>
+
+    <div class="callout info">
+      <div class="t">💡 Cursorなどとの関係</div>
+      同じ設定を <a href="https://cursor.com" target="_blank">Cursor</a> や OpenCode でも使えるように、ECCは変換版も同梱しています。まずはClaude Code版で理解するのがおすすめです。
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="terms">
+    <h2><span class="num">02</span>まず覚える5つの基本用語</h2>
+    <p class="lead">ECCの説明書には <strong>エージェント / スキル / コマンド / フック / MCP / ルール</strong> という言葉が何度も出てきます。ここを理解すれば9割は読めます。一言で言うと役割はこう分かれます。</p>
+
+    <table>
+      <thead><tr><th>用語</th><th>一言でいうと</th><th>身近なたとえ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ルール<br>(Rules)</strong></td><td>常に守ってほしい方針。「必ず」「毎回」の約束事</td><td>会社の就業規則</td></tr>
+        <tr><td><strong>スキル<br>(Skills)</strong></td><td>特定作業の「やり方マニュアル」。必要な時に参照される知識</td><td>業務手順書</td></tr>
+        <tr><td><strong>コマンド<br>(Commands)</strong></td><td><code>/plan</code> のように打つと決まった作業を呼び出すショートカット</td><td>ボタン一つの定型作業</td></tr>
+        <tr><td><strong>エージェント<br>(Subagents)</strong></td><td>特定分野の専門AI。本体が仕事を「委任」する部下</td><td>専門の担当者</td></tr>
+        <tr><td><strong>フック<br>(Hooks)</strong></td><td>ある操作をした瞬間に自動で動く仕掛け。裏方の自動化</td><td>自動ドアのセンサー</td></tr>
+        <tr><td><strong>MCP</strong></td><td>GitHubやDBなど外部サービスにClaudeを繋ぐ接続口</td><td>各サービスへの延長コード</td></tr>
+      </tbody>
+    </table>
+
+    <h3>判断の目安（覚え方）</h3>
+    <ul class="clean">
+      <li><strong>スキル</strong>＝AIに「やり方を知っておいてほしい」こと</li>
+      <li><strong>フック</strong>＝AIが何をしようと「必ず起きてほしい」こと</li>
+      <li><strong>エージェント</strong>＝AIに「任せて分担させたい」こと</li>
+      <li><strong>コマンド</strong>＝人間が「明示的に呼び出したい」こと</li>
+      <li><strong>ルール／MCP</strong>＝常時の「前提／外部接続」</li>
+    </ul>
+
+    <h4>それぞれの中身を少しだけ具体的に</h4>
+
+    <p><strong>ルールの例：</strong>「テストは80%以上カバーする」「コミットメッセージはこの形式で」といった、言語共通・言語別の約束をファイルに書いておきます。ECCでは <code>rules/common/</code>（共通）と <code>rules/typescript/</code>・<code>rules/python/</code>（言語別）に分かれています。</p>
+
+    <p><strong>スキルの例：</strong>TDD（テスト駆動開発）のやり方をこう書いておく、といったマニュアルです。</p>
+    <pre><code><span class="cmt"># TDD ワークフロー（スキルの中身のイメージ）</span>
+1. インターフェースを最初に定義
+2. まず失敗するテストを書く (RED)
+3. 最小限のコードで通す (GREEN)
+4. リファクタリング (IMPROVE)
+5. カバレッジ80%以上を確認</code></pre>
+
+    <p><strong>フックの例：</strong>TypeScriptファイルを編集したら、<code>console.log</code> の消し忘れを自動で警告する、といった仕掛けです（後述のインストール方法で有効になります）。</p>
+    <pre><code>{
+  <span class="str">"matcher"</span>: <span class="str">"tool == \"Edit\" && ...ts,tsx,js,jsx"</span>,
+  <span class="str">"hooks"</span>: [{
+    <span class="str">"type"</span>: <span class="str">"command"</span>,
+    <span class="str">"command"</span>: <span class="str">"grep console.log ... echo '[Hook] Remove console.log'"</span>
+  }]
+}</code></pre>
+
+    <p><strong>エージェントの例：</strong>「コードレビュー専門AI」を定義しておくと、本体がレビューだけをその専門AIに任せられます。</p>
+    <pre><code><span class="cmt">---</span>
+<span class="kw">name</span>: code-reviewer
+<span class="kw">description</span>: コードの品質・セキュリティ・保守性をレビュー
+<span class="kw">tools</span>: [<span class="str">"Read"</span>, <span class="str">"Grep"</span>, <span class="str">"Glob"</span>, <span class="str">"Bash"</span>]
+<span class="kw">model</span>: opus
+<span class="cmt">---</span>
+あなたは経験豊富なコードレビュアーです...</code></pre>
+
+    <div class="callout tip">
+      <div class="t">✅ ここだけ持ち帰れば十分</div>
+      「ルール＝常に守る／スキル＝やり方の知識／コマンド＝呼び出しボタン／エージェント＝専門の部下／フック＝自動の仕掛け／MCP＝外部接続」。この6つの関係が分かればECCの説明書は読めます。
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="setup-cc">
+    <h2><span class="num">03</span>ECCの前に：環境を整える</h2>
+    <p>ECCはClaude Codeの「追加設定」です。まず土台となるClaude Code本体が必要です。順番に確認しましょう。</p>
+
+    <div class="step"><div class="n">1</div><div class="b">
+      <h4>Node.js が入っているか</h4>
+      <p>ECCのフックやスクリプトはNode.jsで動きます。ターミナルで確認します。</p>
+      <pre><code>node --version   <span class="cmt"># v18 以上が望ましい</span></code></pre>
+      <p>入っていなければ <a href="https://nodejs.org" target="_blank">nodejs.org</a> のLTS版を入れてください。</p>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div class="b">
+      <h4>Claude Code をインストールし、バージョンを確認</h4>
+      <p>ECCは <strong>Claude Code CLI v2.1.0 以上</strong>が必須です（フックの読み込み方式が変わったため）。</p>
+      <pre><code>claude --version   <span class="cmt"># v2.1.0 以上であること</span></code></pre>
+      <p>古い・未インストールの場合はAnthropicの公式ドキュメント（<a href="https://code.claude.com/docs" target="_blank">code.claude.com/docs</a>）に従って導入・更新してください。</p>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div class="b">
+      <h4>Git が使えるか</h4>
+      <p>ECCはリポジトリのクローン（ダウンロード）にGitを使います。</p>
+      <pre><code>git --version</code></pre>
+    </div></div>
+
+    <div class="callout warn">
+      <div class="t">⚠️ 用語補足</div>
+      <strong>CLI</strong>＝コマンドを打って操作するツールのこと。<strong>クローン</strong>＝GitHub上のコードを自分のPCに丸ごとコピーすること。<strong>ターミナル</strong>＝Macなら「ターミナル.app」、Windowsなら「PowerShell」や「Windows Terminal」。ECCは Windows / macOS / Linux すべてに対応しています。
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="what-ecc">
+    <h2><span class="num">04</span>ECC（Everything Claude Code）とは何か</h2>
+    <p class="lead">ECCは、Anthropic × Forum Venturesのハッカソンで優勝した開発者 <a href="https://x.com/affaanmustafa" target="_blank">@affaanmustafa</a> 氏が、10ヶ月以上の実務で磨いた <strong>Claude Codeの設定を丸ごと詰め合わせたパッケージ</strong>です。本番運用アプリで実戦テスト済みの、エージェント・スキル・コマンド・フック・ルール・MCP設定が入っています。</p>
+
+    <div class="grid">
+      <div class="card"><h4>13 エージェント</h4><p>計画・設計・レビュー・セキュリティなど専門AI</p></div>
+      <div class="card"><h4>43 スキル</h4><p>TDDやパターン集などの作業マニュアル</p></div>
+      <div class="card"><h4>31 コマンド</h4><p><code>/plan</code> や <code>/tdd</code> などの呼び出しボタン</p></div>
+      <div class="card"><h4>フック / ルール / MCP</h4><p>自動化・約束事・外部接続の設定一式</p></div>
+    </div>
+
+    <div class="callout note">
+      <div class="t">📌 重要な心構え</div>
+      作者自身が言っている通り、これは「作者のワークフロー用」の設定です。<strong>全部を鵜呑みにせず、共感できる部分から取り入れ、自分のスタックに合わせて調整し、使わない部分は消す</strong>——これが正しい使い方です。初心者はまず少数のコマンドから試すのが安全です。
+    </div>
+
+    <p>公式にはリポジトリに「原始コード（＝設定ファイルそのもの）」だけが入っており、思想や高度な使い方は作者のガイド（簡潔版・長文版）で説明されています。この説明書は、その入口として最短で動かせるところまで案内します。</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="install">
+    <h2><span class="num">05</span>インストール手順</h2>
+    <p>方法は2つあります。<strong>初心者はまず「方法A（プラグイン）」</strong>で十分です。</p>
+
+    <h3>方法A：プラグインとしてインストール（推奨）</h3>
+    <p>Claude Codeを起動した状態で、以下を打ちます（<code>/</code> で始まるのはClaude Code内のコマンドです。ターミナルの普通のコマンドではありません）。</p>
+    <pre><code><span class="cmt"># 1) ECCの配布元（マーケットプレイス）を追加</span>
+/plugin marketplace add https://github.com/affaan-m/ECC
+
+<span class="cmt"># 2) プラグイン本体をインストール</span>
+/plugin install ecc@ecc</code></pre>
+    <p>これでコマンド・エージェント・スキル・フックが使えるようになります。うまくいかない時は <code>/plugin</code> だけ打つと一覧画面（プラグインマネージャー）が開きます。</p>
+
+    <div class="callout warn">
+      <div class="t">⚠️ ルールだけは手動コピーが必要</div>
+      Claude Codeの仕組み上、プラグインは <strong>ルール（rules）を自動配布できません</strong>。ルールも使いたいなら、ターミナル（Claude Code外）で次を実行します。
+      <pre><code><span class="cmt"># まずリポジトリをクローン</span>
+git clone https://github.com/affaan-m/everything-claude-code.git
+
+<span class="cmt"># 共通ルール（必須）をコピー</span>
+cp -r everything-claude-code/rules/common ~/.claude/rules/common
+
+<span class="cmt"># 使う言語のルールだけコピー（両方でもOK）</span>
+cp -r everything-claude-code/rules/typescript ~/.claude/rules/typescript
+cp -r everything-claude-code/rules/python     ~/.claude/rules/python</code></pre>
+      <p class="toc-mini"><code>~/.claude/</code> はホームフォルダ内のClaude設定フォルダです（<code>~</code>＝あなたのユーザーフォルダ）。</p>
+    </div>
+
+    <h3>方法B：手動インストール（細かく制御したい人向け）</h3>
+    <p>どのファイルを入れるか自分で選びたい場合です。クローンした後、必要な部分だけコピーします。</p>
+    <pre><code>git clone https://github.com/affaan-m/everything-claude-code.git
+
+cp everything-claude-code/agents/*.md   ~/.claude/agents/     <span class="cmt"># エージェント</span>
+cp everything-claude-code/commands/*.md ~/.claude/commands/   <span class="cmt"># コマンド</span>
+cp -r everything-claude-code/skills/*   ~/.claude/skills/     <span class="cmt"># スキル</span>
+cp -r everything-claude-code/rules/common     ~/.claude/rules/common
+cp -r everything-claude-code/rules/python     ~/.claude/rules/python   <span class="cmt"># 使う言語を選択</span></code></pre>
+
+    <div class="callout warn">
+      <div class="t">⚠️ フックの二重登録に注意</div>
+      Claude Code v2.1+ は、<strong>プラグインで入れた場合はフックを自動で読み込みます</strong>。方法Aでインストールしたなら、フックを <code>settings.json</code> に手でコピーしては<strong>いけません</strong>（二重実行やエラーの原因）。<code>settings.json</code> へのフック追加は「方法B（手動）」のときだけです。
+    </div>
+
+    <h3>MCP（外部接続）を設定したい場合</h3>
+    <p>GitHubやSupabaseなどに繋ぎたい時は、<code>mcp-configs/mcp-servers.json</code> から必要な接続先だけを自分の設定にコピーし、<code>YOUR_*_HERE</code> の部分を<strong>実際のAPIキーに置き換え</strong>ます。APIキーは他人に見せない・GitHubに上げないよう注意してください。最初は無理に設定しなくてOKです。</p>
+  </section>
+
+  <!-- 6 -->
+  <section id="firstrun">
+    <h2><span class="num">06</span>はじめての実行：3つの体験</h2>
+    <p>インストールできたら、自分のプロジェクトフォルダでClaude Codeを開き、次を試してみましょう。</p>
+
+    <div class="step"><div class="n">1</div><div class="b">
+      <h4>コマンドの一覧を見る</h4>
+      <pre><code>/plugin list ecc@ecc</code></pre>
+      <p>使えるコマンドが確認できます。</p>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div class="b">
+      <h4>実装計画を立てさせる（<code>/plan</code>）</h4>
+      <p>いきなりコードを書かせず、まず段取りを作らせるのが安全な使い方です。</p>
+      <pre><code>/ecc:plan <span class="str">"ユーザー認証を追加"</span>
+
+<span class="cmt"># 手動インストール(方法B)なら短い形式：</span>
+/plan <span class="str">"ユーザー認証を追加"</span></code></pre>
+      <div class="callout info"><div class="t">💡 プレフィックスの違い</div>方法A（プラグイン）は名前空間付きで <code>/ecc:plan</code>、方法B（手動）は <code>/plan</code> です。「コマンドが見つからない」と言われたら、この違いを疑ってください。</div>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div class="b">
+      <h4>テスト駆動で作らせる（<code>/tdd</code>）</h4>
+      <pre><code>/ecc:tdd <span class="str">"メールアドレスのバリデーション関数"</span></code></pre>
+      <p>先にテストを書き、それを通す最小コードを作り、リファクタリングまでの流れで進めてくれます。</p>
+    </div></div>
+
+    <h4>よく使うコマンドの早見表</h4>
+    <table>
+      <thead><tr><th>コマンド</th><th>何をするか</th><th>こんな時</th></tr></thead>
+      <tbody>
+        <tr><td><code>/plan</code></td><td>実装計画を作る</td><td>作業を始める前に段取りが欲しい</td></tr>
+        <tr><td><code>/tdd</code></td><td>テスト駆動で実装</td><td>壊れにくいコードを作りたい</td></tr>
+        <tr><td><code>/code-review</code></td><td>品質レビュー</td><td>書いたコードを見てほしい</td></tr>
+        <tr><td><code>/build-fix</code></td><td>ビルドエラー修正</td><td>ビルドが通らない</td></tr>
+        <tr><td><code>/e2e</code></td><td>E2Eテスト生成</td><td>画面全体の動作を確認したい</td></tr>
+        <tr><td><code>/refactor-clean</code></td><td>不要コード削除</td><td>散らかったコードを整理したい</td></tr>
+        <tr><td><code>/security-scan</code></td><td>セキュリティ監査</td><td>危ない設定がないか調べたい</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7 -->
+  <section id="structure">
+    <h2><span class="num">07</span>フォルダ構成を理解する</h2>
+    <p>ECCの中身は、2章で学んだ用語ごとにフォルダ分けされています。「どこに何があるか」が分かれば、後で自分好みに削ったり足したりできます。</p>
+    <pre><code>everything-claude-code/
+├── .claude-plugin/   <span class="cmt"># プラグインの定義ファイル（自動で使われる）</span>
+├── agents/           <span class="cmt"># ★エージェント：専門AIの定義（planner, code-reviewer…）</span>
+├── skills/           <span class="cmt"># ★スキル：作業マニュアル（tdd-workflow, python-patterns…）</span>
+├── commands/         <span class="cmt"># ★コマンド：/plan などの呼び出し定義</span>
+├── rules/            <span class="cmt"># ★ルール：common/ + 言語別（手動コピーが必要）</span>
+│   ├── common/       <span class="cmt">#   言語共通の約束（コーディング/Git/テスト/セキュリティ）</span>
+│   ├── typescript/   <span class="cmt">#   TS/JS 固有</span>
+│   └── python/       <span class="cmt">#   Python 固有</span>
+├── hooks/            <span class="cmt"># ★フック：自動で動く仕掛け（hooks.json）</span>
+├── scripts/          <span class="cmt"># フックの実体（Node.jsスクリプト）</span>
+├── mcp-configs/      <span class="cmt"># MCP：GitHub/Supabase等への接続設定</span>
+├── examples/         <span class="cmt"># CLAUDE.md の設定例（お手本）</span>
+└── contexts/         <span class="cmt"># 開発/レビュー/調査モードの切替コンテキスト</span></code></pre>
+
+    <div class="callout tip">
+      <div class="t">✅ まず見るべき2つ</div>
+      迷ったら <code>examples/CLAUDE.md</code>（プロジェクト設定のお手本）と <code>rules/common/</code>（普遍的な約束事）を眺めるのがおすすめ。ここに作者の「良い開発習慣」が凝縮されています。
+    </div>
+
+    <h3>CLAUDE.md とは（超重要）</h3>
+    <p>ECCの外側の話ですが、Claude Codeで最も大事なファイルが <code>CLAUDE.md</code> です。これはプロジェクトのルート（またはホーム）に置く「AIへの常時メモ」で、プロジェクトの概要・使う技術・守ってほしい方針を書いておくと、毎回説明しなくてもClaudeが把握してくれます。ECCの <code>examples/</code> にお手本があるので、自分のプロジェクト用に真似て作ると効果絶大です。</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="ts-py">
+    <h2><span class="num">08</span>TypeScript / Python 別の使い方</h2>
+    <p>ECCは言語別のルールとスキルを持っています。あなたが主に使う言語のものだけ入れると、余計な情報で混乱せず快適です。</p>
+
+    <h3>TypeScript / JavaScript で使う場合</h3>
+    <pre><code><span class="cmt"># TS用ルールをコピー</span>
+cp -r everything-claude-code/rules/common     ~/.claude/rules/common
+cp -r everything-claude-code/rules/typescript ~/.claude/rules/typescript</code></pre>
+    <ul class="clean">
+      <li>関連スキル：<span class="pill">coding-standards</span><span class="pill">frontend-patterns（React/Next.js）</span><span class="pill">backend-patterns</span></li>
+      <li>フックの恩恵：TS/JSファイル編集時に <code>console.log</code> の消し忘れを自動警告</li>
+      <li>相性の良いコマンド：<code>/tdd</code> <code>/e2e</code>（PlaywrightでのE2E）<code>/code-review</code></li>
+    </ul>
+    <div class="analogy"><div class="t">具体シナリオ</div>Next.jsで小さなToDoアプリを作るなら、<code>/plan "ToDo追加と完了機能"</code> → <code>/tdd "ToDoの追加関数"</code> → 画面ができたら <code>/e2e "ToDoを追加して完了にする操作"</code> の順が王道です。</div>
+
+    <h3>Python / Django で使う場合</h3>
+    <pre><code><span class="cmt"># Python用ルールをコピー</span>
+cp -r everything-claude-code/rules/common ~/.claude/rules/common
+cp -r everything-claude-code/rules/python ~/.claude/rules/python</code></pre>
+    <ul class="clean">
+      <li>関連スキル：<span class="pill">python-patterns</span><span class="pill">python-testing（pytest）</span><span class="pill">django-patterns</span><span class="pill">django-security</span><span class="pill">django-tdd</span></li>
+      <li>専門エージェント：<span class="pill">python-reviewer</span><span class="pill">database-reviewer（Supabase等）</span></li>
+    </ul>
+    <div class="analogy"><div class="t">具体シナリオ</div>Djangoで問い合わせフォームを作るなら、<code>/plan "問い合わせフォームとメール送信"</code> で段取り → <code>/tdd</code> でバリデーションから実装 → 仕上げに <code>/security-scan</code> でCSRFやSQLインジェクションの穴がないか確認、という流れが安全です。</div>
+
+    <div class="callout tip">
+      <div class="t">✅ 両方使う人へ</div>
+      TypeScriptとPythonを両方書くなら、両方のルール・スキルを入れて構いません。ただしClaudeが読む情報が増えるとコンテキスト（後述）を圧迫するので、プロジェクトごとに使わない言語の設定は無効化するのが理想です。
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="context">
+    <h2><span class="num">09</span>コンテキスト管理という落とし穴</h2>
+    <p class="lead">初心者が最もハマりやすいのがここです。ECCの作者も「最重要の注意点」として挙げています。</p>
+
+    <div class="callout warn">
+      <div class="t">⚠️ MCPを全部有効にしない</div>
+      Claudeが一度に扱える情報量（コンテキストウィンドウ）には上限があります。MCPやツールを大量に有効化すると、<strong>本来20万トークンあった作業領域が7万トークンまで縮む</strong>ことがあります。これは「作業机が書類で埋まって、肝心の作業スペースがなくなる」状態です。
+    </div>
+
+    <h4>作者の経験則</h4>
+    <ul class="clean">
+      <li>MCPは全体で20〜30個くらいまで設定する</li>
+      <li>1つのプロジェクトで<strong>有効にしておくのは10個未満</strong></li>
+      <li>アクティブなツールは80個未満に抑える</li>
+      <li>使わないものはプロジェクト設定の <code>disabledMcpServers</code> で無効化する</li>
+    </ul>
+
+    <div class="analogy">
+      <div class="t">初心者向けの結論</div>
+      「便利そう」と全部盛りにしないこと。<strong>最初はMCPなし・少数のコマンドだけ</strong>で始め、必要になってから一つずつ足すのが、速くて事故が少ないやり方です。
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section id="extra">
+    <h2><span class="num">10</span>初心者が+αで知っておくべきこと</h2>
+    <p>ECCの説明書には書かれていないけれど、実際に使う上で知っておくと差がつくポイントをまとめます。</p>
+
+    <h3>① モデルの使い分け</h3>
+    <p>Claudeには賢さ・速さ・コストの違うモデル（Opus / Sonnet / Haiku 系）があります。難しい設計判断は賢いモデル、ファイル検索など単純作業は軽いモデル、と<strong>使い分けるとコストと速度が改善</strong>します。ECCのエージェント定義に <code>model: opus</code> のような指定があるのはこのためです。</p>
+
+    <h3>② セキュリティは自分でも確認する</h3>
+    <p>AIが書いたコードや、他人の設定（ECC含む）を鵜呑みにしないこと。ECCには <code>/security-scan</code> や <code>npx ecc-agentshield scan</code> という設定の安全性チェックツールが付いています。特に<strong>APIキーの取り扱い</strong>（GitHubに上げない、<code>.gitignore</code> に入れる）は最優先で身につけてください。</p>
+    <pre><code><span class="cmt"># 設定の脆弱性をその場でスキャン（インストール不要）</span>
+npx ecc-agentshield scan</code></pre>
+
+    <h3>③ バージョン管理（Git）を必ず併用する</h3>
+    <p>AIは大胆にファイルを書き換えます。<strong>こまめにGitでコミット</strong>しておけば、望まない変更をいつでも戻せます。「AIに任せる前にコミット」を習慣にしましょう。ECCの <code>rules/common/git-workflow.md</code> にコミットの型が書かれています。</p>
+
+    <h3>④ いきなり全自動にしない</h3>
+    <p><code>/plan</code> で計画を確認 → 納得してから実装、という「人間が確認する一拍」を挟むと事故が激減します。特に本番のコードやデータベースに触る操作は、内容を読んでから承認する癖をつけてください。</p>
+
+    <h3>⑤ 継続的学習という発展機能</h3>
+    <p>ECCには、あなたの作業からパターンを自動抽出して再利用可能な「スキル」や「直感（instinct）」に育てる仕組み（<code>/skill-create</code>, <code>/instinct-status</code>, <code>/evolve</code>）があります。基本操作に慣れてからで十分です。仕組みの詳細とAI開発への応用は<a href="#ai-llm">12章</a>で解説しています。</p>
+
+    <div class="callout info">
+      <div class="t">💡 公式ガイドも読もう</div>
+      作者は「簡潔ガイド（まず読む）」と「長文ガイド（トークン最適化・メモリ永続化・並列化など）」を公開しています。この説明書で基礎を固めたら、次の一歩として簡潔ガイドに進むのがおすすめです。
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section id="trouble">
+    <h2><span class="num">11</span>つまずきポイントと対処</h2>
+    <table>
+      <thead><tr><th>症状</th><th>原因</th><th>対処</th></tr></thead>
+      <tbody>
+        <tr><td>コマンドが見つからない</td><td>プレフィックスの違い</td><td>方法Aは <code>/ecc:plan</code>、方法Bは <code>/plan</code>。<code>/plugin list ecc@ecc</code> で確認</td></tr>
+        <tr><td><code>Duplicate hook file detected</code> エラー</td><td>フックの二重登録</td><td>プラグイン導入時は <code>settings.json</code> にフックを手でコピーしない</td></tr>
+        <tr><td>ルールが効いていない</td><td>ルール未コピー</td><td>ルールは自動配布されない。<code>~/.claude/rules/</code> に手動コピー</td></tr>
+        <tr><td>動作が遅い・的外れ</td><td>コンテキスト過多</td><td>MCP/ツールを減らす。<code>disabledMcpServers</code> で無効化</td></tr>
+        <tr><td>インストールが弾かれる</td><td>バージョン不足</td><td><code>claude --version</code> が v2.1.0 以上か確認し更新</td></tr>
+        <tr><td>MCPが繋がらない</td><td>APIキー未設定</td><td><code>YOUR_*_HERE</code> を本物のキーに置換したか確認</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout tip">
+      <div class="t">✅ 困ったときの基本動作</div>
+      ① <code>/plugin</code> で状態を確認 → ② エラーメッセージをそのままClaudeに貼って聞く → ③ それでも直らなければGit で直前の状態に戻す。この3手でたいていは解決します。
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section id="ai-llm">
+    <h2><span class="num">12</span>AI/LLMエンジニアのための活用ガイド</h2>
+    <p class="lead">AI/LLM関連の仕事（プロンプト設計、RAG構築、モデル評価、AIアプリ開発など）をする人にとって、ECCは単なる「開発効率化ツール」以上の意味を持ちます。<strong>ECC自体が「LLMを制御する設計パターンの実例集」</strong>だからです。使いながら学べるポイントを整理します。</p>
+
+    <h3>① 評価（Evals）の習慣を持ち込む</h3>
+    <p>LLM開発の鉄則は「出力を主観でなくスコアで測る」こと。ECCはこの発想をコーディング作業そのものに適用しています。</p>
+    <ul class="clean">
+      <li><span class="pill">eval-harness</span> スキル：スコアラーの種類や <strong>pass@k</strong>（k回試行してテストに通る割合）などの指標で作業品質を測る枠組み</li>
+      <li><span class="pill">verification-loop</span> スキル + <code>/verify</code>：実装→検証→修正のループを自動で回す</li>
+      <li><code>/checkpoint</code>：検証済みの状態を保存し、劣化したら差分で気づけるようにする</li>
+    </ul>
+    <div class="analogy"><div class="t">LLM実務との対応</div>モデル評価で「ゴールデンデータセット＋自動スコアリング」を組むのと同じ構造です。ECCの評価ループを一度体験しておくと、自分のLLMアプリに評価基盤（例：pytestベースのプロンプト回帰テスト）を作るときの設計がそのまま流用できます。</div>
+
+    <h3>② トークン最適化＝推論コスト管理</h3>
+    <p>API課金の感覚があるAIエンジニアにとって、ECCのトークン最適化はまさに本業のスキルです。</p>
+    <table>
+      <thead><tr><th>ECCでの実践</th><th>LLMアプリ開発への転用</th></tr></thead>
+      <tbody>
+        <tr><td>エージェント定義の <code>model:</code> で賢いモデルと軽いモデルを使い分け</td><td>ルーティング設計（難タスク→上位モデル、定型→軽量モデル）</td></tr>
+        <tr><td>システムプロンプト削減・不要MCP無効化（<a href="#context">9章</a>）</td><td>コンテキスト予算の設計、ツール定義のスリム化</td></tr>
+        <tr><td><span class="pill">strategic-compact</span>：会話履歴を戦略的なタイミングで圧縮</td><td>会話要約・履歴圧縮によるコンテキスト管理</td></tr>
+      </tbody>
+    </table>
+
+    <h3>③ メモリ永続化と継続的学習を「生きた教材」にする</h3>
+    <p>ECCのフック群（<code>session-start.js</code> / <code>session-end.js</code> / <code>pre-compact.js</code>）は、セッションをまたいでコンテキストを自動保存・復元する仕組みです。さらに<strong>継続的学習 v2</strong> は、作業から抽出したパターンを「instinct（直感）」として信頼度スコア付きで蓄積し、<code>/evolve</code> で関連するinstinctをスキルへクラスタリングします。</p>
+    <pre><code>/instinct-status        <span class="cmt"># 学習済みinstinctを信頼度付きで表示</span>
+/instinct-export        <span class="cmt"># チームに共有</span>
+/instinct-import file   <span class="cmt"># 他人の学習を取り込む</span>
+/evolve                 <span class="cmt"># instinct群をスキルに昇格</span></code></pre>
+    <div class="analogy"><div class="t">LLM実務との対応</div>これは「経験の抽出→信頼度付け→汎化」という、ファインチューニングやメモリ機構のプロンプト版実装です。エージェントに長期記憶を持たせたい案件があるなら、<code>scripts/hooks/</code> の実装（数百行のNode.js）は最良の参考コードのひとつです。</div>
+
+    <h3>④ サブエージェント・オーケストレーションと並列化</h3>
+    <ul class="clean">
+      <li><span class="pill">iterative-retrieval</span> スキル：サブエージェントに一発で全部渡さず、段階的にコンテキストを精製して渡す——RAGの検索精製と同じ発想</li>
+      <li><strong>Git worktree</strong> による並列化：同じリポジトリの複数コピーで複数エージェントを同時に走らせる（長文ガイドで詳説）</li>
+      <li><code>/multi-plan</code> → <code>/multi-execute</code>：タスク分解→複数エージェントでの実行。マルチエージェント設計の入門実例として読める</li>
+    </ul>
+    <div class="callout warn">
+      <div class="t">⚠️ ただし順番を守る</div>
+      並列化・マルチエージェントは上級機能です。単一セッションで評価ループ（①）を回せるようになってから触れてください。コンテキスト管理（9章)ができていない状態での並列化は、コストと混乱が倍増するだけです。
+    </div>
+
+    <h3>⑤ ML/AIワークフロー用のスキルを自作する</h3>
+    <p>ECCの貢献アイデア欄には「ML・データエンジニアリング領域はまだ空白」と明記されています。つまり、<strong>自分の業務用スキルを作る余地が大きい</strong>領域です。例えば：</p>
+    <div class="grid">
+      <div class="card"><h4>experiment-tracking</h4><p>実験の記録規約（パラメータ・シード・メトリクスの残し方）をスキル化</p></div>
+      <div class="card"><h4>data-validation</h4><p>データ読み込み時に必ず行う検証（欠損・型・分布チェック）を手順化</p></div>
+      <div class="card"><h4>prompt-review</h4><p>プロンプト変更時のレビュー観点（インジェクション耐性・出力形式）をチェックリスト化</p></div>
+    </div>
+    <p>作り方は簡単で、<code>/skill-create</code> でGit履歴から自動生成するか、既存スキル（例：<code>skills/python-testing/</code>）の書式を真似て <code>SKILL.md</code> を書くだけです。</p>
+
+    <h3>⑥ AIスタックへのMCP接続とプロンプトのコード管理</h3>
+    <p><code>mcp-configs/mcp-servers.json</code> にはGitHub・Supabase等の設定例があります。ベクトルDBや実験管理ツール（W&Bなど）のMCPサーバーを足せば、Claude Codeから自分のAIスタックを直接操作できます。ただし<a href="#context">9章</a>の通り、有効化は本当に使うものだけに絞ること。</p>
+    <p>最後に最も重要な習慣を一つ。<strong>CLAUDE.md・rules・skillsはすべて「プロンプトのコード化（prompt-as-code）」です。</strong>アプリのコードと同じようにGitで管理し、変更はレビューし、効果を評価ループで測る——ECCを使う経験は、そのままLLMプロダクト開発の作法の訓練になります。</p>
+
+    <div class="callout tip">
+      <div class="t">✅ AI/LLMエンジニアの学習順序（おすすめ）</div>
+      ① <code>/verify</code>・<code>/checkpoint</code> で評価ループを体験 → ② モデル使い分けとコンテキスト管理でコスト感覚を磨く → ③ 継続的学習v2とメモリ永続化フックのコードを読む → ④ 自分の業務スキルを1つ自作 → ⑤ 必要になったら並列化・マルチエージェントへ。
+    </div>
+  </section>
+
+  <!-- glossary -->
+  <section id="glossary">
+    <h2><span class="num">用語</span>初心者向け用語辞典</h2>
+    <table>
+      <thead><tr><th>用語</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td>ターミナル / CLI</td><td>コマンドを文字で打って操作する画面・ツール。Macは「ターミナル」、Windowsは「PowerShell」など</td></tr>
+        <tr><td>リポジトリ</td><td>コードや設定をまとめた「保管庫」。GitHub上にある</td></tr>
+        <tr><td>クローン (clone)</td><td>GitHub上のリポジトリを自分のPCに丸ごとコピーすること</td></tr>
+        <tr><td>プラグイン</td><td>機能をまとめてワンコマンドで追加できる拡張パック。ECCもこれ</td></tr>
+        <tr><td>マーケットプレイス</td><td>プラグインの配布元カタログ。追加してからインストールする</td></tr>
+        <tr><td>コンテキストウィンドウ</td><td>AIが一度に読める情報量の上限。トークンという単位で数える</td></tr>
+        <tr><td>トークン</td><td>AIが文章を扱う最小単位。おおよそ単語や文字のかたまり</td></tr>
+        <tr><td>フロントマター</td><td>スキルやエージェントの先頭にある <code>---</code> で囲んだ設定部分</td></tr>
+        <tr><td>TDD</td><td>テスト駆動開発。先にテストを書いてから実装する手法</td></tr>
+        <tr><td>E2Eテスト</td><td>画面操作を通した端から端までの動作確認テスト</td></tr>
+        <tr><td>API キー</td><td>外部サービスを使うための秘密の合鍵。絶対に公開しない</td></tr>
+        <tr><td>~/.claude/</td><td>ホームフォルダ内のClaude設定用フォルダ。全プロジェクト共通の設定置き場</td></tr>
+        <tr><td>Evals（評価）</td><td>AIの出力品質を主観でなく自動スコアで測る仕組み・文化</td></tr>
+        <tr><td>pass@k</td><td>k回試行したうち少なくとも1回成功する割合。AI出力の品質指標</td></tr>
+        <tr><td>instinct（直感）</td><td>ECC独自概念。作業から抽出したパターンを信頼度付きで蓄積したもの</td></tr>
+        <tr><td>RAG</td><td>検索で関連情報を取ってきてからAIに回答させる方式（検索拡張生成）</td></tr>
+        <tr><td>Git worktree</td><td>同じリポジトリの作業コピーを複数作るGit機能。エージェント並列化に使う</td></tr>
+        <tr><td>オーケストレーション</td><td>複数のエージェントやサービスを指揮者のように協調させて動かすこと</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  この説明書は、公開リポジトリ <strong>Everything Claude Code（affaan-m/ECC）</strong> の日本語READMEを、初心者エンジニア向けにかみ砕いて再構成したものです。<br>
+  最新・正確な情報は元リポジトリと作者の公式ガイドをご確認ください。設定は「自分に合う部分から少しずつ」が鉄則です。
+</footer>
+
+</body>
+</html>

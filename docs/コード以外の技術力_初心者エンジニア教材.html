@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI開発時代を生き残る「コード以外の技術力」— 初心者エンジニア教材</title>
+<style>
+  :root{
+    --ink:#1f2933; --sub:#52606d; --bg:#f8f9fb; --card:#ffffff;
+    --accent:#2563eb; --accent-soft:#eff6ff;
+    --good:#059669; --good-bg:#ecfdf5;
+    --bad:#dc2626; --bad-bg:#fef2f2;
+    --advice:#7c3aed; --advice-bg:#f5f3ff;
+    --ipa:#b45309; --ipa-bg:#fffbeb;
+    --code-bg:#0f172a; --code-ink:#e2e8f0;
+    --line:#e4e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:56px 24px 48px;text-align:center}
+  header h1{margin:0 0 12px;font-size:1.7rem;letter-spacing:.02em}
+  header p{margin:6px auto;max-width:760px;color:#dbeafe;font-size:.95rem}
+  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 14px;font-size:.8rem;margin-bottom:14px}
+  main{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:36px}
+  nav.toc h2{margin:0 0 10px;font-size:1rem;color:var(--sub)}
+  nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:32px;font-size:.92rem}
+  nav.toc li{margin:4px 0;break-inside:avoid}
+  nav.toc a{color:var(--accent);text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:32px}
+  .ch-label{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.1em}
+  section.chapter h2{margin:.2em 0 .6em;font-size:1.35rem;border-bottom:2px solid var(--accent);padding-bottom:.35em}
+  section.chapter h3{font-size:1.05rem;margin:1.6em 0 .5em;color:var(--ink)}
+  p{margin:.6em 0}
+  .why{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;font-size:.95rem}
+  .why strong{color:var(--accent)}
+  ul.points{padding-left:1.3em;margin:.6em 0}
+  ul.points li{margin:.45em 0}
+  .code-pair{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+  @media(min-width:760px){.code-pair.two{grid-template-columns:1fr 1fr}}
+  .code-block{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .code-block .cap{font-size:.8rem;font-weight:700;padding:6px 12px}
+  .code-block.bad .cap{background:var(--bad-bg);color:var(--bad)}
+  .code-block.good .cap{background:var(--good-bg);color:var(--good)}
+  .code-block.plain .cap{background:#f1f5f9;color:var(--sub)}
+  pre{margin:0;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;font-size:.82rem;line-height:1.6;overflow-x:auto;font-family:"SF Mono",Menlo,Consolas,monospace}
+  .advice{background:var(--advice-bg);border:1px solid #ddd6fe;border-radius:12px;padding:16px 20px;margin:20px 0 6px}
+  .advice .t{font-weight:700;color:var(--advice);font-size:.92rem;margin-bottom:6px}
+  .advice p{font-size:.95rem;margin:.5em 0}
+  .ipa{background:var(--ipa-bg);border:1px solid #fde68a;border-radius:12px;padding:14px 18px;margin:16px 0;font-size:.92rem}
+  .ipa .t{font-weight:700;color:var(--ipa);margin-bottom:4px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.9rem}
+  th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+  th{background:#f1f5f9}
+  code{background:#eef2f7;border-radius:4px;padding:1px 6px;font-size:.86em;font-family:"SF Mono",Menlo,Consolas,monospace}
+  pre code{background:none;padding:0}
+  .checklist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:32px}
+  .checklist label{display:block;margin:.5em 0;cursor:pointer;font-size:.95rem}
+  .checklist input{margin-right:.6em;accent-color:var(--accent)}
+  footer{text-align:center;color:var(--sub);font-size:.82rem;padding:24px;border-top:1px solid var(--line)}
+  .top-link{display:inline-block;margin-top:14px;font-size:.85rem;color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">初心者エンジニア向け教材</div>
+  <h1>AI開発時代を生き残る「コード以外の技術力」</h1>
+  <p>コードはAIが書ける時代。差がつくのは「書かれたコードが本番で安全に・速く・壊れずに動くか」を判断する力です。</p>
+  <p>ベテランエンジニアの8つの視点に、解説・コード例・分析アドバイスを加えました。セキュリティ章はIPA「安全なウェブサイトの作り方 改訂第7版」(2021)に準拠しています。</p>
+</header>
+
+<main>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ch1">構成・設定の把握</a></li>
+    <li><a href="#ch2">セキュリティ</a></li>
+    <li><a href="#ch3">パフォーマンス</a></li>
+    <li><a href="#ch4">設計・抽象化</a></li>
+    <li><a href="#ch5">並行性・整合性</a></li>
+    <li><a href="#ch6">障害対応・可観測性</a></li>
+    <li><a href="#ch7">データの扱い</a></li>
+    <li><a href="#ch8">依存関係とリリース</a></li>
+    <li><a href="#ipa-ref">IPA資料の歩き方</a></li>
+    <li><a href="#check">セルフチェックリスト</a></li>
+  </ol>
+</nav>
+
+<!-- ================= ① ================= -->
+<section class="chapter" id="ch1">
+  <div class="ch-label">CHAPTER 01</div>
+  <h2>① 構成・設定の把握</h2>
+  <div class="why"><strong>なぜ重要か:</strong> AIはコードを書けますが、「このAPIキーはどこに置くべきか」「本番と開発で何が違うか」というあなたのシステム固有の事情は知りません。設定ミスは近年の情報漏えいの最大級の原因です。</div>
+
+  <h3>秘匿情報の置き場所</h3>
+  <ul class="points">
+    <li><strong>コードにハードコードしない</strong>。GitにpushしたAPIキーは「削除コミット」しても履歴に残り、数分でボットに収集されます。</li>
+    <li>ローカル開発は <code>.env</code>(+ <code>.gitignore</code>)、本番はSecrets Manager等のシークレット管理サービスへ。</li>
+  </ul>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 悪い例</div>
+<pre><code>// キーがコードに直書き → Git履歴に永久に残る
+const stripe = new Stripe("sk_live_51Habc...");</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 良い例</div>
+<pre><code>// .env は .gitignore に追加、本番は環境変数を注入
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error("STRIPE_SECRET_KEY is not set");
+}</code></pre></div>
+  </div>
+
+  <h3>環境差分の管理</h3>
+  <ul class="points">
+    <li>dev / staging / prod で「何が違うか」を説明できるように。差分は環境変数や設定ファイル(例: <code>config/production.yml</code>)に集約し、コード内の <code>if (env === "prod")</code> 分岐を増やさない。</li>
+    <li>「ローカルでは動くのに本番で動かない」の原因の大半は、環境差分の把握漏れ(バージョン・環境変数・ネットワーク・権限)。</li>
+  </ul>
+
+  <h3>インフラ構成の理解</h3>
+  <p>自分のコードがどこで動いているか、リクエストが届くまでの経路(DNS → CDN/LB → アプリ → DB)を紙に描けるか。障害時に「どの層が怪しいか」を切り分ける土台になります(⑥につながる)。</p>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>この項目が8つの先頭に置かれているのは偶然ではないと考えます。AIコーディングの失敗事例で最も多いのが「AIが生成したサンプルコードのAPIキー直書きをそのままcommitする」「AIがローカル前提で書いた設定を本番に持ち込む」type のミスです。<strong>AIは"あなたの環境"を知らない</strong>ので、生成コードを受け取ったら「秘匿情報は外出しされているか」「環境依存の値が埋め込まれていないか」を必ず確認する習慣を最初につけてください。</p>
+    <p>実践: 新しいプロジェクトに入ったら、まずREADMEとインフラ構成図・環境変数一覧を探して読む。無ければ自分で書いて共有する — それだけでチームに価値を出せます。</p>
+  </div>
+</section>
+
+<!-- ================= ② ================= -->
+<section class="chapter" id="ch2">
+  <div class="ch-label">CHAPTER 02</div>
+  <h2>② セキュリティ</h2>
+  <div class="why"><strong>なぜ重要か:</strong> セキュリティの穴は「動くコード」でも起きます。テストが全部通っても脆弱性は検出されません。だからこそ人間のレビュー観点として最重要です。</div>
+
+  <div class="ipa">
+    <div class="t">📘 IPA「安全なウェブサイトの作り方 改訂第7版」より</div>
+    IPAは11種の脆弱性(SQLi、OSコマンドインジェクション、ディレクトリ・トラバーサル、セッション管理の不備、XSS、CSRF、HTTPヘッダ/メールヘッダインジェクション、クリックジャッキング、バッファオーバーフロー、アクセス制御や認可制御の欠落)を挙げ、対策を<strong>「根本的解決」</strong>(脆弱性そのものを無くす実装)と<strong>「保険的対策」</strong>(攻撃の影響を軽減する)に分けています。まず根本的解決、保険的対策はその上乗せ — この優先順位の考え方自体が重要です。
+  </div>
+
+  <h3>認証と認可の区別</h3>
+  <table>
+    <tr><th>認証 (Authentication)</th><td>「あなたは誰?」— ログインで本人確認</td></tr>
+    <tr><th>認可 (Authorization)</th><td>「あなたに許されている操作か?」— 権限チェック</td></tr>
+  </table>
+  <p>典型的な事故は「ログイン済みなら誰でも通す」実装。IPAが第7版で「アクセス制御や認可制御の欠落」(1.11)を取り上げているのはこのためで、URLのIDを書き換えるだけで他人のデータが見える脆弱性(IDOR)は今も届出が絶えません。</p>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 認証だけで認可がない</div>
+<pre><code>app.get("/orders/:id", requireLogin, async (req, res) => {
+  // ログインさえしていれば他人の注文も見える!
+  const order = await Order.findById(req.params.id);
+  res.json(order);
+});</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 所有者チェック(認可)を追加</div>
+<pre><code>app.get("/orders/:id", requireLogin, async (req, res) => {
+  const order = await Order.findById(req.params.id);
+  if (!order || order.userId !== req.user.id) {
+    return res.sendStatus(404); // 存在自体を隠す
+  }
+  res.json(order);
+});</code></pre></div>
+  </div>
+
+  <h3>入力値の信頼境界 — SQLi / XSS / CSRF</h3>
+  <p><strong>信頼境界</strong>とは「ここから先のデータは信用できない」という線。ユーザー入力・URLパラメータ・Cookie・外部APIレスポンスはすべて境界の外=信用しない、が原則です。</p>
+
+  <p><strong>SQLインジェクション</strong> — IPAの根本的解決 1-(i)-a は「<em>SQL文の組み立ては全てプレースホルダで実装する</em>」。文字列連結でSQLを組み立てた瞬間に負けです。</p>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 文字列連結</div>
+<pre><code># name に「' OR '1'='1」が来たら全件流出
+cur.execute(
+  "SELECT * FROM users WHERE name = '" + name + "'")</code></pre></div>
+    <div class="code-block good"><div class="cap">○ プレースホルダ(IPA 1-(i)-a)</div>
+<pre><code># 値は機械的にバインドされSQL構文になり得ない
+cur.execute(
+  "SELECT * FROM users WHERE name = %s", (name,))</code></pre></div>
+  </div>
+
+  <p><strong>XSS(クロスサイト・スクリプティング)</strong> — IPA 5-(i)「<em>ウェブページに出力する全ての要素にエスケープ処理を施す</em>」。保険的対策としてCookieへの<code>HttpOnly</code>属性付与(5-(ix))も挙げられています。</p>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 生のHTMLに埋め込む</div>
+<pre><code>// comment に &lt;script&gt; が来たら実行される
+el.innerHTML = `&lt;p&gt;${comment}&lt;/p&gt;`;</code></pre></div>
+    <div class="code-block good"><div class="cap">○ エスケープされる書き方(IPA 5-(i))</div>
+<pre><code>// textContent やフレームワークの標準バインド
+// (React の {comment} 等) は自動エスケープ
+el.textContent = comment;</code></pre></div>
+  </div>
+
+  <p><strong>CSRF</strong> — ログイン中の利用者に意図しないリクエストを送らせる攻撃。IPAの根本的解決は「POST + 秘密情報(トークン)の照合」(6-(i)-a)等。今はフレームワークのCSRF対策機能と Cookie の <code>SameSite</code> 属性を正しく使うのが実務の基本です。</p>
+
+  <h3>秘匿情報の露出チェックと権限の最小化</h3>
+  <ul class="points">
+    <li>エラーメッセージをそのまま画面に出さない(IPA 1-(iii))。スタックトレースやSQL文は攻撃者へのヒントになります。</li>
+    <li>ログ・APIレスポンスにパスワードやトークンが混ざっていないか(⑥のログ設計と直結)。</li>
+    <li><strong>最小権限の原則</strong>: アプリのDBユーザーに<code>DROP TABLE</code>権限は要りません。IPAも「不要なサービスやアカウントの停止・削除」をウェブサーバ対策(2.1)として挙げています。漏れたときの被害が権限の分だけ小さくなります。</li>
+  </ul>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>ツイートで挙げられた SQLi/XSS/CSRF は、IPA資料の11分類のうち「届出が多く、かつAI生成コードでも再発しやすい」ものに絞られています。良い絞り込みですが、私は<strong>「セッション管理の不備」(IPA 1.4)と「認可制御の欠落」(1.11)を初心者は特に追加で学ぶべき</strong>と考えます。理由: SQLi/XSSはフレームワークがデフォルトで守ってくれる時代になった一方、セッションと認可は「アプリ固有のロジック」なのでフレームワークは守ってくれず、AIも仕様を知らないため生成コードに穴が残りやすいからです。</p>
+    <p>実践: AIにコードを書かせたら「この入力の信頼境界はどこか」「このエンドポイントは誰が呼べるべきか」の2つを自分に問う。この2問だけで脆弱性の大半に気づけます。</p>
+  </div>
+</section>
+
+<!-- ================= ③ ================= -->
+<section class="chapter" id="ch3">
+  <div class="ch-label">CHAPTER 03</div>
+  <h2>③ パフォーマンス</h2>
+  <div class="why"><strong>なぜ重要か:</strong> 性能問題は「データが増えた本番」で初めて爆発します。開発環境の10件のデータでは何を書いても速い — だからレビュー時に目で検知する力が必要です。</div>
+
+  <h3>N+1・全件取得の検知</h3>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ N+1: ループ内でクエリ</div>
+<pre><code># 投稿100件なら 1+100=101回のSQL
+posts = Post.all
+posts.each do |post|
+  puts post.user.name  # 毎回 SELECT users
+end</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 事前ロードで2回に</div>
+<pre><code>posts = Post.includes(:user)  # JOIN/一括取得
+posts.each do |post|
+  puts post.user.name
+end</code></pre></div>
+  </div>
+  <p>「ループの中にクエリ(またはAPI呼び出し)がないか」を見るだけで検知できます。<code>SELECT *</code> での全件取得も同様に、<strong>件数が増えたらどうなる?</strong> と問う癖を。</p>
+
+  <h3>インデックス</h3>
+  <ul class="points">
+    <li>WHERE / JOIN / ORDER BY に使う列にインデックスがあるか。無ければ全行スキャン(テーブルフルスキャン)。</li>
+    <li>まず <code>EXPLAIN</code> で実行計画を見る習慣を。「遅い」と感じたら推測せず計測です。</li>
+  </ul>
+
+  <h3>キャッシュ戦略</h3>
+  <p>キャッシュは「速くなる」より先に「<strong>いつ消すか(無効化)</strong>」を考えます。古いデータを表示し続ける事故はキャッシュ起因が多い。TTL・更新時破棄・キー設計をセットで決めるのが戦略です。</p>
+
+  <h3>フロントエンド: バンドルと再レンダリング</h3>
+  <ul class="points">
+    <li>バンドルサイズ: 巨大ライブラリの安易なimportがないか。<code>import _ from "lodash"</code> より必要関数のみ。動的import(コード分割)で初期表示を軽く。</li>
+    <li>再レンダリング: Reactなら「stateの持ち場所が高すぎて全体が再描画されていないか」。React DevTools のハイライトで可視化できます。</li>
+  </ul>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>AIは「正しく動くコード」を出すのは得意ですが、<strong>計算量やデータ規模への感度は文脈を与えないと働きません</strong>。「このテーブルは100万行になる」と伝えていなければ、AIは平然とN+1を書きます。逆に言えば、規模感を伝えて「N+1はないか」とレビューさせれば優秀な相棒になります。性能の観点で人間に残る仕事は「本番のデータ規模と増加率を知っていること」そのものです。</p>
+    <p>実践: 自分の書いた(またはAIが書いた)一覧系エンドポイントに対し「データ1万件・同時アクセス100で何が起きるか」を想像し、EXPLAINと簡単な負荷計測で答え合わせしてみてください。</p>
+  </div>
+</section>
+
+<!-- ================= ④ ================= -->
+<section class="chapter" id="ch4">
+  <div class="ch-label">CHAPTER 04</div>
+  <h2>④ 設計・抽象化</h2>
+  <div class="why"><strong>なぜ重要か:</strong> コードは書く時間より読まれ・変更される時間の方が長い。設計の良し悪しは「仕様変更が来たとき」に初めて請求書として届きます。</div>
+
+  <h3>責務の分離</h3>
+  <p>1つのモジュール(関数・クラス)には1つの理由でしか変更が入らないようにする。「決済処理」の関数がメール送信もログ記録も画面表示もしていたら、どれかの変更で決済が壊れるリスクを毎回背負います。</p>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 全部入り</div>
+<pre><code>async function checkout(cart) {
+  // 在庫確認 + 決済 + メール + ポイント付与 +
+  // 画面用メッセージ組み立て が1関数に200行...
+}</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 責務ごとに分離</div>
+<pre><code>async function checkout(cart) {
+  await inventory.reserve(cart);
+  const payment = await payments.charge(cart);
+  await notifications.orderConfirmed(payment);
+  return payment; // 表示はプレゼン層の仕事
+}</code></pre></div>
+  </div>
+
+  <h3>変更容易性 — 「仕様変更で何箇所直す?」</h3>
+  <p>設計を測る最も実用的な質問です。「消費税率が変わったら?」「新しい支払い方法が増えたら?」— 直す箇所が1箇所なら良い設計、grepで20箇所出てくるなら重複した知識が散らばっています(DRY原則の本当の意味は「知識の重複排除」)。</p>
+
+  <h3>過剰抽象化を見抜く力</h3>
+  <ul class="points">
+    <li>使い道が1つしかないのに interface + factory + 設定ファイルが揃っている</li>
+    <li>コードを読むのにファイルを5個ジャンプしないと処理が追えない</li>
+    <li>「将来必要になるかも」だけが根拠の柔軟性(YAGNI違反)</li>
+  </ul>
+  <p>抽象化はコストです。<strong>重複が実際に2〜3回現れてから</strong>抽象化しても遅くありません。</p>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>正直に言うと、<strong>過剰抽象化はAI(私たち)がやりがちな失敗でもあります</strong>。「きれいな設計で」と頼まれるとAIはデザインパターンを盛りがちで、100行で済む処理が5ファイルになることがあります。逆に何も指示しないと1ファイルに全部書く。つまり抽象化の「適量」の判断はまだ人間の仕事です。判断基準は常に具体的な変更シナリオ — 「来月起こりそうな仕様変更で何箇所直すか」で測ってください。</p>
+    <p>実践: レビューで「この抽象化が守ってくれる将来の変更は何ですか?」と問えるようになったら、この項目は卒業です。答えが「特にない」なら、その抽象化は削るべきコストです。</p>
+  </div>
+</section>
+
+<!-- ================= ⑤ ================= -->
+<section class="chapter" id="ch5">
+  <div class="ch-label">CHAPTER 05</div>
+  <h2>⑤ 並行性・整合性</h2>
+  <div class="why"><strong>なぜ重要か:</strong> 「自分1人でテストしたら動いた」コードが、同時アクセスで壊れる。並行性バグはテストで再現しにくく、本番でだけ起きる最悪の種類のバグです。</div>
+
+  <h3>同時操作時の挙動(排他制御)</h3>
+  <p>典型例: 残高10,000円の口座から2つのリクエストが同時に8,000円引き出す。両方が「残高チェックOK」を先に通過すると、残高が-6,000円に。</p>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ チェックと更新が別々(race condition)</div>
+<pre><code>const acc = await getBalance(id);   // 両方10000と読む
+if (acc.balance >= amount) {        // 両方通過
+  await setBalance(id, acc.balance - amount);
+}</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 原子的に更新し結果で判定</div>
+<pre><code>const r = await db.query(
+  `UPDATE accounts SET balance = balance - $1
+   WHERE id = $2 AND balance >= $1`, [amount, id]);
+if (r.rowCount === 0) throw new Error("残高不足");</code></pre></div>
+  </div>
+  <p>他の道具: 行ロック(<code>SELECT ... FOR UPDATE</code>)、楽観ロック(versionカラム)、ユニーク制約。<strong>アプリのif文ではなくDBの仕組みで守る</strong>のが原則です。</p>
+
+  <h3>トランザクション境界</h3>
+  <p>「一緒に成功するか、一緒に失敗するか」の単位を決めるのが境界設計。注文作成と在庫減算は同一トランザクションに。一方、メール送信のような外部I/Oをトランザクション内に入れると、ロック保持時間が伸び、ロールバックできない副作用も混ざるので外に出します。</p>
+
+  <h3>冪等性(べきとうせい)</h3>
+  <p>同じ操作を2回実行しても結果が1回と同じになる性質。ネットワークは必ず失敗し、リトライは必ず起きるので、<strong>「二重に実行されたらどうなる?」</strong>は決済・注文系で必須の問いです。実装の定石は、クライアントが冪等キー(注文IDなど)を送り、サーバーがユニーク制約で二重処理を弾く形です。</p>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>8項目の中で、初心者とベテランの差が最も残酷に出るのがこの章だと分析します。①〜③は知識でカバーでき、コードにも痕跡が見えますが、並行性の問題は<strong>コードの見た目は完全に正しい</strong>のに壊れる。しかも AIに単発でコードを書かせると「1リクエストの世界」を前提にしがちで、race conditionのあるコードは自然に生まれます。</p>
+    <p>実践: 難しい理論(分散システム等)より先に、「チェックしてから更新(check-then-act)しているコードはすべて疑う」という1つのパターン認識を身につけてください。上の残高の例のように、check-then-act は並行性バグの典型形です。これを見つけたら「同時に2人来たら?」と問う — それだけでこの章の実力は大きく上がります。</p>
+  </div>
+</section>
+
+<!-- ================= ⑥ ================= -->
+<section class="chapter" id="ch6">
+  <div class="ch-label">CHAPTER 06</div>
+  <h2>⑥ 障害対応・可観測性</h2>
+  <div class="why"><strong>なぜ重要か:</strong> 障害は必ず起きます。差がつくのは「起きたときに何分で原因に辿り着けるか」— それは障害が起きる前のログ・メトリクス設計で決まっています。</div>
+
+  <h3>ログ設計</h3>
+  <table>
+    <tr><th>ERROR</th><td>対応が必要な失敗(決済失敗、外部API接続不能)。アラート対象。</td></tr>
+    <tr><th>WARN</th><td>今は動くが放置すると危険(リトライで回復、レート上限接近)。</td></tr>
+    <tr><th>INFO</th><td>正常系の重要イベント(注文完了、ログイン)。追跡の主役。</td></tr>
+    <tr><th>DEBUG</th><td>開発時の詳細。本番では通常オフ。</td></tr>
+  </table>
+  <div class="code-pair two">
+    <div class="code-block bad"><div class="cap">✗ 非構造化+秘匿情報混入</div>
+<pre><code>console.log("login failed " + email +
+  " pw=" + password);  // パスワードをログに!</code></pre></div>
+    <div class="code-block good"><div class="cap">○ 構造化(JSON+リクエストID)</div>
+<pre><code>logger.warn({
+  event: "login_failed",
+  requestId: req.id,     // 一連の処理を追う鍵
+  userId: user?.id,      // メールでなく内部ID
+  reason: "bad_password" // 値そのものは出さない
+});</code></pre></div>
+  </div>
+  <ul class="points">
+    <li><strong>構造化(JSON)+リクエストID</strong>: 1リクエストの流れを全サービス横断で検索できる=トレーサビリティ。</li>
+    <li><strong>秘匿情報を出さない</strong>: パスワード・トークン・個人情報はログに残さない(②と直結。ログ漏えいは本体のDB漏えいと同じ被害になります)。</li>
+    <li><strong>保存期間とコスト</strong>: ログは無料ではない。DEBUGを本番で全量保存すればコストは膨らみます。期間・サンプリングを決めるのも設計。</li>
+    <li><strong>監査ログとの区別</strong>: 「誰がいつ何をしたか」の証跡(監査ログ)は、デバッグ用ログと目的・保存期間・改ざん耐性の要件が別物。混ぜない。</li>
+  </ul>
+
+  <h3>切り分け手順</h3>
+  <p>「なんか動かない」を層で切る: ①自分だけか全員か → ②どの層か(フロント/API/DB/外部) → ③いつからか(直近のデプロイ・設定変更は?)。①のインフラ構成理解がここで効きます。</p>
+
+  <h3>リトライ・タイムアウト・フォールバック</h3>
+  <ul class="points">
+    <li><strong>タイムアウト必須</strong>: 外部呼び出しにタイムアウトが無いと、相手の障害に無限に巻き込まれます。</li>
+    <li><strong>リトライは指数バックオフ+回数上限</strong>。即時無限リトライは相手への攻撃です。そして<strong>リトライするなら冪等性(⑤)が前提</strong>。</li>
+    <li><strong>フォールバック</strong>: レコメンドAPIが死んだら人気商品を出す等、「劣化して動き続ける」設計。</li>
+  </ul>
+
+  <h3>メトリクスとアラート</h3>
+  <p>エラー率・レイテンシ・リクエスト数を常時計測し、「ユーザー影響がある閾値」でだけアラートを鳴らす。何でも鳴らすとオオカミ少年化して本物を見逃します。</p>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>ツイートで唯一、詳細に踏み込んで書かれているのがこの章です(ログだけで6論点)。これは筆者の「現場で一番困っているのはここだ」というシグナルだと読みます。障害対応の力はAIで最も代替しにくいものの1つです。なぜなら本番の障害はコンテキスト(構成・履歴・直近の変更)の中でしか解けず、そのコンテキストを持っているのは現場の人間だからです。</p>
+    <p>実践: 初心者が今日からできる最高の訓練は「障害対応の見学」です。先輩が対応していたら、画面越しに切り分けの順番をメモする。そして自分のコードを書くとき「これが落ちたとき、ログだけで原因が分かるか?」と自問する。requestIdを最初から入れておくだけで、未来の自分の障害対応が数時間短縮されます。</p>
+  </div>
+</section>
+
+<!-- ================= ⑦ ================= -->
+<section class="chapter" id="ch7">
+  <div class="ch-label">CHAPTER 07</div>
+  <h2>⑦ データの扱い</h2>
+  <div class="why"><strong>なぜ重要か:</strong> コードのバグはデプロイし直せば直りますが、<strong>壊したデータは戻りません</strong>。データ操作だけは「取り消せない」前提で臨む必要があります。</div>
+
+  <h3>マイグレーションの安全性</h3>
+  <ul class="points">
+    <li><strong>破壊的変更(列削除・リネーム)は段階を踏む</strong>: 旧アプリが動いている最中に列を消すと即障害。「新列追加 → 両方に書く → 読み先を切替 → 旧列削除」のように、常に前後のバージョンが共存できる形で進めます(⑧の後方互換性と同じ思想)。</li>
+    <li>大きいテーブルへのインデックス追加やNOT NULL付与はロックで止まることがある。件数と実行時間を見積もってから。</li>
+    <li>ロールバック手順(down migration)を書いてから実行する。</li>
+  </ul>
+  <div class="code-pair">
+    <div class="code-block plain"><div class="cap">安全なリネームの段階例(expand → migrate → contract)</div>
+<pre><code>-- 1. 新列を追加(旧列は残す)         : 旧コードも新コードも動く
+ALTER TABLE users ADD COLUMN full_name TEXT;
+-- 2. アプリは両方に書き、バックフィルで旧データをコピー
+UPDATE users SET full_name = name WHERE full_name IS NULL;
+-- 3. 読み取りを full_name に切替えてリリース、安定を確認
+-- 4. 最後に旧列を削除(数日〜数週間後)
+ALTER TABLE users DROP COLUMN name;</code></pre></div>
+  </div>
+
+  <h3>ライフサイクル(保存・削除・バックアップ)</h3>
+  <ul class="points">
+    <li><strong>保存</strong>: そのデータは何のために・いつまで必要か。個人情報は「持たない」のが最強のセキュリティ(②と接続)。</li>
+    <li><strong>削除</strong>: 論理削除か物理削除か。退会ユーザーのデータをいつ・どこまで消すかは法務要件でもあります。</li>
+    <li><strong>バックアップ</strong>: 取っているかではなく<strong>戻せるか</strong>。リストア訓練をしていないバックアップは無いのと同じです。</li>
+  </ul>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>8項目の中で最も「事故ったときの取り返しがつかない」のがこの章です。私はAIとしてマイグレーションSQLを書くことができますが、<strong>「本番でそれを流す判断」の重みはコード生成とはまったく別の技術</strong>です。実行前に(1)対象件数をSELECT COUNTで確認、(2)WHERE句付きUPDATEをまずSELECTで確認、(3)戻し方を先に書く — この3点セットを儀式にしてください。</p>
+    <p>実践: 「UPDATEやDELETEを打つ前にトランザクションを開き、影響行数を見てからCOMMITする」癖は今日からつけられます。<code>BEGIN; UPDATE ...; -- 行数確認 → COMMIT or ROLLBACK</code>。地味ですが、これでキャリアが救われた人は無数にいます。</p>
+  </div>
+</section>
+
+<!-- ================= ⑧ ================= -->
+<section class="chapter" id="ch8">
+  <div class="ch-label">CHAPTER 08</div>
+  <h2>⑧ 依存関係とリリース</h2>
+  <div class="why"><strong>なぜ重要か:</strong> 現代のアプリは自分のコードより依存ライブラリの方が多い。そして障害の多くはリリースの瞬間に起きます。「入れる技術」と「出す技術」の両方が必要です。</div>
+
+  <h3>ライブラリ選定と脆弱性管理</h3>
+  <ul class="points">
+    <li>選定の観点: メンテは活発か(最終更新・issue対応)、依存の数、ライセンス、コミュニティ規模。「スター数」より「1年後も保守されているか」。</li>
+    <li>脆弱性管理: <code>npm audit</code> / <code>pip-audit</code> / DependabotなどをCIに組み込み、継続的に検知する。IPAもウェブサーバ対策(2.1)の第一に「<em>OSやソフトウェアの脆弱性情報を継続的に入手し、対処を行う</em>」を挙げています — 一度入れたら終わり、ではありません。</li>
+    <li>ロックファイル(<code>package-lock.json</code>等)をコミットし、全環境で同じバージョンを保証する(①の環境差分と接続)。</li>
+  </ul>
+
+  <h3>デプロイ戦略</h3>
+  <ul class="points">
+    <li><strong>ロールバック</strong>: 「戻せないリリース」をしない。戻す手順が10分以内に実行できて初めてデプロイ戦略と呼べます。</li>
+    <li><strong>feature flag</strong>: デプロイ(コードを置く)とリリース(機能を有効化)を分離。問題があればフラグをオフにするだけで、デプロイなしで即時撤退できます。段階的公開(社内→1%→100%)も可能に。</li>
+    <li>カナリアリリース・ブルーグリーンなど「一部にだけ出して様子を見る」手法は、⑥のメトリクスがあって初めて機能します。</li>
+  </ul>
+
+  <h3>後方互換性</h3>
+  <p>APIから使われているフィールドを消したり型を変えたりすれば、古いクライアント(モバイルアプリは特に更新されない!)が壊れます。原則: <strong>追加は安全、削除・変更は危険</strong>。消すときは非推奨化 → 利用状況の計測 → 削除の順で。⑦のマイグレーション手順と同じ「共存期間を作る」思想です。</p>
+
+  <div class="advice">
+    <div class="t">💡 Claudeの分析アドバイス</div>
+    <p>この章は8項目の総まとめとして機能しています。よく見ると、①環境差分 → ⑥メトリクス → ⑦マイグレーション → ⑧リリースは全部つながった1つのストーリー(「変更を安全に本番へ届ける」)です。ツイート全体を貫く本質は<strong>「コードが正しいか」ではなく「変更が安全か」を問う力</strong>だと私は分析します。AIがコードを書く割合が増えるほど、変更の量は増え、この「安全に出し入れする技術」の価値は上がり続けます。</p>
+    <p>実践: 次のリリースで「これが失敗したらどう戻すか」を口に出して言ってからデプロイする。言えなければ、それはまだリリース準備が終わっていません。</p>
+  </div>
+</section>
+
+<!-- ================= IPA ================= -->
+<section class="chapter" id="ipa-ref">
+  <div class="ch-label">APPENDIX</div>
+  <h2>📘 IPA「安全なウェブサイトの作り方」の歩き方</h2>
+  <p>本教材の②はIPA(独立行政法人情報処理推進機構)「安全なウェブサイトの作り方 改訂第7版」(2021年3月)に基づいています。無料で読める日本語のセキュリティ教科書として第一級の資料です。初心者向けの読む順序を提案します。</p>
+  <table>
+    <tr><th>優先</th><th>章</th><th>理由</th></tr>
+    <tr><td>1</td><td>1.1 SQLインジェクション / 1.5 XSS / 1.6 CSRF</td><td>ツイートで名指しされた3大脆弱性。原理と「根本的解決」をまず理解。</td></tr>
+    <tr><td>2</td><td>1.4 セッション管理の不備 / 1.11 アクセス制御や認可制御の欠落</td><td>フレームワークが守ってくれない「アプリ固有ロジック」の穴。認証・認可の理解が深まる。</td></tr>
+    <tr><td>3</td><td>2章(安全性向上の取り組み)</td><td>ウェブサーバ・パスワード・WAF等の運用対策。①⑧の内容と重なる。</td></tr>
+    <tr><td>4</td><td>残りの1章(OSコマンドインジェクション等)</td><td>担当システムで該当機能(ファイル操作・メール送信等)を触るときに都度参照。</td></tr>
+  </table>
+  <p>読み方のコツ: 各節は「発生しうる脅威 → 注意が必要なサイト → 根本的解決 → 保険的対策」の同じ構造です。<strong>まず「根本的解決」だけ拾い読み</strong>すれば、短時間で実装の指針が揃います。原本: <code>https://www.ipa.go.jp/security/vuln/websecurity.html</code></p>
+</section>
+
+<!-- ================= チェックリスト ================= -->
+<section class="checklist" id="check">
+  <div class="ch-label">SELF CHECK</div>
+  <h2>コードレビュー前セルフチェックリスト</h2>
+  <p>自分の(またはAIの)コードを提出する前に。チェックはこのページ内でのみ保持されます。</p>
+  <label><input type="checkbox">① 秘匿情報がコード・ログ・レスポンスに含まれていない(.env/Secrets管理)</label>
+  <label><input type="checkbox">② このエンドポイントを「誰が」呼べるべきか答えられる(認証+認可)</label>
+  <label><input type="checkbox">② ユーザー入力はプレースホルダ/エスケープを通っている(SQLi/XSS)</label>
+  <label><input type="checkbox">③ ループ内にクエリ・API呼び出しがない(N+1)。データ1万件でも動く</label>
+  <label><input type="checkbox">④ 来月ありそうな仕様変更で直す箇所は少ないか。不要な抽象化はないか</label>
+  <label><input type="checkbox">⑤ 同時に2人が実行したらどうなるか説明できる(check-then-actがない)</label>
+  <label><input type="checkbox">⑤ リトライされて二重実行されても安全(冪等性)</label>
+  <label><input type="checkbox">⑥ 障害時にログだけで原因が追える(構造化+requestId、秘匿情報なし)</label>
+  <label><input type="checkbox">⑥ 外部呼び出しにタイムアウトとリトライ上限がある</label>
+  <label><input type="checkbox">⑦ マイグレーションは戻せる。破壊的変更は段階を踏んでいる</label>
+  <label><input type="checkbox">⑧ このリリースが失敗したときの戻し方を口で言える</label>
+  <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 先頭に戻る</a>
+</section>
+
+</main>
+
+<footer>
+  初心者エンジニア向け教材 —「コード以外の技術力」/ セキュリティ章はIPA「安全なウェブサイトの作り方 改訂第7版」(2021年3月)を参照・引用しています。
+</footer>
+</body>
+</html>

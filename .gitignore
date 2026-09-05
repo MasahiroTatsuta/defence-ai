@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# --- ローカル仮想環境 ---
+.venv/
+
+# --- 秘匿情報 ---
+.env
+
+# --- 学習済みモデル・チェックポイント ---
+checkpoints/
+*.pt
+*.pth
+*.h5
+*.ckpt
+*.onnx
+
+# --- 大きなシミュレーション出力・ログ ---
+results/
+*.mp4
+*.avi
+
+# --- SIGNATE配布データ(zip本体・展開したwhl等の大容量バイナリ) ---
+# simulator_dist.zip / sample_submit.zip はサイズが大きく(100MB超)、GitHubの
+# 単一ファイル上限にも抵触するため追跡しない。dist/以下のwhlも同様。
+# 再取得方法は docs/decision_log.md および CLAUDE.md 参照。
+zip_data/
+dist/
+
+# --- OS ---
+.DS_Store
+
+# --- エディタ ---
+.vscode/
+.idea/
