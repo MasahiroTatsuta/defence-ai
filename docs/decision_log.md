@@ -115,3 +115,32 @@ Dockerコンテナで行う。ローカルの素のvenvには ASRCAISim1 自体�
 
 **教訓**: 今後このプロジェクトに関するファイルは `~/Desktop` や `~/Documents`
 （iCloud同期対象）には置かない。
+
+---
+
+## 2026-09-05: 開発プロトコル（Phase 0〜7）を採用
+
+**決定事項**: `docs/implementation_protocol.md` にまとめたPhase 0〜7の開発プロトコルを採用する。
+土台はゼロから自作せず、`simulator/sample/`に同梱されている公式HandyRLサンプル一式
+（Agent/Reward/SetTransformer実装/学習ループ/模倣学習/MatchMaker/評価ハーネス）を使う。
+
+**背景・調査内容**:
+- `docs/第5回...攻略戦略.pdf`（deepresearch）が「サンプル同梱のHandyRL改造版を土台にする」ことを
+  過去大会(第3回・第4回)の上位解法から導いていた。
+- 実際に `simulator/sample/` の中身（`R8ContestTorchNNSampleForHandyRL.py`,
+  `SetTransformer.py`, `main.py`+`handyrl/`, `ExpertBI`設定, `R8ContestTwoTeamCombatMatchMaker`,
+  `evaluator.py`）を確認し、deepresearchの想定通りの部品が実在することを検証した。
+  `R8_contest_learning_config_S.json` には密報酬3種＋勝敗報酬を合成する構成が既にサンプルとして
+  含まれている。
+
+**選んだ理由**:
+- 過去3回分の大会で上位者が全員「サンプル改造」路線であり、自作は非効率と判明している。
+- 手持ちの部品を検証した上で採用することで、存在しない機能を前提にした計画倒れを避けられる。
+
+**Phase構成**（詳細は `docs/implementation_protocol.md`）:
+0(完了)環境疎通確認 → 0.5ベースライン投稿 → 1模倣学習 → 2密報酬RL → 3疎報酬ファインチューン →
+4自己対戦・リーグ化 → 5センサ融合強化 → 6ハイパラ探索 → 7提出2体選定・レポート執筆。
+
+**Claude Codeモデルの使い分け**: デフォルトSonnet 5、カリキュラム設計(Phase4)・アーキ設計(Phase5)・
+創意工夫レポート執筆(Phase7)など設計判断の比重が高い場面のみOpus 5に切り替える方針とした
+（コストと設計品質のバランス）。
