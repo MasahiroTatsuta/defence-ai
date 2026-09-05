@@ -68,10 +68,21 @@ docker run --rm -v "$(pwd):/workspace" -w /workspace defence-ai-cpu:latest \
 **Dockerビルド時の注意（8GB RAM機特有）**: ホストのメモリ逼迫（他アプリ・複数のClaude Codeセッション等）
 でビルド中に `rpc error: ... EOF` が発生することがある。その場合は他の重いアプリを閉じてから再実行する。
 
+**⚠️ `ray`を使う処理（HandyRLサンプルの学習ループ`main.py --train`等）はローカルで一切試みない**:
+Docker VM用に4GB確保済みのこの8GB RAM機では、他アプリを全て閉じても空きメモリが確保できず、
+`ray.init()`がタイムアウトすることを2026-09-05に実証済み（詳細は`docs/decision_log.md`）。
+境界線は「ASRCAISim1を動かせるか」ではなく「rayを起動できるか」にある。ray関連のスモーク
+テストも含め、必ずKaggle Notebooksで行うこと。
+
 ### クラウド: 本番の強化学習はここで行う
 
-- **Kaggle Notebooks（主）**: 週30時間の無料GPUクォータを本番の学習に充てる
+- **Kaggle Notebooks（主）**: 週30時間の無料GPUクォータを本番の学習に充てる。ray/HandyRLを
+  使う処理は全てここで実行する（ローカルでは試みない、上記参照）
 - **Google Colab（従）**: Kaggleのクォータを使い切った場合や補助的な実験に使用
+- **コード同期**: GitHubプライベートリポジトリ `git@github.com:MasahiroTatsuta/defence-ai.git`
+  経由。Kaggle Notebook側は`git clone`でコードを取得する運用とする
+  （`zip_data/`等の大容量配布データは`.gitignore`対象のため含まれない。Kaggle側で別途
+  `simulator_dist.zip`を配置し直す必要がある）
 
 ## 3. 評価環境の仕様（絶対厳守）
 

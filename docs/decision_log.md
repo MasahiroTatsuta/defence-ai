@@ -144,3 +144,46 @@ Dockerコンテナで行う。ローカルの素のvenvには ASRCAISim1 自体�
 **Claude Codeモデルの使い分け**: デフォルトSonnet 5、カリキュラム設計(Phase4)・アーキ設計(Phase5)・
 創意工夫レポート執筆(Phase7)など設計判断の比重が高い場面のみOpus 5に切り替える方針とした
 （コストと設計品質のバランス）。
+
+---
+
+## 2026-09-05: HandyRL(ray)の実行はローカルで一切試みず、全てKaggleで行う方針に転換
+
+**決定事項**: `simulator/sample/scripts/R8Contest/HandyRLSample/main.py`（ray分散処理を使う
+HandyRL学習ループ）は、軽量な「スモークテスト」であってもローカルDockerでは実行しない。
+Phase1以降の学習系タスクは全てKaggle Notebooksで行う。ローカルは`validate.py`等、rayを
+使わない範囲の実装・動作確認に限定する。
+
+**背景・調査内容**:
+- Phase1準備として、`policy_to_imitate: ["Expert"]`等パラメータを極小化したスモークテスト用yaml
+  (`R8_contest_open_sample_S_smoketest.yaml`)を作成し、ローカルDockerで`main.py --train`を
+  試みた。
+- 1回目: `ray._private.ray_constants.NODE_DEFAULT_IP`が存在せずcrash。原因は`rayUtility`の
+  依存指定が`ray>=2.7.0`と下限のみでバージョン上限を固定しておらず、pipが最新版(2.58.0、
+  非公開定数削除済み)を入れていたため。→ try/exceptでハードコード代替してパッチ。
+- 2回目: `ray.init()`がタイムアウト。ログを追うと、`Dockerfile.cpu`がrayの要求に反して
+  `protobuf==3.20.3`へダウングレードしている影響でrayのdashboardモジュールがクラッシュし、
+  それに引きずられてray本体の起動が失敗していた。→ `include_dashboard=False`でパッチ。
+- 3回目（パッチ適用後）: 試みる前にホストの空きメモリを確認すると、**ユーザーが他の
+  アプリを全て閉じた状態でも空きメモリが24MB**という状況だった。内訳を調べると、
+  Docker Desktop用VMに4GB(3.8GiB)を確保済み、macOS自体のwired memoryが常時2.2〜2.3GB、
+  という構造的な逼迫であり、個別プロセスを閉じても解消しないことが判明した。
+
+**選んだ理由**:
+- このMac(8GB RAM)は、Docker VM(4GB)を除くと実質4GB程度しか使えず、そこにray本体の
+  常駐プロセス群(GCS・raylet・object store等)を追加で起動する余地がないと判断した。
+- これは当初のdeepresearch戦略が既に指摘していた「学習本番はMacでは非現実的」という
+  前提と整合する。境界線は「ASRCAISim1を動かせるか」ではなく「rayを起動できるか」に
+  あることが今回の実験で具体的に判明した。
+- 見つけた2つのバグ修正(NODE_DEFAULT_IPパッチ、include_dashboard=False)はray自体の
+  問題であり、Kaggle側でも`pip install`で最新rayが入れば再発しうるため、そのまま
+  Kaggleでも活用できる。
+
+**対応内容**:
+- ローカル↔Kaggleのコード同期のため、GitHubにプライベートリポジトリ
+  (`git@github.com:MasahiroTatsuta/defence-ai.git`)を作成しpush。Kaggle Notebook側は
+  ここから`git clone`してコードを取得する運用とする。
+- `gh` CLIの導入は試みたが、Homebrewがこの機種(Intel Mac)向けのビルド済みバイナリを
+  提供しておらず依存の`go`をソースからビルドする重い処理になったため中止。既存のSSH鍵が
+  GitHubに登録済みだったため、リポジトリ作成はユーザーがGitHub Web UIで行い、pushは
+  SSH経由で実施した。
