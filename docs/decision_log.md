@@ -287,3 +287,30 @@ epoch 0→1と正常に進み、2回のモデル更新後(`updated model(669)`�
 残課題（低優先度）: シャットダウン時の`OwnerDiedError`/`Writer is closed`を解消したい
 場合は、ワーカーのシャットダウン順序を調整する必要があるが、学習の正常完了を妨げないため
 現時点では対応しない。
+
+---
+
+## 2026-09-07: Phase2（密報酬RL初回本番学習）の設計
+
+**決定事項**:
+1. **報酬構成**: 密報酬3種（`MyReward01-1`, `MyRewardSample01`, `MyReward02`）のみを使用し、
+   疎報酬（`MyWinLoseReward`、勝敗+2/-2/引分0相当）は除外する。deepresearch戦略が推奨する
+   「密→疎の2段階学習」（Phase3で疎報酬のみに切り替えてfine-tune）に従う。
+   新設定ファイル: `R8_contest_learning_config_S_phase2_dense.json`。
+2. **模倣学習**: `policy_to_imitate: ["Expert"]`はPhase2でも維持する（ユーザー判断）。
+   vendorサンプルの元々の仕組み上、Expertとの対戦は対戦相手プールに混ざる一種の対戦相手として
+   自然に扱われるため、密報酬RLと並存させても学習を歪めるリスクは低いと判断。
+3. **終了条件**: `epochs: -1`（無制限）+ `time_limit: 28800`（8時間）に変更。
+   train.pyに元々`time_limit`（秒）超過で自動終了する機能があることを確認して活用。
+   Kaggleの9時間セッション上限に対し1時間の安全マージンを確保。
+4. **その他パラメータ**: `minimum_episodes`/`update_episodes`を5→20（診断用の極小値から、
+   勾配が安定する程度に増量）、`maximum_episodes`(replay buffer)・`capacity`
+   (PrioritizedReplayBuffer)をサンプル既定値(3000, 2000000)に戻す（診断用に絞る必要が
+   なくなったため）。`batch_size:16`はtxfjw氏の実績値をそのまま維持。
+
+**記録先**: `experiments/2026-09-07_phase2-dense-reward/`（config.yamlのコピー・result.md）。
+
+**運用上の注記**: ローカルの`defence-ai-cpu` Dockerイメージ(8.93GB)は、学習が全面的にKaggle
+に移った現状では使用頻度が低く、ディスク空き容量が4.2GBまで逼迫していたため削除した
+（あわせて`docker system prune`でビルドキャッシュ8.9GBも削除、空き容量9.3GBまで回復）。
+提出前の最終サニティチェック時に再ビルドする。
