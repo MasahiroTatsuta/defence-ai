@@ -276,3 +276,14 @@ CPU要求超過の修正がハングを解消したことを確認。
 参照しようとした際のray側の競合エラーで、学習自体の成否には影響しない。
 次は`policy_to_imitate: ["Expert"]`を再度有効化し、模倣学習込みで同様に完走するか
 確認する（Phase1の本来の目的）。
+
+**追加結果（2026-09-06、`policy_to_imitate: ["Expert"]`再有効化後）: 成功。**
+epoch 0→1と正常に進み、2回のモデル更新後(`updated model(669)`→`updated model(993)`)に
+`Learner finished server`で正常終了。終了直前に`OwnerDiedError`（前回と同種）と
+`OSError: Writer is closed`（既に閉じたtensorboard writerへの書き込み試行）が出たが、
+いずれも学習完了後のシャットダウン時競合エラーで学習の成否には影響しない。
+
+**Phase1（模倣学習によるHandyRL学習パイプラインの疎通確認）はこれで完了とする。**
+残課題（低優先度）: シャットダウン時の`OwnerDiedError`/`Writer is closed`を解消したい
+場合は、ワーカーのシャットダウン順序を調整する必要があるが、学習の正常完了を妨げないため
+現時点では対応しない。
