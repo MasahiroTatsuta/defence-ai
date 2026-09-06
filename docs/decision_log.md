@@ -266,3 +266,13 @@ Kaggle Notebook上で`main.py`（HandyRL学習ループ）を動かす過程で�
 **次のアクション**: この修正を適用した状態で、模倣学習オフのままKaggleで再実行し、
 model_epochが進むか確認する。進めば模倣学習(`policy_to_imitate: ["Expert"]`)を
 再度有効化して同様に確認する。
+
+**結果（2026-09-06、Kaggle GPU T4、num_parallel=4/num_batchers=2で実行）: 成功。**
+epoch 0→1と正常に進み、`epochs:2`の設定通り2回のモデル更新後にワーカーが正常終了
+（`Learner finished server`）。所要時間は約35分(elapsedTime 2107.0 sec)。
+CPU要求超過の修正がハングを解消したことを確認。
+終了直前に`ray.exceptions.OwnerDiedError`（PrioritizedReplayBuffer.add_episodes）が
+出たが、これは学習完了後のシャットダウン時に既に終了したワーカーの保有データを
+参照しようとした際のray側の競合エラーで、学習自体の成否には影響しない。
+次は`policy_to_imitate: ["Expert"]`を再度有効化し、模倣学習込みで同様に完走するか
+確認する（Phase1の本来の目的）。
