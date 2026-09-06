@@ -187,3 +187,37 @@ Phase1以降の学習系タスクは全てKaggle Notebooksで行う。ローカ�
   提供しておらず依存の`go`をソースからビルドする重い処理になったため中止。既存のSSH鍵が
   GitHubに登録済みだったため、リポジトリ作成はユーザーがGitHub Web UIで行い、pushは
   SSH経由で実施した。
+
+---
+
+## 2026-09-05〜06: Kaggle上でのPhase1模倣学習スモークテスト、複数の環境差異を修正（進行中）
+
+Kaggle Notebook上で`main.py`（HandyRL学習ループ）を動かす過程で、ローカルでは踏まなかった
+複数の問題が判明し、都度`main.py`等にパッチを当てた。
+
+1. **Python 3.12 vs 3.10**: Kaggleのデフォルト実行環境はPython 3.12だが、`asrcaisim1`
+   wheelの`libCore.so`はPython 3.10専用ビルド。→ システムに元からあった`/usr/bin/python3.10`を
+   使い、`virtualenv`（`venv`標準モジュールは`python3.10-venv`のapt取得が404で失敗したため
+   使わず、ensurepip非依存の`virtualenv`パッケージを利用）でPython3.10環境を作成。
+2. **tensorboard未インストール**: `handyrl/train.py`が`torch.utils.tensorboard`を使うため追加。
+3. **PYTHONPATHがrayワーカープロセスに伝わらない**: `r8_contest_sample`はpipインストールされた
+   パッケージではなくPYTHONPATH経由のローカルプラグインのため、rayが生成するLearner/Worker等の
+   別プロセス（既に起動済みのPythonインタプリタを使い回す）には`runtime_env`経由の環境変数だけでは
+   反映されない（sys.pathはインタプリタ起動時に一度だけ構築されるため）。→ `main.py`の
+   `additionalInitializer`フック内で直接`sys.path`を書き換えるよう修正。
+4. **configがC++版クラス名を指定**: `R8_contest_agent_ruler_reward_models.json`が
+   `r8_contest_sample.R8ContestAgentSample01`等（C++版、ビルドしていない）を指定しており、
+   「not registered as a class name in the Factory」エラーの真因だった。→ Python版
+   （`R8ContestPyAgentSample01`等）に置き換え。
+
+上記4点を修正後、学習ループ自体は起動し、複数エピソードが完走、Learnerも学習を開始した
+（`Learner started training`）ことを確認。しかし**模倣学習(`policy_to_imitate: ["Expert"]`)を
+有効にした状態で2時間経っても`epoch 0`から進まない**現象が発生。ログを見る限りExpertとの
+対戦が一度も発生していなかったため、模倣学習のバッチ生成がExpertの経験データ待ちで
+ハングしている可能性を疑い、切り分けのため`policy_to_imitate: []`（模倣学習オフ）で
+`R8_contest_open_sample_S_kaggle.yaml`（GPU+並列4）を実行して原因を特定中。
+
+**教訓**: `simulator_dist.zip`に同梱されたサンプル一式は、ドキュメントに書かれている
+設定例（学習config等）をそのまま使うと、C++版とPython版の混在やバージョン非互換など、
+提供時点から動作しない箇所が複数ある。鵜呑みにせず、エラーメッセージを都度一次情報として
+突き合わせる必要がある。

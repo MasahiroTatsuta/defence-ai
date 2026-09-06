@@ -340,7 +340,10 @@ train_args:
         value_target: TD # 'VTRACE' 'TD' 'MC'
         seed: 0
         policy_to_train: Learner
-        policy_to_imitate: ["Expert"] # [kaggle] Phase1: 模倣学習(ExpertBI)を有効化したまま
+        policy_to_imitate: [] # ["Expert"] # [kaggle-diag] 2026-09-06: smoketest(num_parallel=1)で
+        # 2時間経っても進まない現象が発生。Expertとの対戦が一度も発生していなかったため、模倣学習の
+        # バッチ生成がExpert経験データ待ちでハングしている疑いがある。切り分けのため一旦無効化。
+        # 経緯は docs/decision_log.md 参照。
         imitation_beta: 0.6
         imitation_kl_threshold: 1.0
         imitation_loss_scale: 1.0
