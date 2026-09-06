@@ -244,7 +244,8 @@ class Batcher:
         self.queue = Queue(maxsize=queue_capacity,actor_options=self.actor_options)
 
     def run(self):
-        self.workers =  [BatcherWorker.options(num_cpus=1,**self.actor_options).remote(self.args,i,self.queue,self.replay_buffer) for i in range(self.args['num_batchers'])]
+        # [local patch, 2026-09-05] num_cpus=1→0.25: CPU要求超過対策。経緯はdocs/decision_log.md参照。
+        self.workers =  [BatcherWorker.options(num_cpus=0.25,**self.actor_options).remote(self.args,i,self.queue,self.replay_buffer) for i in range(self.args['num_batchers'])]
         for worker in self.workers:
             worker.run.remote()
 

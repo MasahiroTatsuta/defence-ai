@@ -368,7 +368,9 @@ train_args:
             eta: 0.9
             eps: 1.0e-8
         worker_options:
-            num_cpus: 1.0
+            num_cpus: 0.25 # [smoketest] 1.0→0.25: CPU要求超過対策(train.py/batcher.pyのnum_cpus
+            # パッチと合わせて実施。ローカルDockerは2CPU上限のため特に小さめに)。
+            # 経緯はdocs/decision_log.md参照。
 
 match_maker_args:
     match_maker_class: R8ContestTwoTeamCombatMatchMaker

@@ -221,3 +221,48 @@ Kaggle Notebook上で`main.py`（HandyRL学習ループ）を動かす過程で�
 設定例（学習config等）をそのまま使うと、C++版とPython版の混在やバージョン非互換など、
 提供時点から動作しない箇所が複数ある。鵜呑みにせず、エラーメッセージを都度一次情報として
 突き合わせる必要がある。
+
+---
+
+## 2026-09-06: 「epoch 0から進まない」の真因を特定・修正 — CPU要求の合計が実コア数を超過
+
+**決定事項**: `handyrl/train.py`・`handyrl/batcher.py`にハードコードされていた
+`num_cpus=1`（ReplayBuffer, MatchMaker, Learner, BatcherWorker×num_batchers個）を
+それぞれ0.25〜0.5の分数CPUに引き下げ、あわせてyaml側の`worker_options.num_cpus`も
+1.0→0.25(ローカル)/0.5(Kaggle)に引き下げた。
+
+**背景・調査内容**:
+- 模倣学習を無効化した状態でも、17エピソード完走・Learner学習開始後もmodel_epochが
+  0から進まない現象が継続。`ray.get([...isRunning...])`という通常のポーリング処理中に
+  KeyboardInterruptで正しく止められたことで、「本当にハングしているのではなく、
+  正常なポーリングループ中」であることが判明し、model_epoch不増加の原因は別プロセス
+  （Learner/Trainerスレッド内部）にあると特定。
+- `handyrl/train.py`のTrainer.train()は`self.batcher.batch()`(=`Batcher.batch()`=
+  `self.queue.get()`)が最初の1件を返すまでブロックし続ける実装。`Batcher.batch()`の
+  データは`BatcherWorker`アクター群が`replay_buffer.select_episode`から生成して
+  queueに詰める。
+- コードを直接確認したところ、`ReplayBuffer`(num_cpus=1)・`MatchMaker`(num_cpus=1)・
+  `Learner`(num_cpus=1)・`BatcherWorker`×`num_batchers`(各num_cpus=1、ハードコード)が
+  全てray上でCPUを1個ずつ占有要求する実装だった。
+  - smoketest設定(num_parallel=1, num_batchers=1)でも合計5CPU要求 vs
+    ローカルDocker=2CPU上限、Kaggle=4CPU(`nproc`で確認)。
+  - kaggle.yaml設定(num_parallel=4, num_batchers=2)では合計9CPU要求 vs Kaggle=4CPU。
+  - rayはアクターが要求するCPUを確保できない場合、**エラーを出さず該当アクターを
+    無期限にpending状態にする**ため、見かけ上「進んでいるのに一部だけ進まない」
+    ハングとして観測されていた。
+
+**選んだ理由**:
+- これらのアクター(ReplayBuffer/MatchMaker/BatcherWorker)はI/O待ちが主でCPU計算量は
+  小さいため、フルCPU1個を占有する必要はなく、分数CPU化が妥当。Learnerも主にGPU
+  (num_gpus)を使うため0.5で十分と判断。
+- yaml側の`worker_options.num_cpus`も同様に引き下げ、Worker数を増やしても
+  合計CPU要求が実コア数を超えないようにした。
+
+**却下した選択肢**:
+- **num_parallel/num_batchersを1に固定し続ける**: それでも固定コスト(ReplayBuffer+
+  MatchMaker+Learner=3CPU程度)だけで実コア数に迫り、並列化のメリットを全く
+  活かせないため見送り。
+
+**次のアクション**: この修正を適用した状態で、模倣学習オフのままKaggleで再実行し、
+model_epochが進むか確認する。進めば模倣学習(`policy_to_imitate: ["Expert"]`)を
+再度有効化して同様に確認する。
