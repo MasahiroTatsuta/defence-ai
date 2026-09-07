@@ -43,8 +43,14 @@ episode115以降、Initial相手にBlue(Learner)勝利が明確に増加（PayOf
 - エントロピー(ent): 8.25(epoch0) → 7.64(epoch11)と単調減少（方策が確信を持ち始めている）
 
 ### チェックポイント
-`results/Open/Single_phase2/policies/checkpoints/Learner-latest.pth`（最終重み）
+Kaggle側: `results/Open/Single_phase2/policies/checkpoints/Learner-latest.pth`（最終重み、epoch11）
 `Learner-5.pth`, `Learner-10.pth`など`checkpoint_interval:5`ごとの番号付き中間チェックポイントも保存。
+
+ローカル: `checkpoints/2026-09-07_phase2-dense-reward/`に`Learner-latest.pth`,
+`Learner-5.pth`, `Learner-10.pth`をダウンロード・保存済み（2026-09-07）。
+KaggleのOutputタブからのダウンロード時、拡張子が`.zip`表示になっていたが、
+中身はPyTorchの標準ZIPコンテナ形式そのもの（`.format_version`, `data.pkl`等を含む）
+であり、`.pth`への拡張子変更のみで復元可能。`unzip -t`でアーカイブ破損がないことを確認済み。
 
 ## 次に試すこと・気づいたこと
 
