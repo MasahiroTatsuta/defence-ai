@@ -402,3 +402,67 @@ Kaggleの週30時間GPUクォータを今このタイミングで Phase3 に投�
 
 **次のアクション**: 中級セミナー（2026年10月予定、昨年上位入賞者のアプローチ／レポートで
 高得点を取るポイント／強化学習サンプルコード紹介）にも参加する。
+
+---
+
+## 2026-09-09: Kaggle成果物の回収と、Phase2学習環境がバージョン規定から逸脱していた件
+
+Phase1/2 の Kaggle Notebook (`masahirotatsuta/defence-ai`, version 2) の成果物をローカルへ
+回収した。あわせて `kaggle_nb/` にクラウド実行用のスクリプトを整備した。
+
+**回収したもの**（`experiments/2026-09-07_phase2-dense-reward/` 配下）:
+- `matches.csv` … 290エピソード分の全対戦記録。`Rating[Learner]`/`Rating[Initial]` を含み、
+  1500→1657 の推移の一次資料。レポート用の図はここから作れる
+- `tensorboard/events.out.tfevents.*` … 学習曲線の原本（2ファイル）
+- `matchmaker/Learner-{5,10}.dat` … MatchMaker の状態スナップショット
+- `kaggle_stdout.log` … 実行時の標準出力全文（316KB）
+- `installed_packages.txt` … 実際に入ったパッケージ一覧（pip freeze 相当）
+- `kaggle_nb/notebooks/defence-ai.ipynb` … Notebook 本体（4セル）と `kernel-metadata.json`
+
+`.pth` 3ファイルはローカルの `checkpoints/` と md5 一致を確認済みのため再取得しない。
+
+### 判明した問題: Phase2の学習環境が評価環境の指定バージョンとズレていた
+
+`installed_packages.txt` により、Phase2 の学習が以下の環境で行われていたことが判明した。
+
+| パッケージ | 評価環境の規定（CLAUDE.md §3） | Phase2の実際 |
+|---|---|---|
+| torch | 2.7.0 | **2.14.0** |
+| pandas | 2.1.4 | **2.3.3** |
+| lightgbm | 4.5.0 | 4.5.0 |
+| numpy | （規定なし） | 2.2.6 |
+| ray | （規定なし） | 2.58.0 |
+| protobuf | （規定なし） | 7.36.1 |
+
+**原因**: `dist/linux/requirements.txt` は whl のファイル名を並べているだけで依存の
+バージョンを一切固定していないため、pip が全ての推移的依存を最新に解決した。Notebook 側でも
+`lightgbm==4.5.0` しか固定していなかった。
+
+**影響**: 学習済み `.pth` は state_dict なので torch 2.14→2.7 で読める可能性は高いが保証はない。
+また提出物は評価環境の torch 2.7.0 上で動くため、モデル定義が 2.7 以降の API に依存していれば
+そこで落ちる。CLAUDE.md §3 の「ここからズレると『ローカルは動くのに本番で動かない』事故になる
+ため一切妥協しない」という方針に照らして、これは是正すべき逸脱である。
+
+**対応**: `kaggle_nb/setup.sh` を修正した。whl を入れた**後**に評価環境の指定バージョンへ
+強制的に揃える順序とし（先に torch を入れても whl のインストールで上書きされるため）、
+最後に torch/pandas の実際のバージョンを表示して確認できるようにした。
+Phase3 の学習はこの修正版セットアップで行う。
+
+なお protobuf は、初級セミナー教材が 3系 + `googleapis-common-protos==1.63.0` を案内している
+一方、Phase2 は 7.36.1 のまま ray が正常動作していた。したがって固定せず、
+ImportError が出た場合のみ教材の案内を試す方針とした（`setup.sh` にコメントで記載）。
+
+### 副次的な発見
+
+- **Kaggle の新形式APIトークン（`KGAT_` 始まり）は公式 `kaggle` CLI では使えない。**
+  新形式は `Authorization: Bearer` 専用だが、CLI は最新の 1.7.4.5 時点でも
+  `username:key` の HTTP Basic 認証しか実装しておらず 401 になる（実測で確認）。
+  そのため REST API を Bearer で直接叩く `kaggle_nb/fetch_kernel.py` を用意した。
+- **Notebook の出力に `git clone` したリポジトリ全体が含まれ、65,874ファイルに膨れていた**
+  （`.git/` 込み、venv も `/kaggle/working` 配下）。Save Version のたびにこれが保存される。
+  `setup.sh` では venv を `/tmp/venv310` に置いて出力から外した。
+- Kaggle Dataset `masahirotatsuta/asrc-simulator-dist` に `dist/` が登録済みであることを確認。
+- Kaggle CPU セッションは 4コアで**評価環境の vCPU 4 と一致**し、インターネットを OFF にできる。
+  ローカルDockerは8GB機の制約で2コアに絞る必要があり `--time-out 3.0` の検証が本番とズレるため、
+  対戦の動作確認は Kaggle CPU セッションで行う方針とする（GPUクォータも消費しない）。
+  そのためのバッチ実行スクリプトとして `kaggle_nb/run_matches.py` を用意した。
