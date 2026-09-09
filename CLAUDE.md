@@ -158,6 +158,19 @@ sample_submit/
 - 敗者スコア = 1 − 勝者スコア
 - 命中率と900秒以内の撃破が重要
 - レーダーとIRSTの2センサの使い分けが定性評価の採点軸に含まれる
+- **最終評価はランキング50% + 創意工夫レポート50%**。コンペのテーマが強化学習であるため、
+  ルールベースのみだとレポートが0点になりうる（2026-09-09初級セミナー、44:33）
+
+### 去年からの主な仕様変更（2026-09-09初級セミナーで確認。詳細は `docs/seminar_2026-09-09/summary.md`）
+
+- **索敵が根本変化**: レーダは確率検出＋観測誤差モデル化、実効距離ほぼ半減（100km→60km基準）。
+  IRST新設（距離測定不可、方位＋方位変化率のみ）
+- **場外＝実質失格**: 戦域±150km四方。範囲外は 0.01点/km/秒 の独立ペナルティで**得点相殺不可**、
+  10km×100秒の逸脱で失格ライン。**場外対策は必須**（`Observation`に場外までの余裕を入れる）
+- **制限時間 1200 → 1800秒**
+- **護衛機の探知性UP・防御力DOWN**（RCS×16で探知距離約2倍、周回域拡大、速度低下）→ 早期発見・先回りが有効
+- **ランダム性増加**（護衛の周回方向・速度・IRST性能など）→ 固定パターン最適化は不利
+- 仕様の正はドキュメントではなく**シミュレータの実動作**（Doxygenに更新漏れあり）
 
 ## 5. リポジトリのディレクトリ構成
 
@@ -169,10 +182,15 @@ defence-ai/                 (実体: ~/dev/defence-ai。iCloud同期対象外)
 ├── docs/
 │   ├── decision_log.md       アーキテクチャ選定・報酬設計等の意思決定ログ（創意工夫レポートの元ネタ）
 │   ├── simulator_dist_README.md  simulator_dist.zip同梱README（配布データ・応募ファイル作成方法）
+│   ├── seminar_2026-09-09/   初級セミナー資料（summary.md・スライドPDF・書き起こしPDF・スクショ）
 │   ├── 空対空戦闘AIコンペ_説明資料.pdf
 │   └── 第5回 空戦AIチャレンジ オープン部門 入賞ロードマップ....pdf
-├── zip_data/                 SIGNATEからダウンロードした配布データ（simulator_dist.zip, sample_submit.zip）
+├── tutorial/                 初級セミナー配布のチュートリアル教材（SimpleAgent, RLAgent, MyReward.py,
+│                             seminar_config.yaml, setup_workspace.py, tutorial.ipynb）。
+│                             simulator_dist直下に置く前提なのでリポジトリ直下に配置している
+├── zip_data/                 SIGNATEからダウンロードした配布データ（simulator_dist.zip, sample_submit.zip, tutorial.zip）
 ├── experiments/               学習実験ごとの設定・ハイパラ・結果ログ（README参照）
+├── submissions/               提出用zipと投稿ログ（zip本体は.gitignore対象）
 ├── checkpoints/                学習済みモデル（.gitignore対象、README参照）
 ├── .venv/                     ローカルvenv（Python3.10, 非simulator依存ライブラリのみ。.gitignore対象）
 ├── Agents/                    展開したsimulator_distのAgents/（MyAgent, BenchMark）
