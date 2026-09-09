@@ -47,11 +47,21 @@ if [ ! -x "${PY310}" ]; then
 fi
 echo "--- python3.10: $(${PY310} -V)"
 
-if [ ! -d "${VENV_DIR}" ]; then
-    pip install -q virtualenv
-    "${PY310}" -m virtualenv -q "${VENV_DIR}"
+# virtualenv は「実行中の python(Kaggle既定の3.12)」に入れ、`-p` で 3.10 を指定して
+# 3.10 の venv を作る。python3.10 側に virtualenv を入れて `python3.10 -m virtualenv`
+# とやると "No module named virtualenv" で失敗する(2026-09-09 に踏んだ)。
+HOST_PY="$(command -v python3 || command -v python)"
+if [ ! -x "${VENV_DIR}/bin/python" ]; then
+    rm -rf "${VENV_DIR}"
+    "${HOST_PY}" -m pip install -q virtualenv
+    "${HOST_PY}" -m virtualenv -q -p "${PY310}" "${VENV_DIR}"
 fi
 PY="${VENV_DIR}/bin/python"
+if [ ! -x "${PY}" ]; then
+    echo "ERROR: venv の作成に失敗しました: ${PY}" >&2
+    exit 1
+fi
+echo "--- venv: $(${PY} -V)"
 "${PY}" -m pip install -q --upgrade pip
 
 # -----------------------------------------------------------------------------
@@ -59,7 +69,8 @@ PY="${VENV_DIR}/bin/python"
 # -----------------------------------------------------------------------------
 DIST_DIR="${DIST_DIR:-}"
 if [ -z "${DIST_DIR}" ]; then
-    DIST_DIR="$(find /kaggle/input -maxdepth 4 -name 'asrcaisim1-*.whl' -printf '%h\n' 2>/dev/null | head -1 || true)"
+    # /kaggle/input/datasets/<user>/<slug>/dist/linux/*.whl は深さ6になるため maxdepth は余裕を持たせる
+    DIST_DIR="$(find /kaggle/input -maxdepth 8 -name 'asrcaisim1-*.whl' -printf '%h\n' 2>/dev/null | head -1 || true)"
 fi
 if [ -z "${DIST_DIR}" ] || [ ! -d "${DIST_DIR}" ]; then
     echo "ERROR: asrcaisim1-*.whl を /kaggle/input 配下から見つけられませんでした。" >&2
