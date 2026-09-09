@@ -23,6 +23,7 @@ import os
 import shutil
 import statistics
 import subprocess
+import time
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -53,7 +54,20 @@ def parse_args():
 
 
 def run_one(job):
-    """validate.py を1プロセス起動し、結果 json を読んで返す。"""
+    """validate.py を1プロセス起動し、結果 json を読んで返す。
+
+    無人で数時間回すため、1試合の失敗が batch 全体を落とさないよう
+    例外は握りつぶして 'crashed' として返す。
+    """
+    try:
+        return _run_one(job)
+    except Exception:
+        import traceback
+        return {'color': job[0], 'crashed': True,
+                'stderr': traceback.format_exc()[-2000:], 'stdout': ''}
+
+
+def _run_one(job):
     color, idx, args = job
     agent_id = f'{color}_{idx}'
     result_dir = os.path.join(args.work_dir, agent_id)
@@ -162,6 +176,17 @@ def summarize(results, color=None):
     }
 
 
+def dump(args, colors, results):
+    """途中結果を含めて json に書き出す。長時間実行の保険。"""
+    summary = {c: summarize(results, c) for c in colors}
+    summary['total'] = summarize(results)
+    tmp = args.json_out + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump({'args': vars(args), 'summary': summary, 'matches': results},
+                  f, ensure_ascii=False, indent=2, default=str)
+    os.replace(tmp, args.json_out)   # 書き込み途中のファイルを残さない
+
+
 def fmt(label, s):
     if s is None:
         return f'{label:<8} (試合なし)'
@@ -192,11 +217,18 @@ def main():
           f'{len(jobs)}戦 ({"/".join(colors)} 各{args.num}戦), 並列{args.jobs}')
 
     results = []
+    t0 = time.time()
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
         for i, r in enumerate(ex.map(run_one, jobs), 1):
             results.append(r)
+            el = time.time() - t0
+            eta = el / i * (len(jobs) - i)
             print(f'  [{i}/{len(jobs)}] {r["color"]:<4} '
-                  f'{"CRASH" if r["crashed"] else r.get("endReason", "?")}', flush=True)
+                  f'{"CRASH" if r["crashed"] else r.get("endReason", "?"):<12} '
+                  f'経過{el/60:.0f}分 残り{eta/60:.0f}分', flush=True)
+            # 途中で落ちても結果が残るよう、毎試合ごとに書き出しておく
+            if args.json_out:
+                dump(args, colors, results)
 
     print('\n' + '=' * 78)
     for c in colors:
@@ -220,11 +252,7 @@ def main():
                         print(f'  - {r["color"]} {k}: {r[k][:500]}')
 
     if args.json_out:
-        with open(args.json_out, 'w', encoding='utf-8') as f:
-            summary = {c: summarize(results, c) for c in colors}
-            summary['total'] = summarize(results)
-            json.dump({'args': vars(args), 'summary': summary, 'matches': results},
-                      f, ensure_ascii=False, indent=2, default=str)
+        dump(args, colors, results)
         print(f'\n集計を {args.json_out} に書き出しました')
 
     if not args.keep:
