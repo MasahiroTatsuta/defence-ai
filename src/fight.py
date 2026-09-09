@@ -452,6 +452,19 @@ class Fight():
         hit_rate = 1 - (wastedMissiles[winner] / launchedMissiles[winner]) if winner in teams and launchedMissiles[winner] > 0 else 0.0
         time_bonus = 0.1 * (1 if spentTime < 900.0 else max(0, 2.0-spentTime/900.0))
 
+        # [local patch, 2026-09-09] 陣営別の命中率と弾数を記録する。
+        # 上の hit_rate は勝者の分しか計算されず、引き分け(winner=='Draw')や無効試合では
+        # 0.0 に潰れてしまう(初級セミナー 22:21 で講師も言及)。得点計算には勝者の値しか
+        # 使わないので hit_rate 自体はそのまま残し、診断用の内訳を別キーで追加する。
+        # 算出式は公式のものと同一にして比較可能性を保つ。したがって以下の癖も引き継ぐ:
+        #   - 撃墜された機体が抱えていた残弾も「射撃した」と数えられる
+        #     (remainedNumMissiles が生存機の分しか集計されないため)
+        #   - 誘導弾以外の要因(墜落など)で彼機が減ると命中率が 1.0 を超えうる
+        hit_rates = {
+            team: (1 - wastedMissiles[team] / launchedMissiles[team]) if launchedMissiles[team] > 0 else 0.0
+            for team in teams
+        }
+
         if not error:
             if endReason == 'PENALTY':
                 # 失格で決着した場合
@@ -502,6 +515,12 @@ class Fight():
             "scores": episodeScores,
             "hit_rate": hit_rate,
             "time_bonus": time_bonus,
+            # [local patch, 2026-09-09] 以下4つは診断用の追加項目。
+            # 出力項目を増やしても投稿ファイルには影響しない(初級セミナー 22:07)。
+            "hit_rates": hit_rates,
+            "launchedMissiles": {team: int(launchedMissiles[team]) for team in teams},
+            "wastedMissiles": {team: int(wastedMissiles[team]) for team in teams},
+            "spentTime": float(spentTime),   # シミュレーション内の経過秒数(900秒が時間点の境界)
             "error": error,
             "red_error_message": red_error_message,
             "blue_error_message": blue_error_message,

@@ -89,6 +89,12 @@ def run_one(job):
         'hit_rate': detail.get('hit_rate'),
         'time_bonus': detail.get('time_bonus'),
         'step_count': detail.get('step_count'),
+        # src/fight.py のローカルパッチで追加した診断用の項目。
+        # hit_rate は勝者の分しか出ないため、自陣営の命中率はこちらを見る。
+        'my_hit_rate': (detail.get('hit_rates') or {}).get(color),
+        'spentTime': detail.get('spentTime'),
+        'launched': (detail.get('launchedMissiles') or {}).get(color),
+        'wasted': (detail.get('wastedMissiles') or {}).get(color),
         'error': detail.get('error'),
         'red_error_message': detail.get('red_error_message'),
         'blue_error_message': detail.get('blue_error_message'),
@@ -113,15 +119,23 @@ def summarize(results, color=None):
     # 自分の陣営のスコア。'color' が自分の陣営を表す。
     my_scores = [r['scores'][r['color']] for r in ok
                  if isinstance(r.get('scores'), dict) and r['color'] in r['scores']]
+    # 900秒以内の決着で時間点が付く。決着した試合のうち何割が間に合ったかを見る。
+    decided = [r for r in ok if isinstance(r.get('spentTime'), (int, float))
+               and r.get('endReason') in ('ELIMINATION', 'PENALTY')]
+    fast = [r for r in decided if r['spentTime'] < 900.0]
+
     return {
         'n': n,
         'win': wins, 'loss': losses, 'draw': draws,
         'win_rate': wins / n if n else float('nan'),
         'error': errors,
         'mean_score': statistics.mean(my_scores) if my_scores else float('nan'),
-        'mean_hit_rate': mean('hit_rate', ok),
+        'mean_hit_rate': mean('my_hit_rate', ok),      # 自陣営(勝敗によらず)
+        'mean_hit_rate_winner': mean('hit_rate', ok),  # 公式の得点計算に使われる値
         'mean_time_bonus': mean('time_bonus', ok),
         'mean_step_count': mean('step_count', ok),
+        'mean_spent_time': mean('spentTime', ok),
+        'sub900': f'{len(fast)}/{len(decided)}' if decided else '-',
         'endReason': dict(Counter(r['endReason'] for r in ok)),
     }
 
@@ -132,10 +146,11 @@ def fmt(label, s):
     return (f'{label:<8} {s["win"]:>3}勝 {s["loss"]:>3}敗 {s["draw"]:>3}分  '
             f'勝率 {s["win_rate"]*100:5.1f}%  '
             f'平均スコア {s["mean_score"]:.3f}  '
-            f'命中率 {s["mean_hit_rate"]:.3f}  '
-            f'時間点 {s["mean_time_bonus"]:.3f}  '
-            f'平均step {s["mean_step_count"]:.0f}  '
             f'エラー {s["error"]}\n'
+            f'{"":<8} 自陣営命中率 {s["mean_hit_rate"]:.3f}  '
+            f'時間点 {s["mean_time_bonus"]:.3f}  '
+            f'平均決着時間 {s["mean_spent_time"]:.0f}s  '
+            f'900秒以内 {s["sub900"]}\n'
             f'{"":<8} 終了理由 {s["endReason"]}')
 
 
