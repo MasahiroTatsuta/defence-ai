@@ -420,10 +420,13 @@ class Fight():
         wastedMissiles = defaultdict(lambda: 0) # 非命中弾数
         launchedMissiles = defaultdict(lambda: 0) # 射撃弾数
         episodeScores ={team: 0.0 for team in teams}
+        # [local patch, 2026-09-09] 撃墜機も含めた残弾。診断用の命中率算出に使う。
+        remainedNumMissilesAll = defaultdict(lambda: 0)
         for team in teams:
             for wFighter in self.env.manager.getAssets(lambda a:a.getTeam()==team and isinstance(a,Fighter)):
                 # 戦闘機も護衛対象機もFighterクラス
                 fighter = wFighter() # weakref(weak_ptr)から強参照に変更
+                remainedNumMissilesAll[team] += fighter.remMsls
                 if fighter.isAlive():
                     remainedNumMissiles[team] += fighter.remMsls
                     survivedNumAircrafts[team] += 1
@@ -462,6 +465,23 @@ class Fight():
         #   - 誘導弾以外の要因(墜落など)で彼機が減ると命中率が 1.0 を超えうる
         hit_rates = {
             team: (1 - wastedMissiles[team] / launchedMissiles[team]) if launchedMissiles[team] > 0 else 0.0
+            for team in teams
+        }
+
+        # [local patch, 2026-09-09] 撃墜機の残弾を「射撃した」に数えない版の命中率。
+        # 公式式は生存機の残弾しか引かないため、自軍が多く撃墜されるほど分母が水増しされ、
+        # 命中率が実態より大幅に低く出る(2026-09-09の実測でBenchMark同士でも0.03だった)。
+        # 改善の方向を見るにはこちらの方が使える。公式の hit_rate/hit_rates とは別物なので
+        # 混同しないこと。
+        launchedMissilesAll = {
+            team: initialNumMissiles[team] - remainedNumMissilesAll[team] for team in teams
+        }
+        hitCounts = {
+            team: initialNumAircrafts[opponents[team]] - survivedNumAircrafts[opponents[team]]
+            for team in teams
+        }
+        hit_rates_all = {
+            team: (hitCounts[team] / launchedMissilesAll[team]) if launchedMissilesAll[team] > 0 else 0.0
             for team in teams
         }
 
@@ -518,7 +538,10 @@ class Fight():
             # [local patch, 2026-09-09] 以下4つは診断用の追加項目。
             # 出力項目を増やしても投稿ファイルには影響しない(初級セミナー 22:07)。
             "hit_rates": hit_rates,
+            "hit_rates_all": hit_rates_all,   # 撃墜機の残弾を分母に含めない版(実態に近い)
             "launchedMissiles": {team: int(launchedMissiles[team]) for team in teams},
+            "launchedMissilesAll": {team: int(launchedMissilesAll[team]) for team in teams},
+            "hitCounts": {team: int(hitCounts[team]) for team in teams},
             "wastedMissiles": {team: int(wastedMissiles[team]) for team in teams},
             "spentTime": float(spentTime),   # シミュレーション内の経過秒数(900秒が時間点の境界)
             "error": error,

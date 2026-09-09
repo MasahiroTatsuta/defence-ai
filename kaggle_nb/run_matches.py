@@ -77,7 +77,25 @@ def run_one(job):
         r = json.load(f)
     # details は 1 試合分しか入っていない(--num-validation 1 のため)
     detail = next(iter(r['details'].values()))
+
+    # 勝敗は validator の win/loss/draw に頼らず scores から自前で判定する。
+    # 配布版 validator.py は引き分けを数え損ねていた('Draw' を '' と比較していた。
+    # ローカルで修正済みだが、配布版の挙動に依存しない形にしておく)。
+    scores = detail.get('scores') or {}
+    opp = 'Blue' if color == 'Red' else 'Red'
+    outcome = 'unknown'
+    if detail.get('error'):
+        outcome = 'error'
+    elif color in scores and opp in scores:
+        if scores[color] > scores[opp]:
+            outcome = 'win'
+        elif scores[color] < scores[opp]:
+            outcome = 'loss'
+        else:
+            outcome = 'draw'
+
     return {
+        'outcome': outcome,
         'color': color,
         'crashed': False,
         'status': r.get('status'),
@@ -92,6 +110,9 @@ def run_one(job):
         # src/fight.py のローカルパッチで追加した診断用の項目。
         # hit_rate は勝者の分しか出ないため、自陣営の命中率はこちらを見る。
         'my_hit_rate': (detail.get('hit_rates') or {}).get(color),
+        'my_hit_rate_all': (detail.get('hit_rates_all') or {}).get(color),
+        'my_hits': (detail.get('hitCounts') or {}).get(color),
+        'my_launched_all': (detail.get('launchedMissilesAll') or {}).get(color),
         'spentTime': detail.get('spentTime'),
         'launched': (detail.get('launchedMissiles') or {}).get(color),
         'wasted': (detail.get('wastedMissiles') or {}).get(color),
@@ -107,9 +128,9 @@ def summarize(results, color=None):
         return None
     ok = [r for r in rows if not r['crashed']]
     n = len(rows)
-    wins = sum(r.get('win', 0) for r in ok)
-    losses = sum(r.get('loss', 0) for r in ok)
-    draws = sum(r.get('draw', 0) for r in ok)
+    wins = sum(1 for r in ok if r.get('outcome') == 'win')
+    losses = sum(1 for r in ok if r.get('outcome') == 'loss')
+    draws = sum(1 for r in ok if r.get('outcome') == 'draw')
     errors = sum(1 for r in ok if r.get('error')) + sum(1 for r in rows if r['crashed'])
 
     def mean(key, rows_):
@@ -130,7 +151,8 @@ def summarize(results, color=None):
         'win_rate': wins / n if n else float('nan'),
         'error': errors,
         'mean_score': statistics.mean(my_scores) if my_scores else float('nan'),
-        'mean_hit_rate': mean('my_hit_rate', ok),      # 自陣営(勝敗によらず)
+        'mean_hit_rate': mean('my_hit_rate_all', ok),  # 自陣営・撃墜機の残弾を除外した実態値
+        'mean_hit_rate_official': mean('my_hit_rate', ok),  # 公式式(撃墜機の残弾も分母に入る)
         'mean_hit_rate_winner': mean('hit_rate', ok),  # 公式の得点計算に使われる値
         'mean_time_bonus': mean('time_bonus', ok),
         'mean_step_count': mean('step_count', ok),
@@ -147,7 +169,7 @@ def fmt(label, s):
             f'勝率 {s["win_rate"]*100:5.1f}%  '
             f'平均スコア {s["mean_score"]:.3f}  '
             f'エラー {s["error"]}\n'
-            f'{"":<8} 自陣営命中率 {s["mean_hit_rate"]:.3f}  '
+            f'{"":<8} 命中率 {s["mean_hit_rate"]:.3f}(公式式 {s["mean_hit_rate_official"]:.3f})  '
             f'時間点 {s["mean_time_bonus"]:.3f}  '
             f'平均決着時間 {s["mean_spent_time"]:.0f}s  '
             f'900秒以内 {s["sub900"]}\n'
