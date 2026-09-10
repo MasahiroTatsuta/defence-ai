@@ -11,6 +11,7 @@ Kaggle で対戦を回す前にここを通しておくこと。1回の対戦検
 """
 
 import importlib.util
+import math
 import os
 import sys
 import types
@@ -93,6 +94,17 @@ def same_az(a, b):
     return abs(((a - b) + 180.0) % 360.0 - 180.0) < 1e-6
 
 
+def angle_between(a, b):
+    """2つの方位の差[deg]（0〜180）。"""
+    return abs(((a - b) + 180.0) % 360.0 - 180.0)
+
+
+def is_forward(az):
+    """前進成分があるか（±90度未満）。turnTable が30度刻みで量子化されるため、
+    厳密な角度ではなく「前進しているか」で判定する。"""
+    return math.cos(math.radians(az)) > 1e-9
+
+
 FAILURES = []
 
 
@@ -135,27 +147,60 @@ def main():
 
     print("― クランク: 撃った直後は進路を大きく振る ―")
     pol = fresh(crankDeg=50.0, crankSteps=3)
-    a1 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 60.0, 2)), "f1")
+    a1 = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2)), "f1")
     check(a1["target"] == 2, f"1ステップ目: 撃つ {a1}")
-    a2 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 60.0, 2)), "f1")
+    a2 = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2)), "f1")
     check(abs(a2["az"]) >= 30.0, f"2ステップ目: 目標方位から振れている {a2}")
     for _ in range(4):
-        a3 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 200.0, 2)), "f1")
-    check(same_az(a3["az"], 0.0), f"クランク終了後は目標方位に戻る {a3}")
+        a3 = act(pol, make_obs(idx=1, x=-100.0, y=0.0), "f1")
+    check(same_az(a3["az"], 0.0), f"クランク終了後は前進方向に戻る {a3}")
 
     print("― 蛇行: 平時も直線飛行を避ける ―")
     pol = rb.RoleBasedPolicy({"weaveDeg": 20.0, "weavePeriod": 2})
-    azs = [act(pol, make_obs(idx=1, escorted=(0.0, 200.0, 2)), "f1")["az"]
-           for _ in range(8)]
+    azs = [act(pol, make_obs(idx=1, x=-100.0, y=0.0), "f1")["az"] for _ in range(8)]
     check(len(set(azs)) > 1, f"進路が振れている {azs}")
 
-    print("― 被弾警報: 背を向けて降下し、撃たない ―")
+    print("― 前進: 護衛対象機が見えなくても周回域(x=+100km)へ向かう ―")
+    # 敵護衛対象機は x≈+120km を周回しており、レーダ実効距離(約60km)では自陣側から
+    # 見えない。「見えたら狙う」設計では永遠に狙えないので、見えなくても前進する。
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, y=0.0), "f1")
+    check(same_az(a["az"], 0.0), f"正面にいるときは真っ直ぐ前進 {a}")
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, y=100.0), "f1")
+    check(a["az"] < 0.0, f"横にずれていたら中央へ寄せながら前進 {a}")
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, y=-100.0), "f1")
+    check(a["az"] > 0.0, f"逆側も同様 {a}")
+    # 敵戦闘機が見えていても、護衛対象機が未探知なら前進を優先する（撃ちはする）
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, y=0.0, enemy=(150.0, 50.0, 1)), "f1")
+    # 射撃した直後なのでクランク(進路を50度振る)が乗る。厳密な方位ではなく
+    # 「後方の敵(150度)に向き直っていない」「前進成分がある」ことで判定する。
+    check(is_forward(a["az"]) and angle_between(a["az"], 150.0) > 90.0 and a["target"] == 1,
+          f"後方の敵に向き直らず、前進しながら撃つ {a}")
+
+    print("― 回避: 真後ろではなく横へ抜ける（前進を捨てない） ―")
+    # turnTable は30度刻みなので、狙った角度ちょうどには行かない。
+    # 「脅威に対して概ね直角」かつ「前進成分がある」ことで判定する。
+    for thr in (45.0, -45.0, 20.0, -20.0):
+        pol = fresh()
+        a = act(pol, make_obs(idx=1, threatAz=thr), "f1")
+        ang = angle_between(a["az"], thr)
+        check(60.0 <= ang <= 120.0 and is_forward(a["az"]),
+              f"脅威{thr:+.0f}° → {a['az']:+.0f}° (脅威との角度{ang:.0f}°, 前進成分あり)")
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, threatAz=180.0), "f1")
+    check(abs(a["az"]) == 90.0 and not same_az(a["az"], 180.0),
+          f"真後ろからの脅威 → 横へ抜ける(後退しない) {a}")
+
+    print("― 被弾警報: 撃たず、高度を一段下げる ―")
     for i in (1, 4):
         pol = fresh()
         a = act(pol, make_obs(idx=i, escorted=(0.0, 20.0, 2), enemy=(0.0, 20.0, 1),
-                              threatAz=0.0), f"f{i}")
-        check(same_az(a["az"], 180.0) and a["alt"] == 0 and a["target"] == 0,
-              f"{i}号機 {a}")
+                              threatAz=45.0), f"f{i}")
+        check(a["alt"] == 1 and a["target"] == 0,
+              f"{i}号機: 高度index=1(6000m)へ降下し、撃たない {a}")
 
     print("― 場外対策は最優先 ―")
     pol = fresh()
@@ -182,7 +227,7 @@ def main():
     print("― 機体ごとに状態が独立していること ―")
     pol = fresh(crankDeg=50.0, crankSteps=3)
     act(pol, make_obs(idx=1, escorted=(0.0, 60.0, 2)), "f1")      # f1 だけ射撃
-    a = act(pol, make_obs(idx=2, y=-10.0, escorted=(0.0, 200.0, 2)), "f2")
+    a = act(pol, make_obs(idx=2, x=-100.0, y=0.0), "f2")
     check(same_az(a["az"], 0.0), f"f1 のクランクが f2 に漏れていない {a}")
 
     print("― numAttackers の掃引が効くこと（狙う優先順位が変わる） ―")

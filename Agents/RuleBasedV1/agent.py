@@ -68,15 +68,19 @@ class RuleBasedV1Agent(SingleAssetAgent):
         self.maxSimulShot = int(getValueFromJsonKRD(mc, "maxSimulShot", self.randomGen, 2))
         self.altitudeKeeper = AltitudeKeeper(mc().get("altitudeKeeper", {}))
 
-        # --- 護衛対象機の推定に使う重み ---
-        # 護衛対象機は敵戦闘機より奥(敵陣方向に深い位置)を、速度250前後で周回している。
-        #   Fighter : y 95..105km, vel 260..280   (fight.py の initial_states より)
-        #   Escorted: y 120km を x -100..+100km で周回, vel 250
-        # 深さと速度の2つの手掛かりを重み付けして最尤の1本を選ぶ。
+        # --- 護衛対象機の推定 ---
+        # 陣営座標系(+x が敵陣方向、原点が戦域中心)での実際の配置は以下(2026-09-11に
+        # 対戦ログの実測値と fight.py の initial_states を突き合わせて確定):
+        #   自軍戦闘機   : x≈-100km      敵戦闘機   : x≈+100km
+        #   自軍護衛対象機: x≈-120km      敵護衛対象機: x≈+120km (y は -100..+100km を周回)
+        # 護衛対象機は速度250前後で一定(maximum_speed のランダム化は 0.9〜1.1倍のみ)。
         self.escortedSpeed = getValueFromJsonKRD(mc, "escortedSpeed", self.randomGen, 250.0)
         self.escortedSpeedTol = getValueFromJsonKRD(mc, "escortedSpeedTol", self.randomGen, 100.0)
-        self.wDepth = getValueFromJsonKRD(mc, "wDepth", self.randomGen, 1.0)
         self.wSpeed = getValueFromJsonKRD(mc, "wSpeed", self.randomGen, 30.0)
+        # 護衛対象機と認めるための最低の深さ[km]。これを入れないと、単に「今見えている
+        # 中でいちばん奥の敵戦闘機」を護衛対象機と誤認する(2026-09-11の軌跡図で判明。
+        # x=0〜+30km の敵戦闘機を護衛対象機と推定していた)。
+        self.escortedMinXKm = getValueFromJsonKRD(mc, "escortedMinXKm", self.randomGen, 60.0)
 
         # --- 受け渡し用 ---
         self.lastTrackInfo = []
@@ -273,20 +277,26 @@ class RuleBasedV1Agent(SingleAssetAgent):
     def _estimateEscorted(self, myPos):
         """護衛対象機と思われる航跡の index を返す。推定できなければ -1。
 
-        Track3D は pos と vel しか公開しないので機種は分からない。以下2つの手掛かりを
-        重み付けして最尤の1本を選ぶ。
-          - 敵陣方向に深い位置にいる (護衛対象機は敵戦闘機よりさらに奥を周回する)
-          - 速さが escortedSpeed(既定250) に近い (戦闘機は260〜280で機動時はさらに変動)
+        Track3D は pos と vel しか公開しないので機種は分からない。幾何的に推定する。
+
+        **必須条件: 敵陣方向に escortedMinXKm(既定60km)より深いこと。**
+        初版はこの条件が無く、単に「今見えている中でいちばん奥の航跡」を選んでいたため、
+        目の前の敵戦闘機を護衛対象機と誤認していた(2026-09-11の軌跡図で判明)。
+        敵護衛対象機は x≈+120km を周回しており、そこまで前進しなければ探知範囲
+        (今年は実効約60km)に入らない。条件を満たす航跡が無ければ「見えていない」と返す。
+
+        条件を満たすものが複数あれば、速さが escortedSpeed(既定250)に近いものを選ぶ。
         推定が当たっているかは Observation に残るので対戦ログから検証できる。
         """
         best, bestScore = -1, -1e18
         for i, track in enumerate(self.lastTrackInfo):
             tPos = self.teamOrigin.relPtoB(track.pos())
+            if tPos[0] / 1000.0 < self.escortedMinXKm:
+                continue
             tVel = self.teamOrigin.relPtoB(track.vel())
-            depthKm = tPos[0] / 1000.0
             speed = float(np.linalg.norm(tVel))
             speedFit = max(0.0, 1.0 - abs(speed - self.escortedSpeed) / max(self.escortedSpeedTol, 1e-6))
-            score = self.wDepth * depthKm + self.wSpeed * speedFit
+            score = self.wSpeed * speedFit
             if score > bestScore:
                 best, bestScore = i, score
         return best
