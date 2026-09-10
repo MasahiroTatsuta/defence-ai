@@ -55,12 +55,13 @@ ACTION_SPACE = {"turn": _Discrete(len(TURN_TABLE)), "speed": _Discrete(3),
 
 
 def make_obs(idx=1, x=0.0, y=0.0, marginSide=150.0, marginFront=150.0, marginBack=150.0,
-             escorted=None, enemy=None, threatAz=None):
+             escorted=None, enemy=None, threatAz=None, remMsls=8.0):
     """escorted / enemy は (方位deg, 距離km, targetとして指定する値) のタプル。"""
     own = np.zeros(11)
     own[0], own[1] = x, y
     own[5], own[6], own[7] = marginSide, marginFront, marginBack
     own[8] = idx
+    own[9] = remMsls
     e = np.zeros(5)
     if escorted:
         e[0] = 1.0
@@ -145,15 +146,22 @@ def main():
     check(act(pol, make_obs(idx=1, escorted=(0.0, 85.0, 2)), "f1")["target"] == 0,
           "85km では撃たない")
 
-    print("― クランク: 撃った直後は進路を大きく振る ―")
+    print("― クランク: 「実際に発射した」ときだけ発動する ―")
+    # 敵が射程内にいる間は射撃要求が毎ステップ出続けるので、要求を起点にすると
+    # 交戦中ずっとクランクしたままになる(実測で18〜23ステップ連続していた)。
+    # 発射は残弾数の減少で検出する。
     pol = fresh(crankDeg=50.0, crankSteps=3)
-    a1 = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2)), "f1")
-    check(a1["target"] == 2, f"1ステップ目: 撃つ {a1}")
-    a2 = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2)), "f1")
-    check(abs(a2["az"]) >= 30.0, f"2ステップ目: 目標方位から振れている {a2}")
+    for _ in range(3):
+        a = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2),
+                              remMsls=8.0), "f1")
+    check(a["target"] == 2 and same_az(a["az"], 0.0),
+          f"射撃要求を出し続けても、残弾が減らなければクランクしない {a}")
+    a = act(pol, make_obs(idx=1, x=-100.0, y=0.0, escorted=(0.0, 60.0, 2),
+                          remMsls=7.0), "f1")   # 残弾が減った = 発射した
+    check(abs(a["az"]) >= 30.0, f"発射した直後はクランクする {a}")
     for _ in range(4):
-        a3 = act(pol, make_obs(idx=1, x=-100.0, y=0.0), "f1")
-    check(same_az(a3["az"], 0.0), f"クランク終了後は前進方向に戻る {a3}")
+        a = act(pol, make_obs(idx=1, x=-100.0, y=0.0, remMsls=7.0), "f1")
+    check(same_az(a["az"], 0.0), f"クランク終了後は前進方向に戻る {a}")
 
     print("― 蛇行: 平時も直線飛行を避ける ―")
     pol = rb.RoleBasedPolicy({"weaveDeg": 20.0, "weavePeriod": 2})

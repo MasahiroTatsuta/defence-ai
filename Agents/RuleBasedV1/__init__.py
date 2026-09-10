@@ -34,6 +34,10 @@ x=-42〜-63km までしか進まずに全滅、中心線(x=0)すら越えてい�
    誘導弾の方位に対して概ね直角に抜け、左右のうち前進できる側を選ぶ
 3. **回避高度を 3000m → 6000m。** 下げすぎると自分の誘導弾の射程も落ちる
    （実測で3kmに長時間張り付いていた）
+4. **クランクの起点を「射撃要求」から「実際の発射」に変更。** 敵が射程内にいる間は
+   要求が毎ステップ出続けるため（実測で18〜23ステップ連続）、要求を起点にすると交戦中
+   ずっとクランクしたままになり、前進速度が cos(50度)=64% に落ちていた。
+   発射は残弾数 `own[9]` の減少で検出する。
 """
 
 import json
@@ -138,9 +142,10 @@ class RoleBasedPolicy(StandalonePolicy):
         self.evadeAltIndex = int(args.get("evadeAltIndex", 1))
 
         # --- 機体ごとの状態(agentFullName で引く) ---
-        self._sinceFire = {}   # 最後に射撃要求を出してからのステップ数
+        self._sinceFire = {}   # 最後に「実際に発射した」ときからのステップ数
         self._tick = {}        # 蛇行の位相に使うステップ数
         self._crankSign = {}   # クランクの向き(左右)
+        self._remMsls = {}     # 前ステップの残弾数(発射の検出に使う)
 
     def step(self, observation, reward, done, info,
              agentFullName, observation_space, action_space):
@@ -183,7 +188,17 @@ class RoleBasedPolicy(StandalonePolicy):
                     targetIndex = c
                     break
 
-        if targetIndex > 0:
+        # クランクの起点は「射撃要求を出した」ではなく「実際に発射した」でなければならない。
+        # 要求を出しても `isLaunchableAt` が拒否すれば発射されないうえ、敵が射程内にいる間は
+        # 要求が毎ステップ出続ける。要求を起点にすると交戦中ずっとクランクしたままになり、
+        # 前進速度が cos(crankDeg) 倍に落ちる（実測で射撃要求が18〜23ステップ連続していた）。
+        # 発射は残弾数 own[9] の減少で検出する。
+        remMsls = float(own[9])
+        prevRem = self._remMsls.get(agentFullName)
+        launched = prevRem is not None and remMsls < prevRem - 1e-9
+        self._remMsls[agentFullName] = remMsls
+
+        if launched:
             self._sinceFire[agentFullName] = 0
             self._crankSign[agentFullName] = 1.0 if own[1] < 0.0 else -1.0
             sinceFire = 0

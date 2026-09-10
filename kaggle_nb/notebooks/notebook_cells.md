@@ -105,9 +105,21 @@ if not os.path.exists(PY):
     --num-validation 1 --make-log 1
 
 !{PY} kaggle_nb/diagnose_match.py --every 10
+
+# 戦況図を描く。PNG は /kaggle/working に出るので Output から見られる。
+# **標準出力の「数値サマリ」に各機の最終位置が出る。** 対話実行では出力ファイルが
+# Kaggle API から取れない（Save Version した版の出力しか返らない）ので、
+# 前進できたかを確認するにはこのテキストを見るのが確実。
+!{PY} kaggle_nb/plot_match.py --out /kaggle/working/match.png
 ```
 
-判定の核は、機数が減った時点の**直前の高度**。
+判定の核は2つ。
+
+**(a) 前進できているか** — `plot_match.py` の数値サマリに出る各機の最終位置 x。
+戦域は ±150km、敵護衛対象機は x≈+120km を周回している。
+x が負のまま（自陣側）で終わっていれば、そもそも勝ち筋に届いていない。
+
+**(b) 墜落か被撃墜か** — 機数が減った時点の**直前の高度**。
 
 | 出力 | 意味 |
 |---|---|
