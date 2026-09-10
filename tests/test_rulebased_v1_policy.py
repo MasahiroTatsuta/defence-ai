@@ -41,8 +41,9 @@ _spec.loader.exec_module(rb)
 
 
 # --- config.json の turnTable と揃えること ---
-TURN_TABLE = [-180.0, -150.0, -120.0, -90.0, -60.0, -30.0,
-              0.0, 30.0, 60.0, 90.0, 120.0, 150.0]
+# 15度刻み。30度刻みでは細かい進路指定(散開の12度など)が丸めで消えてしまう。
+# _nearestTurnIndex が等間隔を前提に index を逆算しているので、等間隔を保つこと。
+TURN_TABLE = [-180.0 + 15.0 * i for i in range(24)]
 
 
 class _Discrete:
@@ -55,21 +56,29 @@ ACTION_SPACE = {"turn": _Discrete(len(TURN_TABLE)), "speed": _Discrete(3),
 
 
 def make_obs(idx=1, x=0.0, y=0.0, marginSide=150.0, marginFront=150.0, marginBack=150.0,
-             escorted=None, enemy=None, threatAz=None, remMsls=8.0):
-    """escorted / enemy は (方位deg, 距離km, targetとして指定する値) のタプル。"""
-    own = np.zeros(11)
+             escorted=None, enemy=None, threatAz=None, remMsls=8.0,
+             minRNormE=1.0e3, worstAz=0.0):
+    """escorted / enemy は (方位deg, 距離km, targetとして指定する値, 正規化射程) のタプル。
+
+    正規化射程は RTail=0 / RHead=1。省略時は 0.1（十分近い）とする。
+    minRNormE は「相手の包絡線での正規化距離の最小値」。小さいほど危険。
+    """
+    own = np.zeros(13)
     own[0], own[1] = x, y
     own[5], own[6], own[7] = marginSide, marginFront, marginBack
     own[8] = idx
     own[9] = remMsls
-    e = np.zeros(5)
+    own[11], own[12] = minRNormE, worstAz
+    e = np.zeros(6)
     if escorted:
         e[0] = 1.0
-        e[1], e[2], e[4] = escorted
-    n = np.zeros(5)
+        e[1], e[2], e[4] = escorted[:3]
+        e[5] = escorted[3] if len(escorted) > 3 else 0.1
+    n = np.zeros(6)
     if enemy:
         n[0] = 1.0
-        n[1], n[2], n[4] = enemy
+        n[1], n[2], n[4] = enemy[:3]
+        n[5] = enemy[3] if len(enemy) > 3 else 0.1
     t = np.zeros(2)
     if threatAz is not None:
         t[0] = 1.0
@@ -84,8 +93,13 @@ def act(policy, obs, name="dummy"):
 
 
 def fresh(**kw):
-    """蛇行・クランクの状態を持ち越さないよう、毎回新しい Policy を作る。"""
-    args = {"weaveDeg": 0.0}      # 既定では蛇行を切って方位を読みやすくする
+    """蛇行・クランクの状態を持ち越さないよう、毎回新しい Policy を作る。
+
+    蛇行と散開は既定で切る。どちらも目標方位に角度を上乗せするので、
+    切っておかないと「どの分岐に入ったか」を方位から読み取れなくなる。
+    それぞれ専用のテストで明示的に有効化して検証する。
+    """
+    args = {"weaveDeg": 0.0, "spreadKm": 0.0}
     args.update(kw)
     return rb.RoleBasedPolicy(args)
 
@@ -138,13 +152,30 @@ def main():
     a = act(pol, make_obs(idx=4, escorted=(30.0, 60.0, 2)), "f4")
     check(a["target"] == 2, f"ディフェンダーも護衛対象機を撃つ {a}")
 
-    print("― 射程は 80km（教材どおり大きめにして isLaunchableAt に任せる） ―")
+    print("― 射撃は正規化射程で判断する（BenchMark と同じ kShoot=0.25） ―")
+    # 平坦な距離しきい値ではほぼ常に最大射程で撃つことになり当たらない。
     pol = fresh()
-    check(act(pol, make_obs(idx=1, escorted=(0.0, 75.0, 2)), "f1")["target"] == 2,
-          "75km では撃つ")
+    check(act(pol, make_obs(idx=1, escorted=(0.0, 60.0, 2, 0.20)), "f1")["target"] == 2,
+          "正規化射程 0.20 (<=0.25) なら撃つ")
     pol = fresh()
-    check(act(pol, make_obs(idx=1, escorted=(0.0, 85.0, 2)), "f1")["target"] == 0,
-          "85km では撃たない")
+    check(act(pol, make_obs(idx=1, escorted=(0.0, 60.0, 2, 0.40)), "f1")["target"] == 0,
+          "正規化射程 0.40 では、距離が近くても撃たない")
+    pol = fresh()
+    check(act(pol, make_obs(idx=1, escorted=(0.0, 85.0, 2, 0.10)), "f1")["target"] == 0,
+          "正規化射程が良くても距離の保険(80km)を超えたら撃たない")
+
+    print("― 離脱: 相手の包絡線に入ったら、警報が無くても離脱する ―")
+    # 被弾警報(MWS)が出るのは全ステップの3%程度しかなく、警報を待つ設計では
+    # 間に合わない(実測で警報0のまま全滅していた)。
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, escorted=(0.0, 60.0, 2, 0.10),
+                          minRNormE=0.10, worstAz=0.0), "f1")
+    check(a["target"] == 0 and abs(a["az"]) == 90.0,
+          f"包絡線に深く入った(0.10<=0.15) → 撃たずに離脱 {a}")
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, x=-100.0, escorted=(0.0, 60.0, 2, 0.10),
+                          minRNormE=0.50), "f1")
+    check(a["target"] == 2, f"包絡線の外(0.50>0.15) なら撃つ {a}")
 
     print("― クランク: 「実際に発射した」ときだけ発動する ―")
     # 敵が射程内にいる間は射撃要求が毎ステップ出続けるので、要求を起点にすると
@@ -187,6 +218,17 @@ def main():
     # 「後方の敵(150度)に向き直っていない」「前進成分がある」ことで判定する。
     check(is_forward(a["az"]) and angle_between(a["az"], 150.0) > 90.0 and a["target"] == 1,
           f"後方の敵に向き直らず、前進しながら撃つ {a}")
+
+    print("― 散開: 機体番号ごとに横方向へ展開する ―")
+    # 実測で4機が幅10km以内に密集し、同じ脅威に同時にさらされて12秒でまとめて
+    # 撃墜されていた。spreadKm=30 なら -45/-15/+15/+45km に展開する。
+    azs = []
+    for i in (1, 2, 3, 4):
+        pol = fresh(numAttackers=4, spreadKm=30.0)
+        azs.append(act(pol, make_obs(idx=i, x=-100.0, y=0.0), f"f{i}")["az"])
+    check(azs[0] < azs[1] <= azs[2] < azs[3],
+          f"1号機は左、4号機は右へ向かう {azs}")
+    check(len(set(azs)) >= 3, f"進路が機体ごとに分かれている {azs}")
 
     print("― 回避: 真後ろではなく横へ抜ける（前進を捨てない） ―")
     # turnTable は30度刻みなので、狙った角度ちょうどには行かない。

@@ -32,7 +32,12 @@ from ASRCAISim1.core import (  # type: ignore
     AltitudeKeeper,
     getValueFromJsonKRD,
 )
-from BasicAgentUtility.util import TeamOrigin, sortTrack3DByDistance  # type: ignore
+from BasicAgentUtility.util import (  # type: ignore
+    TeamOrigin,
+    sortTrack3DByDistance,
+    calcRNorm,   # 自分→相手の正規化射程 (RTail=0, RHead=1)
+    calcRNormE,  # 相手→自分の正規化射程
+)
 
 
 class RuleBasedV1Agent(SingleAssetAgent):
@@ -113,15 +118,16 @@ class RuleBasedV1Agent(SingleAssetAgent):
     def makeObs(self):
         parent = self.parent
 
-        own = np.zeros([11], dtype=np.float32)
-        escorted = np.zeros([5], dtype=np.float32)
-        enemy = np.zeros([5], dtype=np.float32)
+        own = np.zeros([13], dtype=np.float32)
+        escorted = np.zeros([6], dtype=np.float32)
+        enemy = np.zeros([6], dtype=np.float32)
         threat = np.zeros([2], dtype=np.float32)
         self.lastTrackInfo = []
 
         # 撃墜されていても番号と経過時間は返す(Policy 側の分岐を単純にするため)
         own[8] = float(self.myIndex)
         own[10] = float(self.manager.getElapsedTime()) / max(self.maxTime, 1.0)
+        own[11] = 1.0e3   # 相手の包絡線での正規化距離の最小値(小さいほど危険)。未探知なら大きな値
 
         if not parent.isAlive():
             return {"own": own, "escorted": escorted, "enemy": enemy, "threat": threat}
@@ -148,12 +154,27 @@ class RuleBasedV1Agent(SingleAssetAgent):
         ]
         sortTrack3DByDistance(self.lastTrackInfo, [myMotion], True)
 
+        # --- 誘導弾の射程包絡線 ---
+        # BenchMark(BasicAACRuleBasedAgent01)は、距離ではなく「RTailを0・RHeadを1として
+        # 正規化した距離」で射撃と離脱を判断している(kShoot=0.25, kBreak=0.15)。
+        # 平坦な距離しきい値では、ほぼ常に最大射程で撃ち(当たらない)、相手の射程に
+        # 真っ直ぐ入ってしまう(撃たれる)。この2つの数値が交換比を決める。
+        rNorms = [self._rNorm(myMotion, t) for t in self.lastTrackInfo]
+        rNormEs = [self._rNormE(myMotion, t) for t in self.lastTrackInfo]
+
+        # 最も切迫している相手(相手の包絡線に最も深く入っている相手)
+        if rNormEs:
+            worst = min(range(len(rNormEs)), key=lambda i: rNormEs[i])
+            own[11] = rNormEs[worst]
+            own[12] = self._relativeState(self.lastTrackInfo[worst], pos)[1]  # その方位[deg]
+
         # --- 護衛対象機の推定 ---
         escortedIdx = self._estimateEscorted(pos)
         if escortedIdx >= 0:
             escorted[:4] = self._relativeState(self.lastTrackInfo[escortedIdx], pos)
             # action["target"] にそのまま渡せる値(0=撃たない なので +1 する)
             escorted[4] = float(escortedIdx + 1)
+            escorted[5] = rNorms[escortedIdx]
 
         # --- 最寄りの彼機(護衛対象機と推定したものは除く) ---
         for i, track in enumerate(self.lastTrackInfo):
@@ -161,6 +182,7 @@ class RuleBasedV1Agent(SingleAssetAgent):
                 continue
             enemy[:4] = self._relativeState(track, pos)
             enemy[4] = float(i + 1)
+            enemy[5] = rNorms[i]
             break
 
         # --- 被弾警報 ---
@@ -183,10 +205,12 @@ class RuleBasedV1Agent(SingleAssetAgent):
         return spaces.Dict({  # type: ignore
             # [0]敵陣方向位置km [1]横方向位置km [2]高度km [3]速さ [4]進行方位deg
             # [5]横の余裕km [6]前方の余裕km [7]後方の余裕km [8]編隊内番号 [9]残弾 [10]経過時間比
-            "own": spaces.Box(low, high, shape=[11], dtype=np.float32),
+            # [11]相手の包絡線での正規化距離の最小値(小さいほど危険) [12]その相手の方位deg
+            "own": spaces.Box(low, high, shape=[13], dtype=np.float32),
             # [0]推定できたか [1]方位deg [2]水平距離km [3]高度km [4]targetとして指定する値
-            "escorted": spaces.Box(low, high, shape=[5], dtype=np.float32),
-            "enemy": spaces.Box(low, high, shape=[5], dtype=np.float32),
+            # [5]自分→相手の正規化射程(RTail=0, RHead=1。小さいほど当たりやすい)
+            "escorted": spaces.Box(low, high, shape=[6], dtype=np.float32),
+            "enemy": spaces.Box(low, high, shape=[6], dtype=np.float32),
             # [0]被弾警報の有無 [1]誘導弾が居る方位deg
             "threat": spaces.Box(low, high, shape=[2], dtype=np.float32),
         })
@@ -300,6 +324,20 @@ class RuleBasedV1Agent(SingleAssetAgent):
             if score > bestScore:
                 best, bestScore = i, score
         return best
+
+    def _rNorm(self, myMotion, track):
+        """自分がその航跡を撃つときの正規化射程。RTail=0, RHead=1。小さいほど有利。"""
+        try:
+            return float(calcRNorm(self.parent, myMotion, track, False))
+        except Exception:
+            return 1.0e3
+
+    def _rNormE(self, myMotion, track):
+        """その航跡が自分を撃つときの正規化射程。小さいほど危険。"""
+        try:
+            return float(calcRNormE(self.parent, myMotion, track, False))
+        except Exception:
+            return 1.0e3
 
     def _countFlyingMissiles(self):
         """自機が発射済みでまだ飛翔中の誘導弾の数。"""

@@ -38,6 +38,25 @@ x=-42〜-63km までしか進まずに全滅、中心線(x=0)すら越えてい�
    要求が毎ステップ出続けるため（実測で18〜23ステップ連続）、要求を起点にすると交戦中
    ずっとクランクしたままになり、前進速度が cos(50度)=64% に落ちていた。
    発射は残弾数 `own[9]` の減少で検出する。
+
+第3版の結果は 到達最前線 x=-34km（中心線 x=0 にも届かない）。軌跡図では4機が
+幅10km以内に密集したまま一直線に前進し、12秒でまとめて撃墜されていた。
+
+### 第4版(2026-09-11): 誘導弾の射程包絡線で判断する ← いまここ
+BenchMark の実装（`BasicAACRuleBasedAgent01.cpp`）を読んだところ、決定的な差が
+射程包絡線の扱いにあった。BenchMark は毎ステップ自分と相手の双方について
+誘導弾の射程を計算し、**RTail を0・RHead を1に正規化した距離**で判断している。
+
+1. **射撃を距離から正規化射程へ。** `calcRNorm <= shotThreshold`（BenchMark は
+   `kShoot=0.25`、つまり包絡線の25%まで近づいてから撃つ）。第3版までの
+   「水平距離80km以下なら撃つ」では、ほぼ常に最大射程で撃っていて当たらない
+2. **相手の包絡線に入ったら離脱する。** `calcRNormE <= breakThreshold`
+   （BenchMark は `kBreak=0.15`）。**被弾警報(MWS)が出るのは全ステップの3%程度しか
+   なく、警報を待つ設計では間に合わない**（実測で警報0のまま全滅していた）。
+   警報より先にここで気づく
+3. **編隊を横に散開させる。** 機体番号ごとに y 方向へオフセット（既定30km間隔）
+4. `turnTable` を30度刻みから**15度刻み**へ。30度刻みでは散開の12度程度の
+   進路差が丸めで消えてしまう。`maxSimulShot` は BenchMark と同じ2に戻した
 """
 
 import json
@@ -99,11 +118,19 @@ class RoleBasedPolicy(StandalonePolicy):
         # --- 役割の配分。「何を優先して狙うか」と「どこに位置取るか」だけを決める ---
         self.numAttackers = int(args.get("numAttackers", 3))
 
-        # --- 射撃のしきい値[km] ---
-        # 教材の指示どおり大きめにして isLaunchableAt に任せる。小さくすると
-        # 近づく前に撃墜されて一発も撃てない(初版の失敗)。
+        # --- 射撃の判断: 正規化射程 (RTail=0, RHead=1) ---
+        # 平坦な距離しきい値ではほぼ常に最大射程で撃つことになり、当たらない。
+        # BenchMark は kShoot=0.25、つまり包絡線の25%まで近づいてから撃つ。
+        self.shotThreshold = float(args.get("shotThreshold", 0.25))
+        # 距離のしきい値は保険として残す(正規化射程が取れなかった場合の上限)。
         self.fireRangeEscortedKm = float(args.get("fireRangeEscortedKm", 80.0))
         self.fireRangeFighterKm = float(args.get("fireRangeFighterKm", 80.0))
+
+        # --- 離脱の判断: 相手の包絡線での正規化距離 ---
+        # 相手が自分を撃てる状況に深く入ったら離脱する。BenchMark は kBreak=0.15。
+        # 被弾警報(MWS)が出るのは全ステップの3%程度しかなく、警報を待つ設計では
+        # 間に合わない(実測で警報0のまま全滅していた)。**警報より先にここで気づく。**
+        self.breakThreshold = float(args.get("breakThreshold", 0.15))
 
         # --- 場外マージン[km] ---
         self.marginKm = float(args.get("marginKm", 30.0))
@@ -115,6 +142,9 @@ class RoleBasedPolicy(StandalonePolicy):
         # 少し手前を目標にする。
         self.pushToXKm = float(args.get("pushToXKm", 100.0))
         self.pushToYKm = float(args.get("pushToYKm", 0.0))
+        # 編隊の横方向の散開幅[km]。実測で4機が幅10km以内に密集し、同じ脅威に同時に
+        # さらされてまとめて撃墜されていた。機体番号ごとに y をずらす。
+        self.spreadKm = float(args.get("spreadKm", 30.0))
 
         # --- ディフェンダーの持ち場。自陣側(負)の敵陣方向座標[km] ---
         self.defendLineKm = float(args.get("defendLineKm", -60.0))
@@ -167,21 +197,32 @@ class RoleBasedPolicy(StandalonePolicy):
         # ------------------------------------------------------------------
         # 1) 射撃判断（進路とは独立に決める）
         # ------------------------------------------------------------------
+        # 相手の包絡線に深く入っているか(警報より先に気づくための指標)
+        minRNormE = float(own[11])
+        inEnemyEnvelope = minRNormE <= self.breakThreshold
+        underThreat = threat[0] > 0.5 or inEnemyEnvelope
+
+        def shootable(o, rangeKm):
+            """撃つべき相手か。正規化射程が主、距離は保険。"""
+            if o[0] <= 0.5 or int(o[4]) <= 0:
+                return False
+            return o[5] <= self.shotThreshold and o[2] <= rangeKm
+
         targetIndex = 0
-        if threat[0] < 0.5:
-            # 回避中は撃たない(回避機動と射撃姿勢が両立しないため)
+        if not underThreat:
+            # 離脱中は撃たない(離脱機動と射撃姿勢が両立しないため)
             cands = []
             if isAttacker:
                 # アタッカーは護衛対象機を優先。撃てなければ敵戦闘機を撃つ。
-                if escorted[0] > 0.5 and escorted[2] <= self.fireRangeEscortedKm:
+                if shootable(escorted, self.fireRangeEscortedKm):
                     cands.append(int(escorted[4]))
-                if enemy[0] > 0.5 and enemy[2] <= self.fireRangeFighterKm:
+                if shootable(enemy, self.fireRangeFighterKm):
                     cands.append(int(enemy[4]))
             else:
                 # ディフェンダーは近づいてくる敵戦闘機を優先
-                if enemy[0] > 0.5 and enemy[2] <= self.fireRangeFighterKm:
+                if shootable(enemy, self.fireRangeFighterKm):
                     cands.append(int(enemy[4]))
-                if escorted[0] > 0.5 and escorted[2] <= self.fireRangeEscortedKm:
+                if shootable(escorted, self.fireRangeEscortedKm):
                     cands.append(int(escorted[4]))
             for c in cands:
                 if c > 0:
@@ -211,12 +252,15 @@ class RoleBasedPolicy(StandalonePolicy):
         speedIndex = numSpeed // 2
         altIndex = min(self.cruiseAltIndex, numAlt - 1)
 
-        if threat[0] > 0.5:
-            # 被弾警報: 誘導弾に角度を付けて抜ける。
+        if underThreat:
+            # 離脱: 脅威に角度を付けて抜ける。
             # 真後ろ(180度)へ逃げると前進を捨てることになり、前線が自陣側で膠着する。
             # 左右2つの候補のうち、より前進できる方(x成分が大きい方)を選ぶ。
-            evadeCands = (threat[1] + self.evadeOffsetDeg,
-                          threat[1] - self.evadeOffsetDeg)
+            # 脅威の方位は、被弾警報が出ていればその方位、出ていなければ
+            # 「相手の包絡線に最も深く入っている相手」の方位を使う。
+            threatAz = threat[1] if threat[0] > 0.5 else own[12]
+            evadeCands = (threatAz + self.evadeOffsetDeg,
+                          threatAz - self.evadeOffsetDeg)
             desiredAz = max(evadeCands, key=lambda a: math.cos(math.radians(a)))
             speedIndex = numSpeed - 1
             altIndex = min(self.evadeAltIndex, numAlt - 1)
@@ -229,7 +273,9 @@ class RoleBasedPolicy(StandalonePolicy):
                 else:
                     # **見えていなくても敵護衛対象機の周回域へ前進する。**
                     # レーダの実効距離(約60km)ではそこまで行かないと探知できない。
-                    desiredAz = math.degrees(math.atan2(self.pushToYKm - own[1],
+                    # 機体番号ごとに y をずらし、編隊を横に散開させる。
+                    targetY = self.pushToYKm + self._spreadOffset(int(own[8]))
+                    desiredAz = math.degrees(math.atan2(targetY - own[1],
                                                         self.pushToXKm - own[0]))
                 speedIndex = numSpeed - 1
             else:
@@ -265,6 +311,14 @@ class RoleBasedPolicy(StandalonePolicy):
             "alt": altIndex,
             "target": targetIndex,
         }
+
+    def _spreadOffset(self, idx):
+        """編隊内番号から横方向のオフセット[km]を返す。1〜4号機を左右に散開させる。
+
+        実測で4機が幅10km以内に密集して同じ脅威に同時にさらされ、12秒でまとめて
+        撃墜されていた。spreadKm=30 なら -45/-15/+15/+45km に展開する。
+        """
+        return (idx - 2.5) * self.spreadKm
 
     def _nearestTurnIndex(self, desiredAz, numTurn):
         """turnTable の選択肢のうち desiredAz に最も近いものの index を返す。
