@@ -24,20 +24,26 @@ import json
 import math
 import os
 import sys
+import warnings
 
 import numpy as np
 
-import warnings
-
-# matplotlib は図を描くときだけ必要。入っていなくても数値サマリは出せるようにする
-# (Kaggle 側の venv には既定で入っていないため。2026-09-11 にここで止まった)。
+# matplotlib は図を描くときだけの任意依存。**何があっても数値サマリの出力を止めない。**
+# 2026-09-11 にここで2回止まった:
+#   1回目 ModuleNotFoundError … Kaggle 側の venv に matplotlib が無かった
+#   2回目 ValueError          … Kaggle の Jupyter が MPLBACKEND を
+#                               'module://matplotlib_inline.backend_inline' に設定して
+#                               おり、そのモジュールが venv に無いため import 時に落ちた
+# 対策として、import の前にバックエンドを Agg に固定し、例外は種類を問わず握りつぶす。
+os.environ['MPLBACKEND'] = 'Agg'
 try:
     import matplotlib
     matplotlib.use("Agg")
     warnings.filterwarnings('ignore', message='Glyph .* missing from font')
     import matplotlib.pyplot as plt
     HAS_MPL = True
-except ImportError:
+except Exception as _e:   # noqa: BLE001  図が描けないだけで、数値サマリは出したい
+    print(f'(matplotlib を使えません: {type(_e).__name__}: {_e})')
     HAS_MPL = False
 
 
