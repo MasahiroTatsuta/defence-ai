@@ -140,3 +140,62 @@ for p in sorted(glob.glob("/kaggle/working/baseline_*.json")):
 - `simpleagent_vs_benchmark` は教材が「3戦全敗」と書いている水準。勝率は低いはずだが、
   **`error` が 0 であること**が最も重要（負けていてもプログラムとして正しく動いていれば投稿できる）。
 - `900秒以内` の比率と自陣営命中率が、今年のスコア構造で伸びしろのある指標。
+
+
+---
+
+# RuleBasedV1 の検証と役割配分の掃引
+
+`Agents/RuleBasedV1` を実装したあとの手順。セル1〜3（環境構築）は上と同じ。
+
+## セル4' — まず疎通確認（エラー0件が最優先）
+
+```python
+%cd /kaggle/working/defence-ai
+import os
+os.environ["OMP_NUM_THREADS"] = "1"; os.environ["MKL_NUM_THREADS"] = "1"
+PY = "/tmp/venv310/bin/python"
+
+# Policy ロジックの単体テスト（ASRCAISim1 不要・数秒）
+!{PY} tests/test_rulebased_v1_policy.py
+
+# 10戦だけ回してエラーが出ないか見る（約5分）
+!{PY} kaggle_nb/run_matches.py \
+    --myagent-module-path Agents/RuleBasedV1 \
+    --num 5 --jobs 4 --json-out /kaggle/working/smoke_rulebasedv1.json
+```
+
+**`error` が0件であることを確認してから次へ進むこと。** エラーが出たまま掃引すると
+4時間を無駄にする。
+
+## セル5' — 役割配分の掃引
+
+```python
+%cd /kaggle/working/defence-ai
+!{PY} kaggle_nb/run_sweep.py \
+    --param numAttackers --values 0,1,2,3,4 \
+    --num 50 --jobs 4 \
+    --out-dir /kaggle/working/sweep
+```
+
+5水準 × 100戦 = 500戦で **約3.4時間**。
+
+**比較指標は勝率ではなく平均スコア。** コンペのスコアはそのまま平均スコアの合計であり、
+引き分けも0.5点として寄与する。勝率は決着した試合しか使えず、今年は4割が引き分けなので
+情報を捨てることになる。平均スコアなら全試合を使えて標準誤差も小さい
+（実測のばらつきから100戦で SE≈0.018）。
+
+スクリプトが最良水準と2位の差を SE 単位で表示する。差が 2SE 未満なら
+`--num` を増やさないと区別できない。
+
+## 読み方
+
+| 見るもの | 意味 |
+|---|---|
+| **エラー件数** | 0でなければ他は見ても意味がない |
+| **平均スコア** | 最重要。BenchMark 同士の基準値は 0.4931 |
+| **引き分け率** | BenchMark 同士は39%。ここが下がっていれば「決着させる」方針が効いている |
+| 命中率 | BenchMark は 0.033（撃墜機の残弾を除いた実態値）|
+| 勝敗 | 参考。決着した試合だけの情報なので平均スコアより不安定 |
+
+平均スコアが 0.5 を超えていれば BenchMark に勝ち越している。
