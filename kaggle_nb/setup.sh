@@ -108,6 +108,9 @@ fi
     timeout-decorator==0.5.0 \
     opencv-python-headless==4.11.0.86
 
+# 診断用。kaggle_nb/plot_match.py が戦況図を描くのに使う(無くても数値サマリは出る)。
+"${PY}" -m pip install -q matplotlib
+
 if [ "${WITH_TF:-0}" = "1" ]; then
     # 評価環境には tensorflow 2.13.0 が入っている。自作エージェントが import しないなら
     # 不要(約500MB・インストールに数分)なので既定では入れない。

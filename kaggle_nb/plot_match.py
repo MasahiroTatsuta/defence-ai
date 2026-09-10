@@ -29,10 +29,16 @@ import numpy as np
 
 import warnings
 
-import matplotlib
-matplotlib.use("Agg")
-warnings.filterwarnings('ignore', message='Glyph .* missing from font')
-import matplotlib.pyplot as plt  # noqa: E402
+# matplotlib は図を描くときだけ必要。入っていなくても数値サマリは出せるようにする
+# (Kaggle 側の venv には既定で入っていないため。2026-09-11 にここで止まった)。
+try:
+    import matplotlib
+    matplotlib.use("Agg")
+    warnings.filterwarnings('ignore', message='Glyph .* missing from font')
+    import matplotlib.pyplot as plt
+    HAS_MPL = True
+except ImportError:
+    HAS_MPL = False
 
 
 IDX, X, Y, ALT = 8, 0, 1, 2
@@ -107,6 +113,12 @@ def main():
     if not per:
         sys.exit('ERROR: ログが空です')
 
+    summarize(per, fires)
+
+    if not HAS_MPL:
+        print('\n(matplotlib が無いため図は描きません。数値サマリのみ)')
+        return
+
     fig, axes = plt.subplots(2, 2, figsize=(15, 11))
     fig.suptitle(args.title or os.path.basename(args.log), fontsize=13)
 
@@ -179,17 +191,29 @@ def main():
 
     plt.tight_layout()
     plt.savefig(args.out, dpi=110)
-    print(f'[saved] {args.out}')
+    print(f'\n[saved] {args.out}')
 
-    # 数値サマリも出す（画像を見られない環境向け）
+
+def summarize(per, fires):
+    """数値サマリ。**判定に必要な情報はここに全部出す。**
+
+    対話実行では出力ファイルを Kaggle API から回収できない（Save Version した版の
+    出力しか返らない）ため、標準出力に出しておけばテキストとして持ち出せる。
+    """
     print('\n--- 数値サマリ ---')
+    xs = []
     for i in sorted(per):
         d = per[i]
         escD = [v for v in d['escD'] if not math.isnan(v)]
+        xs.append(max(d['x']))
         print(f'  {i}号機: 生存 {d["t"][0]:.0f}〜{d["t"][-1]:.0f}s  '
               f'最終位置 x={d["x"][-1]:+.0f}km y={d["y"][-1]:+.0f}km alt={d["alt"][-1]:.1f}km  '
+              f'到達した最前線 x={max(d["x"]):+.0f}km  '
               f'射撃{len(fires.get(i, []))}回  警報{int(sum(d["threat"]))}回  '
               f'護衛対象機まで最短{min(escD) if escD else float("nan"):.0f}km')
+    # 勝ち筋は敵護衛対象機(x≈+120km)の撃破。そこまで到達できたかが最重要。
+    print(f'\n  → 全機の到達最前線の最大値: x={max(xs):+.0f}km  '
+          f'(中心線 x=0 / 敵護衛対象機の周回域 x≈+120km)')
 
 
 if __name__ == '__main__':
