@@ -301,10 +301,16 @@ class RuleBasedV1Agent(SingleAssetAgent):
         return count
 
     def _countRemainingMissiles(self):
-        """まだ発射していない誘導弾の数。"""
-        count = 0
-        if self.parent.observables.contains_p("/weapon/missiles"):
-            for msl in self.parent.observables.at_p("/weapon/missiles"):
-                if not msl.at("hasLaunched")():
-                    count += 1
-        return count
+        """まだ発射していない誘導弾の数。
+
+        `/weapon/missiles` を走査して `hasLaunched` を見る書き方は
+        `KeyError: 'hasLaunched'` で落ちる。SimpleAgent の `_countFlyingMissiles` が
+        `msl.at("isAlive")() and msl.at("hasLaunched")()` と書けているのは短絡評価の
+        おかげで、isAlive が False の誘導弾には hasLaunched キー自体が存在しない。
+
+        残弾数には専用のキーがあるのでそちらを使う
+        (r8_contest_sample/R8ContestPyAgentSample01.py:1467 と同じ)。
+        """
+        if self.parent.observables.contains_p("/weapon/remMsls"):
+            return int(self.parent.observables.at_p("/weapon/remMsls")())
+        return 0
