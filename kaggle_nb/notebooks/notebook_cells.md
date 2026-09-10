@@ -1,0 +1,201 @@
+# Kaggle Notebook セル一式
+
+`masahirotatsuta/defence-ai` に貼り付けるセルの正本。**GPUは使わない**ので GPU クォータは
+消費しない。
+
+## Notebook 側の設定（右ペイン）
+
+| 項目 | 値 |
+|---|---|
+| Accelerator | **None (CPU)** ← GPUにしないこと |
+| Internet | **On**（git clone と pip に必要） |
+| Add Data | `masahirotatsuta/asrc-simulator-dist` |
+| Secrets (Add-ons → Secrets) | `GITHUB_TOKEN` を有効化 |
+
+## セルの使い分け
+
+| セル | 内容 | いつ実行するか | 所要 |
+|---|---|---|---|
+| 1 | リポジトリ取得 | 毎回 | 10秒 |
+| 2 | 環境構築 | 毎回（セッションが変わると消える） | 約3.5分 |
+| 3 | 疎通確認 | コードを変えたら毎回 | 約3分 |
+| 4 | 1試合の診断 | 負け方の原因を調べるとき | 約3分 |
+| 5 | 対戦評価 | 強さを測るとき | N次第 |
+| 6 | パラメータ掃引 | 設定値を実測で決めるとき | 水準数×N次第 |
+
+**セル1〜4は対話実行**（Save Version しない）。**セル5〜6は Save & Run All (Commit)**。
+分ける理由は失敗に気づくまでの時間が違うから。対話実行なら数分で気づいて直せるが、
+Save & Run All だと数時間走り切ってから失敗が分かる。
+
+**注意: Save & Run All は完全に新しいコンテナで最初から実行し直す。** セル2の環境構築も
+やり直しになる。セル3は Save & Run All のときも残しておくと、長い処理の前で失敗して
+くれるガードになる。
+
+---
+
+## セル1 — リポジトリ取得
+
+```python
+import os
+REPO = "/kaggle/working/defence-ai"
+if os.path.exists(REPO):
+    %cd {REPO}
+    !git pull
+else:
+    from kaggle_secrets import UserSecretsClient
+    token = UserSecretsClient().get_secret("GITHUB_TOKEN")
+    !git clone https://{token}@github.com/MasahiroTatsuta/defence-ai.git {REPO}
+    %cd {REPO}
+```
+
+## セル2 — 環境構築
+
+```python
+!bash /kaggle/working/defence-ai/kaggle_nb/setup.sh validate
+```
+
+最後に出る **`torch 2.7.0` / `pandas 2.1.4` / `nproc: 4`** を確認する。
+ここがズレていたら評価環境と違う環境で測っていることになる。
+
+`dist/` をリポジトリにコピーする必要はない。`setup.sh` が `/kaggle/input` 配下から
+`asrcaisim1-*.whl` を自動検出して直接インストールする。
+
+venv は `/tmp/venv310` に作る。`/kaggle/working` に置くと Save Version のたびに
+数GBが出力へ保存されてしまうため（実際に65,874ファイルまで膨れたことがある）。
+代わりに**セッションが変わると消える**ので、以降のセルは無ければ作り直すようにしてある。
+
+## セル3 — 疎通確認
+
+```python
+%cd /kaggle/working/defence-ai
+import os
+PY = "/tmp/venv310/bin/python"
+if not os.path.exists(PY):
+    print("venv が無いので構築します（約3.5分）")
+    !bash kaggle_nb/setup.sh validate
+
+# (a) Policy ロジックの単体テスト（ASRCAISim1 不要・数秒）
+!{PY} tests/test_rulebased_v1_policy.py
+
+# (b) 1戦だけ回す（約2分）。落ちれば traceback がそのまま出る
+!{PY} validate.py --myagent-module-path Agents/RuleBasedV1 \
+    --num-validation 1 --make-log 0
+```
+
+`run_matches.py` ではなく `validate.py` を直接叩くのが要点。`run_matches.py` は
+無人実行のためにエラーを握りつぶして `CRASH` としか出さないので、初回のデバッグには
+traceback がそのまま出る `validate.py` の方が使える。
+
+`winner=` が表示されエラーが出なければ次へ進む。
+
+## セル4 — 1試合の診断
+
+負け方の原因（撃墜されたのか、墜落したのか、そもそも撃っていないのか）を切り分ける。
+
+```python
+%cd /kaggle/working/defence-ai
+import os
+PY = "/tmp/venv310/bin/python"
+if not os.path.exists(PY):
+    print("venv が無いので構築します（約3.5分）")
+    !bash kaggle_nb/setup.sh validate
+
+# observation/action ログ付きで1試合（約2分）
+!{PY} validate.py --myagent-module-path Agents/RuleBasedV1 \
+    --num-validation 1 --make-log 1
+
+!{PY} kaggle_nb/diagnose_match.py --every 10
+```
+
+判定の核は、機数が減った時点の**直前の高度**。
+
+| 出力 | 意味 |
+|---|---|
+| `★地表付近 → 墜落の疑い` | `control()` の高度制御が原因 |
+| `高度を保ったまま → 被撃墜の可能性` | 空戦で負けている。回避と反撃の設計が原因 |
+
+あわせて射撃要求の回数、敵護衛対象機を推定できていた割合と最接近距離、
+被弾警報が出ていた割合が出る。
+
+判定が割れるようなら動画で見る（`--replay 1` を付けて実行し、`xvfb-run python replay.py`）。
+
+## セル5 — 対戦評価
+
+強さを測る。**Save & Run All 推奨。**
+
+```python
+%cd /kaggle/working/defence-ai
+import os
+os.environ["OMP_NUM_THREADS"] = "1"; os.environ["MKL_NUM_THREADS"] = "1"
+PY = "/tmp/venv310/bin/python"
+if not os.path.exists(PY):
+    !bash kaggle_nb/setup.sh validate
+
+N = 100   # 陣営ごとの対戦回数。1組あたり2N戦
+
+!{PY} kaggle_nb/run_matches.py \
+    --myagent-module-path Agents/RuleBasedV1 \
+    --opponent-module-path Agents/BenchMark \
+    --num {N} --jobs 4 \
+    --json-out /kaggle/working/eval_rulebasedv1.json
+```
+
+4並列での実効速度は **1試合あたり約24秒**。N=100（200戦）で約1.4時間。
+
+## セル6 — パラメータ掃引
+
+`args.json` の値を振って最適値を実測で決める。**Save & Run All 推奨。**
+
+```python
+%cd /kaggle/working/defence-ai
+import os
+os.environ["OMP_NUM_THREADS"] = "1"; os.environ["MKL_NUM_THREADS"] = "1"
+PY = "/tmp/venv310/bin/python"
+if not os.path.exists(PY):
+    !bash kaggle_nb/setup.sh validate
+
+!{PY} kaggle_nb/run_sweep.py \
+    --param numAttackers --values 0,1,2,3,4 \
+    --num 50 --jobs 4 \
+    --out-dir /kaggle/working/sweep
+```
+
+`--param` は `args.json` のどのキーでも指定できる
+（`fireRangeEscortedKm`、`detourDeg`、`defendLineKm`、`marginKm` など）。
+
+**比較指標は勝率ではなく平均スコア。** コンペのスコアはそのまま平均スコアの合計であり、
+引き分けも0.5点として寄与する。勝率は決着した試合しか使えず、今年は4割が引き分けなので
+情報を捨てることになる。平均スコアなら全試合を使えて標準誤差も小さい（100戦で SE≈0.018）。
+スクリプトが最良水準と2位の差を SE 単位で表示するので、区別できているかが分かる。
+
+---
+
+## 実行後：ローカルへの回収
+
+Save & Run All が終わったら、ローカルから取ってくる。
+
+```bash
+# 掃引結果
+.venv/bin/python kaggle_nb/fetch_kernel.py --out /tmp/sweep_out \
+    --include 'sweep/.*\.json$' --exclude '/\.git/'
+
+# 対戦評価
+.venv/bin/python kaggle_nb/fetch_kernel.py --out /tmp/eval_out \
+    --include 'eval_.*\.json$' --exclude '/\.git/'
+```
+
+出力には `git clone` したリポジトリ全体（`.git` 込みで6万ファイル超）が含まれるため、
+一覧の取得だけで数分かかる。`--cache` を付けると次回はキャッシュを使う
+（署名付きURLに有効期限があるので、ダウンロードに失敗したらキャッシュを消して取り直す）。
+
+## 基準値（2026-09-10 実測）
+
+| 対戦 | 平均スコア | 引分率 | 命中率 | 自軍生存 |
+|---|---|---|---|---|
+| BenchMark 対 BenchMark | **0.4931** | 39% | 0.033 | 4.0 |
+| SimpleAgent 対 BenchMark | 0.2423 | 9% | 0.020 | — |
+| RuleBasedV1 対 BenchMark | 0.234〜0.276 | 5〜15% | 0.007〜0.020 | **0.09〜0.27** |
+
+平均スコアが 0.5 を超えていれば BenchMark に勝ち越している。
+RuleBasedV1 は現状 SimpleAgent と同程度で、自軍がほぼ全滅している
+（詳細は `experiments/2026-09-10_rulebasedv1-sweep/result.md`）。
