@@ -75,10 +75,17 @@ def make_obs(idx=1, x=0.0, y=0.0, marginSide=150.0, marginFront=150.0, marginBac
     return {"own": own, "escorted": e, "enemy": n, "threat": t}
 
 
-def act(policy, obs):
-    a = policy.step(obs, 0.0, False, {}, "dummy", None, ACTION_SPACE)
+def act(policy, obs, name="dummy"):
+    a = policy.step(obs, 0.0, False, {}, name, None, ACTION_SPACE)
     return {"az": TURN_TABLE[a["turn"]], "speed": a["speed"],
             "alt": a["alt"], "target": a["target"]}
+
+
+def fresh(**kw):
+    """蛇行・クランクの状態を持ち越さないよう、毎回新しい Policy を作る。"""
+    args = {"weaveDeg": 0.0}      # 既定では蛇行を切って方位を読みやすくする
+    args.update(kw)
+    return rb.RoleBasedPolicy(args)
 
 
 def same_az(a, b):
@@ -96,57 +103,95 @@ def check(cond, msg):
 
 
 def main():
-    pol = rb.RoleBasedPolicy({"numAttackers": 3})
+    print("― 射撃: どの役割でも撃てるものは撃つ（初版の最大の失敗を防ぐ） ―")
+    pol = fresh()
+    # アタッカーは護衛対象機を優先
+    a = act(pol, make_obs(idx=1, escorted=(30.0, 60.0, 2), enemy=(10.0, 50.0, 1)), "f1")
+    check(a["target"] == 2, f"アタッカーは護衛対象機を優先する {a}")
+    # 護衛対象機が射程外なら敵戦闘機を撃つ（初版はここで撃たずに全滅した）
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, escorted=(30.0, 120.0, 2), enemy=(10.0, 50.0, 1)), "f1")
+    check(a["target"] == 1, f"アタッカーも敵戦闘機を撃つ {a}")
+    # 護衛対象機が見えていなくても敵戦闘機を撃つ
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, enemy=(10.0, 50.0, 1)), "f1")
+    check(a["target"] == 1, f"護衛対象機が見えなくても敵戦闘機を撃つ {a}")
+    # ディフェンダーは敵戦闘機を優先
+    pol = fresh()
+    a = act(pol, make_obs(idx=4, escorted=(30.0, 60.0, 2), enemy=(10.0, 50.0, 1)), "f4")
+    check(a["target"] == 1, f"ディフェンダーは敵戦闘機を優先する {a}")
+    # ディフェンダーも護衛対象機を撃てるなら撃つ
+    pol = fresh()
+    a = act(pol, make_obs(idx=4, escorted=(30.0, 60.0, 2)), "f4")
+    check(a["target"] == 2, f"ディフェンダーも護衛対象機を撃つ {a}")
 
-    print("― 役割分担 (numAttackers=3) ―")
-    for i in (1, 2, 3):
-        a = act(pol, make_obs(idx=i, escorted=(30.0, 30.0, 2)))
-        check(a["target"] == 2 and same_az(a["az"], 30.0),
-              f"{i}号機はアタッカー: 護衛対象機へ向かい撃つ {a}")
-    a = act(pol, make_obs(idx=4, escorted=(30.0, 30.0, 2)))
-    check(a["target"] == 0, f"4号機はディフェンダー: 護衛対象機は撃たない {a}")
+    print("― 射程は 80km（教材どおり大きめにして isLaunchableAt に任せる） ―")
+    pol = fresh()
+    check(act(pol, make_obs(idx=1, escorted=(0.0, 75.0, 2)), "f1")["target"] == 2,
+          "75km では撃つ")
+    pol = fresh()
+    check(act(pol, make_obs(idx=1, escorted=(0.0, 85.0, 2)), "f1")["target"] == 0,
+          "85km では撃たない")
 
-    print("― アタッカーの射撃距離 (既定 40km) ―")
-    check(act(pol, make_obs(idx=1, escorted=(0.0, 50.0, 2)))["target"] == 0,
-          "50km では撃たない")
-    check(act(pol, make_obs(idx=1, escorted=(0.0, 35.0, 2)))["target"] == 2,
-          "35km では撃つ")
+    print("― クランク: 撃った直後は進路を大きく振る ―")
+    pol = fresh(crankDeg=50.0, crankSteps=3)
+    a1 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 60.0, 2)), "f1")
+    check(a1["target"] == 2, f"1ステップ目: 撃つ {a1}")
+    a2 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 60.0, 2)), "f1")
+    check(abs(a2["az"]) >= 30.0, f"2ステップ目: 目標方位から振れている {a2}")
+    for _ in range(4):
+        a3 = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 200.0, 2)), "f1")
+    check(same_az(a3["az"], 0.0), f"クランク終了後は目標方位に戻る {a3}")
 
-    print("― 迂回 (既定 60km より遠ければ 25度ずらす) ―")
-    a = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 100.0, 2)))
-    check(same_az(a["az"], 30.0), f"遠距離では中央側へ迂回する {a}")
-    a = act(pol, make_obs(idx=1, y=-10.0, escorted=(0.0, 50.0, 2)))
-    check(same_az(a["az"], 0.0), f"近距離では直進する {a}")
+    print("― 蛇行: 平時も直線飛行を避ける ―")
+    pol = rb.RoleBasedPolicy({"weaveDeg": 20.0, "weavePeriod": 2})
+    azs = [act(pol, make_obs(idx=1, escorted=(0.0, 200.0, 2)), "f1")["az"]
+           for _ in range(8)]
+    check(len(set(azs)) > 1, f"進路が振れている {azs}")
 
-    print("― 被弾警報は役割より優先 ―")
+    print("― 被弾警報: 背を向けて降下し、撃たない ―")
     for i in (1, 4):
-        a = act(pol, make_obs(idx=i, escorted=(0.0, 20.0, 2), threatAz=0.0))
+        pol = fresh()
+        a = act(pol, make_obs(idx=i, escorted=(0.0, 20.0, 2), enemy=(0.0, 20.0, 1),
+                              threatAz=0.0), f"f{i}")
         check(same_az(a["az"], 180.0) and a["alt"] == 0 and a["target"] == 0,
-              f"{i}号機: 背を向けて降下し、撃たない {a}")
+              f"{i}号機 {a}")
 
     print("― 場外対策は最優先 ―")
-    a = act(pol, make_obs(idx=1, y=140.0, marginSide=10.0, escorted=(0.0, 20.0, 2)))
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, y=140.0, marginSide=10.0, escorted=(0.0, 20.0, 2)), "f1")
     check(same_az(a["az"], -60.0), f"横に出過ぎ → 中央側へ {a}")
-    a = act(pol, make_obs(idx=1, marginFront=10.0, escorted=(0.0, 20.0, 2)))
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, marginFront=10.0, escorted=(0.0, 20.0, 2)), "f1")
     check(abs(a["az"]) == 90.0, f"前方に出過ぎ → 横に流す {a}")
-    a = act(pol, make_obs(idx=1, marginBack=10.0))
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, marginBack=10.0), "f1")
     check(same_az(a["az"], 0.0), f"後方に下がり過ぎ → 敵陣方向へ {a}")
-    a = act(pol, make_obs(idx=1, y=140.0, marginSide=10.0, threatAz=0.0))
+    pol = fresh()
+    a = act(pol, make_obs(idx=1, y=140.0, marginSide=10.0, threatAz=0.0), "f1")
     check(same_az(a["az"], -60.0), f"被弾警報中でも場外対策が優先される {a}")
 
-    print("― ディフェンダー ―")
-    a = act(pol, make_obs(idx=4, x=0.0))
-    check(same_az(a["az"], 180.0), f"持ち場(-60km)より前なら下がる {a}")
-    a = act(pol, make_obs(idx=4, x=-100.0))
-    check(same_az(a["az"], 0.0), f"持ち場より後ろなら前へ {a}")
-    a = act(pol, make_obs(idx=4, x=-60.0, enemy=(45.0, 50.0, 1)))
-    check(a["target"] == 1 and same_az(a["az"], 60.0), f"敵が来たら迎撃する {a}")
+    print("― ディフェンダーの位置取り ―")
+    pol = fresh()
+    check(same_az(act(pol, make_obs(idx=4, x=0.0), "f4")["az"], 180.0),
+          "持ち場(-60km)より前なら下がる")
+    pol = fresh()
+    check(same_az(act(pol, make_obs(idx=4, x=-100.0), "f4")["az"], 0.0),
+          "持ち場より後ろなら前へ")
 
-    print("― numAttackers の掃引が効くこと ―")
-    for na in (0, 1, 2, 3, 4):
-        p = rb.RoleBasedPolicy({"numAttackers": na})
+    print("― 機体ごとに状態が独立していること ―")
+    pol = fresh(crankDeg=50.0, crankSteps=3)
+    act(pol, make_obs(idx=1, escorted=(0.0, 60.0, 2)), "f1")      # f1 だけ射撃
+    a = act(pol, make_obs(idx=2, y=-10.0, escorted=(0.0, 200.0, 2)), "f2")
+    check(same_az(a["az"], 0.0), f"f1 のクランクが f2 に漏れていない {a}")
+
+    print("― numAttackers の掃引が効くこと（狙う優先順位が変わる） ―")
+    for na in (0, 2, 4):
+        p = fresh(numAttackers=na)
+        # 護衛対象機と敵戦闘機の両方が射程内。アタッカーは護衛(2)、ディフェンダーは敵機(1)
         roles = "".join(
-            "A" if act(p, make_obs(idx=i, escorted=(0.0, 30.0, 2)))["target"] == 2 else "D"
+            "A" if act(p, make_obs(idx=i, escorted=(0.0, 60.0, 2), enemy=(0.0, 50.0, 1)),
+                       f"n{na}f{i}")["target"] == 2 else "D"
             for i in (1, 2, 3, 4))
         check(roles.count("A") == na, f"numAttackers={na} → {roles}")
 
