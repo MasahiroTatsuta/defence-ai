@@ -165,6 +165,13 @@ class RoleBasedPolicy(StandalonePolicy):
         self.weaveDeg = float(args.get("weaveDeg", 20.0))
         self.weavePeriod = int(args.get("weavePeriod", 8))
 
+        # --- 前進時の速度(speedTable の index) ---
+        # `getRmax` は射手と目標の速度を取る。正面から高速で接近する目標は射手にとって
+        # 最も射程が伸びるため、最大速度で真っ直ぐ向かうと「撃たれやすさ」が最大になる
+        # 疑いがある(実測で rNormE の中央値が0.11で張り付いていた)。
+        # 既定は最大速度(-1 = speedTable の末尾)。掃引で検証する。
+        self.cruiseSpeedIndex = int(args.get("cruiseSpeedIndex", -1))
+
         # --- 高度(altTable の index) ---
         self.cruiseAltIndex = int(args.get("cruiseAltIndex", 2))
         # 回避時の高度。降下は旋回速度を稼ぐためだが、下げすぎると自分の誘導弾の射程も
@@ -283,7 +290,7 @@ class RoleBasedPolicy(StandalonePolicy):
                     targetY = self.pushToYKm + self._spreadOffset(int(own[8]))
                     desiredAz = math.degrees(math.atan2(targetY - own[1],
                                                         self.pushToXKm - own[0]))
-                speedIndex = numSpeed - 1
+                speedIndex = self._speedIndex(numSpeed)
             else:
                 if enemy[0] > 0.5 and enemy[2] <= self.interceptKm:
                     desiredAz = enemy[1]
@@ -317,6 +324,13 @@ class RoleBasedPolicy(StandalonePolicy):
             "alt": altIndex,
             "target": targetIndex,
         }
+
+    def _speedIndex(self, numSpeed):
+        """前進時の速度。負値は末尾からの指定(-1 = 最大速度)。"""
+        i = self.cruiseSpeedIndex
+        if i < 0:
+            i = numSpeed + i
+        return max(0, min(numSpeed - 1, i))
 
     def _spreadOffset(self, idx):
         """編隊内番号から横方向のオフセット[km]を返す。1〜4号機を左右に散開させる。

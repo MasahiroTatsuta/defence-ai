@@ -224,6 +224,18 @@ def main():
     check(is_forward(a["az"]) and angle_between(a["az"], 150.0) > 90.0 and a["target"] == 1,
           f"後方の敵に向き直らず、前進しながら撃つ {a}")
 
+    print("― 前進速度は指定できる（撃たれやすさの検証用） ―")
+    # 正面から高速で接近する目標は射手にとって最も射程が伸びるため、最大速度で
+    # 真っ直ぐ向かうと「撃たれやすさ」が最大になる疑いがある。掃引で検証する。
+    for ci, expected in ((-1, 2), (1, 1), (0, 0)):
+        pol = fresh(cruiseSpeedIndex=ci)
+        a = act(pol, make_obs(idx=1, x=-100.0, y=0.0), "f1")
+        check(a["speed"] == expected, f"cruiseSpeedIndex={ci} → speed index {a['speed']}")
+    # 離脱時は指定によらず最大速度
+    pol = fresh(cruiseSpeedIndex=0)
+    a = act(pol, make_obs(idx=1, x=-100.0, threatAz=45.0), "f1")
+    check(a["speed"] == 2, f"離脱時は指定によらず全速 {a}")
+
     print("― 散開: 機体番号ごとに横方向へ展開する ―")
     # 実測で4機が幅10km以内に密集し、同じ脅威に同時にさらされて12秒でまとめて
     # 撃墜されていた。spreadKm=30 なら -45/-15/+15/+45km に展開する。
