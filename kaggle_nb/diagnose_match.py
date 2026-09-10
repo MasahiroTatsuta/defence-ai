@@ -17,9 +17,14 @@
     3. 敵護衛対象機を推定できていた割合と、最接近距離
     4. 被弾警報が出ていた時間の割合
 
+ログの保存先 (src/validator.py:81-93):
+    `validation_results.json` には**入らない**。自陣営ぶんだけが別ファイル
+    `results/{myagent-id}/log_{試合番号}.json` に切り出され、元の `logs` は削除される。
+
 ログの構造 (src/fight.py の get_data / update_logs より):
-    logs[team]['observations'] = [{'ptime': t, 'data': {1: obs, 2: obs, ...}}, ...]
-    logs[team]['actions']      = [{'ptime': t, 'data': {1: act, 2: act, ...}}, ...]
+    {'observations': [{'ptime': t, 'data': {1: obs, 2: obs, ...}}, ...],
+     'actions':      [{'ptime': t, 'data': {1: act, 2: act, ...}}, ...],
+     'infos':        [...]}
 `data` のキーはその時点で生存している機体だけに振り直されるため、
 **キーの番号は機体の固有IDではない**。ここでは「生存機数」としてのみ使う。
 """
@@ -33,6 +38,8 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--result', default='./results/0/validation_results.json')
+    p.add_argument('--log', default=None,
+                   help='ログファイル。既定は result と同じディレクトリの log_{試合番号}.json')
     p.add_argument('--match', default=None, help='見る試合番号。既定は最初の1試合')
     p.add_argument('--every', type=int, default=20, help='時系列を何ステップおきに表示するか')
     return p.parse_args()
@@ -49,12 +56,23 @@ def main():
     own_team = r['own']
     key = args.match or next(iter(r['details']))
     d = r['details'][key]
-    logs = d.get('logs') or {}
-    if not logs or not logs.get(own_team, {}).get('observations'):
-        sys.exit('ERROR: logs が空です。--make-log 1 を付けて実行し直してください。')
 
-    obs_seq = logs[own_team]['observations']
-    act_seq = logs[own_team].get('actions') or []
+    # ログは validation_results.json には残らない。自陣営ぶんだけが
+    # log_{試合番号}.json に切り出されている(src/validator.py:81-93)。
+    log_path = args.log or os.path.join(os.path.dirname(args.result), f'log_{key}.json')
+    if os.path.exists(log_path):
+        with open(log_path, encoding='utf-8') as f:
+            logs = json.load(f)
+    else:
+        # 古い形式(detail に埋め込まれている場合)へのフォールバック
+        logs = (d.get('logs') or {}).get(own_team) or {}
+    if not logs.get('observations'):
+        sys.exit(f'ERROR: ログが見つかりません ({log_path})。'
+                 ' validate.py を --make-log 1 で実行し直してください。'
+                 ' ログが大きすぎると保存がスキップされるので --max-size も確認すること。')
+
+    obs_seq = logs['observations']
+    act_seq = logs.get('actions') or []
 
     # このスクリプトは RuleBasedV1 の Observation 形式(own/escorted/enemy/threat)専用。
     # BenchMark など別のエージェントのログには使えない。
