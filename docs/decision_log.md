@@ -957,3 +957,80 @@ turnTable は30度刻みなので狙った角度ちょうどには行かず（-4
 また射撃直後はクランクが乗る。→ 厳密な方位で比較するのをやめ、
 「脅威に対して概ね直角（60〜120度）」「前進成分がある（cos>0）」という**意図が
 満たされているか**で判定するように書き換えた。量子化幅を変えても壊れないテストになった。
+
+---
+
+## 2026-09-11: BenchMark のソースを読んで判明 — 誘導弾の射程包絡線を全く使っていなかった
+
+第3版の軌跡図（`~/Downloads/match.png`）で、4機が **y=-6〜+5km の幅に密集したまま
+一直線に前進し、x=-34km で12秒間に全滅**する様子が確認できた。
+到達した最前線は x=-34km で、敵護衛対象機の周回域 x≈+120km には遠く及ばない。
+最寄りの敵との距離は 90km→35km へ単調に縮まっており、**正面から等速で近づいている**。
+
+3回設計を反復しても勝てないため、方針を変えて **BenchMark の実装
+（`BasicAACRuleBasedAgent01.cpp`、1476行）を読んだ。** セミナーのスライド7でも
+「初期行動判断モデルを参考に、ブラッシュアップを図る」と勧められていたが、
+これまで一度も読んでいなかった。
+
+### 決定的な差: 射程包絡線（Rmax）による判断
+
+```cpp
+ti.myRHead  = calcRHead(pos, vel, tpos, tvel);   // 自分が相手を撃てる射程(正面)
+ti.myRTail  = calcRTail(pos, vel, tpos, tvel);   // 同(背面)
+ti.hisRHead = calcRHead(tpos, tvel, pos, vel);   // 相手が自分を撃てる射程(正面)
+ti.hisRTail = calcRTail(tpos, tvel, pos, vel);
+
+// 射撃判定 (chkConditionForShoot):
+r = (tgt.distance - tgt.myRTail) / (tgt.myRHead - tgt.myRTail);
+ret1 = r <= kShoot;                    // kShoot = 0.25
+
+// 離脱判定 (chkConditionForBreak):
+(t.distance - t.hisRTail) <= (t.hisRHead - t.hisRTail) * kBreak
+```
+
+BenchMark は毎ステップ、**自分と相手の双方について誘導弾の射程包絡線を計算**し、
+
+1. **RTail を0、RHead を1に正規化した距離が 0.25 以下になってから撃つ。**
+   最大射程では撃たない
+2. **相手の包絡線に入ったら離脱する**（`kBreak`）
+
+一方 RuleBasedV1 は「水平距離が80km以下なら撃つ」という平坦なしきい値しか持たず、
+**相手の射程を一切考慮していない**。つまり、
+
+- ほぼ常に最大射程で撃っている（当たりにくい）
+- 相手の射程に真っ直ぐ入っていく（撃たれる）
+
+交換比が約6.7倍悪い（自軍4.42機を失い敵には0.66機の損害）ことの説明がつく。
+
+### この計算は Python から使える
+
+`BasicAgentUtility.util` に pybind11 で公開されている
+（`BasicAgentUtility/include/util/MissileRangeUtility.h`）。
+
+```python
+from BasicAgentUtility.util import calcRNorm, calcRNormE
+
+calcRNorm (parent, myMotion, track, shooter_head_on)  # 自分→相手の正規化射程
+calcRNormE(parent, myMotion, track, shooter_head_on)  # 相手→自分の正規化射程
+```
+
+公式の Python サンプル `R8ContestPyAgentSample01.py` も
+`use_Rmax_fire` フラグ経由でこれを使っており（1852行 `if r<=shotThreshold:`）、
+`shotThreshold` を action の一次元として学習対象にもしている。
+
+### 次の設計（第4版）
+
+1. **射撃判断を距離から正規化射程に置き換える。** `calcRNorm <= shotThreshold`
+   （BenchMark と同じ 0.25 付近から始め、掃引で詰める）
+2. **`calcRNormE` を Observation に入れ、相手の包絡線に入ったら離脱する。**
+   これが「撃たれ方が一方的」への直接の対策になる。被弾警報（MWS）が出るのは
+   全ステップの3%程度しかなく、警報を待つ設計では間に合わない
+3. **編隊を横に散開させる。** 現状は4機が幅10km以内に密集しており、同じ脅威に
+   同時にさらされている。機体番号ごとに y 方向のオフセットを与える
+
+### 方法論の反省
+
+自分たちで一から戦術を発明する前に、**リポジトリに入っている強い参照実装を読むべきだった。**
+3回の設計反復（合計で数時間の対戦検証を含む）で得た改善より、BenchMark のソースを
+30分読んで得た情報の方が大きい。セミナーで「初期行動判断モデルを参考に」と
+勧められていたのを、実行に移していなかった。
