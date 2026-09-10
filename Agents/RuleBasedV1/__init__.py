@@ -208,9 +208,15 @@ class RoleBasedPolicy(StandalonePolicy):
                 return False
             return o[5] <= self.shotThreshold and o[2] <= rangeKm
 
+        # **射撃と離脱は独立に判断する。**
+        # BenchMark も chkConditionForShoot と chkConditionForBreak を別々に評価している。
+        # 第4版の初回実装では「離脱中は撃たない」としたが、相手の包絡線に入ると
+        # underThreat が真になり続けるため、**1試合で射撃要求が0回**になった
+        # (2026-09-11の実測。t≈190で離脱モードに入りそのまま終了)。
+        # 相手の包絡線にいるときこそ撃ち返すべきで、抑制してよいのは
+        # 誘導弾が実際に飛来しているとき(MWS)だけ。
         targetIndex = 0
-        if not underThreat:
-            # 離脱中は撃たない(離脱機動と射撃姿勢が両立しないため)
+        if threat[0] < 0.5:
             cands = []
             if isAttacker:
                 # アタッカーは護衛対象機を優先。撃てなければ敵戦闘機を撃つ。

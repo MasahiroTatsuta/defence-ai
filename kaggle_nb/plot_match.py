@@ -74,12 +74,18 @@ def load(path):
             i = int(o['own'][IDX])
             d = per.setdefault(i, {'t': [], 'x': [], 'y': [], 'alt': [],
                                    'escD': [], 'eneD': [], 'threat': [],
-                                   'escAz': [], 'eneAz': []})
+                                   'escAz': [], 'eneAz': [],
+                                   'rNorm': [], 'rNormE': []})
             d['t'].append(t)
             d['x'].append(o['own'][X])
             d['y'].append(o['own'][Y])
             d['alt'].append(o['own'][ALT])
             d['escD'].append(o['escorted'][2] if o['escorted'][0] > 0.5 else np.nan)
+            # 正規化射程(RTail=0, RHead=1)。しきい値の較正に使う。
+            d['rNorm'].append(o['enemy'][5] if len(o['enemy']) > 5 and o['enemy'][0] > 0.5
+                              else np.nan)
+            d['rNormE'].append(o['own'][11] if len(o['own']) > 11 and o['own'][11] < 1e2
+                               else np.nan)
             d['eneD'].append(o['enemy'][2] if o['enemy'][0] > 0.5 else np.nan)
             d['escAz'].append(o['escorted'][1] if o['escorted'][0] > 0.5 else np.nan)
             d['eneAz'].append(o['enemy'][1] if o['enemy'][0] > 0.5 else np.nan)
@@ -220,6 +226,23 @@ def summarize(per, fires):
     # 勝ち筋は敵護衛対象機(x≈+120km)の撃破。そこまで到達できたかが最重要。
     print(f'\n  → 全機の到達最前線の最大値: x={max(xs):+.0f}km  '
           f'(中心線 x=0 / 敵護衛対象機の周回域 x≈+120km)')
+
+    # 正規化射程の分布。しきい値(shotThreshold/breakThreshold)の較正に使う。
+    allN = [v for i in per for v in per[i]['rNorm'] if not math.isnan(v)]
+    allE = [v for i in per for v in per[i]['rNormE'] if not math.isnan(v)]
+    def pct(v, q):
+        if not v:
+            return float('nan')
+        v = sorted(v)
+        return v[min(len(v) - 1, int(len(v) * q))]
+    if allN or allE:
+        print('\n--- 正規化射程 (RTail=0, RHead=1。しきい値の較正用) ---')
+        if allN:
+            print(f'  自分→彼機 rNorm : 最小{min(allN):+.2f} 25%点{pct(allN,.25):+.2f} '
+                  f'中央{pct(allN,.5):+.2f}  (shotThreshold 以下なら撃つ)')
+        if allE:
+            print(f'  彼機→自分 rNormE: 最小{min(allE):+.2f} 25%点{pct(allE,.25):+.2f} '
+                  f'中央{pct(allE,.5):+.2f}  (breakThreshold 以下なら離脱)')
 
 
 if __name__ == '__main__':
