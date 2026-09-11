@@ -45,6 +45,11 @@ def parse_args():
     return p.parse_args()
 
 
+def sanitize(v):
+    """値をモジュール名に使える文字列にする。'.' → 'p'、'-' → 'm'。"""
+    return str(v).replace('.', 'p').replace('-', 'm')
+
+
 def cast(v):
     """文字列の水準を int → float → str の順で解釈する。"""
     for f in (int, float):
@@ -66,9 +71,17 @@ def main():
 
     base = os.path.basename(args.agent.rstrip('/'))
     results = {}
+    preflighted = False
 
     for v in values:
-        name = f'{base}_{args.param}_{v}'
+        # ディレクトリ名はそのままモジュール名になる(validate.py がパス区切りを '.' に
+        # 置き換えて import するため)。小数点や負号が入ると Python が解決できない。
+        #   _sweep/Agent_breakThreshold_0.05 → _sweep.Agent_breakThreshold_0.05
+        #   → "No module named '_sweep.Agent_breakThreshold_0'"
+        # 2026-09-11 にこれで 300戦(2.1時間)を丸ごと失った。
+        name = f'{base}_{args.param}_{sanitize(v)}'
+        if not all(part.isidentifier() for part in name.split('.')):
+            sys.exit(f'ERROR: 生成したディレクトリ名がモジュール名として不正です: {name}')
         dst = os.path.join(args.work_dir, name)
         if os.path.exists(dst):
             shutil.rmtree(dst)
@@ -86,6 +99,27 @@ def main():
         print('=' * 78)
         print(f'### {args.param} = {v}')
         print('=' * 78, flush=True)
+
+        if not preflighted:
+            # **本番の前に1戦だけ流して、複製が読み込めるかを確かめる。**
+            # 掃引は数時間かかるので、モジュール名の不備のような即死する不具合を
+            # 最初の2分で捕まえる(2026-09-11に300戦=2.1時間を丸ごと失った)。
+            print('--- 事前チェック: 1戦だけ流して複製が読み込めるか確認する', flush=True)
+            pf = subprocess.run([
+                sys.executable, 'validate.py',
+                '--myagent-module-path', dst,
+                '--opponent-module-path', args.opponent_module_path,
+                '--num-validation', '1', '--make-log', '0',
+                '--result-dir', os.path.join(args.work_dir, '_preflight'),
+            ], capture_output=True, text=True)
+            if pf.returncode != 0:
+                print(pf.stdout[-3000:])
+                print(pf.stderr[-3000:], file=sys.stderr)
+                sys.exit(f'\nERROR: 事前チェックに失敗しました({dst})。'
+                         ' 掃引を中止します。上の traceback を確認すること。')
+            print('--- 事前チェック: OK', flush=True)
+            preflighted = True
+
         subprocess.run([
             sys.executable, 'kaggle_nb/run_matches.py',
             '--myagent-module-path', dst,
@@ -94,7 +128,13 @@ def main():
             '--json-out', json_out,
         ])
         if os.path.exists(json_out):
-            results[v] = json.load(open(json_out, encoding='utf-8'))
+            r = json.load(open(json_out, encoding='utf-8'))
+            results[v] = r
+            t = r['summary']['total']
+            if t['error'] >= t['n']:
+                # 1水準が全滅したら残りも同じになる。時間を浪費せず止める。
+                sys.exit(f'\nERROR: {args.param}={v} の全{t["n"]}戦がエラーになりました。'
+                         ' 掃引を中止します。')
 
     # ---- 比較表 ----
     print('\n' + '=' * 78)
@@ -116,6 +156,16 @@ def main():
         print(f'{str(v):>14} {mean:>12.4f} {se:>8.4f} '
               f'{t["win"]:>4}{t["loss"]:>4}{t["draw"]:>4} '
               f'{drawRate*100:>6.1f}% {t["mean_hit_rate"]:>7.3f} {t["error"]:>6}')
+
+    # 全試合がエラーだった水準は比較から外す。混ぜると nan が伝播し、
+    # 「差は十分。この水準を採用してよい」という誤った結論が出る(2026-09-11に発生)。
+    bad = [r for r in rows if r[3]['error'] >= r[3]['n'] or r[1] != r[1]]
+    for v, mean, se, t, dr in bad:
+        print(f'  !! {args.param}={v} は全{t["n"]}戦がエラー。比較から除外する')
+    rows = [r for r in rows if r not in bad]
+    if not rows:
+        sys.exit('\nERROR: 有効な結果がありません。'
+                 ' エージェントが正しく読み込めているか(セル3の疎通確認)を先に確認すること。')
 
     if len(rows) >= 2:
         rows.sort(key=lambda r: -r[1])
