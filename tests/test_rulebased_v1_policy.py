@@ -52,7 +52,7 @@ class _Discrete:
 
 
 ACTION_SPACE = {"turn": _Discrete(len(TURN_TABLE)), "speed": _Discrete(3),
-                "alt": _Discrete(6), "target": _Discrete(6)}
+                "alt": _Discrete(7), "target": _Discrete(6)}
 
 
 def make_obs(idx=1, x=0.0, y=0.0, marginSide=150.0, marginFront=150.0, marginBack=150.0,
