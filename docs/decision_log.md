@@ -1638,3 +1638,60 @@ BenchMark 同士の 0.4931 との差は **-0.007**。**互角、わずかに下*
 未実装の仮説から選ぶ段階に入った。最有力は H-4（外側2機の片道浸透＋内側2機の囮）で、
 調査によれば前回大会の上位入賞者が実装し、防衛装備庁の公式解説動画でも
 観測された構成である。現在の散開（4機とも同役で50km等間隔）とは質的に異なる。
+
+---
+
+## 2026-09-14: 配布データが更新されていた。ただしシミュレータ本体と評価ルールは不変
+
+新しい `simulator_dist.zip`（187MB）をダウンロードしたので、CRC-32 で全ファイルを
+手元の展開物と突き合わせた（展開せずに比較）。
+
+### 変わっていないもの（byte単位で同一）
+
+- **`dist/linux/*.whl` 9個すべて**（asrcaisim1 本体、BasicAirToAirCombatModels01、
+  r8_contest_models、MatchMaker など）
+- **`common/*.json`**（ミッション設定・初期配置）
+- **`Agents/BenchMark/*`・`Agents/MyAgent/*`**
+- `src/validator.py`
+
+**つまりシミュレータの挙動と評価ルールは一切変わっていない。
+これまでの測定値（現行 0.4862、BenchMark 同士 0.4931 など）はすべて有効。**
+
+### 変わったもの
+
+| ファイル | 変更内容 |
+|---|---|
+| **`handyrl/envs/ASRC/ASRCAISim1.py`** | **実質的な修正。** `factoryConfigReplacer` を新設し、**学習環境でも護衛対象機の周回速度と周回方向を評価環境と同条件でランダム化**する。コメントに「評価環境側の fight.py/evaluator.py と同じ処理」と明記 |
+| `R8_contest_*_sample_{S,M}.yaml` | 護衛対象機の `maximum_speed` を [0.8,1.2] → [0.9,1.1]（周回速度225〜275m/s）、`velocity: 250.0` を明示 |
+| `r8_contest_scenario.dox` | 「Red は反時計回りに周回」→「**周回方向も東側とは独立にランダム**」と記述を修正 |
+| `dist/linux/requirements.txt` | **`ray[default,tune,rllib]==2.46.0` を追加**（ray をピン留め） |
+| `src/fight.py` | **コメントのみ**（コード変更ゼロ）。旧コメントが実装と食い違っていたのを実際の式に修正 |
+| `make_agent.ipynb` | 誤字修正（`R8ContestPyAgentSamle01` → `Sample01`） |
+| `R8ContestAgentSample01.cpp`, `*.dox` 2件 | サンプル/ドキュメントの更新 |
+
+### これは「RL学習環境の修正版」だった
+
+セミナーで予告されていた修正版はこれだと考えられる。**修正の中身はすべて
+「学習環境を評価環境に合わせる」もの**であり、シミュレータ本体ではない。
+
+学習時に護衛対象機の周回方向・速度がランダム化されていなかったため、
+**学習したエージェントが評価環境とズレる**問題があった。Phase3（RL）の直前に
+これが判明したのは幸運だった。旧版で学習していたら、評価環境で性能が出ない
+エージェントができていた可能性が高い。
+
+なお `src/fight.py` のコメント修正は、我々が自力でコードから読み取った得点式
+（`0.6 + 0.3*hit_rate + time_bonus`）と完全に一致していた。読み取りは正しかった。
+
+### 取り込み方
+
+我々が修正した4ファイル（`fight.py`・`validator.py`・`main.py`・`train.py`・
+`batcher.py`・`reward_models.json`）について、**向こうが変更したのは `fight.py` の
+コメントのみ**であることを初回取り込み時のバージョンと比較して確認した。
+競合が無いため、我々が触っていないファイルは新版で置き換え、`fight.py` は
+コメント部分だけを差し替えて我々の修正を保持した。
+
+### 未対応: Kaggle Dataset の更新が必要
+
+`dist/linux/requirements.txt` に ray のピン留めが入ったため、Kaggle Dataset
+`masahirotatsuta/asrc-simulator-dist` を更新しないと、学習時に ray 2.58.0
+（ピン無しで解決される最新版）が入り続ける。**Phase3 を始める前に更新すること。**

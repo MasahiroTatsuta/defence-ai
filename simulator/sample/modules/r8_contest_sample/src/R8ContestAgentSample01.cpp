@@ -399,6 +399,16 @@ void R8ContestAgentSample01::initialize(){
 		}
 	}
 
+	//彼機の2次元航跡(IRST)
+	if(maxEnemy2DNum>0 && enemy_2d_dim>0){
+        Eigen::VectorXi shape=Eigen::Vector2i(maxEnemy2DNum,enemy_2d_dim);
+        observation_space_dict["enemy_2d"]=spaces.attr("Box")(floatLow,floatHigh,shape,py::dtype::of<float>());
+		if(use_observation_mask){
+			Eigen::VectorXi shape=Eigen::VectorXi::Constant(1,maxEnemy2DNum);
+			observation_mask_space_dict["enemy_2d"]=spaces.attr("Box")(floatLow,floatHigh,shape,py::dtype::of<float>());
+		}
+	}
+
 	//味方誘導弾
 	if(maxFriendMissileNum>0 && friend_missile_dim>0){
         Eigen::VectorXi shape=Eigen::Vector2i(maxFriendMissileNum,friend_missile_dim);
@@ -1302,7 +1312,7 @@ Eigen::VectorXf R8ContestAgentSample01::makeFriendStateObservation(const nl::jso
 		ret(ofs)=roll;
 		ret(ofs+1)=alpha;
 		ret(ofs+2)=beta;
-		ofs+3;
+		ofs+=3;
 	}
 
 	//角速度
