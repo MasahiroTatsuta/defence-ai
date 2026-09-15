@@ -1,0 +1,108 @@
+# AGENTS.md — 第5回 空戦AIチャレンジ オープン部門
+
+このリポジトリ全体に適用するCodexの作業指示。ユーザーへの説明・記録は日本語を基本とし、
+初心者が判断できるよう、変更の目的・検証結果・未確認事項を具体的に説明する。
+
+## セッション開始時に読むもの
+
+1. [docs/HANDOFF.md](docs/HANDOFF.md) — 現在地、測定の作法、次の候補。
+2. [docs/RULES.md](docs/RULES.md) — 必須ルール。必ず読んで守る。
+3. [docs/decision_log.md](docs/decision_log.md) — 最新の記録と、今回の作業に関係する過去の判断・失敗。
+4. 実行する場合は [kaggle_nb/notebooks/notebook_cells.md](kaggle_nb/notebooks/notebook_cells.md)。
+
+背景・配布物・環境仕様の詳細は [docs/project_context.md](docs/project_context.md) にある
+（旧 `CLAUDE.md` から移行）。`CLAUDE.md` と `.claude/RULES.md` は互換入口。
+新しい実測・実装と古い説明が食い違う場合は日付とコードを照合し、訂正された最新記録を優先する。
+`docs/strategy_current.md` は2026-09-12のスナップショットで、現行の数値ではない。
+コードの過去の設計コメントと、`args.json` / `config.json` の実際の値も区別する。
+
+## 必須ルールの要点
+
+- Agentロジック・報酬・依存関係など大きな変更の前に、変更前の状態をコミットで保存する。
+  最初に `git status --short` を確認し、既存のユーザー変更を取り消さない。
+- APIトークン等は環境変数・gitignore対象の `.env`・Kaggle Secrets 等で扱う。
+  コード、ログ、出力、コミットに実値を含めない。`.env.example` はプレースホルダのみ。
+- 評価環境のバージョンと制約を守る。ローカルの軽量テストは提出互換性の保証ではない。
+- プロジェクトは `~/dev/defence-ai` に置く。iCloud同期対象のDesktop/Documentsへ移さない。
+  提出用zip単体をDesktopへコピーする既存運用は [submissions/README.md](submissions/README.md) に従う。
+
+## プロジェクトの目的と現在地（2026-09-14の記録）
+
+- ASRCAISim1 v2.0.1を使う空戦シミュレーション競技。目標は上位10位と創意工夫レポートの提出。
+  締切は記録上2026-12-04 23:59、最終評価はランキング50%・レポート50%。
+- 開発対象は `Agents/RuleBasedV1`。現行は500戦の平均スコア **0.4862**、
+  BenchMark同士は200戦で **0.4931**。実質互角であり、単発の0.528を現在の実力と扱わない。
+- 現行設定は `cruiseAltIndex=5` / `evadeAltIndex=5`（18,000m指定）、
+  `weaveDeg=0`、`evadeOffsetDeg=180`、`breakThreshold=0.05`。
+  完全な設定は `Agents/RuleBasedV1/args.json` / `config.json` を読む。
+- 単純なパラメータ掃引は打ち止めという判断。次は構造変更の仮説検証またはRLへの移行。
+  未実装候補は `docs/HANDOFF.md` / `docs/deepresearch_bvr_tactics.md` にある。
+- Phase1/2は実施済みだが、旧学習環境のバージョン逸脱と周回条件の不一致が判明したため再学習前提。
+  RL再開前にKaggle Dataset `masahirotatsuta/asrc-simulator-dist` の更新状況を確認し、
+  新配布の `dist/linux/`（`ray[default,tune,rllib]==2.46.0` 指定を含む）を使う。
+  配布更新で評価用wheel・ミッション・BenchMarkは不変だったという記録があり、既存の対戦測定は有効。
+- 投稿機能の開放状況やクラウド利用枠は記録時点の情報。外部サービスを実際に使う際に再確認する。
+
+## コードの役割
+
+| 場所 | 役割 |
+|---|---|
+| `Agents/RuleBasedV1/__init__.py` | `RoleBasedPolicy` の判断と提出必須4関数 |
+| `Agents/RuleBasedV1/agent.py` | 観測・行動空間、シミュレータへの制御出力 |
+| `Agents/RuleBasedV1/args.json` / `config.json` | 方策パラメータ / 行動テーブル・モデル設定 |
+| `Agents/MyAgent` / `Agents/BenchMark` | 配布の提出サンプル / 比較相手。開発中のRuleBasedV1と混同しない |
+| `src/fight.py` / `src/validator.py` | 評価・計測の実体。配布物にプロジェクト独自修正がある |
+| `kaggle_nb/` | 環境構築・対戦評価・掃引・診断・結果回収 |
+| `tutorial/` | 初級セミナー教材（SimpleAgent・RLAgent・報酬） |
+| `simulator/` | 配布ソース・HandyRL等。独自修正があるため新版で一括上書きしない |
+| `experiments/` / `checkpoints/` / `submissions/` | 実験記録 / 重み / 提出物。それぞれのREADMEに従う |
+
+## 実行環境と確認コマンド
+
+ローカルはIntel Mac・8GB RAM・GPUなし。macOS版ASRCAISim1 wheelはarm64専用で使えない。
+**ローカルでrayを起動しない。スモークテストもKaggleで行う。**
+ローカルでは編集、Policyの軽量テスト、ログ解析を行う。
+
+```bash
+# リポジトリルートで実行。ASRCAISim1をスタブする軽量テスト
+.venv/bin/python tests/test_rulebased_v1_policy.py
+```
+
+対戦評価はKaggle CPU、RL学習はKaggle（GPUを使う本番学習を含む）。
+Notebookの既存セル一式はCPU評価用なので、学習手順と混同しない。
+Dockerは必要時の予備手段。`defence-ai-cpu:latest` は2026-09-07に削除された記録がある。
+再構築する場合は `dockerfiles/Dockerfile.cpu` と `dist/linux` を使用し、
+コンテナ内では `python3` ではなく `python` を使う。CPU 2コア・メモリ3〜4GBに抑える。
+
+```bash
+# Kaggle専用。リポジトリルートで実行
+bash kaggle_nb/setup.sh validate
+/tmp/venv310/bin/python tests/test_rulebased_v1_policy.py
+/tmp/venv310/bin/python validate.py --myagent-module-path Agents/RuleBasedV1 --num-validation 1 --make-log 0
+```
+
+Kaggleの詳細な評価・掃引・結果回収手順はNotebookセルの正本を使う。
+`--myagent-module-path` 等はCWDからの相対パス。`run_matches.py` の `--num N` は
+陣営ごとN戦、合計2N戦。学習環境は `setup.sh train` を使う。
+
+評価仕様: Python 3.10 / tensorflow 2.13.0 / torch 2.7.0 / scikit-learn 1.6.1 /
+lightgbm 4.5.0 / pandas 2.1.4 / timeout-decorator 0.5.0 / opencv-python-headless 4.11.0.86。
+vCPU 4・メモリ16GB・GPUなし・オフライン。行動出力3秒以内、実行時メモリ7.5GB、提出zip 64MB以内。
+`validate.py` の `--time-out 3.0` / `--memory-limit 7.5` は変更しない。
+
+## 実験と検証の進め方
+
+- 対戦に関わるコードを変更したら、軽量テスト → Kaggleで1戦完走 → 両陣営で多数戦、の順に確認。
+  文書だけの変更ではリンク・差分・参照の整合性を確認する。
+- 強さの比較は**平均スコアと標準誤差（SE）**。1試合の観察は診断用。
+  差が **2 SE未満なら採用しない**。測定を増やし、エラー試合数も必ず確認する。
+- 値が動かない場合は、観測分布と行動テーブルの上限・下限を確認する。
+  既存の行動空間の範囲外を指定しても効果を試したことにはならない。
+- 掃引用モジュール名は `run_sweep.py` の `sanitize()` を通す。
+  エラー・欠損・NaNを成功や採用根拠に変換しない。
+- Kaggle出力の回収は `fetch_kernel.py` を使う（既存CLIで認証失敗の実績）。
+  APIはSave Versionした出力を返すため、実行版・内容・ハッシュで結果の新しさを確認する。
+- 実験の設定・結果・環境・対応重みを `experiments/<日付>_<実験名>/` に記録。
+  判断理由は `docs/decision_log.md`、引き継ぎ状況は `docs/HANDOFF.md` を更新する。
+- `zip_data/`・`dist/`・重み・提出zipはGit対象外。提出は必須4関数と関連ファイルを
+  zip直下に置き、サイズと評価環境での完走を確認し、`submissions/log.md` に記録する。

@@ -1,0 +1,807 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+リポジトリ: /kaggle/working/defence-ai （基準コードのハッシュはセル3で確認）
+=== mode=validate repo=/kaggle/working/defence-ai venv=/tmp/venv310 ===
+--- python3.10: Python 3.10.12
+=== mode=validate repo=/kaggle/working/defence-ai venv=/tmp/venv310 ===
+--- python3.10: Python 3.10.12
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 45.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 470.6/470.6 kB 18.3 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 45.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 470.6/470.6 kB 18.3 MB/s eta 0:00:00
+--- venv: Python 3.10.12
+--- venv: Python 3.10.12
+--- wheels: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+--- installing ASRCAISim1 wheels
+--- wheels: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+--- installing ASRCAISim1 wheels
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- import check
+--- import check
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+torch 2.7.0+cpu
+torch 2.7.0+cpu
+pandas 2.1.4
+--- nproc: 4   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+
+pandas 2.1.4
+--- nproc: 4   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Python・利用ライブラリ・シミュレータimport: OK
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Python・利用ライブラリ・シミュレータimport: OK
+― 射撃: どの役割でも撃てるものは撃つ（初版の最大の失敗を防ぐ） ―
+  OK   アタッカーは護衛対象機を優先する {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 2}
+  OK   アタッカーも敵戦闘機を撃つ {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   護衛対象機が見えなくても敵戦闘機を撃つ {'az': 0.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   ディフェンダーは敵戦闘機を優先する {'az': 15.0, 'speed': 1, 'alt': 2, 'target': 1}
+  OK   ディフェンダーも護衛対象機を撃つ {'az': -180.0, 'speed': 1, 'alt': 2, 'target': 2}
+― 射撃は正規化射程で判断する（BenchMark と同じ kShoot=0.25） ―
+  OK   正規化射程 0.20 (<=0.25) なら撃つ
+  OK   正規化射程 0.40 では、距離が近くても撃たない
+  OK   正規化射程が良くても距離の保険(80km)を超えたら撃たない
+― 離脱: 相手の包絡線に入ったら、警報が無くても離脱する ―
+― 射撃: どの役割でも撃てるものは撃つ（初版の最大の失敗を防ぐ） ―
+  OK   アタッカーは護衛対象機を優先する {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 2}
+  OK   アタッカーも敵戦闘機を撃つ {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   護衛対象機が見えなくても敵戦闘機を撃つ {'az': 0.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   ディフェンダーは敵戦闘機を優先する {'az': 15.0, 'speed': 1, 'alt': 2, 'target': 1}
+  OK   ディフェンダーも護衛対象機を撃つ {'az': -180.0, 'speed': 1, 'alt': 2, 'target': 2}
+― 射撃は正規化射程で判断する（BenchMark と同じ kShoot=0.25） ―
+  OK   正規化射程 0.20 (<=0.25) なら撃つ
+  OK   正規化射程 0.40 では、距離が近くても撃たない
+  OK   正規化射程が良くても距離の保険(80km)を超えたら撃たない
+― 離脱: 相手の包絡線に入ったら、警報が無くても離脱する ―
+準備完了。保存先: /kaggle/working/h4_confirm_20260915T051504Z_c189c9
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+=====Agent classes=====
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+Agent_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.B_h4.agent.RuleBasedV1Agent'>
+=====Policies=====
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+Policy_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.B_h4.H4Policy'>
+=====Policy Map (at reset)=====
+Blue_1_1:Agent_1:Policy_1  ->  Policy_1
+Blue_1_2:Agent_1:Policy_1  ->  Policy_1
+Blue_1_3:Agent_1:Policy_1  ->  Policy_1
+Blue_1_4:Agent_1:Policy_1  ->  Policy_1
+Red_0_1:Agent_0:Policy_0  ->  Policy_0
+Red_0_2:Agent_0:Policy_0  ->  Policy_0
+Red_0_3:Agent_0:Policy_0  ->  Policy_0
+Red_0_4:Agent_0:Policy_0  ->  Policy_0
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_1_1:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_1_2:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_1_3:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_1_4:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_0_1:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF1
+}
+Red_0_2:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF2
+}
+Red_0_3:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF3
+}
+Red_0_4:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF4
+}
+Making logs
+Time elapsed: 63.26984119415283[s]
+winner= Red
+match 0: 4756019 [Bytes] so far
+match 0: Red 0 vs Blue 1, winner Red
+
+num fights: 1
+Log size for fight 0: 0.0020579788833856583 [GB]
+
+Saved the result to /kaggle/working/h4_confirm_20260915T051504Z_c189c9/preflight/B_h4/Red/0/validation_results.json
+
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Blue
+
+---fight 1---
+=====Agent classes=====
+Agent_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.B_h4.agent.RuleBasedV1Agent'>
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+=====Policies=====
+Policy_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.B_h4.H4Policy'>
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+=====Policy Map (at reset)=====
+Blue_0_1:Agent_0:Policy_0  ->  Policy_0
+Blue_0_2:Agent_0:Policy_0  ->  Policy_0
+Blue_0_3:Agent_0:Policy_0  ->  Policy_0
+Blue_0_4:Agent_0:Policy_0  ->  Policy_0
+Red_1_1:Agent_1:Policy_1  ->  Policy_1
+Red_1_2:Agent_1:Policy_1  ->  Policy_1
+Red_1_3:Agent_1:Policy_1  ->  Policy_1
+Red_1_4:Agent_1:Policy_1  ->  Policy_1
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_0_1:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_0_2:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_0_3:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_0_4:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_1_1:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF1
+}
+Red_1_2:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF2
+}
+Red_1_3:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF3
+}
+Red_1_4:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF4
+}
+Making logs
+Time elapsed: 60.39814758300781[s]
+winner= Blue
+match 0: 4657751 [Bytes] so far
+match 0: Red 0 vs Blue 1, winner Blue
+
+num fights: 1
+Log size for fight 0: 0.0020977314561605453 [GB]
+
+Saved the result to /kaggle/working/h4_confirm_20260915T051504Z_c189c9/preflight/B_h4/Blue/0/validation_results.json
+
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+=====Agent classes=====
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+Agent_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.A_current.agent.RuleBasedV1Agent'>
+=====Policies=====
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+Policy_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.A_current.RoleBasedPolicy'>
+=====Policy Map (at reset)=====
+Blue_1_1:Agent_1:Policy_1  ->  Policy_1
+Blue_1_2:Agent_1:Policy_1  ->  Policy_1
+Blue_1_3:Agent_1:Policy_1  ->  Policy_1
+Blue_1_4:Agent_1:Policy_1  ->  Policy_1
+Red_0_1:Agent_0:Policy_0  ->  Policy_0
+Red_0_2:Agent_0:Policy_0  ->  Policy_0
+Red_0_3:Agent_0:Policy_0  ->  Policy_0
+Red_0_4:Agent_0:Policy_0  ->  Policy_0
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_1_1:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_1_2:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_1_3:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_1_4:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_0_1:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF1
+}
+Red_0_2:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF2
+}
+Red_0_3:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF3
+}
+Red_0_4:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF4
+}
+Making logs
+Time elapsed: 116.17994523048401[s]
+winner= Draw
+match 0: 8539702 [Bytes] so far
+match 0: Red 0 vs Blue 1, winner Draw
+
+num fights: 1
+Log size for fight 0: 0.0036362241953611374 [GB]
+
+Saved the result to /kaggle/working/h4_confirm_20260915T051504Z_c189c9/preflight/A_current/Red/0/validation_results.json
+
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Blue
+
+---fight 1---
+=====Agent classes=====
+Agent_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.A_current.agent.RuleBasedV1Agent'>
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+=====Policies=====
+Policy_0  =  <class '_sweep.h4_confirm_20260915T051504Z_c189c9.A_current.RoleBasedPolicy'>
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+=====Policy Map (at reset)=====
+Blue_0_1:Agent_0:Policy_0  ->  Policy_0
+Blue_0_2:Agent_0:Policy_0  ->  Policy_0
+Blue_0_3:Agent_0:Policy_0  ->  Policy_0
+Blue_0_4:Agent_0:Policy_0  ->  Policy_0
+Red_1_1:Agent_1:Policy_1  ->  Policy_1
+Red_1_2:Agent_1:Policy_1  ->  Policy_1
+Red_1_3:Agent_1:Policy_1  ->  Policy_1
+Red_1_4:Agent_1:Policy_1  ->  Policy_1
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_0_1:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_0_2:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_0_3:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_0_4:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_1_1:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF1
+}
+Red_1_2:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF2
+}
+Red_1_3:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF3
+}
+Red_1_4:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF4
+}
+Making logs
+Time elapsed: 124.92268443107605[s]
+winner= Draw
+match 0: 8970565 [Bytes] so far
+match 0: Red 0 vs Blue 1, winner Draw
+
+num fights: 1
+Log size for fight 0: 0.004052555188536644 [GB]
+
+Saved the result to /kaggle/working/h4_confirm_20260915T051504Z_c189c9/preflight/A_current/Blue/0/validation_results.json
+
+_sweep/h4_confirm_20260915T051504Z_c189c9/B_h4 vs Agents/BenchMark: 200戦 (Red/Blue 各100戦), 並列4
+  [1/200] Red  ELIMINATION  経過2分 残り352分
+  [2/200] Red  ELIMINATION  経過2分 残り211分
+  [3/200] Red  ELIMINATION  経過2分 残り140分
+  [4/200] Red  ELIMINATION  経過2分 残り109分
+  [5/200] Red  ELIMINATION  経過3分 残り130分
+  [6/200] Red  ELIMINATION  経過4分 残り119分
+  [7/200] Red  ELIMINATION  経過5分 残り129分
+  [8/200] Red  ELIMINATION  経過5分 残り112分
+  [9/200] Red  ELIMINATION  経過5分 残り107分
+  [10/200] Red  ELIMINATION  経過6分 残り106分
+  [11/200] Red  ELIMINATION  経過6分 残り96分
+  [12/200] Red  ELIMINATION  経過6分 残り100分
+  [13/200] Red  ELIMINATION  経過7分 残り98分
+  [14/200] Red  ELIMINATION  経過9分 残り113分
+  [15/200] Red  ELIMINATION  経過9分 残り105分
+  [16/200] Red  TIMEUP       経過10分 残り110分
+  [17/200] Red  ELIMINATION  経過10分 残り103分
+  [18/200] Red  PENALTY      経過10分 残り98分
+  [19/200] Red  ELIMINATION  経過11分 残り103分
+  [20/200] Red  ELIMINATION  経過12分 残り105分
+  [21/200] Red  ELIMINATION  経過12分 残り99分
+  [22/200] Red  ELIMINATION  経過12分 残り94分
+  [23/200] Red  ELIMINATION  経過13分 残り98分
+  [24/200] Red  ELIMINATION  経過14分 残り100分
+  [25/200] Red  ELIMINATION  経過14分 残り96分
+  [26/200] Red  ELIMINATION  経過14分 残り93分
+  [27/200] Red  ELIMINATION  経過15分 残り93分
+  [28/200] Red  ELIMINATION  経過15分 残り90分
+  [29/200] Red  ELIMINATION  経過15分 残り89分
+  [30/200] Red  ELIMINATION  経過16分 残り93分
+  [31/200] Red  ELIMINATION  経過17分 残り91分
+  [32/200] Red  ELIMINATION  経過17分 残り88分
+  [33/200] Red  ELIMINATION  経過17分 残り85分
+  [34/200] Red  ELIMINATION  経過18分 残り89分
+  [35/200] Red  ELIMINATION  経過19分 残り88分
+  [36/200] Red  TIMEUP       経過20分 残り91分
+  [37/200] Red  ELIMINATION  経過20分 残り88分
+  [38/200] Red  ELIMINATION  経過20分 残り86分
+  [39/200] Red  ELIMINATION  経過21分 残り85分
+  [40/200] Red  ELIMINATION  経過21分 残り83分
+  [41/200] Red  ELIMINATION  経過22分 残り85分
+  [42/200] Red  ELIMINATION  経過22分 残り84分
+  [43/200] Red  ELIMINATION  経過23分 残り83分
+  [44/200] Red  ELIMINATION  経過23分 残り82分
+  [45/200] Red  ELIMINATION  経過24分 残り82分
+  [46/200] Red  ELIMINATION  経過24分 残り80分
+  [47/200] Red  PENALTY      経過25分 残り82分
+  [48/200] Red  ELIMINATION  経過25分 残り80分
+  [49/200] Red  ELIMINATION  経過26分 残り80分
+  [50/200] Red  ELIMINATION  経過26分 残り78分
+  [51/200] Red  ELIMINATION  経過27分 残り78分
+  [52/200] Red  ELIMINATION  経過27分 残り78分
+  [53/200] Red  ELIMINATION  経過28分 残り78分
+  [54/200] Red  ELIMINATION  経過28分 残り76分
+  [55/200] Red  ELIMINATION  経過29分 残り76分
+  [56/200] Red  TIMEUP       経過30分 残り78分
+  [57/200] Red  ELIMINATION  経過30分 残り76分
+  [58/200] Red  ELIMINATION  経過30分 残り74分
+  [59/200] Red  ELIMINATION  経過31分 残り75分
+  [60/200] Red  ELIMINATION  経過32分 残り75分
+  [61/200] Red  ELIMINATION  経過32分 残り74分
+  [62/200] Red  ELIMINATION  経過32分 残り72分
+  [63/200] Red  ELIMINATION  経過33分 残り73分
+  [64/200] Red  ELIMINATION  経過34分 残り73分
+  [65/200] Red  ELIMINATION  経過34分 残り71分
+  [66/200] Red  ELIMINATION  経過35分 残り71分
+  [67/200] Red  ELIMINATION  経過36分 残り71分
+  [68/200] Red  ELIMINATION  経過36分 残り69分
+  [69/200] Red  ELIMINATION  経過37分 残り69分
+  [70/200] Red  ELIMINATION  経過37分 残り69分
+  [71/200] Red  ELIMINATION  経過37分 残り67分
+  [72/200] Red  ELIMINATION  経過37分 残り67分
+  [73/200] Red  ELIMINATION  経過38分 残り67分
+  [74/200] Red  ELIMINATION  経過39分 残り66分
+  [75/200] Red  ELIMINATION  経過39分 残り66分
+  [76/200] Red  ELIMINATION  経過40分 残り65分
+  [77/200] Red  ELIMINATION  経過40分 残り64分
+  [78/200] Red  ELIMINATION  経過41分 残り64分
+  [79/200] Red  ELIMINATION  経過41分 残り63分
+  [80/200] Red  ELIMINATION  経過41分 残り62分
+  [81/200] Red  ELIMINATION  経過42分 残り62分
+  [82/200] Red  ELIMINATION  経過42分 残り61分
+  [83/200] Red  ELIMINATION  経過42分 残り60分
+  [84/200] Red  ELIMINATION  経過43分 残り59分
+  [85/200] Red  ELIMINATION  経過44分 残り60分
+  [86/200] Red  ELIMINATION  経過44分 残り59分
+  [87/200] Red  ELIMINATION  経過44分 残り58分
+  [88/200] Red  ELIMINATION  経過45分 残り58分
+  [89/200] Red  ELIMINATION  経過46分 残り58分
+  [90/200] Red  ELIMINATION  経過46分 残り57分
+  [91/200] Red  ELIMINATION  経過47分 残り56分
+  [92/200] Red  ELIMINATION  経過48分 残り56分
+  [93/200] Red  ELIMINATION  経過48分 残り55分
+  [94/200] Red  ELIMINATION  経過48分 残り54分
+  [95/200] Red  ELIMINATION  経過49分 残り54分
+  [96/200] Red  ELIMINATION  経過49分 残り53分
+  [97/200] Red  ELIMINATION  経過50分 残り53分
+  [98/200] Red  ELIMINATION  経過50分 残り52分
+  [99/200] Red  ELIMINATION  経過51分 残り52分
+  [100/200] Red  ELIMINATION  経過51分 残り51分
+  [101/200] Blue PENALTY      経過53分 残り51分
+  [102/200] Blue ELIMINATION  経過53分 残り50分
+  [103/200] Blue ELIMINATION  経過54分 残り51分
+  [104/200] Blue ELIMINATION  経過54分 残り50分
+  [105/200] Blue ELIMINATION  経過54分 残り49分
+  [106/200] Blue ELIMINATION  経過54分 残り48分
+  [107/200] Blue ELIMINATION  経過55分 残り48分
+  [108/200] Blue ELIMINATION  経過55分 残り47分
+  [109/200] Blue ELIMINATION  経過57分 残り47分
+  [110/200] Blue ELIMINATION  経過57分 残り46分
+  [111/200] Blue ELIMINATION  経過57分 残り45分
+  [112/200] Blue ELIMINATION  経過57分 残り45分
+  [113/200] Blue ELIMINATION  経過58分 残り45分
+  [114/200] Blue ELIMINATION  経過58分 残り44分
+  [115/200] Blue ELIMINATION  経過59分 残り43分
+  [116/200] Blue ELIMINATION  経過60分 残り43分
+  [117/200] Blue ELIMINATION  経過60分 残り42分
+  [118/200] Blue ELIMINATION  経過60分 残り42分
+  [119/200] Blue ELIMINATION  経過61分 残り41分
+  [120/200] Blue ELIMINATION  経過61分 残り41分
+  [121/200] Blue ELIMINATION  経過62分 残り40分
+  [122/200] Blue ELIMINATION  経過62分 残り40分
+  [123/200] Blue ELIMINATION  経過62分 残り39分
+  [124/200] Blue ELIMINATION  経過63分 残り39分
+  [125/200] Blue ELIMINATION  経過63分 残り38分
+  [126/200] Blue ELIMINATION  経過64分 残り37分
+  [127/200] Blue PENALTY      経過65分 残り37分
+  [128/200] Blue ELIMINATION  経過65分 残り36分
+  [129/200] Blue ELIMINATION  経過65分 残り36分
+  [130/200] Blue ELIMINATION  経過66分 残り36分
+  [131/200] Blue ELIMINATION  経過67分 残り35分
+  [132/200] Blue ELIMINATION  経過67分 残り35分
+  [133/200] Blue ELIMINATION  経過67分 残り34分
+  [134/200] Blue ELIMINATION  経過68分 残り34分
+  [135/200] Blue ELIMINATION  経過68分 残り33分
+  [136/200] Blue ELIMINATION  経過69分 残り32分
+  [137/200] Blue ELIMINATION  経過69分 残り32分
+  [138/200] Blue ELIMINATION  経過70分 残り31分
+  [139/200] Blue ELIMINATION  経過71分 残り31分
+  [140/200] Blue ELIMINATION  経過71分 残り30分
+  [141/200] Blue ELIMINATION  経過71分 残り30分
+  [142/200] Blue ELIMINATION  経過72分 残り29分
+  [143/200] Blue ELIMINATION  経過72分 残り29分
+  [144/200] Blue ELIMINATION  経過73分 残り28分
+  [145/200] Blue ELIMINATION  経過74分 残り28分
+  [146/200] Blue ELIMINATION  経過74分 残り27分
+  [147/200] Blue ELIMINATION  経過74分 残り27分
+  [148/200] Blue ELIMINATION  経過75分 残り26分
+  [149/200] Blue ELIMINATION  経過75分 残り26分
+  [150/200] Blue ELIMINATION  経過76分 残り25分
+  [151/200] Blue ELIMINATION  経過76分 残り25分
+  [152/200] Blue ELIMINATION  経過77分 残り24分
+  [153/200] Blue ELIMINATION  経過77分 残り24分
+  [154/200] Blue ELIMINATION  経過78分 残り23分
+  [155/200] Blue ELIMINATION  経過78分 残り23分
+  [156/200] Blue ELIMINATION  経過78分 残り22分
+  [157/200] Blue ELIMINATION  経過79分 残り22分
+  [158/200] Blue ELIMINATION  経過79分 残り21分
+  [159/200] Blue ELIMINATION  経過80分 残り21分
+  [160/200] Blue ELIMINATION  経過81分 残り20分
+  [161/200] Blue ELIMINATION  経過81分 残り20分
+  [162/200] Blue ELIMINATION  経過81分 残り19分
+  [163/200] Blue TIMEUP       経過84分 残り19分
+  [164/200] Blue TIMEUP       経過84分 残り18分
+  [165/200] Blue ELIMINATION  経過84分 残り18分
+  [166/200] Blue ELIMINATION  経過84分 残り17分
+  [167/200] Blue ELIMINATION  経過86分 残り17分
+  [168/200] Blue ELIMINATION  経過86分 残り16分
+  [169/200] Blue ELIMINATION  経過86分 残り16分
+  [170/200] Blue ELIMINATION  経過86分 残り15分
+  [171/200] Blue ELIMINATION  経過87分 残り15分
+  [172/200] Blue ELIMINATION  経過88分 残り14分
+  [173/200] Blue ELIMINATION  経過88分 残り14分
+  [174/200] Blue ELIMINATION  経過88分 残り13分
+  [175/200] Blue ELIMINATION  経過89分 残り13分
+  [176/200] Blue ELIMINATION  経過90分 残り12分
+  [177/200] Blue ELIMINATION  経過90分 残り12分
+  [178/200] Blue ELIMINATION  経過90分 残り11分
+  [179/200] Blue ELIMINATION  経過91分 残り11分
+  [180/200] Blue ELIMINATION  経過92分 残り10分
+  [181/200] Blue ELIMINATION  経過92分 残り10分
+  [182/200] Blue ELIMINATION  経過92分 残り9分
+  [183/200] Blue ELIMINATION  経過93分 残り9分
+  [184/200] Blue ELIMINATION  経過94分 残り8分
+  [185/200] Blue ELIMINATION  経過94分 残り8分
+  [186/200] Blue ELIMINATION  経過94分 残り7分
+  [187/200] Blue ELIMINATION  経過95分 残り7分
+  [188/200] Blue ELIMINATION  経過96分 残り6分
+  [189/200] Blue ELIMINATION  経過96分 残り6分
+  [190/200] Blue ELIMINATION  経過96分 残り5分
+  [191/200] Blue ELIMINATION  経過97分 残り5分
+  [192/200] Blue ELIMINATION  経過97分 残り4分
+  [193/200] Blue ELIMINATION  経過98分 残り4分
+  [194/200] Blue ELIMINATION  経過98分 残り3分
+  [195/200] Blue ELIMINATION  経過99分 残り3分
+  [196/200] Blue ELIMINATION  経過99分 残り2分
+  [197/200] Blue ELIMINATION  経過99分 残り2分
+  [198/200] Blue ELIMINATION  経過100分 残り1分
+  [199/200] Blue ELIMINATION  経過101分 残り1分
+  [200/200] Blue ELIMINATION  経過101分 残り0分
+
+==============================================================================
+Red       80勝  17敗   3分  勝率  80.0%  平均スコア 0.636  エラー 0
+         命中率 0.095(公式式 0.085)  時間点 0.089  平均決着時間 948s  900秒以内 47/97
+         終了理由 {'ELIMINATION': 95, 'TIMEUP': 3, 'PENALTY': 2}
+Blue      75勝  23敗   2分  勝率  75.0%  平均スコア 0.606  エラー 0
+         命中率 0.089(公式式 0.076)  時間点 0.089  平均決着時間 935s  900秒以内 54/98
+         終了理由 {'PENALTY': 2, 'ELIMINATION': 96, 'TIMEUP': 2}
+------------------------------------------------------------------------------
+合計       155勝  40敗   5分  勝率  77.5%  平均スコア 0.621  エラー 0
+         命中率 0.092(公式式 0.081)  時間点 0.089  平均決着時間 941s  900秒以内 101/195
+         終了理由 {'ELIMINATION': 191, 'TIMEUP': 5, 'PENALTY': 4}
+==============================================================================
+
+集計を /kaggle/working/h4_confirm_20260915T051504Z_c189c9/B_h4.json に書き出しました
+_sweep/h4_confirm_20260915T051504Z_c189c9/A_current vs Agents/BenchMark: 200戦 (Red/Blue 各100戦), 並列4
+  [1/200] Red  TIMEUP       経過3分 残り577分
+  [2/200] Red  ELIMINATION  経過3分 残り287分
+  [3/200] Red  ELIMINATION  経過3分 残り190分
+  [4/200] Red  TIMEUP       経過3分 残り156分
+  [5/200] Red  ELIMINATION  経過3分 残り130分
+  [6/200] Red  TIMEUP       経過5分 残り169分
+  [7/200] Red  ELIMINATION  経過5分 残り144分
+  [8/200] Red  ELIMINATION  経過6分 残り153分
+  [9/200] Red  ELIMINATION  経過6分 残り135分
+  [10/200] Red  TIMEUP       経過8分 残り148分
+  [11/200] Red  ELIMINATION  経過8分 残り134分
+  [12/200] Red  ELIMINATION  経過8分 残り128分
+  [13/200] Red  ELIMINATION  経過9分 残り127分
+  [14/200] Red  ELIMINATION  経過9分 残り121分
+  [15/200] Red  ELIMINATION  経過10分 残り128分
+  [16/200] Red  ELIMINATION  経過10分 残り119分
+  [17/200] Red  ELIMINATION  経過11分 残り114分
+  [18/200] Red  ELIMINATION  経過11分 残り111分
+  [19/200] Red  ELIMINATION  経過12分 残り111分
+  [20/200] Red  ELIMINATION  経過12分 残り107分
+  [21/200] Red  TIMEUP       経過14分 残り121分
+  [22/200] Red  ELIMINATION  経過14分 残り115分
+  [23/200] Red  TIMEUP       経過14分 残り110分
+  [24/200] Red  TIMEUP       経過15分 残り110分
+  [25/200] Red  ELIMINATION  経過15分 残り106分
+  [26/200] Red  ELIMINATION  経過16分 残り106分
+  [27/200] Red  ELIMINATION  経過17分 残り109分
+  [28/200] Red  TIMEUP       経過18分 残り112分
+  [29/200] Red  ELIMINATION  経過18分 残り108分
+  [30/200] Red  ELIMINATION  経過18分 残り103分
+  [31/200] Red  ELIMINATION  経過19分 残り103分
+  [32/200] Red  ELIMINATION  経過19分 残り99分
+  [33/200] Red  ELIMINATION  経過19分 残り95分
+  [34/200] Red  ELIMINATION  経過20分 残り98分
+  [35/200] Red  TIMEUP       経過22分 残り103分
+  [36/200] Red  PENALTY      経過22分 残り99分
+  [37/200] Red  TIMEUP       経過22分 残り99分
+  [38/200] Red  TIMEUP       経過24分 残り101分
+  [39/200] Red  ELIMINATION  経過24分 残り97分
+  [40/200] Red  PENALTY      経過24分 残り97分
+  [41/200] Red  ELIMINATION  経過24分 残り94分
+  [42/200] Red  TIMEUP       経過26分 残り97分
+  [43/200] Red  ELIMINATION  経過26分 残り94分
+  [44/200] Red  ELIMINATION  経過27分 残り96分
+  [45/200] Red  TIMEUP       経過27分 残り93分
+  [46/200] Red  TIMEUP       経過28分 残り95分
+  [47/200] Red  ELIMINATION  経過28分 残り92分
+  [48/200] Red  ELIMINATION  経過29分 残り91分
+  [49/200] Red  TIMEUP       経過30分 残り92分
+  [50/200] Red  TIMEUP       経過31分 残り94分
+  [51/200] Red  ELIMINATION  経過31分 残り91分
+  [52/200] Red  TIMEUP       経過31分 残り90分
+  [53/200] Red  ELIMINATION  経過33分 残り91分
+  [54/200] Red  ELIMINATION  経過33分 残り89分
+  [55/200] Red  ELIMINATION  経過34分 残り89分
+  [56/200] Red  ELIMINATION  経過34分 残り87分
+  [57/200] Red  ELIMINATION  経過34分 残り86分
+  [58/200] Red  ELIMINATION  経過35分 残り85分
+  [59/200] Red  TIMEUP       経過37分 残り88分
+  [60/200] Red  ELIMINATION  経過37分 残り86分
+  [61/200] Red  TIMEUP       経過37分 残り85分
+  [62/200] Red  TIMEUP       経過38分 残り85分
+  [63/200] Red  ELIMINATION  経過38分 残り83分
+  [64/200] Red  TIMEUP       経過40分 残り86分
+  [65/200] Red  ELIMINATION  経過40分 残り84分
+  [66/200] Red  ELIMINATION  経過40分 残り82分
+  [67/200] Red  ELIMINATION  経過41分 残り81分
+  [68/200] Red  ELIMINATION  経過42分 残り81分
+  [69/200] Red  TIMEUP       経過43分 残り81分
+  [70/200] Red  TIMEUP       経過44分 残り81分
+  [71/200] Red  TIMEUP       経過44分 残り80分
+  [72/200] Red  ELIMINATION  経過44分 残り78分
+  [73/200] Red  TIMEUP       経過45分 残り79分
+  [74/200] Red  TIMEUP       経過47分 残り80分
+  [75/200] Red  ELIMINATION  経過47分 残り78分
+  [76/200] Red  TIMEUP       経過47分 残り77分
+  [77/200] Red  TIMEUP       経過48分 残り77分
+  [78/200] Red  TIMEUP       経過49分 残り76分
+  [79/200] Red  ELIMINATION  経過50分 残り76分
+  [80/200] Red  TIMEUP       経過50分 残り75分
+  [81/200] Red  ELIMINATION  経過51分 残り75分
+  [82/200] Red  TIMEUP       経過52分 残り75分
+  [83/200] Red  ELIMINATION  経過52分 残り74分
+  [84/200] Red  ELIMINATION  経過52分 残り72分
+  [85/200] Red  ELIMINATION  経過53分 残り71分
+  [86/200] Red  TIMEUP       経過54分 残り72分
+  [87/200] Red  ELIMINATION  経過54分 残り71分
+  [88/200] Red  ELIMINATION  経過54分 残り69分
+  [89/200] Red  ELIMINATION  経過55分 残り68分
+  [90/200] Red  ELIMINATION  経過56分 残り68分
+  [91/200] Red  ELIMINATION  経過56分 残り67分
+  [92/200] Red  ELIMINATION  経過56分 残り66分
+  [93/200] Red  ELIMINATION  経過56分 残り65分
+  [94/200] Red  TIMEUP       経過59分 残り67分
+  [95/200] Red  ELIMINATION  経過59分 残り65分
+  [96/200] Red  ELIMINATION  経過59分 残り64分
+  [97/200] Red  TIMEUP       経過60分 残り63分
+  [98/200] Red  TIMEUP       経過62分 残り64分
+  [99/200] Red  ELIMINATION  経過62分 残り63分
+  [100/200] Red  TIMEUP       経過62分 残り62分
+  [101/200] Blue ELIMINATION  経過62分 残り61分
+  [102/200] Blue ELIMINATION  経過62分 残り60分
+  [103/200] Blue ELIMINATION  経過63分 残り60分
+  [104/200] Blue ELIMINATION  経過63分 残り59分
+  [105/200] Blue TIMEUP       経過65分 残り59分
+  [106/200] Blue ELIMINATION  経過65分 残り58分
+  [107/200] Blue TIMEUP       経過66分 残り58分
+  [108/200] Blue TIMEUP       経過67分 残り57分
+  [109/200] Blue TIMEUP       経過68分 残り57分
+  [110/200] Blue ELIMINATION  経過68分 残り55分
+  [111/200] Blue ELIMINATION  経過68分 残り55分
+  [112/200] Blue TIMEUP       経過70分 残り55分
+  [113/200] Blue ELIMINATION  経過70分 残り54分
+  [114/200] Blue ELIMINATION  経過71分 残り53分
+  [115/200] Blue ELIMINATION  経過71分 残り52分
+  [116/200] Blue ELIMINATION  経過72分 残り52分
+  [117/200] Blue ELIMINATION  経過72分 残り51分
+  [118/200] Blue ELIMINATION  経過72分 残り50分
+  [119/200] Blue TIMEUP       経過74分 残り50分
+  [120/200] Blue ELIMINATION  経過74分 残り49分
+  [121/200] Blue ELIMINATION  経過74分 残り48分
+  [122/200] Blue ELIMINATION  経過74分 残り47分
+  [123/200] Blue ELIMINATION  経過75分 残り47分
+  [124/200] Blue TIMEUP       経過77分 残り47分
+  [125/200] Blue TIMEUP       経過77分 残り46分
+  [126/200] Blue ELIMINATION  経過77分 残り45分
+  [127/200] Blue ELIMINATION  経過77分 残り44分
+  [128/200] Blue PENALTY      経過79分 残り44分
+  [129/200] Blue ELIMINATION  経過79分 残り44分
+  [130/200] Blue ELIMINATION  経過79分 残り43分
+  [131/200] Blue TIMEUP       経過80分 残り42分
+  [132/200] Blue ELIMINATION  経過80分 残り41分
+  [133/200] Blue ELIMINATION  経過82分 残り41分
+  [134/200] Blue ELIMINATION  経過82分 残り40分
+  [135/200] Blue TIMEUP       経過83分 残り40分
+  [136/200] Blue TIMEUP       経過83分 残り39分
+  [137/200] Blue TIMEUP       経過84分 残り39分
+  [138/200] Blue TIMEUP       経過85分 残り38分
+  [139/200] Blue ELIMINATION  経過85分 残り37分
+  [140/200] Blue ELIMINATION  経過85分 残り36分
+  [141/200] Blue ELIMINATION  経過87分 残り36分
+  [142/200] Blue TIMEUP       経過87分 残り36分
+  [143/200] Blue ELIMINATION  経過87分 残り35分
+  [144/200] Blue ELIMINATION  経過87分 残り34分
+  [145/200] Blue ELIMINATION  経過88分 残り33分
+  [146/200] Blue ELIMINATION  経過88分 残り33分
+  [147/200] Blue ELIMINATION  経過88分 残り32分
+  [148/200] Blue TIMEUP       経過91分 残り32分
+  [149/200] Blue ELIMINATION  経過91分 残り31分
+  [150/200] Blue ELIMINATION  経過91分 残り30分
+  [151/200] Blue TIMEUP       経過91分 残り30分
+  [152/200] Blue ELIMINATION  経過92分 残り29分
+  [153/200] Blue TIMEUP       経過94分 残り29分
+  [154/200] Blue TIMEUP       経過94分 残り28分
+  [155/200] Blue ELIMINATION  経過94分 残り27分
+  [156/200] Blue ELIMINATION  経過94分 残り26分
+  [157/200] Blue ELIMINATION  経過94分 残り26分
+  [158/200] Blue ELIMINATION  経過95分 残り25分
+  [159/200] Blue TIMEUP       経過96分 残り25分
+  [160/200] Blue ELIMINATION  経過96分 残り24分
+  [161/200] Blue ELIMINATION  経過97分 残り24分
+  [162/200] Blue ELIMINATION  経過97分 残り23分
+  [163/200] Blue ELIMINATION  経過98分 残り22分
+  [164/200] Blue ELIMINATION  経過98分 残り22分
+  [165/200] Blue ELIMINATION  経過98分 残り21分
+  [166/200] Blue ELIMINATION  経過100分 残り20分
+  [167/200] Blue ELIMINATION  経過100分 残り20分
+  [168/200] Blue ELIMINATION  経過100分 残り19分
+  [169/200] Blue TIMEUP       経過101分 残り19分
+  [170/200] Blue ELIMINATION  経過101分 残り18分
+  [171/200] Blue ELIMINATION  経過101分 残り17分
+  [172/200] Blue TIMEUP       経過103分 残り17分
+  [173/200] Blue ELIMINATION  経過103分 残り16分
+  [174/200] Blue ELIMINATION  経過103分 残り15分
+  [175/200] Blue ELIMINATION  経過103分 残り15分
+  [176/200] Blue TIMEUP       経過106分 残り14分
+  [177/200] Blue TIMEUP       経過106分 残り14分
+  [178/200] Blue TIMEUP       経過106分 残り13分
+  [179/200] Blue ELIMINATION  経過106分 残り12分
+  [180/200] Blue ELIMINATION  経過106分 残り12分
+  [181/200] Blue ELIMINATION  経過107分 残り11分
+  [182/200] Blue ELIMINATION  経過108分 残り11分
+  [183/200] Blue TIMEUP       経過109分 残り10分
+  [184/200] Blue ELIMINATION  経過109分 残り9分
+  [185/200] Blue ELIMINATION  経過110分 残り9分
+  [186/200] Blue ELIMINATION  経過110分 残り8分
+  [187/200] Blue ELIMINATION  経過110分 残り8分
+  [188/200] Blue ELIMINATION  経過111分 残り7分
+  [189/200] Blue ELIMINATION  経過111分 残り6分
+  [190/200] Blue ELIMINATION  経過112分 残り6分
+  [191/200] Blue TIMEUP       経過114分 残り5分
+  [192/200] Blue TIMEUP       経過114分 残り5分
+  [193/200] Blue ELIMINATION  経過114分 残り4分
+  [194/200] Blue ELIMINATION  経過114分 残り4分
+  [195/200] Blue ELIMINATION  経過114分 残り3分
+  [196/200] Blue TIMEUP       経過116分 残り2分
+  [197/200] Blue ELIMINATION  経過116分 残り2分
+  [198/200] Blue ELIMINATION  経過116分 残り1分
+  [199/200] Blue ELIMINATION  経過116分 残り1分
+  [200/200] Blue ELIMINATION  経過117分 残り0分
+
+==============================================================================
+Red       29勝  35敗  36分  勝率  29.0%  平均スコア 0.479  エラー 0
+         命中率 0.048(公式式 0.043)  時間点 0.050  平均決着時間 1304s  900秒以内 30/64
+         終了理由 {'TIMEUP': 36, 'ELIMINATION': 62, 'PENALTY': 2}
+Blue      37勝  35敗  28分  勝率  37.0%  平均スコア 0.496  エラー 0
+         命中率 0.055(公式式 0.051)  時間点 0.059  平均決着時間 1197s  900秒以内 43/72
+         終了理由 {'ELIMINATION': 71, 'TIMEUP': 28, 'PENALTY': 1}
+------------------------------------------------------------------------------
+合計        66勝  70敗  64分  勝率  33.0%  平均スコア 0.487  エラー 0
+         命中率 0.052(公式式 0.047)  時間点 0.054  平均決着時間 1250s  900秒以内 73/136
+         終了理由 {'TIMEUP': 64, 'ELIMINATION': 133, 'PENALTY': 3}
+==============================================================================
+
+集計を /kaggle/working/h4_confirm_20260915T051504Z_c189c9/A_current.json に書き出しました
+B_h4       Red   n=100 平均=0.6356 ±SE=0.0188 {'win': 80, 'loss': 17, 'draw': 3}
+B_h4       Blue  n=100 平均=0.6056 ±SE=0.0211 {'win': 75, 'loss': 23, 'draw': 2}
+B_h4       total n=200 平均=0.6206 ±SE=0.0141 {'win': 155, 'loss': 40, 'draw': 5}
+A_current  Red   n=100 平均=0.4786 ±SE=0.0191 {'draw': 36, 'loss': 35, 'win': 29}
+A_current  Blue  n=100 平均=0.4958 ±SE=0.0206 {'loss': 35, 'win': 37, 'draw': 28}
+A_current  total n=200 平均=0.4872 ±SE=0.0140 {'draw': 64, 'loss': 70, 'win': 66}
+差 B−A = +0.1334 ± 0.0199 SE
+独立追試でもH4が2 SE以上改善。採用候補として保存する。
+結果フォルダ: /kaggle/working/h4_confirm_20260915T051504Z_c189c9
+初回＋追試（各400戦）の平均: {'A_current': 0.4759, 'B_h4': 0.6101}
+採用判断には、上の追試単独の判定を使ってください。
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 60789 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 383200 bytes to __results__.html

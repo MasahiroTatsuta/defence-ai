@@ -2,6 +2,23 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新（2026-09-15回収）**: H4最小試作が初回200戦で平均0.5996・勝率72%、
+同時に測った現行200戦は0.4645・勝率32%。400戦すべてエラー0、差+0.1351（6.5 SE）。
+Kaggle保存版23、run=`h4_20260914T184301Z_60bdcb`。**まだ採用せず、方策固定の独立追試を各200戦**。
+次回セルは `kaggle_nb/notebooks/h4_confirmation_cells.md` / `h4_confirmation.ipynb`。
+詳細・原本は `experiments/2026-09-15_h4-role-split/result.md` と `recovered/`。
+以下の9月14日時点の現行Agentと成績は、H4を採用済みという意味ではない。
+
+
+**2026-09-15追記**: 次回のH-4最小試作を準備済み。現行と各200戦（合計400戦）で比較予定。
+実行用は `kaggle_nb/notebooks/h4_role_split.ipynb`、貼付用は `h4_role_split_cells.md`（同ディレクトリ）。
+方策・集計テストとセル準備処理はローカル確認済み。**初回はBのRed疎通のログ保存で停止。int64のJSON化を修正済み、再実行待ち・現行Agent未変更**。
+詳細は `experiments/2026-09-15_h4-role-split/result.md`。以下の実測現在地はそのまま有効。
+
+2026-09-14にCodexへ引き継ぎ。共通作業指示は [`AGENTS.md`](../AGENTS.md)、
+必須ルールは [`docs/RULES.md`](RULES.md) に移行した。以下の成績は既存の測定記録で、
+移行時に再測定したものではない。外部サービスの状態は利用時に再確認する。
+
 ---
 
 ## 1. いま何をしているか
@@ -139,7 +156,7 @@ Agents/RuleBasedV1/
 ```
 
 `StandalonePolicy` だけをスタブするので **ASRCAISim1 無しでローカル実行できる**（数秒）。
-32項目。**Kaggle で対戦を回す前に必ず通すこと**（1回の検証に数十分かかるため）。
+射撃・離脱・場外対策・機体別の状態などを確認する。**Kaggle で対戦を回す前に必ず通すこと**（1回の検証に数十分かかるため）。
 
 ---
 
@@ -180,7 +197,7 @@ Agents/RuleBasedV1/
 | **module path** | `--myagent-module-path` は**実行時のCWDからの相対パス**。絶対パスは不可。必ずリポジトリのルートから実行する |
 | **`commands` は `control()` で出す** | `deploy()` だけで書くと基底クラスが毎tickリセットして落ちる |
 | **射程しきい値を小さくしない** | 教材が「小さすぎると近づく前に撃墜されて一発も撃てない」と明記しているのに40kmにして踏んだ |
-| **iCloud 同期** | リポジトリは `~/dev/defence-ai`。Desktop/Documents に置かない（`.claude/RULES.md` 参照） |
+| **iCloud 同期** | リポジトリは `~/dev/defence-ai`。Desktop/Documents に置かない（`docs/RULES.md` 参照） |
 
 ---
 
@@ -239,11 +256,11 @@ Phase1/Phase2（模倣学習・密報酬RL）は実施済みで、成果物は
 ## 10. 読む順番
 
 1. このファイル
-2. `docs/strategy_current.md` — 現在の戦術を日本語で整理したもの
+2. `docs/strategy_current.md` — 2026-09-12の戦術スナップショット。現在の設定・成績は本書と実コードを優先
 3. `docs/decision_log.md` — **すべての意思決定と実測の記録**（最重要。時系列で読める）
 4. `docs/deepresearch_bvr_tactics.md` — 次にやることの候補
 5. `kaggle_nb/notebooks/notebook_cells.md` — Kaggle での実行手順
-6. `CLAUDE.md` / `.claude/RULES.md` — プロジェクトの前提と絶対厳守のルール
+6. `AGENTS.md` / `docs/RULES.md` — Codexの作業指示と絶対厳守のルール。詳しい背景は `docs/project_context.md`
 7. `experiments/*/result.md` — 各実験の生の結果
 
 `docs/decision_log.md` は失敗も含めて全部書いてある。

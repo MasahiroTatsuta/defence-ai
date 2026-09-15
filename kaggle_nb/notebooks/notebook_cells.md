@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-15更新）**: [H4確認用セル](h4_confirmation_cells.md) / [Notebook](h4_confirmation.ipynb)。
+初回400戦完走・エラー0を確認済み。方策固定の独立追試を各200戦行う。既存セル3・4を両方置換する。
+
+**2026-09-15の次回実験**: [H-4比較用セル](h4_role_split_cells.md) / [実行用Notebook](h4_role_split.ipynb)。
+現行と「外側2機の迂回進出＋内側2機の交戦」を各200戦で比較する。準備済み・対戦未実行。
+既存Notebookを使う場合は、セル1・2の後にH-4用のセル3・4を置き、以下の旧セル3〜6は外す。
+新しいNotebookには取得・セットアップを含む全4セルが入っている。
+
 `masahirotatsuta/defence-ai` に貼り付けるセルの正本。**GPUは使わない**ので GPU クォータは
 消費しない。
 
@@ -237,6 +245,8 @@ Save & Run All が終わったら、ローカルから取ってくる。
 
 ## 基準値（2026-09-10 実測）
 
+以下は初版の記録。現行の成績・次の検証対象は `docs/HANDOFF.md` を参照する。
+
 | 対戦 | 平均スコア | 引分率 | 命中率 | 自軍生存 |
 |---|---|---|---|---|
 | BenchMark 対 BenchMark | **0.4931** | 39% | 0.033 | 4.0 |
@@ -248,5 +258,5 @@ Save & Run All が終わったら、ローカルから取ってくる。
 何も始まらない。
 
 平均スコアが 0.5 を超えていれば BenchMark に勝ち越している。
-RuleBasedV1 は現状 SimpleAgent と同程度で、自軍がほぼ全滅している
+2026-09-10のRuleBasedV1初版は SimpleAgent と同程度で、自軍がほぼ全滅していた
 （詳細は `experiments/2026-09-10_rulebasedv1-sweep/result.md`）。
