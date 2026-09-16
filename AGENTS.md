@@ -33,7 +33,8 @@ H4累計400戦の平均0.6101・勝率74.75%、旧RuleBasedV1は同時期400戦�
 800戦すべてエラー0。確定版は `experiments/2026-09-15_h4-confirmation/recovered/`
 `h4_confirm_20260915T051504Z_c189c9/B_h4/` の5ファイル。
 `Agents/RuleBasedV1` は旧版再現用として保持し、上書きしない。
-次回は `kaggle_nb/notebooks/h4_direct_route.ipynb` でH4の経由点省略を比較（未実行）。
+2026-09-16回収：経由点省略は各200戦でH4 0.6038対0.5107（差-4.30 SE、エラー0）となり不採用。
+次回は `kaggle_nb/notebooks/h4_near_lane.ipynb`。経由点を残し初期位置側への割当を比較（未実行）。
 以下の0.4862等はH4導入前の記録。
 
 - ASRCAISim1 v2.0.1を使う空戦シミュレーション競技。目標は上位10位と創意工夫レポートの提出。

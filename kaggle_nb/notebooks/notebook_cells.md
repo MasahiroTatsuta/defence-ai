@@ -1,16 +1,12 @@
 # Kaggle Notebook セル一式
 
-**次回実行（H4追試回収後）**: [H4経由点省略の比較セル](h4_direct_route_cells.md) /
-[Notebook](h4_direct_route.ipynb)。H4の改善は独立追試でも確認済み。
-次はH4対H4経由点省略を各200戦。既存セル3・4を両方置換する。以下の旧実験セルと混ぜない。
+**次回実行（2026-09-16更新）**: [初期位置側への経路割当セル](h4_near_lane_cells.md) /
+[Notebook](h4_near_lane.ipynb)。**既存セル3・4を両方置換**してCPUでSave & Run All。
+疎通4戦の後、確定H4と候補を各200戦。以下の旧実験セルとは混ぜない。
+前回の経由点省略は平均スコアが低下したため不採用。今回も経由点を残す。
 
-**次回実行（2026-09-15更新）**: [H4確認用セル](h4_confirmation_cells.md) / [Notebook](h4_confirmation.ipynb)。
-初回400戦完走・エラー0を確認済み。方策固定の独立追試を各200戦行う。既存セル3・4を両方置換する。
-
-**2026-09-15の次回実験**: [H-4比較用セル](h4_role_split_cells.md) / [実行用Notebook](h4_role_split.ipynb)。
-現行と「外側2機の迂回進出＋内側2機の交戦」を各200戦で比較する。準備済み・対戦未実行。
-既存Notebookを使う場合は、セル1・2の後にH-4用のセル3・4を置き、以下の旧セル3〜6は外す。
-新しいNotebookには取得・セットアップを含む全4セルが入っている。
+過去の実験：[H4初回](h4_role_split_cells.md)、[独立追試](h4_confirmation_cells.md)、
+[経由点省略](h4_direct_route_cells.md)。結果は各experimentsディレクトリを参照。
 
 `masahirotatsuta/defence-ai` に貼り付けるセルの正本。**GPUは使わない**ので GPU クォータは
 消費しない。
