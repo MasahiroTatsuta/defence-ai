@@ -1,5 +1,9 @@
 # Kaggle Notebook セル一式
 
+**次回実行（H4追試回収後）**: [H4経由点省略の比較セル](h4_direct_route_cells.md) /
+[Notebook](h4_direct_route.ipynb)。H4の改善は独立追試でも確認済み。
+次はH4対H4経由点省略を各200戦。既存セル3・4を両方置換する。以下の旧実験セルと混ぜない。
+
 **次回実行（2026-09-15更新）**: [H4確認用セル](h4_confirmation_cells.md) / [Notebook](h4_confirmation.ipynb)。
 初回400戦完走・エラー0を確認済み。方策固定の独立追試を各200戦行う。既存セル3・4を両方置換する。
 
