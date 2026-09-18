@@ -1952,3 +1952,8 @@ BenchMark/H4×両陣営×2の8戦、1戦10分・全体3時間監視。1戦ずつ
 Notebookインポート版は自己完結性のため維持し、貼付版は保存版30のNotebook Outputから
 SHA256一致のLearner-2.pthと同じOutputからソースも読む方式へ変更。約20KBとなり、個別ファイルhash一覧も除去。
 表示するSHA256はソースツリーと重みの2個だけ。重み欠落時はランダムへ代替せずセル1で停止する。
+
+初版のインポート用Notebookは重み込み約5.2 MiBのため、Kaggle Save Version時に
+`The kernel source must be less than 1 megabytes in size` で拒否された。
+同じ `cpu_checkpoint_eval.ipynb` を貼付版と同じ外部参照方式に変更し、約20KB・1MB未満を生成時と
+ローカルテストで強制する。旧重み込み版は再発防止のため成果物として生成しない。

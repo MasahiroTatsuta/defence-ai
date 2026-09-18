@@ -1,4 +1,4 @@
-"""回収済み重みを同梱したCPU検証Notebook。生成物はGit対象外。"""
+"""保存版30 Outputを参照する1MB未満のCPU検証Notebook。生成物はGit対象外。"""
 import ast
 import base64
 import hashlib
@@ -178,14 +178,13 @@ finally:
     intro = (HERE/'plan.md').read_text()
     nb = dict(nbformat=4, nbformat_minor=4, metadata={'kernelspec': {'display_name':'Python 3', 'language':'python', 'name':'python3'}},
               cells=[dict(cell_type='markdown', metadata={}, source=intro.splitlines(True))])
-    # Notebookインポート版は重み込みで自己完結。貼付版は保存版30をInputにして重みを外出しする。
+    # 下のnbは埋込み内容のローカルfixture用。Kaggleへ渡す成果物は後段の薄い版。
     md = intro
     for i, code in enumerate((cell1,cell2,cell3,cell4),1):
         compile(code, f'cell{i}', 'exec')
         nb['cells'].append(dict(cell_type='code', metadata={}, execution_count=None, outputs=[], source=code.splitlines(True)))
         md += f'\n## セル{i}\n\n```python\n{code.rstrip()}\n```\n'
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT/'cpu_checkpoint_eval.ipynb').write_text(json.dumps(nb, ensure_ascii=False, indent=1)+'\n')
 
     external_files = {name:data for name,data in files.items() if name != 'eval/CpuCheckpoint/Learner-2.pth'}
     tree_hash = hashlib.sha256()
@@ -300,14 +299,22 @@ print('保存版30の重みを確認して評価コードを展開:', OUT)
                    '`masahirotatsuta/defence-ai` 保存版30のOutputをAdd Inputしてから実行する。'
                    'セル内で表示される整合性値は、評価コード一式と重みのSHA256各1個だけ。\n')
     lean_md = lean_intro
+    lean_nb = dict(nbformat=4, nbformat_minor=4, metadata=nb['metadata'],
+                   cells=[dict(cell_type='markdown', metadata={}, source=lean_intro.splitlines(True))])
     for i, code in enumerate(lean_codes, 1):
         compile(code, f'lean_cell{i}', 'exec')
         lean_md += f'\n## セル{i}\n\n```python\n{code.rstrip()}\n```\n'
+        lean_nb['cells'].append(dict(cell_type='code', metadata={}, execution_count=None,
+                                     outputs=[], source=code.splitlines(True)))
+    # Kaggle kernel sourceは1MB未満必須。重みを埋め込まず保存版30 OutputをInputとして読む。
+    notebook_bytes = (json.dumps(lean_nb, ensure_ascii=False, indent=1)+'\n').encode()
+    assert len(notebook_bytes) < 1_000_000
+    (OUT/'cpu_checkpoint_eval.ipynb').write_bytes(notebook_bytes)
     (OUT/'cpu_checkpoint_eval_cells.md').write_text(lean_md)
     (HERE/'payload_manifest.json').write_text(json.dumps(dict(source_sha256=hashes, wheel_sha256=summary['wheel_sha256'],
         source_run=RECOVERED.name, checkpoint_sha256=check['sha256']), indent=2)+'\n')
-    print('Generated', OUT, 'notebook payload bytes', len(blob.getvalue()),
-          'paste cell1 bytes', len(lean1.encode()), 'files',len(files))
+    print('Generated', OUT, 'Kaggle notebook bytes', len(notebook_bytes),
+          'paste cell1 bytes', len(lean1.encode()), 'checkpoint omitted', len(weight), 'files',len(files))
     return nb, files
 
 if __name__ == '__main__':

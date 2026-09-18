@@ -13,7 +13,8 @@ BenchMark/H4×赤青×2の8戦、全体3時間・1戦10分上限。重み同梱�
 重みを含む生成物はGit対象外。追跡する生成コード・計画・テストは `experiments/2026-09-18_cpu-checkpoint/`。
 セル連結・異常拒否のローカルfixtureは通過。実CPU推論は次回Kaggleで確認する。
 貼付版はソース・重み埋込みをやめ約5.2MBから約20KBへ縮小。保存版30のNotebook Outputを追加Inputにする。
-セルに残るSHA256はソースツリーと重みの2個だけ。Notebookインポート版は重み込み自己完結のまま。
+セルに残るSHA256はソースツリーと重みの2個だけ。Notebook版も同じ約20KBの外部参照方式。
+旧5.2MB版はKaggleのkernel source 1MB上限でSaveできなかったため廃止した。
 以下の「未実行」「次回GPU疎通」は過去の記録。
 
 **GPU疎通の初回停止と修正（保存版29）**: セル2のwheel候補数assertで学習開始前に停止。

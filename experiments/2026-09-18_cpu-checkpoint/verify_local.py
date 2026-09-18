@@ -33,6 +33,12 @@ lean_codes = re.findall(r'```python\n(.*?)\n```', lean_text, flags=re.S)
 assert len(lean_codes) == 4 and [c.rstrip() for c in lean_codes[1:]] == [c.rstrip() for c in codes[1:]]
 assert len(lean_text.encode()) < 30_000
 assert 'SOURCE_HASHES =' not in lean_text and lean_text.count('SHA256 =') == 2
+thin_path = Path(__file__).resolve().parents[2]/'checkpoints/2026-09-18_cpu-checkpoint/cpu_checkpoint_eval.ipynb'
+thin = json.loads(thin_path.read_text())
+thin_codes = [''.join(c['source']) for c in thin['cells'] if c['cell_type']=='code']
+assert thin_codes == [c+'\n' if not c.endswith('\n') else c for c in lean_codes]
+assert thin_path.stat().st_size < 1_000_000
+assert 'PAYLOAD_B64' not in json.dumps(thin)
 
 def write_match(dest, color):
     dest.mkdir(parents=True, exist_ok=True)
