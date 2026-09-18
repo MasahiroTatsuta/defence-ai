@@ -1,0 +1,394 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+対戦はカーネル起動から8時間まで。9時間上限に1時間の余裕を確保。
+リポジトリ: /kaggle/working/defence-ai （基準コードのハッシュはセル3で確認）
+=== mode=validate repo=/kaggle/working/defence-ai venv=/tmp/venv310 ===
+--- python3.10: Python 3.10.12
+=== mode=validate repo=/kaggle/working/defence-ai venv=/tmp/venv310 ===
+--- python3.10: Python 3.10.12
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 43.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 470.6/470.6 kB 22.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 43.2 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 470.6/470.6 kB 22.6 MB/s eta 0:00:00
+--- venv: Python 3.10.12
+--- venv: Python 3.10.12
+--- wheels: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+--- installing ASRCAISim1 wheels
+--- wheels: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+--- installing ASRCAISim1 wheels
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- import check
+--- import check
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+torch 2.7.0+cpu
+torch 2.7.0+cpu
+pandas 2.1.4
+--- nproc: 4   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+
+pandas 2.1.4
+--- nproc: 4   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/defence-ai && /tmp/venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Python・利用ライブラリ・シミュレータimport: OK
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Python・利用ライブラリ・シミュレータimport: OK
+― 射撃: どの役割でも撃てるものは撃つ（初版の最大の失敗を防ぐ） ―
+  OK   アタッカーは護衛対象機を優先する {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 2}
+  OK   アタッカーも敵戦闘機を撃つ {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   護衛対象機が見えなくても敵戦闘機を撃つ {'az': 0.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   ディフェンダーは敵戦闘機を優先する {'az': 15.0, 'speed': 1, 'alt': 2, 'target': 1}
+  OK   ディフェンダーも護衛対象機を撃つ {'az': -180.0, 'speed': 1, 'alt': 2, 'target': 2}
+― 射撃は正規化射程で判断する（BenchMark と同じ kShoot=0.25） ―
+  OK   正規化射程 0.20 (<=0.25) なら撃つ
+  OK   正規化射程 0.40 では、距離が近くても撃たない
+  OK   正規化射程が良くても距離の保険(80km)を超えたら撃たない
+― 離脱: 相手の包絡線に入ったら、警報が無くても離脱する ―
+― 射撃: どの役割でも撃てるものは撃つ（初版の最大の失敗を防ぐ） ―
+  OK   アタッカーは護衛対象機を優先する {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 2}
+  OK   アタッカーも敵戦闘機を撃つ {'az': 30.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   護衛対象機が見えなくても敵戦闘機を撃つ {'az': 0.0, 'speed': 2, 'alt': 2, 'target': 1}
+  OK   ディフェンダーは敵戦闘機を優先する {'az': 15.0, 'speed': 1, 'alt': 2, 'target': 1}
+  OK   ディフェンダーも護衛対象機を撃つ {'az': -180.0, 'speed': 1, 'alt': 2, 'target': 2}
+― 射撃は正規化射程で判断する（BenchMark と同じ kShoot=0.25） ―
+  OK   正規化射程 0.20 (<=0.25) なら撃つ
+  OK   正規化射程 0.40 では、距離が近くても撃たない
+  OK   正規化射程が良くても距離の保険(80km)を超えたら撃たない
+― 離脱: 相手の包絡線に入ったら、警報が無くても離脱する ―
+準備完了: /kaggle/working/h4_cross_20260917T151131Z_27e676
+開始: preflight_A_benchmark_Red.txt 残り約 475 分
+preflight_A_benchmark_Red.txt 実行中 / 残り約 474 分
+開始: preflight_A_benchmark_Blue.txt 残り約 473 分
+preflight_A_benchmark_Blue.txt 実行中 / 残り約 472 分
+開始: preflight_B_legacy_Red.txt 残り約 472 分
+開始: preflight_B_legacy_Blue.txt 残り約 471 分
+preflight_B_legacy_Blue.txt 実行中 / 残り約 470 分
+開始: preflight_C_mirror_Red.txt 残り約 470 分
+開始: preflight_C_mirror_Blue.txt 残り約 469 分
+開始: screening_01_A_benchmark.txt 残り約 468 分
+screening_01_A_benchmark.txt 実行中 / 残り約 467 分
+screening_01_A_benchmark.txt 実行中 / 残り約 466 分
+screening_01_A_benchmark.txt 実行中 / 残り約 465 分
+screening_01_A_benchmark.txt 実行中 / 残り約 464 分
+screening_01_A_benchmark.txt 実行中 / 残り約 463 分
+screening_01_A_benchmark.txt 実行中 / 残り約 462 分
+screening_01_A_benchmark.txt 実行中 / 残り約 461 分
+screening_01_A_benchmark.txt 実行中 / 残り約 460 分
+screening_01_A_benchmark.txt 実行中 / 残り約 459 分
+screening_01_A_benchmark.txt 実行中 / 残り約 458 分
+screening_01_A_benchmark.txt 実行中 / 残り約 457 分
+screening_01_A_benchmark.txt 実行中 / 残り約 456 分
+screening_01_A_benchmark.txt 実行中 / 残り約 455 分
+screening_01_A_benchmark.txt 実行中 / 残り約 454 分
+screening_01_A_benchmark.txt 実行中 / 残り約 453 分
+screening_01_A_benchmark.txt 実行中 / 残り約 452 分
+screening_01_A_benchmark.txt 実行中 / 残り約 451 分
+screening_01_A_benchmark.txt 実行中 / 残り約 450 分
+screening_01_A_benchmark.txt 実行中 / 残り約 449 分
+screening_01_A_benchmark.txt 実行中 / 残り約 448 分
+保存: screening_01_A_benchmark 40 戦
+開始: screening_01_B_legacy.txt 残り約 448 分
+screening_01_B_legacy.txt 実行中 / 残り約 447 分
+screening_01_B_legacy.txt 実行中 / 残り約 446 分
+screening_01_B_legacy.txt 実行中 / 残り約 445 分
+screening_01_B_legacy.txt 実行中 / 残り約 444 分
+screening_01_B_legacy.txt 実行中 / 残り約 443 分
+screening_01_B_legacy.txt 実行中 / 残り約 442 分
+screening_01_B_legacy.txt 実行中 / 残り約 441 分
+screening_01_B_legacy.txt 実行中 / 残り約 440 分
+screening_01_B_legacy.txt 実行中 / 残り約 439 分
+screening_01_B_legacy.txt 実行中 / 残り約 438 分
+screening_01_B_legacy.txt 実行中 / 残り約 437 分
+screening_01_B_legacy.txt 実行中 / 残り約 436 分
+screening_01_B_legacy.txt 実行中 / 残り約 435 分
+screening_01_B_legacy.txt 実行中 / 残り約 434 分
+screening_01_B_legacy.txt 実行中 / 残り約 433 分
+保存: screening_01_B_legacy 40 戦
+開始: screening_01_C_mirror.txt 残り約 432 分
+screening_01_C_mirror.txt 実行中 / 残り約 431 分
+screening_01_C_mirror.txt 実行中 / 残り約 430 分
+screening_01_C_mirror.txt 実行中 / 残り約 429 分
+screening_01_C_mirror.txt 実行中 / 残り約 428 分
+screening_01_C_mirror.txt 実行中 / 残り約 427 分
+screening_01_C_mirror.txt 実行中 / 残り約 426 分
+screening_01_C_mirror.txt 実行中 / 残り約 425 分
+screening_01_C_mirror.txt 実行中 / 残り約 424 分
+screening_01_C_mirror.txt 実行中 / 残り約 423 分
+screening_01_C_mirror.txt 実行中 / 残り約 422 分
+screening_01_C_mirror.txt 実行中 / 残り約 421 分
+screening_01_C_mirror.txt 実行中 / 残り約 420 分
+screening_01_C_mirror.txt 実行中 / 残り約 419 分
+screening_01_C_mirror.txt 実行中 / 残り約 418 分
+screening_01_C_mirror.txt 実行中 / 残り約 417 分
+screening_01_C_mirror.txt 実行中 / 残り約 416 分
+保存: screening_01_C_mirror 40 戦
+開始: screening_02_B_legacy.txt 残り約 415 分
+screening_02_B_legacy.txt 実行中 / 残り約 414 分
+screening_02_B_legacy.txt 実行中 / 残り約 413 分
+screening_02_B_legacy.txt 実行中 / 残り約 412 分
+screening_02_B_legacy.txt 実行中 / 残り約 411 分
+screening_02_B_legacy.txt 実行中 / 残り約 410 分
+screening_02_B_legacy.txt 実行中 / 残り約 409 分
+screening_02_B_legacy.txt 実行中 / 残り約 408 分
+screening_02_B_legacy.txt 実行中 / 残り約 407 分
+screening_02_B_legacy.txt 実行中 / 残り約 406 分
+screening_02_B_legacy.txt 実行中 / 残り約 405 分
+screening_02_B_legacy.txt 実行中 / 残り約 404 分
+screening_02_B_legacy.txt 実行中 / 残り約 403 分
+screening_02_B_legacy.txt 実行中 / 残り約 402 分
+screening_02_B_legacy.txt 実行中 / 残り約 401 分
+screening_02_B_legacy.txt 実行中 / 残り約 400 分
+保存: screening_02_B_legacy 40 戦
+開始: screening_02_C_mirror.txt 残り約 399 分
+screening_02_C_mirror.txt 実行中 / 残り約 398 分
+screening_02_C_mirror.txt 実行中 / 残り約 397 分
+screening_02_C_mirror.txt 実行中 / 残り約 396 分
+screening_02_C_mirror.txt 実行中 / 残り約 395 分
+screening_02_C_mirror.txt 実行中 / 残り約 394 分
+screening_02_C_mirror.txt 実行中 / 残り約 393 分
+screening_02_C_mirror.txt 実行中 / 残り約 392 分
+screening_02_C_mirror.txt 実行中 / 残り約 391 分
+screening_02_C_mirror.txt 実行中 / 残り約 390 分
+screening_02_C_mirror.txt 実行中 / 残り約 389 分
+screening_02_C_mirror.txt 実行中 / 残り約 388 分
+screening_02_C_mirror.txt 実行中 / 残り約 387 分
+screening_02_C_mirror.txt 実行中 / 残り約 386 分
+screening_02_C_mirror.txt 実行中 / 残り約 385 分
+screening_02_C_mirror.txt 実行中 / 残り約 384 分
+screening_02_C_mirror.txt 実行中 / 残り約 383 分
+保存: screening_02_C_mirror 40 戦
+開始: screening_02_A_benchmark.txt 残り約 383 分
+screening_02_A_benchmark.txt 実行中 / 残り約 382 分
+screening_02_A_benchmark.txt 実行中 / 残り約 381 分
+screening_02_A_benchmark.txt 実行中 / 残り約 380 分
+screening_02_A_benchmark.txt 実行中 / 残り約 379 分
+screening_02_A_benchmark.txt 実行中 / 残り約 378 分
+screening_02_A_benchmark.txt 実行中 / 残り約 377 分
+screening_02_A_benchmark.txt 実行中 / 残り約 376 分
+screening_02_A_benchmark.txt 実行中 / 残り約 375 分
+screening_02_A_benchmark.txt 実行中 / 残り約 374 分
+screening_02_A_benchmark.txt 実行中 / 残り約 373 分
+screening_02_A_benchmark.txt 実行中 / 残り約 372 分
+screening_02_A_benchmark.txt 実行中 / 残り約 371 分
+screening_02_A_benchmark.txt 実行中 / 残り約 370 分
+screening_02_A_benchmark.txt 実行中 / 残り約 369 分
+screening_02_A_benchmark.txt 実行中 / 残り約 368 分
+screening_02_A_benchmark.txt 実行中 / 残り約 367 分
+screening_02_A_benchmark.txt 実行中 / 残り約 366 分
+screening_02_A_benchmark.txt 実行中 / 残り約 365 分
+screening_02_A_benchmark.txt 実行中 / 残り約 364 分
+保存: screening_02_A_benchmark 40 戦
+開始: screening_03_C_mirror.txt 残り約 364 分
+screening_03_C_mirror.txt 実行中 / 残り約 363 分
+screening_03_C_mirror.txt 実行中 / 残り約 362 分
+screening_03_C_mirror.txt 実行中 / 残り約 361 分
+screening_03_C_mirror.txt 実行中 / 残り約 360 分
+screening_03_C_mirror.txt 実行中 / 残り約 359 分
+screening_03_C_mirror.txt 実行中 / 残り約 358 分
+screening_03_C_mirror.txt 実行中 / 残り約 357 分
+screening_03_C_mirror.txt 実行中 / 残り約 356 分
+screening_03_C_mirror.txt 実行中 / 残り約 355 分
+screening_03_C_mirror.txt 実行中 / 残り約 354 分
+screening_03_C_mirror.txt 実行中 / 残り約 353 分
+screening_03_C_mirror.txt 実行中 / 残り約 352 分
+screening_03_C_mirror.txt 実行中 / 残り約 351 分
+screening_03_C_mirror.txt 実行中 / 残り約 350 分
+screening_03_C_mirror.txt 実行中 / 残り約 349 分
+保存: screening_03_C_mirror 40 戦
+開始: screening_03_A_benchmark.txt 残り約 348 分
+screening_03_A_benchmark.txt 実行中 / 残り約 347 分
+screening_03_A_benchmark.txt 実行中 / 残り約 346 分
+screening_03_A_benchmark.txt 実行中 / 残り約 345 分
+screening_03_A_benchmark.txt 実行中 / 残り約 344 分
+screening_03_A_benchmark.txt 実行中 / 残り約 343 分
+screening_03_A_benchmark.txt 実行中 / 残り約 342 分
+screening_03_A_benchmark.txt 実行中 / 残り約 341 分
+screening_03_A_benchmark.txt 実行中 / 残り約 340 分
+screening_03_A_benchmark.txt 実行中 / 残り約 339 分
+screening_03_A_benchmark.txt 実行中 / 残り約 338 分
+screening_03_A_benchmark.txt 実行中 / 残り約 337 分
+screening_03_A_benchmark.txt 実行中 / 残り約 336 分
+screening_03_A_benchmark.txt 実行中 / 残り約 335 分
+screening_03_A_benchmark.txt 実行中 / 残り約 334 分
+screening_03_A_benchmark.txt 実行中 / 残り約 333 分
+screening_03_A_benchmark.txt 実行中 / 残り約 332 分
+screening_03_A_benchmark.txt 実行中 / 残り約 331 分
+screening_03_A_benchmark.txt 実行中 / 残り約 330 分
+screening_03_A_benchmark.txt 実行中 / 残り約 329 分
+保存: screening_03_A_benchmark 40 戦
+開始: screening_03_B_legacy.txt 残り約 328 分
+screening_03_B_legacy.txt 実行中 / 残り約 327 分
+screening_03_B_legacy.txt 実行中 / 残り約 326 分
+screening_03_B_legacy.txt 実行中 / 残り約 325 分
+screening_03_B_legacy.txt 実行中 / 残り約 324 分
+screening_03_B_legacy.txt 実行中 / 残り約 323 分
+screening_03_B_legacy.txt 実行中 / 残り約 322 分
+screening_03_B_legacy.txt 実行中 / 残り約 321 分
+screening_03_B_legacy.txt 実行中 / 残り約 320 分
+screening_03_B_legacy.txt 実行中 / 残り約 319 分
+screening_03_B_legacy.txt 実行中 / 残り約 318 分
+screening_03_B_legacy.txt 実行中 / 残り約 317 分
+screening_03_B_legacy.txt 実行中 / 残り約 316 分
+screening_03_B_legacy.txt 実行中 / 残り約 315 分
+screening_03_B_legacy.txt 実行中 / 残り約 314 分
+screening_03_B_legacy.txt 実行中 / 残り約 313 分
+screening_03_B_legacy.txt 実行中 / 残り約 312 分
+保存: screening_03_B_legacy 40 戦
+開始: screening_04_A_benchmark.txt 残り約 312 分
+screening_04_A_benchmark.txt 実行中 / 残り約 311 分
+screening_04_A_benchmark.txt 実行中 / 残り約 310 分
+screening_04_A_benchmark.txt 実行中 / 残り約 309 分
+screening_04_A_benchmark.txt 実行中 / 残り約 308 分
+screening_04_A_benchmark.txt 実行中 / 残り約 307 分
+screening_04_A_benchmark.txt 実行中 / 残り約 306 分
+screening_04_A_benchmark.txt 実行中 / 残り約 305 分
+screening_04_A_benchmark.txt 実行中 / 残り約 304 分
+screening_04_A_benchmark.txt 実行中 / 残り約 303 分
+screening_04_A_benchmark.txt 実行中 / 残り約 302 分
+screening_04_A_benchmark.txt 実行中 / 残り約 301 分
+screening_04_A_benchmark.txt 実行中 / 残り約 300 分
+screening_04_A_benchmark.txt 実行中 / 残り約 299 分
+screening_04_A_benchmark.txt 実行中 / 残り約 298 分
+screening_04_A_benchmark.txt 実行中 / 残り約 297 分
+screening_04_A_benchmark.txt 実行中 / 残り約 296 分
+screening_04_A_benchmark.txt 実行中 / 残り約 295 分
+screening_04_A_benchmark.txt 実行中 / 残り約 294 分
+screening_04_A_benchmark.txt 実行中 / 残り約 293 分
+保存: screening_04_A_benchmark 40 戦
+開始: screening_04_B_legacy.txt 残り約 292 分
+screening_04_B_legacy.txt 実行中 / 残り約 291 分
+screening_04_B_legacy.txt 実行中 / 残り約 290 分
+screening_04_B_legacy.txt 実行中 / 残り約 289 分
+screening_04_B_legacy.txt 実行中 / 残り約 288 分
+screening_04_B_legacy.txt 実行中 / 残り約 287 分
+screening_04_B_legacy.txt 実行中 / 残り約 286 分
+screening_04_B_legacy.txt 実行中 / 残り約 285 分
+screening_04_B_legacy.txt 実行中 / 残り約 284 分
+screening_04_B_legacy.txt 実行中 / 残り約 283 分
+screening_04_B_legacy.txt 実行中 / 残り約 282 分
+screening_04_B_legacy.txt 実行中 / 残り約 281 分
+screening_04_B_legacy.txt 実行中 / 残り約 280 分
+screening_04_B_legacy.txt 実行中 / 残り約 279 分
+screening_04_B_legacy.txt 実行中 / 残り約 278 分
+screening_04_B_legacy.txt 実行中 / 残り約 277 分
+保存: screening_04_B_legacy 40 戦
+開始: screening_04_C_mirror.txt 残り約 277 分
+screening_04_C_mirror.txt 実行中 / 残り約 276 分
+screening_04_C_mirror.txt 実行中 / 残り約 275 分
+screening_04_C_mirror.txt 実行中 / 残り約 274 分
+screening_04_C_mirror.txt 実行中 / 残り約 273 分
+screening_04_C_mirror.txt 実行中 / 残り約 272 分
+screening_04_C_mirror.txt 実行中 / 残り約 271 分
+screening_04_C_mirror.txt 実行中 / 残り約 270 分
+screening_04_C_mirror.txt 実行中 / 残り約 269 分
+screening_04_C_mirror.txt 実行中 / 残り約 268 分
+screening_04_C_mirror.txt 実行中 / 残り約 267 分
+screening_04_C_mirror.txt 実行中 / 残り約 266 分
+screening_04_C_mirror.txt 実行中 / 残り約 265 分
+screening_04_C_mirror.txt 実行中 / 残り約 264 分
+screening_04_C_mirror.txt 実行中 / 残り約 263 分
+screening_04_C_mirror.txt 実行中 / 残り約 262 分
+screening_04_C_mirror.txt 実行中 / 残り約 261 分
+保存: screening_04_C_mirror 40 戦
+開始: screening_05_B_legacy.txt 残り約 260 分
+screening_05_B_legacy.txt 実行中 / 残り約 259 分
+screening_05_B_legacy.txt 実行中 / 残り約 258 分
+screening_05_B_legacy.txt 実行中 / 残り約 257 分
+screening_05_B_legacy.txt 実行中 / 残り約 256 分
+screening_05_B_legacy.txt 実行中 / 残り約 255 分
+screening_05_B_legacy.txt 実行中 / 残り約 254 分
+screening_05_B_legacy.txt 実行中 / 残り約 253 分
+screening_05_B_legacy.txt 実行中 / 残り約 252 分
+screening_05_B_legacy.txt 実行中 / 残り約 251 分
+screening_05_B_legacy.txt 実行中 / 残り約 250 分
+screening_05_B_legacy.txt 実行中 / 残り約 249 分
+screening_05_B_legacy.txt 実行中 / 残り約 248 分
+screening_05_B_legacy.txt 実行中 / 残り約 247 分
+screening_05_B_legacy.txt 実行中 / 残り約 246 分
+screening_05_B_legacy.txt 実行中 / 残り約 245 分
+保存: screening_05_B_legacy 40 戦
+開始: screening_05_C_mirror.txt 残り約 244 分
+screening_05_C_mirror.txt 実行中 / 残り約 243 分
+screening_05_C_mirror.txt 実行中 / 残り約 242 分
+screening_05_C_mirror.txt 実行中 / 残り約 241 分
+screening_05_C_mirror.txt 実行中 / 残り約 240 分
+screening_05_C_mirror.txt 実行中 / 残り約 239 分
+screening_05_C_mirror.txt 実行中 / 残り約 238 分
+screening_05_C_mirror.txt 実行中 / 残り約 237 分
+screening_05_C_mirror.txt 実行中 / 残り約 236 分
+screening_05_C_mirror.txt 実行中 / 残り約 235 分
+screening_05_C_mirror.txt 実行中 / 残り約 234 分
+screening_05_C_mirror.txt 実行中 / 残り約 233 分
+screening_05_C_mirror.txt 実行中 / 残り約 232 分
+screening_05_C_mirror.txt 実行中 / 残り約 231 分
+screening_05_C_mirror.txt 実行中 / 残り約 230 分
+screening_05_C_mirror.txt 実行中 / 残り約 229 分
+保存: screening_05_C_mirror 40 戦
+開始: screening_05_A_benchmark.txt 残り約 229 分
+screening_05_A_benchmark.txt 実行中 / 残り約 228 分
+screening_05_A_benchmark.txt 実行中 / 残り約 227 分
+screening_05_A_benchmark.txt 実行中 / 残り約 226 分
+screening_05_A_benchmark.txt 実行中 / 残り約 225 分
+screening_05_A_benchmark.txt 実行中 / 残り約 224 分
+screening_05_A_benchmark.txt 実行中 / 残り約 223 分
+screening_05_A_benchmark.txt 実行中 / 残り約 222 分
+screening_05_A_benchmark.txt 実行中 / 残り約 221 分
+screening_05_A_benchmark.txt 実行中 / 残り約 220 分
+screening_05_A_benchmark.txt 実行中 / 残り約 219 分
+screening_05_A_benchmark.txt 実行中 / 残り約 218 分
+screening_05_A_benchmark.txt 実行中 / 残り約 217 分
+screening_05_A_benchmark.txt 実行中 / 残り約 216 分
+screening_05_A_benchmark.txt 実行中 / 残り約 215 分
+screening_05_A_benchmark.txt 実行中 / 残り約 214 分
+screening_05_A_benchmark.txt 実行中 / 残り約 213 分
+screening_05_A_benchmark.txt 実行中 / 残り約 212 分
+screening_05_A_benchmark.txt 実行中 / 残り約 211 分
+screening_05_A_benchmark.txt 実行中 / 残り約 210 分
+screening_05_A_benchmark.txt 実行中 / 残り約 209 分
+保存: screening_05_A_benchmark 40 戦
+相手別の確認結果: {"complete": true, "adoption_decision": false, "results": {"A_benchmark": {"opponent": "Agents/BenchMark", "total": {"n": 200, "mean": 0.6201492864723781, "se": 0.014134053123825482, "outcomes": {"win": 153, "loss": 42, "draw": 5}}, "by_color": {"Red": {"n": 100, "mean": 0.6003965417406661, "se": 0.020773130017655253, "outcomes": {"win": 72, "loss": 25, "draw": 3}}, "Blue": {"n": 100, "mean": 0.6399020312040901, "se": 0.01907135145249963, "outcomes": {"win": 81, "loss": 17, "draw": 2}}}, "red_minus_blue": -0.039505489463423915, "color_difference_se": 0.028199988953103678, "color_diagnostic_flag": false}, "B_legacy": {"opponent": "Agents/RuleBasedV1", "total": {"n": 200, "mean": 0.5525272914277247, "se": 0.017572067186200035, "outcomes": {"win": 116, "loss": 77, "draw": 7}}, "by_color": {"Red": {"n": 100, "mean": 0.5513049339591176, "se": 0.025146429924678006, "outcomes": {"win": 58, "loss": 39, "draw": 3}}, "Blue": {"n": 100, "mean": 0.5537496488963318, "se": 0.02467741858519402, "outcomes": {"win": 58, "loss": 38, "draw": 4}}}, "red_minus_blue": -0.0024447149372142096, "color_difference_se": 0.03523234204513831, "color_diagnostic_flag": false}, "C_mirror": {"opponent": "_sweep/h4_cross_20260917T151131Z_27e676/A_benchmark", "total": {"n": 200, "mean": 0.5013941290930768, "se": 0.014820505580422602, "outcomes": {"draw": 74, "loss": 62, "win": 64}}, "by_color": {"Red": {"n": 100, "mean": 0.49915543377596516, "se": 0.02096909861440873, "outcomes": {"draw": 38, "loss": 31, "win": 31}}, "Blue": {"n": 100, "mean": 0.5036328244101884, "se": 0.021052850620483676, "outcomes": {"win": 33, "loss": 31, "draw": 36}}}, "red_minus_blue": -0.004477390634223255, "color_difference_se": 0.029714064278539853, "color_diagnostic_flag": false, "mirror_mean_minus_half": 0.0013941290930767902, "mirror_diagnostic_flag": false}}}
+終了: complete 相手別の600戦を完了。方策変更の採用判定は行わない
+保存先: /kaggle/working/h4_cross_20260917T151131Z_27e676
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 47578 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 379468 bytes to __results__.html

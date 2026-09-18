@@ -1,13 +1,14 @@
 # Kaggle Notebook セル一式
 
-**次回実行（保存版26回収後）**: [夜間比較セル](h4_overnight_cells.md) /
-[Notebook](h4_overnight.ipynb)。**今回は4セル全部を置換**して新しいCPUセッションでSave & Run All。
-H4と役割を変えた2案を各200戦、改善候補が出たら独立追試各100戦。最大800戦＋疎通6戦。
-カーネル起動から8時間の停止制御付き。時間不足・エラー時は未完了の段階を採用判定に使わない。
-経由点省略と初期位置側への割当は不採用。確定H4の経由点・左右固定を基準にする。
+**次回実行（保存版28回収後）**: [GPU学習の短時間疎通セル](gpu_training_smoke_cells.md) /
+[Notebook](gpu_training_smoke.ipynb)。**GPUを選び4セル全部を置換**、新しいセッションでSave & Run All。
+CPU版と混ぜない。学習監視45分、全体2時間予算。実GPU学習は未実行。
+相手変更のCPU600戦はエラー0、同型戦・陣営差の診断フラグなしで完了。
+学習後のCPU対戦評価と提出条件検査は引き続き必要。
 
 過去の実験：[H4初回](h4_role_split_cells.md)、[独立追試](h4_confirmation_cells.md)、
-[経由点省略](h4_direct_route_cells.md)、[初期位置側への割当](h4_near_lane_cells.md)。結果は各experimentsディレクトリを参照。
+[経由点省略](h4_direct_route_cells.md)、[初期位置側への割当](h4_near_lane_cells.md)、
+[夜間役割比較](h4_overnight_cells.md)、[相手変更確認](h4_cross_opponents_cells.md)。結果は各experimentsディレクトリを参照。
 
 `masahirotatsuta/defence-ai` に貼り付けるセルの正本。**GPUは使わない**ので GPU クォータは
 消費しない。
