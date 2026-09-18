@@ -9,6 +9,11 @@ Notebookには評価コード、確定H4、学習時Agent/モデル、重み、�
 生成物約5.2 MiBはGit対象外のcheckpoints配下。push・Secret・重みのDataset追加は不要。
 Notebookをインポートするか4セル全置換し、CPU・Internet On・既存simulator Datasetで実行する。
 
+貼付セルの5.2 MiBの大半が4.36 MiBの重みを表すBase64で、ハッシュ一覧ではなかった。
+貼付版は保存版30のNotebook Outputからソースと重みを読む方式に変更し、約20KBへ縮小。
+個別ファイルのハッシュ一覧もセル外へ移し、セルに残るSHA256はソースツリーと重みの2個だけ。
+Notebookインポート版はInput設定を簡単にするため、従来どおり重み込みで自己完結する。
+
 計8戦（BenchMark/H4×赤青×2）。1戦10分、環境構築45分＋CPU torch10分、全体3時間で子孫プロセスも監視する。
 元の評価器の行動3秒・メモリ7.5 GiBは変更しない。元評価器のtracemallocに加え、
 チーム行動時間とプロセス最大RSSを記録する。初回のモデル生成・strictロードも時間に含める。

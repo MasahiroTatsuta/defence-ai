@@ -5,9 +5,11 @@
 H4は比較基準のまま。今回の8戦で性能の優劣を判定したり採用したりしない。
 
 - Accelerator: **None (CPU)**。Internet: **On**（環境構築のみ使用）。
-- Inputは既存の `masahirotatsuta/asrc-simulator-dist` だけ。GitHub Secret不要。
+- Notebookインポート版のInputは既存の `masahirotatsuta/asrc-simulator-dist` だけ。GitHub Secret不要。
 - 4セル全部を置換するか、生成Notebookをインポートし、新規Save & Run All。
 - 回収重みをNotebookに同梱するため約6MB。ファイルインポートを推奨。
+- 貼付版は保存版30のNotebook OutputもInputへ追加する代わりに、約20KBへ縮小。
+  ソースツリーと重みのSHA256を各1個だけ表示し、個別ファイルのハッシュ一覧はセルから除外する。
 - セル4はBenchMark/H4 × Red/Blue × 2戦、計8戦を順番に実行。
 - 1戦10分、環境構築45分＋CPU版torch導入10分、全体3時間を上限に監視。途中結果を1戦ずつ保存。
   上限は打切り時間であり、完了時間の保証ではない。未完了を成功扱いしない。

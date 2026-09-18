@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import types
@@ -27,6 +28,11 @@ assert json.loads(files['eval/CpuCheckpoint/model_config.json']) == training['po
 assert json.loads(files['eval/CpuCheckpoint/agent_config.json'])['maxParentNum'] == 1
 assert hashlib.sha256(files['eval/CpuCheckpoint/Learner-2.pth']).hexdigest() == json.loads((RECOVERED/'checkpoint_check.json').read_text())['sha256']
 codes = [''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']
+lean_text = (Path(__file__).resolve().parents[2]/'checkpoints/2026-09-18_cpu-checkpoint/cpu_checkpoint_eval_cells.md').read_text()
+lean_codes = re.findall(r'```python\n(.*?)\n```', lean_text, flags=re.S)
+assert len(lean_codes) == 4 and [c.rstrip() for c in lean_codes[1:]] == [c.rstrip() for c in codes[1:]]
+assert len(lean_text.encode()) < 30_000
+assert 'SOURCE_HASHES =' not in lean_text and lean_text.count('SHA256 =') == 2
 
 def write_match(dest, color):
     dest.mkdir(parents=True, exist_ok=True)
@@ -157,6 +163,56 @@ with tempfile.TemporaryDirectory() as td:
         except FileNotFoundError:
             pass
 
+    # 貼付版は保存版30のInputから一致重みだけを選び、重みなしなら明示停止する。
+    lean_root = root/'lean'
+    lean_input = lean_root/'input/notebook-output/gpu_smoke_fixture/training/run/policies/checkpoints'
+    lean_input.mkdir(parents=True)
+    (lean_input/'Learner-2.pth').write_bytes(files['eval/CpuCheckpoint/Learner-2.pth'])
+    gpu_root = lean_input.parents[3]
+    source_root = gpu_root/'payload'
+    repo_source = gpu_root.parent/'defence-ai'
+    for name in ('R8ContestPyAgentSample01.py','PyVirtualSimulatorSample.py',
+                 'R8ContestTorchNNSampleForHandyRL.py','GenericTorchModelUtil.py','SetTransformer.py'):
+        dest = source_root/'module/r8_contest_sample'/name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(files['eval/CpuCheckpoint/'+name])
+    for name in ('runtime.py','find_distribution.py'):
+        dest = source_root/'helpers'/name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(files['helpers/'+name])
+    for name in ('setup.sh','requirements.txt'):
+        dest = source_root/name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(files[name])
+    factory_src = Path(__file__).resolve().parents[2]/'simulator/sample/scripts/R8Contest/HandyRLSample/configs/R8_contest_agent_ruler_reward_models.json'
+    factory_dest = source_root/'sample/configs/R8_contest_agent_ruler_reward_models.json'
+    factory_dest.parent.mkdir(parents=True, exist_ok=True)
+    factory_dest.write_bytes(factory_src.read_bytes())
+    for relative, data in files.items():
+        if relative == 'eval/validate.py' or relative.startswith(('eval/src/','eval/common/','eval/Agents/BenchMark/')):
+            dest = repo_source/relative.removeprefix('eval/')
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        elif relative.startswith('eval/H4/'):
+            dest = repo_source/'experiments/2026-09-15_h4-confirmation/recovered/h4_confirm_20260915T051504Z_c189c9/B_h4'/Path(relative).name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+    for name in ('smoke_config.yaml','checkpoint_check.json','summary.json'):
+        (gpu_root/name).write_bytes((RECOVERED/name).read_bytes())
+    lean_ctx = {}
+    patched = lean_codes[0].replace("Path('/kaggle/working')", f'Path({str(lean_root)!r})').replace(
+        "Path('/kaggle/input')", f'Path({str(lean_root/"input")!r})')
+    exec(compile(patched, 'lean_cell1', 'exec'), lean_ctx)
+    assert (lean_ctx['REPO']/'CpuCheckpoint/Learner-2.pth').read_bytes() == files['eval/CpuCheckpoint/Learner-2.pth']
+    assert len(json.loads((lean_ctx['OUT']/'checkpoint_scan.json').read_text())['candidates']) == 1
+    no_weight = lean_root/'empty_input'
+    no_weight.mkdir()
+    try:
+        exec(compile(patched.replace(str(lean_root/'input'), str(no_weight)), 'lean_cell1_missing', 'exec'), {})
+        raise AssertionError('lean cell accepted missing checkpoint')
+    except FileNotFoundError as exc:
+        assert '保存版30' in str(exc)
+
     # 計測ラッパーが評価呼出し・チーム・3秒指定を変えず例外時にも出力する。
     metrics_path = root/'instrumentation.json'
     fight = types.ModuleType('src.fight')
@@ -187,4 +243,4 @@ with tempfile.TemporaryDirectory() as td:
     assert affinity_changes == [[0,1,2,3]]
     assert all(len(metrics['team_action_seconds'][c])==1 for c in ('Red','Blue'))
     assert metrics['includes_first_model_load'] and metrics['peak_rss_bytes'] > 0
-print('PASS: payload/config provenance; 4 cells with fixtures; 8 matches; partial failure; 6 invalid results; native actions; strict checkpoint. Real simulator/torch inference remains for Kaggle.')
+print('PASS: payload/config provenance; compact paste cells and external checkpoint; 4 cells with fixtures; 8 matches; partial failure; 6 invalid results; native actions; strict checkpoint. Real simulator/torch inference remains for Kaggle.')
