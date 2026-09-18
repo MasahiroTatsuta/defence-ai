@@ -15,7 +15,7 @@ for src, prefix in ((sample,'sample'),(module,'module/r8_contest_sample')):
     for p in sorted(src.rglob('*')):
         if p.is_file() and p.suffix in ('.py','.json','.yaml') and '__pycache__' not in p.parts:
             files[str(Path(prefix)/p.relative_to(src))] = p.read_bytes()
-for name in ('runtime.py','launch_training.py','smoke_config.py','prepare_training.py',
+for name in ('runtime.py','find_distribution.py','launch_training.py','smoke_config.py','prepare_training.py',
              'environment_check.py','verify_checkpoint.py'):
     files['helpers/'+name] = (HERE/name).read_bytes()
 files['setup.sh'] = (ROOT/'kaggle_nb/setup.sh').read_bytes()
@@ -58,13 +58,12 @@ cell2 += '''with zipfile.ZipFile(io.BytesIO(base64.b64decode(ARCHIVE_B64))) as z
         dest.write_bytes(data)
 sys.path.insert(0,str(PAYLOAD/'helpers'))
 from runtime import run, save
+from find_distribution import select_distribution
 state = dict(status='preparing', source_sha256=SOURCE_HASHES, wheel_sha256=WHEEL_HASHES)
 save(OUT/'summary.json',state)
 try:
     # 旧Datasetのwheelは同一。依存指定だけ更新版へ置換した一時ディレクトリを使用。
-    options = list(Path('/kaggle/input').rglob('asrcaisim1-2.0.1-py3-none-any.whl'))
-    assert len(options)==1, 'asrc-simulator-distを1つだけ追加してください'
-    dist = options[0].parent
+    dist = select_distribution(Path('/kaggle/input'), WHEEL_HASHES, OUT/'distribution_scan.json')
     save(OUT/'dataset_requirements.json',{'original':(dist/'requirements.txt').read_text(),
                                         'effective':(PAYLOAD/'requirements.txt').read_text()})
     overlay = Path(tempfile.mkdtemp(prefix='gpu_smoke_dist_'))

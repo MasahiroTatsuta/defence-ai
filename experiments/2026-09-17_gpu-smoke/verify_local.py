@@ -54,6 +54,11 @@ with zipfile.ZipFile(io.BytesIO(base64.b64decode(constants['ARCHIVE_B64']))) as 
 
 with tempfile.TemporaryDirectory() as temp:
     tmp=Path(temp)
+    input_fixture=tmp/'input'
+    input_fixture.mkdir()
+    # 外部実体へのディレクトリリンクと別名をNotebook処理でも検証する。
+    (input_fixture/'dataset').symlink_to(ROOT/'dist',target_is_directory=True)
+    (input_fixture/'dataset_alias').symlink_to(ROOT/'dist',target_is_directory=True)
     # セル2〜4を実行。インストール/GPU/学習プロセスだけfixtureとする。
     calls=[]
     def fake_run(command,logfile,**kwargs):
@@ -69,13 +74,15 @@ with tempfile.TemporaryDirectory() as temp:
         return 0.01
     scope=dict(fake_run=fake_run,REPO=ROOT,SMOKE_STARTED=time.monotonic(),SMOKE_DEADLINE=time.monotonic()+7200,time=time)
     code=codes[1].replace("Path('/kaggle/working')",f'Path({str(tmp)!r})')
-    code=code.replace("Path('/kaggle/input')",f'Path({str(ROOT/"dist")!r})')
+    code=code.replace("Path('/kaggle/input')",f'Path({str(input_fixture)!r})')
     code=code.replace('from runtime import run, save','from runtime import save\nrun = fake_run')
     exec(compile(code,'cell2','exec'),scope)
     exec(compile(codes[2],'cell3','exec'),scope)
     exec(compile(codes[3],'cell4','exec'),scope)
     assert json.loads((scope['OUT']/'summary.json').read_text())['status']=='passed'
     assert len(calls)==7
+    scan=json.loads((scope['OUT']/'distribution_scan.json').read_text())
+    assert Path(scan['selected'])==(ROOT/'dist/linux').resolve()
     assert (scope['overlay']/'constraints.txt').read_text().splitlines()[0]=='numpy==1.26.4'
     assert yaml.safe_load((scope['OUT']/'smoke_config.yaml').read_text())['train_args']['Learner']['epochs']==2
     # 学習異常時は成功にせず保存する。
