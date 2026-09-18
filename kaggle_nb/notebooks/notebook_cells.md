@@ -1,8 +1,8 @@
 # Kaggle Notebook セル一式
 
-**次回実行（保存版28回収後）**: [GPU学習の短時間疎通セル](gpu_training_smoke_cells.md) /
-[Notebook](gpu_training_smoke.ipynb)。**GPUを選び4セル全部を置換**、新しいセッションでSave & Run All。
-CPU版と混ぜない。学習監視45分、全体2時間予算。実GPU学習は未実行。
+**次回実行（保存版30回収後）**: [学習重みのCPU対戦確認](cpu_checkpoint_eval.md)。
+**CPUを選び4セル全部を置換**、または重み同梱NotebookをインポートしてSave & Run All。
+GPU疎通は2 epoch・2,533更新で成功。次回は8戦、全体3時間上限、重みの追加Input不要。
 相手変更のCPU600戦はエラー0、同型戦・陣営差の診断フラグなしで完了。
 学習後のCPU対戦評価と提出条件検査は引き続き必要。
 

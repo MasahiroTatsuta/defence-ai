@@ -7,6 +7,11 @@
 Notebook・ソース・wheel・checkpointのhashとTensorBoard/CSVを照合して回収した。
 入力にはlinux/linux_aarch64/macosの3候補があり、修正版がLinuxの一致wheelを選択できた。
 次は学習重みのCPU評価用エージェント疎通。まだ性能向上や提出互換性を確認したわけではない。
+`checkpoints/2026-09-18_cpu-checkpoint/cpu_checkpoint_eval.ipynb` と同名 `_cells.md` を生成済み。
+CPU・Internet On・既存simulator Datasetで4セル全置換またはNotebookインポート。
+BenchMark/H4×赤青×2の8戦、全体3時間・1戦10分上限。重み同梱でSecret/push/追加Input不要。
+重みを含む生成物はGit対象外。追跡する生成コード・計画・テストは `experiments/2026-09-18_cpu-checkpoint/`。
+セル連結・異常拒否のローカルfixtureは通過。実CPU推論は次回Kaggleで確認する。
 以下の「未実行」「次回GPU疎通」は過去の記録。
 
 **GPU疎通の初回停止と修正（保存版29）**: セル2のwheel候補数assertで学習開始前に停止。

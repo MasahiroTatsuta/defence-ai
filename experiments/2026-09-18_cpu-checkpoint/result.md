@@ -1,0 +1,22 @@
+# CPU評価用Notebookの準備記録（2026-09-18）
+
+実CPUシミュレーションは未実行。変更前を `791c913` に保存した。
+保存版30の回収Notebookに同梱された学習ソースを展開し、全46ソースhashを照合して利用。
+Agent設定は当該FactoryのMyAgentSample01S、モデル設定は実行済みsmoke_config.yamlから抽出。
+重みは同じ実行のLearner-2.pthで、SHA256末尾は `283fd62e4`。
+
+Notebookには評価コード、確定H4、学習時Agent/モデル、重み、配布物探索を同梱。
+生成物約5.2 MiBはGit対象外のcheckpoints配下。push・Secret・重みのDataset追加は不要。
+Notebookをインポートするか4セル全置換し、CPU・Internet On・既存simulator Datasetで実行する。
+
+計8戦（BenchMark/H4×赤青×2）。1戦10分、環境構築45分＋CPU torch10分、全体3時間で子孫プロセスも監視する。
+元の評価器の行動3秒・メモリ7.5 GiBは変更しない。元評価器のtracemallocに加え、
+チーム行動時間とプロセス最大RSSを記録する。初回のモデル生成・strictロードも時間に含める。
+方策は配布StandaloneHandyRLPolicyの機体別LSTM状態を保持し、no_grad・evalでCPU推論。
+NumPy整数をPython整数に変換し、行動空間とJSON化を検査する。欠損/不一致重みは失敗とする。
+
+ローカル検証済み：同梱34ファイルのハッシュ/構文、学習モデル設定一致、4セル連結のfixture、
+8戦の割当、途中失敗時の保存、タイムアウト/陣営例外/NaN/遅延/RSS超過/結果欠落の拒否、
+実Gym空間による行動型検査、スタブ方策の欠損/不一致重み拒否、計測ラッパーの例外時保存。
+本物のtorchモデル構築とシミュレータ上の推論はKaggleで確認する。
+成功後にGPU学習時間を延ばす。8戦のスコアだけで性能の採用判断はしない。
