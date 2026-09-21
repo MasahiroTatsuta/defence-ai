@@ -1,8 +1,8 @@
 # Kaggle Notebook セル一式
 
-**次回実行（保存版30回収後）**: [学習重みのCPU対戦確認](cpu_checkpoint_eval.md)。
-**CPUを選び4セル全部を置換**、または重み同梱NotebookをインポートしてSave & Run All。
-GPU疎通は2 epoch・2,533更新で成功。次回は8戦、全体3時間上限、重みの追加Input不要。
+**2026-09-21回収済み**: [学習重みのCPU対戦確認](cpu_checkpoint_eval.md)はdefence-ai2保存版2で8戦完走・エラー0。
+GPU疎通は2 epoch・2,533更新で成功。CPU実推論も確認でき、次はGPU学習を延ばす段階。
+CPU版を再現する場合はCPU・保存版30 OutputをInputに指定する。新規学習セルは未作成。
 相手変更のCPU600戦はエラー0、同型戦・陣営差の診断フラグなしで完了。
 学習後のCPU対戦評価と提出条件検査は引き続き必要。
 
