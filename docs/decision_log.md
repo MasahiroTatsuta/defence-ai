@@ -1949,11 +1949,16 @@ BenchMark/H4×両陣営×2の8戦、1戦10分・全体3時間監視。1戦ずつ
 ## 2026-09-19: CPU評価の貼付セルを縮小
 
 旧貼付セル約5.2 MiBの大半はハッシュではなく4.36 MiB重みのBase64だった。
-Notebookインポート版は自己完結性のため維持し、貼付版は保存版30のNotebook Outputから
-SHA256一致のLearner-2.pthと同じOutputからソースも読む方式へ変更。約20KBとなり、個別ファイルhash一覧も除去。
+貼付版は保存版30のNotebook OutputからSHA256一致のLearner-2.pthとソースを読む方式へ変更し、
+個別ファイルhash一覧も除去。
 表示するSHA256はソースツリーと重みの2個だけ。重み欠落時はランダムへ代替せずセル1で停止する。
 
 初版のインポート用Notebookは重み込み約5.2 MiBのため、Kaggle Save Version時に
 `The kernel source must be less than 1 megabytes in size` で拒否された。
-同じ `cpu_checkpoint_eval.ipynb` を貼付版と同じ外部参照方式に変更し、約20KB・1MB未満を生成時と
+同じ `cpu_checkpoint_eval.ipynb` を貼付版と同じ外部参照方式に変更し、1MB未満を生成時と
 ローカルテストで強制する。旧重み込み版は再発防止のため成果物として生成しない。
+
+薄い版の初回実行はセル1でH4ディレクトリ欠落。保存版30 Output内のgit cloneを参照できたが、
+回収済みH4はGitHub追跡対象外でcloneに存在しなかった。H4だけを薄いNotebookへ同梱し、
+保存版30からは実在する学習ソース・重み・評価基盤だけを読むよう修正。Input側H4なしfixtureを追加した。
+H4同梱後のNotebookは66,276 bytesで、1MB上限を十分下回る。

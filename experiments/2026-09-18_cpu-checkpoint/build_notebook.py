@@ -191,8 +191,11 @@ finally:
     for name, data in sorted(external_files.items()):
         tree_hash.update(name.encode()+b'\0'+data+b'\0')
     tree_digest = tree_hash.hexdigest()
+    # 保存版30のgit cloneには回収物(H4)が含まれないため、H4の5ファイルも薄いNotebook側へ同梱する。
     inline_names = ('eval/CpuCheckpoint/__init__.py', 'helpers/check_environment.py',
-                    'helpers/check_result.py', 'helpers/validate_instrumented.py')
+                    'helpers/check_result.py', 'helpers/validate_instrumented.py',
+                    'eval/H4/__init__.py', 'eval/H4/agent.py', 'eval/H4/args.json',
+                    'eval/H4/baseline_policy.py', 'eval/H4/config.json')
     inline = {name:external_files[name].decode() for name in inline_names}
     model_names = ('R8ContestPyAgentSample01.py', 'PyVirtualSimulatorSample.py',
                    'R8ContestTorchNNSampleForHandyRL.py', 'GenericTorchModelUtil.py', 'SetTransformer.py')
@@ -241,10 +244,6 @@ for directory in ('src','common','Agents/BenchMark'):
         if path.is_file() and path.suffix in ('.py','.json') and '__pycache__' not in path.parts:
             copy_file(path, 'eval/'+str(path.relative_to(repo_source)))
 copy_file(repo_source/'validate.py', 'eval/validate.py')
-h4 = repo_source/'experiments/2026-09-15_h4-confirmation/recovered/h4_confirm_20260915T051504Z_c189c9/B_h4'
-for path in sorted(h4.iterdir()):
-    if path.is_file() and path.suffix in ('.py','.json'):
-        copy_file(path, 'eval/H4/'+path.name)
 for name in ('runtime.py','find_distribution.py'):
     copy_file(source_root/'helpers'/name, 'helpers/'+name)
 copy_file(source_root/'setup.sh', 'setup.sh')

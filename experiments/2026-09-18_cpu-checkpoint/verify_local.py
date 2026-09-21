@@ -12,7 +12,6 @@ import tempfile
 import types
 from unittest.mock import patch
 
-import gymnasium as gym
 import numpy as np
 import yaml
 from build_notebook import build, RECOVERED, HERE
@@ -31,7 +30,7 @@ codes = [''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code']
 lean_text = (Path(__file__).resolve().parents[2]/'checkpoints/2026-09-18_cpu-checkpoint/cpu_checkpoint_eval_cells.md').read_text()
 lean_codes = re.findall(r'```python\n(.*?)\n```', lean_text, flags=re.S)
 assert len(lean_codes) == 4 and [c.rstrip() for c in lean_codes[1:]] == [c.rstrip() for c in codes[1:]]
-assert len(lean_text.encode()) < 30_000
+assert len(lean_text.encode()) < 100_000
 assert 'SOURCE_HASHES =' not in lean_text and lean_text.count('SHA256 =') == 2
 thin_path = Path(__file__).resolve().parents[2]/'checkpoints/2026-09-18_cpu-checkpoint/cpu_checkpoint_eval.ipynb'
 thin = json.loads(thin_path.read_text())
@@ -145,11 +144,17 @@ with tempfile.TemporaryDirectory() as td:
     with patch.dict(sys.modules, fake):
         spec.loader.exec_module(module)
         policy = module.getUserPolicy()
-        space = gym.spaces.Tuple((gym.spaces.Dict({'turn':gym.spaces.Discrete(3)}),))
+        class TurnSpace:
+            def __init__(self, n): self.n=n
+            def contains(self, value):
+                return (isinstance(value, tuple) and len(value)==1 and
+                        isinstance(value[0], dict) and type(value[0].get('turn')) is int and
+                        0 <= value[0]['turn'] < self.n)
+        space = TurnSpace(3)
         result = policy.step(None,0,False,None,'Red1',None,space)
         assert type(result[0]['turn']) is int and json.loads(json.dumps(result))[0]['turn']==2
         assert policy.step(None,0,True,None,'Red1',None,space) is None
-        tiny = gym.spaces.Tuple((gym.spaces.Dict({'turn':gym.spaces.Discrete(1)}),))
+        tiny = TurnSpace(1)
         try:
             policy.step(None,0,False,None,'Red1',None,tiny)
             raise AssertionError('invalid action accepted')
@@ -199,10 +204,7 @@ with tempfile.TemporaryDirectory() as td:
             dest = repo_source/relative.removeprefix('eval/')
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
-        elif relative.startswith('eval/H4/'):
-            dest = repo_source/'experiments/2026-09-15_h4-confirmation/recovered/h4_confirm_20260915T051504Z_c189c9/B_h4'/Path(relative).name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
+        # H4は実際の保存版30 repoには無い。セル内同梱だけで復元できることを検証する。
     for name in ('smoke_config.yaml','checkpoint_check.json','summary.json'):
         (gpu_root/name).write_bytes((RECOVERED/name).read_bytes())
     lean_ctx = {}
@@ -210,6 +212,8 @@ with tempfile.TemporaryDirectory() as td:
         "Path('/kaggle/input')", f'Path({str(lean_root/"input")!r})')
     exec(compile(patched, 'lean_cell1', 'exec'), lean_ctx)
     assert (lean_ctx['REPO']/'CpuCheckpoint/Learner-2.pth').read_bytes() == files['eval/CpuCheckpoint/Learner-2.pth']
+    assert {(p.name, p.read_bytes()) for p in (lean_ctx['REPO']/'H4').iterdir()} == {
+        (Path(name).name, data) for name,data in files.items() if name.startswith('eval/H4/')}
     assert len(json.loads((lean_ctx['OUT']/'checkpoint_scan.json').read_text())['candidates']) == 1
     no_weight = lean_root/'empty_input'
     no_weight.mkdir()
