@@ -1,8 +1,12 @@
 # Kaggle Notebook セル一式
 
+**次回**: [6時間GPU学習Notebook](gpu_duration.ipynb) / [貼付4セル](gpu_duration_cells.md)。
+GPU T4・Internet On。Inputはsimulator Datasetとdefence-ai保存版30 Output。
+defence-ai2にインポートまたは4セル全置換してSave & Run All。全体8時間上限、Notebook約13KB。
+
 **2026-09-21回収済み**: [学習重みのCPU対戦確認](cpu_checkpoint_eval.md)はdefence-ai2保存版2で8戦完走・エラー0。
 GPU疎通は2 epoch・2,533更新で成功。CPU実推論も確認でき、次はGPU学習を延ばす段階。
-CPU版を再現する場合はCPU・保存版30 OutputをInputに指定する。新規学習セルは未作成。
+CPU版を再現する場合はCPU・保存版30 OutputをInputに指定する。
 相手変更のCPU600戦はエラー0、同型戦・陣営差の診断フラグなしで完了。
 学習後のCPU対戦評価と提出条件検査は引き続き必要。
 

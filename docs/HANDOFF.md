@@ -2,6 +2,13 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回（2026-09-21準備）**: `kaggle_nb/notebooks/gpu_duration.ipynb` / `gpu_duration_cells.md`。
+defence-ai2でGPUへ変更、4セル全置換またはインポート。Inputはsimulator Datasetとdefence-ai保存版30 Output。
+GitHub Secret/push不要。約13KB。学習6時間、外側監視7時間、全体8時間上限（ユーザーの9時間枠内）。
+疎通設定からepochs/time_limitだけ変更し初期から学習。小バッチ等を維持して時間の効果を見る試験。
+各epochで重み保存、正常終了・有限loss・CPU重み読込みまで確認。性能はその後のCPU対戦で評価する。
+入力/セル連結/時間切れのローカルfixtureは通過、実6時間GPU実行は未確認。詳細はexperiments/2026-09-21_gpu-duration/。
+
 **最新（2026-09-21、defence-ai2保存版2）**: CPU重み評価 `cpu_checkpoint_20260921T131100Z_b9ec01` を回収。
 8戦エラー0、24分10秒。BenchMark相手4敗・平均0.269803±0.007227 SE、H4相手3敗1分・0.350115±0.050316 SE。
 行動最大2.428835秒（初回含む）、初回除外最大0.603067秒、プロセス最大RSS約0.660 GiB。
