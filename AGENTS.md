@@ -45,6 +45,8 @@ H4対BenchMark 0.62015、対旧V1 0.55253、同型戦0.50139。陣営差・同�
 学習モデルは0勝7敗1分。次はGPU学習を延ばす段階。性能・オフライン提出検査は残る。詳細はHANDOFFを参照。
 2026-09-22 defence-ai2保存版4の6時間GPU学習を回収。50 epoch・38,126更新・206試合、全体6時間17分。
 最終Learner-50の有限値/CPUロード検査成功。次はこの重みのCPU対戦評価。性能改善はまだ未確認。
+2026-09-22 CPU比較セル準備: kaggle_nb/notebooks/cpu_duration_eval.ipynb。長短2重み×2相手×赤青、計80戦。
+新規Notebookにsimulator Datasetとdefence-ai2保存版4/defence-ai保存版30 OutputをInput追加。全体8時間。実対戦未実行。
 H4対BenchMark累計1,200戦平均0.61285・勝率75.5%。CPUでの学習モデル評価・提出条件検査は残る。
 残作業と根拠は `docs/CPU_VALIDATION_STATUS.md`。Ray2.46.0指定はGPU版の一時requirementsへ同梱する。
 以下の0.4862等はH4導入前の記録。

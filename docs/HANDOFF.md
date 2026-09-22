@@ -2,6 +2,15 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回（2026-09-22準備）**: `kaggle_nb/notebooks/cpu_duration_eval.ipynb` / `cpu_duration_eval_cells.md`。
+新規Notebook、CPU・Internet On。Inputはsimulator Dataset、defence-ai2保存版4 Output、defence-ai保存版30 Output。
+最終Learner-50と短時間Learner-2をBenchMark/H4×赤青各10戦、合計80戦で探索比較する。
+約3〜5時間目安、全体8時間監視・1戦10分、毎戦保存。期限前の打切りはbudget_exhaustedとして判定保留。
+評価ソース/H4を同梱し、重みだけInputから照合。365KBで1MB未満、Secret/push不要。
+実回収物によるセル連結・欠落/破損/時間切れ/途中失敗fixtureは通過。新規実対戦は未実行。
+詳細は `experiments/2026-09-22_cpu-duration/`。H4採用維持、2 SE超でも独立追試が必要。
+以下の「新CPU評価セルは未作成」は回収直後の履歴。
+
 **最新（2026-09-22回収、defence-ai2保存版4）**: 6時間GPU学習が正常終了。
 `gpu_duration_20260921T141918Z_a9558c`、全体6時間17分08秒、内部学習6時間07分52秒。
 50 epoch、38,126更新、206試合、全300 loss有限。最終Learner-50のCPU読込み成功。

@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**次回（2026-09-22）**: [6時間重みのCPU比較Notebook](cpu_duration_eval.ipynb) / [貼付4セル](cpu_duration_eval_cells.md)。
+新規Notebook・CPU・Internet On。Inputはsimulator Dataset、defence-ai2保存版4 Output、defence-ai保存版30 Output。
+長短重み×BenchMark/H4×両陣営、合計80戦。約3〜5時間目安・8時間監視、365KB、Secret/push不要。
+全4セルをインポートまたは置換しSave & Run All。ローカルfixture通過、実対戦は未実行。
+以下の「次回GPU」「新しい評価セルは未作成」は過去の記録。
+
 **2026-09-22回収済み**: 6時間GPU版はdefence-ai2保存版4で正常終了（50 epoch・38,126更新・206試合）。
 次は最終Learner-50のCPU対戦評価。新しい評価セルは未作成。以下のGPU実行手順は再現用。
 
