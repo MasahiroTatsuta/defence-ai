@@ -47,6 +47,8 @@ H4対BenchMark 0.62015、対旧V1 0.55253、同型戦0.50139。陣営差・同�
 最終Learner-50の有限値/CPUロード検査成功。次はこの重みのCPU対戦評価。性能改善はまだ未確認。
 2026-09-22 CPU比較セル準備: kaggle_nb/notebooks/cpu_duration_eval.ipynb。長短2重み×2相手×赤青、計80戦。
 新規Notebookにsimulator Datasetとdefence-ai2保存版4/defence-ai保存版30 OutputをInput追加。全体8時間。実対戦未実行。
+2026-09-22 defence-ai3保存版1で上記80戦回収・エラー0、3時間32分。Learner-50はBenchMark平均0.59919、H4平均0.55957。
+短時間重みとの差3.59 SE/3.12 SE。探索で改善、H4より強いとは未確定。次は固定重みのCPU独立追試。
 H4対BenchMark累計1,200戦平均0.61285・勝率75.5%。CPUでの学習モデル評価・提出条件検査は残る。
 残作業と根拠は `docs/CPU_VALIDATION_STATUS.md`。Ray2.46.0指定はGPU版の一時requirementsへ同梱する。
 以下の0.4862等はH4導入前の記録。

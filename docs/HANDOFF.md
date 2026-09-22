@@ -2,6 +2,14 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新回収（2026-09-22、defence-ai3保存版1）**: CPU長短比較80戦・エラー0、3時間32分21秒。
+Learner-50はBenchMark相手0.599188±0.039496 SE（12勝3敗5分）、H4相手0.559567±0.060024（11勝9敗）。
+短時間Learner-2はそれぞれ0.410393、0.343809。長短差は3.59 SE/3.12 SEで探索上の改善を確認。
+ただしH4に対する優位は未確定（対H4の0.5との差0.99 SE）。次は固定Learner-50のCPU独立追試。
+全体行動最大2.312秒、初回除外0.328秒、RSS約0.666 GiB。両重み・全ソース・全結果・Notebook ASTを照合済み。
+原本/analysis/recoveryは `experiments/2026-09-22_cpu-duration/recovered/`、詳細は同実験result.md。
+今回の回収では新規セル未作成。今後の回収先slugは `defence-ai3`。以下の「次回80戦」は完了済み。
+
 **次回（2026-09-22準備）**: `kaggle_nb/notebooks/cpu_duration_eval.ipynb` / `cpu_duration_eval_cells.md`。
 新規Notebook、CPU・Internet On。Inputはsimulator Dataset、defence-ai2保存版4 Output、defence-ai保存版30 Output。
 最終Learner-50と短時間Learner-2をBenchMark/H4×赤青各10戦、合計80戦で探索比較する。
