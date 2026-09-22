@@ -1,5 +1,27 @@
 # 6時間GPU試験の準備記録
 
+## 2026-09-22回収：defence-ai2保存版4、正常終了
+
+`gpu_duration_20260921T141918Z_a9558c` は全体22,628.10秒（6時間17分08秒）で完了。
+学習内部22,072秒（6時間07分52秒）。6時間到達後の更新時に正常終了し、8時間監視上限内。
+50 epoch、optimizer更新38,126回、生成206試合、記録loss300件すべて有限。
+番号付き重み1〜50の全50個とLearner-latestを回収。最終重みは `Learner-50.pth`。
+SHA256: `0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d`。
+Kaggle上でCPUロード・全テンソル有限値の検査がpassed。torch2.7.0 / Ray2.46.0 / Tesla T4。
+
+原本119ファイル＋Notebook/metadata/logと、analysis.json・recovery.jsonを
+`recovered/gpu_duration_20260921T141918Z_a9558c/` に保存。重み本体はGit対象外。
+Notebook AST、ソース/wheelのmanifest記録、helper hash、設定の2項目だけの変更、
+最終重みSHA256・途中重みの連番、TensorBoard更新数/loss、CSV episode 1〜206を独立照合。
+学習用対戦はInitialとの79戦と自己対戦127戦。これを評価用BenchMark/H4への成績と混同しない。
+evaluation statsのNan (0)はeval_rate=0による未評価。学習lossのNaNではない。
+
+次は最終重みをCPUで実対戦評価し、短い疎通重み・H4との比較を行う。
+今回の回収だけでは強さの改善・採用・提出互換性は判断できず、H4を引き続き基準とする。
+新しいCPU評価セルは今回の回収では作成していない。
+
+以下は準備時の記録。
+
 2026-09-21作成。実GPU長時間実行は未実施。変更前の状態は `1f20b5c` に保存済み。
 Notebookは約13KBで、Kaggleのソース1MB制限を下回る。Git管理対象のnotebooks配下に生成する。
 GPU保存版30のOutputから検証済み46ファイルを取得し、固定manifest全体のSHA256と各ファイルを照合。

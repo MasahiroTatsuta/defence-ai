@@ -2,6 +2,14 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新（2026-09-22回収、defence-ai2保存版4）**: 6時間GPU学習が正常終了。
+`gpu_duration_20260921T141918Z_a9558c`、全体6時間17分08秒、内部学習6時間07分52秒。
+50 epoch、38,126更新、206試合、全300 loss有限。最終Learner-50のCPU読込み成功。
+番号付き重み50個＋latest、全119原本ファイルとNotebook/metadata/logを回収、独立照合して保存。
+原本とanalysis/recoveryは `experiments/2026-09-21_gpu-duration/recovered/`。重みはGit対象外。
+次はLearner-50をCPUでBenchMark/H4相手に評価し、短い疎通重みとの改善を測る。
+まだ学習時間延長による対戦性能改善は未確認。新CPU評価セルは未作成。以下のGPU準備・実行前は過去の記録。
+
 **次回（2026-09-21準備）**: `kaggle_nb/notebooks/gpu_duration.ipynb` / `gpu_duration_cells.md`。
 defence-ai2でGPUへ変更、4セル全置換またはインポート。Inputはsimulator Datasetとdefence-ai保存版30 Output。
 GitHub Secret/push不要。約13KB。学習6時間、外側監視7時間、全体8時間上限（ユーザーの9時間枠内）。

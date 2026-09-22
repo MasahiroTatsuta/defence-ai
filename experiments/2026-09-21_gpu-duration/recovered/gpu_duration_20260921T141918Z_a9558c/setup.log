@@ -1,0 +1,28 @@
+=== mode=train repo=/kaggle/working/gpu_duration_20260921T141918Z_a9558c/payload/sample venv=/tmp/gpu_duration_venv310 ===
+--- python3.10: Python 3.10.12
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 65.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 470.6/470.6 kB 32.4 MB/s eta 0:00:00
+--- venv: Python 3.10.12
+--- wheels: /tmp/gpu_smoke_dist_6m74fs84
+--- installing ASRCAISim1 wheels
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- installing 学習用の追加依存
+--- import check
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+torch 2.7.0+cu126
+pandas 2.1.4
+--- nproc: 1   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/gpu_duration_venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/gpu_duration_20260921T141918Z_a9558c/payload/sample && /tmp/gpu_duration_venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/gpu_duration_20260921T141918Z_a9558c/payload/sample && /tmp/gpu_duration_venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+

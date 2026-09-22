@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**2026-09-22回収済み**: 6時間GPU版はdefence-ai2保存版4で正常終了（50 epoch・38,126更新・206試合）。
+次は最終Learner-50のCPU対戦評価。新しい評価セルは未作成。以下のGPU実行手順は再現用。
+
 **次回**: [6時間GPU学習Notebook](gpu_duration.ipynb) / [貼付4セル](gpu_duration_cells.md)。
 GPU T4・Internet On。Inputはsimulator Datasetとdefence-ai保存版30 Output。
 defence-ai2にインポートまたは4セル全置換してSave & Run All。全体8時間上限、Notebook約13KB。
