@@ -29,7 +29,7 @@ H4は旧RuleBasedV1との比較で、初回と独立追試の両方で平均ス�
 | 完了 | 選んだ相手を変えた評価 | 保存版28で各200戦完了。旧V1対戦平均0.55253、同型戦0.50139、BenchMark0.62015。エラー・診断フラグなし |
 | 結果に応じて | 敗因と初期条件の分析 | 個別ログはあるが体系的な分類は未完了。失敗の多いケースに絞る |
 | 完了 | 固定Learner-50のCPU独立追試 | 保存版2で160戦完走・エラー0。対H4平均0.564218、0.5との差2.23 SEで優位候補 |
-| 次回 | オフライン・提出zip検査 | 未完了。固定Learner-50で最終ファイルを準備して検査する |
+| 次回 | オフライン・提出zip検査 | 候補ZIP・2段階Notebookを準備済み。Kaggleでの環境構築・Internet Off 8戦は未実行 |
 
 相手変更時の同型戦は64勝62敗74分で、平均0.5との差は0.094 SE。陣営差も全条件で3 SE未満だった。
 これはその標本で偏りを検出しなかったという意味で、実装の完全性や未知の相手への優位を証明しない。
@@ -52,6 +52,11 @@ BenchMark平均0.583376±0.023498 SE、H4平均0.564218±0.028762。
 行動最大1.754540秒（初回除外0.114539秒）、最大RSS約0.667 GiB。
 重み・全ソース・全原本・Notebook AST・環境の照合と独立再集計は完了。
 詳細は [追試の実験記録](../experiments/2026-09-23_cpu-confirmation/result.md)。
-次は固定Learner-50でオフライン・最終提出ZIP検査を準備する。H4は比較基準として保持。
+固定Learner-50の候補ZIPは4,536,157 bytes・12ファイルで生成済み。Desktopコピー一致、未検証・未提出。
+次は [環境準備Notebook](../kaggle_nb/notebooks/submission_runtime_prepare.ipynb) を新Notebook・CPU・Internet Onで実行する。
+そのOutputから [Internet Offの8戦検査](../kaggle_nb/notebooks/submission_offline_check.ipynb) を別Notebookで行う。
+TensorFlow 2.13.0を加えた指定版の併存は実Kaggleで未確認。typing-extensionsとnumpyの既知2件の依存不整合を記録し、
+その他の不整合は停止する。実import・実対戦・保存版Internet Off metadata確認が残る。
+手順・検証範囲は [提出検査の準備記録](../experiments/2026-09-23_submission-offline/result.md)。H4は比較基準として保持。
 対H4の優位候補確認を、未知相手全般への強さやCPU確認全体・最終提出検査の完了とは扱わない。
 有限回の比較で全戦術の最適性を証明することはできないため、改善余地の有無と作業優先度を分けて判断する。

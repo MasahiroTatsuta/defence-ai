@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回（2026-09-23準備）**: [提出用環境の準備Notebook](submission_runtime_prepare.ipynb) /
+[貼付4セル](submission_runtime_prepare_cells.md)。新Notebook（例defence-ai4）、CPU・Internet On。
+Inputはsimulator Datasetとdefence-ai3保存版2 Output。`bundle_ready`になったら、別の新Notebookへ
+[オフライン検査Notebook](submission_offline_check.ipynb) / [貼付4セル](submission_offline_check_cells.md) をインポート。
+検査側はCPU・Internet Off、Inputは準備版Outputだけ。実ZIPからBenchMark/H4×両陣営の計8戦を検査する。
+両Notebookとも全体3時間。既知の指定ライブラリ依存不整合2件を記録し、併存実import・実対戦はKaggleで確認する。
+ローカルfixtureは通過、実Kaggleは未実行。以下の「新規セル未作成」は回収当時の履歴。
+
 **2026-09-23回収済み**: defence-ai3保存版2の固定Learner-50追試160戦はエラー0、3時間57分51秒。
 BenchMark平均0.583376±0.023498 SE、H4平均0.564218±0.028762。
 対H4は0.5との差2.23 SEで事前基準を満たす優位候補。陣営差フラグなし。H4は保持する。

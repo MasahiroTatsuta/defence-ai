@@ -2072,3 +2072,32 @@ BenchMark/BlueのSEに約7e-18の丸め差があり、浮動小数集計のみ�
 
 次は固定Learner-50でオフライン・最終提出ZIP検査を準備する。H4は保持し、自動置換しない。
 今回の依頼は回収のため、新規実行セル・追加学習・外部実行は行っていない。
+
+## 2026-09-23: 固定Learner-50の提出候補ZIPとオフライン検査を準備
+
+続行依頼を受け、前回の追試・回収状態を4dca79bに保存してから着手。
+実測済みCpuCheckpointの11ファイル（Learner-50含む）を同一bytesで保持し、
+agent_config.jsonと同じconfig.jsonを追加した12ファイルのflat ZIPを作成。
+4,536,157 bytes、SHA256 a9044de9fb2d1d6feaaf4e656c9b4ace20089927f4f219def75d1ad0014f8d54。
+submissions/learner50_20260923_candidate.zipとDesktopへ保存、hash一致。未検証・未提出としてログへ記録。
+
+Internet Offの新規セッションでは従来のpip setupができないため、2段階Notebookにした。
+submission_runtime_prepareは新Notebook・CPU・Internet On、simulator Datasetとdefence-ai3保存版2 Outputを使用。
+固定ZIPを再生成し、CPU venvを構築/実import検査後、環境tar・固定ZIP・評価基盤をOutputへ保存する。
+submission_offline_checkは別Notebook・CPU・Internet Off、準備版Outputだけから環境を復元。
+実ZIPから展開したSubmissionAgentでBenchMark/H4×赤青各2の8戦。旧CpuCheckpointディレクトリは置かない。
+3秒/7.5 GiB/最大4 CPU、1戦10分、両Notebook各3時間上限。毎戦保存し、失敗時は停止する。
+オフライン検査はpip installを呼ばず、OS/Python指紋とアーカイブhashが違えば復元を拒否する。
+到達失敗だけでOffと認定せず、保存版metadata.enableInternet=Falseの回収照合まで判定を保留。
+
+追試では省略していた指定TensorFlow 2.13.0を加えると依存metadataが矛盾することをPyPIで確認。
+TFはtyping-extensions<4.6、torch2.7は>=4.10。TFのnumpy上限1.24.3も追試1.26.4と異なる。
+numpy1.26.4は維持し、typing-extensions4.15.0/protobuf4.25.8を固定、既知2件だけのpip check不整合を明記する。
+未知の不整合や実import/簡単な演算失敗は停止し、pip check成功・完全な主催環境再現とは報告しない。
+依存併存の実挙動はKaggle準備セルで確認する。方策・モデル構造・重みは変更していない。
+
+ローカルでZIPの再現bytes・必須4関数AST・hash/サイズ/全12ファイル・Desktop一致を確認。
+実tarの復元/内部リンク・展開逸脱拒否、入力/重み/ZIP異常、2つのNotebook計8セル、過去原本8戦fixture、
+既知依存矛盾のみの許容、接続可能時拒否、途中失敗と期限超過の結果保持、貼付版一致を検証した。
+ローカルtorch/Ray/シミュレータは起動していない。新しい実対戦、併存環境、最終提出互換性は未確認。
+submissions/READMEの旧Docker必須記述は、現行AGENTS/RULESに合わせKaggle CPUを正本に修正した。
