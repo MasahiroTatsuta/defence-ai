@@ -1,0 +1,690 @@
+{
+ "own": "Blue",
+ "details": {
+  "0": {
+   "finishedTime": 83.13076329231262,
+   "step_count": 331,
+   "numAlives": {
+    "Blue": 4.0,
+    "Red": 1.0
+   },
+   "endReason": "ELIMINATION",
+   "scores": {
+    "Blue": 0.7563333333333333,
+    "Red": 0.2436666666666667
+   },
+   "hit_rate": 0.2222222222222222,
+   "time_bonus": 0.08966666666666667,
+   "hit_rates": {
+    "Blue": 0.2222222222222222,
+    "Red": 0.05555555555555558
+   },
+   "hit_rates_all": {
+    "Blue": 0.3333333333333333,
+    "Red": 0.125
+   },
+   "launchedMissiles": {
+    "Blue": 18,
+    "Red": 18
+   },
+   "launchedMissilesAll": {
+    "Blue": 12,
+    "Red": 8
+   },
+   "hitCounts": {
+    "Blue": 4,
+    "Red": 1
+   },
+   "wastedMissiles": {
+    "Blue": 14,
+    "Red": 17
+   },
+   "spentTime": 993.0,
+   "error": false,
+   "red_error_message": "",
+   "blue_error_message": "",
+   "config": {
+    "AgentConfigDispatcher": {
+     "BlueAgents": {
+      "elements": [
+       {
+        "model": "Agent_0",
+        "name": "Blue_0_1",
+        "policy": "Policy_0",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_0",
+        "name": "Blue_0_2",
+        "policy": "Policy_0",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_0",
+        "name": "Blue_0_3",
+        "policy": "Policy_0",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_0",
+        "name": "Blue_0_4",
+        "policy": "Policy_0",
+        "port": "0",
+        "type": "External"
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     },
+     "RedAgents": {
+      "elements": [
+       {
+        "model": "Agent_1",
+        "name": "Red_1_1",
+        "policy": "Policy_1",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_1",
+        "name": "Red_1_2",
+        "policy": "Policy_1",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_1",
+        "name": "Red_1_3",
+        "policy": "Policy_1",
+        "port": "0",
+        "type": "External"
+       },
+       {
+        "model": "Agent_1",
+        "name": "Red_1_4",
+        "policy": "Policy_1",
+        "port": "0",
+        "type": "External"
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     }
+    },
+    "AssetConfigDispatcher": {
+     "BlueFighters": {
+      "elements": [
+       {
+        "model": "BlueFighter1",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "BlueFighter2",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "BlueFighter3",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "BlueFighter4",
+        "type": "PhysicalAsset"
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     },
+     "BlueInitialState": {
+      "elements": [
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 293.2995839020917,
+          "pos": [
+           -9198.121833925841,
+           96382.03505877078,
+           -7145.506694353085
+          ],
+          "vel": 266.3141891585591
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 293.0922492933495,
+          "pos": [
+           19236.06818636407,
+           96988.18907068588,
+           -6225.137263283137
+          ],
+          "vel": 262.21447862954614
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 267.02010168808124,
+          "pos": [
+           -17593.169632676538,
+           98103.1679725956,
+           -11392.411798566001
+          ],
+          "vel": 272.364741188127
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 292.79866864774954,
+          "pos": [
+           19081.888695839523,
+           101442.13340711134,
+           -7069.43196849032
+          ],
+          "vel": 272.3007612356213
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 180.0,
+          "pos": [
+           -99692.2231583572,
+           125000.0,
+           -10000.0
+          ],
+          "vel": 250.0
+         }
+        }
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     },
+     "Escorted": {
+      "model": "r8_contest_models.R8ContestOpenEscorted",
+      "type": "PhysicalAsset"
+     },
+     "RedFighters": {
+      "elements": [
+       {
+        "model": "RedFighter1",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "RedFighter2",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "RedFighter3",
+        "type": "PhysicalAsset"
+       },
+       {
+        "model": "RedFighter4",
+        "type": "PhysicalAsset"
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     },
+     "RedInitialState": {
+      "elements": [
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 113.29958390209168,
+          "pos": [
+           9198.121833925841,
+           -96382.03505877078,
+           -7145.506694353085
+          ],
+          "vel": 266.3141891585591
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 113.09224929334948,
+          "pos": [
+           -19236.06818636407,
+           -96988.18907068588,
+           -6225.137263283137
+          ],
+          "vel": 262.21447862954614
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 87.02010168808124,
+          "pos": [
+           17593.169632676538,
+           -98103.1679725956,
+           -11392.411798566001
+          ],
+          "vel": 272.364741188127
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 112.79866864774954,
+          "pos": [
+           -19081.888695839523,
+           -101442.13340711134,
+           -7069.43196849032
+          ],
+          "vel": 272.3007612356213
+         }
+        }
+       },
+       {
+        "type": "direct",
+        "value": {
+         "instanceConfig": {
+          "heading": 180.0,
+          "pos": [
+           -8732.61504806127,
+           -115000.0,
+           -10000.0
+          ],
+          "vel": 250.0
+         }
+        }
+       }
+      ],
+      "order": "fixed",
+      "type": "group"
+     }
+    },
+    "Assets": {
+     "Blue": {
+      "elements": [
+       {
+        "elements": [
+         {
+          "alias": "BlueFighters",
+          "index": 0,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "BlueFighters",
+          "index": 1,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "BlueFighters",
+          "index": 2,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "BlueFighters",
+          "index": 3,
+          "instance": "Same",
+          "type": "alias"
+         }
+        ],
+        "names": [
+         "BlueF1",
+         "BlueF2",
+         "BlueF3",
+         "BlueF4"
+        ],
+        "order": "fixed",
+        "overrider": [
+         {
+          "elements": [
+           {
+            "alias": "BlueInitialState",
+            "index": 0,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "BlueInitialState",
+            "index": 1,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "BlueInitialState",
+            "index": 2,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "BlueInitialState",
+            "index": 3,
+            "instance": "Same",
+            "type": "alias"
+           }
+          ],
+          "order": "fixed",
+          "type": "group"
+         },
+         {
+          "element": {
+           "type": "direct",
+           "value": {
+            "instanceConfig": {
+             "datalinkName": "BlueDatalink"
+            }
+           }
+          },
+          "number": 4,
+          "type": "broadcast"
+         },
+         {
+          "elements": [
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "BlueAgents",
+              "index": 0,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "BlueAgents",
+              "index": 1,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "BlueAgents",
+              "index": 2,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "BlueAgents",
+              "index": 3,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           }
+          ],
+          "order": "fixed",
+          "type": "group"
+         }
+        ],
+        "type": "group"
+       },
+       {
+        "elements": [
+         {
+          "alias": "Escorted",
+          "overrider": [
+           {
+            "alias": "BlueInitialState",
+            "index": 4,
+            "type": "alias"
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "model": "r8_contest_models.R8ContestBlueEscortedAgent",
+              "name": "BlueE_Agent",
+              "port": "0",
+              "type": "Internal"
+             },
+             "instanceConfig": {
+              "datalinkName": "BlueDatalink"
+             }
+            }
+           }
+          ],
+          "type": "alias"
+         }
+        ],
+        "names": [
+         "BlueE"
+        ],
+        "order": "fixed",
+        "type": "group"
+       }
+      ],
+      "type": "concatenate"
+     },
+     "Red": {
+      "elements": [
+       {
+        "elements": [
+         {
+          "alias": "RedFighters",
+          "index": 0,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "RedFighters",
+          "index": 1,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "RedFighters",
+          "index": 2,
+          "instance": "Same",
+          "type": "alias"
+         },
+         {
+          "alias": "RedFighters",
+          "index": 3,
+          "instance": "Same",
+          "type": "alias"
+         }
+        ],
+        "names": [
+         "RedF1",
+         "RedF2",
+         "RedF3",
+         "RedF4"
+        ],
+        "order": "fixed",
+        "overrider": [
+         {
+          "elements": [
+           {
+            "alias": "RedInitialState",
+            "index": 0,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "RedInitialState",
+            "index": 1,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "RedInitialState",
+            "index": 2,
+            "instance": "Same",
+            "type": "alias"
+           },
+           {
+            "alias": "RedInitialState",
+            "index": 3,
+            "instance": "Same",
+            "type": "alias"
+           }
+          ],
+          "order": "fixed",
+          "type": "group"
+         },
+         {
+          "element": {
+           "type": "direct",
+           "value": {
+            "instanceConfig": {
+             "datalinkName": "RedDatalink"
+            }
+           }
+          },
+          "number": 4,
+          "type": "broadcast"
+         },
+         {
+          "elements": [
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "RedAgents",
+              "index": 0,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "RedAgents",
+              "index": 1,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "RedAgents",
+              "index": 2,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "alias": "RedAgents",
+              "index": 3,
+              "instance": "g1",
+              "type": "alias"
+             }
+            }
+           }
+          ],
+          "order": "fixed",
+          "type": "group"
+         }
+        ],
+        "type": "group"
+       },
+       {
+        "elements": [
+         {
+          "alias": "Escorted",
+          "overrider": [
+           {
+            "alias": "RedInitialState",
+            "index": 4,
+            "type": "alias"
+           },
+           {
+            "type": "direct",
+            "value": {
+             "Agent": {
+              "model": "r8_contest_models.R8ContestRedEscortedAgent",
+              "name": "RedE_Agent",
+              "port": "0",
+              "type": "Internal"
+             },
+             "instanceConfig": {
+              "datalinkName": "RedDatalink"
+             }
+            }
+           }
+          ],
+          "type": "alias"
+         }
+        ],
+        "names": [
+         "RedE"
+        ],
+        "order": "fixed",
+        "type": "group"
+       }
+      ],
+      "type": "concatenate"
+     },
+     "type": "group"
+    },
+    "CommunicationBuffers": {
+     "BlueDatalink": {
+      "participants": [
+       "PhysicalAsset:Blue/Blue[FE][0-9]*"
+      ]
+     },
+     "RedDatalink": {
+      "participants": [
+       "PhysicalAsset:Red/Red[FE][0-9]*"
+      ]
+     }
+    },
+    "Loggers": {},
+    "Rewards": [],
+    "Ruler": "r8_contest_models.R8ContestRuler",
+    "TimeStep": {
+     "baseTimeStep": 1.0,
+     "defaultAgentStepInterval": 1
+    },
+    "ViewerType": "None",
+    "seed": 1823697878,
+    "skipNoAgentStep": false
+   }
+  }
+ },
+ "win": 1,
+ "loss": 0,
+ "draw": 0,
+ "status": "success",
+ "message": "ok"
+}

@@ -1,6 +1,28 @@
-# 引き継ぎ資料（2026-09-14 時点）
+# 引き継ぎ資料（最新更新: 2026-09-23）
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
+
+**最新回収（2026-09-23、defence-ai3保存版2）**: 固定Learner-50のCPU独立追試160戦、エラー0、3時間57分51秒。
+BenchMark相手80戦0.583376±0.023498 SE（45勝18敗17分）、H4相手80戦0.564218±0.028762（43勝35敗2分）。
+対H4の0.5との差は+0.064218（2.2327 SE）で、追試単独の事前基準を満たす優位候補。
+両陣営各40戦、陣営差フラグなし。初回探索とは合算せず、H4は比較基準として保持する。
+行動最大1.754540秒（初回除外0.114539秒）、最大RSS約0.667 GiB。全原本・ソース・重み・環境・Notebook ASTを照合済み。
+原本525ファイル＋Notebook/metadata/log4ファイル、analysis/recoveryは
+`experiments/2026-09-23_cpu-confirmation/recovered/cpu_confirmation_20260922T170812Z_17c5d3/`。
+詳細は [追試回収結果](../experiments/2026-09-23_cpu-confirmation/result.md)。
+次は固定Learner-50のオフライン・最終提出ZIP検査の準備。今回の回収では新規セル未作成・追加学習なし。
+以下の「実対戦未実行」「次回160戦」は準備当時の履歴で、160戦は完了済み。
+
+**次回（2026-09-23準備）**: [固定Learner-50のCPU独立追試](../kaggle_nb/notebooks/cpu_confirmation.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/cpu_confirmation_cells.md)。defence-ai3でインポートまたはコード4セル全置換。
+CPU・Internet On、Inputはsimulator Datasetとdefence-ai2保存版4 Output。保存版30 Outputは今回は不要。
+BenchMark/H4×赤青各40、計160戦。実測目安約6〜7時間、全体8時間・1戦10分、毎戦保存。
+主判定は今回の対H4平均と0.5との差。完走・エラー0・正方向2 SE以上で優位候補、陣営差フラグ時は保留。
+初回探索の成績と合算しない。回収原本の照合前にH4を置換しない。
+Notebook368,336 bytes、Secret/push不要。実行済み方策・評価器・依存を維持し、重みは固定hashで照合。
+4セル連結・160戦fixture・時間切れ/失敗保存・入力異常拒否・判定条件のローカル検証に通過。
+**新規実対戦は未実行**。詳細は [実験記録](../experiments/2026-09-23_cpu-confirmation/result.md)。
+回収先slugは `defence-ai3`。以下は回収済み結果と過去の準備履歴。
 
 **最新回収（2026-09-22、defence-ai3保存版1）**: CPU長短比較80戦・エラー0、3時間32分21秒。
 Learner-50はBenchMark相手0.599188±0.039496 SE（12勝3敗5分）、H4相手0.559567±0.060024（11勝9敗）。

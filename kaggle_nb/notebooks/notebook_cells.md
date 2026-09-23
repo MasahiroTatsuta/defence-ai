@@ -1,5 +1,18 @@
 # Kaggle Notebook セル一式
 
+**2026-09-23回収済み**: defence-ai3保存版2の固定Learner-50追試160戦はエラー0、3時間57分51秒。
+BenchMark平均0.583376±0.023498 SE、H4平均0.564218±0.028762。
+対H4は0.5との差2.23 SEで事前基準を満たす優位候補。陣営差フラグなし。H4は保持する。
+次は固定重みのオフライン・最終提出ZIP検査の準備。新規セルは今回未作成。
+以下の160戦Notebookは実行済みの再現用。「未実行」は準備当時の記録。
+
+**次回（2026-09-23）**: [固定Learner-50のCPU独立追試Notebook](cpu_confirmation.ipynb) /
+[貼付4セル](cpu_confirmation_cells.md)。defence-ai3へインポートまたはコード4セル全置換しSave & Run All。
+CPU・Internet On、Inputはsimulator Datasetとdefence-ai2保存版4 Output（保存版30は不要）。
+BenchMark/H4×赤青各40、計160戦。約6〜7時間目安・全体8時間監視、368KB、Secret/push不要。
+初回探索とは合算せず、対H4平均と0.5との差を主判定とする。未完了・エラー時は保留、H4自動置換なし。
+ローカルfixture検証に通過、実対戦は未実行。以下の「追試セルは未作成」は回収直後の履歴。
+
 **2026-09-22回収済み**: defence-ai3保存版1の長短比較80戦はエラー0、3時間32分。
 Learner-50の平均はBenchMark相手0.59919、H4相手0.55957。短時間重みから改善したが採用は独立追試後。
 次は固定Learner-50のCPU追試。新しい追試セルは未作成。以下の80戦Notebookは実行済みの再現用。
