@@ -5,7 +5,8 @@ assert state['status'] == 'zip_prepared'
 try:
     assert Path('/usr/bin/python3.10').is_file()
     assert not VENV.exists(), '新しいCPUセッションで実行してください'
-    bootstrap = dict(os.environ)
+    # Notebookホストのinline表示用backendを、別venvへ持ち込まない。
+    bootstrap = dict(os.environ, MPLBACKEND='Agg')
     bootstrap.pop('PIP_CONSTRAINT', None)
     bootstrap.pop('PIP_REQUIREMENT', None)
     run([sys.executable, '-m', 'pip', 'install', 'virtualenv'], OUT/'virtualenv_install.log',

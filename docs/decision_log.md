@@ -2101,3 +2101,83 @@ numpy1.26.4は維持し、typing-extensions4.15.0/protobuf4.25.8を固定、既�
 既知依存矛盾のみの許容、接続可能時拒否、途中失敗と期限超過の結果保持、貼付版一致を検証した。
 ローカルtorch/Ray/シミュレータは起動していない。新しい実対戦、併存環境、最終提出互換性は未確認。
 submissions/READMEの旧Docker必須記述は、現行AGENTS/RULESに合わせKaggle CPUを正本に修正した。
+
+## 2026-09-23: 準備保存版1のLightGBM importエラーを回収・修正
+
+defence-ai4保存版1、submission_bundle_20260923T075918Z_9380e9を取得。CPU・Internet On・必要Input接続済み。
+ZIP生成・環境インストール・指定版照合・既知2件の依存不整合チェックは通過したが、セル3のLightGBM importで停止。
+LightGBM→Matplotlibが、ホストから継承したMPLBACKEND=module://matplotlib_inline.backend_inlineを拒否した。
+演算/必須4関数の確認前、環境アーカイブ未生成・対戦0。準備成功・オフライン成功とは扱わない。
+
+修正前を370a53cへ保存。原本49出力を回収し、全helper・評価基盤・Agent/重み・実行Notebook ASTを照合。
+実生成ZIPもローカル候補と全bytes一致。ZIPは既存submissions候補を参照し、48出力＋Notebook/metadata/log4件を保存。
+重みはGit対象外、API署名URLは/tmpのみ。recover_error.pyとrecovery.jsonに根拠を記録した。
+
+準備用bootstrapとオフライン検査envにMPLBACKEND=Aggを指定。環境確認は実backendのAgg一致も検査・保存する。
+ホストを同じ問題の設定にした8セルfixtureで、全venvコマンドがAggを受け取ることを検証し通過した。
+Agent・重み・ZIP・依存バージョンは変更なし。実Kaggleでの修正後import/保存は未確認。
+defence-ai4で修正版4セル全置換または再インポート、同じCPU・Internet On・Inputで新規Save & Run Allを行う。
+保存版1 Outputではオフライン検査へ進めない。bundle_readyを確認してから別Notebookへ進む。
+
+## 2026-09-24: defence-ai4保存版2の環境準備成功を回収
+
+run submission_bundle_20260923T083421Z_d67ac3、18分24秒、bundle_ready。CPU・Internet On・必要Inputをmetadata照合。
+Agg固定で前回のLightGBM importエラーが解消し、指定版import・TF/torch演算・必須4関数を確認した。
+既知のTensorFlow依存不整合2件は記録どおり残る。pip check成功・公式環境の完全再現とは扱わない。
+
+実行Notebook AST・全helper/評価基盤/Agent/重み・bundleソースを照合。
+出力ZIP2個とローカル候補は全12ファイル・SHA256一致、提出候補のbytes変更なし。
+環境アーカイブ3,337,856,788 bytesをメモリへ一括展開せず回収し、SHA256・gzip CRC・tar構造・Python hashを照合。
+Git対象外のcheckpoints/2026-09-23_submission-runtimeへ保存。原本と照合台帳はsubmission-offline実験のrecoveredへ保存。
+API署名URLは/tmpのみ。ローカルではLinux環境を展開・実行していない。
+
+準備を完了とし、次は別の新Notebook（例defence-ai5）でCPU・Internet Offの8戦。
+Inputはdefence-ai4保存版2 Outputだけ。準備の再実行は不要。実行セル・方策・重み・依存版は今回変更なし。
+今回は対戦0であり、strict重みロード・実推論・Internet Offの保存版metadata照合・公式投稿は残る。
+
+## 2026-09-24: defence-ai5保存版1は初期セルだけでオフライン検査未開始
+
+回収したNotebookはコード1セルで、ASTはnumpy/pandas/os/kagglehub importとInputファイル一覧表示のみ。
+Kaggleのstatusはcompleteだが、検査4セルは未収録、API出力0ファイル・対戦0。検査成功とは扱わない。
+CPU・Internet Off・defence-ai4 Inputをmetadataで確認。ログには準備保存版2のbundleが見えている。
+Notebook/metadata/log4原本と回収台帳をsubmission-offline/recovered/defence_ai5_v1_default_notebookへ保存。
+
+次は既存defence-ai5へ検査Notebookをインポート、または初期セルを検査コード4セルに全置換。
+現在のCPU・Internet Off・Inputを維持し、新規Save & Run Allを行う。準備版の再実行は不要。
+方策・重み・ZIP・実行コードは変更せず、記録のみ更新。外部実行は開始していない。
+
+## 2026-09-24: defence-ai5保存版2の実ZIPオフライン8戦を回収照合
+
+submission_offline_20260923T152033Z_14d16c、8戦エラー0、1,233.439089秒（20分33秒）。
+保存版metadataでCPU・Internet Off、defence-ai4 Inputを確認。原本summaryの保留状態は改変せず、
+analysisでoffline_validation_passed_with_known_dependency_conflictsと判定した。
+全4セルAST・準備manifest/freeze/wheel・helper/評価基盤/Agent/重み・ZIPのhashを照合。
+実ZIPとローカルsubmissions/Desktopは同一。全試合SubmissionAgent.CpuPolicy、代替Agentなし。
+行動最大2.538640秒、初回除外0.169574秒、最大RSS1,006,256,128 bytes（0.937 GiB）、CPU affinity4以下。
+3秒/7.5 GiB制限内。既知のTensorFlow依存不整合2件は残り、pip check成功・主催環境完全再現とは扱わない。
+
+BenchMark4戦3勝0敗1分、平均0.684376±0.063843 SE。H4は4敗、0.287055±0.012444 SE。
+今回は動作検査であり、性能追試160戦と合算せず、強さや採用を再判定しない。敗戦の診断は残る。
+H4は保持。次の候補は対H4敗戦診断と提出条件の最終整理。公式投稿は未実施。
+bytecode除外69出力を回収し、ZIP1個は既存候補を参照、68原本＋Notebook/metadata/log4件を保存。
+台帳と独立集計を実験recoveredへ保存、重みはGit対象外、署名URLは/tmpのみ。
+準備・検査とも再実行不要。今回実行コード・方策・重み・依存の変更や新規実験開始はない。
+
+## 2026-09-24: 対H4の4敗を診断し、即時の方策変更を見送る
+
+直近4敗と過去追試の対H4 80戦を保存原本だけで比較した。
+4敗は全てELIMINATION、戦闘機3〜4機が残り護衛対象機を喪失した形態。過去35敗も全て同決着で32敗は3〜4機残存。
+Agent/重み/H4/評価器/ミッションのbytes、seed・初期配置を除く陣営別保存Manager設定は一致。初期配置の重複なし。
+ただし環境はTensorFlowを含む19パッケージ追加・8変更・1削除。環境影響を除外しない。
+CpuPolicyはstrictロード/evalだが確率的行動、全乱数は未固定。make-log=0で移動・標的選択の時系列がない。
+4敗の形態までは特定できたが、具体的戦術原因やパッケージ変更の因果は断定できない。
+
+過去80戦の非重複4戦区切り20組中2組も4敗だった。一方、過去赤青各40戦から各2戦を選ぶ608,400組で、
+今回以下の平均は14,804組（2.43%）。環境影響のp値ではなく記述的再抽出割合であり、「偶然で問題なし」とも扱わない。
+160戦追試と合算せず、方策・重み・H4基準を維持。次は固定乱数・時系列ログ付きの少数戦診断を準備する。
+既存seedだけでは4敗を完全再現できないため、同条件2回の再現性検査から始める案を記録。診断Notebookは未作成。
+
+解析スクリプト・全比較・提出前整理をexperiments/2026-09-24_h4-loss-diagnosisへ保存。
+Kaggleオフライン動作確認済み候補ZIPとDesktopコピーは維持。初回行動最大2.539秒、3秒まで約0.461秒の余裕。
+主催公開案内の開催期間・評価方式は再確認したが、SIGNATEキャンペーンは閲覧ツールで取得できず、
+ログイン投稿可否・残枠・公式環境・レポート完了は未確認。外部投稿・新規対戦・学習は開始していない。

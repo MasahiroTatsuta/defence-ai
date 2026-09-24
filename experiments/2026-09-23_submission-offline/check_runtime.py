@@ -33,8 +33,10 @@ def main():
     import pandas
     import sklearn
     import lightgbm
+    import matplotlib
     import cv2
     import timeout_decorator
+    assert matplotlib.get_backend().lower() == 'agg'
     assert not torch.cuda.is_available() and not tf.config.list_physical_devices('GPU')
     assert tf.reduce_sum(tf.constant([1.0, 2.0])).numpy() == 3.0
     assert torch.tensor([1.0, 2.0]).sum().item() == 3.0
@@ -47,7 +49,7 @@ def main():
     policy = agent.getUserPolicy({})
     assert policy.model_config['use_lstm'] and policy.model is None
     Path(sys.argv[1]).write_text(json.dumps(dict(status='passed_with_known_metadata_conflicts', versions=versions,
-        cuda_visible=False, known_dependency_conflicts=lines,
+        cuda_visible=False, matplotlib_backend=matplotlib.get_backend(), known_dependency_conflicts=lines,
         note='指定版importと4関数を確認。strict重みロードと実行時間は対戦時に検査。'), indent=2)+'\n')
 
 

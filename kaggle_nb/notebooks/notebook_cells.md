@@ -1,12 +1,20 @@
 # Kaggle Notebook セル一式
 
-**次回（2026-09-23準備）**: [提出用環境の準備Notebook](submission_runtime_prepare.ipynb) /
-[貼付4セル](submission_runtime_prepare_cells.md)。新Notebook（例defence-ai4）、CPU・Internet On。
-Inputはsimulator Datasetとdefence-ai3保存版2 Output。`bundle_ready`になったら、別の新Notebookへ
-[オフライン検査Notebook](submission_offline_check.ipynb) / [貼付4セル](submission_offline_check_cells.md) をインポート。
-検査側はCPU・Internet Off、Inputは準備版Outputだけ。実ZIPからBenchMark/H4×両陣営の計8戦を検査する。
-両Notebookとも全体3時間。既知の指定ライブラリ依存不整合2件を記録し、併存実import・実対戦はKaggleで確認する。
-ローカルfixtureは通過、実Kaggleは未実行。以下の「新規セル未作成」は回収当時の履歴。
+**2026-09-24診断**: 対H4の4敗は既存追試にもある護衛対象機喪失型。
+方策/重み/評価基盤は一致、環境差と未固定乱数の影響は未分離。保存結果に時系列がなく具体的原因は未確定。
+次は固定乱数・時系列付き少数戦の診断Notebookを準備する段階。**新しい診断セルはまだ未作成**。
+既存オフライン検査の再実行は不要。詳細は [診断記録](../../experiments/2026-09-24_h4-loss-diagnosis/result.md)。
+
+**2026-09-24回収完了**: defence-ai5保存版2で実ZIPからの8戦エラー0、20分33秒。
+保存版CPU・Internet Off、ZIP/重み/ソースと全結果を照合済み。
+行動最大2.539秒、最大RSS0.937 GiBで制限内。既知のTensorFlow依存不整合2件は残る。未提出。
+BenchMark3勝1分、H4は4敗。動作検査として記録し、160戦追試の性能結果とは合算しない。
+次の候補は対H4敗戦診断と提出条件の最終整理。新規実験セルは作成していない。
+
+[準備Notebook](submission_runtime_prepare.ipynb) / [貼付4セル](submission_runtime_prepare_cells.md) と
+[検査Notebook](submission_offline_check.ipynb) / [貼付4セル](submission_offline_check_cells.md) は完了済みの再現用。
+前者はdefence-ai4保存版2（CPU・Internet On）、後者はdefence-ai5保存版2（CPU・Internet Off、Inputは準備Output）。
+準備・検査の再実行は不要。保存版1の初期セルのみ・未開始は過去の履歴。
 
 **2026-09-23回収済み**: defence-ai3保存版2の固定Learner-50追試160戦はエラー0、3時間57分51秒。
 BenchMark平均0.583376±0.023498 SE、H4平均0.564218±0.028762。

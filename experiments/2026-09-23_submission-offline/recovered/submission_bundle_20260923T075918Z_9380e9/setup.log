@@ -1,0 +1,28 @@
+=== mode=validate repo=/kaggle/working/submission_bundle_20260923T075918Z_9380e9/payload/eval venv=/tmp/defence_submission_venv310 ===
+--- python3.10: Python 3.10.12
+--- venv: Python 3.10.12
+--- wheels: /tmp/submission_dist_aw5a9jtv
+--- installing ASRCAISim1 wheels
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+tensorflow 2.13.0 requires numpy<=1.24.3,>=1.22, but you have numpy 1.26.4 which is incompatible.
+tensorflow 2.13.0 requires typing-extensions<4.6.0,>=3.6.6, but you have typing-extensions 4.15.0 which is incompatible.
+--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)
+--- import check
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+ASRCAISim1 OK
+torch 2.7.0+cu126
+pandas 2.1.4
+--- nproc: 1   (評価環境は vCPU 4)
+
+=== setup 完了 ===
+以後の実行は必ずこの Python を使うこと:
+    /tmp/defence_submission_venv310/bin/python
+
+対戦を1回だけ試す:
+    cd /kaggle/working/submission_bundle_20260923T075918Z_9380e9/payload/eval && /tmp/defence_submission_venv310/bin/python validate.py --num-validation 1
+
+ベースラインをまとめて測る(kaggle_nb/run_matches.py の説明を参照):
+    cd /kaggle/working/submission_bundle_20260923T075918Z_9380e9/payload/eval && /tmp/defence_submission_venv310/bin/python kaggle_nb/run_matches.py \
+        --myagent-module-path tutorial/SimpleAgent --num 20 --jobs 4
+

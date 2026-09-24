@@ -1,18 +1,37 @@
-# 引き継ぎ資料（最新更新: 2026-09-23）
+# 引き継ぎ資料（最新更新: 2026-09-24）
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
-**次回（2026-09-23準備）**: [提出用環境の準備Notebook](../kaggle_nb/notebooks/submission_runtime_prepare.ipynb) /
-[貼付4セル](../kaggle_nb/notebooks/submission_runtime_prepare_cells.md)。新Notebook（例defence-ai4）、CPU・Internet On。
-Inputはsimulator Datasetとdefence-ai3保存版2 Output。3時間上限、`bundle_ready`が目標。実Kaggle未実行。
-その後、別Notebookへ [オフライン8戦検査](../kaggle_nb/notebooks/submission_offline_check.ipynb) をインポートし、
-CPU・Internet Off・準備版OutputだけをInputにする。保存した環境を復元し、実ZIPから両相手・両陣営8戦。
-提出候補 `submissions/learner50_20260923_candidate.zip` は4,536,157 bytes、12ファイル。Desktopコピーhash一致。
-追試のAgent/重みは同一bytes、config.json同内容コピーだけ追加。ローカルZIP/アーカイブ/8セルfixture検証に通過。
-指定TensorFlow 2.13.0とtorch 2.7.0はtyping-extensions要求が衝突。追試numpy1.26.4もTF上限と不一致。
-この既知2件だけを記録し、その他の依存不整合・実import失敗は停止する。併存環境はKaggle未確認。
-**ZIPは未検証・未提出**。Internet Offの保存版metadataと全結果の回収照合が済むまでオフライン確認済みにしない。
-詳細は [実験記録](../experiments/2026-09-23_submission-offline/result.md)。以下の「新規セル未作成」は回収当時の履歴。
+**最新診断（2026-09-24）**: 対H4の4敗はすべて護衛対象機喪失、戦闘機3〜4機が残存。
+160戦追試の対H4 35敗中32敗も同じ形態。Agent/重み/評価基盤と、seed・初期配置を除く保存Manager設定は一致。
+4戦の初期配置に追試との重複なし。ただし環境全体はTF関連19追加・8変更・1削除で同一ではない。
+過去80戦の4戦区切り20組中2組も4敗。赤青各2の全組合せでは今回以下の平均が2.43%で、単なるばらつきと断定しない。
+確率的方策の全乱数状態・移動/標的選択の時系列がなく、環境影響や具体的戦術原因は未特定。
+**方策・重み・ZIPは維持。次は固定乱数・時系列ログ付きの少数戦診断Notebookを準備する段階（未作成）。**
+既存4敗の完全再現を約束せず、同条件再実行で再現性から確認する。追加学習・公式投稿は今回未実施。
+[診断結果](../experiments/2026-09-24_h4-loss-diagnosis/result.md) /
+[提出前確認](../experiments/2026-09-24_h4-loss-diagnosis/submission_readiness.md)。
+Kaggleオフライン動作検査は完了済み。公式投稿可否・残枠・公式環境完走・最終レポートは未確認または未完了。
+
+**最新回収（2026-09-24、defence-ai5保存版2）**: 実ZIPからのオフライン8戦はエラー0、20分33秒で完走。
+CPU・Internet Offの保存版metadata、2つの接続不可プローブ、全4セルASTと全結果を回収照合した。
+行動最大2.538640秒（初回除外0.169574秒）、最大RSS約0.937 GiB、CPU affinity最大4。制限内。
+準備保存版2の環境manifest/freeze・全ソース/重み・ZIP12ファイルとhashが一致。Desktopコピーも同一。
+提出候補 `submissions/learner50_20260923_candidate.zip`（4,536,157 bytes）はKaggleオフライン動作確認済み・未提出。
+TensorFlow依存不整合2件は残る。pip check成功や主催評価イメージの完全再現とは扱わない。
+
+診断成績はBenchMark4戦3勝0敗1分、平均0.684376±0.063843 SE。
+H4は4戦全敗、平均0.287055±0.012444 SE。強さを再判定する試験ではなく、160戦追試とは合算しない。
+H4を保持。保存結果による一次診断と提出前整理は上記に記録。公式投稿は未実施。
+原本69出力（bytecode除外）を取得。ZIPはsubmissionsの同一候補を参照し、68原本＋Notebook/metadata/log4件を保存。
+台帳・analysisは `experiments/2026-09-23_submission-offline/recovered/submission_offline_20260923T152033Z_14d16c/`。
+詳細は [実験記録](../experiments/2026-09-23_submission-offline/result.md)。
+
+[準備Notebook](../kaggle_nb/notebooks/submission_runtime_prepare.ipynb)（defence-ai4保存版2）と
+[オフライン検査Notebook](../kaggle_nb/notebooks/submission_offline_check.ipynb)（defence-ai5保存版2）は完了済みの再現用。
+準備18分24秒、環境3.34GBはGit対象外の `checkpoints/2026-09-23_submission-runtime/` に保存・照合済み。
+defence-ai5保存版1の初期セルのみ・検査未開始は過去の履歴。準備・検査とも再実行は不要。
+以下の「次回」「未確認」等は各回収当時の履歴。
 
 **最新回収（2026-09-23、defence-ai3保存版2）**: 固定Learner-50のCPU独立追試160戦、エラー0、3時間57分51秒。
 BenchMark相手80戦0.583376±0.023498 SE（45勝18敗17分）、H4相手80戦0.564218±0.028762（43勝35敗2分）。

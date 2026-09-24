@@ -1,0 +1,18 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/kaggle/working/submission_bundle_20260923T075918Z_9380e9/helpers/check_runtime.py", line 55, in <module>
+    main()
+  File "/kaggle/working/submission_bundle_20260923T075918Z_9380e9/helpers/check_runtime.py", line 35, in main
+    import lightgbm
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/lightgbm/__init__.py", line 9, in <module>
+    from .basic import Booster, Dataset, Sequence, register_logger
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/lightgbm/basic.py", line 22, in <module>
+    from .compat import (
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/lightgbm/compat.py", line 113, in <module>
+    import matplotlib  # noqa: F401
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/matplotlib/__init__.py", line 1299, in <module>
+    rcParams['backend'] = os.environ.get('MPLBACKEND')
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/matplotlib/__init__.py", line 774, in __setitem__
+    raise ValueError(f"Key {key}: {ve}") from None
+ValueError: Key backend: 'module://matplotlib_inline.backend_inline' is not a valid value for backend; supported values are ['gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template']

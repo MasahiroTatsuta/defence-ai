@@ -195,7 +195,7 @@ try:
     run([sys.executable, str(HELPERS/'restore_runtime.py'), str(BUNDLE/'runtime.tar.gz'),
          str(OUT/'bundle_manifest.json')], OUT/'restore_runtime.log', timeout=45*60, deadline=DEADLINE)
     PY = str(VENV/'bin/python')
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
+    env = dict(os.environ, MPLBACKEND='Agg', CUDA_VISIBLE_DEVICES='', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
         OPENBLAS_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1',
         PYTHONPATH=os.pathsep.join([str(REPO), str(HELPERS)]), PIP_NO_INDEX='1')
     env.pop('PIP_CONSTRAINT', None)

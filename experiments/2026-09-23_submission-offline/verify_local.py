@@ -90,6 +90,7 @@ def main():
         def fake_run(command, logfile, **kwargs):
             commands.append(command)
             assert kwargs['deadline'] == ns['DEADLINE']
+            assert kwargs['env']['MPLBACKEND'] == 'Agg'
             logfile.write_text('fixture only\n')
             if command[1:3] == ['-m', 'virtualenv']:
                 (fake_venv/'bin').mkdir(parents=True)
@@ -136,6 +137,8 @@ def main():
         def offline_run(command, logfile, **kwargs):
             offline_commands.append(command)
             assert kwargs['deadline'] == off['DEADLINE']
+            if 'env' in kwargs:
+                assert kwargs['env']['MPLBACKEND'] == 'Agg'
             logfile.write_text('fixture only\n')
             if command[1].endswith('restore_runtime.py'):
                 with patch.object(artifacts, 'VENV', fake_venv), patch.object(artifacts, 'system_fingerprint', return_value=fingerprint):
@@ -203,4 +206,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # 保存版1の原因と同じホスト環境変数を与えても、全venv子プロセスで上書きする。
+    with patch.dict('os.environ', {'MPLBACKEND': 'module://matplotlib_inline.backend_inline'}):
+        main()

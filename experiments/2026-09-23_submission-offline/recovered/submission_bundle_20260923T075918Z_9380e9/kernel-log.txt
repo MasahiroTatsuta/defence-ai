@@ -1,0 +1,70 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+固定ZIP確認: /kaggle/working/submission_bundle_20260923T075918Z_9380e9/learner50_20260923_candidate.zip 4536157 bytes
+開始: virtualenv_install.log
+完了: virtualenv_install.log
+開始: virtualenv.log
+完了: virtualenv.log
+開始: tensorflow_install.log
+tensorflow_install.log 実行中 / 経過 0.5 分
+完了: tensorflow_install.log
+配布物候補: 3 固定Linux版と一致: 1
+使用する配布物: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+開始: setup.log
+setup.log 実行中 / 経過 0.5 分
+setup.log 実行中 / 経過 1.0 分
+setup.log 実行中 / 経過 1.5 分
+setup.log 実行中 / 経過 2.0 分
+setup.log 実行中 / 経過 2.5 分
+setup.log 実行中 / 経過 3.0 分
+setup.log 実行中 / 経過 3.5 分
+setup.log 実行中 / 経過 4.0 分
+完了: setup.log
+開始: cpu_torch.log
+完了: cpu_torch.log
+開始: dependency_pins.log
+完了: dependency_pins.log
+開始: installed_packages.txt
+完了: installed_packages.txt
+開始: environment.log
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [3]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_16/3055254035.py in <cell line: 0>()
+      1 assert state['status'] == 'environment_prepared'
+      2 try:
+----> 3     run([PY, str(HELPERS/'check_runtime.py'), str(OUT/'environment.json')], OUT/'environment.log',
+      4         timeout=300, deadline=DEADLINE, cwd=REPO, env=env)
+      5     state['environment'] = read(OUT/'environment.json')
+
+/kaggle/working/submission_bundle_20260923T075918Z_9380e9/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)
+     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))
+     52             if proc.returncode != 0:
+---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')
+     54         finally:
+     55             if proc is not None:
+
+RuntimeError: 終了コード1: /kaggle/working/submission_bundle_20260923T075918Z_9380e9/environment.log
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 47284 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 396384 bytes to __results__.html
