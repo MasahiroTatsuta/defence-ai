@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import time
 
 
@@ -28,6 +29,37 @@ def save(path, data):
     tmp.replace(path)
 
 
+class ReferenceNormalizer:
+    """CRSの不透明IDを初出順のラベルへ変換し、参照の共有/変更は保持する。"""
+    UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',re.I)
+
+    def __init__(self):
+        self.ids = {'00000000-0000-0000-0000-000000000000':'NO_TARGET'}
+        self.managers = {}
+        self.coordinates = {}
+
+    def normalize(self, value, key=None):
+        value = native(value)
+        if isinstance(value,dict):
+            if (key == 'crs' and set(value) == {'m','e','valid'} and value['valid'] is True
+                    and all(isinstance(value[k],str) and self.UUID.fullmatch(value[k]) for k in ('m','e'))):
+                manager,entity = value['m'],value['e']
+                if manager not in self.managers:
+                    self.managers[manager] = f'CRS_MANAGER_{len(self.managers):04d}'
+                pair = (manager,entity)
+                if pair not in self.coordinates:
+                    self.coordinates[pair] = f'CRS_{len(self.coordinates):04d}'
+                return dict(m=self.managers[manager],e=self.coordinates[pair],valid=True)
+            return {self.ids.get(k,k):self.normalize(value[k],k) for k in sorted(value)}
+        if isinstance(value,list):
+            return [self.normalize(v) for v in value]
+        return self.ids.get(value,value) if isinstance(value,str) else value
+
+    def mapping(self):
+        return dict(managers=self.managers,coordinates=[dict(manager=m,entity=e,label=label)
+                    for (m,e),label in self.coordinates.items()])
+
+
 class Recorder:
     def __init__(self, directory, fighter_type, missile_type, limit=128*1024**2):
         self.directory = Path(directory)
@@ -36,17 +68,13 @@ class Recorder:
         self.limit, self.bytes, self.frames, self.steps = limit, 0, 0, 0
         self.digest = hashlib.sha256()
         self.seconds = 0.0
-        self.ids = {'00000000-0000-0000-0000-000000000000': 'NO_TARGET'}
+        self.normalizer = ReferenceNormalizer()
+        self.ids = self.normalizer.ids
         self.initial_hash = None
         self.config_hash = None
 
     def normalize(self, value):
-        value = native(value)
-        if isinstance(value, dict):
-            return {self.ids.get(k,k):self.normalize(v) for k,v in value.items()}
-        if isinstance(value, list):
-            return [self.normalize(v) for v in value]
-        return self.ids.get(value,value) if isinstance(value,str) else value
+        return self.normalizer.normalize(value)
 
     def snapshot(self, manager):
         # Getterだけを使う。Agent/Policyのstep/deploy/controlや乱数には触れない。
@@ -115,9 +143,11 @@ class Recorder:
 
     def close(self, completed):
         self.stream.close()
+        save(self.directory/'coordinate_ids.json',self.normalizer.mapping())
         report = dict(completed=completed, frames=self.frames, steps=self.steps,
             uncompressed_bytes=self.bytes, trace_sha256=self.digest.hexdigest(),
             initial_state_sha256=self.initial_hash, config_sha256=self.config_hash,
-            recording_seconds=self.seconds, canonicalization='sorted JSON; known track UUIDs mapped to asset names; no float rounding')
+            recording_seconds=self.seconds, canonicalization_version=2,
+            canonicalization='sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding')
         save(self.directory/'trace_manifest.json', report)
         return report

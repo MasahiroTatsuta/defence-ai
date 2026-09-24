@@ -1,12 +1,15 @@
 # Kaggle Notebook セル一式
 
-**次回（2026-09-24準備）**: [護衛・回避の診断Notebook](h4_guard_diagnostics.ipynb) /
-[貼付4セル](h4_guard_diagnostics_cells.md)。既存defence-ai5へインポートまたはコード4セル全置換。
+**次回（2026-09-25修正）**: [護衛・回避の診断Notebook](h4_guard_diagnostics.ipynb) /
+[貼付4セル](h4_guard_diagnostics_cells.md)。既存defence-ai5へ再インポートまたはコード4セル全置換。
 CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ。新規Save & Run All。
-H4相手、2seed×赤青×同条件2回の8戦。位置/MWS/目標/行動と初期設定・乱数を保存。
-不一致・エラー時は停止し回収。方策・重み・報酬は変更せず、戦闘機の危険許容と護衛の関係を診断する。
-全体3時間・1戦10分、20〜40分＋復元の見込み（診断実測未確認）。約55KB、ローカルfixture通過、実Kaggle未実行。
-成功状態はtrace_complete_pending_recovery。回収先slugはdefence-ai5。以下の未作成は以前の履歴。
+保存版3は最初の2戦が正常完走した後、毎回異なるCRS参照UUIDの比較で停止した。
+全430フレームの物理値・行動・結果は一致し、ID比較を修正。実ログ回帰テストと4セルfixture通過。
+**修正版Kaggle実行は未確認。全8戦を新規実行する。環境準備の再実行は不要。**
+H4相手、2seed×赤青×同条件2回。全体3時間・1戦10分・行動3秒/7.5 GiB/最大4CPU。
+位置/MWS/目標/行動と初期設定・乱数を保存。不一致・エラー時は停止し回収する。
+旧版は復元＋2戦11分59秒。成功状態はtrace_complete_pending_recovery。回収先slugはdefence-ai5。
+方策・重み・報酬・ZIPは維持。以下の未作成・未実行等は以前の履歴。
 
 **2026-09-24診断**: 対H4の4敗は既存追試にもある護衛対象機喪失型。
 方策/重み/評価基盤は一致、環境差と未固定乱数の影響は未分離。保存結果に時系列がなく具体的原因は未確定。

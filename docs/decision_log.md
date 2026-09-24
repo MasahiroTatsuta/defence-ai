@@ -2200,3 +2200,27 @@ Python/NumPy/torch/シミュレータseed・PYTHONHASHSEEDを固定、元の確�
 実gzipログ・UUID/乱数/行動非改変・wrapperの偽API・実ソース/ZIPからの4セル連結・8条件をローカルで確認。
 trace不一致時2戦停止・実行失敗時1戦保持・期限不足0戦のfixture通過。本物のtorch/Ray/シミュレータは起動なし。
 実APIの疎通・再現性・ログ量・時間影響はKaggle未確認。モデル変更・追加学習・公式投稿はしていない。
+
+## 2026-09-25: 診断保存版3を回収し、CRS内部UUIDによる再現性の誤判定を修正
+
+ユーザーの「エラー回収」に対応。変更前の診断準備を5037a61へ保存し、fetch_kernel.pyでdefence-ai5保存版3を回収。
+CPU・Internet Off metadata、実Notebook AST、ソース/固定重み/ZIP/helper/環境を照合。
+run=h4_trace_20260924T074141Z_9a0a3a。全体719.109秒、最初の2戦（seed24092401/Red/反復0,1）は対戦エラー0。
+両方勝利・0.732、429step/430フレーム。行動最大2.882519秒、最大RSS988,254,208 bytes。
+3秒まで約0.117秒の余裕で、他seed/陣営を含む全条件検査はまだ残る。
+
+旧比較はtrace_sha256とinitial_state_sha256の差でreproducibility_failedとして停止した。
+原本gzipのhash・bytes・全フレームを独立照合し、差9,088箇所は全てcrs.m/eと特定。
+位置・速度・MWS/ミサイル/行動/標的・結果、開始乱数・Manager/Factory設定は一致した。
+CRS内部UUIDはプロセスごとに変わる。既知track UUIDを名前にする処理だけでは不足していた。
+trace_io.pyへCRS参照のmanager/entity組を初出順ラベルにする処理を追加。
+ソート走査と持続する対応表で共有/区別/途中変更を保持し、座標参照以外の未知UUIDと全数値は厳密比較する。
+全UUIDの一律削除や浮動小数値の許容誤差は導入せず、coordinate_ids.jsonに元ID対応を保存。
+
+実430フレームの正規化後hash一致、参照共有/変更・物理値・行動・MWS/標的の変化検出を回帰テストへ追加。
+RecorderのCRSを含むgzip出力、偽API wrapper、実ソース/ZIPからの4セル連結・8条件・異常停止/途中保存も通過。
+ローカルで実torch/Ray/シミュレータは起動しない。原本statusを書き換えず2/8戦の実績を保持。
+2勝は同一条件反復で、強さの独立標本にしない。護衛のための戦闘機危険許容の判断は診断待ち。
+修正版Notebookを同defence-ai5へ全4セル置換、同Input/CPU/Internet Offで新規8戦を行う。
+準備環境の再実行は不要。方策・重み・依存・提出ZIPは維持、外部実行・公式投稿は開始していない。
+記録と原本はexperiments/2026-09-24_h4-trace/へ保存。修正版の実Kaggle完走は未確認。

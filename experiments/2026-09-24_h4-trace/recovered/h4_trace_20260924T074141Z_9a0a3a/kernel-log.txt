@@ -1,0 +1,71 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+開始: restore_runtime.log
+restore_runtime.log 実行中 / 経過 0.5 分
+restore_runtime.log 実行中 / 経過 1.0 分
+restore_runtime.log 実行中 / 経過 1.5 分
+restore_runtime.log 実行中 / 経過 2.0 分
+restore_runtime.log 実行中 / 経過 2.5 分
+restore_runtime.log 実行中 / 経過 3.0 分
+restore_runtime.log 実行中 / 経過 3.5 分
+完了: restore_runtime.log
+開始: installed_packages.txt
+完了: installed_packages.txt
+開始: environment.log
+完了: environment.log
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+match.log 実行中 / 経過 2.5 分
+match.log 実行中 / 経過 3.0 分
+match.log 実行中 / 経過 3.5 分
+match.log 実行中 / 経過 4.0 分
+完了: match.log
+診断完走: 1 / 8 24092401_Red_0
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+match.log 実行中 / 経過 2.5 分
+match.log 実行中 / 経過 3.0 分
+match.log 実行中 / 経過 3.5 分
+完了: match.log
+診断完走: 2 / 8 24092401_Red_1
+診断結果: reproducibility_failed 完走: 2 保存先: /kaggle/working/h4_trace_20260924T074141Z_9a0a3a
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [4]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_16/1479060927.py in <cell line: 0>()
+     45             if not comparison['matched']:
+     46                 state['status'] = 'reproducibility_failed'
+---> 47                 raise RuntimeError('同条件2回が一致しません。追加seedを実行せず回収して差を確認してください。')
+     48     assert len(state['matches']) == 8 and len(state['reproducibility']) == 4
+     49     state.update(status='trace_complete_pending_recovery',
+
+RuntimeError: 同条件2回が一致しません。追加seedを実行せず回収して差を確認してください。
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 57812 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 425525 bytes to __results__.html

@@ -1,6 +1,7 @@
 """実シミュレータなしでログ/再現性ゲート/4セル連結/失敗保存を検証する。"""
 import ast
 import contextlib
+import copy
 import gzip
 import hashlib
 import io
@@ -12,11 +13,12 @@ import sys
 import tempfile
 import time
 import types
+import uuid
 from unittest.mock import patch
 
 from build_notebook import build, ROOT, HERE
 from compare_trace import compare
-from trace_io import Recorder, save
+from trace_io import Recorder, ReferenceNormalizer, encoded, save
 import trace_validate
 
 OFF = ROOT/'experiments/2026-09-23_submission-offline/recovered/submission_offline_20260923T152033Z_14d16c'
@@ -33,7 +35,10 @@ class Fighter:
     def isAlive(self):return True
     def pos(self):return [1.,2.,3.]
     def vel(self):return [4.,5.,6.]
-    def observables(self):return {'sensor':{'mws':{'track':[]}}}
+    def observables(self):
+        identity=str(uuid.UUID(hashlib.md5(self.identity.encode()).hexdigest()))
+        return {'sensor':{'mws':{'track':[], 'motion':{'crs':dict(
+            m='00000000-0000-0000-0000-000000000001',e=identity,valid=True)}}}}
 
 
 class Missile:pass
@@ -63,6 +68,56 @@ def reject(fn,*args):
 
 def execute(code,ns):
     with contextlib.redirect_stdout(io.StringIO()):exec(code,ns)
+
+
+def reference_regressions():
+    """保存版3の全フレームと、参照関係/数値を変えた負例で誤判定修正を確認。"""
+    from recover_failure import compare_raw_traces
+    archive=HERE/'recovered/h4_trace_20260924T074141Z_9a0a3a'
+    summary=json.loads((archive/'summary.json').read_text())
+    pair=[archive/row['directory'] for row in summary['matches']]
+    result=compare_raw_traces(pair)
+    assert result['frames_per_match']==430 and result['raw_reference_differences']==9088
+    expected=json.loads((archive/'analysis.json').read_text())['trace_analysis']
+    assert result['normalized_trace_sha256']==expected['normalized_trace_sha256']
+
+    def uuid(n):return f'00000000-0000-0000-0000-{n:012x}'
+    def ref(m,e):return dict(crs=dict(m=uuid(m),e=uuid(e),valid=True))
+    first=dict(a=ref(1,2),b=ref(1,3),c=ref(1,2))
+    renamed=dict(a=ref(4,5),b=ref(4,6),c=ref(4,5))
+    a,b=ReferenceNormalizer(),ReferenceNormalizer()
+    assert a.normalize(first)==b.normalize(renamed)
+    assert a.normalize(a.normalize(first))==a.normalize(first)  # Recorderの二重適用
+    for field,member,value in [('c','e',6),('a','e',7),('a','m',7)]:
+        changed=copy.deepcopy(renamed);changed[field]['crs'][member]=uuid(value)
+        assert a.normalize(first)!=b.normalize(changed)
+    for change in ['alias','manager','valid','unknown']:
+        changed=copy.deepcopy(first)
+        if change=='alias':changed['b']=copy.deepcopy(first['a'])
+        elif change=='manager':changed['b']['crs']['m']=uuid(9)
+        elif change=='valid':changed['a']['crs']['valid']=False
+        else:changed['unrelated_uuid']=uuid(8)
+        assert ReferenceNormalizer().normalize(first)!=ReferenceNormalizer().normalize(changed)
+    # 実ログの初期状態で微小な位置/速度/MWS差、stepの行動/標的差を拒否。
+    with gzip.open(pair[0]/'trace.jsonl.gz','rt') as stream:
+        initial=json.loads(next(stream));step=json.loads(next(stream))
+    for name,frame,path in [
+        ('position',initial,('state','fighters','Blue/BlueFighter1','pos',0)),
+        ('velocity',initial,('state','fighters','Blue/BlueFighter1','vel',0)),
+    ]:
+        # 名前は実ログから選び、特定の機体命名へ依存しない。
+        path=path[:2]+(next(iter(frame['state']['fighters'])),)+path[3:]
+        changed=copy.deepcopy(frame);node=changed
+        for k in path[:-1]:node=node[k]
+        node[path[-1]]+=1e-9
+        assert encoded(ReferenceNormalizer().normalize(frame))!=encoded(ReferenceNormalizer().normalize(changed)),name
+    for field in ['actions','mws','target']:
+        changed=copy.deepcopy(step)
+        if field=='actions':changed['actions']={'mutation':1}
+        elif field=='mws':next(iter(changed['state']['fighters'].values()))['mws']={'mutation':1e-12}
+        else:changed['state']['decisions']={'mutation':{'Fire':[True,{'truth':'Blue/changed'}]}}
+        assert encoded(ReferenceNormalizer().normalize(step))!=encoded(ReferenceNormalizer().normalize(changed)),field
+    print('CRS regression: real 430 frames equal; reference relationship/numeric/action mutations rejected')
 
 
 def wrapper_fixture(tmp):
@@ -117,6 +172,7 @@ def wrapper_fixture(tmp):
 
 
 def main():
+    reference_regressions()
     codes,spec=build()
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
@@ -131,6 +187,8 @@ def main():
             rec.after_step(manager,actions,0)
             assert json.dumps(actions)==before and random.getstate()==rng
             report=rec.close(True)
+            assert report['canonicalization_version']==2
+            assert len(json.loads((dest/'coordinate_ids.json').read_text())['coordinates'])==10
             frames=[json.loads(line) for line in gzip.open(dest/'trace.jsonl.gz','rt')]
             assert len(frames)==2 and report['frames']==report['steps']+1
             assert frames[1]['actions']==actions

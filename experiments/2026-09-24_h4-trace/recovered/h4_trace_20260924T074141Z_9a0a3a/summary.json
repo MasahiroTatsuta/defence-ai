@@ -1,0 +1,141 @@
+{
+  "status": "reproducibility_failed",
+  "zip_sha256": "a9044de9fb2d1d6feaaf4e656c9b4ace20089927f4f219def75d1ad0014f8d54",
+  "source_run": "cpu_confirmation_20260922T170812Z_17c5d3",
+  "matches": [
+    {
+      "color": "Red",
+      "score": 0.732,
+      "outcome": "win",
+      "end_reason": "ELIMINATION",
+      "action_calls": 429,
+      "max_team_action_seconds": 2.8825191399999994,
+      "peak_rss_bytes": 988033024,
+      "opponent": "H4",
+      "seed": 24092401,
+      "repeat": 0,
+      "elapsed_seconds": 252.22217409100006,
+      "directory": "matches/24092401_Red_0",
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; no float rounding",
+        "completed": true,
+        "config_sha256": "4bcbfbc2b896b1c6414fbffa958cc10af1b265c74dc56f5dcb9bec18b3ab9add",
+        "frames": 430,
+        "initial_state_sha256": "b358498986f2ec02dff2b9991bc6f41e1cc6b0add097c5f2925b836f7a742917",
+        "recording_seconds": 45.086539884999524,
+        "steps": 429,
+        "trace_sha256": "fe5d82bbc3f65b976fc0f595c9b8f09ea150fec333e99deb13509d991e20729c",
+        "uncompressed_bytes": 4947550
+      }
+    },
+    {
+      "color": "Red",
+      "score": 0.732,
+      "outcome": "win",
+      "end_reason": "ELIMINATION",
+      "action_calls": 429,
+      "max_team_action_seconds": 2.7412336509999022,
+      "peak_rss_bytes": 988254208,
+      "opponent": "H4",
+      "seed": 24092401,
+      "repeat": 1,
+      "elapsed_seconds": 229.17975505200002,
+      "directory": "matches/24092401_Red_1",
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; no float rounding",
+        "completed": true,
+        "config_sha256": "4bcbfbc2b896b1c6414fbffa958cc10af1b265c74dc56f5dcb9bec18b3ab9add",
+        "frames": 430,
+        "initial_state_sha256": "c13f185f1c7453f696c9e3699546c27eea519863f0ead97092a2bd777874fe0d",
+        "recording_seconds": 39.316890247000856,
+        "steps": 429,
+        "trace_sha256": "5610c07a531d0ac27f58f62618823e12f0e5dd61bc50120aadc2d58cda338cb1",
+        "uncompressed_bytes": 4947550
+      }
+    }
+  ],
+  "error_matches": 0,
+  "active_match": null,
+  "planned_matches": 8,
+  "network_check": {
+    "probes": [
+      {
+        "address": "1.1.1.1",
+        "reachable": false,
+        "error": "TimeoutError"
+      },
+      {
+        "address": "8.8.8.8",
+        "reachable": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "requires_saved_metadata_internet_off": true
+  },
+  "input_bundle": "/kaggle/input/notebooks/masahirotatsuta/defence-ai4/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle",
+  "diagnostic": {
+    "seeds": [
+      24092401,
+      24092402
+    ],
+    "opponent": "H4",
+    "repeats": 2,
+    "colors": [
+      "Red",
+      "Blue"
+    ],
+    "planned_matches": 8,
+    "deadline_seconds": 10800,
+    "match_timeout_seconds": 600,
+    "trace_limit_bytes": 134217728,
+    "baseline_commit": "782093f",
+    "helper_sha256": {
+      "trace_io.py": "a4c06c0eb0bde67a69d1541bdb94d1e9358c7e7b239dc19294a90c7a344c9694",
+      "trace_validate.py": "f16461f621b532a50a34fcc18daeabb4f2487848d337d69eb1c619eefc992a0e",
+      "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893"
+    },
+    "base_notebook_code_sha256": [
+      "92a09562d90ed10bbe39ae27b9f1c781d99e86ab1752a6bf7b990158cdf136a1",
+      "def463379cd89197901dd8ed0678ef5b21b147b6d37d0a04c59276f3a8599542",
+      "eb9e4738218b1ad35d8f4048f002b55f95f423dd62824214fb78b87fa9ba9a8a"
+    ]
+  },
+  "environment": {
+    "status": "passed_with_known_metadata_conflicts",
+    "versions": {
+      "tensorflow": "2.13.0",
+      "torch": "2.7.0+cpu",
+      "ray": "2.46.0",
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.6.1",
+      "lightgbm": "4.5.0",
+      "timeout-decorator": "0.5.0",
+      "opencv-python-headless": "4.11.0.86",
+      "protobuf": "4.25.8",
+      "typing-extensions": "4.15.0"
+    },
+    "cuda_visible": false,
+    "matplotlib_backend": "Agg",
+    "known_dependency_conflicts": [
+      "tensorflow 2.13.0 has requirement numpy<=1.24.3,>=1.22, but you have numpy 1.26.4.",
+      "tensorflow 2.13.0 has requirement typing-extensions<4.6.0,>=3.6.6, but you have typing-extensions 4.15.0."
+    ],
+    "note": "指定版importと4関数を確認。strict重みロードと実行時間は対戦時に検査。"
+  },
+  "reproducibility": [
+    {
+      "matched": false,
+      "differences": [
+        "trace_sha256",
+        "initial_state_sha256"
+      ],
+      "first": "matches/24092401_Red_0",
+      "second": "matches/24092401_Red_1",
+      "seed": 24092401,
+      "color": "Red"
+    }
+  ],
+  "reason": "同条件2回が一致しません。追加seedを実行せず回収して差を確認してください。",
+  "elapsed_seconds": 719.109435373
+}
