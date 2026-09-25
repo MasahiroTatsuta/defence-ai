@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-25回収完了（defence-ai5保存版4）**:
+[診断Notebook](h4_guard_diagnostics.ipynb)は修正版で8戦完走・エラー0、同条件4組の全traceが一致。
+全体30分25秒、行動最大2.808秒・RSS0.927 GiB。CPU・Internet Off・実コード/重み/ZIPの原本照合も完了。
+**再実行は不要。以下の4セルは実行済みの再現用。**
+反復を除く4条件は2勝1敗1分。敗戦は護衛喪失時に戦闘機3機生存、護衛への敵弾観測時には護衛から206〜304 km離れ警報0。
+次は保存ログで護衛から離れる過程・残存脅威への対応を検討する。新規実験セルは作成していない。
+[回収・診断記録](../../experiments/2026-09-24_h4-trace/result_v4.md)。以下の次回/未確認は以前の履歴。
+
 **次回（2026-09-25修正）**: [護衛・回避の診断Notebook](h4_guard_diagnostics.ipynb) /
 [貼付4セル](h4_guard_diagnostics_cells.md)。既存defence-ai5へ再インポートまたはコード4セル全置換。
 CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ。新規Save & Run All。
