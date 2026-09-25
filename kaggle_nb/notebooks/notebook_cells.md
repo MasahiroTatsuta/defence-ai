@@ -1,5 +1,9 @@
 # Kaggle Notebook セル一式
 
+**2026-09-25解析追記**: 保存版4の既存ログから[護衛配置の比較仕様](../../experiments/2026-09-25_h4-guard-hypothesis/comparison_plan.md)を整理した。
+現行/通常時1機帰投/回避OFFを別条件にする案。**候補Agent・新Notebookは未実装、今はKaggle再実行不要。**
+[解析と軌跡図](../../experiments/2026-09-25_h4-guard-hypothesis/result.md)。以下の診断Notebookは実行済みの再現用。
+
 **2026-09-25回収完了（defence-ai5保存版4）**:
 [診断Notebook](h4_guard_diagnostics.ipynb)は修正版で8戦完走・エラー0、同条件4組の全traceが一致。
 全体30分25秒、行動最大2.808秒・RSS0.927 GiB。CPU・Internet Off・実コード/重み/ZIPの原本照合も完了。

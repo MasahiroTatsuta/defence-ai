@@ -1,0 +1,1120 @@
+{
+  "run": "h4_trace_20260924T155830Z_7bb3a2",
+  "baseline_commit": "8f60f0e",
+  "analysis_script_sha256": "340519e0ac129f9e1af0091ba65257428862b88ee79be29b22b018a7bd52762e",
+  "source_files": {
+    "experiments/2026-09-24_h4-trace/recovered/h4_trace_20260924T155830Z_7bb3a2/payload/eval/SubmissionAgent/agent_config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+    "experiments/2026-09-24_h4-trace/recovered/h4_trace_20260924T155830Z_7bb3a2/payload/eval/SubmissionAgent/R8ContestPyAgentSample01.py": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+    "experiments/2026-09-24_h4-trace/recovered/h4_trace_20260924T155830Z_7bb3a2/payload/eval/SubmissionAgent/model_config.json": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c"
+  },
+  "source_method_lines": {
+    "makeObs": 973,
+    "extractFriendObservables": 1166,
+    "extractEnemyObservables": 1204,
+    "makeFriendStateObservation": 1440,
+    "makeActionMask": 1708,
+    "deploy": 1742,
+    "control": 1895
+  },
+  "conditions": [
+    {
+      "seed": 24092401,
+      "color": "Red",
+      "outcome": "win",
+      "score": 0.732,
+      "trace_file_sha256": "f5303814599391f6ab6af0fd13a2911ba566f22c941c3cff1650f275814386ac",
+      "trace_manifest_sha256": "4b4129eaf98aca3e2c8e48747c1822866756e42b197377847a4317a14f6de056",
+      "first_all_alive_fighters_over_100km": 102.0,
+      "nearest_fighter_to_each_enemy": {
+        "Blue/BlueF1": {
+          "distance_km": 34.239463516943935,
+          "time": 372.0,
+          "own_fighter": "Red/RedF2"
+        },
+        "Blue/BlueF2": {
+          "distance_km": 30.19257320284625,
+          "time": 426.0,
+          "own_fighter": "Red/RedF3"
+        },
+        "Blue/BlueF3": {
+          "distance_km": 27.62493072765572,
+          "time": 477.0,
+          "own_fighter": "Red/RedF4"
+        },
+        "Blue/BlueF4": {
+          "distance_km": 38.02265025358348,
+          "time": 441.0,
+          "own_fighter": "Red/RedF4"
+        }
+      },
+      "per_fighter": {
+        "Red/RedF1": {
+          "warning": {
+            "samples": 16,
+            "own_motion_km": 2.6380312826071735,
+            "escort_motion_km": -7.184273107346968,
+            "distance_increase_km": -4.546241824739791,
+            "positive_target_requests": 14,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 413,
+            "own_motion_km": 238.04294731703447,
+            "escort_motion_km": -54.13566926623248,
+            "distance_increase_km": 183.90727805080192,
+            "positive_target_requests": 220,
+            "accepted_fire_commands": 4
+          },
+          "late": {
+            "samples": 286,
+            "positive_target_requests": 186,
+            "accepted_fire_commands": 3,
+            "warning_samples": 0,
+            "distance_increase_km": 107.26018235408743,
+            "own_motion_km": 148.70580671316222,
+            "escort_motion_km": -41.44562435907481
+          },
+          "last_warning_action": 420.0,
+          "first_warning_action": 288.0,
+          "first_departure_over_100km": 66.0,
+          "initial_distance_km": 74.43615232832332,
+          "final_or_death_distance_km": 253.79718855438563
+        },
+        "Red/RedF2": {
+          "warning": {
+            "samples": 18,
+            "own_motion_km": -9.75623279112229,
+            "escort_motion_km": -9.25883114352821,
+            "distance_increase_km": -19.0150639346505,
+            "positive_target_requests": 15,
+            "accepted_fire_commands": 1
+          },
+          "normal": {
+            "samples": 411,
+            "own_motion_km": 259.8324232006249,
+            "escort_motion_km": -49.23749880875277,
+            "distance_increase_km": 210.59492439187193,
+            "positive_target_requests": 221,
+            "accepted_fire_commands": 4
+          },
+          "late": {
+            "samples": 286,
+            "positive_target_requests": 190,
+            "accepted_fire_commands": 3,
+            "warning_samples": 0,
+            "distance_increase_km": 104.78114795829104,
+            "own_motion_km": 137.27571063721194,
+            "escort_motion_km": -32.494562678920914
+          },
+          "last_warning_action": 414.0,
+          "first_warning_action": 363.0,
+          "first_departure_over_100km": 51.0,
+          "initial_distance_km": 77.14887637740625,
+          "final_or_death_distance_km": 268.7287368346277
+        },
+        "Red/RedF3": {
+          "warning": {
+            "samples": 14,
+            "own_motion_km": -12.228911485110611,
+            "escort_motion_km": -5.693333002936297,
+            "distance_increase_km": -17.92224448804691,
+            "positive_target_requests": 11,
+            "accepted_fire_commands": 2
+          },
+          "normal": {
+            "samples": 415,
+            "own_motion_km": 191.20386027925917,
+            "escort_motion_km": -13.843535218302593,
+            "distance_increase_km": 177.36032506095663,
+            "positive_target_requests": 220,
+            "accepted_fire_commands": 4
+          },
+          "late": {
+            "samples": 286,
+            "positive_target_requests": 191,
+            "accepted_fire_commands": 2,
+            "warning_samples": 0,
+            "distance_increase_km": 105.02218858161793,
+            "own_motion_km": 106.76221301749877,
+            "escort_motion_km": -1.7400244358806725
+          },
+          "last_warning_action": 387.0,
+          "first_warning_action": 303.0,
+          "first_departure_over_100km": 30.0,
+          "initial_distance_km": 89.38902547269115,
+          "final_or_death_distance_km": 248.8271060456008
+        },
+        "Red/RedF4": {
+          "warning": {
+            "samples": 26,
+            "own_motion_km": -15.473750020001876,
+            "escort_motion_km": 2.0562823685331098,
+            "distance_increase_km": -13.417467651468767,
+            "positive_target_requests": 19,
+            "accepted_fire_commands": 3
+          },
+          "normal": {
+            "samples": 403,
+            "own_motion_km": 177.16843093922176,
+            "escort_motion_km": 29.546000043150396,
+            "distance_increase_km": 206.71443098237197,
+            "positive_target_requests": 202,
+            "accepted_fire_commands": 0
+          },
+          "late": {
+            "samples": 286,
+            "positive_target_requests": 176,
+            "accepted_fire_commands": 3,
+            "warning_samples": 26,
+            "distance_increase_km": 143.64222400251876,
+            "own_motion_km": 110.73580554147517,
+            "escort_motion_km": 32.90641846104358
+          },
+          "last_warning_action": 531.0,
+          "first_warning_action": 435.0,
+          "first_departure_over_100km": 102.0,
+          "initial_distance_km": 76.69036548054926,
+          "final_or_death_distance_km": 269.9873288114525
+        }
+      },
+      "late_positive_requests": 743,
+      "late_accepted_fire_commands": 11,
+      "late_actual_launches": 11,
+      "last_actual_launch_time": 1277.0,
+      "launches": {
+        "Blue/BlueF2/Missile1": {
+          "time": 245.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF2/Missile2": {
+          "time": 251.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF3/Missile1": {
+          "time": 258.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF1/Missile1": {
+          "time": 272.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF3/Missile2": {
+          "time": 270.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF1/Missile2": {
+          "time": 278.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF1/Missile3": {
+          "time": 326.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF2/Missile3": {
+          "time": 326.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF1/Missile4": {
+          "time": 335.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF2/Missile1": {
+          "time": 342.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Blue/BlueF3/Missile3": {
+          "time": 351.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF2/Missile4": {
+          "time": 359.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF3/Missile4": {
+          "time": 360.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Red/RedF1/Missile1": {
+          "time": 365.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF2/Missile2": {
+          "time": 369.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Red/RedF3/Missile1": {
+          "time": 374.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Blue/BlueF2/Missile5": {
+          "time": 395.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Red/RedF3/Missile2": {
+          "time": 395.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Blue/BlueF4/Missile1": {
+          "time": 401.0,
+          "team": "Blue",
+          "target": "Red/RedF4"
+        },
+        "Blue/BlueF4/Missile2": {
+          "time": 410.0,
+          "team": "Blue",
+          "target": "Red/RedF4"
+        },
+        "Red/RedF3/Missile3": {
+          "time": 440.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF4/Missile1": {
+          "time": 449.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF4/Missile2": {
+          "time": 464.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Blue/BlueF4/Missile3": {
+          "time": 470.0,
+          "team": "Blue",
+          "target": "Red/RedF4"
+        },
+        "Red/RedF4/Missile3": {
+          "time": 470.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF3/Missile4": {
+          "time": 662.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF2/Missile3": {
+          "time": 888.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF2/Missile4": {
+          "time": 927.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF2/Missile5": {
+          "time": 933.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile2": {
+          "time": 1250.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile3": {
+          "time": 1262.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile4": {
+          "time": 1277.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        }
+      }
+    },
+    {
+      "seed": 24092401,
+      "color": "Blue",
+      "outcome": "loss",
+      "score": 0.2666666666666666,
+      "trace_file_sha256": "1dc7f07fbcf9ec7a62b554fca05fca7a0c2d6c9b46a0983d14b9b3af6eeb8c29",
+      "trace_manifest_sha256": "b305ca47f3b0961be0fd804b7f6587ec6c596d2c89be7b67b8d44c11c0daceb4",
+      "first_all_alive_fighters_over_100km": 180.0,
+      "nearest_fighter_to_each_enemy": {
+        "Red/RedF1": {
+          "distance_km": 29.992962303527104,
+          "time": 390.0,
+          "own_fighter": "Blue/BlueF3"
+        },
+        "Red/RedF2": {
+          "distance_km": 39.71166825734913,
+          "time": 309.0,
+          "own_fighter": "Blue/BlueF2"
+        },
+        "Red/RedF3": {
+          "distance_km": 40.660377799827494,
+          "time": 297.0,
+          "own_fighter": "Blue/BlueF4"
+        },
+        "Red/RedF4": {
+          "distance_km": 95.02976960423257,
+          "time": 294.0,
+          "own_fighter": "Blue/BlueF4"
+        }
+      },
+      "per_fighter": {
+        "Blue/BlueF1": {
+          "warning": {
+            "samples": 2,
+            "own_motion_km": 2.070665785802475,
+            "escort_motion_km": 0.4462615224811601,
+            "distance_increase_km": 2.516927308283635,
+            "positive_target_requests": 2,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 318,
+            "own_motion_km": 152.06489986974327,
+            "escort_motion_km": 77.9732104633688,
+            "distance_increase_km": 230.03811033311212,
+            "positive_target_requests": 112,
+            "accepted_fire_commands": 2
+          },
+          "late": {
+            "samples": 177,
+            "positive_target_requests": 62,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 158.32445668151848,
+            "own_motion_km": 97.10705999712464,
+            "escort_motion_km": 61.217396684393705
+          },
+          "last_warning_action": 426.0,
+          "first_warning_action": 423.0,
+          "first_departure_over_100km": 180.0,
+          "initial_distance_km": 81.2129729287976,
+          "final_or_death_distance_km": 313.76801057019327
+        },
+        "Blue/BlueF2": {
+          "warning": {
+            "samples": 19,
+            "own_motion_km": -15.449610143024973,
+            "escort_motion_km": -2.2569424815531005,
+            "distance_increase_km": -17.706552624578073,
+            "positive_target_requests": 14,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 301,
+            "own_motion_km": 87.04635919531255,
+            "escort_motion_km": 85.8338710016914,
+            "distance_increase_km": 172.88023019700407,
+            "positive_target_requests": 97,
+            "accepted_fire_commands": 2
+          },
+          "late": {
+            "samples": 177,
+            "positive_target_requests": 58,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 133.50896631379328,
+            "own_motion_km": 52.759713282540005,
+            "escort_motion_km": 80.74925303125332
+          },
+          "last_warning_action": 357.0,
+          "first_warning_action": 303.0,
+          "first_departure_over_100km": 72.0,
+          "initial_distance_km": 79.01937577004281,
+          "final_or_death_distance_km": 234.19305334246877
+        },
+        "Blue/BlueF3": {
+          "warning": {
+            "samples": 3,
+            "own_motion_km": 0.9809311117917624,
+            "escort_motion_km": 0.4015893824915089,
+            "distance_increase_km": 1.3825204942832712,
+            "positive_target_requests": 3,
+            "accepted_fire_commands": 2
+          },
+          "normal": {
+            "samples": 128,
+            "own_motion_km": 77.31146448005204,
+            "escort_motion_km": 8.538300683183971,
+            "distance_increase_km": 85.84976516323604,
+            "positive_target_requests": 39,
+            "accepted_fire_commands": 0
+          },
+          "late": {},
+          "last_warning_action": 390.0,
+          "first_warning_action": 384.0,
+          "first_departure_over_100km": 162.0,
+          "initial_distance_km": 66.3796844079344,
+          "final_or_death_distance_km": 153.6119700654537
+        },
+        "Blue/BlueF4": {
+          "warning": {
+            "samples": 3,
+            "own_motion_km": 1.2655815513265027,
+            "escort_motion_km": -0.7471848913625657,
+            "distance_increase_km": 0.5183966599639369,
+            "positive_target_requests": 2,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 317,
+            "own_motion_km": 137.89975296570108,
+            "escort_motion_km": 51.54937960966766,
+            "distance_increase_km": 189.44913257536865,
+            "positive_target_requests": 110,
+            "accepted_fire_commands": 0
+          },
+          "late": {
+            "samples": 177,
+            "positive_target_requests": 63,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 109.61653397528,
+            "own_motion_km": 56.81100404259682,
+            "escort_motion_km": 52.805529932683164
+          },
+          "last_warning_action": 297.0,
+          "first_warning_action": 291.0,
+          "first_departure_over_100km": 48.0,
+          "initial_distance_km": 82.07667934832011,
+          "final_or_death_distance_km": 272.04420858365273
+        }
+      },
+      "late_positive_requests": 183,
+      "late_accepted_fire_commands": 0,
+      "late_actual_launches": 0,
+      "last_actual_launch_time": 413.0,
+      "launches": {
+        "Red/RedF2/Missile1": {
+          "time": 258.0,
+          "team": "Red",
+          "target": "Blue/BlueF4"
+        },
+        "Red/RedF3/Missile1": {
+          "time": 266.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Blue/BlueF2/Missile1": {
+          "time": 269.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Red/RedF2/Missile2": {
+          "time": 270.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF3/Missile2": {
+          "time": 272.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Blue/BlueF2/Missile2": {
+          "time": 281.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF1/Missile1": {
+          "time": 359.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF1/Missile2": {
+          "time": 380.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Blue/BlueF3/Missile1": {
+          "time": 387.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Blue/BlueF1/Missile1": {
+          "time": 398.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Red/RedF1/Missile3": {
+          "time": 401.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Blue/BlueF1/Missile2": {
+          "time": 413.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Red/RedF4/Missile1": {
+          "time": 884.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF4/Missile2": {
+          "time": 890.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        }
+      }
+    },
+    {
+      "seed": 24092402,
+      "color": "Red",
+      "outcome": "draw",
+      "score": 0.5,
+      "trace_file_sha256": "a0dceb37413c86356587fbc5240f3fcad7a7d4490a4cb0bbc6a7d486401787e6",
+      "trace_manifest_sha256": "fe6296a90d394a75d87c2ebe97b1ac1e8ee35abf040918366d971a3c56739314",
+      "first_all_alive_fighters_over_100km": 258.0,
+      "nearest_fighter_to_each_enemy": {
+        "Blue/BlueF1": {
+          "distance_km": 32.24053241716907,
+          "time": 342.0,
+          "own_fighter": "Red/RedF3"
+        },
+        "Blue/BlueF2": {
+          "distance_km": 35.96797454027822,
+          "time": 270.0,
+          "own_fighter": "Red/RedF2"
+        },
+        "Blue/BlueF3": {
+          "distance_km": 32.37775190235123,
+          "time": 507.0,
+          "own_fighter": "Red/RedF1"
+        },
+        "Blue/BlueF4": {
+          "distance_km": 32.00494011487872,
+          "time": 378.0,
+          "own_fighter": "Red/RedF1"
+        }
+      },
+      "per_fighter": {
+        "Red/RedF1": {
+          "warning": {
+            "samples": 9,
+            "own_motion_km": -6.60551641553312,
+            "escort_motion_km": 0.9525761591413503,
+            "distance_increase_km": -5.652940256391769,
+            "positive_target_requests": 3,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 591,
+            "own_motion_km": 235.3300932161065,
+            "escort_motion_km": 3.938801816517701,
+            "distance_increase_km": 239.26889503262396,
+            "positive_target_requests": 298,
+            "accepted_fire_commands": 7
+          },
+          "late": {
+            "samples": 457,
+            "positive_target_requests": 257,
+            "accepted_fire_commands": 6,
+            "warning_samples": 0,
+            "distance_increase_km": 135.11732028083856,
+            "own_motion_km": 125.71264190330113,
+            "escort_motion_km": 9.4046783775375
+          },
+          "last_warning_action": 393.0,
+          "first_warning_action": 369.0,
+          "first_departure_over_100km": 258.0,
+          "initial_distance_km": 29.91275531218587,
+          "final_or_death_distance_km": 263.5287100884181
+        },
+        "Red/RedF2": {
+          "warning": {
+            "samples": 26,
+            "own_motion_km": -26.722178200009143,
+            "escort_motion_km": 8.450895452792293,
+            "distance_increase_km": -18.27128274721685,
+            "positive_target_requests": 12,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 574,
+            "own_motion_km": 197.44628871479915,
+            "escort_motion_km": 51.698669116295754,
+            "distance_increase_km": 249.14495783109479,
+            "positive_target_requests": 313,
+            "accepted_fire_commands": 2
+          },
+          "late": {
+            "samples": 457,
+            "positive_target_requests": 275,
+            "accepted_fire_commands": 1,
+            "warning_samples": 0,
+            "distance_increase_km": 153.79173779515293,
+            "own_motion_km": 113.9502204718187,
+            "escort_motion_km": 39.84151732333442
+          },
+          "last_warning_action": 405.0,
+          "first_warning_action": 267.0,
+          "first_departure_over_100km": 189.0,
+          "initial_distance_km": 36.115844424794446,
+          "final_or_death_distance_km": 266.9895195086726
+        },
+        "Red/RedF3": {
+          "warning": {
+            "samples": 9,
+            "own_motion_km": -1.7544649654388813,
+            "escort_motion_km": 4.702175984676246,
+            "distance_increase_km": 2.947711019237365,
+            "positive_target_requests": 7,
+            "accepted_fire_commands": 1
+          },
+          "normal": {
+            "samples": 591,
+            "own_motion_km": 287.31349171627926,
+            "escort_motion_km": -35.58425457936619,
+            "distance_increase_km": 251.72923713691313,
+            "positive_target_requests": 301,
+            "accepted_fire_commands": 3
+          },
+          "late": {
+            "samples": 457,
+            "positive_target_requests": 265,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 89.5372880096065,
+            "own_motion_km": 160.0905495636006,
+            "escort_motion_km": -70.55326155399405
+          },
+          "last_warning_action": 363.0,
+          "first_warning_action": 267.0,
+          "first_departure_over_100km": 171.0,
+          "initial_distance_km": 33.912329089748624,
+          "final_or_death_distance_km": 288.5892772458992
+        },
+        "Red/RedF4": {
+          "warning": {},
+          "normal": {
+            "samples": 600,
+            "own_motion_km": 267.8769590752947,
+            "escort_motion_km": -3.343399704310627,
+            "distance_increase_km": 264.5335593709839,
+            "positive_target_requests": 317,
+            "accepted_fire_commands": 0
+          },
+          "late": {
+            "samples": 457,
+            "positive_target_requests": 266,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 101.94359103276052,
+            "own_motion_km": 161.48427505089757,
+            "escort_motion_km": -59.540684018137
+          },
+          "last_warning_action": null,
+          "first_warning_action": null,
+          "first_departure_over_100km": 234.0,
+          "initial_distance_km": 30.153514540066492,
+          "final_or_death_distance_km": 294.68707391105033
+        }
+      },
+      "late_positive_requests": 1063,
+      "late_accepted_fire_commands": 7,
+      "late_actual_launches": 7,
+      "last_actual_launch_time": 1788.0,
+      "launches": {
+        "Blue/BlueF3/Missile1": {
+          "time": 236.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Blue/BlueF2/Missile1": {
+          "time": 238.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF2/Missile2": {
+          "time": 241.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Blue/BlueF3/Missile2": {
+          "time": 245.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF2/Missile1": {
+          "time": 261.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF3/Missile1": {
+          "time": 268.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Blue/BlueF1/Missile1": {
+          "time": 303.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF1/Missile2": {
+          "time": 309.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Blue/BlueF3/Missile3": {
+          "time": 311.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF3/Missile2": {
+          "time": 319.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Red/RedF3/Missile3": {
+          "time": 328.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Blue/BlueF4/Missile1": {
+          "time": 334.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Red/RedF3/Missile4": {
+          "time": 334.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Blue/BlueF3/Missile4": {
+          "time": 338.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Blue/BlueF4/Missile2": {
+          "time": 343.0,
+          "team": "Blue",
+          "target": "Red/RedF1"
+        },
+        "Red/RedF1/Missile1": {
+          "time": 361.0,
+          "team": "Red",
+          "target": "Blue/BlueF4"
+        },
+        "Blue/BlueF3/Missile5": {
+          "time": 401.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF1/Missile2": {
+          "time": 484.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF1/Missile3": {
+          "time": 502.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF1/Missile4": {
+          "time": 1576.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile5": {
+          "time": 1606.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile6": {
+          "time": 1612.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile7": {
+          "time": 1639.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF2/Missile2": {
+          "time": 1788.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        }
+      }
+    },
+    {
+      "seed": 24092402,
+      "color": "Blue",
+      "outcome": "win",
+      "score": 0.7899999999999999,
+      "trace_file_sha256": "71a57c15ed7edf5b34d359d060cd7b7e6b4062ae058ffb77f8a3c642f0bc5b5e",
+      "trace_manifest_sha256": "73f7835de5e891861ccfc99b186808f79f8d426df900235a214da2d9634c20f2",
+      "first_all_alive_fighters_over_100km": 216.0,
+      "nearest_fighter_to_each_enemy": {
+        "Red/RedF1": {
+          "distance_km": 44.743333379871444,
+          "time": 426.0,
+          "own_fighter": "Blue/BlueF2"
+        },
+        "Red/RedF2": {
+          "distance_km": 33.06331816596807,
+          "time": 300.0,
+          "own_fighter": "Blue/BlueF3"
+        },
+        "Red/RedF3": {
+          "distance_km": 33.6620325506219,
+          "time": 294.0,
+          "own_fighter": "Blue/BlueF3"
+        },
+        "Red/RedF4": {
+          "distance_km": 46.53288306013045,
+          "time": 510.0,
+          "own_fighter": "Blue/BlueF3"
+        }
+      },
+      "per_fighter": {
+        "Blue/BlueF1": {
+          "warning": {
+            "samples": 4,
+            "own_motion_km": 2.9213863299291734,
+            "escort_motion_km": 1.6898758075558622,
+            "distance_increase_km": 4.611262137485036,
+            "positive_target_requests": 3,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 86,
+            "own_motion_km": 64.67975082924431,
+            "escort_motion_km": 38.24366888502454,
+            "distance_increase_km": 102.92341971426877,
+            "positive_target_requests": 18,
+            "accepted_fire_commands": 1
+          },
+          "late": {},
+          "last_warning_action": 267.0,
+          "first_warning_action": 258.0,
+          "first_departure_over_100km": 144.0,
+          "initial_distance_km": 40.875634134334,
+          "final_or_death_distance_km": 148.41031598608785
+        },
+        "Blue/BlueF2": {
+          "warning": {
+            "samples": 6,
+            "own_motion_km": 5.3123009940950165,
+            "escort_motion_km": -4.0761816140915785,
+            "distance_increase_km": 1.236119380003438,
+            "positive_target_requests": 2,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 279,
+            "own_motion_km": 242.78134968737592,
+            "escort_motion_km": -39.30724236879015,
+            "distance_increase_km": 203.47410731858594,
+            "positive_target_requests": 110,
+            "accepted_fire_commands": 0
+          },
+          "late": {
+            "samples": 142,
+            "positive_target_requests": 68,
+            "accepted_fire_commands": 0,
+            "warning_samples": 4,
+            "distance_increase_km": 3.08383323822365,
+            "own_motion_km": 69.90587424273255,
+            "escort_motion_km": -66.82204100450893
+          },
+          "last_warning_action": 447.0,
+          "first_warning_action": 423.0,
+          "first_departure_over_100km": 138.0,
+          "initial_distance_km": 29.572128634014533,
+          "final_or_death_distance_km": 234.28235533260374
+        },
+        "Blue/BlueF3": {
+          "warning": {
+            "samples": 22,
+            "own_motion_km": -19.690938817732373,
+            "escort_motion_km": -13.126084368715668,
+            "distance_increase_km": -32.81702318644805,
+            "positive_target_requests": 5,
+            "accepted_fire_commands": 0
+          },
+          "normal": {
+            "samples": 263,
+            "own_motion_km": 96.9454554573111,
+            "escort_motion_km": 40.26987345664283,
+            "distance_increase_km": 137.21532891395387,
+            "positive_target_requests": 119,
+            "accepted_fire_commands": 1
+          },
+          "late": {
+            "samples": 142,
+            "positive_target_requests": 85,
+            "accepted_fire_commands": 0,
+            "warning_samples": 0,
+            "distance_increase_km": 28.805086146669073,
+            "own_motion_km": 22.3908570957179,
+            "escort_motion_km": 6.414229050951158
+          },
+          "last_warning_action": 360.0,
+          "first_warning_action": 297.0,
+          "first_departure_over_100km": 168.0,
+          "initial_distance_km": 31.567499699076723,
+          "final_or_death_distance_km": 135.96580542658265
+        },
+        "Blue/BlueF4": {
+          "warning": {},
+          "normal": {
+            "samples": 285,
+            "own_motion_km": 174.01084512919448,
+            "escort_motion_km": 9.506025262625101,
+            "distance_increase_km": 183.51687039181945,
+            "positive_target_requests": 121,
+            "accepted_fire_commands": 5
+          },
+          "late": {
+            "samples": 142,
+            "positive_target_requests": 80,
+            "accepted_fire_commands": 4,
+            "warning_samples": 0,
+            "distance_increase_km": 110.95424972773816,
+            "own_motion_km": 124.7492012362491,
+            "escort_motion_km": -13.794951508510959
+          },
+          "last_warning_action": null,
+          "first_warning_action": null,
+          "first_departure_over_100km": 216.0,
+          "initial_distance_km": 42.08075905069922,
+          "final_or_death_distance_km": 225.59762944251872
+        }
+      },
+      "late_positive_requests": 233,
+      "late_accepted_fire_commands": 4,
+      "late_actual_launches": 4,
+      "last_actual_launch_time": 832.0,
+      "launches": {
+        "Red/RedF3/Missile1": {
+          "time": 226.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Red/RedF3/Missile2": {
+          "time": 232.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Red/RedF2/Missile1": {
+          "time": 243.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Red/RedF2/Missile2": {
+          "time": 249.0,
+          "team": "Red",
+          "target": "Blue/BlueF1"
+        },
+        "Blue/BlueF1/Missile1": {
+          "time": 255.0,
+          "team": "Blue",
+          "target": "Red/RedF3"
+        },
+        "Red/RedF3/Missile3": {
+          "time": 274.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF3/Missile4": {
+          "time": 277.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Red/RedF2/Missile3": {
+          "time": 288.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Blue/BlueF3/Missile1": {
+          "time": 293.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF2/Missile4": {
+          "time": 294.0,
+          "team": "Red",
+          "target": "Blue/BlueF3"
+        },
+        "Blue/BlueF4/Missile1": {
+          "time": 307.0,
+          "team": "Blue",
+          "target": "Red/RedF2"
+        },
+        "Red/RedF1/Missile1": {
+          "time": 370.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF1/Missile2": {
+          "time": 376.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF1/Missile3": {
+          "time": 457.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF1/Missile4": {
+          "time": 463.0,
+          "team": "Red",
+          "target": "Blue/BlueF2"
+        },
+        "Red/RedF1/Missile5": {
+          "time": 775.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Red/RedF1/Missile6": {
+          "time": 781.0,
+          "team": "Red",
+          "target": "Blue/BlueE"
+        },
+        "Blue/BlueF4/Missile2": {
+          "time": 793.0,
+          "team": "Blue",
+          "target": "Red/RedE"
+        },
+        "Blue/BlueF4/Missile3": {
+          "time": 814.0,
+          "team": "Blue",
+          "target": "Red/RedE"
+        },
+        "Blue/BlueF4/Missile4": {
+          "time": 823.0,
+          "team": "Blue",
+          "target": "Red/RedE"
+        },
+        "Blue/BlueF4/Missile5": {
+          "time": 832.0,
+          "team": "Blue",
+          "target": "Red/RedE"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "距離100kmと429秒は記述用。最適な護衛距離や汎用発動条件ではない。",
+    "距離差の分解は実軌跡の恒等式で、回避OFFの反実仮想や因果寄与ではない。",
+    "正のtarget番号は有効な航跡の存在を示すが、敵ID/射程/発射見送り理由は保存されていない。",
+    "friendの護衛情報はコードと通信設定で利用経路を確認。学習済み方策が利用したかは未確認。"
+  ]
+}
