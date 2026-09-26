@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回（2026-09-26準備）**: [現行・回避OFF独立比較Notebook](evasion_confirmation.ipynb) /
+[貼付4セル](evasion_confirmation_cells.md)。既存defence-ai5へインポートまたはコード4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新規Save & Run All。準備Notebookの再実行不要。
+保存版5の再現4戦＋新20seed×赤青×A/Cの80戦、計84戦。約4〜6時間目安、全体8時間・1戦10分。
+3秒/7.5 GiB/最大4CPUは維持。seed単位の対応差/SE、護衛・戦闘機損失を比較。途中結果の採用なし。
+ローカル検証通過、Kaggle未実行。成功evasion_complete_pending_recovery、回収slugはdefence-ai5。
+[実装と検証](../../experiments/2026-09-26_evasion-confirmation/result.md)。以下の未作成は準備前の履歴。
+
 **2026-09-26回収完了（defence-ai5保存版5）**:
 [護衛帰投・回避OFF比較Notebook](guard_comparison.ipynb)は24戦完走・エラー0、1時間20分37秒。
 A8戦の保存版4一致、12組の物理/観測ログ一致、CPU・Internet Offと実コード/重み/ZIPを照合済み。

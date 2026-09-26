@@ -3,7 +3,7 @@
 **defence-ai5保存版5の24戦を回収・照合した。エラー0、全体1時間20分37秒。**
 現行Aは保存版4と一致。回避上書きOFFのCは追試候補とするが、独立多数戦前なので採用しない。
 帰投Bは今回の120/90 km設定では改善候補に採用せず、現行Learner-50と提出ZIPを維持する。
-このNotebookの再実行は不要。次はCとAの未使用seedによる独立比較を準備する段階で、次のNotebookは未作成。
+このNotebookの再実行は不要。2026-09-26追記：[CとAの独立比較Notebook](../../kaggle_nb/notebooks/evasion_confirmation.ipynb)を準備済み。実対戦は未実行。
 
 ## 成績（反復を除く各4条件）
 

@@ -2,6 +2,20 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回実行（2026-09-26準備済み、Kaggle未実行）**:
+[現行・回避OFF独立比較Notebook](../kaggle_nb/notebooks/evasion_confirmation.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/evasion_confirmation_cells.md)を既存defence-ai5へインポートまたは4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新規Save & Run All。準備環境の再実行不要。
+保存版5と一致を確認する4再現戦の後、新seed26092601〜26092620×赤青×現行A/回避上書きOFF Cの80戦。
+計84戦、各案の本比較40戦。約4〜6時間目安、全体8時間・1戦10分、3秒/7.5 GiB/最大4CPUを維持。
+同条件の初期状態/開始乱数を一致確認し、設定差は回避上書き1項目のみ。実行順はseedごとに交互。
+主指標はseed内赤青平均のC−A差20個の平均と標本SE。正の差2 SE以上で改善候補、負の差−2 SE以下で悪化。
+陣営別悪化/SE=0/欠損/エラー/未完了は採用保留。護衛と戦闘機の損失も併記。4再現戦は成績から除外。
+実行helperは保存版5と同一。新検査器を実4戦ログで検証、4セル84戦fixture・途中失敗保存・SE検算を通過。
+実対戦は未実行。成功はevasion_complete_pending_recovery、回収slugはdefence-ai5。
+固定ZIPは維持、改善候補でも回収照合/BenchMarkへの影響/組込み・再検査が残る。変更前を8632ee2へ保存。
+[実装・検証と残作業](../experiments/2026-09-26_evasion-confirmation/result.md)。以下の「未作成」は準備前の履歴。
+
 **最新回収完了（2026-09-26、defence-ai5保存版5）**:
 A現行/B通常時1機帰投/C回避上書きOFFの24診断戦が完走、エラー0、1時間20分37秒。
 A8戦は保存版4の全物理trace/行動/初期設定/乱数/結果に一致。物理・観測ログの同条件12組も展開bytes一致。
