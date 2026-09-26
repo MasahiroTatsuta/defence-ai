@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-26回収完了（defence-ai5保存版5）**:
+[護衛帰投・回避OFF比較Notebook](guard_comparison.ipynb)は24戦完走・エラー0、1時間20分37秒。
+A8戦の保存版4一致、12組の物理/観測ログ一致、CPU・Internet Offと実コード/重み/ZIPを照合済み。
+行動最大2.161秒、RSS0.9275 GiB。反復除外の各4条件はA 0.572167/B 0.522701/C 0.641427。
+Cは戦闘機損失を増やして引分→勝利の条件があるが、独立多数戦前で未採用。Bの現設定も採用しない。
+**今回の比較と環境準備は再実行不要。次は未使用seedでA/Cを比較するNotebookの準備（未作成）。**
+[回収記録](../../experiments/2026-09-25_guard-comparison/result.md)。以下は実行前を含む履歴。
+
 **次回（2026-09-25実装）**: [護衛帰投・回避OFF比較Notebook](guard_comparison.ipynb) /
 [貼付4セル](guard_comparison_cells.md)。既存defence-ai5へインポートまたはコード4セル全置換。
 CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。準備Notebookの再実行は不要。
