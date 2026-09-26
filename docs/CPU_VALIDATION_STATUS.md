@@ -88,3 +88,8 @@ MWS回避と護衛距離・発射目標等を記録し、再現性不一致な�
 429秒以降は正のtarget選択183回/Fire=true 0/実発射0。対象番号と敵ID・射撃条件の記録が不足しており見送り原因は未確定。
 [解析と図](../experiments/2026-09-25_h4-guard-hypothesis/result.md)、[比較仕様](../experiments/2026-09-25_h4-guard-hypothesis/comparison_plan.md)。
 次は通常時の1機帰投と回避OFFを別条件で実装・診断。候補Agent/Notebookは未作成、改善は未確認、今は再実行不要。
+
+2026-09-25実装：現行/通常時1機帰投/回避OFFの[比較Notebook](../kaggle_nb/notebooks/guard_comparison.ipynb)を準備。
+24診断戦、Aの保存版4一致を先に検査。担当一意性・警報優先・9射撃分岐同等性・4セル連結/失敗保存のスタブ検証通過。
+実APIと性能は未確認。既存defence-ai5・CPU/Internet Off・Inputはdefence-ai4保存版2 Outputで新規実行する段階。
+[実装と検証](../experiments/2026-09-25_guard-comparison/result.md)。方策の採用や提出候補ZIPの更新はしていない。

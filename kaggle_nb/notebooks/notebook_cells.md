@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回（2026-09-25実装）**: [護衛帰投・回避OFF比較Notebook](guard_comparison.ipynb) /
+[貼付4セル](guard_comparison_cells.md)。既存defence-ai5へインポートまたはコード4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。準備Notebookの再実行は不要。
+A現行/B通常時1機帰投/C回避OFF × 2seed × 赤青 × 2反復の24診断戦。約90分目安、全体3時間・1戦10分。
+Aを保存版4と照合してから候補へ進み、12組の物理/観測ログの再現性を検査。不一致・エラーなら途中保存して停止。
+Notebook約111KB、4セルfixtureと軽量テスト通過、実Kaggle未実行。成功状態comparison_complete_pending_recovery。
+回収先slugはdefence-ai5。[実装記録](../../experiments/2026-09-25_guard-comparison/result.md)。以下の未実装は以前の履歴。
+
 **2026-09-25解析追記**: 保存版4の既存ログから[護衛配置の比較仕様](../../experiments/2026-09-25_h4-guard-hypothesis/comparison_plan.md)を整理した。
 現行/通常時1機帰投/回避OFFを別条件にする案。**候補Agent・新Notebookは未実装、今はKaggle再実行不要。**
 [解析と軌跡図](../../experiments/2026-09-25_h4-guard-hypothesis/result.md)。以下の診断Notebookは実行済みの再現用。

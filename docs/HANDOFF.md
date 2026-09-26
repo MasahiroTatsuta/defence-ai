@@ -2,6 +2,20 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回実行（2026-09-25実装済み、実Kaggle未実行）**:
+[護衛帰投・回避OFF比較Notebook](../kaggle_nb/notebooks/guard_comparison.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/guard_comparison_cells.md)を既存defence-ai5へインポートまたは4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。環境準備の再実行不要。
+A現行/B通常時1機帰投/C回避OFF × 2seed × 赤青 × 2反復の24診断戦。約90分目安、全体3時間・1戦10分。
+Aの8戦で保存版4の全物理trace/行動/初期設定/乱数/結果に一致するまでB/Cへ進まない。各反復は観測ログも比較。
+Bはチームで共有する担当1つ、最寄りでも120 km超で発動・担当が90 km内で解除、MWS優先、turnだけ変更。
+Cは回避OFFだけ。既存ZIP/重み/ソース/観測次元を維持し、実験子プロセス内のadapterで適用する。
+射撃条件は実式を一度評価して記録、短絡した条件は未評価扱い。全戦闘機喪失後も空の自軍行動を保存。
+行動3秒/7.5 GiB/最大4CPUは維持。物理/観測ログそれぞれ圧縮前128 MiB/戦。24戦を独立標本として採用しない。
+9射撃分岐の本体同等性・API呼出数、担当一意性/MWS/赤青、実行wrapper、4セル24戦と失敗保存のスタブ検証に通過。
+Notebook約111KB。実API・Aの非干渉・候補の効果/性能はKaggle未確認。変更前を9eb2bd3へ保存。
+詳細は[実装と検証](../experiments/2026-09-25_guard-comparison/result.md)。以下の未実装/再実行不要は以前の履歴。
+
 **最新解析（2026-09-25、保存版4の既存4条件を再解析）**:
 [護衛配置の解析](../experiments/2026-09-25_h4-guard-hypothesis/result.md)と
 [次回比較の仕様案](../experiments/2026-09-25_h4-guard-hypothesis/comparison_plan.md)を保存。
