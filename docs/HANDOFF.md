@@ -2,6 +2,20 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回実行（2026-09-27準備済み、Kaggle未実行）**:
+[通常回避を維持した射撃しきい値16戦Notebook](../kaggle_nb/notebooks/shot_threshold_diagnostics.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/shot_threshold_diagnostics_cells.md)を既存defence-ai5へインポートまたはコード4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新規Save & Run All。準備環境の再実行不要。
+元から標的を選んだ場合だけshotThresholdを上限0.5（index 5）にするDと現行Aを比較。通常回避・移動・標的・間隔を維持。
+seed26092604/26092606×赤青×A/D×2反復、計16戦。A8戦の保存版6一致を確認してからD8戦へ進む。
+約60〜90分目安、全体3時間・1戦10分、3秒/7.5 GiB/最大4CPU。成功shot_complete_pending_recovery、出力shot_threshold_<実行ID>。
+射撃指令/実発射/残弾/護衛・戦闘機生存を別々に検査。反復一致・A/D初期状態/乱数/設定一致も必要。
+既存Blue2敗/Red2勝の4条件を選んだ診断なのでSE・性能採否を出さない。反復を独立標本にせず、他の成績と合算しない。
+ローカルで実deployの9分岐×A/D、変更1項目、回避維持、実4戦ログ、16戦の4セルfixture、6失敗経路を検証済み。
+実API・現行A再現・Dの効果/時間はKaggle未確認。次は実行版/ソース/原本hashを照合して回収する。
+実装前を439f3c2へ保存。固定ZIP/重みは維持、既知TensorFlow依存不整合2件・公式未提出は継続。
+[実装・検証と残作業](../experiments/2026-09-27_shot-threshold/result.md)。以下の未実装/再実行不要は準備前の履歴。
+
 **最新解析完了（2026-09-27、保存版6の現行A40戦）**:
 22敗すべて、最初の護衛向け敵弾の発射直前に攻撃機の航跡なし・味方MWSなし。
 9敗は発射前未観測、13敗は以前の観測を失い57〜924秒（中央値261秒）経過。20敗はH4外周担当F1/F4からの攻撃。

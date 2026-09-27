@@ -2414,3 +2414,27 @@ CSV/JSONとplot.pyによる図を保存。図はmatplotlibのみ、実torch/Ray/
 距離は真値の診断、射撃判定は実観測。初出標的と命中先を区別し、レーダー姿勢/探知判定未保存なので失探原因を断定しない。
 結果と次の仕様はexperiments/2026-09-27_baseline-loss-diagnosis/result.md、comparison_plan.md。
 今すぐKaggle再実行不要。方策/重み/報酬/依存/ZIPは維持。新規対戦/学習/公式投稿なし。
+
+## 2026-09-27: 通常回避を維持する射撃しきい値16戦Notebookを準備
+
+前段の敗因解析・仕様を439f3c2へ保存後、候補Dを実装。
+元のtargetが正の場合だけshotThresholdを上限0.5（index 5）へ置換する。標的/移動/間隔/回避/観測/重み/LSTMは維持。
+敵真値名・将来の攻撃者を条件に使わない。実験プロセスだけで適用し、固定ZIPとDesktopコピーは維持する。
+
+既存seed26092604/26092606×赤青×A/D×2反復=16診断戦。
+A8戦の全物理/観測trace・開始乱数・結果が保存版6に一致してからD8戦へ進む。
+A/Dの初期状態/乱数/設定を一致確認、同条件反復8組を照合。失敗時も途中結果を保存し、その先を実行しない。
+Fire指令/実発射/残弾/生存を分けて記録し、実発射数は両陣営の残弾差と照合。
+Blue2敗の改善だけでなくRed2勝への悪影響も確認する。選定済み4条件なので記述だけ、SE/採否/過去成績との合算なし。
+
+verify_local.py成功。全36行動組合せ、実deployの9分岐×A/D、通常回避維持、入力不変と乱数不使用、実A4戦ログを確認。
+Dの1step検査用ログで正常変更を受理しturn改変を拒否。これは実D対戦ではない。
+4セル16戦fixtureと6失敗経路、反復除外集計、Notebook/貼付セルの一致を確認。実torch/Ray/ASRCは起動していない。
+環境復元2セルと計測/物理trace等6helperは既存版同一。実API・Aの実再現・Dの効果と所要時間はKaggle未確認。
+
+次はshot_threshold_diagnostics.ipynbを既存defence-ai5へインポート。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。準備環境再実行不要。
+約60〜90分目安、全体3時間・1戦10分、行動3秒/RSS7.5 GiB/最大4CPUを維持。
+成功shot_complete_pending_recovery、出力shot_threshold_<実行ID>。実行後に原本/実行版を照合して回収する。
+実装・検証記録はexperiments/2026-09-27_shot-threshold/result.md。
+既知TensorFlow依存不整合2件・公式未提出は継続。今回新規対戦・学習・投稿は実行していない。

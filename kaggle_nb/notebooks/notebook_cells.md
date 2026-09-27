@@ -1,5 +1,14 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-27準備済み）**: [射撃しきい値16戦Notebook](shot_threshold_diagnostics.ipynb) /
+[貼付4セル](shot_threshold_diagnostics_cells.md)を既存defence-ai5へインポートまたはコード4セル全置換。
+CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。準備Notebookの再実行不要。
+現行A8戦を保存版6と一致確認後、通常回避を維持して選択中標的のshotThresholdだけ0.5にするD8戦。
+2seed×赤青×A/D×2反復の16診断戦、約60〜90分目安、全体3時間・1戦10分。3秒/7.5 GiB/最大4CPUを維持。
+射撃指令と実発射・残弾・生存を別々に記録。既存4条件なので性能採否/SEは出さず、反復を独立標本に数えない。
+ローカル検証通過、実Kaggle未実行。成功shot_complete_pending_recovery、回収slugはdefence-ai5。
+[実装と検証](../../experiments/2026-09-27_shot-threshold/result.md)。以下の未作成/再実行不要は準備前の履歴。
+
 **2026-09-27解析追記**: 保存版6の現行40戦を解析し、[22敗の分類と次の仕様](../../experiments/2026-09-27_baseline-loss-diagnosis/result.md)を保存。
 次は通常回避を維持してshotThresholdだけ0.5へ固定する16診断戦を準備する案。
 **候補コード・Notebookは未作成、今すぐKaggle再実行は不要。** 既存Notebookは実行済みの再現用。
