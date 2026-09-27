@@ -1,5 +1,12 @@
 # Kaggle Notebook セル一式
 
+**2026-09-27回収完了（defence-ai5保存版6）**:
+[evasion_confirmation.ipynb](evasion_confirmation.ipynb)は再現4戦＋本比較80戦の84戦完走・エラー0、3時間2分51秒。
+再現4戦と旧ログ一致、40組の初期条件/設定差照合、全原本/環境/重み/ZIP照合、独立再集計が完了。
+C−A平均差−0.162810、SE0.045082（−3.61 SE）で悪化。回避上書き一律OFFは不採用、現行/ZIPを維持。
+**今回の比較と準備環境は再実行不要。次は現行22敗を保存ログで分類する。新Notebookは未作成。**
+[回収結果](../../experiments/2026-09-26_evasion-confirmation/result.md)。以下の次回/未実行は実行前の履歴。
+
 **次回（2026-09-26準備）**: [現行・回避OFF独立比較Notebook](evasion_confirmation.ipynb) /
 [貼付4セル](evasion_confirmation_cells.md)。既存defence-ai5へインポートまたはコード4セル全置換。
 CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新規Save & Run All。準備Notebookの再実行不要。
