@@ -1,5 +1,10 @@
 # Kaggle Notebook セル一式
 
+**2026-09-27解析追記**: 保存版6の現行40戦を解析し、[22敗の分類と次の仕様](../../experiments/2026-09-27_baseline-loss-diagnosis/result.md)を保存。
+次は通常回避を維持してshotThresholdだけ0.5へ固定する16診断戦を準備する案。
+**候補コード・Notebookは未作成、今すぐKaggle再実行は不要。** 既存Notebookは実行済みの再現用。
+以下の「次は22敗を分類」は解析前の履歴。
+
 **2026-09-27回収完了（defence-ai5保存版6）**:
 [evasion_confirmation.ipynb](evasion_confirmation.ipynb)は再現4戦＋本比較80戦の84戦完走・エラー0、3時間2分51秒。
 再現4戦と旧ログ一致、40組の初期条件/設定差照合、全原本/環境/重み/ZIP照合、独立再集計が完了。
