@@ -1,5 +1,12 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-28準備）**: [H4混合GPU疎通Notebook](gpu_h4_smoke.ipynb) / [貼付4セル](gpu_h4_smoke_cells.md)。
+新規Notebook（推奨名defence-ai6）、GPU T4・Internet On、Inputはsimulator Dataset・defence-ai保存版30 Output・defence-ai2保存版4 Output。
+新しいSave & Run All。過去の準備Notebook再実行不要。Learner-50初期値の両陣営接続2試合後、2 epochのGPU疎通。
+目安60〜90分、全体3時間。初期重み一致/実更新/H4両陣営と既存相手の生成/学習データ除外を確認する。
+ローカル検証通過、実Kaggle未実行。成功passed_pending_recovery、回収slugはdefence-ai6（推奨名使用時）。
+[実装と検証](../../experiments/2026-09-28_h4-gpu-smoke/result.md)。以下の新Notebook未作成は準備前の履歴。
+
 **2026-09-28回収完了（defence-ai5保存版8）**: 射撃しきい値16戦はエラー0、52分37秒で完走。
 A8戦の旧ログ一致・反復8組・初期条件8組・実Notebook/ソース/環境/重み/ZIP照合が完了。
 反復除外の各4条件はA 2勝2敗/0.530162、D 1勝3敗/0.409631。実発射33→44だが旧1勝が敗戦、旧2敗は継続。

@@ -2489,3 +2489,31 @@ Dは護衛攻撃直前に生存機の残弾0、攻撃者BlueF3へ先行5発も�
 現行報酬定義SHAは実GPU記録と一致。pAlive=0.2は終了時の帰還可能生存機への点で、毎stepの生存報酬ではない。
 環境outcomeには勝者±1もあり、勝敗を学習していないとは言わない。報酬寄与を記録後、必要なら別のGPU報酬比較。
 次案はnext_plan.md。新Notebook/学習は未実行。未使用seedのCPU評価・初回時間安定性は引き続き必要。
+
+## 2026-09-28: Learner-50からH4混合GPU学習へ接続する短時間Notebookを準備
+
+保存版8回収とGPU方針を62180c4へ保存後、gpu_h4_smoke.ipynbと貼付4セルを作成。
+固定H4をHandyRLのModelWrapper経由で呼ぶ外部方策として追加。機体・試合ごとに状態を分離し、元のH4判断を維持する。
+Learner-50は既知SHAの重みだけを初期値とする。optimizer/replayを含む完全再開ではない。
+モデル/観測/行動表/報酬、2ワーカー/バッチ4/更新周期4は元のGPU疎通と同じ。
+
+元のMatchMakerを継承してAgent割当だけを変更。先頭6カードはH4/Initial/自己対戦を両陣営で通し、以後H4半分・残りは元の選択。
+疎通専用で、長時間性能比較の条件とはしない。対照学習と陣営配分・GPU時間・独立CPU評価は回収後に固定する。
+最初にCPUで両陣営1試合ずつ完走し、H4全行動を元Policyと照合。これは提出の3秒検査ではない。
+通過後に2 epochのGPU学習。初期ロードを厳密化し、開始時Learner-0とLearner-50の全テンソル一致も終了後に照合する。
+学習中Learner4機以外の観測/行動/hidden等を経験データから除外したことを全生成試合で確認。
+H4両陣営/Initial/自己対戦の試合生成、有限loss/重み、実更新と重み変化を確認して成功とする。
+NumPy配列を含む護衛初期位置はログ保存時だけPython型へ変換し、実際の対戦カードを変えない。
+
+verify_local.py成功。元H4との120行動一致・状態分離、元setAgent本体を含む30カード、実ModelWrapper/Generator本体のスタブ4試合を検査。
+学習対象外データ除外、厳密ロード強制と欠落キー拒否、相手構成不足の拒否、NumPy初期位置のJSON保存を確認。
+4セルfixtureで実重みSHA/入力選択/設定/期限/CPU・GPU呼出順/失敗保存/貼付セル一致を検査。許容差分を戻した設定は旧GPU疎通と完全一致。
+PyYAML6.0.3は/tmpの検証専用先へ導入。評価依存とvenvは変更せず、実torch/Ray/ASRCはローカル未起動。
+
+Kaggle APIでDataset保存版1、defence-ai保存版30、defence-ai2保存版4を確認。配布wheel/元ソース46ファイルは既存manifestで照合する。
+次は新規Notebook（推奨名defence-ai6）、GPU T4・Internet On。Inputはsimulator Dataset、defence-ai保存版30 Output、defence-ai2保存版4 Output。
+過去の準備Notebook再実行不要。新しいSave & Run All。目安60〜90分、全体3時間、接続各10分、学習内部30分/外側45分。
+成功passed_pending_recovery、出力gpu_h4_smoke_<実行ID>。失敗時のログ/設定/途中重みを保存、自動再試行なし。
+実シミュレータAPI/Factory登録/対戦/更新はKaggle未確認。GPU枠は実行時に画面確認。今回アップロード・実学習・公式投稿は行っていない。
+固定提出ZIPを維持。疎通で強さ・提出互換性は確定せず、CPU独立評価と初回3秒の安定性確認は残る。
+詳細はexperiments/2026-09-28_h4-gpu-smoke/result.md、実行条件は同plan.md。

@@ -2,6 +2,19 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**次回実行（2026-09-28準備済み、Kaggle未実行）**:
+[H4混合GPU疎通Notebook](../kaggle_nb/notebooks/gpu_h4_smoke.ipynb) / [貼付4セル](../kaggle_nb/notebooks/gpu_h4_smoke_cells.md)。
+新規Notebook（推奨名defence-ai6）、GPU T4・Internet On。Inputはsimulator Dataset、defence-ai保存版30 Output、defence-ai2保存版4 Outputの3点。
+過去の準備Notebook再実行不要。新しいSave & Run All。GPU枠は実行時に画面確認。
+Learner-50の重みを初期値に使用し、両陣営のH4全行動照合2試合→2 epochのGPU学習→初期/更新重み・有限loss・相手構成の検査。
+H4は固定相手、H4側データを学習から除外。モデル/観測/行動表/報酬/2ワーカー/バッチ4を維持。optimizer/replayの完全再開ではない。
+先頭6カードはH4/Initial/自己対戦を両陣営へ。その後H4半分・残り元の選択。今回は疎通専用、長時間性能比較ではない。
+目安60〜90分・全体3時間。接続試合各10分、学習内部30分/外側45分。失敗時のログ/途中重み保存、自動再試行なし。
+軽量テストで元H4の120行動、実ModelWrapper/Generator本体、30カード、学習除外、厳密ロード、4セルfixture/失敗保存を確認。
+実API/Factory登録/対戦/更新は未確認。成功passed_pending_recovery、出力gpu_h4_smoke_<実行ID>、回収slugはdefence-ai6（推奨名使用時）。
+実装前を62180c4へ保存。固定ZIP維持。[実装・検証・残作業](../experiments/2026-09-28_h4-gpu-smoke/result.md)。
+以下の未実装/新Notebookなしは疎通準備前の履歴。
+
 **ユーザー方針（2026-09-28）**: GPUが必要な案も提案してよい。CPUの手修正だけに候補を限定しない。
 [次の改善案](../experiments/2026-09-27_shot-threshold/next_plan.md)では、H4を学習相手に混ぜるGPU追加学習を第一候補とする。
 対照は現行の相手構成で同時間学習。報酬の寄与確認・調整は別比較。学習後は未使用seedのCPU評価が必要。
