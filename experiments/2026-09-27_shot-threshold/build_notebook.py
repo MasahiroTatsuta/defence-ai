@@ -15,7 +15,7 @@ def build():
     base=[''.join(c['source']) for c in nb['cells'] if c['cell_type']=='code'];assert len(base)==4
     names=('trace_io.py','compare_trace.py','guard_core.py','instrument_deploy.py','experiment_runtime.py','compare_results.py','compare_validate.py')
     helpers={n:(ARCHIVE/'helpers'/n).read_text() for n in names}
-    helpers.update({n:(HERE/n).read_text() for n in ('experiment_runtime.py','inspect_decisions.py','check_outputs.py','analyze.py','threshold_core.py')})
+    helpers.update({n:(HERE/n).read_text() for n in ('experiment_runtime.py','inspect_decisions.py','check_outputs.py','analyze.py','threshold_core.py','compare_validate.py','action_timing.py')})
     baseline={}
     for seed in (26092604,26092606):
         for c in ('Red','Blue'):
@@ -29,7 +29,7 @@ def build():
     seeds=[26092604,26092606]
     spec=dict(seeds=seeds,variants=['A','D'],colors=['Red','Blue'],repeats=2,planned_matches=16,
         deadline_seconds=3*3600,match_timeout_seconds=600,threshold_index=5,threshold_value=0.5,
-        baseline_commit='439f3c2',baseline_run=ARCHIVE.name,baseline=baseline,auto_adopt=False,
+        baseline_commit='57dafd6',baseline_run=ARCHIVE.name,diagnostic_revision=2,baseline=baseline,auto_adopt=False,
         schedule=[[v,s,c,r] for v in ('A','D') for s in seeds for c in ('Red','Blue') for r in (0,1)],
         helper_sha256={k:hashlib.sha256(v.encode()).hexdigest() for k,v in helpers.items()},
         base_notebook_code_sha256=[hashlib.sha256(c.encode()).hexdigest() for c in base[:3]])

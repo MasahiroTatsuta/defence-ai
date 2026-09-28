@@ -2,6 +2,18 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新エラー回収・修正（2026-09-27、defence-ai5保存版7）**:
+射撃しきい値診断は現行3戦完走・旧ログ一致、4戦目A_26092604_Blue_1の初回行動が3.000495秒で時間超過。
+全体12分51.805秒、エラー1、候補Dは0戦。実Notebook/全ソース/環境/重みを照合、112原本SHAを保存。
+タイムアウト後の代替乱数行動に判断記録がなくKeyErrorが続発した。元の処理が遅れた箇所は未確定。
+修正版[Notebook](../kaggle_nb/notebooks/shot_threshold_diagnostics.ipynb) / [貼付4セル](../kaggle_nb/notebooks/shot_threshold_diagnostics_cells.md)はrevision 2。
+代替行動を停止して元の例外位置とCPU時間を保存、行動例外があれば不完了で終了する。軽量回帰テスト通過。
+**初回遅延自体は未解消・Kaggle再実行未確認**。3秒制限/初回ロードの計測は維持、自動再試行なし。
+次は既存defence-ai5へ修正版を再インポートし、新しいSave & Run All。CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ。
+16戦を最初から再実行（約60〜90分、上限3時間）。再発時は元例外とCPU時間を回収し原因を絞る。環境準備再実行不要。
+[回収・修正・限界](../experiments/2026-09-27_shot-threshold/error_result.md)。実行前を57dafd6へ保存、固定ZIP維持。
+以下の未実行/6helper同一は保存版7以前の準備履歴。
+
 **次回実行（2026-09-27準備済み、Kaggle未実行）**:
 [通常回避を維持した射撃しきい値16戦Notebook](../kaggle_nb/notebooks/shot_threshold_diagnostics.ipynb) /
 [貼付4セル](../kaggle_nb/notebooks/shot_threshold_diagnostics_cells.md)を既存defence-ai5へインポートまたはコード4セル全置換。

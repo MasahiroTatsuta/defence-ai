@@ -1,5 +1,12 @@
 # Kaggle Notebook セル一式
 
+**2026-09-27保存版7のエラー回収後**: [修正版16戦Notebook](shot_threshold_diagnostics.ipynb) / [貼付4セル](shot_threshold_diagnostics_cells.md)はrevision 2。
+現行3戦は旧ログ一致、4戦目の初回行動3秒超過で停止、候補D未実行。
+タイムアウト後の二次エラーを防ぎ、元の例外位置とCPU時間を保存する。初回遅延自体は未解消、修正版はKaggle未実行。
+既存defence-ai5へ再インポートし、新しいSave & Run All。CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ。
+16戦を最初から実行、約60〜90分・上限3時間。3秒制限と初回ロード計測を維持、自動再試行なし。準備環境再実行不要。
+[エラー回収・修正記録](../../experiments/2026-09-27_shot-threshold/error_result.md)。以下は実行前の履歴。
+
 **次回実行（2026-09-27準備済み）**: [射撃しきい値16戦Notebook](shot_threshold_diagnostics.ipynb) /
 [貼付4セル](shot_threshold_diagnostics_cells.md)を既存defence-ai5へインポートまたはコード4セル全置換。
 CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave & Run All。準備Notebookの再実行不要。

@@ -1,0 +1,104 @@
+/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+agent.deploy() failed. agent=Blue_0_4:Agent_0:Policy_0
+KeyError: 'Blue_0_4:Agent_0:Policy_0'
+
+At:
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/experiment_runtime.py(90): begin_deploy
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/SubmissionAgent/R8ContestPyAgentSample01.py#diagnostic(1): deploy
+  /tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py(71): step
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py(56): observed_step
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/fight.py(414): run
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/validator.py(143): _fight
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/validator.py(76): validate
+  validate.py(39): main
+  validate.py(54): <module>
+  /usr/lib/python3.10/runpy.py(86): _run_code
+  /usr/lib/python3.10/runpy.py(96): _run_module_code
+  /usr/lib/python3.10/runpy.py(289): run_path
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py(66): main
+  /kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py(79): <module>
+
+w=0,v=0
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Blue
+
+---fight 1---
+=====Agent classes=====
+Agent_0  =  <class 'SubmissionAgent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+Agent_1  =  <class 'H4.agent.RuleBasedV1Agent'>
+=====Policies=====
+Policy_0  =  <class 'SubmissionAgent.CpuPolicy'>
+Policy_1  =  <class 'H4.H4Policy'>
+=====Policy Map (at reset)=====
+Blue_0_1:Agent_0:Policy_0  ->  Policy_0
+Blue_0_2:Agent_0:Policy_0  ->  Policy_0
+Blue_0_3:Agent_0:Policy_0  ->  Policy_0
+Blue_0_4:Agent_0:Policy_0  ->  Policy_0
+Red_1_1:Agent_1:Policy_1  ->  Policy_1
+Red_1_2:Agent_1:Policy_1  ->  Policy_1
+Red_1_3:Agent_1:Policy_1  ->  Policy_1
+Red_1_4:Agent_1:Policy_1  ->  Policy_1
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_0_1:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_0_2:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_0_3:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_0_4:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_1_1:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF1
+}
+Red_1_2:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF2
+}
+Red_1_3:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF3
+}
+Red_1_4:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF4
+}
+TimeOut
+Traceback (most recent call last):
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py", line 79, in <module>
+    main()
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py", line 66, in main
+    runpy.run_path('validate.py',run_name='__main__')
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/validator.py", line 143, in _fight
+    winner, detail = fighting.run(random_test)
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/payload/eval/src/fight.py", line 414, in run
+    obs, rewards, terminateds, truncateds, infos = self.env.step(actions)
+  File "/kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/compare_validate.py", line 56, in observed_step
+    answer = step(actions)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 71, in step
+    return self.manager.step(action)
+RuntimeError: std::exception

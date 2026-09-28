@@ -1,0 +1,83 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+開始: restore_runtime.log
+restore_runtime.log 実行中 / 経過 0.5 分
+restore_runtime.log 実行中 / 経過 1.0 分
+restore_runtime.log 実行中 / 経過 1.5 分
+restore_runtime.log 実行中 / 経過 2.0 分
+restore_runtime.log 実行中 / 経過 2.5 分
+restore_runtime.log 実行中 / 経過 3.0 分
+完了: restore_runtime.log
+開始: installed_packages.txt
+完了: installed_packages.txt
+開始: environment.log
+完了: environment.log
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+match.log 実行中 / 経過 2.5 分
+match.log 実行中 / 経過 3.0 分
+完了: match.log
+完走: 1 /16 A_26092604_Red_0
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+match.log 実行中 / 経過 2.5 分
+match.log 実行中 / 経過 3.0 分
+完了: match.log
+完走: 2 /16 A_26092604_Red_1
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+完了: match.log
+完走: 3 /16 A_26092604_Blue_0
+開始: match.log
+診断結果: failed 完走: 3 保存先: /kaggle/working/shot_threshold_20260927T120743Z_eebf91
+記述集計: {'complete': False, 'completed_matches': 3, 'planned_matches': 16, 'groups': {}, 'decision': 'pending', 'note': '既存4条件×2案×2反復。記述はrepeat=0のみ。SE/性能採否/過去試合との合算なし。'}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [4]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_16/456611950.py in <cell line: 0>()
+     16                     dest=OUT/'matches'/name;dest.mkdir(parents=True)
+     17                     state.update(status='comparing',active_match=name);save(OUT/'summary.json',state)
+---> 18                     elapsed=run([PY,str(HELPERS/'compare_validate.py'),str(dest),str(seed),variant,
+     19                         '--myagent-module-path','SubmissionAgent','--opponent-module-path','H4','--color',color,
+     20                         '--num-validation','1','--make-log','0','--time-out','3.0','--memory-limit','7.5','--result-dir',str(dest)],
+
+/kaggle/working/shot_threshold_20260927T120743Z_eebf91/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)
+     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))
+     52             if proc.returncode != 0:
+---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')
+     54         finally:
+     55             if proc is not None:
+
+RuntimeError: 終了コード1: /kaggle/working/shot_threshold_20260927T120743Z_eebf91/matches/A_26092604_Blue_1/match.log
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 132968 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 770129 bytes to __results__.html

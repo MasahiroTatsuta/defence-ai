@@ -22,6 +22,7 @@ def check_outputs(dest,row):
     rng=read(dest/'rng_initial.json');assert rng['seed']==row['seed'] and rng['pythonhashseed']==str(row['seed'])
     assert rng['deterministic_algorithms'] is True
     metrics=read(dest/'metrics.json');assert 0<len(metrics['cpu_affinity'])<=4
+    assert not metrics.get('action_failures',[]),'action failure is not a completed match'
     digest=hashlib.sha256();size=0;count=0;last=None;initial=None;launches={}
     with gzip.open(dest/'trace.jsonl.gz','rb') as stream:
         for line in stream:

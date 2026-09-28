@@ -2438,3 +2438,27 @@ CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新しいSave 
 成功shot_complete_pending_recovery、出力shot_threshold_<実行ID>。実行後に原本/実行版を照合して回収する。
 実装・検証記録はexperiments/2026-09-27_shot-threshold/result.md。
 既知TensorFlow依存不整合2件・公式未提出は継続。今回新規対戦・学習・投稿は実行していない。
+
+## 2026-09-27: 保存版7の初回行動タイムアウトを回収、二次エラーを修正
+
+射撃診断の実行前状態を57dafd6へ保存。fetch_kernel.pyでdefence-ai5保存版7を回収。
+現行Aは3戦完走し旧保存版6の物理/観測ログ展開bytesと一致。4戦目A_26092604_Blue_1で初回Blue行動が3.000495071秒に達して停止。
+全体771.805秒、エラー1、候補Dは0戦。最初のPolicyが戻る前で、環境step0・判断ログ0、RSS939,098,112 bytes。
+完走3戦の初回は2.020579/1.857582/1.965323秒。同条件Blue反復の初期状態・設定・乱数は一致した。
+実Notebook/全helper/配布ソース/Agent/H4/重み/環境を照合し112原本SHAを保存。summary/analysisはfailed/pendingのまま保持。
+
+src/fight.pyのstep_fowardはTimeoutErrorを捕捉して代替乱数行動を返す。その行動に診断記録がないためbegin_deployでKeyErrorが続発。
+モデル構築/重みロード/推論のどこが遅れたか、ホスト負荷が関与したかは現ログでは未確定。射撃候補の性能判断はしない。
+既存オフライン8戦/独立160戦の結果を撤回する事象ではないが、初回3秒以内の安定性は追加確認が必要。
+
+action_timing.pyとcompare_validate.pyを修正し、元のTimeoutError traceback・チーム・呼出番号・実時間/CPU時間を保存。
+TimeoutErrorをRuntimeErrorで再送出して代替行動を防ぎ、既存の無効試合処理を通す。評価器が戻ってもwrapperは不完了で終了。
+check_outputsでも行動例外を拒否。3秒制限/初回ロード計測/重み/戦術/固定ZIPは維持、自動再試行・予熱なし。
+初回遅延そのものは未解消。正常時の行動を変えず、再発時の処理位置を把握する修正である。
+
+verify_timeout.pyは実step_fowardの旧代替行動経路を軽量再現し、修正版の抽選0回・元例外保存・実wrapper.mainの不完了保存を確認。
+verify_local.pyも成功し、9deploy分岐×A/D、実4戦ログ、4セル16戦fixture、6失敗経路を再確認。実torch/Ray/ASRCは未起動。
+修正版shot_threshold_diagnostics.ipynbはdiagnostic_revision=2。実Kaggle未検証。
+次は既存defence-ai5へ再インポート、CPU・Internet Off、Inputはdefence-ai4保存版2 Outputだけ、新規Save & Run Allで16戦を最初から。
+約60〜90分・上限3時間。再発したら元のtraceback/CPU時間を回収し初回遅延を絞る。準備環境再実行不要。
+詳細はexperiments/2026-09-27_shot-threshold/error_result.md。既知依存不整合2件・公式未提出は継続。
