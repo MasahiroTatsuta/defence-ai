@@ -1,0 +1,71 @@
+[{"stream_name":"stderr","time":6.723698893,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.723778285,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.723785004,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.723788633,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.308276116,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.308307864,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.308313183,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.308317535,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.418026384,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":8.41807795,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":8.620322693,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":8.620371674,"data":"Tesla T4\n"}
+,{"stream_name":"stdout","time":16.628624741,"data":"H4混合GPU疎通の保存先: /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291\n"}
+,{"stream_name":"stdout","time":20.541289434,"data":"配布物候補: 3 固定Linux版と一致: 1\n"}
+,{"stream_name":"stdout","time":20.542141292,"data":"使用する配布物: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux\n"}
+,{"stream_name":"stdout","time":20.706246736,"data":"開始: setup.log\n"}
+,{"stream_name":"stdout","time":50.740088358,"data":"setup.log 実行中 / 経過 0.5 分\n"}
+,{"stream_name":"stdout","time":80.765064561,"data":"setup.log 実行中 / 経過 1.0 分\n"}
+,{"stream_name":"stdout","time":110.788896107,"data":"setup.log 実行中 / 経過 1.5 分\n"}
+,{"stream_name":"stdout","time":140.81250832,"data":"setup.log 実行中 / 経過 2.0 分\n"}
+,{"stream_name":"stdout","time":170.83753394,"data":"setup.log 実行中 / 経過 2.5 分\n"}
+,{"stream_name":"stdout","time":200.864038443,"data":"setup.log 実行中 / 経過 3.0 分\n"}
+,{"stream_name":"stdout","time":230.883620631,"data":"setup.log 実行中 / 経過 3.5 分\n"}
+,{"stream_name":"stdout","time":260.907429592,"data":"setup.log 実行中 / 経過 4.0 分\n"}
+,{"stream_name":"stdout","time":271.91181198,"data":"完了: setup.log\n"}
+,{"stream_name":"stdout","time":271.912660144,"data":"開始: pip_check.log\n"}
+,{"stream_name":"stdout","time":272.915355357,"data":"完了: pip_check.log\n"}
+,{"stream_name":"stdout","time":272.916153436,"data":"開始: installed_packages.txt\n"}
+,{"stream_name":"stdout","time":273.919241897,"data":"完了: installed_packages.txt\n"}
+,{"stream_name":"stdout","time":273.920537083,"data":"保存先: /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291\n"}
+,{"stream_name":"stdout","time":273.934801611,"data":"開始: environment_check.log\n"}
+,{"stream_name":"stdout","time":278.93938206,"data":"完了: environment_check.log\n"}
+,{"stream_name":"stdout","time":278.940456543,"data":"開始: prepare.log\n"}
+,{"stream_name":"stdout","time":283.946654145,"data":"完了: prepare.log\n"}
+,{"stream_name":"stdout","time":283.947011407,"data":"開始: preflight_Blue.log\n"}
+,{"stream_name":"stderr","time":289.186309205,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":289.186354124,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":289.186372453,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":289.186491318,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":289.186624305,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":289.187283892,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":289.187303395,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":289.187307729,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":289.187311328,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":289.18731471,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":289.187317962,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":289.187322074,"data":"/tmp/ipykernel_23/2086663336.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":289.187326588,"data":"      5         timeout=120,deadline=SMOKE_DEADLINE,cwd=PAYLOAD/'sample',env=env)\n"}
+,{"stream_name":"stderr","time":289.187330989,"data":"      6     for color in ('Blue','Red'):\n"}
+,{"stream_name":"stderr","time":289.187336163,"data":"----\u003e 7         run([PY,str(PAYLOAD/'helpers/preflight.py'),str(OUT/'training_config.yaml'),color],\n"}
+,{"stream_name":"stderr","time":289.187341532,"data":"      8             OUT/('preflight_'+color+'.log'),timeout=600,deadline=SMOKE_DEADLINE,cwd=REPO,env=dict(env,CUDA_VISIBLE_DEVICES=''))\n"}
+,{"stream_name":"stderr","time":289.187345894,"data":"      9         assert json.loads((OUT/('preflight_'+color+'.json')).read_text())['status']=='passed'\n"}
+,{"stream_name":"stderr","time":289.187350461,"data":"\n"}
+,{"stream_name":"stderr","time":289.187354103,"data":"/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+,{"stream_name":"stderr","time":289.187371583,"data":"     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+,{"stream_name":"stderr","time":289.187375029,"data":"     52             if proc.returncode != 0:\n"}
+,{"stream_name":"stderr","time":289.187378764,"data":"---\u003e 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+,{"stream_name":"stderr","time":289.187383354,"data":"     54         finally:\n"}
+,{"stream_name":"stderr","time":289.187387609,"data":"     55             if proc is not None:\n"}
+,{"stream_name":"stderr","time":289.187391319,"data":"\n"}
+,{"stream_name":"stderr","time":289.187394845,"data":"RuntimeError: 終了コード1: /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/preflight_Blue.log\n"}
+,{"stream_name":"stderr","time":289.187398753,"data":"\n"}
+,{"stream_name":"stderr","time":291.389224053,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":291.389259572,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":291.537076246,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":291.537112369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":292.437140728,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":292.746327981,"data":"[NbConvertApp] Writing 71504 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":295.07241786,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":295.90552544,"data":"[NbConvertApp] Writing 451175 bytes to __results__.html\n"}
+]

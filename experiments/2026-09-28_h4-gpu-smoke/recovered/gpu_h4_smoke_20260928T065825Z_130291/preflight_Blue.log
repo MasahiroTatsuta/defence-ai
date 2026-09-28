@@ -1,0 +1,26 @@
+In SimulationManager::ctor, parsing the config failed.
+TypeError: unsupported operand type(s) for +: 'ASRCAISim1.core.libCore.util.nljson' and 'int'
+
+At:
+  /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/handyrl/envs/ASRC/ASRCAISim1.py(75): overrider
+  /tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py(48): __init__
+  /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/handyrl/envs/ASRC/ASRCAISim1.py(94): __init__
+  /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/helpers/preflight.py(37): main
+  /kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/helpers/preflight.py(78): <module>
+
+config_=["/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/./configs/R8_contest_open_mission_config.json","/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/./configs/R8_contest_open_asset_placeholder.json","/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/./configs/R8_contest_learning_config_S_phase2_dense.json","/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/./configs/R8_contest_agent_ruler_reward_models.json",{"Manager":{"Callbacks":{},"Loggers":{},"ViewerType":"None"}},{"Factory":{"Agent":{"FrozenH4":{"class":"FrozenH4Agent","config":{"altMax":20000.0,"altMin":2000.0,"altTable":[3000.0,6000.0,9000.0,12000.0,15000.0,18000.0,20000.0],"altitudeKeeper":{"dGain":-0.1,"maxPitch":0.524,"minPitch":-0.524,"pGain":-0.3},"escortedMinXKm":60.0,"escortedSpeed":250.0,"escortedSpeedTol":100.0,"interval":{"behave":1.0,"control":1.0,"perceive":1.0,"step":3.0,"unit":"time"},"maxEnemyNum":5,"maxSimulShot":2,"speedTable":[220.0,280.0,340.0],"turnTable":[-180.0,-165.0,-150.0,-135.0,-120.0,-105.0,-90.0,-75.0,-60.0,-45.0,-30.0,-15.0,0.0,15.0,30.0,45.0,60.0,75.0,90.0,105.0,120.0,135.0,150.0,165.0],"wSpeed":30.0}}}},"Manager":{"AgentConfigDispatcher":{"H4":{"element":{"alias":"H4_e","type":"alias"},"number":4,"type":"broadcast"},"H4_e":{"model":"FrozenH4","policy":"H4","type":"External"}}}},{"Manager":{"seed":26092801}}]
+worker_index_=1
+vector_index_=0
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+failed Blue 0.12523315700002513
+Traceback (most recent call last):
+  File "/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/helpers/preflight.py", line 78, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve(),sys.argv[2])
+  File "/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/helpers/preflight.py", line 37, in main
+    env=Environment(args)
+  File "/kaggle/working/gpu_h4_smoke_20260928T065825Z_130291/payload/sample/handyrl/envs/ASRC/ASRCAISim1.py", line 94, in __init__
+    self.env = wrapEnvForTwoTeamCombatMatchMaking(GymManager)(context)
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 48, in __init__
+    self.manager=manager_class(context["config"],self.worker_index,self.vector_index,context.get("overrider",None))
+RuntimeError: std::exception

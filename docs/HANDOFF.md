@@ -2,6 +2,17 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新エラー回収・修正（2026-09-28、defence-ai6保存版2）**:
+preflight_Blueは環境生成時にseedのnljson値と整数を加算できず停止。完走0・GPU学習未開始、全体ログ約4分56秒。
+環境構築/torch2.7.0・Ray2.46.0/CUDA backward/pip checkは成功。実Notebook/57ソース/初期重み一致、74原本SHAを保存。
+[修正版Notebook](../kaggle_nb/notebooks/gpu_h4_smoke.ipynb) / [貼付4セル](../kaggle_nb/notebooks/gpu_h4_smoke_cells.md)はrevision 2。
+原本SHA照合後の一時コピーでseed値をPython整数へ展開し、元のworker/vector加算を維持。実seed照合・処理段階の記録を追加。
+回収した実Environmentの旧TypeError再現と修正版18条件、既存Policy/Generator/4セルfixtureの軽量検証が成功。実Kaggleの修正版は未確認。
+**次は既存defence-ai6へ再インポート、同じ3Input・GPU T4・Internet Onで新しいSave & Run All。**
+目安60〜90分・上限3時間。過去の準備Notebook再実行不要。両陣営接続試験から2 epoch学習へ進む。
+変更前を1fa857aへ保存、固定ZIP/重み/報酬維持。[回収と修正の詳細](../experiments/2026-09-28_h4-gpu-smoke/error_result.md)。
+以下のKaggle未実行は初回準備時の履歴。
+
 **次回実行（2026-09-28準備済み、Kaggle未実行）**:
 [H4混合GPU疎通Notebook](../kaggle_nb/notebooks/gpu_h4_smoke.ipynb) / [貼付4セル](../kaggle_nb/notebooks/gpu_h4_smoke_cells.md)。
 新規Notebook（推奨名defence-ai6）、GPU T4・Internet On。Inputはsimulator Dataset、defence-ai保存版30 Output、defence-ai2保存版4 Outputの3点。

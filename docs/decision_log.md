@@ -2517,3 +2517,26 @@ Kaggle APIでDataset保存版1、defence-ai保存版30、defence-ai2保存版4�
 実シミュレータAPI/Factory登録/対戦/更新はKaggle未確認。GPU枠は実行時に画面確認。今回アップロード・実学習・公式投稿は行っていない。
 固定提出ZIPを維持。疎通で強さ・提出互換性は確定せず、CPU独立評価と初回3秒の安定性確認は残る。
 詳細はexperiments/2026-09-28_h4-gpu-smoke/result.md、実行条件は同plan.md。
+
+## 2026-09-28: defence-ai6保存版2のBlue環境生成エラー回収、seed型を修正
+
+GPU疎通の実行前状態を1fa857aへ保存。fetch_kernel.pyで保存版2を回収。
+環境構築/torch2.7.0・Ray2.46.0/CUDA backward/pip checkは成功。Notebookログ末尾295.906秒。
+BlueのEnvironment生成が0.125秒で失敗、対戦完走0・Red未実行・GPU学習未開始。
+実Notebook4セル、全57ソース、初期Learner-50を照合。74原本のSHA台帳を保存し、原本failedを維持。
+メタデータlastRunTimeは古い9月25日。実行ID/保存版/内容/hashで今回の実行を特定した。
+
+preflightがManager.seedを指定すると、HandyRL環境のoverriderがnljsonラッパーへworker_indexを直接加算してTypeError。
+SimulationManagerがRuntimeError: std::exceptionへ変換。H4対戦/モデルロードより前で、性能結果として扱わない。
+固定ソース照合後の一時コピーで、nljson値は()でPython値へ展開してから元のworker+1024*vector加算を行う。
+Python整数とseed未指定は従来通り。変更前後SHAを記録、対象式が不一致なら停止。配布原本は変更しない。
+preflightへ実simulator_seedの照合と処理段階の記録を追加。id0ではBlue26092802/Red26092803を期待する。
+
+回収した実Environment.__init__の旧TypeErrorをスタブで再現し、修正版18条件のseed/worker/vector/元overrider/入力不変を確認。
+元H4の120行動、実Generatorスタブ4試合、30カード、学習除外/厳密ロード/4セルfixture/失敗保存の既存検証も成功。
+実torch/Ray/ASRCはローカル未起動。修正版GPU接続と完走はKaggle再確認が必要。
+
+gpu_h4_smoke.ipynbと貼付4セルをrevision 2へ更新。既存defence-ai6へ再インポート、同じInput3点・GPU T4・Internet Onで新規Save & Run All。
+目安60〜90分・全体3時間、両陣営接続後に2 epoch。過去の準備Notebook再実行不要。
+H4/モデル/報酬/初期重み/固定ZIPは維持。強さ・CPU制限・初回3秒の安定性は未確認のまま。
+詳細はexperiments/2026-09-28_h4-gpu-smoke/error_result.md。

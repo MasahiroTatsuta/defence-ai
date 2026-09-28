@@ -34,12 +34,17 @@ def main(config_path,color):
         args=copy.deepcopy(config['env_args']);args.update(teams=['Blue','Red'],policy_config=copy.deepcopy(config['policy_config']),id=0)
         args['env_config']['cwd']=str(Path.cwd());args['env_config']['additionalInitializer']=register
         args['env_config']['config'].append(dict(Manager=dict(seed=seed)))
+        report['stage']='environment_construct'
         env=Environment(args)
+        simulator_seed=env.env.getManagerConfig()()['seed']
+        assert simulator_seed==seed+1, 'unexpected worker seed offset'
+        report.update(stage='match_reset',seed=seed,simulator_seed=simulator_seed)
         maker=H4SmokeMatchMaker(dict(config['match_maker_args'],policy_config=config['policy_config']))
         maker.smoke_match_index=0 if color=='Blue' else 1
         match=maker.makeNextMatch('preflight',0);env.setMatch(match);env.reset()
         assert match['teams'][color]['Policy']=='Learner' and match['teams'][color]['Weight']==-1
         initial=Path(config['policy_config']['Learner']['initial_weight']);assert hashlib.sha256(initial.read_bytes()).hexdigest()==WEIGHT_SHA
+        report['stage']='model_load'
         models={}
         for name,cls in (('Learner',StrictStartModel),('H4',FrozenH4Model)):
             pc=env.policy_config[name];model_config=copy.deepcopy(pc.get('model_config',{}))
@@ -48,6 +53,7 @@ def main(config_path,color):
             if name=='Learner':model.load_state_dict(torch.load(initial,map_location='cpu',weights_only=True),strict=True)
             model.eval();models[name]=ModelWrapper(model)
         reference=H4.getUserPolicy(policy_args());hidden={};counts={'Learner':0,'H4':0};steps=0
+        report['stage']='match_loop'
         while not env.terminal():
             actions={p:None for p in env.players()}
             for p in env.turns():
@@ -64,7 +70,7 @@ def main(config_path,color):
             env.step(actions);steps+=1
             if steps>3000:raise RuntimeError('preflight step budget exceeded')
         assert min(counts.values())>0 and steps>0
-        report.update(status='passed',seed=seed,steps=steps,policy_calls=counts,all_h4_actions_equal=True,
+        report.update(status='passed',stage='complete',seed=seed,steps=steps,policy_calls=counts,all_h4_actions_equal=True,
                       initial_weight_sha256=WEIGHT_SHA,match_info=match,outcome=env.outcome(),score=env.score(),
                       note='学習環境への接続確認。提出の3秒検査・性能評価ではない。')
     except Exception as exc:
