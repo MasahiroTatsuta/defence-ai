@@ -16,7 +16,7 @@ from unittest.mock import patch
 import zipfile
 import numpy as np
 import yaml
-from build_notebook import build,HERE,ROOT,OLD,SEED_SOURCE,SEED_PATCH
+from build_notebook import build,HERE,ROOT,OLD,SEED_SOURCE,SEED_PATCH,INITIALIZER_PATCH
 from episode_audit import check_moments,native
 
 
@@ -209,8 +209,8 @@ def notebook_tests(h4):
         with patch('subprocess.run'):exec(first,ns)
         assert ns['SMOKE_DEADLINE']-ns['SMOKE_STARTED']==10800
         seed_source=(ns['PAYLOAD']/SEED_SOURCE).read_text()
-        assert seed_source==(payload/SEED_SOURCE).read_text().replace(*SEED_PATCH)
-        assert ns['state']['smoke_revision']==2
+        assert seed_source==(payload/SEED_SOURCE).read_text().replace(*SEED_PATCH).replace(*INITIALIZER_PATCH)
+        assert ns['state']['smoke_revision']==3
         changed=[n for n,h in ns['BASE_SOURCE_HASHES'].items() if ns['SOURCE_HASHES'][n]!=h]
         assert set(changed)=={SEED_SOURCE,'helpers/prepare_training.py','helpers/launch_training.py'}
         assert (ns['OUT']/'Learner-50.pth').read_bytes()==weight.read_bytes()
@@ -256,6 +256,8 @@ def notebook_tests(h4):
 def main():
     from verify_seed import main as verify_seed
     verify_seed()
+    from verify_initializer import main as verify_initializer
+    verify_initializer()
     with patch.dict(sys.modules,fake_modules()),contextlib.redirect_stdout(io.StringIO()):
         h4=policy_tests();match_tests();generator_tests(h4);notebook_tests(h4)
     assert not any(m in sys.modules for m in ('torch','ray','ASRCAISim1'))

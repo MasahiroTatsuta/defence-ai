@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-28保存版3回収後**: [GPU疎通Notebook](gpu_h4_smoke.ipynb) / [貼付4セル](gpu_h4_smoke_cells.md)をrevision 3へ更新。
+両陣営接続完走/H4全1,646行動一致、学習側は環境初期化で停止し更新0。各プロセスのH4登録呼出を修正、actorログ保存を追加。
+軽量検証通過、Kaggle再実行待ち。既存defence-ai6へ再インポート、同じ3Input・GPU T4・Internet Onで新しいSave & Run All。
+Inputはsimulator Dataset、defence-ai保存版30 Output、defence-ai2保存版4 Output。目安60〜90分・上限3時間、過去の準備Notebook再実行不要。
+[回収と修正](../../experiments/2026-09-28_h4-gpu-smoke/training_error_result.md)。以下は保存版3以前の履歴。
+
 **2026-09-28保存版2のエラー修正後**: [H4混合GPU疎通Notebook](gpu_h4_smoke.ipynb) / [貼付4セル](gpu_h4_smoke_cells.md)はrevision 2。
 Blue環境生成時のseed型エラーを修正。完走0・学習未開始、環境構築/GPU動作確認は成功。軽量回帰テスト通過、実Kaggle未検証。
 既存defence-ai6へ再インポートまたはコード4セル全置換。GPU T4・Internet On、同じInput3点で新しいSave & Run All。

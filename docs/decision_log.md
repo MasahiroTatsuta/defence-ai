@@ -2540,3 +2540,25 @@ gpu_h4_smoke.ipynbと貼付4セルをrevision 2へ更新。既存defence-ai6へ�
 目安60〜90分・全体3時間、両陣営接続後に2 epoch。過去の準備Notebook再実行不要。
 H4/モデル/報酬/初期重み/固定ZIPは維持。強さ・CPU制限・初回3秒の安定性は未確認のまま。
 詳細はexperiments/2026-09-28_h4-gpu-smoke/error_result.md。
+
+## 2026-09-28: defence-ai6保存版3の学習初期化エラー回収、各プロセスのH4登録呼出を修正
+
+変更前を7ed23bfへ保存。fetch_kernel.pyで保存版3を回収。summary582.004秒、Notebookログ末尾600.584秒。
+Blue492 step/182.465秒・Red378 step/115.609秒で接続試験完走、元H4との全891+755=1,646行動一致。
+初期重み厳密ロードと実seedを確認。接続2試合はCPU性能/3秒の検証に数えず、過去独立評価と合算しない。
+実Notebook/57ソース/初期重みを照合、79原本SHAを保存。GPU T4・Internet On、環境チェック/pip check成功。
+
+Ray起動後、Learner.__init__→make_env→_policySetup→dummyEnv.resetのstd::exceptionでActorDiedError。
+更新0・保存重み0。actor stderrはOutputになく、C++例外の詳細は断定できない。
+コードではadditionalInitializerを設定してもEnvironment/GymManager経路が呼ばず、H4 Factory登録が別Rayプロセスで実行されない。
+旧preflightだけは直接register()を呼ぶので成功していた。学習データ検査の導入も同じregisterに依存する。
+
+revision 3で原本SHA照合後の一時Environmentコピーにinitializer呼出を追加。各プロセスでGym/dummy環境より先に登録する。
+preflightの直接呼出を除き同じ経路を通す。seed修正・H4本体・報酬・初期重み・固定ZIPは維持。
+process_initializationへ登録記録、終了時ray_logsへactor stdout/stderrとrayletログを保存。ログ保存失敗で元例外を隠さない。
+
+回収した実Environment.__init__を独立Pythonプロセス6条件で検査し、旧actorの登録漏れ・修正後の順序・登録例外伝播を確認。
+実launcherの学習初期化失敗でshutdown/actorログ保存を確認。seed18条件/元H4の120行動/実Generatorスタブ4試合/30カード/4セルfixture等も成功。
+実torch/Ray/ASRCはローカル未起動。登録漏れの修正は確認したが、実GPU更新までの完走・他原因の有無はKaggle再検証が必要。
+既存defence-ai6へrevision 3を再インポート、同じ3Input・GPU T4・Internet Onで新規Save & Run All。
+目安60〜90分・上限3時間、過去の準備Notebook再実行不要。詳細はexperiments/2026-09-28_h4-gpu-smoke/training_error_result.md。

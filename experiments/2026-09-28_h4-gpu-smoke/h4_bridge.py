@@ -1,6 +1,7 @@
 """凍結H4をHandyRLの固定モデルとして使用。状態はplayer/episodeごとに新規作成。"""
 import copy
 import json
+import os
 from pathlib import Path
 import numpy as np
 from ASRCAISim1.common import addPythonClass
@@ -12,6 +13,10 @@ def register():
     addPythonClass('Agent','FrozenH4Agent',H4.getUserAgentClass())
     from episode_audit import install
     install()
+    if os.environ.get('H4_AUDIT_DIR'):
+        dest=Path(os.environ['H4_AUDIT_DIR']).parent/'process_initialization'
+        dest.mkdir(parents=True,exist_ok=True)
+        (dest/f'{os.getpid()}.json').write_text(json.dumps(dict(pid=os.getpid(),h4_registered=True,episode_audit_installed=True)))
 
 
 def policy_args():return json.loads((Path(H4.__file__).parent/'args.json').read_text())

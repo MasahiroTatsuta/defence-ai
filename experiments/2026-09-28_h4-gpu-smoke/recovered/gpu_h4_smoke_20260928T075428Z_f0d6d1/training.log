@@ -1,0 +1,30 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+2026-09-28 08:03:58,423	INFO worker.py:1888 -- Started a local Ray instance.
+Traceback (most recent call last):
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/helpers/launch_training.py", line 58, in <module>
+    main()
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/helpers/launch_training.py", line 53, in main
+    train_main(args)
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/sample/handyrl/train.py", line 806, in train_main
+    ray.get([l.run.remote() for l in learners])
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ray/_private/worker.py", line 2822, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ray/_private/worker.py", line 932, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died because of an error raised in its creation task, [36mray::Learner:Learner.__init__()[39m (pid=490, ip=172.19.2.2, actor_id=d1348df746e9b4ee21cf414c01000000, repr=<handyrl.train.Learner object at 0x790e1c0326b0>)
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/sample/handyrl/train.py", line 407, in __init__
+    self.env = make_env(env_args)
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/sample/handyrl/environment.py", line 37, in make_env
+    return env_module.Environment(env_args)
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/sample/handyrl/envs/ASRC/ASRCAISim1.py", line 105, in __init__
+    self._policySetup()
+  File "/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/sample/handyrl/envs/ASRC/ASRCAISim1.py", line 359, in _policySetup
+    dummyEnv.reset()
+  File "/tmp/gpu_h4_smoke_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 64, in reset
+    ret=self.manager.reset(seed=seed,options=options)
+RuntimeError: std::exception

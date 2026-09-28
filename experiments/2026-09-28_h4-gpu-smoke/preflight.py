@@ -30,7 +30,7 @@ def main(config_path,color):
         os.sched_setaffinity(0,sorted(os.sched_getaffinity(0))[:4]);torch.set_num_threads(1)
         seed=26092801 if color=='Blue' else 26092802
         random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
-        config=yaml.safe_load(config_path.read_text());register()
+        config=yaml.safe_load(config_path.read_text())
         args=copy.deepcopy(config['env_args']);args.update(teams=['Blue','Red'],policy_config=copy.deepcopy(config['policy_config']),id=0)
         args['env_config']['cwd']=str(Path.cwd());args['env_config']['additionalInitializer']=register
         args['env_config']['config'].append(dict(Manager=dict(seed=seed)))

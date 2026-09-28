@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import shutil
 
 import ray
 import torch
@@ -15,6 +16,14 @@ from strict_start import StrictStartModel
 custom_classes = dict(custom_classes, FrozenH4Model=FrozenH4Model, H4SmokeMatchMaker=H4SmokeMatchMaker,
                       R8ContestTorchNNSampleForHandyRL=StrictStartModel)
 from handyrl.train import train_main
+
+def preserve_ray_logs(ray_tmp,out):
+    """この実行が所有するRayのactor stderr/stdoutを、失敗時もOutputへ残す。"""
+    dest=out/'ray_logs';dest.mkdir(parents=True,exist_ok=True)
+    logs=Path(ray_tmp)/'session_latest/logs'
+    for pattern in ('worker-*.out','worker-*.err','raylet.out','raylet.err'):
+        for source in logs.glob(pattern):
+            shutil.copy2(source,dest/source.name)
 
 def main():
     config_path = Path(sys.argv[1]).resolve()
@@ -52,7 +61,13 @@ def main():
         args['env_args']['env_config']['additionalInitializer'] = importer
         train_main(args)
     finally:
-        ray.shutdown()
+        try:
+            ray.shutdown()
+        finally:
+            try:
+                preserve_ray_logs(ray_tmp,out)
+            except Exception as exc:
+                print('Rayログ保存エラー:',repr(exc),flush=True)
 
 if __name__ == '__main__':
     main()

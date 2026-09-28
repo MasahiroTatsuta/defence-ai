@@ -1,0 +1,84 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Tesla T4
+Tesla T4
+Tesla T4
+Tesla T4
+H4混合GPU疎通の保存先: /kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1
+配布物候補: 3 固定Linux版と一致: 1
+使用する配布物: /kaggle/input/datasets/masahirotatsuta/asrc-simulator-dist/dist/linux
+開始: setup.log
+setup.log 実行中 / 経過 0.5 分
+setup.log 実行中 / 経過 1.0 分
+setup.log 実行中 / 経過 1.5 分
+setup.log 実行中 / 経過 2.0 分
+setup.log 実行中 / 経過 2.5 分
+setup.log 実行中 / 経過 3.0 分
+setup.log 実行中 / 経過 3.5 分
+完了: setup.log
+開始: pip_check.log
+完了: pip_check.log
+開始: installed_packages.txt
+完了: installed_packages.txt
+保存先: /kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1
+開始: environment_check.log
+完了: environment_check.log
+開始: prepare.log
+完了: prepare.log
+開始: preflight_Blue.log
+preflight_Blue.log 実行中 / 経過 0.5 分
+preflight_Blue.log 実行中 / 経過 1.0 分
+preflight_Blue.log 実行中 / 経過 1.5 分
+preflight_Blue.log 実行中 / 経過 2.0 分
+preflight_Blue.log 実行中 / 経過 2.5 分
+preflight_Blue.log 実行中 / 経過 3.0 分
+完了: preflight_Blue.log
+開始: preflight_Red.log
+preflight_Red.log 実行中 / 経過 0.5 分
+preflight_Red.log 実行中 / 経過 1.0 分
+preflight_Red.log 実行中 / 経過 1.5 分
+preflight_Red.log 実行中 / 経過 2.0 分
+完了: preflight_Red.log
+開始: training.log
+結果: failed 保存重み: 0 保存先: /kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [4]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_23/1187037566.py in <cell line: 0>()
+      3 save(OUT/'summary.json', state)
+      4 try:
+----> 5     run([PY,'-u',str(PAYLOAD/'helpers/launch_training.py'),str(OUT/'training_config.yaml')],
+      6         OUT/'training.log', timeout=45*60, deadline=SMOKE_DEADLINE-5*60, cwd=PAYLOAD/'sample', env=env)
+      7     cpu_env = dict(env, CUDA_VISIBLE_DEVICES='')
+
+/kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/payload/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)
+     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))
+     52             if proc.returncode != 0:
+---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')
+     54         finally:
+     55             if proc is not None:
+
+RuntimeError: 終了コード1: /kaggle/working/gpu_h4_smoke_20260928T075428Z_f0d6d1/training.log
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 73636 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 455318 bytes to __results__.html

@@ -1,5 +1,9 @@
 # CPUでの確認状況（2026-09-28）
 
+**保存版3回収**: GPU疎通の両陣営CPU接続試験は完走し、H4全行動一致。提出制限検査・独立性能比較には数えない。
+学習側はLearner環境初期化で停止、更新0。プロセスごとの登録漏れ修正revision 3を準備し再実行待ち。
+[詳細](../experiments/2026-09-28_h4-gpu-smoke/training_error_result.md)。以下は保存版3以前の履歴。
+
 **同日エラー回収**: defence-ai6保存版2のH4混合GPU疎通はBlue環境生成時のseed型エラーで停止、完走0・学習未開始。
 revision 2で修正し軽量回帰検証通過、Kaggle再実行待ち。CPU性能/提出制限の検証結果は増えていない。
 [原因・修正・再実行条件](../experiments/2026-09-28_h4-gpu-smoke/error_result.md)。

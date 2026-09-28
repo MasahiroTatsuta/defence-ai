@@ -13,6 +13,14 @@ SEED_PATCH = (
     'seed_value=config["Manager"]["seed"]\n'
     '                config["Manager"]["seed"]=(seed_value() if isinstance(seed_value,nljson) else seed_value)+worker_index+nw*vector_index',
 )
+INITIALIZER_PATCH = (
+    'super().__init__()\n        original_overrider=',
+    'super().__init__()\n'
+    '        initializer=args["env_config"].get("additionalInitializer")\n'
+    '        if initializer is not None:\n'
+    '            initializer()\n'
+    '        original_overrider=',
+)
 
 def build():
     summary = json.loads((OLD/'summary.json').read_text())
@@ -34,7 +42,7 @@ OUT.mkdir()
 PAYLOAD = OUT/'payload'
 PAYLOAD.mkdir()
 '''
-    cell1 += f'MANIFEST_SHA256 = {digest!r}\nHELPERS = {helpers!r}\nH4_FILES = {h4!r}\nSEED_SOURCE = {SEED_SOURCE!r}\nSEED_PATCH = {SEED_PATCH!r}\n'
+    cell1 += f'MANIFEST_SHA256 = {digest!r}\nHELPERS = {helpers!r}\nH4_FILES = {h4!r}\nSEED_SOURCE = {SEED_SOURCE!r}\nSEED_PATCH = {SEED_PATCH!r}\nINITIALIZER_PATCH = {INITIALIZER_PATCH!r}\n'
     cell1 += '''# Inputの別名・symlinkを辿り、同一実体の循環を防ぐ。
 seen, candidates, weight_candidates = set(), [], []
 for directory, subdirs, names in os.walk('/kaggle/input', followlinks=True):
@@ -72,6 +80,9 @@ seed_path=PAYLOAD/SEED_SOURCE
 seed_source=seed_path.read_text()
 assert seed_source.count(SEED_PATCH[0])==1, 'seed compatibility patch target mismatch'
 seed_path.write_text(seed_source.replace(*SEED_PATCH))
+initialized_source=seed_path.read_text()
+assert initialized_source.count(INITIALIZER_PATCH[0])==1, 'initializer patch target mismatch'
+seed_path.write_text(initialized_source.replace(*INITIALIZER_PATCH))
 SOURCE_HASHES[SEED_SOURCE]=hashlib.sha256(seed_path.read_bytes()).hexdigest()
 weight_sha='0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d'
 weight=next((p for p in sorted(weight_candidates) if hashlib.sha256(p.read_bytes()).hexdigest()==weight_sha),None)
@@ -88,7 +99,7 @@ sys.path.insert(0, str(PAYLOAD/'helpers'))
 from runtime import run, save
 from find_distribution import select_distribution
 REPO = PAYLOAD/'sample'
-state = dict(status='preparing', smoke_revision=2, source_run=source.name, base_manifest_sha256=MANIFEST_SHA256,
+state = dict(status='preparing', smoke_revision=3, source_run=source.name, base_manifest_sha256=MANIFEST_SHA256,
              base_source_sha256=BASE_SOURCE_HASHES, source_sha256=SOURCE_HASHES, wheel_sha256=WHEEL_HASHES,
              training_target_seconds=1800, notebook_budget_seconds=10800, initial_weight_sha256=weight_sha)
 save(OUT/'summary.json', state)
@@ -131,7 +142,7 @@ finally:
     assert len(content.encode()) < 1000000
     (ROOT/'kaggle_nb/notebooks/gpu_h4_smoke.ipynb').write_text(content)
     (ROOT/'kaggle_nb/notebooks/gpu_h4_smoke_cells.md').write_text(md)
-    (HERE/'manifest.json').write_text(json.dumps(dict(smoke_revision=2, seed_patch_source=SEED_SOURCE, seed_patch=SEED_PATCH, base_manifest_sha256=digest, source_run=OLD.name, initial_weight_sha256='0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d',
+    (HERE/'manifest.json').write_text(json.dumps(dict(smoke_revision=3, seed_patch_source=SEED_SOURCE, seed_patch=SEED_PATCH, initializer_patch=INITIALIZER_PATCH, base_manifest_sha256=digest, source_run=OLD.name, initial_weight_sha256='0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d',
         h4_sha256={k:hashlib.sha256(v.encode()).hexdigest() for k,v in h4.items()},
         helper_sha256={k:hashlib.sha256(v.encode()).hexdigest() for k,v in helpers.items()}), indent=2)+'\n')
     print('Generated',len(content.encode()),'bytes')

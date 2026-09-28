@@ -2,6 +2,17 @@
 
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
+**最新回収・修正（2026-09-28、defence-ai6保存版3）**:
+両陣営接続試験は完走、元H4の全1,646行動一致。seed修正を実環境で確認。GPU学習はLearner環境初期化で停止、更新0・重み保存0。
+summary582.004秒、全体ログ約10分。実Notebook/57ソース/初期重み照合、79原本SHAを保存。
+別プロセスでadditionalInitializerを呼んでいないためH4登録が実行されない不具合を修正。C++例外詳細は未保存で他原因の有無は再確認が必要。
+[Notebook](../kaggle_nb/notebooks/gpu_h4_smoke.ipynb) / [貼付4セル](../kaggle_nb/notebooks/gpu_h4_smoke_cells.md)はrevision 3。
+環境生成前に各プロセスで登録し、preflightも同じ経路を使う。登録記録process_initialization/とactor詳細ray_logs/を保存。
+独立Pythonプロセス6条件、実launcher失敗経路、既存seed/Policy/Generator/4セルfixtureの軽量検証成功。修正版Kaggle未実行。
+**次は既存defence-ai6へ再インポートし、同じInput3点・GPU T4・Internet Onで新しいSave & Run All。**
+目安60〜90分・上限3時間、過去の準備Notebook再実行不要。変更前7ed23bf、固定ZIP/報酬/重み維持。
+[回収と修正・未確認事項](../experiments/2026-09-28_h4-gpu-smoke/training_error_result.md)。以下は保存版3回収以前の履歴。
+
 **最新エラー回収・修正（2026-09-28、defence-ai6保存版2）**:
 preflight_Blueは環境生成時にseedのnljson値と整数を加算できず停止。完走0・GPU学習未開始、全体ログ約4分56秒。
 環境構築/torch2.7.0・Ray2.46.0/CUDA backward/pip checkは成功。実Notebook/57ソース/初期重み一致、74原本SHAを保存。

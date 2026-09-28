@@ -1,9 +1,13 @@
 {
-  "smoke_revision": 2,
+  "smoke_revision": 3,
   "seed_patch_source": "sample/handyrl/envs/ASRC/ASRCAISim1.py",
   "seed_patch": [
     "config[\"Manager\"][\"seed\"]=config[\"Manager\"][\"seed\"]+worker_index+nw*vector_index",
     "seed_value=config[\"Manager\"][\"seed\"]\n                config[\"Manager\"][\"seed\"]=(seed_value() if isinstance(seed_value,nljson) else seed_value)+worker_index+nw*vector_index"
+  ],
+  "initializer_patch": [
+    "super().__init__()\n        original_overrider=",
+    "super().__init__()\n        initializer=args[\"env_config\"].get(\"additionalInitializer\")\n        if initializer is not None:\n            initializer()\n        original_overrider="
   ],
   "base_manifest_sha256": "f088874291f1c4d3a9302d2672821445977a5ad5cc3d85573f56a1dbef3caf6b",
   "source_run": "gpu_smoke_20260918T022512Z_4862d4",
@@ -18,11 +22,11 @@
   "helper_sha256": {
     "prepare_training.py": "7ae869ddba89af783aadfdbcbfc9e7b290674acf3630f3d07069c1ff89d900a3",
     "verify_smoke.py": "ad9dc92c6bc2e8cd0463c08aa0d31d41f53c3593c2c0a8c1040a59ee56f17b59",
-    "h4_bridge.py": "8b14ee67f96f1158dddb6328b475a50f8a5fc859cc1f9d4940589d0cfaaa2d47",
+    "h4_bridge.py": "2bedfbe414a6939ff89a2d24fb8d83fd1b573c37613ca12957eb5073672ba8dc",
     "mixed_matchmaker.py": "2ed5e60c3fa4c86393f6f61bdce361c5664693d7b22dc7c8a999630290e5ccdb",
     "strict_start.py": "9169cc6e1759bf8c97cce8be0f4b363ae67c031a599b690c600e51719c30676d",
     "episode_audit.py": "0bfbc39ea5b2441eee5715d3d8500e33c92fc433dad32dfe67be687c3a3b46c0",
-    "launch_training.py": "2ea2d50daf60b9c2d590ebaf3790f5d097ef71137c26c51f769ab189cd2ea080",
-    "preflight.py": "bd073cece2ebd23f29bf5a558eec5961b82b923547d6568110785107a2523172"
+    "launch_training.py": "3bfdefffc42fccb0e7f34569cd7145b5d9549b42c593db2b47553dce04b979f4",
+    "preflight.py": "b34484d5a366ddf3d6492bab7187f1fd4c1a9b2913405fdd5e31af696899e5a0"
   }
 }
