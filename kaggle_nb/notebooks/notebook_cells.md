@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-28保存版4回収完了**: H4混合GPU疎通revision 3は正常終了、2 epoch・2,018更新・学習14戦＋接続2戦、致命的エラー0、33分3秒。
+各プロセスのH4登録、全生成試合の学習除外、初期重み一致、最終重みのCPUロードを確認。
+**この疎通Notebookと過去の準備Notebookは再実行不要。次は同GPU時間のH4混合/既存相手比較とCPU独立評価を準備する。新Notebookは未作成。**
+固定Learner-50/提出ZIP維持。今回の新重みの強さ・提出制限は未評価。[回収記録](../../experiments/2026-09-28_h4-gpu-smoke/complete_result.md)。
+以下は保存版4回収以前の履歴。
+
 **2026-09-28保存版3回収後**: [GPU疎通Notebook](gpu_h4_smoke.ipynb) / [貼付4セル](gpu_h4_smoke_cells.md)をrevision 3へ更新。
 両陣営接続完走/H4全1,646行動一致、学習側は環境初期化で停止し更新0。各プロセスのH4登録呼出を修正、actorログ保存を追加。
 軽量検証通過、Kaggle再実行待ち。既存defence-ai6へ再インポート、同じ3Input・GPU T4・Internet Onで新しいSave & Run All。

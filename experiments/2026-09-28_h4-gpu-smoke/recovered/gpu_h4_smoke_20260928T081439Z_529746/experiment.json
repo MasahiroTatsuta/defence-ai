@@ -1,0 +1,16 @@
+{
+  "experiment": "h4_warm_start_smoke",
+  "initial_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "checkpoint_before_changes": "62180c4",
+  "training_epochs": 2,
+  "training_limit_seconds": 1800,
+  "initial_schedule": [
+    "Learner-Blue/H4",
+    "Learner-Red/H4",
+    "Learner-Blue/Initial",
+    "Learner-Red/Initial",
+    "Learner-Blue/Self",
+    "Learner-Red/Self"
+  ],
+  "note": "重みだけを初期化に使用。optimizer/replayの完全再開ではない。疎通であり性能比較ではない。"
+}

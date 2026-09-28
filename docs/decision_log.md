@@ -2562,3 +2562,27 @@ process_initializationへ登録記録、終了時ray_logsへactor stdout/stderr�
 実torch/Ray/ASRCはローカル未起動。登録漏れの修正は確認したが、実GPU更新までの完走・他原因の有無はKaggle再検証が必要。
 既存defence-ai6へrevision 3を再インポート、同じ3Input・GPU T4・Internet Onで新規Save & Run All。
 目安60〜90分・上限3時間、過去の準備Notebook再実行不要。詳細はexperiments/2026-09-28_h4-gpu-smoke/training_error_result.md。
+
+## 2026-09-28: defence-ai6保存版4でH4混合GPU疎通成功、同時間対照学習の準備へ
+
+revision 3実行前を36dae11へ保存。fetch_kernel.pyで保存版4を回収し、recover_complete.pyで独立照合。
+2 epoch・2,018更新・全12 loss有限、学習14戦（H4 6/Initial 3/自己対戦5）＋接続2戦、致命的エラー0。
+全体1,982.623秒。3プロセスのH4登録、14試合9,049 stepの学習対象除外、元H4との全1,646行動一致を確認。
+接続試験の結果/初期カード/seed/行動数は保存版3と一致。登録処理の修正が実学習まで通過した。
+
+Kaggleで開始Learner-0と固定Learner-50の全テンソル一致、最終重みの有限値/CPUロード/変化を確認。
+ローカルでは315格納ブロックの初期一致・273ブロックの更新・latestと最終の格納bytes一致を追加照合。
+最終Learner-2 SHAは22e207b053ac7f38b0a89834ad987cd287ecdaf4f9cd03383aa69c9417603630。
+Learner-50から追加2 epochの新規実行であり、以前の短時間Learner-2とは別物。
+実Notebook4セル/57ソース/設定/初期重みを照合、TensorBoard/CSV/auditを独立集計。原本133件のSHAと保存先を記録。
+7重みはcheckpoints以下へ保存、Git対象外。原本summaryはpassed_pending_recoveryを維持し別回収記録をrecovered_passedにした。
+実torch/Ray/ASRC/TensorFlowはローカル未起動。署名URLキャッシュは/tmpのみ。
+
+evaluation stats=Nan(0)は評価試合0件の表示で、loss/重みのNaNではない。1層LSTMのdropout警告は継続、モデル変更は行わない。
+学習中の探索・重み変更・疎通用カードなので勝敗を最終重みの強さに換算せず、CPU独立評価とも合算しない。
+固定Learner-50と提出ZIPを維持。新重みの性能・CPU3秒/7.5 GiB/オフライン・初回時間安定性は未確認。
+
+今回の疎通と準備環境は再実行不要。次は両条件を元のLearner-50から始める同GPU時間のH4混合/既存相手比較を準備。
+疎通の先頭6カードと性能比較条件を分け、陣営/乱数/時間/保存重み選定を固定、報酬/モデル/観測/行動を揃える。
+同時間でも試合数が異なるので相手別生成数・更新数を記録。学習後は未使用seed・赤青でH4/BenchMarkへCPU独立評価。
+比較Notebookは未作成、長時間学習未開始。詳細はexperiments/2026-09-28_h4-gpu-smoke/complete_result.md。
