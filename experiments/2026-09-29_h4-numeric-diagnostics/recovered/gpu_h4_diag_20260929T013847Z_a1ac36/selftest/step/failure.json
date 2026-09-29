@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 132,
+  "stage": "parameters_after",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "parameters_after: [{'path': '/linear.weight', 'shape': [3, 3], 'dtype': 'torch.float32', 'nan': 9, 'positive_inf': 0, 'negative_inf': 0}]",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/gpu_h4_diag_20260929T013847Z_a1ac36/payload/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/kaggle/working/gpu_h4_diag_20260929T013847Z_a1ac36/payload/sample/handyrl/train.py\", line 325, in train\n    self.diagnostic.after_step()\n  File \"/kaggle/working/gpu_h4_diag_20260929T013847Z_a1ac36/payload/helpers/numeric_diagnostics.py\", line 131, in after_step\n    self.check('parameters_after',self.trainer.model.state_dict());self.check('optimizer_after',self.trainer.optimizer.state_dict())\n  File \"/kaggle/working/gpu_h4_diag_20260929T013847Z_a1ac36/payload/helpers/numeric_diagnostics.py\", line 105, in check\n    raise NumericFailure(stage+': '+str(bad[:3]))\nnumeric_diagnostics.NumericFailure: parameters_after: [{'path': '/linear.weight', 'shape': [3, 3], 'dtype': 'torch.float32', 'nan': 9, 'positive_inf': 0, 'negative_inf': 0}]\n",
+  "snapshot_saved": true
+}

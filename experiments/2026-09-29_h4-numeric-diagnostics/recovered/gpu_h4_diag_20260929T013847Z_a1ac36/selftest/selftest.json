@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "device": "cuda",
+  "cases": [
+    {
+      "mode": "healthy",
+      "expected_stage": null,
+      "status": "passed"
+    },
+    {
+      "mode": "batch",
+      "expected_stage": "batch",
+      "status": "passed"
+    },
+    {
+      "mode": "forward",
+      "expected_stage": "forward/raw/policy",
+      "status": "passed"
+    },
+    {
+      "mode": "legal",
+      "expected_stage": "distribution/no_finite_choice",
+      "status": "passed"
+    },
+    {
+      "mode": "loss",
+      "expected_stage": "loss",
+      "status": "passed"
+    },
+    {
+      "mode": "gradient",
+      "expected_stage": "gradients_before_clip",
+      "status": "passed"
+    },
+    {
+      "mode": "norm",
+      "expected_stage": "gradient_norm",
+      "status": "passed"
+    },
+    {
+      "mode": "step",
+      "expected_stage": "parameters_after",
+      "status": "passed"
+    },
+    {
+      "mode": "optimizer",
+      "expected_stage": "optimizer_after",
+      "status": "passed"
+    },
+    {
+      "mode": "exception",
+      "expected_stage": "batch_wait",
+      "status": "passed"
+    }
+  ],
+  "healthy_update_equal": true
+}

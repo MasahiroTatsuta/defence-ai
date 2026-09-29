@@ -1,0 +1,605 @@
+{
+  "status": "passed",
+  "learner_color": "Red",
+  "stage": "complete",
+  "seed": 26092802,
+  "simulator_seed": 26092803,
+  "steps": 250,
+  "policy_calls": {
+    "Learner": 866,
+    "H4": 877
+  },
+  "all_h4_actions_equal": true,
+  "initial_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "match_info": {
+    "teams": {
+      "Blue": {
+        "Policy": "H4",
+        "Weight": -1,
+        "Suffix": "",
+        "MultiPort": false,
+        "InitialState": [
+          {
+            "pos": [
+              -1597.0273931498377,
+              97483.51530836915,
+              -8338.968942639534
+            ],
+            "vel": 277.44464697167405,
+            "heading": 310.6224748151351
+          },
+          {
+            "pos": [
+              18130.15313376479,
+              96923.62369873273,
+              -6084.800468984755
+            ],
+            "vel": 264.76946755087647,
+            "heading": 247.50744418950444
+          },
+          {
+            "pos": [
+              -11496.124814029654,
+              102658.92088760932,
+              -9097.450459137424
+            ],
+            "vel": 273.0701498087827,
+            "heading": 268.53497455985877
+          },
+          {
+            "pos": [
+              -13979.247978359037,
+              103834.08030983276,
+              -6661.449728485622
+            ],
+            "vel": 267.092188842646,
+            "heading": 311.96289499374467
+          },
+          {
+            "pos": [
+              -83617.788384655,
+              125000.0,
+              -10000.0
+            ],
+            "vel": 250.0,
+            "heading": 180.0
+          }
+        ]
+      },
+      "Red": {
+        "Policy": "Learner",
+        "Weight": -1,
+        "Suffix": "",
+        "MultiPort": false,
+        "InitialState": [
+          {
+            "pos": [
+              1597.0273931498377,
+              -97483.51530836915,
+              -8338.968942639534
+            ],
+            "vel": 277.44464697167405,
+            "heading": 130.6224748151351
+          },
+          {
+            "pos": [
+              -18130.15313376479,
+              -96923.62369873273,
+              -6084.800468984755
+            ],
+            "vel": 264.76946755087647,
+            "heading": 67.50744418950444
+          },
+          {
+            "pos": [
+              11496.124814029654,
+              -102658.92088760932,
+              -9097.450459137424
+            ],
+            "vel": 273.0701498087827,
+            "heading": 88.53497455985877
+          },
+          {
+            "pos": [
+              13979.247978359037,
+              -103834.08030983276,
+              -6661.449728485622
+            ],
+            "vel": 267.092188842646,
+            "heading": 131.96289499374467
+          },
+          {
+            "pos": [
+              78113.7058352216,
+              -115000.0,
+              -10000.0
+            ],
+            "vel": 250.0,
+            "heading": 180.0
+          }
+        ]
+      }
+    },
+    "common": {
+      "Factory": {
+        "Controller": {
+          "BlueFighter1HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 3
+            }
+          },
+          "RedFighter2HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 3
+            }
+          },
+          "BlueFighter2HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 1
+            }
+          },
+          "RedFighter1HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 1
+            }
+          },
+          "BlueFighter3HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 3
+            }
+          },
+          "RedFighter3HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 3
+            }
+          },
+          "BlueFighter4HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 4
+            }
+          },
+          "RedFighter4HumanIntervention": {
+            "model": "r8_contest_models.R8ContestHumanIntervention",
+            "config": {
+              "delay": 4
+            }
+          }
+        },
+        "PhysicalAsset": {
+          "BlueFighter1": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "BlueFighter1HumanIntervention"
+              },
+              "sensor": {
+                "radar": "BlueFighter1AircraftRadar",
+                "irst": "BlueFighter1IRST"
+              },
+              "weapon": {
+                "missile": "BlueFighter1Missile",
+                "numMsls": 5
+              },
+              "stealth": {
+                "rcsScale": 0.4055402215769083,
+                "irRadiationIntensityScale": 0.7777452805961144
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 1.0,
+                  "vMax": 1.0527427930403803
+                }
+              }
+            }
+          },
+          "BlueFighter1AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 59808.503084741315,
+              "thetaFOR": 76.90425267509667
+            }
+          },
+          "BlueFighter1IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 136437.34355447153,
+              "thetaFOR": 99.60522747645523
+            }
+          },
+          "BlueFighter1Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 27309.879554079263
+            }
+          },
+          "RedFighter2": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "RedFighter2HumanIntervention"
+              },
+              "sensor": {
+                "radar": "RedFighter2AircraftRadar",
+                "irst": "RedFighter2IRST"
+              },
+              "weapon": {
+                "missile": "RedFighter2Missile",
+                "numMsls": 5
+              },
+              "stealth": {
+                "rcsScale": 0.4055402215769083,
+                "irRadiationIntensityScale": 0.7777452805961144
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 1.0,
+                  "vMax": 1.0527427930403803
+                }
+              }
+            }
+          },
+          "RedFighter2AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 59808.503084741315,
+              "thetaFOR": 76.90425267509667
+            }
+          },
+          "RedFighter2IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 136437.34355447153,
+              "thetaFOR": 99.60522747645523
+            }
+          },
+          "RedFighter2Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 27309.879554079263
+            }
+          },
+          "BlueFighter2": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "BlueFighter2HumanIntervention"
+              },
+              "sensor": {
+                "radar": "BlueFighter2AircraftRadar",
+                "irst": "BlueFighter2IRST"
+              },
+              "weapon": {
+                "missile": "BlueFighter2Missile",
+                "numMsls": 5
+              },
+              "stealth": {
+                "rcsScale": 0.9499989949279828,
+                "irRadiationIntensityScale": 0.8688905398145963
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8467665988000856,
+                  "vMax": 0.8467665988000856
+                }
+              }
+            }
+          },
+          "BlueFighter2AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 69449.01260119029,
+              "thetaFOR": 88.56977665716512
+            }
+          },
+          "BlueFighter2IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 119413.61180146175,
+              "thetaFOR": 72.91845947349269
+            }
+          },
+          "BlueFighter2Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 27503.289375913195
+            }
+          },
+          "RedFighter1": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "RedFighter1HumanIntervention"
+              },
+              "sensor": {
+                "radar": "RedFighter1AircraftRadar",
+                "irst": "RedFighter1IRST"
+              },
+              "weapon": {
+                "missile": "RedFighter1Missile",
+                "numMsls": 5
+              },
+              "stealth": {
+                "rcsScale": 0.9499989949279828,
+                "irRadiationIntensityScale": 0.8688905398145963
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8467665988000856,
+                  "vMax": 0.8467665988000856
+                }
+              }
+            }
+          },
+          "RedFighter1AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 69449.01260119029,
+              "thetaFOR": 88.56977665716512
+            }
+          },
+          "RedFighter1IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 119413.61180146175,
+              "thetaFOR": 72.91845947349269
+            }
+          },
+          "RedFighter1Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 27503.289375913195
+            }
+          },
+          "BlueFighter3": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "BlueFighter3HumanIntervention"
+              },
+              "sensor": {
+                "radar": "BlueFighter3AircraftRadar",
+                "irst": "BlueFighter3IRST"
+              },
+              "weapon": {
+                "missile": "BlueFighter3Missile",
+                "numMsls": 4
+              },
+              "stealth": {
+                "rcsScale": 0.5263981224261655,
+                "irRadiationIntensityScale": 0.9572985386239837
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 1.0,
+                  "vMax": 1.0945199835112462
+                }
+              }
+            }
+          },
+          "BlueFighter3AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 55090.720745794766,
+              "thetaFOR": 119.10350789703276
+            }
+          },
+          "BlueFighter3IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 108818.5995779487,
+              "thetaFOR": 85.8986614712098
+            }
+          },
+          "BlueFighter3Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 29977.836703110337
+            }
+          },
+          "RedFighter3": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "RedFighter3HumanIntervention"
+              },
+              "sensor": {
+                "radar": "RedFighter3AircraftRadar",
+                "irst": "RedFighter3IRST"
+              },
+              "weapon": {
+                "missile": "RedFighter3Missile",
+                "numMsls": 4
+              },
+              "stealth": {
+                "rcsScale": 0.5263981224261655,
+                "irRadiationIntensityScale": 0.9572985386239837
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 1.0,
+                  "vMax": 1.0945199835112462
+                }
+              }
+            }
+          },
+          "RedFighter3AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 55090.720745794766,
+              "thetaFOR": 119.10350789703276
+            }
+          },
+          "RedFighter3IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 108818.5995779487,
+              "thetaFOR": 85.8986614712098
+            }
+          },
+          "RedFighter3Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 29977.836703110337
+            }
+          },
+          "BlueFighter4": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "BlueFighter4HumanIntervention"
+              },
+              "sensor": {
+                "radar": "BlueFighter4AircraftRadar",
+                "irst": "BlueFighter4IRST"
+              },
+              "weapon": {
+                "missile": "BlueFighter4Missile",
+                "numMsls": 4
+              },
+              "stealth": {
+                "rcsScale": 0.728528340050455,
+                "irRadiationIntensityScale": 0.9613212536151404
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8056260233774462,
+                  "vMax": 0.8056260233774462
+                }
+              }
+            }
+          },
+          "BlueFighter4AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 49802.661899233965,
+              "thetaFOR": 68.40139385848295
+            }
+          },
+          "BlueFighter4IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 114296.06350546858,
+              "thetaFOR": 89.48137500665841
+            }
+          },
+          "BlueFighter4Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 29688.583901904567
+            }
+          },
+          "RedFighter4": {
+            "model": "r8_contest_models.R8ContestOpenFighter",
+            "config": {
+              "pilot": {
+                "model": "RedFighter4HumanIntervention"
+              },
+              "sensor": {
+                "radar": "RedFighter4AircraftRadar",
+                "irst": "RedFighter4IRST"
+              },
+              "weapon": {
+                "missile": "RedFighter4Missile",
+                "numMsls": 4
+              },
+              "stealth": {
+                "rcsScale": 0.728528340050455,
+                "irRadiationIntensityScale": 0.9613212536151404
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8056260233774462,
+                  "vMax": 0.8056260233774462
+                }
+              }
+            }
+          },
+          "RedFighter4AircraftRadar": {
+            "model": "r8_contest_models.R8ContestOpenAircraftRadar",
+            "config": {
+              "Lref": 49802.661899233965,
+              "thetaFOR": 68.40139385848295
+            }
+          },
+          "RedFighter4IRST": {
+            "model": "r8_contest_models.R8ContestOpenIRST",
+            "config": {
+              "Lref": 114296.06350546858,
+              "thetaFOR": 89.48137500665841
+            }
+          },
+          "RedFighter4Missile": {
+            "model": "r8_contest_models.R8ContestOpenMissile",
+            "config": {
+              "thrust": 29688.583901904567
+            }
+          },
+          "BlueEscorted1": {
+            "model": "r8_contest_models.R8ContestOpenEscorted",
+            "config": {
+              "stealth": {
+                "rcsScale": 112.51918547123627,
+                "irRadiationIntensityScale": 13.96479921480381
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8823709200611479,
+                  "vMax": 0.9852362424499469
+                }
+              }
+            }
+          },
+          "RedEscorted1": {
+            "model": "r8_contest_models.R8ContestOpenEscorted",
+            "config": {
+              "stealth": {
+                "rcsScale": 112.51918547123627,
+                "irRadiationIntensityScale": 13.96479921480381
+              },
+              "dynamics": {
+                "scale": {
+                  "vMin": 0.8823709200611479,
+                  "vMax": 0.9852362424499469
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparison": {
+      "index": 1,
+      "seed": 26092811,
+      "mode": "h4_half"
+    }
+  },
+  "outcome": {
+    "0": -1,
+    "1": -1,
+    "2": -1,
+    "3": -1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "score": {
+    "0": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 1.0
+  },
+  "note": "学習環境への接続確認。提出の3秒検査・性能評価ではない。",
+  "elapsed_seconds": 70.81025869500002
+}

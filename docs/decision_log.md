@@ -2664,3 +2664,26 @@ APIでDataset保存版1・defence-ai6保存版4を再確認。既存defence-ai7�
 目安3〜5時間、全体上限5時間30分。Aと準備Notebookの再実行不要。failedでもOutputを回収する。
 非再現はcompleted_without_reproduction、時間内目標未達はdiagnostic_budget_exhaustedと記録し、完治や性能改善にしない。
 固定Learner-50/ZIP維持。次は診断の回収・失敗bundle解析。詳細はexperiments/2026-09-29_h4-numeric-diagnostics/result.md。
+
+
+## 2026-09-29: defence-ai7保存版2を回収、NaN非再現・診断更新目標未達
+
+実行前を47bb852へ保存。fetch_kernel.pyで保存版2を回収しrecover_diagnostic.pyで独立照合。
+CUDA故障注入10条件（正常更新一致＋意図的異常9件）が通過。9件のselftest failure/bundleを本学習の失敗に数えない。
+本学習はNaN非再現・致命的エラー0、174試合（H4 88/自己対戦50/Initial36）、赤青87ずつ。
+174監査・80,263 stepがCSVと一致、学習対象除外と3プロセス登録を確認。接続2戦の元H4全2,281行動一致。
+42 epoch・保存重み19,159更新、252 loss有限。内部経過14,558.5秒で正常時間終了、全体15,290.054秒。
+診断目標20,000更新へ841不足し、原本diagnostic_budget_exhaustedを維持。終了待ちのprogressは19,443更新だが、その重みは未保存。
+最終Learner-42 SHA 22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33、Kaggle CPUロード/有限値/更新確認成功。
+
+実Notebook/70ソース/学習パッチ/設定/初期値/配布wheelハッシュ、TensorBoard/CSV/auditを独立照合。
+416原本のSHA台帳、49重み＋故障注入9bundleを保存。actorログ24件、保存エラー0。
+初期315格納ブロック一致、最終273ブロック変化、全保存Learner重みの格納値有限をローカルで補助確認。
+実torch/Ray/ASRC/TensorFlowはローカル未起動。API lastRunTimeが古いため実行版/ID/内容/hashで確認。
+
+診断負荷と非同期処理順の変化があり、前回の最後の記録16,714更新を超えたことだけで同じ失敗条件を通過したとは言えない。
+実失敗batchは得られずNaNの根本原因は未確定。今後の学習でも診断/異常停止を維持。
+841更新を埋める目的だけのGPU再実行は今は準備しない。次は基準Learner-50・A Learner-26・今回B Learner-42のCPU評価を準備。
+A約3時間/B診断付き約4時間なので、固定候補の性能比較とし、混合学習手法の同時間効果を確定しない。
+CPUスモーク/性能/提出制限は未確認、Notebook未作成。固定Learner-50と提出ZIPを維持。
+詳細はexperiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md、次の設計は同next_plan.md。

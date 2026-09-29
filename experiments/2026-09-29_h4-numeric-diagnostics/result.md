@@ -1,5 +1,7 @@
 # 数値診断と異常停止処理の準備結果（2026-09-29）
 
+**保存版2回収追記**: NaN非再現・正常時間終了、19,159更新で診断目標未達。[回収結果と次の方針](diagnostic_result.md)。以下は実行前の準備記録。
+
 H4混合BのNaNを調べる[診断Notebook](../../kaggle_nb/notebooks/gpu_h4_diagnostics.ipynb)と
 [貼付4セル](../../kaggle_nb/notebooks/gpu_h4_diagnostics_cells.md)を作成した。
 **ローカルの軽量検証は成功。実CUDAの故障注入テストと長時間診断はKaggle未実行。NaN自体の原因修正はまだ。**

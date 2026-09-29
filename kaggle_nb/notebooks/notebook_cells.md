@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-29保存版2回収完了**: defence-ai7数値診断はNaN非再現、19,159更新・174試合、正常時間終了。
+2万更新目標は未達（diagnostic_budget_exhausted）、根本原因解消とは扱わない。CUDA故障注入10条件通過、全原本と重みを保存済み。
+**今回のGPU診断/準備Notebookの再実行は不要。次は保存した固定重みのCPU評価を準備する。CPU Notebookは未作成。**
+基準Learner-50、前回A Learner-26、今回B Learner-42が候補。学習時間差があるため固定重みの比較として扱う。
+[回収・次の方針](../../experiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md)。以下は回収前の履歴。
+
 **次回実行（2026-09-29準備済み）**: [数値診断Notebook](gpu_h4_diagnostics.ipynb) / [貼付4セル](gpu_h4_diagnostics_cells.md)。
 既存defence-ai7へインポート、GPU T4・Internet On、Inputはsimulator Datasetとdefence-ai6保存版4 Outputの2点。
 GPU残枠を確認し、新しいSave & Run All。Aと古い準備Notebookの再実行不要。

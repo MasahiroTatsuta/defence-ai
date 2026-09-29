@@ -1,5 +1,16 @@
 # 引き継ぎ資料（最新更新: 2026-09-29）
 
+**最新回収（2026-09-29、defence-ai7保存版2）**:
+数値診断は本学習NaN非再現・正常時間終了、ただし20,000更新未達（原本diagnostic_budget_exhausted）。全体4時間14分50秒。
+最後の保存Learner-42は19,159更新・174試合（H4 88/自己対戦50/Initial36）、252 loss有限、CPUロード成功。
+終了待ち中の進捗は19,443更新だが、その重みは未保存。今回の42 epochは元Learner-50からの追加学習カウンタ。
+実CUDA故障注入10条件通過。意図的な9異常bundleと、本学習の異常0を区別する。実失敗batchは得られず根本原因は未確定。
+70ソース/設定/初期値/全174監査を照合、actorログ24件回収。416原本のSHA台帳と49重み＋9注入bundleを保存。
+**次は固定Learner-50・前回A Learner-26・今回B Learner-42のCPU評価を準備。Notebookは未作成。今のGPU診断の再実行は不要。**
+A約3時間/B診断付き約4時間なので固定重みの比較とし、H4混合手法の同時間優位とは扱わない。
+NaN未解消、今後の学習でも診断/即停止処理を維持。固定Learner-50/提出ZIP維持。回収前47bb852。
+[回収・重み・限界](../experiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md) / [次の評価方針](../experiments/2026-09-29_h4-numeric-diagnostics/next_plan.md)。以下は保存版2回収前の履歴。
+
 **次回実行（2026-09-29準備済み、Kaggle未実行）**:
 [H4混合Bの数値診断Notebook](../kaggle_nb/notebooks/gpu_h4_diagnostics.ipynb) /
 [貼付4セル](../kaggle_nb/notebooks/gpu_h4_diagnostics_cells.md)を既存defence-ai7へインポートし、新しいSave & Run All。

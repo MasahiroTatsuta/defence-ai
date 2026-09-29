@@ -1,5 +1,11 @@
 # CPUでの確認状況（2026-09-29）
 
+**2026-09-29保存版2回収**: H4混合の数値診断はNaN非再現、19,159更新・174試合で正常時間終了、2万更新目標は未達。
+最終Learner-42のKaggle CPUロード/有限値検査は成功。対戦性能・CPU3秒/7.5 GiB/オフラインは未評価。
+次は基準Learner-50・前回A Learner-26・今回B Learner-42のCPU疎通と独立対戦を準備。Notebook未作成。
+学習時間差があり、H4混合の同時間効果比較ではない。NaNの根本原因は未確定、固定ZIP維持。
+[回収結果](../experiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md)。以下は回収前の履歴。
+
 **2026-09-29診断を準備**: [BだけのGPU数値診断](../kaggle_nb/notebooks/gpu_h4_diagnostics.ipynb)を作成。
 NaNの最初の発生箇所を保存し、スレッド異常で親も停止する。軽量検証成功、実CUDA/Kaggle未実行。
 これは学習の不具合診断で、CPU性能比較・提出制限の実績は増えていない。固定Learner-50/ZIP維持。
