@@ -1,5 +1,12 @@
 # CPUでの確認状況（2026-09-29）
 
+**2026-09-29 CPU固定重み比較を準備**: [Notebook](../kaggle_nb/notebooks/cpu_weight_comparison.ipynb)。
+L50/A26/B42の疎通12戦とH4/BenchMark×赤青の本評価120戦、CPU・オフライン・3秒/7.5 GiBを維持。
+新規defence-ai8推奨。3重み入力ZIPのPrivate Datasetとdefence-ai4保存版2 Outputを追加。目安5〜7時間・上限8時間。
+軽量fixture検証成功、**Kaggle未実行、新重みのCPU対戦実績はまだ増えていない**。
+候補選定後も独立追試が必要。固定Learner-50/提出ZIP維持。
+[実装・検証・未確認事項](../experiments/2026-09-29_cpu-weight-comparison/result.md)。以下は準備前の履歴。
+
 **2026-09-29保存版2回収**: H4混合の数値診断はNaN非再現、19,159更新・174試合で正常時間終了、2万更新目標は未達。
 最終Learner-42のKaggle CPUロード/有限値検査は成功。対戦性能・CPU3秒/7.5 GiB/オフラインは未評価。
 次は基準Learner-50・前回A Learner-26・今回B Learner-42のCPU疎通と独立対戦を準備。Notebook未作成。

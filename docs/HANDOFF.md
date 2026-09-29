@@ -1,5 +1,15 @@
 # 引き継ぎ資料（最新更新: 2026-09-29）
 
+**次回実行（2026-09-29、CPU比較を準備済み・Kaggle未実行）**:
+[CPU固定重み比較Notebook](../kaggle_nb/notebooks/cpu_weight_comparison.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_weight_comparison_cells.md)。
+固定Learner-50・A Learner-26・B Learner-42を疎通12戦→本評価120戦、H4/BenchMark・赤青・同一新規seedで比較する。
+重み入力ZIPは `checkpoints/2026-09-29_cpu-weight-comparison/cpu_weight_candidates_20260929.zip`（約12 MB）。
+ZIPを新しいPrivate Datasetへアップロードし、**新規defence-ai8推奨、CPU・Internet Off**。
+InputはそのDatasetと**defence-ai4保存版2 Outputの2点**。目安5〜7時間・全体8時間、新しいSave & Run All。
+軽量検証成功。実対戦と新重みの3秒/7.5 GiB制限は未確認。2 SE以上の改善でも独立追試前に採用しない。
+A/Bの学習時間差があるため固定候補の比較であり、混合手法の同時間効果ではない。固定Learner-50/提出ZIP維持。
+変更前f4e87ab。[手順](../experiments/2026-09-29_cpu-weight-comparison/plan.md) / [実装・検証・限界](../experiments/2026-09-29_cpu-weight-comparison/result.md)。以下は準備前の履歴。
+
 **最新回収（2026-09-29、defence-ai7保存版2）**:
 数値診断は本学習NaN非再現・正常時間終了、ただし20,000更新未達（原本diagnostic_budget_exhausted）。全体4時間14分50秒。
 最後の保存Learner-42は19,159更新・174試合（H4 88/自己対戦50/Initial36）、252 loss有限、CPUロード成功。

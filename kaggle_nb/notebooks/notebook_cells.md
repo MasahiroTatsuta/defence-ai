@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-29 CPU比較準備済み）**: [Notebook](cpu_weight_comparison.ipynb) / [貼付4セル](cpu_weight_comparison_cells.md)。
+重み入力 `checkpoints/2026-09-29_cpu-weight-comparison/cpu_weight_candidates_20260929.zip` をPrivate Datasetへアップロード。
+新規Notebook（推奨defence-ai8）、CPU・Internet Off、InputはそのDatasetと**defence-ai4保存版2 Outputの2点**。
+固定L50/A26/B42を疎通12戦→本評価120戦、H4/BenchMark×赤青・同じ新規seedで比較。目安5〜7時間・上限8時間。
+新しいSave & Run All、成功/失敗ともに回収する。出力cpu_weights_<実行ID>、正常終了weights_complete_pending_recovery。
+軽量検証成功、実対戦未実行。3秒/7.5 GiBを維持し、自動採用しない。固定ZIP維持。
+[具体的手順・限界](../../experiments/2026-09-29_cpu-weight-comparison/plan.md)。以下は準備前の履歴。
+
 **2026-09-29保存版2回収完了**: defence-ai7数値診断はNaN非再現、19,159更新・174試合、正常時間終了。
 2万更新目標は未達（diagnostic_budget_exhausted）、根本原因解消とは扱わない。CUDA故障注入10条件通過、全原本と重みを保存済み。
 **今回のGPU診断/準備Notebookの再実行は不要。次は保存した固定重みのCPU評価を準備する。CPU Notebookは未作成。**

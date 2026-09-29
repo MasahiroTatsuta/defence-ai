@@ -2687,3 +2687,22 @@ CUDA故障注入10条件（正常更新一致＋意図的異常9件）が通過�
 A約3時間/B診断付き約4時間なので、固定候補の性能比較とし、混合学習手法の同時間効果を確定しない。
 CPUスモーク/性能/提出制限は未確認、Notebook未作成。固定Learner-50と提出ZIPを維持。
 詳細はexperiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md、次の設計は同next_plan.md。
+
+
+## 2026-09-29: 固定L50/A26/B42のCPU比較Notebookを準備
+
+変更前をf4e87abへ保存。成功したA26とB42を固定候補として、現行Learner-50とのCPU比較を実装。
+A/Bは同Notebookの別保存版に分かれるため、回収済み原本からSHA/来歴付き3重み入力ZIP（約12 MB）を作成。
+Private Datasetへ追加し、defence-ai4保存版2 Outputのオフライン環境と併用する。APIで同保存版2を当日再確認。
+推奨名defence-ai8、CPU・Internet Off、新しいSave & Run All。Kaggle実行/アップロードは未実施。
+
+疎通12戦を全通過後、新規seed10個×赤青×H4/BenchMark×3候補の120戦、全体上限8時間。
+過去の計測variant Aを全候補に使用、同じ作業Agentのmodel.pth/checkpoint.jsonだけを交換する。
+全ソース/設定/重みSHA、初期乱数/配置/設定44組を検査。3秒/7.5 GiB、初回ロードを含む計測、タイムアウト即停止を維持。
+H4のA−現行/B−現行を主比較とし、赤青平均のseed単位10個で対応差とSEを計算。BenchMark/陣営別悪化を確認。
+疎通を性能から除外し、欠損/重複/NaN/エラーを採用根拠にしない。改善2 SE以上でも回収照合と独立追試が必要。
+A約3時間/B診断付き約4時間のためH4混合手法の同時間効果の断定はしない。
+
+ZIP/展開Input照合、原本ログ、4セル132戦fixture、8失敗停止経路、対応SE/不正結果ゲート、生成物一致の軽量検証成功。
+実torch/Ray/ASRC/TensorFlowはローカル未起動、新しい重みのCPU実対戦/提出制限はKaggle未確認。
+GPUのNaN原因は未確定。固定Learner-50/提出ZIP維持。詳細はexperiments/2026-09-29_cpu-weight-comparison/result.md。
