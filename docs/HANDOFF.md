@@ -1,5 +1,16 @@
 # 引き継ぎ資料（最新更新: 2026-09-28）
 
+**次回実行（2026-09-28準備済み、Kaggle未実行）**:
+[3時間×2条件のGPU比較Notebook](../kaggle_nb/notebooks/gpu_h4_comparison.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/gpu_h4_comparison_cells.md)。新規Notebook（推奨名defence-ai7）、GPU T4・Internet On。
+Inputはsimulator Datasetと**defence-ai6保存版4 Outputの2点だけ**。GPU残枠は画面確認、新しいSave & Run All。
+両方とも元のLearner-50から、A既存相手構成→B半数H4の順に各3時間。モデル/報酬/更新設定は同じ、陣営は赤青交替。
+同じカード番号の配置・機体性能を揃え、時間・全試合・重みを検査。正常終了時の最後の番号付き重みを採る。
+目安6時間半〜7時間半、上限8時間。途中停止を成功にせず、A完了後の時間不足ではBを短縮しない。
+配布wheelの160カード・設定差・4セルfixture・実起動関数の初期化/失敗ログ保存の軽量検証成功。実GPU未検証。
+変更前を0919164へ保存。固定Learner-50/提出ZIP維持。回収後にCPU独立比較Notebookを準備する（未作成）。
+[実装・検証・未確認事項](../experiments/2026-09-28_h4-gpu-comparison/result.md)。以下は比較準備前の履歴。
+
 このファイルが**最初に読む1枚**。詳細は各所へのリンクをたどること。
 
 **最新回収完了（2026-09-28、defence-ai6保存版4）**:

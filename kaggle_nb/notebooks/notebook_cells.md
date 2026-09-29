@@ -1,5 +1,15 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-28準備済み、Kaggle未実行）**:
+[GPU比較Notebook](gpu_h4_comparison.ipynb) / [貼付4セル](gpu_h4_comparison_cells.md)を**新規Notebook（推奨名defence-ai7）**へインポート。
+GPU T4・Internet On、Inputは `masahirotatsuta/asrc-simulator-dist` と **defence-ai6保存版4 Outputの2点だけ**。
+GPU残枠を画面確認して、新しいSave & Run All。過去の準備/疎通Notebookの再実行は不要。
+両条件を元のLearner-50から開始し、既存相手構成と半数H4の追加学習を各3時間、逐次実行する。
+目安6時間半〜7時間半・全体上限8時間。出力gpu_h4_compare_<実行ID>、成功passed_pending_recovery。
+ローカル軽量検証通過、実GPU未検証。終了後に「回収してください」、別名ならNotebook名も添える。
+強さは回収後のCPU独立評価で確認する。固定Learner-50/ZIP維持。
+[実装・検証・未確認事項](../../experiments/2026-09-28_h4-gpu-comparison/result.md)。以下は比較準備前の履歴。
+
 **2026-09-28保存版4回収完了**: H4混合GPU疎通revision 3は正常終了、2 epoch・2,018更新・学習14戦＋接続2戦、致命的エラー0、33分3秒。
 各プロセスのH4登録、全生成試合の学習除外、初期重み一致、最終重みのCPUロードを確認。
 **この疎通Notebookと過去の準備Notebookは再実行不要。次は同GPU時間のH4混合/既存相手比較とCPU独立評価を準備する。新Notebookは未作成。**

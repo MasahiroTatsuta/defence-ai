@@ -1,5 +1,11 @@
 # CPUでの確認状況（2026-09-28）
 
+**2026-09-28追加学習比較を準備**: [GPU比較Notebook](../kaggle_nb/notebooks/gpu_h4_comparison.ipynb)で、
+固定Learner-50から既存相手構成と半数H4を各3時間学習する。新規defence-ai7、GPU T4・Internet On、実Kaggle未実行。
+軽量検証成功。CPU対戦の実績は増えていない。学習回収後に最後の重み2つと固定Learner-50を、未使用seed・赤青・H4/BenchMarkで評価する。
+CPU評価Notebookは未作成。新重みの3秒/7.5 GiB/オフラインと初回時間の安定性は未確認。
+[仕様・検証結果](../experiments/2026-09-28_h4-gpu-comparison/result.md)。以下は比較準備前の履歴。
+
 **保存版4回収完了**: H4混合GPU疎通は2 epoch・2,018更新・14学習試合＋2接続試合で正常終了。
 初期重み一致・H4学習除外・更新重みのKaggle CPUロードを確認。新重みの対戦性能/CPU提出制限検査は未実施。
 固定Learner-50を維持し、次は同時間GPU対照学習とCPU独立評価を準備。[回収結果](../experiments/2026-09-28_h4-gpu-smoke/complete_result.md)。
