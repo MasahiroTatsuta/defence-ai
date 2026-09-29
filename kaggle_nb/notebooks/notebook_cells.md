@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-29 defence-ai9保存版1のエラー修正後（revision 3）**:
+[更新Notebook](cpu_weight_resume.ipynb) / [貼付4セル](cpu_weight_resume_cells.md)を**既存defence-ai9へ再インポート**。
+準備Inputを誤選択したFileExistsErrorを修正。前回は対戦前の停止で、保存済み33戦は保持されている。
+同じInput3点（3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Output）、CPU・Internet Offで新しいSave & Run All。
+ZIP/Dataset再作成不要。探索順を反転した再発テストと4セル/99戦fixture成功。実Kaggle再実行待ち。
+33戦引継ぎ＋残り99戦、目安6〜8時間・上限8時間。先頭の再対戦で発射記録修正を実確認する。
+[原因・検証](../../experiments/2026-09-29_cpu-weight-resume/input_error_result.md)。以下は今回の修正前の履歴。
+
 **2026-09-29エラー回収後・再開用**: [修正版Notebook](cpu_weight_resume.ipynb) / [貼付4セル](cpu_weight_resume_cells.md)。
 defence-ai8保存版2は33戦の検査通過、34戦目の対戦後に発射記録欠落で停止。実対戦の行動エラーなし。性能比較は未完了。
 **新規defence-ai9推奨、CPU・Internet Off、Inputは前回の3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Output。**

@@ -1,12 +1,15 @@
 # CPU比較の残り99戦を実行（記録修正版）
 
+**2026-09-29 revision 3**: 準備用Inputを探索順に依存せず選ぶよう修正しました。
+defence-ai9保存版1は対戦開始前に停止したため、下記の同じInputで再実行してください。
+
 前回defence-ai8保存版2は、疎通12戦＋本評価21戦の検査が通過し、34戦目の対戦後の発射数検査で停止しました。
 機体・ミサイルが記録間隔内に破壊されると、観測dictから発射情報が消える問題に対応します。
 破壊後も残る公開メンバーを読み、発射数と残弾の厳密な一致検査は維持します。
 
 ## 実行手順
 
-1. 新規Notebook（推奨名 **defence-ai9**）に `cpu_weight_resume.ipynb` をインポート。
+1. 既存の **defence-ai9** に修正版 `cpu_weight_resume.ipynb` を再インポート。
 2. Inputを3つ追加：**前回と同じ3重みDataset**、**defence-ai4保存版2 Output**、**defence-ai8保存版2 Output**。
    重みZIPやDatasetの作り直しは不要です。自分自身のOutputを参照しないよう新規Notebookを使ってください。
 3. Accelerator **None（CPU）**、Internet **Off**、新しい **Save & Run All**。

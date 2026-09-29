@@ -23,6 +23,9 @@ from check_outputs import check_outputs
 from check_result import check_result
 from replay_check import check_replay
 from resume_state import restore_prefix
+from select_runtime_bundle import select_runtime_bundle
+import artifacts
+import select_runtime_bundle as bundle_selector
 
 
 def read(path): return json.loads(Path(path).read_text())
@@ -93,6 +96,7 @@ def notebook_test(tmp,codes,spec,replay,replay_checked):
     prep=ROOT/'experiments/2026-09-23_submission-offline/recovered/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle'
     for name in ('payload','helpers','bundle_manifest.json'): (bundle/name).symlink_to(prep/name)
     (bundle/'learner50_20260923_candidate.zip').symlink_to(ROOT/'submissions/learner50_20260923_candidate.zip')
+    (bundle/'runtime.tar.gz').write_bytes(b'fixture: actual runtime restoration is stubbed')
     (inputs/spec['weight_zip_name']).symlink_to(ROOT/'checkpoints/2026-09-29_cpu-weight-comparison'/spec['weight_zip_name'])
     old_input=inputs/RUN_ID;inventory=read(PREVIOUS/'recovery_inventory.json')
     for name in spec['resume']['files']:
@@ -104,8 +108,40 @@ def notebook_test(tmp,codes,spec,replay,replay_checked):
     first=codes[0].replace("Path('/kaggle/working')",f'Path({str(work)!r})').replace("'/kaggle/input'",repr(str(inputs)))
     fourth=codes[3].replace("'/kaggle/input'",repr(str(inputs)))
     runtime=types.ModuleType('runtime');runtime.save=save;runtime.run=lambda *args,**kw:None
-    with patch.dict(sys.modules,{'runtime':runtime}),patch('socket.create_connection',side_effect=OSError('fixture offline')):
-        ns={};execute(first,ns)
+    original_find = artifacts.find_inputs
+    def dirty_first(root, filename):
+        found = list(original_find(root, filename))
+        if filename == 'bundle_manifest.json':
+            found.sort(key=lambda p: p.parent.name != RUN_ID)
+        return iter(found)
+    # 旧セルを実行して今回のFileExistsErrorを再現。ディレクトリ列挙順だけを反転する。
+    old_notebook = HERE/'recovered/cpu_weights_resume_20260929T120150Z_bdf457/defence-ai9.ipynb'
+    old_first = next(''.join(c['source']) for c in read(old_notebook)['cells'] if c['cell_type']=='code')
+    old_first = old_first.replace("Path('/kaggle/working')",f'Path({str(work)!r})').replace("'/kaggle/input'",repr(str(inputs)))
+    with patch.dict(sys.modules,{'runtime':runtime}),patch('socket.create_connection',side_effect=OSError('fixture offline')),patch('artifacts.find_inputs',dirty_first):
+        failed={}
+        try: execute(old_first,failed)
+        except FileExistsError: pass
+        else: raise AssertionError('original bundle collision did not reproduce')
+        assert failed['BUNDLE']==old_input and failed['state']['status']=='failed'
+        assert not failed['state']['matches']
+        with patch.object(bundle_selector,'find_inputs',dirty_first):
+            ns={};execute(first,ns)
+    assert ns['BUNDLE']==bundle and ns['state']['status']=='zip_prepared'
+    assert any(x['path']==str(old_input) and x['reason']=='runtime_archive_missing' for x in ns['state']['runtime_bundle_selection'])
+    # 両方の列挙順で同じ準備bundleを選ぶ。アーカイブがあっても展開済みAgentは拒否。
+    for order in ([old_input/'bundle_manifest.json',bundle/'bundle_manifest.json'],[bundle/'bundle_manifest.json',old_input/'bundle_manifest.json']):
+        with patch.object(bundle_selector,'find_inputs',lambda *args:iter(order)):
+            assert select_runtime_bundle(inputs,ns['SPEC'])[0]==bundle
+    (old_input/'runtime.tar.gz').write_bytes(b'not a preparation bundle')
+    assert select_runtime_bundle(inputs,ns['SPEC'])[0]==bundle
+    (old_input/'runtime.tar.gz').unlink()
+    (bundle/'runtime.tar.gz').unlink();reject(select_runtime_bundle,inputs,ns['SPEC'])
+    (bundle/'runtime.tar.gz').write_bytes(b'fixture: actual runtime restoration is stubbed')
+    # 真の候補が複数ある場合も先頭を選ばない。
+    with patch.object(bundle_selector,'find_inputs',lambda *args:iter([bundle/'bundle_manifest.json']*2)):
+        reject(select_runtime_bundle,inputs,ns['SPEC'])
+    print('PASS: original FileExistsError; runtime selection in both orders; dirty/missing/ambiguous bundle rejection',flush=True)
     calls=[]
     def fake(cmd,logfile,**kw):
         logfile.write_text('fixture only\n')

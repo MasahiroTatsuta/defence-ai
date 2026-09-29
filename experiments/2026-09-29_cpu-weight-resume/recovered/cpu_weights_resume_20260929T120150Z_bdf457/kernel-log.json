@@ -1,0 +1,51 @@
+[{"stream_name":"stderr","time":9.516382969,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.51646248,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.516469954,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.516473941,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":10.288254894,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.288323785,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.288329533,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.288333207,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":18.931433774,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":18.931515986,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":18.931527251,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":18.931536631,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":18.931751066,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":18.932334399,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":18.932358119,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":18.932363773,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18.932368364,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":18.932373353,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":18.932378118,"data":"FileExistsError                           Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":18.932383471,"data":"/tmp/ipykernel_16/1084841450.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":18.932388674,"data":"     38     ZIP = OUT/SPEC['zip_name']\n"}
+,{"stream_name":"stderr","time":18.932393027,"data":"     39     shutil.copy2(BUNDLE/SPEC['zip_name'], ZIP)\n"}
+,{"stream_name":"stderr","time":18.932397462,"data":"---\u003e 40     extract_zip(ZIP, REPO/'SubmissionAgent', SPEC['agent_files'], SPEC['zip_sha256'])\n"}
+,{"stream_name":"stderr","time":18.932402198,"data":"     41     assert not (REPO/'CpuCheckpoint').exists()\n"}
+,{"stream_name":"stderr","time":18.932406446999998,"data":"     42     save(OUT/'bundle_manifest.json', metadata)\n"}
+,{"stream_name":"stderr","time":18.932410874,"data":"\n"}
+,{"stream_name":"stderr","time":18.932415657,"data":"/kaggle/working/cpu_weights_resume_20260929T120150Z_bdf457/helpers/artifacts.py in extract_zip(path, destination, hashes, expected_zip)\n"}
+,{"stream_name":"stderr","time":18.932420595,"data":"     73     check_zip(path, hashes, expected_zip)\n"}
+,{"stream_name":"stderr","time":18.93242537,"data":"     74     destination = Path(destination)\n"}
+,{"stream_name":"stderr","time":18.932430263,"data":"---\u003e 75     destination.mkdir(parents=True)  # 既存Agentへの上書き禁止。\n"}
+,{"stream_name":"stderr","time":18.932435884,"data":"     76     with zipfile.ZipFile(path) as archive:\n"}
+,{"stream_name":"stderr","time":18.932453355,"data":"     77         archive.extractall(destination)\n"}
+,{"stream_name":"stderr","time":18.932457323,"data":"\n"}
+,{"stream_name":"stderr","time":18.932460681,"data":"/usr/lib/python3.12/pathlib.py in mkdir(self, mode, parents, exist_ok)\n"}
+,{"stream_name":"stderr","time":18.932464514,"data":"   1309         \"\"\"\n"}
+,{"stream_name":"stderr","time":18.932467978,"data":"   1310         try:\n"}
+,{"stream_name":"stderr","time":18.932471816,"data":"-\u003e 1311             os.mkdir(self, mode)\n"}
+,{"stream_name":"stderr","time":18.932475779,"data":"   1312         except FileNotFoundError:\n"}
+,{"stream_name":"stderr","time":18.932479699,"data":"   1313             if not parents or self.parent == self:\n"}
+,{"stream_name":"stderr","time":18.932483294,"data":"\n"}
+,{"stream_name":"stderr","time":18.932487146,"data":"FileExistsError: [Errno 17] File exists: '/kaggle/working/cpu_weights_resume_20260929T120150Z_bdf457/payload/eval/SubmissionAgent'\n"}
+,{"stream_name":"stderr","time":18.932491604,"data":"\n"}
+,{"stream_name":"stderr","time":21.707866744,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21.707915118,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.904967702,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.905014131,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.647310668,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":23.024347019,"data":"[NbConvertApp] Writing 196440 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":25.907614189,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":27.106407655,"data":"[NbConvertApp] Writing 799481 bytes to __results__.html\n"}
+]

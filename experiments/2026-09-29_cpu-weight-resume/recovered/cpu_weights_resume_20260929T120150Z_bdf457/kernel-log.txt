@@ -1,0 +1,50 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [1]":
+---------------------------------------------------------------------------
+FileExistsError                           Traceback (most recent call last)
+/tmp/ipykernel_16/1084841450.py in <cell line: 0>()
+     38     ZIP = OUT/SPEC['zip_name']
+     39     shutil.copy2(BUNDLE/SPEC['zip_name'], ZIP)
+---> 40     extract_zip(ZIP, REPO/'SubmissionAgent', SPEC['agent_files'], SPEC['zip_sha256'])
+     41     assert not (REPO/'CpuCheckpoint').exists()
+     42     save(OUT/'bundle_manifest.json', metadata)
+
+/kaggle/working/cpu_weights_resume_20260929T120150Z_bdf457/helpers/artifacts.py in extract_zip(path, destination, hashes, expected_zip)
+     73     check_zip(path, hashes, expected_zip)
+     74     destination = Path(destination)
+---> 75     destination.mkdir(parents=True)  # 既存Agentへの上書き禁止。
+     76     with zipfile.ZipFile(path) as archive:
+     77         archive.extractall(destination)
+
+/usr/lib/python3.12/pathlib.py in mkdir(self, mode, parents, exist_ok)
+   1309         """
+   1310         try:
+-> 1311             os.mkdir(self, mode)
+   1312         except FileNotFoundError:
+   1313             if not parents or self.parent == self:
+
+FileExistsError: [Errno 17] File exists: '/kaggle/working/cpu_weights_resume_20260929T120150Z_bdf457/payload/eval/SubmissionAgent'
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 196440 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 799481 bytes to __results__.html

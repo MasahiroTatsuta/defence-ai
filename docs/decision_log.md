@@ -2731,3 +2731,21 @@ Inputは元の3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存�
 仮想注入ログは一時テスト用で、原本修復・実測成功には使わない。実torch/Ray/ASRC/TensorFlowはローカル未起動。
 実Kaggle修正確認/残り対戦は未実行。モデル・戦術・3秒/7.5 GiB・採否基準・固定提出ZIPを維持する。
 詳細はexperiments/2026-09-29_cpu-weight-comparison/error_result.md、同cpu-weight-resume/result.md。
+
+
+## 2026-09-29: defence-ai9保存版1の準備Input誤選択を修正
+
+変更前6cb826e。fetch_kernel.pyで保存版1の44原本（9,246,263 bytes）と実Notebook/ログ/metadataを回収。
+4セルが変更前と一致、summaryはfailed/matches0/error_matches0。環境復元・33戦引継ぎ・再対戦は未開始。
+コピーされたpayload全体とB42重みがdefence-ai8保存版2の実行済みpayloadと一致し、誤選択を特定した。
+旧選択条件はコピーされたbundle_manifestも通し、列挙順の先頭を採ったため、展開済みSubmissionAgentでFileExistsErrorとなった。
+既存の保護を解除せず、runtime.tar.gz/提出ZIP存在、目録一致、SubmissionAgent/CpuCheckpoint不在を要求する選択器へ変更。
+候補が一意でなければ理由付きで停止。選択先/除外理由をコピー前にsummaryへ保存する。既存のファイル/ZIP/runtime SHA検査は維持。
+APIでdefence-ai4に本来のbundle_manifest/runtime.tar.gzが各1つあることを確認した。
+
+旧セルでdefence-ai8を先に返すと同じFileExistsErrorを再現。修正版はどちらの探索順でも正しい準備環境を選ぶ。
+欠損/展開済みAgent/候補重複の拒否、実33戦再検査、4セル99戦fixture、再現/異常停止ゲートの軽量検証成功。
+実torch/Ray/ASRC/TensorFlowはローカル未起動。実Kaggle再実行、ミサイル記録修正の同カード確認はまだ未実施。
+Notebookをrevision 3へ更新。既存defence-ai9へ再インポートし、同じInput3点/CPU/Internet Offで新しいSave & Run All。
+新規NotebookやDataset再作成は不要。33戦引継ぎ＋残り99戦、6〜8時間目安/8時間上限、固定ZIP維持。
+詳細はexperiments/2026-09-29_cpu-weight-resume/input_error_result.md。

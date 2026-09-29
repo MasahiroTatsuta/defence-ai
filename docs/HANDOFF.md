@@ -1,5 +1,15 @@
 # 引き継ぎ資料（最新更新: 2026-09-29）
 
+**最新エラー回収・修正（2026-09-29、defence-ai9保存版1）**:
+再開Notebookは準備Inputの誤選択でセル1のFileExistsError、環境復元/新規対戦/33戦引継ぎは未開始。
+コピー済み目録を持つdefence-ai8 Outputを先に選んだことをpayload全体/重みSHAで確認。保存済み33戦は無傷。
+全44原本を回収。選択処理をrevision 3へ修正：runtimeアーカイブの存在と展開済みAgent不在を確認し、適合候補を一意に選ぶ。
+[更新Notebook](../kaggle_nb/notebooks/cpu_weight_resume.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_weight_resume_cells.md)を**既存defence-ai9へ再インポート**。
+Inputは同じ3点（3重みDataset・defence-ai4保存版2 Output・defence-ai8保存版2 Output）、CPU・Internet Off、新しいSave & Run All。
+旧セルの同一エラー再現、探索順反転、33戦再検査、4セル99戦fixtureと停止条件の軽量検証成功。実Kaggle再実行待ち。
+33戦引継ぎ＋残り99戦、先頭で発射記録の実修正確認、目安6〜8時間/上限8時間を維持。固定ZIP維持、変更前6cb826e。
+[回収・原因・検証](../experiments/2026-09-29_cpu-weight-resume/input_error_result.md)。以下は今回の修正前の履歴。
+
 **最新回収・再開準備（2026-09-29、defence-ai8保存版2）**:
 CPU比較は疎通12戦＋本評価21戦の検査通過、34戦目の対戦後の残弾/発射数検査で停止。原本failed、性能比較未完了。
 34戦の対戦自体は正常・行動エラー0、最大自軍行動2.747840秒、最大RSS約0.94 GiB。全586原本とSHAを保存。
