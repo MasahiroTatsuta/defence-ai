@@ -1,5 +1,13 @@
 # CPUでの確認状況（2026-09-29）
 
+**2026-09-29 CPU比較保存版2を回収**: 疎通12戦＋本評価21戦の検査成功。34戦目は対戦成功後の発射数検査で停止。
+34戦の行動例外0、最大自軍行動2.747840秒・最大RSS約0.94 GiB。原本failed、予定132戦は未完了で性能は未判定。
+記録間隔内に破壊されたミサイルを取りこぼす処理を修正。等号検査は維持し、実修正確認は同カードの再対戦で行う。
+[再開Notebook](../kaggle_nb/notebooks/cpu_weight_resume.ipynb)は33戦を引継ぎ、残り99戦を実行する。新規defence-ai9推奨。
+CPU/Internet Off、Inputは3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Output。目安6〜8時間・上限8時間。
+軽量検証成功、実Kaggle再実行待ち。固定Learner-50/提出ZIP維持。
+[回収](../experiments/2026-09-29_cpu-weight-comparison/error_result.md) / [修正・再開](../experiments/2026-09-29_cpu-weight-resume/result.md)。以下は回収前の履歴。
+
 **2026-09-29 CPU固定重み比較を準備**: [Notebook](../kaggle_nb/notebooks/cpu_weight_comparison.ipynb)。
 L50/A26/B42の疎通12戦とH4/BenchMark×赤青の本評価120戦、CPU・オフライン・3秒/7.5 GiBを維持。
 新規defence-ai8推奨。3重み入力ZIPのPrivate Datasetとdefence-ai4保存版2 Outputを追加。目安5〜7時間・上限8時間。

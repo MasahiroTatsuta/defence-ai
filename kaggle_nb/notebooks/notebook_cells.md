@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-29エラー回収後・再開用**: [修正版Notebook](cpu_weight_resume.ipynb) / [貼付4セル](cpu_weight_resume_cells.md)。
+defence-ai8保存版2は33戦の検査通過、34戦目の対戦後に発射記録欠落で停止。実対戦の行動エラーなし。性能比較は未完了。
+**新規defence-ai9推奨、CPU・Internet Off、Inputは前回の3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Output。**
+検証済み33戦を引継ぎ、失敗カードの再現確認を先頭に残り99戦。ZIP/Datasetの再作成不要、旧132戦の最初からのやり直し不要。
+目安6〜8時間・全体8時間、新しいSave & Run All。旧132戦5〜7時間の見積りは訂正。
+軽量検証成功、実修正確認は先頭の再対戦まで未確認。出力cpu_weights_resume_<実行ID>。成功/失敗とも回収する。
+[手順・制限](../../experiments/2026-09-29_cpu-weight-resume/plan.md)。以下は回収前の履歴。
+
 **次回実行（2026-09-29 CPU比較準備済み）**: [Notebook](cpu_weight_comparison.ipynb) / [貼付4セル](cpu_weight_comparison_cells.md)。
 重み入力 `checkpoints/2026-09-29_cpu-weight-comparison/cpu_weight_candidates_20260929.zip` をPrivate Datasetへアップロード。
 新規Notebook（推奨defence-ai8）、CPU・Internet Off、InputはそのDatasetと**defence-ai4保存版2 Outputの2点**。

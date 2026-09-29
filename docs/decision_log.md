@@ -2706,3 +2706,28 @@ A約3時間/B診断付き約4時間のためH4混合手法の同時間効果の�
 ZIP/展開Input照合、原本ログ、4セル132戦fixture、8失敗停止経路、対応SE/不正結果ゲート、生成物一致の軽量検証成功。
 実torch/Ray/ASRC/TensorFlowはローカル未起動、新しい重みのCPU実対戦/提出制限はKaggle未確認。
 GPUのNaN原因は未確定。固定Learner-50/提出ZIP維持。詳細はexperiments/2026-09-29_cpu-weight-comparison/result.md。
+
+
+## 2026-09-29: defence-ai8保存版2の発射記録欠落を回収、33戦引継ぎを準備
+
+回収前9ad2ce2、回収保存01cead5。全586ファイル/100,122,889 bytesの原本SHA台帳を保存。
+実Notebook、helper/評価ソース/3重み/提出ZIP、全33成功ログと11初期条件組を照合した。
+summaryはfailed/完了33/error_matches1、疎通12戦＋本評価21戦の検査が通過。34戦目も対戦自体は正常終了。
+34戦の最大自軍行動2.747840秒、最大RSS約0.94 GiB、行動例外0。性能の採否には使わず元failedを維持する。
+
+失敗はBenchMark/Blue/B42/seed26092911の対戦後チェック。218→219秒にBlueF1残弾4→3・墜落、発射ログ0。
+旧記録はobservables.hasLaunchedを参照。Asset.kill/Missile.killが発射情報を観測dictから消すため、記録前に破壊された弾を落とせる。
+記録を公開メンバーhasLaunched/launchedTへ変更し、残弾消費と記録発射数の厳密な等号検査は維持する。
+元実行では破壊後の公開メンバーは未保存のため、同カード再対戦で欠落1発の記録と挙動一致を確認する。
+
+再開用cpu_weight_resume.ipynbを作成。新規defence-ai9、CPU・Internet Off。
+Inputは元の3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Output。ZIP/Dataset再作成不要。
+前回Outputの固定SHA574件（pyc12除外）、実33戦、11組を再検査後に引継ぐ。失敗34戦目の元結果は集計へ混ぜない。
+先頭で同カードを再実行し、初期条件・全行動/機体状態/判断/勝敗・旧ミサイル記録の一致と破壊済み1発の追加を要求する。
+一致後に続行、残り99戦を含む元の132戦を完成させる。成績の重複/欠損/途中停止を成功扱いしない。
+
+前回の132戦5〜7時間見積りは短すぎ、実測ペースは約9時間以上に相当。全戦やり直しを避け、残り99戦を目安6〜8時間・上限8時間で実行。
+破壊時観測消去のRecorder代用、実失敗ログ、仮想注入での修正検査、実33戦再検査、4セル99対戦fixtureと失敗ゲートが通過。
+仮想注入ログは一時テスト用で、原本修復・実測成功には使わない。実torch/Ray/ASRC/TensorFlowはローカル未起動。
+実Kaggle修正確認/残り対戦は未実行。モデル・戦術・3秒/7.5 GiB・採否基準・固定提出ZIPを維持する。
+詳細はexperiments/2026-09-29_cpu-weight-comparison/error_result.md、同cpu-weight-resume/result.md。

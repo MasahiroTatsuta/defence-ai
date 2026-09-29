@@ -1,4 +1,4 @@
-"""保存版2のCPU未完了実行を回収・照合。引数はfetch_kernel.pyの出力先。"""
+"""保存版2のCPU未完了実行を回収・照合。引数はfetch_kernel.pyと並列取得で保存したinventory.json付き出力先。"""
 import ast,copy,gzip,hashlib,json,math,pathlib,shutil,sys
 root=pathlib.Path.cwd();source=pathlib.Path(sys.argv[1]).resolve();raw=source/'files/cpu_weights_20260929T063448Z_a7bf8a';here=root/'experiments/2026-09-29_cpu-weight-comparison'
 read=lambda p:json.loads(p.read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

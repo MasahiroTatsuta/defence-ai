@@ -1,5 +1,17 @@
 # 引き継ぎ資料（最新更新: 2026-09-29）
 
+**最新回収・再開準備（2026-09-29、defence-ai8保存版2）**:
+CPU比較は疎通12戦＋本評価21戦の検査通過、34戦目の対戦後の残弾/発射数検査で停止。原本failed、性能比較未完了。
+34戦の対戦自体は正常・行動エラー0、最大自軍行動2.747840秒、最大RSS約0.94 GiB。全586原本とSHAを保存。
+破壊で消える観測dictに依存した発射記録を修正。残弾との等号検査は維持する。実Kaggleでの修正確認は未実施。
+[再開Notebook](../kaggle_nb/notebooks/cpu_weight_resume.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_weight_resume_cells.md)。
+**新規defence-ai9推奨、CPU・Internet Off、Inputは前回の3重みDataset＋defence-ai4保存版2 Output＋defence-ai8保存版2 Outputの3点。**
+同じZIP/Datasetを再使用。検証済み33戦を再検査して引継ぎ、失敗カードの同条件再対戦を先頭に残り99戦。
+初期条件/全行動/機体状態/判断/勝敗の一致と欠落1発の記録が確認できなければ停止する。
+軽量検証成功。目安6〜8時間・全体8時間、新しいSave & Run All。以前の132戦5〜7時間は実測から短すぎたため訂正。
+性能未判定、固定L50/提出ZIP維持。回収保存01cead5。
+[回収詳細](../experiments/2026-09-29_cpu-weight-comparison/error_result.md) / [再開の手順と検証](../experiments/2026-09-29_cpu-weight-resume/result.md)。以下は回収前の履歴。
+
 **次回実行（2026-09-29、CPU比較を準備済み・Kaggle未実行）**:
 [CPU固定重み比較Notebook](../kaggle_nb/notebooks/cpu_weight_comparison.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_weight_comparison_cells.md)。
 固定Learner-50・A Learner-26・B Learner-42を疎通12戦→本評価120戦、H4/BenchMark・赤青・同一新規seedで比較する。
