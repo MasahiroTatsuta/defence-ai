@@ -1,5 +1,16 @@
 # 引き継ぎ資料（最新更新: 2026-09-29）
 
+**次回実行（2026-09-29準備済み、Kaggle未実行）**:
+[H4混合Bの数値診断Notebook](../kaggle_nb/notebooks/gpu_h4_diagnostics.ipynb) /
+[貼付4セル](../kaggle_nb/notebooks/gpu_h4_diagnostics_cells.md)を既存defence-ai7へインポートし、新しいSave & Run All。
+GPU T4・Internet On、Inputはsimulator Datasetとdefence-ai6保存版4 Outputの2点で従来通り。GPU残枠は画面確認。
+元Learner-50からBだけを診断。20,000更新目標、内部4時間/外側4時間20分、全体5時間30分、目安3〜5時間。
+最初に実CUDA故障注入10条件→両陣営接続2戦。Aの成功結果は保持、Aの学習と古い準備Notebookの再実行不要。
+入力/方策/勾配/更新後の数値を検査し、最初の異常のbatch・直前重み/optimizer/乱数を保存。スレッド異常を親へ伝えて停止、ホストもログを回収。
+軽量検証（実スレッド/実子プロセス/4セルfixture等）成功。実CUDAテストと長時間診断は未実行。NaNの発生源自体は未解消。
+failedでも診断結果を回収する。非再現/時間内更新目標未達を完治や性能改善にしない。報酬・学習率・モデルは維持。
+変更前6c03b90。固定Learner-50/ZIP維持。[実装・検証・限界](../experiments/2026-09-29_h4-numeric-diagnostics/result.md)。以下は診断準備前の履歴。
+
 **最新回収（2026-09-29、defence-ai7保存版1）**:
 各3時間GPU比較は**A正常終了、BのNaNで全体未完了**。全体6時間32分18秒。
 Aは26 epoch・17,580更新・110試合、最終重みのKaggle CPUロード/有限値検査成功。

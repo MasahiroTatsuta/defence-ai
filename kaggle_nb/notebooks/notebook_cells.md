@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**次回実行（2026-09-29準備済み）**: [数値診断Notebook](gpu_h4_diagnostics.ipynb) / [貼付4セル](gpu_h4_diagnostics_cells.md)。
+既存defence-ai7へインポート、GPU T4・Internet On、Inputはsimulator Datasetとdefence-ai6保存版4 Outputの2点。
+GPU残枠を確認し、新しいSave & Run All。Aと古い準備Notebookの再実行不要。
+元Learner-50からBだけを診断、目標20,000更新、目安3〜5時間・全体上限5時間30分。
+CUDA故障注入10条件と両陣営接続試験が通ってから長時間学習へ進む。異常時は保存して停止。
+出力gpu_h4_diag_<実行ID>。failedでも回収する。completed_without_reproduction/diagnostic_budget_exhaustedも原因解消の意味ではない。
+軽量検証成功、Kaggle未実行。[実装と検証](../../experiments/2026-09-29_h4-numeric-diagnostics/result.md)。以下は準備前の履歴。
+
 **2026-09-29保存版1回収**: defence-ai7のGPU比較はA正常（26 epoch/17,580更新/110試合）、BはNaNで未完了。
 Bの最後の保存は30 epoch/記録更新16,714、CSV132試合、外側時間切れ。比較全体は不成立、途中重みは診断用。
 **現在の長時間Notebookの再実行は不要。次は数値異常の記録と即停止・ログ保存を修正する。修正版Notebookは未作成。**

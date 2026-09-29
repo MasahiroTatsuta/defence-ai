@@ -2641,3 +2641,26 @@ NaN注入コピー検出/任意pickle global拒否を確認。実torch/Ray/ASRC/
 報酬や学習率を推測で変更せず、NaNを0埋めしない。修正版Notebook未作成、今の長時間Notebookをそのまま再実行しない。
 原因修正が学習条件を変える場合はA/Bを揃え直す。CPU独立比較はそれ以降。
 詳細はexperiments/2026-09-28_h4-gpu-comparison/error_result.md。
+
+
+## 2026-09-29: Bの数値異常診断・スレッド例外伝播・停止時ログ保存を準備
+
+回収済み状態を6c03b90へ保存。成功済みAは保持し、元Learner-50からBのみを診断するNotebookを作成。
+報酬/学習率/モデル/対戦カードは維持。20,000更新を目標に、内部4時間・外側4時間20分・全体5時間30分へ診断予算を設定。
+検査負荷と非同期順序の変化を伴うため、同時間性能比較や完全な実行再現には数えない。
+
+SHA照合後の一時train.pyへbatch/隠れ状態/主要層/方策/loss/clip前後勾配/norm/更新後パラメータ・optimizerの検査を追加。
+正常なマスクの−∞を許容し、NaN/正の∞/全カテゴリ無効を区別。直前重み/optimizer/乱数と失敗batch等を保存する。
+NaNの0置換、学習率の推測変更、失敗batchのスキップは行わない。
+スレッド例外を更新queue待ちとLearner.isRunningへ伝え、親が待ち続ける経路を修正。
+ホストも完成した異常ファイルを監視し、Rayログを30秒ごとと停止前後に保存。保存失敗時も例外通知を維持する。
+
+ローカルではNumPy Tensor代用で数値判定、実修正関数を抽出したスレッド/queue/親への伝播、保存失敗を検証。
+実子プロセスの異常時停止とタイムアウトでログ保持を確認。4セルfixtureでBだけの実行/設定差/順序/予算/失敗保存/Input照合を確認。
+実torch/Ray/ASRCはローカル未起動。実CUDAの正常更新一致・故障注入10条件はNotebookで最初に実行し、成功しなければ学習へ進めない。
+実CUDAテスト/長時間診断はKaggle未実行。NaNの根本原因は未確定のまま。
+
+APIでDataset保存版1・defence-ai6保存版4を再確認。既存defence-ai7へgpu_h4_diagnostics.ipynbをインポート、同じInput2点・T4/Internet On。
+目安3〜5時間、全体上限5時間30分。Aと準備Notebookの再実行不要。failedでもOutputを回収する。
+非再現はcompleted_without_reproduction、時間内目標未達はdiagnostic_budget_exhaustedと記録し、完治や性能改善にしない。
+固定Learner-50/ZIP維持。次は診断の回収・失敗bundle解析。詳細はexperiments/2026-09-29_h4-numeric-diagnostics/result.md。

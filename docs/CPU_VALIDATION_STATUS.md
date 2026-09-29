@@ -1,5 +1,10 @@
 # CPUでの確認状況（2026-09-29）
 
+**2026-09-29診断を準備**: [BだけのGPU数値診断](../kaggle_nb/notebooks/gpu_h4_diagnostics.ipynb)を作成。
+NaNの最初の発生箇所を保存し、スレッド異常で親も停止する。軽量検証成功、実CUDA/Kaggle未実行。
+これは学習の不具合診断で、CPU性能比較・提出制限の実績は増えていない。固定Learner-50/ZIP維持。
+[実装と未確認事項](../experiments/2026-09-29_h4-numeric-diagnostics/result.md)。以下は準備前の履歴。
+
 **2026-09-29回収**: defence-ai7保存版1はA追加学習正常、BはNaNで未完了。比較全体を成功扱いしない。
 Aの最終Learner-26はKaggle CPUロード成功、Bの途中Learner-30は格納値が有限でもCPUロード/対戦未検証。
 学習比較のCPU評価は保留。次はNaNの診断と異常伝播/ログ保存の修正を準備する。CPU対戦実績は増えていない。
