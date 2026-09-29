@@ -1,4 +1,12 @@
-# CPUでの確認状況（2026-09-29）
+# CPUでの確認状況（2026-09-30）
+
+**2026-09-30 defence-ai9保存版2回収**: 検査通過81/132戦（旧33＋新48）、残り51戦。
+準備Input選択とミサイル記録修正は実確認済み。82戦目L50/Blueの初回行動で3.113291秒のTimeoutError、無効試合1件を保持。
+初回forward中のsymbolic_shapes/SymPy読込みが停止位置。原本failed、性能not_evaluable、CPU制限適合は未完了。
+次は[初回行動診断](../kaggle_nb/notebooks/cpu_startup_diagnostics.ipynb)を新規defence-ai10、CPU/Internet Offで実行。
+Inputはdefence-ai4保存版2とdefence-ai9保存版2のOutput。28試行、目安10〜20分（未実測）/上限1時間。
+依存import候補もモデルロードを3秒内に保持。診断を完走戦数に加えない。固定重み/提出ZIP維持。
+[原因・準備・検証範囲](../experiments/2026-09-30_cpu-startup-diagnostics/result.md)。以下は過去の履歴。
 
 **2026-09-29 再開の保存版1を回収**: defence-ai9はセル1で準備Inputを誤選択し停止。新しい対戦実績は0、前回33戦は保持。
 選択処理をrevision 3へ修正し、旧セルのエラー再現/検索順反転/33戦再検査/4セル99戦fixtureを確認した。

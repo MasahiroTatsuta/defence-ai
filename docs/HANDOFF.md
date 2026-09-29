@@ -1,4 +1,17 @@
-# 引き継ぎ資料（最新更新: 2026-09-29）
+# 引き継ぎ資料（最新更新: 2026-09-30）
+
+**最新回収・次の実行（2026-09-30、defence-ai9保存版2）**:
+全1,333出力を回収、81/132戦（旧33＋新48、疎通12＋本評価69）と27組を再検査して保存。
+準備Input選択は正常、前回失敗カードの750フレーム/行動/勝敗一致と破壊済みミサイル1発の記録修正を実確認。
+82戦目L50/Blue/BenchMark/seed26092915で最初の自軍行動が3.113291秒となりTimeoutError。RSS約0.91 GiB。
+停止位置は初回forwardからのsymbolic_shapes/SymPy import。ただしモデルロード等との時間内訳は未分離。
+原本failed・性能not_evaluable・残り51戦。完走81戦と無効試合1件を保持し、そのまま長時間再開しない。
+**次は[CPU初回行動診断Notebook](../kaggle_nb/notebooks/cpu_startup_diagnostics.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_startup_diagnostics_cells.md)**。
+**新規defence-ai10推奨、CPU/Internet Off、Inputはdefence-ai4保存版2 Output＋defence-ai9保存版2 Outputの2点。**
+元コードと初期化時の依存import候補を新規プロセス28回で比較。目安10〜20分（未実測）、上限1時間、Save & Run All。
+重みロードと初回4機行動を3秒計測内に保持、初期化時間は別記。事前推論なし、7.5 GiB/最大4コアを維持。
+ローカル代用検証成功、実Kaggle未実行。初回診断は対戦完走・提出適合の認定ではなく、既存81戦と合算しない。
+固定提出ZIP維持、回収保存bff2a30。[回収・原因・検証](../experiments/2026-09-30_cpu-startup-diagnostics/result.md)。以下は過去の履歴。
 
 **最新エラー回収・修正（2026-09-29、defence-ai9保存版1）**:
 再開Notebookは準備Inputの誤選択でセル1のFileExistsError、環境復元/新規対戦/33戦引継ぎは未開始。

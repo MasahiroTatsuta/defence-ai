@@ -2749,3 +2749,23 @@ APIでdefence-ai4に本来のbundle_manifest/runtime.tar.gzが各1つあるこ�
 Notebookをrevision 3へ更新。既存defence-ai9へ再インポートし、同じInput3点/CPU/Internet Offで新しいSave & Run All。
 新規NotebookやDataset再作成は不要。33戦引継ぎ＋残り99戦、6〜8時間目安/8時間上限、固定ZIP維持。
 詳細はexperiments/2026-09-29_cpu-weight-resume/input_error_result.md。
+
+## 2026-09-30: defence-ai9保存版2の81戦回収と初回行動タイムアウトの分離診断
+
+fetch_kernel.pyの取得関数で保存版2の全1,333出力/実Notebook/metadata/logを回収。回収状態をbff2a30で保存。
+81戦（旧33＋新48、疎通12＋本評価69）と27組を再検査。準備Input誤選択は解消。
+以前の発射記録失敗カードは750フレームの行動/機体/判断/勝敗一致、破壊済み1発の追加記録を実確認した。
+82戦目L50/Blue/BenchMark/26092915は最初の自軍行動で3秒違反、wall3.113291秒/CPU3.017604秒/RSS約0.91 GiB。
+初回forward→MultiheadAttention→symbolic_shapes→SymPy importが停止位置。先行するモデル生成/重みロードとの時間内訳は不明。
+原本failed、性能not_evaluable、残り51戦。無効試合1件を成功/敗北へ変換せず、完走81戦と分けて保存する。
+
+長時間の単純再試行を止め、元コードとAgent初期化時の依存import候補を28回の新規プロセスで比較するNotebookを準備。
+候補は一時Agentのimport一行のみ。評価器の自然なモジュール読込み段階へ依存を移し、その初期化時間も記録する。
+重みとモデルは従来どおり3秒内で初ロード。事前推論なし、3秒/7.5 GiB/最大4コア/tracemallocを維持。
+成功済みseed26092914の3重み×赤青と失敗カードを各方式2反復。初期条件/乱数SHAと初回行動一致を検査。
+初回行動だけで環境step前に終了する診断であり、既存81戦へ加算せず、タイムアウト0でも提出適合・性能改善とは扱わない。
+候補変更後の対戦を既存比較へ無条件合算しない。残り51戦の再開条件は実診断回収後に決める。
+新規defence-ai10推奨、CPU/Internet Off、Inputはdefence-ai4保存版2とdefence-ai9保存版2のOutputのみ。
+目安10〜20分（未実測）/上限1時間。実mainの代用検証、Output2点の入力配置、4セル28試行、改変/異常停止条件が通過。
+実torch/Ray/ASRC/TensorFlowはローカル未起動。実Kaggleでの候補速度/行動一致/対戦完走は未確認。
+固定提出ZIP維持。詳細: experiments/2026-09-30_cpu-startup-diagnostics/result.md。

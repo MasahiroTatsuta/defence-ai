@@ -1,5 +1,14 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 最新回収後：残り51戦の前に短い起動診断**
+defence-ai9保存版2は81/132戦を検査通過後、L50の初回行動が3秒を超えて停止。原本/完走81戦を保存済み。
+[CPU初回行動診断Notebook](cpu_startup_diagnostics.ipynb) / [貼付4セル](cpu_startup_diagnostics_cells.md)。
+**新規defence-ai10推奨、CPU・Internet Off、Inputはdefence-ai4保存版2 Outputとdefence-ai9保存版2 Outputの2点。**
+新しいSave & Run All。28試行、目安10〜20分（未実測）、上限1時間。新しい重みDatasetは不要。
+元コードと依存読込み位置変更候補を比較し、重みロードを含む初回行動の3秒制限を維持する。
+診断は試合途中で意図的に終わり、完走戦数/性能比較へ合算しない。実Kaggle検証は未実施。
+[詳細](../../experiments/2026-09-30_cpu-startup-diagnostics/result.md)。以下の再開指示は過去の履歴。
+
 **2026-09-29 defence-ai9保存版1のエラー修正後（revision 3）**:
 [更新Notebook](cpu_weight_resume.ipynb) / [貼付4セル](cpu_weight_resume_cells.md)を**既存defence-ai9へ再インポート**。
 準備Inputを誤選択したFileExistsErrorを修正。前回は対戦前の停止で、保存済み33戦は保持されている。
