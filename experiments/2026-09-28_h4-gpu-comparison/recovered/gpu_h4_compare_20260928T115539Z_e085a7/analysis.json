@@ -1,0 +1,90 @@
+{
+  "status": "recovered_failed_comparison",
+  "run_id": "gpu_h4_compare_20260928T115539Z_e085a7",
+  "kaggle_version": 1,
+  "comparison_revision": 1,
+  "elapsed_seconds": 23538.484968733002,
+  "arms": {
+    "A_control": {
+      "generated_matches": 110,
+      "audited_episodes": 110,
+      "training_opponents": {
+        "Initial": 44,
+        "Learner": 66
+      },
+      "audited_opponents": {
+        "Learner": 66,
+        "Initial": 44
+      },
+      "learner_sides": {
+        "Red": 55,
+        "Blue": 55
+      },
+      "audits_not_in_csv": 0,
+      "unrecorded_audit_keys": [],
+      "audited_steps": 68076,
+      "registered_processes": 3,
+      "last_saved_epoch": 26,
+      "last_reported_optimizer_updates": 17580,
+      "last_reported_elapsed_seconds": 10890.9,
+      "finite_logged_loss_samples": 156,
+      "checkpoint": "A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+      "checkpoint_sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+      "initial_storage_blocks_equal": 315,
+      "changed_storage_blocks": 273,
+      "status": "recovered_passed_arm_only",
+      "cpu_load_verified_on_kaggle": true,
+      "fatal_training_errors": 0
+    },
+    "B_h4": {
+      "generated_matches": 132,
+      "audited_episodes": 133,
+      "training_opponents": {
+        "H4": 66,
+        "Learner": 42,
+        "Initial": 24
+      },
+      "audited_opponents": {
+        "H4": 67,
+        "Learner": 42,
+        "Initial": 24
+      },
+      "learner_sides": {
+        "Blue": 67,
+        "Red": 66
+      },
+      "audits_not_in_csv": 1,
+      "unrecorded_audit_keys": [
+        {
+          "Blue": "Learner",
+          "Red": "H4",
+          "steps": 382,
+          "count": 1
+        }
+      ],
+      "audited_steps": 61919,
+      "registered_processes": 3,
+      "last_saved_epoch": 30,
+      "last_reported_optimizer_updates": 16714,
+      "last_reported_elapsed_seconds": 10235.5,
+      "finite_logged_loss_samples": 180,
+      "checkpoint": "B_h4/training/20260928150800/policies/checkpoints/Learner-30.pth",
+      "checkpoint_sha256": "3f204ad0030c5f0d17746923dce4e066d43d1e9bda932ee0c1dd43f22f1bbd75",
+      "initial_storage_blocks_equal": 315,
+      "changed_storage_blocks": 273,
+      "status": "failed_nonfinite_logits_then_timeout",
+      "cpu_load_verified_on_kaggle": false,
+      "saved_checkpoint_use": "diagnosis_only_not_matched_duration",
+      "thread_tracebacks": 1,
+      "checkpoint_check_missing": true,
+      "actor_logs_missing": true,
+      "exact_failure_update_unknown": true
+    }
+  },
+  "matched_initial_cards": 110,
+  "preflight_matches": 2,
+  "h4_preflight_actions": 2281,
+  "verified_source_files": 63,
+  "weight_files_scanned": 67,
+  "note": "A正常/B未完了。B途中重みの格納有限性はtorchロード・性能・正常時間終了を保証しない。NaNの起源は未確定。"
+}

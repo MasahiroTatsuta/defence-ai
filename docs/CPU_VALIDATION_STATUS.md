@@ -1,4 +1,9 @@
-# CPUでの確認状況（2026-09-28）
+# CPUでの確認状況（2026-09-29）
+
+**2026-09-29回収**: defence-ai7保存版1はA追加学習正常、BはNaNで未完了。比較全体を成功扱いしない。
+Aの最終Learner-26はKaggle CPUロード成功、Bの途中Learner-30は格納値が有限でもCPUロード/対戦未検証。
+学習比較のCPU評価は保留。次はNaNの診断と異常伝播/ログ保存の修正を準備する。CPU対戦実績は増えていない。
+固定Learner-50/ZIP維持。[回収と残作業](../experiments/2026-09-28_h4-gpu-comparison/error_result.md)。以下は回収前の履歴。
 
 **2026-09-28追加学習比較を準備**: [GPU比較Notebook](../kaggle_nb/notebooks/gpu_h4_comparison.ipynb)で、
 固定Learner-50から既存相手構成と半数H4を各3時間学習する。新規defence-ai7、GPU T4・Internet On、実Kaggle未実行。

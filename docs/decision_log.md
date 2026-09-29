@@ -2612,3 +2612,32 @@ Input別名の探索漏れをfixtureで発見し、実体ディレクトリ名�
 固定Learner-50と提出ZIPは維持。勝敗/更新数の違いだけで強さを判定しない。
 回収後に最後の重み2つと固定Learner-50をH4/BenchMark・赤青・未使用seedでCPU独立評価する。CPU比較Notebookは未作成。
 単一学習seedなので手法全般の優位まで主張しない。詳細はexperiments/2026-09-28_h4-gpu-comparison/result.md。
+
+
+## 2026-09-29: defence-ai7保存版1を回収、A完了・BのNaNで比較は保留
+
+回収前に実行準備を5da31edへ保存。fetch_kernel.pyで保存版1を回収し、recover_run.pyで独立照合。
+A_controlは26 epoch・17,580更新・110試合（Initial44/自己対戦66）、学習経過10,890.9秒で正常終了。
+最終Learner-26 SHA e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8、Kaggle CPUロード/有限値検査成功。
+B_h4は最後の保存30 epoch・記録更新16,714、学習経過の最終記録10,235.5秒。CSV132試合（H4 66/Initial24/自己対戦42）。
+監査記録は133件で、Learner Blue対H4の382 stepの1件がCSV未反映。成功試合へ水増ししない。
+途中Learner-30 SHA 3f204ad0030c5f0d17746923dce4e066d43d1e9bda932ee0c1dd43f22f1bbd75、診断用として保存。
+全体23,538.485秒（6時間32分18秒）、原本summaryはfailedを維持。
+
+Bのcompute_loss→get_action_dist→Categoricalで正規化logitsがNaN、TrainerスレッドのValueErrorが記録された。
+評価0件の表示Nan(0)とは別の実異常。保存済みloss180件が有限でも、異常が起きた更新の正常性は証明できない。
+親側update_queue.getに例外通知/タイムアウトがなく、時間判定も更新後なので待ち続け、外側3時間20分制限で終了。
+Bのactor詳細ray_logsとcheckpoint_checkは欠損。NaNの最初の発生箇所はbatch/勾配/optimizer等が未保存で確定できない。
+
+実Notebook/全63ソース/設定/初期値/共通110カードの配置・機体性能一致、TensorBoard/CSV/auditを独立照合。
+接続2試合の元H4全2,281行動一致、各arm3プロセス登録、全監査で学習対象除外を確認。
+全491原本のSHA台帳と67重みを保存。63個のLearner重みは315テンソル、4個の固定Policy重みは空state_dict。
+限定メタデータ読取りとNumPyの格納値検査で全保存Learner重みが有限、初期315ブロック一致、最終各273ブロック変化。
+NaN注入コピー検出/任意pickle global拒否を確認。実torch/Ray/ASRC/TensorFlowはローカル未起動。
+この格納値検査はBのCPUロードや正常時間終了を代替しない。API lastRunTimeが古いため実行版/内容/hashで新しさを確認。
+
+全体比較は未完了として保留、B途中重みを同時間条件に換算しない。Aの成功結果は保存し、固定Learner-50/提出ZIPは維持。
+次は入力/合法行動/方策出力/loss/勾配/更新前後を記録する診断、スレッド異常の親への伝播、強制停止時のログ回収を実装する。
+報酬や学習率を推測で変更せず、NaNを0埋めしない。修正版Notebook未作成、今の長時間Notebookをそのまま再実行しない。
+原因修正が学習条件を変える場合はA/Bを揃え直す。CPU独立比較はそれ以降。
+詳細はexperiments/2026-09-28_h4-gpu-comparison/error_result.md。

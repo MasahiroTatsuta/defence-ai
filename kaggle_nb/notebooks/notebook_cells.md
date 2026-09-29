@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-29保存版1回収**: defence-ai7のGPU比較はA正常（26 epoch/17,580更新/110試合）、BはNaNで未完了。
+Bの最後の保存は30 epoch/記録更新16,714、CSV132試合、外側時間切れ。比較全体は不成立、途中重みは診断用。
+**現在の長時間Notebookの再実行は不要。次は数値異常の記録と即停止・ログ保存を修正する。修正版Notebookは未作成。**
+A成功結果と全出力は保存済み。CPU比較は保留。
+[回収結果・次の作業](../../experiments/2026-09-28_h4-gpu-comparison/error_result.md)。以下は保存版1回収以前の履歴。
+
 **次回実行（2026-09-28準備済み、Kaggle未実行）**:
 [GPU比較Notebook](gpu_h4_comparison.ipynb) / [貼付4セル](gpu_h4_comparison_cells.md)を**新規Notebook（推奨名defence-ai7）**へインポート。
 GPU T4・Internet On、Inputは `masahirotatsuta/asrc-simulator-dist` と **defence-ai6保存版4 Outputの2点だけ**。
