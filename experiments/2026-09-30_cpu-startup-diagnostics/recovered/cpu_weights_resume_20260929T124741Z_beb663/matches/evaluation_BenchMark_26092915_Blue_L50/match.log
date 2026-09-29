@@ -1,0 +1,168 @@
+/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Blue
+
+---fight 1---
+=====Agent classes=====
+Agent_0  =  <class 'SubmissionAgent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+=====Policies=====
+Policy_0  =  <class 'SubmissionAgent.CpuPolicy'>
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+=====Policy Map (at reset)=====
+Blue_0_1:Agent_0:Policy_0  ->  Policy_0
+Blue_0_2:Agent_0:Policy_0  ->  Policy_0
+Blue_0_3:Agent_0:Policy_0  ->  Policy_0
+Blue_0_4:Agent_0:Policy_0  ->  Policy_0
+Red_1_1:Agent_1:Policy_1  ->  Policy_1
+Red_1_2:Agent_1:Policy_1  ->  Policy_1
+Red_1_3:Agent_1:Policy_1  ->  Policy_1
+Red_1_4:Agent_1:Policy_1  ->  Policy_1
+=====Agent to Asset map=====
+BlueE_Agent:r8_contest_models.R8ContestBlueEscortedAgent:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_0_1:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_0_2:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_0_3:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_0_4:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:r8_contest_models.R8ContestRedEscortedAgent:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_1_1:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF1
+}
+Red_1_2:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF2
+}
+Red_1_3:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF3
+}
+Red_1_4:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF4
+}
+Catched error in Blue. Blue action exceeded 3.0 seconds; original traceback saved in metrics.json
+Traceback (most recent call last):
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/helpers/action_timing.py", line 18, in __call__
+    return self.original_action(args,time_out)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/src/fight.py", line 588, in wrap_get_action_from_obs
+    return get_action_from_obs(*args)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/src/fight.py", line 585, in get_action_from_obs
+    actions[k] = policies[policyMapper(k)].step(o, rewards[k], terminateds[k] or truncateds[k], infos[k], k, observation_space[k], action_space[k])
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/helpers/experiment_runtime.py", line 146, in stepped
+    action=original_step(self,observation,reward,done,info,name,observation_space,action_space)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/SubmissionAgent/__init__.py", line 37, in step
+    action = native(super().step(observation, reward, done, info, agentFullName,
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/HandyRLUtility/StandaloneHandyRLPolicy.py", line 54, in step
+    outputs=map_r(self.model(observation,hidden), lambda o: o.detach().numpy().squeeze(0))
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/SubmissionAgent/R8ContestTorchNNSampleForHandyRL.py", line 248, in forward
+    core.append(torch.reshape(self.entity_invariant(
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/SubmissionAgent/GenericTorchModelUtil.py", line 310, in forward
+    src=layer(src,src_key_padding_mask)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/SubmissionAgent/SetTransformer.py", line 127, in forward
+    H = self.mab0(I, X, key_padding_mask=key_padding_mask)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/SubmissionAgent/SetTransformer.py", line 49, in forward
+    ret = super().forward(X, Y, Y,
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/activation.py", line 1373, in forward
+    attn_output, attn_output_weights = F.multi_head_attention_forward(
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/functional.py", line 6340, in multi_head_attention_forward
+    _check_key_padding_mask(key_padding_mask, src_len, bsz)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/functional.py", line 5984, in _check_key_padding_mask
+    torch._check_with(
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/__init__.py", line 1621, in _check_with
+    from torch.fx.experimental.symbolic_shapes import expect_true
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/fx/experimental/symbolic_shapes.py", line 67, in <module>
+    from torch.utils._sympy.functions import (
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/utils/_sympy/functions.py", line 9, in <module>
+    import sympy
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/__init__.py", line 111, in <module>
+    from .series import (Order, O, limit, Limit, gruntz, series, approximants,
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/series/__init__.py", line 4, in <module>
+    from .limits import limit, Limit
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/series/limits.py", line 1, in <module>
+    from sympy.calculus.accumulationbounds import AccumBounds
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/calculus/__init__.py", line 8, in <module>
+    from .util import (periodicity, not_empty_in, is_convex,
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/calculus/util.py", line 1, in <module>
+    from .accumulationbounds import AccumBounds, AccumulationBounds # noqa: F401
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/calculus/accumulationbounds.py", line 711, in <module>
+    def _eval_is_le(lhs, rhs): # noqa: F811
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/multipledispatch/core.py", line 62, in _
+    if ismethod(func):
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/sympy/multipledispatch/core.py", line 82, in ismethod
+    signature = inspect.signature(func)
+  File "/usr/lib/python3.10/inspect.py", line 3254, in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+  File "/usr/lib/python3.10/inspect.py", line 3002, in from_callable
+    return _signature_from_callable(obj, sigcls=cls,
+  File "/usr/lib/python3.10/inspect.py", line 2463, in _signature_from_callable
+    return _signature_from_function(sigcls, obj,
+  File "/usr/lib/python3.10/inspect.py", line 2325, in _signature_from_function
+    parameters.append(Parameter(name, annotation=annotation,
+  File "/usr/lib/python3.10/inspect.py", line 2639, in __init__
+    self._kind = _ParameterKind(kind)
+  File "/usr/lib/python3.10/enum.py", line 359, in __call__
+    def __call__(cls, value, names=None, *, module=None, qualname=None, type=None, start=1):
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/timeout_decorator/timeout_decorator.py", line 69, in handler
+    _raise_exception(timeout_exception, exception_message)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/timeout_decorator/timeout_decorator.py", line 45, in _raise_exception
+    raise exception()
+timeout_decorator.timeout_decorator.TimeoutError: 'Timed Out'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/src/fight.py", line 400, in run
+    blue_actions = step_foward(func = wrap_get_action_from_obs, args=(policies, rewards, terminateds, truncateds, infos, observation_space, action_space, policyMapper, obs, 'Blue'), time_out=time_out)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/payload/eval/src/fight.py", line 596, in step_foward
+    r = func(args, time_out)
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/helpers/action_timing.py", line 26, in __call__
+    raise RuntimeError(f'{team} action exceeded {time_out} seconds; original traceback saved in metrics.json') from exc
+RuntimeError: Blue action exceeded 3.0 seconds; original traceback saved in metrics.json
+
+Time elapsed: 3.130011796951294[s]
+winner= nocontest
+match 0: 33398340 [Bytes] so far
+
+num fights: 1
+
+Saved the result to /kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/matches/evaluation_BenchMark_26092915_Blue_L50/0/validation_results.json
+
+Traceback (most recent call last):
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/helpers/compare_validate.py", line 77, in <module>
+    main()
+  File "/kaggle/working/cpu_weights_resume_20260929T124741Z_beb663/helpers/compare_validate.py", line 63, in main
+    raise RuntimeError('Action evaluation failed; see metrics.json for original traceback')
+RuntimeError: Action evaluation failed; see metrics.json for original traceback

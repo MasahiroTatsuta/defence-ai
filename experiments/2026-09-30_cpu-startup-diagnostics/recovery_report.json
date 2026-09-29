@@ -1,0 +1,54 @@
+{
+  "status": "recovered_incomplete",
+  "kernel": "masahirotatsuta/defence-ai9",
+  "version": 2,
+  "run_id": "cpu_weights_resume_20260929T124741Z_beb663",
+  "completed_matches": 81,
+  "inherited": 33,
+  "new_completed": 48,
+  "smoke_completed": 12,
+  "evaluation_completed": 69,
+  "remaining": 51,
+  "action_errors": 1,
+  "elapsed_seconds": 12603.356484518,
+  "paired_groups_verified": 27,
+  "previous_replay": {
+    "status": "passed",
+    "frames": 750,
+    "actions_and_fighters_equal": true,
+    "policy_decisions_equal": true,
+    "results_equal": true,
+    "recovered_missile": {
+      "observed_at": 219.0,
+      "state": {
+        "alive": false,
+        "launched_time": {
+          "timeSystem": "TT",
+          "value": 218.0
+        },
+        "mode": null,
+        "pos": [
+          14266.601773626935,
+          14418.144507215176,
+          189.7385524930346
+        ],
+        "target": null,
+        "team": "Blue",
+        "vel": [
+          111.08557022551571,
+          -126.72525385170202,
+          563.5974224187977
+        ]
+      }
+    },
+    "note": "同じ失敗カードで記録修正以外の挙動が一致。全カードの再現保証ではない。"
+  },
+  "failed_card": "evaluation_BenchMark_26092915_Blue_L50",
+  "failed_wall_seconds": 3.1132912100001704,
+  "failed_cpu_seconds": 3.017604044999999,
+  "failed_peak_rss_bytes": 976556032,
+  "successful_max_action_seconds": 2.8252947830005724,
+  "successful_max_rss_bytes": 1012809728,
+  "adoption": "not_evaluable",
+  "diagnosis": "First Blue action timed out while lazily importing symbolic_shapes/SymPy. Contributions of earlier model load and inference are not timed separately."
+}
