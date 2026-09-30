@@ -2903,3 +2903,21 @@ run ID・分割番号・計画SHA・AgentファイルSHA・各対戦全出力SHA
 合成データで既知SEと2 SE境界、BenchMark/陣営悪化、SE=0、全4回回収前の選定禁止を確認。
 実torch/Ray/ASRC/TensorFlow未起動、新seedでの実Kaggle・性能・最終提出適合は未確認。
 手順と検証範囲：experiments/2026-09-30_b42-l50-fresh/result.md。
+
+
+## 2026-09-30: defence-ai12保存版1のB42/L50追加探索第1回48戦を回収
+
+保存版1/run cpu_b42_l50_p1_20260930T075955Z_3298e8。疎通8＋本評価40戦/24対、エラー0、3時間25分57秒。
+fetch_kernel.pyの取得関数で全801出力151,868,492 bytes＋API4原本を取得。API保存版/実4セルは回収前後で一致。
+API lastRunTimeは2026-09-27を返すため鮮度の根拠に使わず、実run ID/計画SHA/全原本SHAを照合した。
+今回OutputのPythonを実行せず、検査済みローカルコードで全48カードの結果・全35,788フレーム・判断・発射/残弾・24対を再検査。
+環境/補助コード/評価器/Agent/重み/固定ZIP/SHA/出所が一致。自軍35,740行動、最大行動/初回0.527867秒、最大RSS約0.883 GiB。
+初回モデル未ロードと3秒内ロード、最大4コア/7.5 GiB/6時間を維持。ログ原本とバイナリを分離しinventoryへ保存先/SHAを記録した。
+
+全4回168戦の残り120戦。第1回のみではnot_evaluable、途中スコア/対応差による採用・打切り・試合数追加をしない。
+旧132カード/再現戦/疎通8戦を本評価へ合算せず、固定L50/提出ZIP維持。候補選定後の独立追試/最終提出検査/GPU NaN解明は未完了。
+次は第2回cpu_b42_l50_part2.ipynb/貼付4セルを既存defence-ai12へImport、新しいSave & Run All。
+CPU/Internet Off、同じdefence-ai4保存版2＋defence-ai11保存版1 Output、新規Dataset/第1回Output追加不要。
+第2回はseed26093015〜19の40戦、目安2〜4時間/6時間上限。第1回再実行不要、実Kaggle第2回は未実行。
+第2回Notebook/4セル/計画/構文一致を確認。ローカルは標準ライブラリ解析のみ、実torch/Ray/ASRC/TensorFlow未起動。
+詳細: experiments/2026-09-30_b42-l50-fresh/part1_recovery_result.md。

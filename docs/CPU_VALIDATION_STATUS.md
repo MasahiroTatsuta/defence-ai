@@ -1,5 +1,13 @@
 # CPUでの確認状況（2026-09-30）
 
+**2026-09-30 defence-ai12保存版1回収：B42/L50第1回48戦の原本検査成功**
+疎通8＋本評価40戦/24対、エラー0、3時間25分57秒。801出力＋API4原本、全ログ/計画/コード/重み/SHAを照合。
+最大行動0.527867秒/RSS約0.883 GiB、初回モデルロードは3秒内。第1回再実行不要。
+次は[第2回40戦](../kaggle_nb/notebooks/cpu_b42_l50_part2.ipynb)を既存defence-ai12へImport、新しいSave & Run All。
+CPU/Internet Off、同じdefence-ai4保存版2＋defence-ai11保存版1 Output。目安2〜4時間/6時間上限、実Kaggle未実行。
+残り120戦、全4回/168戦/84対の原本照合前はnot_evaluable。旧結果・疎通を本評価へ合算しない。
+固定L50/提出ZIP維持、性能/独立追試/最終提出適合は未確定。[詳細](../experiments/2026-09-30_b42-l50-fresh/part1_recovery_result.md)。以下は回収前の履歴。
+
 **2026-09-30 B42/L50の追加探索Notebookを準備、実Kaggle未実行**
 同一初期化コード・新20 seed・赤青・2相手、本評価160戦＋疎通8戦を4分割48/40/40/40で固定。
 まず[第1回](../kaggle_nb/notebooks/cpu_b42_l50_part1.ipynb)を新規defence-ai12で実行。CPU/Internet Off、Inputはdefence-ai4保存版2とdefence-ai11保存版1 Output。

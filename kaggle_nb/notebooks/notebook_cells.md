@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 defence-ai12保存版1回収済み：次はB42/L50第2回40戦**
+第1回48戦/24対エラー0、3時間25分57秒。801出力＋API4原本を回収し全ログ/SHA/実4セルを再検査。第1回再実行不要。
+[第2回Notebook](cpu_b42_l50_part2.ipynb) / [貼付4セル](cpu_b42_l50_part2_cells.md) を**既存defence-ai12へImport**、新しいSave & Run All。
+CPU/Internet Off、Inputは同じ **defence-ai4保存版2 Output＋defence-ai11保存版1 Output**。新規Dataset/第1回Output追加不要。
+第2回seed26093015〜19、40戦、目安2〜4時間/全体6時間上限。実Kaggle第2回は未実行。
+全4回/168戦の残り120戦。全部の原本照合まで性能未判定、途中成績で停止/追加/採用しない。固定L50/提出ZIP維持。
+[回収と次の条件](../../experiments/2026-09-30_b42-l50-fresh/part1_recovery_result.md)。以下は回収前の履歴。
+
 **2026-09-30 次の実行：B42/L50追加探索の第1回（準備済み、実Kaggle未実行）**
 [第1回Notebook](cpu_b42_l50_part1.ipynb) / [貼付4セル](cpu_b42_l50_part1_cells.md) を**新規defence-ai12へImport**。
 CPU・Internet Off、Inputは **defence-ai4保存版2 Output＋defence-ai11保存版1 Output**。新しいDataset不要。

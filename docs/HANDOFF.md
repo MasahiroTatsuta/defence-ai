@@ -1,5 +1,15 @@
 # 引き継ぎ資料（最新更新: 2026-09-30）
 
+**最新回収・次の実行（2026-09-30、defence-ai12保存版1）**:
+B42/L50追加探索の第1回48戦（疎通8＋本評価40）/24対が完走し、エラー0。3時間25分57秒。
+全801出力＋API4原本を回収、実4セル/計画/コード/重み/SHA/全ログ/24対を再検査。最大行動0.527867秒/RSS約0.883 GiB。
+**次は[第2回Notebook](../kaggle_nb/notebooks/cpu_b42_l50_part2.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_b42_l50_part2_cells.md)を既存defence-ai12へImport、新しいSave & Run All。**
+CPU/Internet Off、Inputは同じdefence-ai4保存版2＋defence-ai11保存版1 Output。新規Dataset/第1回Output追加不要。
+第2回40戦、seed26093015〜19、目安2〜4時間/全体6時間。実Kaggle第2回は未実行、第1回再実行不要。
+全168戦の残り120戦（第2〜4回）。全4回/84対の回収照合前はnot_evaluable、途中成績による停止/追加/採用なし。
+固定L50/提出ZIP維持、旧132カード/再現戦/疎通8戦は本評価へ加算しない。
+[回収・検証・次の手順](../experiments/2026-09-30_b42-l50-fresh/part1_recovery_result.md)。以下は回収前の履歴。
+
 **次の実行を準備済み（2026-09-30、B42/L50追加探索、実Kaggle未実行）**:
 [第1回Notebook](../kaggle_nb/notebooks/cpu_b42_l50_part1.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_b42_l50_part1_cells.md)。
 **新規defence-ai12推奨、CPU/Internet Off、Inputはdefence-ai4保存版2＋defence-ai11保存版1のOutput2点。**
