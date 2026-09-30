@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 次の実行：82戦引継ぎ＋残り50戦**
+[Notebook](cpu_weight_resume50.ipynb) / [貼付4セル](cpu_weight_resume50_cells.md)を**新規Notebook（defence-ai11推奨）へImport**。
+CPU・Internet Off、Inputは**defence-ai4保存版2、defence-ai9保存版2、defence-ai10保存版2のOutput**の3点。
+新しい重みDatasetは不要。Save & Run All、目安2〜4時間/上限6時間。
+82戦と再現証拠12戦を再検査後、未実行50カードのみ実行。再現12戦を重複加算せず、過去の失敗/コードの版を保持する。
+132カード/44組が揃わなければ性能判定しない。3秒/7.5 GiB維持、エラー即停止、固定提出ZIP維持。実Kaggle未実行。
+[詳細](../../experiments/2026-09-30_cpu-weight-resume50/result.md)。以下は準備前の履歴。
+
 **2026-09-30 defence-ai10保存版2を回収済み**:
 CPU完走・再現確認13戦はエラー0、12戦の全経路一致と以前のタイムアウトカードの正常完走を確認。
 この13戦Notebookと初回診断の再実行は不要。次は残り50カードの再開Notebookを準備する段階（未作成・未実行）。
