@@ -1,5 +1,12 @@
 # Kaggle Notebook セル一式
 
+**2026-10-01 第3回をdefence-ai12保存版3で開始済み：重複Save & Run All不要**
+01:26:41 JSTにAPI開始、01:27:21時点running。第3回40戦（seed26093020〜24）、目安2〜4時間/全体6時間上限。
+Private/CPU/Internet Off、Inputはdefence-ai4保存版2＋defence-ai11保存版1 Output。実保存4セル/設定を照合済み。
+次は終了後にdefence-ai12保存版3を回収。cpu_b42_l50_p3_のrun ID/分割3/計画SHAで旧第2回出力との混同を防ぐ。
+結果/完走戦数は未回収。成功・失敗とも原本照合し、その後に第4回40戦へ進む。全4回前の候補選定なし。
+[実行記録・回収条件](../../experiments/2026-09-30_b42-l50-fresh/part3_launch_result.md)。以下は開始前の履歴。
+
 **2026-10-01 第2回defence-ai12保存版2を回収済み：次は第3回40戦**
 第2回40戦/20対エラー0、3時間4分31秒。全681出力＋API4原本、実4セル/コード/重み/計画/全ログ/SHA照合成功。
 [第3回Notebook](cpu_b42_l50_part3.ipynb) / [貼付4セル](cpu_b42_l50_part3_cells.md)、seed26093020〜24、40戦。

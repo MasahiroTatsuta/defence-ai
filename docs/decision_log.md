@@ -2957,3 +2957,20 @@ lastRunTimeは2026-09-27を返すため鮮度根拠に使わず、実run/計画/
 旧132カード/再現戦/疎通を本評価へ合算せず、途中成績による停止/追加/採用なし。独立追試/最終提出検査/GPU NaN解明は未完了。
 ローカルは標準ライブラリ解析のみ、実torch/Ray/ASRC/TensorFlow未起動。
 詳細: experiments/2026-09-30_b42-l50-fresh/part2_recovery_result.md。
+
+
+## 2026-10-01: 続きの依頼を受け、B42/L50第3回40戦をKaggle APIで開始
+
+開始前はdefence-ai12保存版2/第2回の実4セルと一致、session complete。第3回は未実行。
+第3回Notebook/貼付4セル/計画/全埋込みコードSHA/runner SHAを照合。第1〜2回1,490原本の保存先/サイズ/SHAを再検査。
+88カードが固定計画先頭88件と一致。Inputの最新保存版defence-ai4=2、defence-ai11=1を送信直前にも確認。
+Private/CPU/Internet Off/21600秒でPOST kernels/pushを1回送信。01:26:41 JSTに保存版3/kernel ID136498243を返却、invalid各sources/errorなし。
+01:27:21 JSTに保存版3、全4セルSHA、Private/CPU/Internet Off、同じInput2点とrunningを確認した。
+原本request/preflight/実行前metadata/status/response/保存metadata/status/reportの8点をpart3_launch/へ保存。
+前回と同じBearer認証を使用。認証値はヘッダに渡すだけで記録へ含めない。CLI/Ray/シミュレータはローカルで起動していない。
+
+第3回はseed26093020〜24の40戦、目安2〜4時間/6時間上限。結果/完走戦数は未回収、重複Import/Save & Run All不要。
+終了後に保存版3/cpu_b42_l50_p3_接頭辞/分割3/計画SHAを確認して成功・失敗の原本を回収する。
+実行中のAPIが旧第2回Outputを返しても新結果へ計上しない。第4回は第3回の回収/検査後に開始する。
+確認済み88戦/44対を保持し、今回の未確認戦数を累計へ加算しない。全4回/168戦/84対まで性能not_evaluable。
+固定L50/提出ZIP維持、途中成績で停止/追加/採用なし。詳細: experiments/2026-09-30_b42-l50-fresh/part3_launch_result.md。
