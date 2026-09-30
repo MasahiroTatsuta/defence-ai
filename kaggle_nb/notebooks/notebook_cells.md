@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 defence-ai10保存版2を回収済み**:
+CPU完走・再現確認13戦はエラー0、12戦の全経路一致と以前のタイムアウトカードの正常完走を確認。
+この13戦Notebookと初回診断の再実行は不要。次は残り50カードの再開Notebookを準備する段階（未作成・未実行）。
+旧81戦＋新規完走1戦＝異なる完走カード82。再現12戦を追加標本に数えず、旧原本/コードの版を保持して引継ぐ。
+[回収結果と次の条件](../../experiments/2026-09-30_cpu-startup-replay/recovery_result.md)。以下は回収前の履歴。
+
 **2026-09-30 次の実行：対策候補の完走・再現確認13戦**
 [Notebook](cpu_startup_replay.ipynb) / [貼付4セル](cpu_startup_replay_cells.md)を**既存defence-ai10へImport**。
 CPU・Internet Off、Inputは同じdefence-ai4保存版2 Output＋defence-ai9保存版2 Output。既存の3重みDatasetは残してよい。

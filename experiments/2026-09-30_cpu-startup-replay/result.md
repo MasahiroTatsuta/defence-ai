@@ -1,5 +1,7 @@
 # CPU完走・再現確認の準備（2026-09-30）
 
+**追記**: defence-ai10保存版2で13戦の回収完了。[回収結果](recovery_result.md)を参照。以下は実行前の記録。
+
 変更前コミット `23a8942`。初回診断で確認した候補を同じSHAのまま使う。
 [実行手順](plan.md) / [Notebook](../../kaggle_nb/notebooks/cpu_startup_replay.ipynb) / [貼付4セル](../../kaggle_nb/notebooks/cpu_startup_replay_cells.md)。
 
