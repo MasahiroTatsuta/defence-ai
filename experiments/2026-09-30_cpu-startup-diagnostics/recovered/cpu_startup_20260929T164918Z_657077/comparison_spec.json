@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "candidates": [
+    "L50",
+    "A26",
+    "B42"
+  ],
+  "opponents": [
+    "H4",
+    "BenchMark"
+  ],
+  "colors": [
+    "Red",
+    "Blue"
+  ],
+  "planned_matches": 0,
+  "deadline_seconds": 3600,
+  "match_timeout_seconds": 180,
+  "baseline_commit": "f4e87ab",
+  "instrumentation_run": "shot_threshold_20260928T013434Z_92442c",
+  "runtime_kernel": "masahirotatsuta/defence-ai4",
+  "runtime_version": 2,
+  "weight_zip_name": "cpu_weight_candidates_20260929.zip",
+  "weight_zip_sha256": "7ca83266cc12e523004dc67d59632757043206dbdee11cd5014df8977f8aefeb",
+  "weight_zip_bytes": 11861262,
+  "weight_manifest": {
+    "schema": 1,
+    "bundle": "cpu_weight_candidates_20260929",
+    "candidates": {
+      "L50": {
+        "file": "weights/L50.pth",
+        "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai2",
+        "source_version": 4,
+        "source_run": "training/20260921142314",
+        "epoch": 50,
+        "optimizer_updates": 38126,
+        "note": "固定提出候補Learner-50。追加学習の共通初期値。"
+      },
+      "A26": {
+        "file": "weights/A26.pth",
+        "sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai7",
+        "source_version": 1,
+        "source_checkpoint": "checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+        "epoch": 26,
+        "optimizer_updates": 17580,
+        "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+      },
+      "B42": {
+        "file": "weights/B42.pth",
+        "sha256": "22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai7",
+        "source_version": 2,
+        "source_checkpoint": "checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth",
+        "epoch": 42,
+        "optimizer_updates": 19159,
+        "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+      }
+    },
+    "note": "CPU比較用入力。提出用ZIPではない。A約3h/B診断付き約4hの固定候補比較。"
+  },
+  "checkpoint_text": {
+    "L50": "{\n  \"status\": \"passed\",\n  \"checkpoint\": \"training/20260921142314/policies/checkpoints/Learner-50.pth\",\n  \"sha256\": \"0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d\",\n  \"epoch\": 50,\n  \"target_epochs\": null,\n  \"reached_target\": true,\n  \"optimizer_updates\": 38126.0,\n  \"finite_loss_samples\": 300,\n  \"generated_matches\": 206,\n  \"cpu_load\": true,\n  \"note\": \"6\\u6642\\u9593\\u5b66\\u7fd2\\u306e\\u7d42\\u4e86\\u30fb\\u6709\\u9650\\u91cd\\u307f\\u78ba\\u8a8d\\u3002CPU\\u5bfe\\u6226\\u6027\\u80fd\\u306f\\u672a\\u8a55\\u4fa1\\u3002\",\n  \"training_elapsed_seconds\": 22072.0,\n  \"target_training_seconds\": 21600\n}\n",
+    "A26": "{\n  \"candidate\": \"A26\",\n  \"file\": \"weights/A26.pth\",\n  \"sha256\": \"e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 1,\n  \"source_checkpoint\": \"checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth\",\n  \"epoch\": 26,\n  \"optimizer_updates\": 17580,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n",
+    "B42": "{\n  \"candidate\": \"B42\",\n  \"file\": \"weights/B42.pth\",\n  \"sha256\": \"22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 2,\n  \"source_checkpoint\": \"checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth\",\n  \"epoch\": 42,\n  \"optimizer_updates\": 19159,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n"
+  },
+  "auto_adopt": false,
+  "helper_sha256": {
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+    "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+    "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+    "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+    "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+    "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+    "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+    "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+    "compare_validate.py": "83239e523bf9fad3762c80654ee6677552eb1417c41a0f507cc8bf83f2718588",
+    "inspect_decisions.py": "b223abe0b50e009d8d6fa50fd104cdc5b1dcbe09f240fc8e96bd5682ac9aeaf7",
+    "check_outputs.py": "52d18cdf6e5261a01b4e6af177b606e9d052828b44709f4c499c4fc8725b6d1b",
+    "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+    "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+    "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+    "analyze_weights.py": "7ed8762ea8f2585191266f28f6d60692e423314091c96a4f3dd5ed07d684cb2b",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "resume_state.py": "8ed3654bd68eaa9bec27c6e777b40c456ad5ddba666c1b06c3596685e0702b76",
+    "replay_check.py": "e6e7028a56a75111e552343c81a01ef6fed1e07b579720135ef8f2d0da5d249f",
+    "first_action_probe.py": "9bd519c7a8a6a10e923dd1998bbb2cbf56cc43371f0edfd631cc87dfd948b4c5"
+  },
+  "base_notebook_code_sha256": [
+    "92a09562d90ed10bbe39ae27b9f1c781d99e86ab1752a6bf7b990158cdf136a1",
+    "def463379cd89197901dd8ed0678ef5b21b147b6d37d0a04c59276f3a8599542",
+    "eb9e4738218b1ad35d8f4048f002b55f95f423dd62824214fb78b87fa9ba9a8a"
+  ],
+  "revision": 1,
+  "change": "Temporary Agent eager dependency import; model load remains inside first timed action",
+  "experiment": "cpu_startup_diagnostics"
+}

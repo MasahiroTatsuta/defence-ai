@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 defence-ai10保存版1の回収完了**:
+CPU初回行動診断28回は正常終了。元コード平均2.067秒、依存import候補0.364秒、両者タイムアウト0、初回行動一致。
+診断Notebookの再実行は不要。次は候補コードで全対戦再現12戦＋前回失敗カード1戦を準備する段階（Notebook未作成）。
+完走済み81戦を保持、残り51戦は未再開。初回行動診断を完走数/性能比較へ加算しない。
+[回収結果と次の確認条件](../../experiments/2026-09-30_cpu-startup-diagnostics/diagnostic_result.md)。以下は回収前の履歴。
+
 **2026-09-30 最新回収後：残り51戦の前に短い起動診断**
 defence-ai9保存版2は81/132戦を検査通過後、L50の初回行動が3秒を超えて停止。原本/完走81戦を保存済み。
 [CPU初回行動診断Notebook](cpu_startup_diagnostics.ipynb) / [貼付4セル](cpu_startup_diagnostics_cells.md)。

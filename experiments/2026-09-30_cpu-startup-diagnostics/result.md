@@ -1,5 +1,7 @@
 # 保存版2の回収と初回行動診断の準備（2026-09-30）
 
+**追記**: defence-ai10保存版1の初回行動診断は回収完了。[診断結果](diagnostic_result.md)を参照。以下は診断実行前の記録。
+
 ## 回収結果
 
 `masahirotatsuta/defence-ai9` 保存版2、実行ID `cpu_weights_resume_20260929T124741Z_beb663`。

@@ -1,0 +1,2857 @@
+{
+  "status": "startup_diagnostics_complete_pending_recovery",
+  "zip_sha256": "a9044de9fb2d1d6feaaf4e656c9b4ace20089927f4f219def75d1ad0014f8d54",
+  "source_run": "cpu_confirmation_20260922T170812Z_17c5d3",
+  "matches": [],
+  "error_matches": 0,
+  "active_match": null,
+  "planned_matches": 0,
+  "planned_trials": 28,
+  "input_bundle": "/kaggle/input/notebooks/masahirotatsuta/defence-ai4/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle",
+  "runtime_bundle_selection": [
+    {
+      "path": "/kaggle/input/notebooks/masahirotatsuta/defence-ai4/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle",
+      "reason": "eligible"
+    },
+    {
+      "path": "/kaggle/input/notebooks/masahirotatsuta/defence-ai9/cpu_weights_resume_20260929T124741Z_beb663",
+      "reason": "runtime_archive_missing"
+    }
+  ],
+  "network_check": {
+    "probes": [
+      {
+        "address": "1.1.1.1",
+        "reachable": false,
+        "error": "TimeoutError"
+      },
+      {
+        "address": "8.8.8.8",
+        "reachable": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "requires_saved_metadata_internet_off": true
+  },
+  "comparison": {
+    "schema": 1,
+    "candidates": [
+      "L50",
+      "A26",
+      "B42"
+    ],
+    "opponents": [
+      "H4",
+      "BenchMark"
+    ],
+    "colors": [
+      "Red",
+      "Blue"
+    ],
+    "planned_matches": 0,
+    "deadline_seconds": 3600,
+    "match_timeout_seconds": 180,
+    "baseline_commit": "f4e87ab",
+    "instrumentation_run": "shot_threshold_20260928T013434Z_92442c",
+    "runtime_kernel": "masahirotatsuta/defence-ai4",
+    "runtime_version": 2,
+    "weight_zip_name": "cpu_weight_candidates_20260929.zip",
+    "weight_zip_sha256": "7ca83266cc12e523004dc67d59632757043206dbdee11cd5014df8977f8aefeb",
+    "weight_zip_bytes": 11861262,
+    "weight_manifest": {
+      "schema": 1,
+      "bundle": "cpu_weight_candidates_20260929",
+      "candidates": {
+        "L50": {
+          "file": "weights/L50.pth",
+          "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai2",
+          "source_version": 4,
+          "source_run": "training/20260921142314",
+          "epoch": 50,
+          "optimizer_updates": 38126,
+          "note": "固定提出候補Learner-50。追加学習の共通初期値。"
+        },
+        "A26": {
+          "file": "weights/A26.pth",
+          "sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai7",
+          "source_version": 1,
+          "source_checkpoint": "checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+          "epoch": 26,
+          "optimizer_updates": 17580,
+          "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+        },
+        "B42": {
+          "file": "weights/B42.pth",
+          "sha256": "22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai7",
+          "source_version": 2,
+          "source_checkpoint": "checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth",
+          "epoch": 42,
+          "optimizer_updates": 19159,
+          "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+        }
+      },
+      "note": "CPU比較用入力。提出用ZIPではない。A約3h/B診断付き約4hの固定候補比較。"
+    },
+    "checkpoint_text": {
+      "L50": "{\n  \"status\": \"passed\",\n  \"checkpoint\": \"training/20260921142314/policies/checkpoints/Learner-50.pth\",\n  \"sha256\": \"0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d\",\n  \"epoch\": 50,\n  \"target_epochs\": null,\n  \"reached_target\": true,\n  \"optimizer_updates\": 38126.0,\n  \"finite_loss_samples\": 300,\n  \"generated_matches\": 206,\n  \"cpu_load\": true,\n  \"note\": \"6\\u6642\\u9593\\u5b66\\u7fd2\\u306e\\u7d42\\u4e86\\u30fb\\u6709\\u9650\\u91cd\\u307f\\u78ba\\u8a8d\\u3002CPU\\u5bfe\\u6226\\u6027\\u80fd\\u306f\\u672a\\u8a55\\u4fa1\\u3002\",\n  \"training_elapsed_seconds\": 22072.0,\n  \"target_training_seconds\": 21600\n}\n",
+      "A26": "{\n  \"candidate\": \"A26\",\n  \"file\": \"weights/A26.pth\",\n  \"sha256\": \"e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 1,\n  \"source_checkpoint\": \"checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth\",\n  \"epoch\": 26,\n  \"optimizer_updates\": 17580,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n",
+      "B42": "{\n  \"candidate\": \"B42\",\n  \"file\": \"weights/B42.pth\",\n  \"sha256\": \"22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 2,\n  \"source_checkpoint\": \"checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth\",\n  \"epoch\": 42,\n  \"optimizer_updates\": 19159,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n"
+    },
+    "auto_adopt": false,
+    "helper_sha256": {
+      "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+      "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+      "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+      "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+      "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+      "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+      "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+      "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+      "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+      "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+      "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+      "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+      "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+      "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+      "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+      "compare_validate.py": "83239e523bf9fad3762c80654ee6677552eb1417c41a0f507cc8bf83f2718588",
+      "inspect_decisions.py": "b223abe0b50e009d8d6fa50fd104cdc5b1dcbe09f240fc8e96bd5682ac9aeaf7",
+      "check_outputs.py": "52d18cdf6e5261a01b4e6af177b606e9d052828b44709f4c499c4fc8725b6d1b",
+      "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+      "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+      "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+      "analyze_weights.py": "7ed8762ea8f2585191266f28f6d60692e423314091c96a4f3dd5ed07d684cb2b",
+      "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+      "resume_state.py": "8ed3654bd68eaa9bec27c6e777b40c456ad5ddba666c1b06c3596685e0702b76",
+      "replay_check.py": "e6e7028a56a75111e552343c81a01ef6fed1e07b579720135ef8f2d0da5d249f",
+      "first_action_probe.py": "9bd519c7a8a6a10e923dd1998bbb2cbf56cc43371f0edfd631cc87dfd948b4c5"
+    },
+    "base_notebook_code_sha256": [
+      "92a09562d90ed10bbe39ae27b9f1c781d99e86ab1752a6bf7b990158cdf136a1",
+      "def463379cd89197901dd8ed0678ef5b21b147b6d37d0a04c59276f3a8599542",
+      "eb9e4738218b1ad35d8f4048f002b55f95f423dd62824214fb78b87fa9ba9a8a"
+    ],
+    "revision": 1,
+    "change": "Temporary Agent eager dependency import; model load remains inside first timed action",
+    "experiment": "cpu_startup_diagnostics"
+  },
+  "weight_input": {
+    "kind": "directory",
+    "source": "/kaggle/input/notebooks/masahirotatsuta/defence-ai9/cpu_weights_resume_20260929T124741Z_beb663/weights_input",
+    "manifest": {
+      "schema": 1,
+      "bundle": "cpu_weight_candidates_20260929",
+      "candidates": {
+        "L50": {
+          "file": "weights/L50.pth",
+          "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai2",
+          "source_version": 4,
+          "source_run": "training/20260921142314",
+          "epoch": 50,
+          "optimizer_updates": 38126,
+          "note": "固定提出候補Learner-50。追加学習の共通初期値。"
+        },
+        "A26": {
+          "file": "weights/A26.pth",
+          "sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai7",
+          "source_version": 1,
+          "source_checkpoint": "checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+          "epoch": 26,
+          "optimizer_updates": 17580,
+          "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+        },
+        "B42": {
+          "file": "weights/B42.pth",
+          "sha256": "22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33",
+          "bytes": 4360524,
+          "source_kernel": "masahirotatsuta/defence-ai7",
+          "source_version": 2,
+          "source_checkpoint": "checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth",
+          "epoch": 42,
+          "optimizer_updates": 19159,
+          "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+        }
+      },
+      "note": "CPU比較用入力。提出用ZIPではない。A約3h/B診断付き約4hの固定候補比較。"
+    }
+  },
+  "environment": {
+    "status": "passed_with_known_metadata_conflicts",
+    "versions": {
+      "tensorflow": "2.13.0",
+      "torch": "2.7.0+cpu",
+      "ray": "2.46.0",
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.6.1",
+      "lightgbm": "4.5.0",
+      "timeout-decorator": "0.5.0",
+      "opencv-python-headless": "4.11.0.86",
+      "protobuf": "4.25.8",
+      "typing-extensions": "4.15.0"
+    },
+    "cuda_visible": false,
+    "matplotlib_backend": "Agg",
+    "known_dependency_conflicts": [
+      "tensorflow 2.13.0 has requirement numpy<=1.24.3,>=1.22, but you have numpy 1.26.4.",
+      "tensorflow 2.13.0 has requirement typing-extensions<4.6.0,>=3.6.6, but you have typing-extensions 4.15.0."
+    ],
+    "note": "指定版importと4関数を確認。strict重みロードと実行時間は対戦時に検査。"
+  },
+  "trials": [
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.675811020000026,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.540617082999972,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946479104,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.590232625999988,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.36572150099999945
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.3659855840000432
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Red_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.29872450400000616,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.053205114999969,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966144000,
+      "peak_traced_bytes": 38299912,
+      "process_import_seconds": 6.649960778999969,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          2.225803041
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          2.2274840239999776
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Red_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3014020980000396,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.744452712999987,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966266880,
+      "peak_traced_bytes": 38299646,
+      "process_import_seconds": 6.583723281000005,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          1.9545746349999993
+        ],
+        "Red": [
+          0.0002371090000004017
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          1.9551951679999888
+        ],
+        "Red": [
+          0.0002409019999731754
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Blue_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.6927049569999895,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.50603167099996,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946647040,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.554205739999986,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.3551281450000001
+        ],
+        "Red": [
+          0.00023168999999967355
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.3551829489999818
+        ],
+        "Red": [
+          0.00023608800000829433
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Blue_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.6853037150000318,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.513850611999999,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946528256,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.55242108799996,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.35248223099999976
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.3525689300000181
+        ]
+      },
+      "weight": "A26",
+      "repeat": 1,
+      "directory": "trials/A26_Red_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.30192833099999916,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.640377688000001,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966094848,
+      "peak_traced_bytes": 38301925,
+      "process_import_seconds": 6.510373412999968,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9386615660000004
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9394832230000247
+        ]
+      },
+      "weight": "A26",
+      "repeat": 1,
+      "directory": "trials/A26_Red_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.300514354000029,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.655912730000068,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966156288,
+      "peak_traced_bytes": 38304774,
+      "process_import_seconds": 6.50449013299999,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          1.9718886209999997
+        ],
+        "Red": [
+          0.0002103780000002331
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          1.9725138160000597
+        ],
+        "Red": [
+          0.00021454999989600765
+        ]
+      },
+      "weight": "A26",
+      "repeat": 1,
+      "directory": "trials/A26_Blue_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.662427106999985,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.548656566999966,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 945934336,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.57802888599997,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.3678098829999996
+        ],
+        "Red": [
+          0.0002133319999995109
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.3678884600000174
+        ],
+        "Red": [
+          0.00021635500002048502
+        ]
+      },
+      "weight": "A26",
+      "repeat": 1,
+      "directory": "trials/A26_Blue_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.6722288470000422,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.551156413999934,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946405376,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.604454628999974,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.3594302510000009
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.3595594590000246
+        ]
+      },
+      "weight": "B42",
+      "repeat": 1,
+      "directory": "trials/B42_Red_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3010399839999991,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.730338454999924,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 967585792,
+      "peak_traced_bytes": 38295970,
+      "process_import_seconds": 6.5844996889999265,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9656337820000012
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9670099369999434
+        ]
+      },
+      "weight": "B42",
+      "repeat": 1,
+      "directory": "trials/B42_Red_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.31859617400004936,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.932503655000005,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966234112,
+      "peak_traced_bytes": 38300864,
+      "process_import_seconds": 6.6079792210000505,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          2.022762198999999
+        ],
+        "Red": [
+          0.00023410500000053958
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          2.0275663410000107
+        ],
+        "Red": [
+          0.00023781900006270007
+        ]
+      },
+      "weight": "B42",
+      "repeat": 1,
+      "directory": "trials/B42_Blue_26092914_1_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.6823369960000036,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.538941989000023,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 948146176,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.629494081999951,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.3544974080000003
+        ],
+        "Red": [
+          0.00021960700000001054
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.3546162910000703
+        ],
+        "Red": [
+          0.00022271399996043328
+        ]
+      },
+      "weight": "B42",
+      "repeat": 1,
+      "directory": "trials/B42_Blue_26092914_1_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 2,
+            "shotInterval": 3,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 9
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 2
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 3,
+            "shotInterval": 1,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 0
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 4,
+            "shotInterval": 4,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7138724789999742,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.931500873999994,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 934727680,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.977597461999949,
+      "seed": 26092915,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.37764827300000015
+        ],
+        "Red": [
+          0.00022390700000052277
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.377753734999942
+        ],
+        "Red": [
+          0.0002272149999953399
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Blue_26092915_1_eager_dependency",
+      "reference_action_checked": false
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 2,
+            "shotInterval": 3,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 9
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 2
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 3,
+            "shotInterval": 1,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 0
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 4,
+            "shotInterval": 4,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3384155799999462,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 11.694772615000034,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 953819136,
+      "peak_traced_bytes": 38311826,
+      "process_import_seconds": 8.209894349000024,
+      "seed": 26092915,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          2.1661143429999985
+        ],
+        "Red": [
+          0.00023338100000103168
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          2.1672945450000043
+        ],
+        "Red": [
+          0.00023645999999644118
+        ]
+      },
+      "weight": "L50",
+      "repeat": 1,
+      "directory": "trials/L50_Blue_26092915_1_original",
+      "reference_action_checked": false
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3373154150000346,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.827269787999967,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966438912,
+      "peak_traced_bytes": 38300262,
+      "process_import_seconds": 7.197669845000064,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          2.250716111000001
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          2.253487584000027
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Red_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7237527130000672,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.029100948000064,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 947027968,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.955157370000052,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.37242911299999903
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.37281250199998794
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Red_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.6939557560000367,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.756293057999983,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946339840,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.820246466999947,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.35551323199999985
+        ],
+        "Red": [
+          0.00025043000000124493
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.35555108000005475
+        ],
+        "Red": [
+          0.00025403600000117876
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Blue_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3272866149999345,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.241944242000045,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 965918720,
+      "peak_traced_bytes": 38299646,
+      "process_import_seconds": 6.821346538000057,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          2.1718591519999997
+        ],
+        "Red": [
+          0.000230116999999197
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          2.173000648000084
+        ],
+        "Red": [
+          0.0002348159999883137
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Blue_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3395837120000351,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.12384096400001,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 966090752,
+      "peak_traced_bytes": 38303549,
+      "process_import_seconds": 6.885514511999986,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9817759209999988
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9829072989999759
+        ]
+      },
+      "weight": "A26",
+      "repeat": 2,
+      "directory": "trials/A26_Red_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7152975510000488,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.934184376999951,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 948654080,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.9420626200000015,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.38308818600000016
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.38327703000004476
+        ]
+      },
+      "weight": "A26",
+      "repeat": 2,
+      "directory": "trials/A26_Red_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7089612739999893,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.96301931000005,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 948072448,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.987602364000054,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.3656868969999998
+        ],
+        "Red": [
+          0.0002571499999994842
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.36598170699994625
+        ],
+        "Red": [
+          0.00026074400000197784
+        ]
+      },
+      "weight": "A26",
+      "repeat": 2,
+      "directory": "trials/A26_Blue_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 0,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 2,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 8,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.32713833799994063,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.331376686999988,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 965402624,
+      "peak_traced_bytes": 38301393,
+      "process_import_seconds": 6.832881973999974,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          2.2778079780000002
+        ],
+        "Red": [
+          0.00021843199999871388
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          2.2793287660000487
+        ],
+        "Red": [
+          0.00022138600002108433
+        ]
+      },
+      "weight": "A26",
+      "repeat": 2,
+      "directory": "trials/A26_Blue_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.34273171500001354,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.000429194999924,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 965640192,
+      "peak_traced_bytes": 38300031,
+      "process_import_seconds": 6.746034202000033,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9665452069999994
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          1.9691761490000772
+        ]
+      },
+      "weight": "B42",
+      "repeat": 2,
+      "directory": "trials/B42_Red_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Red_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 5
+          }
+        ],
+        "Red_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Red_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Red_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7294771289999744,
+      "color": "Red",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.858329914000024,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946860032,
+      "peak_traced_bytes": 4467819,
+      "process_import_seconds": 6.860260427000071,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [],
+        "Red": [
+          0.36371086299999966
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [],
+        "Red": [
+          0.3640099609999652
+        ]
+      },
+      "weight": "B42",
+      "repeat": 2,
+      "directory": "trials/B42_Red_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.7011384190000172,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.801103065000007,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 946573312,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.851889365000034,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.36150824599999964
+        ],
+        "Red": [
+          0.0002241289999993512
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.3615828509999801
+        ],
+        "Red": [
+          0.00022930299996914982
+        ]
+      },
+      "weight": "B42",
+      "repeat": 2,
+      "directory": "trials/B42_Blue_26092914_2_eager_dependency",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 10
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 2,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 6
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 7,
+            "shotInterval": 1,
+            "shotThreshold": 3,
+            "target": 0,
+            "turn": 1
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 5,
+            "shotInterval": 3,
+            "shotThreshold": 0,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.3276959340000758,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 10.082127670999967,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 965820416,
+      "peak_traced_bytes": 38300400,
+      "process_import_seconds": 6.902201524999896,
+      "seed": 26092914,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          1.9653461960000005
+        ],
+        "Red": [
+          0.00022305500000108225
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          1.9659716060000392
+        ],
+        "Red": [
+          0.0002260619999105984
+        ]
+      },
+      "weight": "B42",
+      "repeat": 2,
+      "directory": "trials/B42_Blue_26092914_2_original",
+      "reference_action_checked": true
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 2,
+            "shotInterval": 3,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 9
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 2
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 3,
+            "shotInterval": 1,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 0
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 4,
+            "shotInterval": 4,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.31900286600000527,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 9.954389373000026,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "original",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_action": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 956297216,
+      "peak_traced_bytes": 38314849,
+      "process_import_seconds": 6.7687440480000305,
+      "seed": 26092915,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          2.054277278
+        ],
+        "Red": [
+          0.0002477739999999784
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          2.055143412999996
+        ],
+        "Red": [
+          0.0002525630000036472
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Blue_26092915_2_original",
+      "reference_action_checked": false
+    },
+    {
+      "action_failures": [],
+      "actions": {
+        "Blue_0_1:Agent_0:Policy_0": [
+          {
+            "pitch": 2,
+            "shotInterval": 3,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 9
+          }
+        ],
+        "Blue_0_2:Agent_0:Policy_0": [
+          {
+            "pitch": 1,
+            "shotInterval": 1,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 2
+          }
+        ],
+        "Blue_0_3:Agent_0:Policy_0": [
+          {
+            "pitch": 3,
+            "shotInterval": 1,
+            "shotThreshold": 4,
+            "target": 0,
+            "turn": 0
+          }
+        ],
+        "Blue_0_4:Agent_0:Policy_0": [
+          {
+            "pitch": 4,
+            "shotInterval": 4,
+            "shotThreshold": 1,
+            "target": 0,
+            "turn": 1
+          }
+        ]
+      },
+      "agent_install_seconds": 0.701486275000093,
+      "color": "Blue",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "elapsed_seconds": 8.763270969000018,
+      "full_match": false,
+      "includes_first_model_load": true,
+      "mode": "eager_dependency",
+      "model_unloaded_before_action": true,
+      "modules_after_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_after_agent_import": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_action": {
+        "sympy": true,
+        "torch.fx.experimental.symbolic_shapes": true
+      },
+      "modules_before_agent_import": {
+        "sympy": false,
+        "torch.fx.experimental.symbolic_shapes": false
+      },
+      "note": "依存importの初期化時間を別途記録。重みロードと4機初回行動は3秒内。初回だけの診断で対戦成績/提出適合は未判定。",
+      "peak_rss_bytes": 934592512,
+      "peak_traced_bytes": 4467298,
+      "process_import_seconds": 6.884290634999957,
+      "seed": 26092915,
+      "status": "first_action_completed",
+      "team_action_cpu_seconds": {
+        "Blue": [
+          0.3588146070000011
+        ],
+        "Red": [
+          0.00022910800000097709
+        ]
+      },
+      "team_action_seconds": {
+        "Blue": [
+          0.3588889119999976
+        ],
+        "Red": [
+          0.00023256100007529312
+        ]
+      },
+      "weight": "L50",
+      "repeat": 2,
+      "directory": "trials/L50_Blue_26092915_2_eager_dependency",
+      "reference_action_checked": false
+    }
+  ],
+  "full_matches": 0,
+  "diagnostic_status": "complete",
+  "active_trial": null,
+  "elapsed_seconds": 553.7155485300001
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "bundle": "cpu_weight_candidates_20260929",
+  "candidates": {
+    "L50": {
+      "file": "weights/L50.pth",
+      "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+      "bytes": 4360524,
+      "source_kernel": "masahirotatsuta/defence-ai2",
+      "source_version": 4,
+      "source_run": "training/20260921142314",
+      "epoch": 50,
+      "optimizer_updates": 38126,
+      "note": "固定提出候補Learner-50。追加学習の共通初期値。"
+    },
+    "A26": {
+      "file": "weights/A26.pth",
+      "sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+      "bytes": 4360524,
+      "source_kernel": "masahirotatsuta/defence-ai7",
+      "source_version": 1,
+      "source_checkpoint": "checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+      "epoch": 26,
+      "optimizer_updates": 17580,
+      "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+    },
+    "B42": {
+      "file": "weights/B42.pth",
+      "sha256": "22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33",
+      "bytes": 4360524,
+      "source_kernel": "masahirotatsuta/defence-ai7",
+      "source_version": 2,
+      "source_checkpoint": "checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth",
+      "epoch": 42,
+      "optimizer_updates": 19159,
+      "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+    }
+  },
+  "note": "CPU比較用入力。提出用ZIPではない。A約3h/B診断付き約4hの固定候補比較。"
+}
