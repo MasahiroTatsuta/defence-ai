@@ -1,5 +1,15 @@
 # 引き継ぎ資料（最新更新: 2026-09-30）
 
+**次の実行を準備済み（2026-09-30、実Kaggle未実行）**:
+[CPU完走・再現確認Notebook](../kaggle_nb/notebooks/cpu_startup_replay.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_startup_replay_cells.md)。
+**既存defence-ai10へImport、CPU/Internet Off、Inputは同じdefence-ai4保存版2 Output＋defence-ai9保存版2 Output。**
+追加済み3重みDatasetは残してよい。新しいDatasetやdefence-ai10自身のOutputは不要。新しいSave & Run All。
+診断済みimport候補で、seed26092914の3重み×赤青×2相手の12戦を全経路照合後、前回失敗カード1戦を完走確認。
+13戦で停止。目安60〜90分/全体3時間上限。モデルロードを含む3秒/7.5 GiB/最大4コアを維持し、不一致・エラーは即停止。
+実ログ12戦の再検査・4セル13戦の代用実行・改変/異常停止テスト通過。実Kaggleでの完走・同値性は未確認。
+既存81戦/無効試合/固定提出ZIPを保持、残り51戦へ自動続行せず、13戦を81戦へ自動合算しない。
+変更前23a8942。[手順・実装・検証範囲](../experiments/2026-09-30_cpu-startup-replay/result.md)。以下は準備前の履歴。
+
 **最新回収（2026-09-30、defence-ai10保存版1）**:
 初回行動診断28/28正常終了、9分14秒。全412出力＋API4原本を回収し、実Notebook/コード/重み/SHA/28試行を照合。
 元コード14回の初回行動平均2.06683秒（最大2.27933）、依存import候補14回は平均0.36398秒（最大0.38328）。両者タイムアウト0。

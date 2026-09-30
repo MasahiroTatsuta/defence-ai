@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 次の実行：対策候補の完走・再現確認13戦**
+[Notebook](cpu_startup_replay.ipynb) / [貼付4セル](cpu_startup_replay_cells.md)を**既存defence-ai10へImport**。
+CPU・Internet Off、Inputは同じdefence-ai4保存版2 Output＋defence-ai9保存版2 Output。既存の3重みDatasetは残してよい。
+新しいSave & Run All、目安60〜90分/上限3時間。新しいDataset・defence-ai10自身のOutput追加は不要。
+12戦の全経路一致後、前回タイムアウト1戦を完走検査して停止。実行前後のSHAと3秒/7.5 GiBを維持。
+軽量検証成功、実Kaggle未実行。元81戦へ自動合算せず、残り51戦へ自動続行しない。
+[詳細](../../experiments/2026-09-30_cpu-startup-replay/result.md)。以下は準備前の履歴。
+
 **2026-09-30 defence-ai10保存版1の回収完了**:
 CPU初回行動診断28回は正常終了。元コード平均2.067秒、依存import候補0.364秒、両者タイムアウト0、初回行動一致。
 診断Notebookの再実行は不要。次は候補コードで全対戦再現12戦＋前回失敗カード1戦を準備する段階（Notebook未作成）。
