@@ -1,5 +1,13 @@
 # Kaggle Notebook セル一式
 
+**2026-10-01 第2回defence-ai12保存版2を回収済み：次は第3回40戦**
+第2回40戦/20対エラー0、3時間4分31秒。全681出力＋API4原本、実4セル/コード/重み/計画/全ログ/SHA照合成功。
+[第3回Notebook](cpu_b42_l50_part3.ipynb) / [貼付4セル](cpu_b42_l50_part3_cells.md)、seed26093020〜24、40戦。
+既存defence-ai12/Private/CPU/Internet Off、Inputは同じdefence-ai4保存版2＋defence-ai11保存版1 Output。
+新規Dataset/過去回Output追加不要、目安2〜4時間/全体6時間。第3回は未実行、第1〜2回再実行不要。
+全88/168戦を確認済み、残り80戦。全4回原本照合まで性能未判定、固定L50/提出ZIP維持。
+[回収と次の条件](../../experiments/2026-09-30_b42-l50-fresh/part2_recovery_result.md)。以下は回収前の履歴。
+
 **2026-09-30 第2回をdefence-ai12保存版2で開始済み：重複Save & Run All不要**
 22:01 JSTにAPI開始、22:02時点running。第2回40戦（seed26093015〜19）、目安2〜4時間/全体6時間上限。
 Private/CPU/Internet Off、Inputはdefence-ai4保存版2＋defence-ai11保存版1 Output。実保存4セル/設定を照合済み。
