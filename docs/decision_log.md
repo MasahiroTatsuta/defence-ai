@@ -2921,3 +2921,20 @@ CPU/Internet Off、同じdefence-ai4保存版2＋defence-ai11保存版1 Output�
 第2回はseed26093015〜19の40戦、目安2〜4時間/6時間上限。第1回再実行不要、実Kaggle第2回は未実行。
 第2回Notebook/4セル/計画/構文一致を確認。ローカルは標準ライブラリ解析のみ、実torch/Ray/ASRC/TensorFlow未起動。
 詳細: experiments/2026-09-30_b42-l50-fresh/part1_recovery_result.md。
+
+
+## 2026-09-30: 続きの依頼を受け、B42/L50第2回40戦をKaggle APIで開始
+
+開始前はdefence-ai12保存版1/第1回のみ、session complete。第2回の新出力はなかった。
+第2回Notebook/貼付4セル/計画/全埋込みコードSHA/runner SHAを照合。第1回805原本の保存先/サイズ/SHAを再検査した。
+Inputの最新保存版がdefence-ai4=2、defence-ai11=1であることを確認し、CPU/Internet Off/Private/21600秒でPOST kernels/pushを1回送信。
+22:01:50 JSTに開始、保存版2/kernel ID136498243を返却。invalid各sources/errorなし。
+22:02:36 JSTのAPIで保存版2、全4セルSHA、Private/CPU/Internet Off、同じInput2点とrunningを確認した。
+CLIは使わず、fetch_kernel.pyのBearer認証を使用。ローカルにRayやシミュレータを起動していない。
+原本request/preflight/response/metadata/status/reportをpart2_launch/へ保存。認証値はヘッダだけに渡し、記録へ含めていない。
+
+第2回はseed26093015〜19の40戦、目安2〜4時間/6時間上限。結果/完走戦数は未回収、重複Import/Save & Run All不要。
+終了後に保存版2/cpu_b42_l50_p2_接頭辞/計画SHAを確認して成功・失敗の原本を回収する。
+実行中のAPIが旧第1回Outputを返しても新結果へ計上しない。第3回は第2回の回収/検査後に開始する。
+全4回/168戦/84対まで性能not_evaluable、固定L50/提出ZIP維持。途中成績で停止/追加/採用しない。
+詳細: experiments/2026-09-30_b42-l50-fresh/part2_launch_result.md。
