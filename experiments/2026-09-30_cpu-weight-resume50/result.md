@@ -1,5 +1,7 @@
 # CPU固定重み比較の50戦再開準備（2026-09-30）
 
+**追記**: defence-ai11保存版1の回収により132カード比較が完了。[回収・比較判定](recovery_result.md)を参照。以下は実行前の記録。
+
 変更前コミット `eeb4204`。Agent/重み/対戦処理は、完走・全経路再現を確認したdefence-ai10保存版2のものを維持。
 [実行手順](plan.md) / [Notebook](../../kaggle_nb/notebooks/cpu_weight_resume50.ipynb) / [貼付4セル](../../kaggle_nb/notebooks/cpu_weight_resume50_cells.md)。
 

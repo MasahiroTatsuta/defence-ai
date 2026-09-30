@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-09-30 defence-ai11保存版1を回収済み：132カード比較完了**
+追加50戦エラー0、132カード/44組と出所/ログ/統計を照合。B42の対H4改善はL50との差約1 SEで、採用基準未達。
+固定L50/提出ZIPを維持。50戦再開・13戦再現・初回診断Notebookの再実行は不要。
+次はB42/L50の同一コード・新seedによる追加探索の設計候補。新Notebookは未作成・未実行。
+[回収と判定](../../experiments/2026-09-30_cpu-weight-resume50/recovery_result.md)。以下は回収前の履歴。
+
 **2026-09-30 次の実行：82戦引継ぎ＋残り50戦**
 [Notebook](cpu_weight_resume50.ipynb) / [貼付4セル](cpu_weight_resume50_cells.md)を**新規Notebook（defence-ai11推奨）へImport**。
 CPU・Internet Off、Inputは**defence-ai4保存版2、defence-ai9保存版2、defence-ai10保存版2のOutput**の3点。
