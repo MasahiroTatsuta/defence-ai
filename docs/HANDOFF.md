@@ -1,5 +1,16 @@
 # 引き継ぎ資料（最新更新: 2026-10-01）
 
+**最新回収（2026-10-01、defence-ai12保存版3）**:
+B42/L50第3回40戦/20対が完走、エラー0、3時間28分14秒。全681出力＋API4原本を回収・再検査。
+保存版3/実4セル/開始原本/計画SHA/重み/コード/全ログ/20対を照合。最大行動/初回0.577387秒、RSS約0.887 GiB。
+第1〜3回128戦（疎通8＋本評価120）/64対は固定計画の先頭128件と一致、重複/欠損なし。旧結果は合算しない。
+**次は準備済み[第4回Notebook](../kaggle_nb/notebooks/cpu_b42_l50_part4.ipynb) / [貼付4セル](../kaggle_nb/notebooks/cpu_b42_l50_part4_cells.md)、最後の40戦。**
+既存defence-ai12、Private/CPU/Internet Off、Inputは同じdefence-ai4保存版2＋defence-ai11保存版1 Output。追加Dataset/過去回Output不要。
+第4回seed26093025〜29、目安2〜4時間/全体6時間上限、実Kaggle未実行。第1〜3回再実行不要。
+残り40戦。全168戦/84対の原本照合前はnot_evaluable、途中成績で停止/追加/採用なし。固定L50/提出ZIP維持。
+第4回回収後、各inventoryでバイナリも含む4runを一時領域に再構成し、固定verify_results.pyで全4回を検査して正式判定する。
+[回収結果・検証・次の条件](../experiments/2026-09-30_b42-l50-fresh/part3_recovery_result.md)。以下は回収前の履歴。
+
 **最新状況（2026-10-01、defence-ai12保存版3：第3回40戦を開始済み）**:
 01:26:41 JSTにAPI開始、01:27:21時点running。実保存4セル/計画SHA/Private/CPU/Internet Off/Input2点を照合。
 Inputは同じdefence-ai4保存版2＋defence-ai11保存版1 Output。seed26093020〜24の40戦、目安2〜4時間/全体6時間上限。
