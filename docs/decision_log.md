@@ -3235,3 +3235,10 @@ post_once.lock/launch_report.json保持、POST再送/手動再実行不要。次
 固定plan a1faae023eb132ccdc4dcd5baeee419dbbd6f19fee3966886cafe122c61f9931とhelper/base/Agent/全3入力重み/全原票SHA/実勝敗とscoreを照合し、標準ライブラリ検査成功。ローカルASRC/Ray/torchなし。16完走/8対・エラー0、2391.722631秒。最大初回ロード込みPolicy+候補計算0.3280768秒/RSS0.8923149 GiB、キュー欠損0。
 自機観測missile.targetと真値の事後照合成功、選択4条件Aの候補機会2/0/1/30=33判断。TF1は7/8試合でtargetのみ15判断変更、各変更で同じゲートのFire承認を検査。全8対の初変更前物理/観測/raw NN/RNG一致、C02変更0は全試合一致。変更後の別軌跡を全試合一致と扱わない。
 新seed26100200対H4は赤loss→win、青win→loss。標的変更15判断を追加15発へ変換せず、選択条件/1seed診断を性能標本に合算しない。performance_samples_added=0/auto_adopt=false、正式no_candidate_selected/固定L50/ZIP維持。次は設計済み20未使用seed/160試合の比較Notebook準備（本回収で作成/開始なし）、候補選定後は独立追試。診断16試合再実行不要。最終提出ZIP適合/GPU NaN解明は残る。詳細experiments/2026-10-02_target-fallback-implementation/recovery_result.md、recovery_verification.json、diagnostic_pairs.csv。
+
+
+## 2026-10-02: TF1の未使用20 seed/160試合比較を固定し、第1回40試合を開始
+
+続行指示で変更前保存d7b724fから比較を実装。診断済みhelper30 SHA・候補/Agent/重み/射撃条件を完全保持し、設計の全160カード/交互実行順を4分割40で固定。新plan3c160ed93b58719c6af4893a74381833aeb0dc839b55f12f0e7f8f3353779d84。自己完結4Notebook、両実行順の対照合、全40試合の原票回収検査、20 seed単位の対応差SE/部分結果not_evaluable、悪化/SE=0、API各回lockと前回までの回収・保存版検査を実装。4セル×4/代用160プロセスと原票/helper/重み改ざん・process/gate/pair/budget/time異常、欠損/重複/NaN/旧seed/順序、正負2SE境界、相手/陣営別悪化、POST1回/保存版2更新の検査成功。ローカルASRC/Ray/torchなし。
+実装・検証ff0aed4へ保存後、APIでInput現在版2/1・completeと認証付き自分全一覧に15がないことを確認。17:25:32 JSTに新規defence-ai15保存版1/kernel136755213へPOST1回。17:25:36 running、実保存4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点を照合成功。要求21600秒、試合600秒/行動3秒/7.5GiB。seed26100210〜14の40戦/20対、目安2〜4h（診断からの見積もり）。第2〜4回未開始、完走数/結果未回収。
+post_once.lock保持、再送/手動再実行不要。次は同保存版1を成功/失敗とも回収・固定plan/全SHA/全40試合を検査し、第2回へ。全160回収前は性能not_evaluable、旧結果/診断16試合を合算しない。固定L50/ZIP/正式no_candidate_selected維持。H4正の2SE/SE>0/相手陣営悪化なしなら独立追試候補、探索から正式採用しない。最終ZIP適合/GPU NaNは残る。詳細experiments/2026-10-02_tf1-fresh/result.md、launch_result.md。

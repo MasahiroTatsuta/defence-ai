@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**TF1比較160試合を準備、第1回40試合を開始（2026-10-02）**: 変更前保存d7b724f、実装・検証保存ff0aed4。診断済みhelper30件は全SHA一致。4セル×4回/代用160プロセス・両実行順・異常停止/原票改ざん・20 seed単位SE/悪化/SE=0・API二重開始防止/同kernel版更新の検査成功。
+17:25:32 JST、新規defence-ai15保存版1をAPIで1回開始、17:25:36時点running。実保存4セル/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。
+第1回seed26100210〜14、40試合、目安2〜4時間/全体6時間上限。追加Import/Save & Run All/POST再送不要。完走数/性能は未回収、第2〜4回未開始。終了後に同保存版1の成功/失敗原票を回収・全検査してから第2回へ進む。
+未使用20 seed/160試合の全回収前はnot_evaluable。旧結果/診断16試合を合算せず、固定L50/ZIP/正式no_candidate_selectedを維持。独立追試が採用前に必要。
+[実行先](https://www.kaggle.com/code/masahirotatsuta/defence-ai15) / [比較計画・検証](../../experiments/2026-10-02_tf1-fresh/result.md) / [開始記録](../../experiments/2026-10-02_tf1-fresh/launch_result.md)。以下は開始前を含む履歴。
+
 **TF1診断16試合の回収・検査完了（2026-10-02）**: defence-ai14保存版1、実4セル/CPU/Private/Internet Off/Input2点をAPI照合。408出力＋API原本4件を回収、全SHA・固定計画・全16試合/8対を再検査成功。エラー0、39分51.7秒。
 自機観測ミサイルtarget照合成功、通常Aの選択4条件の機会は2/0/1/30（計33）。TF1は7/8試合で計15判断のtargetのみ変更、同じゲートを通るFire指令を確認。全8対の初変更前一致、C02変更0は全試合一致。最大行動合計0.328077秒/最大RSS0.892315 GiB。
 新seed対H4で赤loss→win、青win→loss。診断は性能標本追加0、固定L50/提出ZIP/正式no_candidate_selected維持。次は設計済み未使用20 seed/160試合比較Notebookの準備（未作成・未開始）。今回16試合の再実行不要。
