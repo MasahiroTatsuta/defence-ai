@@ -1,4 +1,9 @@
-# 最新状況: TF1診断16試合を開始済み（2026-10-02）
+# 最新状況: TF1診断16試合の回収・検査完了（2026-10-02）
+
+**TF1診断16試合の回収・検査完了（2026-10-02）**: defence-ai14保存版1、実4セル/CPU/Private/Internet Off/Input2点をAPI照合。408出力＋API原本4件を回収、全SHA・固定計画・全16試合/8対を再検査成功。エラー0、39分51.7秒。
+自機観測ミサイルtarget照合成功、通常Aの選択4条件の機会は2/0/1/30（計33）。TF1は7/8試合で計15判断のtargetのみ変更、同じゲートを通るFire指令を確認。全8対の初変更前一致、C02変更0は全試合一致。最大行動合計0.328077秒/最大RSS0.892315 GiB。
+新seed対H4で赤loss→win、青win→loss。診断は性能標本追加0、固定L50/提出ZIP/正式no_candidate_selected維持。次は設計済み未使用20 seed/160試合比較Notebookの準備（未作成・未開始）。今回16試合の再実行不要。
+[回収・検査・対別診断](recovery_result.md)。以下は回収前を含む履歴。
 
 **TF1の16試合CPU診断を開始済み（2026-10-02）**: 実装保存コミットcc0e075から続行。現在会話のFull access（danger-full-access/承認never）を環境指示で確認し、15分以内のAPI事前照会を更新した。
 2026-10-02 15:35:40 JST、新規defence-ai14保存版1をPOST1回で開始。保存実4セルSHA・CPU/Private/Internet Off・Input defence-ai4保存版2/defence-ai11保存版1を読戻し照合済み。15:36:09 JST時点running、API failureMessageは空。完走数/実観測の照合結果は未回収。

@@ -3227,3 +3227,11 @@ API preflightは通常DNSエラー、承認付き通信で接続。状態照会U
 実装保存cc0e075から続行。環境指示でdanger-full-access/approval never/通信有効を確認し、ユーザー設定変更なしでAPI実行。先行POST履歴なし、保存成果物SHAを確認（latest_preflightは再照会で更新）。入力defence-ai4保存版2/defence-ai11保存版1のcompleteと自分の全一覧に新規14がないことを再確認。
 2026-10-02 15:35:40 JSTにdefence-ai14へPOST1回、保存版1/kernel136744924。実保存Notebook4コードセルSHA・CPU/Private/Internet Off/TPU Off/Input2点を読み戻し一致。要求10800秒、固定各試合600秒/行動3秒/7.5GiB。15:36:09 JST時点running、API failureMessageは空、起動Outputは15:36:25時点0ファイル/ログ0 bytes、原票と完走数は未回収。
 post_once.lock/launch_report.json保持、POST再送/手動再実行不要。次は同保存版1終了後にfetch_kernel.pyで成功/失敗とも回収・固定manifest/全原票を検査。診断16試合は性能標本に加算せず、160試合は診断合格後に準備。固定L50/ZIP/正式no_candidate_selected維持。実観測missile.target照合/TF1実動作/性能/最終ZIP適合は未確認。詳細experiments/2026-10-02_target-fallback-implementation/launch_result.md。
+
+
+## 2026-10-02: defence-ai14保存版1のTF1診断16試合を回収・再検査成功
+
+ユーザー「回収してください」。API complete/保存版1/kernel136744924/実4セルSHA/CPU/Private/Internet Off/Input2点を確認、fetch_kernel.pyで408出力＋API4原本を回収。__pycache__15件を除外、62,377,556 bytes。新規POST/再実行なし、開始post_once.lock保持。
+固定plan a1faae023eb132ccdc4dcd5baeee419dbbd6f19fee3966886cafe122c61f9931とhelper/base/Agent/全3入力重み/全原票SHA/実勝敗とscoreを照合し、標準ライブラリ検査成功。ローカルASRC/Ray/torchなし。16完走/8対・エラー0、2391.722631秒。最大初回ロード込みPolicy+候補計算0.3280768秒/RSS0.8923149 GiB、キュー欠損0。
+自機観測missile.targetと真値の事後照合成功、選択4条件Aの候補機会2/0/1/30=33判断。TF1は7/8試合でtargetのみ15判断変更、各変更で同じゲートのFire承認を検査。全8対の初変更前物理/観測/raw NN/RNG一致、C02変更0は全試合一致。変更後の別軌跡を全試合一致と扱わない。
+新seed26100200対H4は赤loss→win、青win→loss。標的変更15判断を追加15発へ変換せず、選択条件/1seed診断を性能標本に合算しない。performance_samples_added=0/auto_adopt=false、正式no_candidate_selected/固定L50/ZIP維持。次は設計済み20未使用seed/160試合の比較Notebook準備（本回収で作成/開始なし）、候補選定後は独立追試。診断16試合再実行不要。最終提出ZIP適合/GPU NaN解明は残る。詳細experiments/2026-10-02_target-fallback-implementation/recovery_result.md、recovery_verification.json、diagnostic_pairs.csv。

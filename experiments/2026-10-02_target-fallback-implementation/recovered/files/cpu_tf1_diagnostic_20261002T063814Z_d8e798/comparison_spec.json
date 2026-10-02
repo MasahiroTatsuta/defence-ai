@@ -1,0 +1,4558 @@
+{
+  "weight_zip_name": "cpu_weight_candidates_20260929.zip",
+  "weight_zip_sha256": "7ca83266cc12e523004dc67d59632757043206dbdee11cd5014df8977f8aefeb",
+  "weight_zip_bytes": 11861262,
+  "weight_manifest": {
+    "schema": 1,
+    "bundle": "cpu_weight_candidates_20260929",
+    "candidates": {
+      "L50": {
+        "file": "weights/L50.pth",
+        "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai2",
+        "source_version": 4,
+        "source_run": "training/20260921142314",
+        "epoch": 50,
+        "optimizer_updates": 38126,
+        "note": "固定提出候補Learner-50。追加学習の共通初期値。"
+      },
+      "A26": {
+        "file": "weights/A26.pth",
+        "sha256": "e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai7",
+        "source_version": 1,
+        "source_checkpoint": "checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth",
+        "epoch": 26,
+        "optimizer_updates": 17580,
+        "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+      },
+      "B42": {
+        "file": "weights/B42.pth",
+        "sha256": "22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33",
+        "bytes": 4360524,
+        "source_kernel": "masahirotatsuta/defence-ai7",
+        "source_version": 2,
+        "source_checkpoint": "checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth",
+        "epoch": 42,
+        "optimizer_updates": 19159,
+        "note": "元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。"
+      }
+    },
+    "note": "CPU比較用入力。提出用ZIPではない。A約3h/B診断付き約4hの固定候補比較。"
+  },
+  "checkpoint_text": {
+    "L50": "{\n  \"status\": \"passed\",\n  \"checkpoint\": \"training/20260921142314/policies/checkpoints/Learner-50.pth\",\n  \"sha256\": \"0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d\",\n  \"epoch\": 50,\n  \"target_epochs\": null,\n  \"reached_target\": true,\n  \"optimizer_updates\": 38126.0,\n  \"finite_loss_samples\": 300,\n  \"generated_matches\": 206,\n  \"cpu_load\": true,\n  \"note\": \"6\\u6642\\u9593\\u5b66\\u7fd2\\u306e\\u7d42\\u4e86\\u30fb\\u6709\\u9650\\u91cd\\u307f\\u78ba\\u8a8d\\u3002CPU\\u5bfe\\u6226\\u6027\\u80fd\\u306f\\u672a\\u8a55\\u4fa1\\u3002\",\n  \"training_elapsed_seconds\": 22072.0,\n  \"target_training_seconds\": 21600\n}\n",
+    "A26": "{\n  \"candidate\": \"A26\",\n  \"file\": \"weights/A26.pth\",\n  \"sha256\": \"e0218208c09383d53b2b5145a6df14faf7497f704915309b862a462f0d4ac0d8\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 1,\n  \"source_checkpoint\": \"checkpoints/2026-09-28_h4-gpu-comparison/gpu_h4_compare_20260928T115539Z_e085a7/A_control/training/20260928120313/policies/checkpoints/Learner-26.pth\",\n  \"epoch\": 26,\n  \"optimizer_updates\": 17580,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n",
+    "B42": "{\n  \"candidate\": \"B42\",\n  \"file\": \"weights/B42.pth\",\n  \"sha256\": \"22da0d2b3ae24da6206f4658d2fbee7e3c94a082070be770ede5a014eeff1a33\",\n  \"bytes\": 4360524,\n  \"source_kernel\": \"masahirotatsuta/defence-ai7\",\n  \"source_version\": 2,\n  \"source_checkpoint\": \"checkpoints/2026-09-29_h4-numeric-diagnostics/gpu_h4_diag_20260929T013847Z_a1ac36/B_h4/training/20260929014703/policies/checkpoints/Learner-42.pth\",\n  \"epoch\": 42,\n  \"optimizer_updates\": 19159,\n  \"note\": \"元Learner-50からの追加学習カウンタ。CPU対戦性能は未確認。\"\n}\n"
+  },
+  "agent_text": {
+    "original": "\"\"\"保存版30の学習設定と重みをCPU評価へ接続する。\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\n\nimport numpy as np\nimport torch\nfrom ASRCAISim1.plugins.HandyRLUtility.StandaloneHandyRLPolicy import StandaloneHandyRLPolicy\nfrom ASRCAISim1.plugins.HandyRLUtility.distribution import getActionDistributionClass\n\nHERE = Path(__file__).resolve().parent\n\ndef native(value):\n    if isinstance(value, np.ndarray):\n        return native(value.tolist())\n    if isinstance(value, np.generic):\n        return value.item()\n    if isinstance(value, dict):\n        return {k: native(v) for k, v in value.items()}\n    if isinstance(value, (tuple, list)):\n        return type(value)(native(v) for v in value)\n    return value\n\ndef getUserAgentClass(args=None):\n    from .R8ContestPyAgentSample01 import R8ContestPyAgentSample01\n    return R8ContestPyAgentSample01\n\ndef getUserAgentModelConfig(args=None):\n    return json.loads((HERE/'agent_config.json').read_text())\n\ndef isUserAgentSingleAsset(args=None):\n    return True\n\nclass CpuPolicy(StandaloneHandyRLPolicy):\n    def step(self, observation, reward, done, info, agentFullName, observation_space, action_space):\n        with torch.no_grad():\n            action = native(super().step(observation, reward, done, info, agentFullName,\n                                         observation_space, action_space))\n        if not done:\n            if not action_space.contains(action):\n                raise ValueError('モデル出力が行動空間外です')\n            json.dumps(action, allow_nan=False)\n        return action\n\ndef getUserPolicy(args=None):\n    from .R8ContestTorchNNSampleForHandyRL import R8ContestTorchNNSampleForHandyRL\n    args = args or {}\n    if torch.cuda.is_available():\n        raise RuntimeError('この評価はCUDA_VISIBLE_DEVICESを空にしてCPUで実行します')\n    torch.set_num_threads(1)\n    weight = HERE/'model.pth'\n    expected = json.loads((HERE/'checkpoint.json').read_text())['sha256']\n    if hashlib.sha256(weight.read_bytes()).hexdigest() != expected:\n        raise ValueError('学習重みのハッシュが不一致です')\n    config = json.loads((HERE/'model_config.json').read_text())\n    # 配布Policyのstrict=Trueロード・機体名ごとのLSTM状態・resetを維持。\n    return CpuPolicy(R8ContestTorchNNSampleForHandyRL, config, str(weight),\n                     getActionDistributionClass, False)\n",
+    "eager_dependency": "\"\"\"保存版30の学習設定と重みをCPU評価へ接続する。\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\n\nimport numpy as np\nimport torch\nfrom torch.fx.experimental.symbolic_shapes import expect_true as _torch_expect_true\nfrom ASRCAISim1.plugins.HandyRLUtility.StandaloneHandyRLPolicy import StandaloneHandyRLPolicy\nfrom ASRCAISim1.plugins.HandyRLUtility.distribution import getActionDistributionClass\n\nHERE = Path(__file__).resolve().parent\n\ndef native(value):\n    if isinstance(value, np.ndarray):\n        return native(value.tolist())\n    if isinstance(value, np.generic):\n        return value.item()\n    if isinstance(value, dict):\n        return {k: native(v) for k, v in value.items()}\n    if isinstance(value, (tuple, list)):\n        return type(value)(native(v) for v in value)\n    return value\n\ndef getUserAgentClass(args=None):\n    from .R8ContestPyAgentSample01 import R8ContestPyAgentSample01\n    return R8ContestPyAgentSample01\n\ndef getUserAgentModelConfig(args=None):\n    return json.loads((HERE/'agent_config.json').read_text())\n\ndef isUserAgentSingleAsset(args=None):\n    return True\n\nclass CpuPolicy(StandaloneHandyRLPolicy):\n    def step(self, observation, reward, done, info, agentFullName, observation_space, action_space):\n        with torch.no_grad():\n            action = native(super().step(observation, reward, done, info, agentFullName,\n                                         observation_space, action_space))\n        if not done:\n            if not action_space.contains(action):\n                raise ValueError('モデル出力が行動空間外です')\n            json.dumps(action, allow_nan=False)\n        return action\n\ndef getUserPolicy(args=None):\n    from .R8ContestTorchNNSampleForHandyRL import R8ContestTorchNNSampleForHandyRL\n    args = args or {}\n    if torch.cuda.is_available():\n        raise RuntimeError('この評価はCUDA_VISIBLE_DEVICESを空にしてCPUで実行します')\n    torch.set_num_threads(1)\n    weight = HERE/'model.pth'\n    expected = json.loads((HERE/'checkpoint.json').read_text())['sha256']\n    if hashlib.sha256(weight.read_bytes()).hexdigest() != expected:\n        raise ValueError('学習重みのハッシュが不一致です')\n    config = json.loads((HERE/'model_config.json').read_text())\n    # 配布Policyのstrict=Trueロード・機体名ごとのLSTM状態・resetを維持。\n    return CpuPolicy(R8ContestTorchNNSampleForHandyRL, config, str(weight),\n                     getActionDistributionClass, False)\n"
+  },
+  "agent_sha256": {
+    "original": "6fac549e282ad77c61a1ececed9e1ef5de6d433c04410a5dbaf4ef6691f31b53",
+    "eager_dependency": "1b0a0a6097e020e0ded7d1a4aac7b7042f9470f55791db2226e14497a913ffcb"
+  },
+  "base_spec": {
+    "source_run": "cpu_confirmation_20260922T170812Z_17c5d3",
+    "source_tree_sha256": "21f421cdd5edff4723681d087d47291463401922b2a48f655a9f7d2dda60820d",
+    "source_files": {
+      "setup.sh": "cb1a99d6966e9c530875e85c4a04ce27e742da97aca5a2bef64342cfc260757a",
+      "requirements.txt": "0c8674efc40fd7439a11eee302a24bbf0fbdcf94444681d47735ae2113e623f4",
+      "eval/validate.py": "9983374a3b646c5e97e2c4a3a9e65f7085589307eb32688c4d8d25414bd9db62",
+      "eval/CpuCheckpoint/agent_config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+      "eval/CpuCheckpoint/args.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "eval/CpuCheckpoint/GenericTorchModelUtil.py": "e4af2c3704954828834242b24f86748acc0508e0921506c0a5163b2e20f491c7",
+      "eval/CpuCheckpoint/checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+      "eval/CpuCheckpoint/__init__.py": "6fac549e282ad77c61a1ececed9e1ef5de6d433c04410a5dbaf4ef6691f31b53",
+      "eval/CpuCheckpoint/R8ContestPyAgentSample01.py": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+      "eval/CpuCheckpoint/PyVirtualSimulatorSample.py": "e6f3c6ddb490168ab81493745fcb0ad3e527f40db84c188cb026fed2ae40310c",
+      "eval/CpuCheckpoint/SetTransformer.py": "522d8d2933a8d7caf51f8e1f54e7c6e7930c0d8635ff22aa0feb128ea82ca30a",
+      "eval/CpuCheckpoint/model_config.json": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c",
+      "eval/CpuCheckpoint/R8ContestTorchNNSampleForHandyRL.py": "64df56b1babbd3bd0126af1382a8981ff76287ab4c8c6cee50970362ac1d6be1",
+      "eval/H4/args.json": "22ca17d2d2f9f44e52f96ca9f40a32d1d60b647eadb504a1a2a54eddea7ced07",
+      "eval/H4/baseline_policy.py": "9adcb498fe24f3914be65472f6b623d721f48fed3ffa1a3bdf6a05fe695ab2e7",
+      "eval/H4/config.json": "7ae285da505f6dc5ffb1b06b0d06043d76a45a74d472fa575b46743c3136edc3",
+      "eval/H4/__init__.py": "042a57daab944b3859a05ee86f79b38d51e4dd7bb1a20a8e51e529953c9b30b7",
+      "eval/H4/agent.py": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+      "eval/Agents/BenchMark/args.json": "e0968d07d33b0e7384fba7eacf021c4fac42ff30b6ac55e83b85230415532b11",
+      "eval/Agents/BenchMark/config.json": "e06e107df3297f7e68b3a0a96339c4ffe2bf0a662e52dd10c9d4237c8d88d52c",
+      "eval/Agents/BenchMark/__init__.py": "e04d9261ab137c01c171dc090c871b1ccbdb102475be658e3c943b1930b6fe31",
+      "eval/common/R8_contest_open_mission_config.json": "e0ea4fe466ecf046b0fb5f277448492b91695bbea4afcf45d47c8dc96cc8087a",
+      "eval/common/R8_contest_open_asset_placeholder.json": "34fbd2fd2e7684fbc504312a30dc9d5e559c2796efd85c2c4e2123ea6077e6c9",
+      "eval/common/R8_contest_youth_asset_placeholder.json": "ba3c0ce69e1c891e235ae3125c481012a051fd41745f1d32a788bda2f2357cce",
+      "eval/common/R8_contest_youth_mission_config.json": "8bb64bf0cc1a4faa2194ba80d9c33942a9fe54cdd7c288808f4c916e684459f0",
+      "eval/src/validator.py": "b5a5ac534d3402a14593040a00854d6bbecdc68738f81186c17604b194758e1e",
+      "eval/src/fight.py": "092c6e3df38ed42b4fc2eb0e490db6c8e8c961c3ac0a3f440f0631c17b482b34",
+      "eval/src/utils.py": "132ed8618b60b6e0a166eab3d90cdc3fa5108f515c5ce61d02d6f435fa69416c",
+      "helpers/check_environment.py": "9aad0a9f16695d71d5f81a32d14dcfbcf0f470f0d7793a6b3b31df03b3dcc0bd",
+      "helpers/find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+      "helpers/runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+      "helpers/validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+      "helpers/check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+      "helpers/analyze_confirmation.py": "c48e5fbf2312978308145e38f3e5e8417087e0e144d4b03377fe4d1d841ac255"
+    },
+    "base_files": {
+      "setup.sh": "cb1a99d6966e9c530875e85c4a04ce27e742da97aca5a2bef64342cfc260757a",
+      "requirements.txt": "0c8674efc40fd7439a11eee302a24bbf0fbdcf94444681d47735ae2113e623f4",
+      "eval/validate.py": "9983374a3b646c5e97e2c4a3a9e65f7085589307eb32688c4d8d25414bd9db62",
+      "eval/H4/args.json": "22ca17d2d2f9f44e52f96ca9f40a32d1d60b647eadb504a1a2a54eddea7ced07",
+      "eval/H4/baseline_policy.py": "9adcb498fe24f3914be65472f6b623d721f48fed3ffa1a3bdf6a05fe695ab2e7",
+      "eval/H4/config.json": "7ae285da505f6dc5ffb1b06b0d06043d76a45a74d472fa575b46743c3136edc3",
+      "eval/H4/__init__.py": "042a57daab944b3859a05ee86f79b38d51e4dd7bb1a20a8e51e529953c9b30b7",
+      "eval/H4/agent.py": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+      "eval/Agents/BenchMark/args.json": "e0968d07d33b0e7384fba7eacf021c4fac42ff30b6ac55e83b85230415532b11",
+      "eval/Agents/BenchMark/config.json": "e06e107df3297f7e68b3a0a96339c4ffe2bf0a662e52dd10c9d4237c8d88d52c",
+      "eval/Agents/BenchMark/__init__.py": "e04d9261ab137c01c171dc090c871b1ccbdb102475be658e3c943b1930b6fe31",
+      "eval/common/R8_contest_open_mission_config.json": "e0ea4fe466ecf046b0fb5f277448492b91695bbea4afcf45d47c8dc96cc8087a",
+      "eval/common/R8_contest_open_asset_placeholder.json": "34fbd2fd2e7684fbc504312a30dc9d5e559c2796efd85c2c4e2123ea6077e6c9",
+      "eval/common/R8_contest_youth_asset_placeholder.json": "ba3c0ce69e1c891e235ae3125c481012a051fd41745f1d32a788bda2f2357cce",
+      "eval/common/R8_contest_youth_mission_config.json": "8bb64bf0cc1a4faa2194ba80d9c33942a9fe54cdd7c288808f4c916e684459f0",
+      "eval/src/validator.py": "b5a5ac534d3402a14593040a00854d6bbecdc68738f81186c17604b194758e1e",
+      "eval/src/fight.py": "092c6e3df38ed42b4fc2eb0e490db6c8e8c961c3ac0a3f440f0631c17b482b34",
+      "eval/src/utils.py": "132ed8618b60b6e0a166eab3d90cdc3fa5108f515c5ce61d02d6f435fa69416c"
+    },
+    "wheel_sha256": {
+      "asrcaisim1-2.0.1-py3-none-any.whl": "10a9b4ded182c40294a2d7a98f124d8bca623c882eae3adf3231f5af77edacfb",
+      "basicagentutility-1.0.1-py3-none-any.whl": "c3d07ce8e731138da43f77a6f912e5353879ed6a0349e795416a47591ed0a61c",
+      "basicairtoaircombatmodels01-1.0.1-py3-none-any.whl": "903a387fb928fc0b92291e48f0a450617542d78b737561c4affd9090eabc1c5b",
+      "handyrlutility-1.0.0-py3-none-any.whl": "6ac3dd64ff475df336ac0f72ef7d41c152b449d1213dafc2f9a1a4705070c9b8",
+      "matchmaker-1.0.0-py3-none-any.whl": "5ad549d69b6567c08f3ef7fcd92f24b5b81a5884b2886426fb4b8407a5aa88d7",
+      "r8_contest_models-1.0.0-py3-none-any.whl": "5e527b90eb4ab49db72ce1460584280a9a64d0b74dc071c6974df56ca2bac5cd",
+      "rayutility-1.0.0-py3-none-any.whl": "5d59210f200ec931c1f6190de8305b14b3d93dcbbed6ff8beb1c405e4912f0a3",
+      "supervised-1.0.0-py3-none-any.whl": "d17e7247a90e69e514f6d74512fe351f5e5fd2de5735edc547c2a6103199e35e",
+      "torch_truncnorm-1.0.0-py3-none-any.whl": "42337defff19e18a7bc383f0e393cc23d4d28702b461088a3d533f303ae6915f"
+    },
+    "agent_files": {
+      "agent_config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+      "args.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "GenericTorchModelUtil.py": "e4af2c3704954828834242b24f86748acc0508e0921506c0a5163b2e20f491c7",
+      "checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+      "__init__.py": "6fac549e282ad77c61a1ececed9e1ef5de6d433c04410a5dbaf4ef6691f31b53",
+      "R8ContestPyAgentSample01.py": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+      "PyVirtualSimulatorSample.py": "e6f3c6ddb490168ab81493745fcb0ad3e527f40db84c188cb026fed2ae40310c",
+      "SetTransformer.py": "522d8d2933a8d7caf51f8e1f54e7c6e7930c0d8635ff22aa0feb128ea82ca30a",
+      "model_config.json": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c",
+      "R8ContestTorchNNSampleForHandyRL.py": "64df56b1babbd3bd0126af1382a8981ff76287ab4c8c6cee50970362ac1d6be1",
+      "model.pth": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+      "config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f"
+    },
+    "zip_name": "learner50_20260923_candidate.zip",
+    "zip_sha256": "a9044de9fb2d1d6feaaf4e656c9b4ace20089927f4f219def75d1ad0014f8d54",
+    "zip_bytes": 4536157,
+    "bundle_files": {
+      "payload/setup.sh": "cb1a99d6966e9c530875e85c4a04ce27e742da97aca5a2bef64342cfc260757a",
+      "payload/requirements.txt": "0c8674efc40fd7439a11eee302a24bbf0fbdcf94444681d47735ae2113e623f4",
+      "payload/eval/validate.py": "9983374a3b646c5e97e2c4a3a9e65f7085589307eb32688c4d8d25414bd9db62",
+      "payload/eval/H4/args.json": "22ca17d2d2f9f44e52f96ca9f40a32d1d60b647eadb504a1a2a54eddea7ced07",
+      "payload/eval/H4/baseline_policy.py": "9adcb498fe24f3914be65472f6b623d721f48fed3ffa1a3bdf6a05fe695ab2e7",
+      "payload/eval/H4/config.json": "7ae285da505f6dc5ffb1b06b0d06043d76a45a74d472fa575b46743c3136edc3",
+      "payload/eval/H4/__init__.py": "042a57daab944b3859a05ee86f79b38d51e4dd7bb1a20a8e51e529953c9b30b7",
+      "payload/eval/H4/agent.py": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+      "payload/eval/Agents/BenchMark/args.json": "e0968d07d33b0e7384fba7eacf021c4fac42ff30b6ac55e83b85230415532b11",
+      "payload/eval/Agents/BenchMark/config.json": "e06e107df3297f7e68b3a0a96339c4ffe2bf0a662e52dd10c9d4237c8d88d52c",
+      "payload/eval/Agents/BenchMark/__init__.py": "e04d9261ab137c01c171dc090c871b1ccbdb102475be658e3c943b1930b6fe31",
+      "payload/eval/common/R8_contest_open_mission_config.json": "e0ea4fe466ecf046b0fb5f277448492b91695bbea4afcf45d47c8dc96cc8087a",
+      "payload/eval/common/R8_contest_open_asset_placeholder.json": "34fbd2fd2e7684fbc504312a30dc9d5e559c2796efd85c2c4e2123ea6077e6c9",
+      "payload/eval/common/R8_contest_youth_asset_placeholder.json": "ba3c0ce69e1c891e235ae3125c481012a051fd41745f1d32a788bda2f2357cce",
+      "payload/eval/common/R8_contest_youth_mission_config.json": "8bb64bf0cc1a4faa2194ba80d9c33942a9fe54cdd7c288808f4c916e684459f0",
+      "payload/eval/src/validator.py": "b5a5ac534d3402a14593040a00854d6bbecdc68738f81186c17604b194758e1e",
+      "payload/eval/src/fight.py": "092c6e3df38ed42b4fc2eb0e490db6c8e8c961c3ac0a3f440f0631c17b482b34",
+      "payload/eval/src/utils.py": "132ed8618b60b6e0a166eab3d90cdc3fa5108f515c5ce61d02d6f435fa69416c",
+      "helpers/artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+      "helpers/check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+      "helpers/pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+      "helpers/restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+      "helpers/runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+      "helpers/find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+      "helpers/validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+      "helpers/check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359"
+    }
+  },
+  "cases": {
+    "C01": {
+      "seed": 26093027,
+      "color": "Red",
+      "opponent": "H4",
+      "candidate": "L50",
+      "original_directory": "experiments/2026-09-30_b42-l50-fresh/recovered/cpu_b42_l50_p4_20261001T003312Z_6c3406/matches/evaluation_H4_26093027_Red_L50",
+      "original_files_sha256": {
+        "0/validation_results.json": "2427f4f558a37b1b2d8cb899e008d09435918fa0db24a7a2d1df55ef88e1d57d",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "coordinate_ids.json": "313a8c2641dcefe7c766c9684ab0e50e436b589423d063019423c85bead38897",
+        "decision_coordinate_ids.json": "b2c6bb23237e6e0cbd8d9e37ad30b5b94eccb94c546c9abb456c20a8219e7095",
+        "decision_manifest.json": "22fd201c7250e2d2291d2eb8c43454b356b9f3b0af27954d9f8882ce7485b607",
+        "decisions.jsonl.gz": "0194ec5d31164ab0a7aed018e0bfd3ae1cc18a0f8afab5a2f44c5d47ba8a6a65",
+        "initial_config.json": "3fbe2115a3dafce4181900daa3197b16146b01d56824c72569ad1dcef72b2ea8",
+        "instrumentation.json": "6ca7fb358a677843b05a51586b09e2baeadfd6e904ac4194cea3a3de5cf7a6ae",
+        "match.log": "89c5ff7adf0228282433f8177b3b7ae950d5ee22ee688ee9af7c208a549ce8b8",
+        "metrics.json": "8caab2df5f7ad42702604145d5ab2696d39f8d2f57fc5c33002f410d9051781c",
+        "rng_initial.json": "fdb36bd11e1bdbe5a70dfab8f8000c557027595985e88110a83cd0fa99af31ed",
+        "trace.jsonl.gz": "ed741df62c3263ec9deedc30e133827b1bcf613d73a4011a2d9c675be24c81ef",
+        "trace_manifest.json": "f9e4027bdce3c62683f45eec681e1516a952cd85545b01b3c791611959bbd3d9",
+        "track_ids.json": "fafc82574e0fcc3976451010e6e6273a0445daeeb8c64842bdadeeabf1548de4"
+      }
+    },
+    "C02": {
+      "seed": 26093025,
+      "color": "Red",
+      "opponent": "H4",
+      "candidate": "L50",
+      "original_directory": "experiments/2026-09-30_b42-l50-fresh/recovered/cpu_b42_l50_p4_20261001T003312Z_6c3406/matches/evaluation_H4_26093025_Red_L50",
+      "original_files_sha256": {
+        "0/validation_results.json": "c8f169fffcc4e7e8c3b035aec5055e8f014e01d67b4264d036c7321d83100dc8",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "coordinate_ids.json": "283701b4c44bfc859e0c5d54745f33350861a76ce9c13bccbcc9dd027204543e",
+        "decision_coordinate_ids.json": "58231d442defed89b4dbb0b8727aea39b514380dc2b3cb3fda8a06ba8e833c12",
+        "decision_manifest.json": "47db47d3ed4b85375fd6ccd5964109ae446e5b340d200c03a2971ba29b93a65f",
+        "decisions.jsonl.gz": "b712ba549043ff09fac96abde18f4e04de0437f209bb5bd5a32ce929ee196281",
+        "initial_config.json": "0ae9bbaf6b091585a2d965d8ba45376a3dbf87c99c4ea84534f33fb9b960f211",
+        "instrumentation.json": "6ca7fb358a677843b05a51586b09e2baeadfd6e904ac4194cea3a3de5cf7a6ae",
+        "match.log": "9ff17c9bbc58dc781f332338c56ad2a9b141accc79c458ae42aced8c9958af1f",
+        "metrics.json": "da8403fb2af0a326b3881000fefbc6264739d2fa91a0947c1d340cf3f1c13835",
+        "rng_initial.json": "610d2481ccbddcf8e754d91cfe1874642368b9342b2ca62dfb2848e44f9d3d03",
+        "trace.jsonl.gz": "548193de221b41c031a68fcfa62ba45974630ed7a8396ab5eeac090064d84515",
+        "trace_manifest.json": "b8e83c00dc92efe77de665f2fd3eaee5b26a350e9c8b13fe1768c62a3ec8f789",
+        "track_ids.json": "bac7a361799534c2dd13c6e19c0a12c1f7aa5e71d7b2189ef7435a946e6159d0"
+      }
+    },
+    "C03": {
+      "seed": 26093026,
+      "color": "Red",
+      "opponent": "H4",
+      "candidate": "L50",
+      "original_directory": "experiments/2026-09-30_b42-l50-fresh/recovered/cpu_b42_l50_p4_20261001T003312Z_6c3406/matches/evaluation_H4_26093026_Red_L50",
+      "original_files_sha256": {
+        "0/validation_results.json": "f5d3eb715e1578667fab6735d25dd781a3c65d4f43e97b320b9ad34d3760cd82",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "coordinate_ids.json": "2743c0447e55eae4df543e46bed9a94c834616b13574a210124dbff0398163d5",
+        "decision_coordinate_ids.json": "368eaeba039c8c6b728d74bbf72efdd8b36b1a68625c23d736d19f28e849fac1",
+        "decision_manifest.json": "9f236611ccff9f967aff4c5e149781c58cbb50779eb5b91cdca02c05065aab79",
+        "decisions.jsonl.gz": "b953a4711903c3885fcb7991662b71ec9f92ac3efc09a6cd5ca8437191790759",
+        "initial_config.json": "db912f69272456ba5e90a61ad739d8d643a142ece35affaa686a07ad0bd38d21",
+        "instrumentation.json": "6ca7fb358a677843b05a51586b09e2baeadfd6e904ac4194cea3a3de5cf7a6ae",
+        "match.log": "b000c9e545882c2650dbfc70c846b02b14126b389ddb4da54a4a1c04f7780ab0",
+        "metrics.json": "699e8c45f8f6c0fa57745a9a0470a6ffd25d8b6f833e462c2c68dd6e77f67feb",
+        "rng_initial.json": "cc027b86baa741c775fe40980dc3fdfb4d1b62f30ac2f36073d4ef733d00349b",
+        "trace.jsonl.gz": "8773b8c72e677e50707bbd246f084991e3f5fef280c3437ead4fd2fe6145e2df",
+        "trace_manifest.json": "b10e3550a845185fff9221df4f0b5d050a2f3af22e631accec1049e551c704aa",
+        "track_ids.json": "0931af7c768fe7f0d50eba5b14277de8d585506a6c2b4ab07d8a4ab79ed7a1a1"
+      }
+    },
+    "C04": {
+      "seed": 26093026,
+      "color": "Blue",
+      "opponent": "H4",
+      "candidate": "L50",
+      "original_directory": "experiments/2026-09-30_b42-l50-fresh/recovered/cpu_b42_l50_p4_20261001T003312Z_6c3406/matches/evaluation_H4_26093026_Blue_L50",
+      "original_files_sha256": {
+        "0/validation_results.json": "f332ae6b76009dd4c6aa9be3d0dcb5c5424290d4815357a5e788f2e9fd5cb3f4",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "coordinate_ids.json": "4d7bb0e54ab9c8f1438efa011a6cadd340c71d91c29b2fcafb95ba1285646856",
+        "decision_coordinate_ids.json": "6007abbf66df42d948c7505bd768c6e54606a40aaaa1ad4fe4c262d9a9397dc9",
+        "decision_manifest.json": "32fcee2666d33836cb5e2efe1987e8b68b3d827d9696aa71f8670c21d428064b",
+        "decisions.jsonl.gz": "36d01a26639cd9ca1dba48435cf20dfc8775a12b3ea6971fe53c95b7ce327c58",
+        "initial_config.json": "393aee7145192d0ba8538ccc85f645ba0e4d2554bf9d742748b99ea6cc0e195a",
+        "instrumentation.json": "6ca7fb358a677843b05a51586b09e2baeadfd6e904ac4194cea3a3de5cf7a6ae",
+        "match.log": "9604ca3399702e2c2345fdea29f826556e25ee23d35fb1b9a61753d182747dcb",
+        "metrics.json": "7a856b62ce1ea7f7a71d5c5ac81c75b76e9847b86f295625834ccf3091515c16",
+        "rng_initial.json": "cc027b86baa741c775fe40980dc3fdfb4d1b62f30ac2f36073d4ef733d00349b",
+        "trace.jsonl.gz": "66304b41d64ea1f154470e635beaccd3476db37536ff62e72738b73cf2638846",
+        "trace_manifest.json": "989cf498e09d055e9914851ca91b819b1e917aac9cb3217024eec1e0e3a5f0fb",
+        "track_ids.json": "3e8d4603ef96a197fe026f2e37b1871278ada83cfbc1003aeb3d18533bf504e5"
+      }
+    }
+  },
+  "anchors": {
+    "C01": {
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding",
+        "canonicalization_version": 2,
+        "completed": true,
+        "config_sha256": "92cac4d8ba94dee66ee3f8c949aa67283434f7bd70f06cb4a3e4041c05674329",
+        "frames": 486,
+        "initial_state_sha256": "1118dff9d598d90db58c80586eeb463967f55b570b9c0b7e99dffb1cd95cbb58",
+        "missile_recording_version": 2,
+        "recording_seconds": 53.972235368005386,
+        "steps": 485,
+        "trace_sha256": "876f45344c25e86ace0485ab047044cc663624d8211fe22c6a5e54236f0da39a",
+        "uncompressed_bytes": 6829545
+      },
+      "rng_sha256": "fdb36bd11e1bdbe5a70dfab8f8000c557027595985e88110a83cd0fa99af31ed",
+      "result": {
+        "own": "Red",
+        "status": "success",
+        "win": 1,
+        "loss": 0,
+        "draw": 0
+      },
+      "detail": {
+        "step_count": 485,
+        "numAlives": {
+          "Blue": 2.0,
+          "Red": 4.0
+        },
+        "endReason": "ELIMINATION",
+        "scores": {
+          "Blue": 0.30541666666666667,
+          "Red": 0.6945833333333333
+        },
+        "hit_rate": 0.1875,
+        "time_bonus": 0.03833333333333333,
+        "hit_rates": {
+          "Blue": 0.04166666666666663,
+          "Red": 0.1875
+        },
+        "hit_rates_all": {
+          "Blue": 0.0625,
+          "Red": 0.3
+        },
+        "launchedMissiles": {
+          "Blue": 24,
+          "Red": 16
+        },
+        "launchedMissilesAll": {
+          "Blue": 16,
+          "Red": 10
+        },
+        "hitCounts": {
+          "Blue": 1,
+          "Red": 3
+        },
+        "wastedMissiles": {
+          "Blue": 23,
+          "Red": 13
+        },
+        "spentTime": 1455.0,
+        "error": false,
+        "red_error_message": "",
+        "blue_error_message": "",
+        "config": {
+          "AgentConfigDispatcher": {
+            "BlueAgents": {
+              "elements": [
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_1",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_2",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_3",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_4",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedAgents": {
+              "elements": [
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_1",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_2",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_3",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_4",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "AssetConfigDispatcher": {
+            "BlueFighters": {
+              "elements": [
+                {
+                  "model": "BlueFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "BlueInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 287.36845703418146,
+                      "pos": [
+                        -17094.855201918246,
+                        99372.15896946503,
+                        -9821.969464791344
+                      ],
+                      "vel": 270.7315889729676
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 286.43804078899393,
+                      "pos": [
+                        13655.675671213176,
+                        101556.41569437568,
+                        -11421.521148737807
+                      ],
+                      "vel": 274.99073020062474
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 271.00268279922204,
+                      "pos": [
+                        -9365.512299206346,
+                        102206.72834124863,
+                        -7950.321782305845
+                      ],
+                      "vel": 267.8170205626101
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 269.99737042284545,
+                      "pos": [
+                        -14050.745090185585,
+                        101358.76544202924,
+                        -10211.664123647766
+                      ],
+                      "vel": 271.6824083185562
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 180.0,
+                      "pos": [
+                        -30685.063297918226,
+                        125000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "Escorted": {
+              "model": "r8_contest_models.R8ContestOpenEscorted",
+              "type": "PhysicalAsset"
+            },
+            "RedFighters": {
+              "elements": [
+                {
+                  "model": "RedFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 107.36845703418146,
+                      "pos": [
+                        17094.855201918246,
+                        -99372.15896946503,
+                        -9821.969464791344
+                      ],
+                      "vel": 270.7315889729676
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 106.43804078899393,
+                      "pos": [
+                        -13655.675671213176,
+                        -101556.41569437568,
+                        -11421.521148737807
+                      ],
+                      "vel": 274.99073020062474
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 91.00268279922204,
+                      "pos": [
+                        9365.512299206346,
+                        -102206.72834124863,
+                        -7950.321782305845
+                      ],
+                      "vel": 267.8170205626101
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 89.99737042284545,
+                      "pos": [
+                        14050.745090185585,
+                        -101358.76544202924,
+                        -10211.664123647766
+                      ],
+                      "vel": 271.6824083185562
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 180.0,
+                      "pos": [
+                        9282.59501356972,
+                        -115000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "Assets": {
+            "Blue": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "BlueFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueF1",
+                    "BlueF2",
+                    "BlueF3",
+                    "BlueF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "BlueDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestBlueEscortedAgent",
+                              "name": "BlueE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "BlueDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "Red": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "RedFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedF1",
+                    "RedF2",
+                    "RedF3",
+                    "RedF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "RedDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestRedEscortedAgent",
+                              "name": "RedE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "RedDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "type": "group"
+          },
+          "CommunicationBuffers": {
+            "BlueDatalink": {
+              "participants": [
+                "PhysicalAsset:Blue/Blue[FE][0-9]*"
+              ]
+            },
+            "RedDatalink": {
+              "participants": [
+                "PhysicalAsset:Red/Red[FE][0-9]*"
+              ]
+            }
+          },
+          "Loggers": {},
+          "Rewards": [],
+          "Ruler": "r8_contest_models.R8ContestRuler",
+          "TimeStep": {
+            "baseTimeStep": 1.0,
+            "defaultAgentStepInterval": 1
+          },
+          "ViewerType": "None",
+          "seed": 26093027,
+          "skipNoAgentStep": false
+        }
+      },
+      "decision": {
+        "completed": true,
+        "canonicalization_version": 2,
+        "variant": "A",
+        "frames": 485,
+        "policy_calls": 1565,
+        "changed_actions": 0,
+        "return_actions": 0,
+        "mws_priority_actions": 0,
+        "sha256": "ccd6d16045d506e1ce0ecfdad7593819ae3c608b5b1a7ec404835a800ea50dac",
+        "uncompressed_bytes": 6967296
+      }
+    },
+    "C02": {
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding",
+        "canonicalization_version": 2,
+        "completed": true,
+        "config_sha256": "414850efe6bc6b07ea0c176001197c76e8c8ea86e0d04312bb73b44e111c2f5c",
+        "frames": 250,
+        "initial_state_sha256": "be12bb96a1f33d83568d9aba70779d5365e78d2639c84a7ab16d6a50686eee45",
+        "missile_recording_version": 2,
+        "recording_seconds": 24.83737191999967,
+        "steps": 249,
+        "trace_sha256": "57894e12e8086193fd6076ebbf4c1463fa190b3495d849d6f924b3f64848ca14",
+        "uncompressed_bytes": 3259541
+      },
+      "rng_sha256": "610d2481ccbddcf8e754d91cfe1874642368b9342b2ca62dfb2848e44f9d3d03",
+      "result": {
+        "own": "Red",
+        "status": "success",
+        "win": 0,
+        "loss": 1,
+        "draw": 0
+      },
+      "detail": {
+        "step_count": 249,
+        "numAlives": {
+          "Blue": 2.0,
+          "Red": 3.0
+        },
+        "endReason": "ELIMINATION",
+        "scores": {
+          "Blue": 0.73,
+          "Red": 0.27
+        },
+        "hit_rate": 0.09999999999999998,
+        "time_bonus": 0.1,
+        "hit_rates": {
+          "Blue": 0.09999999999999998,
+          "Red": 0.30000000000000004
+        },
+        "hit_rates_all": {
+          "Blue": 0.16666666666666666,
+          "Red": 0.375
+        },
+        "launchedMissiles": {
+          "Blue": 20,
+          "Red": 10
+        },
+        "launchedMissilesAll": {
+          "Blue": 12,
+          "Red": 8
+        },
+        "hitCounts": {
+          "Blue": 2,
+          "Red": 3
+        },
+        "wastedMissiles": {
+          "Blue": 18,
+          "Red": 7
+        },
+        "spentTime": 747.0,
+        "error": false,
+        "red_error_message": "",
+        "blue_error_message": "",
+        "config": {
+          "AgentConfigDispatcher": {
+            "BlueAgents": {
+              "elements": [
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_1",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_2",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_3",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_4",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedAgents": {
+              "elements": [
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_1",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_2",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_3",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_4",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "AssetConfigDispatcher": {
+            "BlueFighters": {
+              "elements": [
+                {
+                  "model": "BlueFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "BlueInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 291.9028284380051,
+                      "pos": [
+                        -19916.29278510281,
+                        103150.8925895143,
+                        -7897.608274001218
+                      ],
+                      "vel": 267.46411665341435
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 271.8447281897604,
+                      "pos": [
+                        12624.464075658296,
+                        104938.207207897,
+                        -6163.816607029649
+                      ],
+                      "vel": 273.057187562347
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 255.44357992467513,
+                      "pos": [
+                        -18334.307827535973,
+                        100845.55897264175,
+                        -7188.199520484258
+                      ],
+                      "vel": 272.0510928481574
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 314.87281366334344,
+                      "pos": [
+                        -5390.300957090136,
+                        96437.71577328676,
+                        -10148.85902107404
+                      ],
+                      "vel": 276.0445007322024
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 180.0,
+                      "pos": [
+                        15215.435119572852,
+                        125000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "Escorted": {
+              "model": "r8_contest_models.R8ContestOpenEscorted",
+              "type": "PhysicalAsset"
+            },
+            "RedFighters": {
+              "elements": [
+                {
+                  "model": "RedFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 111.90282843800509,
+                      "pos": [
+                        19916.29278510281,
+                        -103150.8925895143,
+                        -7897.608274001218
+                      ],
+                      "vel": 267.46411665341435
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 91.84472818976042,
+                      "pos": [
+                        -12624.464075658296,
+                        -104938.207207897,
+                        -6163.816607029649
+                      ],
+                      "vel": 273.057187562347
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 75.44357992467513,
+                      "pos": [
+                        18334.307827535973,
+                        -100845.55897264175,
+                        -7188.199520484258
+                      ],
+                      "vel": 272.0510928481574
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 134.87281366334344,
+                      "pos": [
+                        5390.300957090136,
+                        -96437.71577328676,
+                        -10148.85902107404
+                      ],
+                      "vel": 276.0445007322024
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 0.0,
+                      "pos": [
+                        -99020.88251458213,
+                        -125000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "Assets": {
+            "Blue": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "BlueFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueF1",
+                    "BlueF2",
+                    "BlueF3",
+                    "BlueF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "BlueDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestBlueEscortedAgent",
+                              "name": "BlueE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "BlueDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "Red": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "RedFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedF1",
+                    "RedF2",
+                    "RedF3",
+                    "RedF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "RedDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestRedEscortedAgent",
+                              "name": "RedE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "RedDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "type": "group"
+          },
+          "CommunicationBuffers": {
+            "BlueDatalink": {
+              "participants": [
+                "PhysicalAsset:Blue/Blue[FE][0-9]*"
+              ]
+            },
+            "RedDatalink": {
+              "participants": [
+                "PhysicalAsset:Red/Red[FE][0-9]*"
+              ]
+            }
+          },
+          "Loggers": {},
+          "Rewards": [],
+          "Ruler": "r8_contest_models.R8ContestRuler",
+          "TimeStep": {
+            "baseTimeStep": 1.0,
+            "defaultAgentStepInterval": 1
+          },
+          "ViewerType": "None",
+          "seed": 26093025,
+          "skipNoAgentStep": false
+        }
+      },
+      "decision": {
+        "completed": true,
+        "canonicalization_version": 2,
+        "variant": "A",
+        "frames": 249,
+        "policy_calls": 825,
+        "changed_actions": 0,
+        "return_actions": 0,
+        "mws_priority_actions": 0,
+        "sha256": "205d8403d9b55ddc07a7dda173fc24507fe918f36a776cb560e25468d22b4f3f",
+        "uncompressed_bytes": 3633642
+      }
+    },
+    "C03": {
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding",
+        "canonicalization_version": 2,
+        "completed": true,
+        "config_sha256": "b5d16dc7854b5c64e5856fdf4e6d9b1579104aaaa68781c20400fd902a40d5a7",
+        "frames": 276,
+        "initial_state_sha256": "8e022656a427f4a44360ff0ad41177fe51bd17cb0b07543ef77a764b6df9ccef",
+        "missile_recording_version": 2,
+        "recording_seconds": 31.34944300499683,
+        "steps": 275,
+        "trace_sha256": "ff0dd44a50ce61500760ba2f792174068d47c9a4034a32ccfcde9ca23d015777",
+        "uncompressed_bytes": 3514678
+      },
+      "rng_sha256": "cc027b86baa741c775fe40980dc3fdfb4d1b62f30ac2f36073d4ef733d00349b",
+      "result": {
+        "own": "Red",
+        "status": "success",
+        "win": 1,
+        "loss": 0,
+        "draw": 0
+      },
+      "detail": {
+        "step_count": 275,
+        "numAlives": {
+          "Blue": 0.0,
+          "Red": 5.0
+        },
+        "endReason": "ELIMINATION",
+        "scores": {
+          "Blue": 0.17500000000000004,
+          "Red": 0.825
+        },
+        "hit_rate": 0.41666666666666663,
+        "time_bonus": 0.1,
+        "hit_rates": {
+          "Blue": 0.0,
+          "Red": 0.41666666666666663
+        },
+        "hit_rates_all": {
+          "Blue": 0.0,
+          "Red": 0.4166666666666667
+        },
+        "launchedMissiles": {
+          "Blue": 23,
+          "Red": 12
+        },
+        "launchedMissilesAll": {
+          "Blue": 10,
+          "Red": 12
+        },
+        "hitCounts": {
+          "Blue": 0,
+          "Red": 5
+        },
+        "wastedMissiles": {
+          "Blue": 23,
+          "Red": 7
+        },
+        "spentTime": 825.0,
+        "error": false,
+        "red_error_message": "",
+        "blue_error_message": "",
+        "config": {
+          "AgentConfigDispatcher": {
+            "BlueAgents": {
+              "elements": [
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_1",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_2",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_3",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Blue_1_4",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedAgents": {
+              "elements": [
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_1",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_2",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_3",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Red_0_4",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "AssetConfigDispatcher": {
+            "BlueFighters": {
+              "elements": [
+                {
+                  "model": "BlueFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "BlueInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 280.18799576017227,
+                      "pos": [
+                        -2262.533311421237,
+                        95006.63231514485,
+                        -6590.752676958981
+                      ],
+                      "vel": 264.7396108353913
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 278.7348286466518,
+                      "pos": [
+                        3340.898392491861,
+                        100780.92457292398,
+                        -6851.899389430967
+                      ],
+                      "vel": 276.38630471882055
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 274.4490134987514,
+                      "pos": [
+                        11318.140509622037,
+                        98013.89970867625,
+                        -6252.3729493678
+                      ],
+                      "vel": 275.8890504139323
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 227.5912150870211,
+                      "pos": [
+                        8186.526100008028,
+                        99212.30496638616,
+                        -10458.968643147837
+                      ],
+                      "vel": 275.9450964915932
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 0.0,
+                      "pos": [
+                        15826.197983318518,
+                        115000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "Escorted": {
+              "model": "r8_contest_models.R8ContestOpenEscorted",
+              "type": "PhysicalAsset"
+            },
+            "RedFighters": {
+              "elements": [
+                {
+                  "model": "RedFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 100.18799576017227,
+                      "pos": [
+                        2262.533311421237,
+                        -95006.63231514485,
+                        -6590.752676958981
+                      ],
+                      "vel": 264.7396108353913
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 98.7348286466518,
+                      "pos": [
+                        -3340.898392491861,
+                        -100780.92457292398,
+                        -6851.899389430967
+                      ],
+                      "vel": 276.38630471882055
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 94.44901349875141,
+                      "pos": [
+                        -11318.140509622037,
+                        -98013.89970867625,
+                        -6252.3729493678
+                      ],
+                      "vel": 275.8890504139323
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 47.59121508702111,
+                      "pos": [
+                        -8186.526100008028,
+                        -99212.30496638616,
+                        -10458.968643147837
+                      ],
+                      "vel": 275.9450964915932
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 180.0,
+                      "pos": [
+                        -10816.679204070606,
+                        -115000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "Assets": {
+            "Blue": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "BlueFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueF1",
+                    "BlueF2",
+                    "BlueF3",
+                    "BlueF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "BlueDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestBlueEscortedAgent",
+                              "name": "BlueE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "BlueDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "Red": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "RedFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedF1",
+                    "RedF2",
+                    "RedF3",
+                    "RedF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "RedDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestRedEscortedAgent",
+                              "name": "RedE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "RedDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "type": "group"
+          },
+          "CommunicationBuffers": {
+            "BlueDatalink": {
+              "participants": [
+                "PhysicalAsset:Blue/Blue[FE][0-9]*"
+              ]
+            },
+            "RedDatalink": {
+              "participants": [
+                "PhysicalAsset:Red/Red[FE][0-9]*"
+              ]
+            }
+          },
+          "Loggers": {},
+          "Rewards": [],
+          "Ruler": "r8_contest_models.R8ContestRuler",
+          "TimeStep": {
+            "baseTimeStep": 1.0,
+            "defaultAgentStepInterval": 1
+          },
+          "ViewerType": "None",
+          "seed": 26093026,
+          "skipNoAgentStep": false
+        }
+      },
+      "decision": {
+        "completed": true,
+        "canonicalization_version": 2,
+        "variant": "A",
+        "frames": 275,
+        "policy_calls": 1100,
+        "changed_actions": 0,
+        "return_actions": 0,
+        "mws_priority_actions": 0,
+        "sha256": "17f51fac6ebac641b9d43794db796c36117711900b0416be9d05c8c6c0a97616",
+        "uncompressed_bytes": 5292824
+      }
+    },
+    "C04": {
+      "trace": {
+        "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding",
+        "canonicalization_version": 2,
+        "completed": true,
+        "config_sha256": "e80082fd18341abf3fe192b9b049c2ced47fd8b8f1d82c11eddc0d317bfb18db",
+        "frames": 291,
+        "initial_state_sha256": "6fed75dfa4e99334fd691826629afe1b39b77157fab7ceff49a48e0132b6738c",
+        "missile_recording_version": 2,
+        "recording_seconds": 35.90555836699923,
+        "steps": 290,
+        "trace_sha256": "b2250e05fef0974691e58ce4604e7b250e4077e2c3ec3699c5528a5dac8d7a2b",
+        "uncompressed_bytes": 4092190
+      },
+      "rng_sha256": "cc027b86baa741c775fe40980dc3fdfb4d1b62f30ac2f36073d4ef733d00349b",
+      "result": {
+        "own": "Blue",
+        "status": "success",
+        "win": 0,
+        "loss": 1,
+        "draw": 0
+      },
+      "detail": {
+        "step_count": 290,
+        "numAlives": {
+          "Blue": 3.0,
+          "Red": 3.0
+        },
+        "endReason": "ELIMINATION",
+        "scores": {
+          "Blue": 0.2666666666666667,
+          "Red": 0.7333333333333333
+        },
+        "hit_rate": 0.11111111111111116,
+        "time_bonus": 0.1,
+        "hit_rates": {
+          "Blue": 0.15384615384615385,
+          "Red": 0.11111111111111116
+        },
+        "hit_rates_all": {
+          "Blue": 0.2857142857142857,
+          "Red": 0.1111111111111111
+        },
+        "launchedMissiles": {
+          "Blue": 13,
+          "Red": 18
+        },
+        "launchedMissilesAll": {
+          "Blue": 7,
+          "Red": 18
+        },
+        "hitCounts": {
+          "Blue": 2,
+          "Red": 2
+        },
+        "wastedMissiles": {
+          "Blue": 11,
+          "Red": 16
+        },
+        "spentTime": 870.0,
+        "error": false,
+        "red_error_message": "",
+        "blue_error_message": "",
+        "config": {
+          "AgentConfigDispatcher": {
+            "BlueAgents": {
+              "elements": [
+                {
+                  "model": "Agent_0",
+                  "name": "Blue_0_1",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Blue_0_2",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Blue_0_3",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_0",
+                  "name": "Blue_0_4",
+                  "policy": "Policy_0",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedAgents": {
+              "elements": [
+                {
+                  "model": "Agent_1",
+                  "name": "Red_1_1",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Red_1_2",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Red_1_3",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                },
+                {
+                  "model": "Agent_1",
+                  "name": "Red_1_4",
+                  "policy": "Policy_1",
+                  "port": "0",
+                  "type": "External"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "AssetConfigDispatcher": {
+            "BlueFighters": {
+              "elements": [
+                {
+                  "model": "BlueFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "BlueFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "BlueInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 280.18799576017227,
+                      "pos": [
+                        -2262.533311421237,
+                        95006.63231514485,
+                        -6590.752676958981
+                      ],
+                      "vel": 264.7396108353913
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 278.7348286466518,
+                      "pos": [
+                        3340.898392491861,
+                        100780.92457292398,
+                        -6851.899389430967
+                      ],
+                      "vel": 276.38630471882055
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 274.4490134987514,
+                      "pos": [
+                        11318.140509622037,
+                        98013.89970867625,
+                        -6252.3729493678
+                      ],
+                      "vel": 275.8890504139323
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 227.5912150870211,
+                      "pos": [
+                        8186.526100008028,
+                        99212.30496638616,
+                        -10458.968643147837
+                      ],
+                      "vel": 275.9450964915932
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 0.0,
+                      "pos": [
+                        15826.197983318518,
+                        115000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "Escorted": {
+              "model": "r8_contest_models.R8ContestOpenEscorted",
+              "type": "PhysicalAsset"
+            },
+            "RedFighters": {
+              "elements": [
+                {
+                  "model": "RedFighter1",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter2",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter3",
+                  "type": "PhysicalAsset"
+                },
+                {
+                  "model": "RedFighter4",
+                  "type": "PhysicalAsset"
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            },
+            "RedInitialState": {
+              "elements": [
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 100.18799576017227,
+                      "pos": [
+                        2262.533311421237,
+                        -95006.63231514485,
+                        -6590.752676958981
+                      ],
+                      "vel": 264.7396108353913
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 98.7348286466518,
+                      "pos": [
+                        -3340.898392491861,
+                        -100780.92457292398,
+                        -6851.899389430967
+                      ],
+                      "vel": 276.38630471882055
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 94.44901349875141,
+                      "pos": [
+                        -11318.140509622037,
+                        -98013.89970867625,
+                        -6252.3729493678
+                      ],
+                      "vel": 275.8890504139323
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 47.59121508702111,
+                      "pos": [
+                        -8186.526100008028,
+                        -99212.30496638616,
+                        -10458.968643147837
+                      ],
+                      "vel": 275.9450964915932
+                    }
+                  }
+                },
+                {
+                  "type": "direct",
+                  "value": {
+                    "instanceConfig": {
+                      "heading": 180.0,
+                      "pos": [
+                        -10816.679204070606,
+                        -115000.0,
+                        -10000.0
+                      ],
+                      "vel": 250.0
+                    }
+                  }
+                }
+              ],
+              "order": "fixed",
+              "type": "group"
+            }
+          },
+          "Assets": {
+            "Blue": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "BlueFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "BlueFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueF1",
+                    "BlueF2",
+                    "BlueF3",
+                    "BlueF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "BlueDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "BlueAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "BlueInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestBlueEscortedAgent",
+                              "name": "BlueE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "BlueDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "BlueE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "Red": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "alias": "RedFighters",
+                      "index": 0,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 1,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 2,
+                      "instance": "Same",
+                      "type": "alias"
+                    },
+                    {
+                      "alias": "RedFighters",
+                      "index": 3,
+                      "instance": "Same",
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedF1",
+                    "RedF2",
+                    "RedF3",
+                    "RedF4"
+                  ],
+                  "order": "fixed",
+                  "overrider": [
+                    {
+                      "elements": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 0,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 1,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 2,
+                          "instance": "Same",
+                          "type": "alias"
+                        },
+                        {
+                          "alias": "RedInitialState",
+                          "index": 3,
+                          "instance": "Same",
+                          "type": "alias"
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    },
+                    {
+                      "element": {
+                        "type": "direct",
+                        "value": {
+                          "instanceConfig": {
+                            "datalinkName": "RedDatalink"
+                          }
+                        }
+                      },
+                      "number": 4,
+                      "type": "broadcast"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 0,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 1,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 2,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "alias": "RedAgents",
+                              "index": 3,
+                              "instance": "g1",
+                              "type": "alias"
+                            }
+                          }
+                        }
+                      ],
+                      "order": "fixed",
+                      "type": "group"
+                    }
+                  ],
+                  "type": "group"
+                },
+                {
+                  "elements": [
+                    {
+                      "alias": "Escorted",
+                      "overrider": [
+                        {
+                          "alias": "RedInitialState",
+                          "index": 4,
+                          "type": "alias"
+                        },
+                        {
+                          "type": "direct",
+                          "value": {
+                            "Agent": {
+                              "model": "r8_contest_models.R8ContestRedEscortedAgent",
+                              "name": "RedE_Agent",
+                              "port": "0",
+                              "type": "Internal"
+                            },
+                            "instanceConfig": {
+                              "datalinkName": "RedDatalink"
+                            }
+                          }
+                        }
+                      ],
+                      "type": "alias"
+                    }
+                  ],
+                  "names": [
+                    "RedE"
+                  ],
+                  "order": "fixed",
+                  "type": "group"
+                }
+              ],
+              "type": "concatenate"
+            },
+            "type": "group"
+          },
+          "CommunicationBuffers": {
+            "BlueDatalink": {
+              "participants": [
+                "PhysicalAsset:Blue/Blue[FE][0-9]*"
+              ]
+            },
+            "RedDatalink": {
+              "participants": [
+                "PhysicalAsset:Red/Red[FE][0-9]*"
+              ]
+            }
+          },
+          "Loggers": {},
+          "Rewards": [],
+          "Ruler": "r8_contest_models.R8ContestRuler",
+          "TimeStep": {
+            "baseTimeStep": 1.0,
+            "defaultAgentStepInterval": 1
+          },
+          "ViewerType": "None",
+          "seed": 26093026,
+          "skipNoAgentStep": false
+        }
+      },
+      "decision": {
+        "completed": true,
+        "canonicalization_version": 2,
+        "variant": "A",
+        "frames": 290,
+        "policy_calls": 1033,
+        "changed_actions": 0,
+        "return_actions": 0,
+        "mws_priority_actions": 0,
+        "sha256": "e24e3d196d3ea4ebf49d8647da07f22b606be1c0e183d007f37f327f50908785",
+        "uncompressed_bytes": 5060184
+      }
+    }
+  },
+  "runtime_kernel": "masahirotatsuta/defence-ai4",
+  "runtime_version": 2,
+  "weights_kernel": "masahirotatsuta/defence-ai11",
+  "weights_version": 1,
+  "schema": 1,
+  "revision": 1,
+  "experiment": "target_fallback_diagnostic",
+  "auto_adopt": false,
+  "candidate_changes": true,
+  "planned_matches": 16,
+  "performance_samples_added": 0,
+  "deadline_seconds": 10800,
+  "match_timeout_seconds": 600,
+  "initializer": "eager_dependency",
+  "fixed_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "preimplementation_commit": "0583f52",
+  "source_measurement_plan_id": "b4ff8fc93bedf9e717de0b99c17e3a36a4baf49bbcf557b275c854a62368b00d",
+  "design_protocol_id": "45e4aa4704fe495f231f41e7d25ec6fbda520c4ab138479e4be3887a916377b3",
+  "schedule": [
+    {
+      "phase": "selected_diagnostic",
+      "case": "C01",
+      "seed": 26093027,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C01",
+      "seed": 26093027,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C02",
+      "seed": 26093025,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C02",
+      "seed": 26093025,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C03",
+      "seed": 26093026,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C03",
+      "seed": 26093026,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C04",
+      "seed": 26093026,
+      "color": "Blue",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "selected_diagnostic",
+      "case": "C04",
+      "seed": 26093026,
+      "color": "Blue",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Red",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Blue",
+      "opponent": "H4",
+      "variant": "A"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Blue",
+      "opponent": "H4",
+      "variant": "TF1"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Red",
+      "opponent": "BenchMark",
+      "variant": "A"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Red",
+      "opponent": "BenchMark",
+      "variant": "TF1"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "variant": "A"
+    },
+    {
+      "phase": "fresh_smoke",
+      "seed": 26100200,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "variant": "TF1"
+    }
+  ],
+  "candidate_rule": {
+    "trigger": "positive currently observed requested target; original launchable and simultaneous gates true; original raw r_norm above original shot_threshold",
+    "alternatives": "other currently observed targets; original six gates all true; no own alive launched missile with same target UUID in own observables",
+    "ranking": [
+      "ascending raw r_norm",
+      "ascending original track index"
+    ],
+    "changed_field": "target only",
+    "preserve": [
+      "original target=0 decisions",
+      "shotThreshold",
+      "shotInterval",
+      "turn",
+      "pitch",
+      "accel if present",
+      "MWS override",
+      "maxSimulShot",
+      "HumanIntervention delay and queue",
+      "RNG and shot history until normal deploy"
+    ],
+    "missing_required_data": "save error and stop; never substitute zero or false",
+    "forbidden_policy_inputs": [
+      "future frames",
+      "physical truth state",
+      "human-readable RedF/BlueF/E labels",
+      "opponent intent",
+      "full manager asset lists"
+    ],
+    "history_update": "normal deploy once; preserve command-time lastShotTimes; no speculative update"
+  },
+  "exploration_design": {
+    "status": "conditional_design_only",
+    "start_only_after": "all first-stage integrity/implementation checks pass and full fixed plan is reviewed/frozen",
+    "independent_new_seeds": [
+      26100210,
+      26100211,
+      26100212,
+      26100213,
+      26100214,
+      26100215,
+      26100216,
+      26100217,
+      26100218,
+      26100219,
+      26100220,
+      26100221,
+      26100222,
+      26100223,
+      26100224,
+      26100225,
+      26100226,
+      26100227,
+      26100228,
+      26100229
+    ],
+    "planned_matches": 160,
+    "seed_pairs": 80,
+    "parts": [
+      {
+        "part": 1,
+        "seeds": [
+          26100210,
+          26100211,
+          26100212,
+          26100213,
+          26100214
+        ],
+        "planned_matches": 40,
+        "deadline_seconds": 21600,
+        "schedule": [
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100210,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100211,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100212,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100213,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100214,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          }
+        ]
+      },
+      {
+        "part": 2,
+        "seeds": [
+          26100215,
+          26100216,
+          26100217,
+          26100218,
+          26100219
+        ],
+        "planned_matches": 40,
+        "deadline_seconds": 21600,
+        "schedule": [
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100215,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100216,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100217,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100218,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100219,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          }
+        ]
+      },
+      {
+        "part": 3,
+        "seeds": [
+          26100220,
+          26100221,
+          26100222,
+          26100223,
+          26100224
+        ],
+        "planned_matches": 40,
+        "deadline_seconds": 21600,
+        "schedule": [
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100220,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100221,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100222,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100223,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100224,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          }
+        ]
+      },
+      {
+        "part": 4,
+        "seeds": [
+          26100225,
+          26100226,
+          26100227,
+          26100228,
+          26100229
+        ],
+        "planned_matches": 40,
+        "deadline_seconds": 21600,
+        "schedule": [
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100225,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100226,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100227,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100228,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Red",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Blue",
+            "opponent": "H4",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "A"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "TF1"
+          },
+          {
+            "phase": "fresh_evaluation",
+            "seed": 26100229,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "variant": "A"
+          }
+        ]
+      }
+    ],
+    "primary": "paired TF1-A score vs H4; average Red and Blue within seed, n=20 seed units",
+    "secondary": "BenchMark paired score and opponent/color breakdown",
+    "standard_error": "sample stdev of 20 per-seed paired differences / sqrt(20)",
+    "advance_to_independent_confirmation": "primary mean > 0 and >= 2 SE; SE > 0; no negative >= 2 SE opponent/color signal; zero errors/missing outputs; all 160 matches and provenance checks pass",
+    "se_zero": "positive difference is insufficient for advancement; negative difference is adverse",
+    "automatic_adoption": false,
+    "old_or_selected_data_included": false,
+    "early_score_stopping_or_seed_addition": false
+  },
+  "required_diagnostics": [
+    "raw NN action and effective deploy action, with single changed target field",
+    "all target gates and filtering/reasons",
+    "own observed missile target UUIDs and duplicate exclusion",
+    "decision/queue/actual launch timeline",
+    "remaining and lost unused ammo per fighter",
+    "own/enemy escort outcomes and launch times",
+    "first interference time and pre-interference baseline equality",
+    "timing including candidate computation, first load, RSS, errors"
+  ],
+  "helper_sha256": {
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+    "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+    "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+    "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+    "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+    "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+    "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+    "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+    "compare_validate.py": "c9b86d9f824f9674c502efbc2a5c9d8855a4e93d6ae3d45151cd0165283af017",
+    "inspect_decisions.py": "a438908c903595fc338f974c4cb71081a83b03c00201b7f13c32c4ce940efcfc",
+    "check_outputs.py": "486cf822689b0db0117ca373a6b0af926d4977de2db1301db5bebc2ce570a9be",
+    "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+    "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+    "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "cold_action_timing.py": "efd2cdecf401c12407e743d555c4468bd6eb1e22872c7f22c460af0b166addb8",
+    "shadow_core.py": "76e552aeb043b6ab3ea22cf9ae6ed9b7117e0ed4506245c6133ecadace535f66",
+    "shadow_runtime.py": "62ba87f8f67d32983ce42752ddcb285e565a0a6da5e284b15e9a1ea1a4f610bf",
+    "fallback_core.py": "943fd9079115d5d20527d9c7218ec278833af14b7591bea7137e1c6e51f44f51",
+    "fallback_runtime.py": "b03c0d18c52b175028518f4480e8f3159fcd8e239b24f49f63934d57ce793b15",
+    "fallback_validate.py": "5ed0e0d886fe53e10dc68fce7984657a62b5fbcddd04e72babfde6b35d4d5376",
+    "fallback_verify.py": "e34e1f687b5029e83c1bdc724020d33f04d8600b2723d7b198e725240da50bd4",
+    "export_fallback.py": "0f8f6860f8ac360cb42adc6621df986159f910420ecb62527d6f8f87990d4036"
+  },
+  "runner_sha256": "62370e42d8b46b544bff4effb66927e96131ca779868b17868e83051618924ba",
+  "plan_id": "a1faae023eb132ccdc4dcd5baeee419dbbd6f19fee3966886cafe122c61f9931"
+}
