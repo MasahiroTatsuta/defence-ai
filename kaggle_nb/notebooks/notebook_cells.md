@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**TF1の16試合CPU診断を開始済み（2026-10-02）**: 実装保存コミットcc0e075から続行。現在会話のFull access（danger-full-access/承認never）を環境指示で確認し、15分以内のAPI事前照会を更新した。
+2026-10-02 15:35:40 JST、新規defence-ai14保存版1をPOST1回で開始。保存実4セルSHA・CPU/Private/Internet Off・Input defence-ai4保存版2/defence-ai11保存版1を読戻し照合済み。15:36:09 JST時点running、API failureMessageは空。完走数/実観測の照合結果は未回収。
+通常A/TF1の計16試合、目安1〜2時間（未実測）/全体3時間上限。**追加Import・Save & Run All・POST再送は不要**。post_once.lockを保持し、既存保存版1を回収する。
+診断は性能標本へ追加せず、固定L50/提出ZIP/正式no_candidate_selected維持。160試合は診断回収・全検査合格後に準備する。
+[実行先](https://www.kaggle.com/code/masahirotatsuta/defence-ai14) / [開始記録](../../experiments/2026-10-02_target-fallback-implementation/launch_result.md)。以下は開始前を含む履歴。
+
 **TF1実装・16試合診断準備完了（2026-10-02）**: 書込み承認により変更前コミット0583f52を作成、前回の事前保存での停止を解消。実験専用の標的再選択TF1とNN/effective行動分離の検査器、[CPU診断Notebook](cpu_target_fallback_diagnostic.ipynb)を実装した。
 実deployスタブ18不変更/2変更・4原票anchor・4セル/代用16プロセス・回収/改ざん/3秒合計・API二重開始拒否の軽量検査成功。自機観測target照合はfixtureであり実Kaggle未確認。
 APIは承認付き通信で入力defence-ai4保存版2/defence-ai11保存版1・完了と、新規defence-ai14が自分の全一覧にないことを確認。要求準備済みだが **POST未送信・TF1実対戦0**。

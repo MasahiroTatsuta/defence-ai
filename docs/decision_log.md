@@ -3220,3 +3220,10 @@ API preflightは通常DNSエラー、承認付き通信で接続。状態照会U
 途中でユーザー「全承認モードに切り替えて」。OpenAI Docsの公式Permissions/Sandboxを確認し、現在会話は入力欄下→Full accessでのユーザー操作が必要と案内。未表示ならSettings/General/Permissionsで有効化後メニュー選択。権限切替ツールはなく、ユーザーconfig.tomlの権限4項目未指定・カスタムpermissionsなしを読取り確認のみ。設定変更0、切替済みとは扱わない。モデル変更なし。
 
 次は15分以内のAPI事前照会更新→16試合診断を1回開始→成功/失敗の原票回収/全検査。旧shadow9試合再実行不要、160試合探索Notebookは診断合格後に準備。診断は性能標本へ追加せず正式no_candidate_selected/固定L50/ZIP維持。実観測弾target・将来NN/軌跡・強さ未確認。詳細experiments/2026-10-02_target-fallback-implementation/result.md、manifest.json、verification.json、api_verification.json、api_launch/。
+
+
+## 2026-10-02: Full access確認後、TF1診断16試合をAPIで1回開始
+
+実装保存cc0e075から続行。環境指示でdanger-full-access/approval never/通信有効を確認し、ユーザー設定変更なしでAPI実行。先行POST履歴なし、保存成果物SHAを確認（latest_preflightは再照会で更新）。入力defence-ai4保存版2/defence-ai11保存版1のcompleteと自分の全一覧に新規14がないことを再確認。
+2026-10-02 15:35:40 JSTにdefence-ai14へPOST1回、保存版1/kernel136744924。実保存Notebook4コードセルSHA・CPU/Private/Internet Off/TPU Off/Input2点を読み戻し一致。要求10800秒、固定各試合600秒/行動3秒/7.5GiB。15:36:09 JST時点running、API failureMessageは空、起動Outputは15:36:25時点0ファイル/ログ0 bytes、原票と完走数は未回収。
+post_once.lock/launch_report.json保持、POST再送/手動再実行不要。次は同保存版1終了後にfetch_kernel.pyで成功/失敗とも回収・固定manifest/全原票を検査。診断16試合は性能標本に加算せず、160試合は診断合格後に準備。固定L50/ZIP/正式no_candidate_selected維持。実観測missile.target照合/TF1実動作/性能/最終ZIP適合は未確認。詳細experiments/2026-10-02_target-fallback-implementation/launch_result.md。

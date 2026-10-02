@@ -1,4 +1,10 @@
-# CPUでの確認状況（2026-10-01）
+# CPUでの確認状況（2026-10-02）
+
+**TF1の16試合CPU診断を開始済み（2026-10-02）**: 実装保存コミットcc0e075から続行。現在会話のFull access（danger-full-access/承認never）を環境指示で確認し、15分以内のAPI事前照会を更新した。
+2026-10-02 15:35:40 JST、新規defence-ai14保存版1をPOST1回で開始。保存実4セルSHA・CPU/Private/Internet Off・Input defence-ai4保存版2/defence-ai11保存版1を読戻し照合済み。15:36:09 JST時点running、API failureMessageは空。完走数/実観測の照合結果は未回収。
+通常A/TF1の計16試合、目安1〜2時間（未実測）/全体3時間上限。**追加Import・Save & Run All・POST再送は不要**。post_once.lockを保持し、既存保存版1を回収する。
+診断は性能標本へ追加せず、固定L50/提出ZIP/正式no_candidate_selected維持。160試合は診断回収・全検査合格後に準備する。
+[実行先](https://www.kaggle.com/code/masahirotatsuta/defence-ai14) / [開始記録](../experiments/2026-10-02_target-fallback-implementation/launch_result.md)。以下は開始前を含む履歴。
 
 **2026-10-02 TF1の実装診断準備**: 変更前コミット0583f52後、標的のみ再選択する実験アダプタ・16試合Notebookと検査器を作成。軽量/原票/代用16プロセス/API二重送信防止の検査成功。Policy時間に候補計算を足す3秒検査を追加した。
 実KaggleのTF1対戦0、観測missile.target照合/性能改善/最終提出ZIP互換性は未確認。入力保存版2/1と新規defence-ai14の不存在をAPI確認済み、POST未送信。

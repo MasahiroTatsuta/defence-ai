@@ -1,5 +1,7 @@
 # TF1のCPU実装診断
 
+**開始済み**: defence-ai14保存版1、2026-10-02 15:35:40 JSTにAPI開始、15:36:09時点running。追加Import/Save & Run All/POST再送は不要。次は成功/失敗の原票回収と固定manifest検査。[開始記録](launch_result.md)。
+
 固定L50の重みを使い、選択標的の距離条件が不成立のときだけ、元と同じ条件を通る別の観測標的へ変更します。自機の生存・発射済み弾が向かう標的は除外します。標的以外の行動、NN/LSTM、射撃間隔、回避、承認待ち設定を維持します。
 
 新規Notebookへ `cpu_target_fallback_diagnostic.ipynb` をImport。CPU・Private・Internet Off、Inputは **defence-ai4保存版2 Outputとdefence-ai11保存版1 Outputの2点**。新DatasetやGPUは不要です。APIから開始する場合も同じ設定・入力と保存セルを読み戻して照合します。
