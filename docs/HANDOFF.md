@@ -1,5 +1,11 @@
 # 引き継ぎ資料（最新更新: 2026-10-02）
 
+**TF1比較第1回の回収：12完走、13試合目で全試合時間上限停止（2026-10-02）**: defence-ai15保存版1はAPI error。335出力＋API4原本を回収、保存版/実4セル/CPU/Private/Internet Off/Input2点/固定計画/全SHAと12試合・6対を再検査成功。全体1時間7分41.7秒。
+13試合目seed26100211/Red/BenchMark/通常Aが外側の試合全体600秒上限で停止。時刻1525秒まで物理進行、gzip4本の終了フッター・最終結果/metrics/manifest欠損。行動3秒制限とは別で、失敗試合の全時間/RSSは未検証。完走12戦の最大行動0.707257秒/RSS0.880627 GiB。
+第1回残り28（失敗1＋未着手27）、全160の残り148。性能not_evaluable/part_integrity=incomplete_failed、次回開始条件未達。第2〜4回未開始、固定L50/ZIP/正式no_candidate_selected維持。
+次は同カードの全試合時間・記録負荷の診断と、12完走を重複加算しない再開設計（Notebook未作成・未開始）。試合全体上限と行動3秒/RSS7.5GiBを区別する。原票は保持し、POST再送/単純な再実行不要。
+[回収・停止地点・検査・再開候補](../experiments/2026-10-02_tf1-fresh/part1_recovery_result.md)。以下は回収前を含む履歴。
+
 **TF1比較160試合を準備、第1回40試合を開始（2026-10-02）**: 変更前保存d7b724f、実装・検証保存ff0aed4。診断済みhelper30件は全SHA一致。4セル×4回/代用160プロセス・両実行順・異常停止/原票改ざん・20 seed単位SE/悪化/SE=0・API二重開始防止/同kernel版更新の検査成功。
 17:25:32 JST、新規defence-ai15保存版1をAPIで1回開始、17:25:36時点running。実保存4セル/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。
 第1回seed26100210〜14、40試合、目安2〜4時間/全体6時間上限。追加Import/Save & Run All/POST再送不要。完走数/性能は未回収、第2〜4回未開始。終了後に同保存版1の成功/失敗原票を回収・全検査してから第2回へ進む。

@@ -3242,3 +3242,11 @@ post_once.lock/launch_report.json保持、POST再送/手動再実行不要。次
 続行指示で変更前保存d7b724fから比較を実装。診断済みhelper30 SHA・候補/Agent/重み/射撃条件を完全保持し、設計の全160カード/交互実行順を4分割40で固定。新plan3c160ed93b58719c6af4893a74381833aeb0dc839b55f12f0e7f8f3353779d84。自己完結4Notebook、両実行順の対照合、全40試合の原票回収検査、20 seed単位の対応差SE/部分結果not_evaluable、悪化/SE=0、API各回lockと前回までの回収・保存版検査を実装。4セル×4/代用160プロセスと原票/helper/重み改ざん・process/gate/pair/budget/time異常、欠損/重複/NaN/旧seed/順序、正負2SE境界、相手/陣営別悪化、POST1回/保存版2更新の検査成功。ローカルASRC/Ray/torchなし。
 実装・検証ff0aed4へ保存後、APIでInput現在版2/1・completeと認証付き自分全一覧に15がないことを確認。17:25:32 JSTに新規defence-ai15保存版1/kernel136755213へPOST1回。17:25:36 running、実保存4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点を照合成功。要求21600秒、試合600秒/行動3秒/7.5GiB。seed26100210〜14の40戦/20対、目安2〜4h（診断からの見積もり）。第2〜4回未開始、完走数/結果未回収。
 post_once.lock保持、再送/手動再実行不要。次は同保存版1を成功/失敗とも回収・固定plan/全SHA/全40試合を検査し、第2回へ。全160回収前は性能not_evaluable、旧結果/診断16試合を合算しない。固定L50/ZIP/正式no_candidate_selected維持。H4正の2SE/SE>0/相手陣営悪化なしなら独立追試候補、探索から正式採用しない。最終ZIP適合/GPU NaNは残る。詳細experiments/2026-10-02_tf1-fresh/result.md、launch_result.md。
+
+
+## 2026-10-02: TF1比較第1回を失敗のまま回収、12完走prefix検査成功
+
+回収依頼で23:11:37 JSTにdefence-ai15保存版1/kernel136755213のAPI errorを確認。fetch_kernel.pyで335出力＋API4原本を回収、__pycache__15除外/63,152,489 bytes。実保存4セル/設定/Input2点/plan3c160ed93b58719c6af4893a74381833aeb0dc839b55f12f0e7f8f3353779d84/helper/base/Agent/全3入力重み/全SHAを照合。予定先頭12カード/6対の実結果・targetのみ・自機観測弾・初変更前一致・合計3秒/RSSを再検査成功。最大完走行動0.707256571秒/RSS0.880626678 GiB、全体4061.672717秒。ローカルASRC/Ray/torchなし。
+13試合目12_26100211_Red_BenchMark_Aでruntime.runの試合全体600秒上限が停止理由。失敗1、未着手27、第1回未完了28。全160では未完了148。trace時刻1525秒/1525step、実step1秒、判断時刻1524秒。gzip4本の終了フッターなし、最終結果/metrics/manifest欠損。中断全JSON行を診断用に読んだが、完走/勝敗/全行動3秒やRSS順守と扱わない。原票最終で自軍4機/護衛、敵F2/護衛生存。ミッションmaxTime1800、停止まで進行あり、遅延原因は未確定。
+weapon_pipelineのsample_interval_s=3はラベル、BenchMark実保存間隔1秒を確認。env.step保存なので「3秒サンプル」を全相手の実間隔と扱わない。今回固定helper変更なし。完了専用verify_results.pyはfailedを拒否、成功回収part1_recovery_report.jsonは未作成。失敗prefix用inspect_failed_part1.pyでpart_integrity=incomplete_failed/verified_parts=[]/next_part_allowed=false、性能not_evaluable/auto_adopt=false。
+次は同カード全試合時間・記録負荷のKaggle診断と残り148カードの再開設計（未準備・未開始）。3秒/7.5GiB/重み/候補/ミッションを維持し、外側上限や記録の改定は別の固定計画として保存する。失敗原票を成功化せず、12完走を重複加算しない。第2〜4回開始/再実行なし、固定L50/ZIP/正式no_candidate_selected維持。詳細experiments/2026-10-02_tf1-fresh/part1_recovery_result.md、part1_failure_verification.json、part1_failed_partial_analysis.json。
