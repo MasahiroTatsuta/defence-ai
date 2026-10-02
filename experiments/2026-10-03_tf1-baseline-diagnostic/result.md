@@ -1,5 +1,7 @@
 # 計測なしbaseline 1試合の準備
 
+**2026-10-03 01:48 JST開始**: defence-ai17保存版1/kernel136806144、01:49:11 JST時点running。保存実4セル/設定/Input2点を照合済み。実完走・全一致は未回収。[開始原本と次の回収](launch_result.md)。以下は準備時の記録。
+
 停止していた2試合目だけを実行する。[設計](DESIGN.md)、[Notebook](../../kaggle_nb/notebooks/cpu_tf1_baseline_diagnostic.ipynb)、[貼付4セル](../../kaggle_nb/notebooks/cpu_tf1_baseline_diagnostic_cells.md)。変更前状態・診断意図はf94ab0bへ保存した。
 
 元30 helperとAgent/固定L50/NN/LSTM/ミッション/射撃ゲート/全原票記録は一致。追加 `baseline_verify.py` は照合のみで、実対戦は元 `fallback_validate.py`。外側1800秒、行動3秒/RSS7.5GiB/adapter0.25秒、Notebook全体3hを維持する。
