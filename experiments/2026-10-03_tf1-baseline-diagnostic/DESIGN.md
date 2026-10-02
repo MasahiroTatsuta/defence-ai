@@ -1,0 +1,9 @@
+# 未実行baseline 1試合の時間診断
+
+変更前HEADは31f9e00。defence-ai16保存版1で完走したprofiled_full原票の全SHA・環境・元計画・完走検査を確認し、全ストリーム/初期RNG/設定/実結果の比較用SHAと行数を固定する。元の失敗判定/原票/Notebookには手を加えない。
+
+新規defence-ai17（不存在をAPI確認してから開始）で、同じseed26100211/Red/BenchMark/通常Aのbaseline_fullだけを1試合実行する。CPU/Private/Internet Off、Inputはdefence-ai4保存版2/defence-ai11保存版1のOutput。元helper30件・Agent/固定L50・NN/LSTM・ミッション・全原票記録を保持し、元fallback_validate.pyで実行する。外側1800秒/Notebook3h、行動3秒/RSS7.5GiB/adapter0.25秒は維持する。
+
+追加helperで旧中断prefixと計測あり完走全ログを照合する。fallback最上位adapter_seconds/measurement_secondsの2項目だけを除外。他3ストリームは全項目比較する。全一致を事前固定したSHA/行数で確認し、回収後は両原票を直接比較する。実行ごとに変わる時間値の除外漏れ・時間2値以外の改ざん・欠損・重複・異常終了を検査する。比較用のハッシュをNotebookへ同梱するため、リモート入力は既存2点のまま。
+
+完走済みprofiled_fullを再実行せず、その出所（16保存版1/kernel136793470/元plan/原票SHA）を新しい固定計画に残す。2試合とも性能標本0。全再現を確認するまで残り148カードを開始しない。別ホストでの1対比較であり、時間差を純粋な計測器負荷や旧600秒超過の原因と断定しない。固定L50/ZIP/正式no_candidate_selectedを維持する。
