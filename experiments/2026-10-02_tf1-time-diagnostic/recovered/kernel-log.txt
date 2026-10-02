@@ -1,0 +1,85 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+使用するCPU準備環境: /kaggle/input/notebooks/masahirotatsuta/defence-ai4/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle
+試合時間診断の保存先: /kaggle/working/cpu_tf1_time_diag_20261002T143722Z_97e159 時間診断2試合・本評価加算0
+開始: restore_runtime.log
+restore_runtime.log 実行中 / 経過 0.5 分
+restore_runtime.log 実行中 / 経過 1.0 分
+restore_runtime.log 実行中 / 経過 1.5 分
+restore_runtime.log 実行中 / 経過 2.0 分
+restore_runtime.log 実行中 / 経過 2.5 分
+完了: restore_runtime.log
+開始: installed_packages.txt
+完了: installed_packages.txt
+開始: environment.log
+完了: environment.log
+開始: match.log
+match.log 実行中 / 経過 0.5 分
+match.log 実行中 / 経過 1.0 分
+match.log 実行中 / 経過 1.5 分
+match.log 実行中 / 経過 2.0 分
+match.log 実行中 / 経過 2.5 分
+match.log 実行中 / 経過 3.0 分
+match.log 実行中 / 経過 3.5 分
+match.log 実行中 / 経過 4.0 分
+match.log 実行中 / 経過 4.5 分
+match.log 実行中 / 経過 5.0 分
+match.log 実行中 / 経過 5.5 分
+match.log 実行中 / 経過 6.0 分
+match.log 実行中 / 経過 6.5 分
+match.log 実行中 / 経過 7.0 分
+match.log 実行中 / 経過 7.5 分
+match.log 実行中 / 経過 8.0 分
+match.log 実行中 / 経過 8.5 分
+match.log 実行中 / 経過 9.0 分
+完了: match.log
+時間診断: failed 保存先: /kaggle/working/cpu_tf1_time_diag_20261002T143722Z_97e159
+診断は本評価へ追加しません。回収・全検査後に残り148カードの再開計画を決めます。
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+  File "/usr/local/lib/python3.12/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [4]":
+---------------------------------------------------------------------------
+AssertionError                            Traceback (most recent call last)
+/tmp/ipykernel_16/3006827116.py in <cell line: 0>()
+     34         result=dict(**card,candidate='L50',weight_sha256=expected['model.pth'],
+     35             elapsed_seconds=elapsed,directory=str(dest.relative_to(OUT)))
+---> 36         result.update(check_trial(dest,card,COMP_SPEC))
+     37         result['exported_csv']=export(dest,result)
+     38         for n,h in expected.items():assert sha(agent/n)==h,n
+
+/kaggle/working/cpu_tf1_time_diag_20261002T143722Z_97e159/helpers/time_diag_verify.py in check_trial(dest, card, spec)
+     33 def check_trial(dest,card,spec):
+     34     checked=dict(check_result(dest,card['color']),**check_match(dest,card,None))
+---> 35     checked['failed_prefix']=prefix_check(dest,spec['failed_prefix'])
+     36     if card['mode']=='profiled_full':
+     37         profile=read(Path(dest)/'profile.json')
+
+/kaggle/working/cpu_tf1_time_diag_20261002T143722Z_97e159/helpers/time_diag_verify.py in prefix_check(dest, anchors)
+     26         for row in itertools.islice(rows(Path(dest)/file),expected['records']):
+     27             digest.update(encoded(project(row,file))+b'\n');count+=1
+---> 28         assert count==expected['records'] and digest.hexdigest()==expected['sha256'],('failed prefix mismatch',file)
+     29         checked[file]=count
+     30     return dict(matched=True,records_checked=checked,failed_run_promoted_to_complete=False)
+
+AssertionError: ('failed prefix mismatch', 'fallback.jsonl.gz')
+
+/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 214555 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 934622 bytes to __results__.html

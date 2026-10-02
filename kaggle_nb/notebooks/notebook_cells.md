@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**時間診断を回収：1試合完走、時間値の照合不備で停止（2026-10-03）**: defence-ai16保存版1はAPI error。96出力＋API4原本/30,171,962 bytesを回収し、実版/4セル/設定/Input2点/固定計画/全コード・重み・原票SHAを検査。計測あり通常Aは1800秒/1800stepまで完走、対戦エラー0、行動最大0.372260秒/RSS0.882172 GiB。ノート全体12分44.5秒、計測器全体9分7.1秒。
+checking_diagnostic段階で、実時間measurement_secondsを比較対象へ残したこちらの検査器不備により停止。計測なし2試合目は未実行。元コード・原票・failedを保持し、独立した回収検査でadapter_seconds/measurement_secondsの2値だけを除外すると、旧中断原票4本の保存済み全prefix/初期RNGが完全一致。成功専用検査器はfailedを拒否。
+exclusive内訳はtrace約222秒（40.56%）、env.step約194秒、Policy約62秒、adapter等約55秒。旧600秒停止の原因は未確定。次は時間値照合を修正した固定計画で不足baseline 1試合を準備し、今回完走原票を取り込んで全再現/時間差を確認する（未準備・未開始）。計測あり1試合の再実行不要。
+診断は性能標本0、本評価12完走/残り148・not_evaluable。再開条件未達、固定L50/ZIP/正式no_candidate_selected維持。追加POSTなし、旧lock/失敗記録保持。
+[回収・停止理由・時間内訳・未確認事項](../../experiments/2026-10-02_tf1-time-diagnostic/recovery_result.md)。以下は回収前を含む履歴。
+
 **全試合時間診断2試合を開始（2026-10-02 23:37 JST）**: 変更前保存f73f947、実装/検証保存51f977f。停止したseed26100211/Red/BenchMark/通常Aを、区間計測あり→元コードの順に全記録付きで実行する。元helper30件・固定L50/NN/ミッション/射撃条件を維持。追加3件は区間計測と検査。外側上限のみ診断用1800秒、行動3秒/RSS7.5GiB/全体3時間。
 新規defence-ai16保存版1/kernel136793470をPOST1回で開始、23:37:45 JST時点running。保存実4セルSHA/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。起動Output0/ログ0、完走数・時間内訳・旧中断prefix/2試合全再現の一致は未回収。目安30〜60分（未実測）。
 診断2試合は性能標本0。元160戦は12完走/残り148、性能not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。12件を重複加算しない条件付き再開設計を記録したが、再開Notebookは未実装・未開始。次は同保存版1の成功/失敗原票を回収・全検査し、全試合上限と残り148の再開計画を固定する。

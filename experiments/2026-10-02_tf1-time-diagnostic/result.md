@@ -1,5 +1,7 @@
 # 全試合600秒超過の時間診断
 
+**2026-10-03回収**: 計測あり1試合は完走したが、時間値measurement_secondsを除外し忘れた照合処理で停止。2試合目は未実行。時間値2項目を除く旧中断prefix一致を別途検査成功。元の失敗判定は保持。[回収結果・時間内訳・次の不足分](recovery_result.md)。以下は準備時の記録。
+
 停止したseed26100211/Red/BenchMark/通常Aを、全記録を維持して2回実行する。[設計](DESIGN.md)、[残り148カードの再開条件](RESUMPTION_DESIGN.md)、[Notebook](../../kaggle_nb/notebooks/cpu_tf1_time_diagnostic.ipynb)、[貼付4セル](../../kaggle_nb/notebooks/cpu_tf1_time_diagnostic_cells.md)。変更前の状態と診断意図はf73f947へ保存した。
 
 元helper30件はバイト一致。追加3件は入れ子の区間時間計測と診断検査のみ。固定L50、NN/LSTM、ミッション、射撃ゲート、行動3秒/RSS7.5GiBを維持する。外側の全試合上限のみ診断用1800秒、Notebook全体3時間。profiled_fullの後に元fallback_validate.pyでbaseline_fullを実行する。

@@ -3259,3 +3259,13 @@ weapon_pipelineのsample_interval_s=3はラベル、BenchMark実保存間隔1秒
 ローカルでexclusive時間/例外復元/元呼出順・行動・RNG一致、中断prefix/改ざん拒否、実4セル・代用2プロセス/異常時停止/重複実行拒否、本評価加算0、API単一POST・保存版/実セル/設定検査に成功。ASRC/Ray/torchはローカル実行なし。Notebookと検査を51f977fに保存。API事前照会でInput defence-ai4保存版2/defence-ai11保存版1のcompleteと、新規16の不存在を自分全一覧で確認。
 23:37:06 JSTにdefence-ai16保存版1/kernel136793470をPOST1回開始。実保存4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点照合成功。23:37:45 JST時点running、failureMessage空、Output0/ログ0。目安30〜60分は未実測の見積もり、実完走数/時間内訳/旧prefix/全再現は未回収。plan13ad316df8a25e6b70aac54aef8f6fd1ba6d9701f1c276769390458477bc6faf。lock保持、追加Save & Run All/POST再送不要。
 診断2試合は性能標本0、同カード完走を本評価へ代入しない。元160カードの先頭12件を原票再検査で1回だけ取り込み、index12〜159の148件を新しい外側上限で再開する条件付き設計を記録。上限・分割・取り込み検査器/再開Notebookは診断回収後に固定し、現時点で未実装・未開始。元15保存版1の失敗判定と原票/lockを保持。性能not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。次は同保存版1の成功/失敗原票回収と全検査。詳細experiments/2026-10-02_tf1-time-diagnostic/result.md、launch_result.md、RESUMPTION_DESIGN.md。
+
+
+## 2026-10-03: 時間診断保存版1を回収、1試合完走と照合不備を切り分け
+
+回収依頼で01:10:34 JSTにdefence-ai16保存版1/kernel136793470のAPI errorを確認。保存実4セル/CPU/Private/Internet Off/Input2点を照合、fetch_kernel.pyで96出力＋API4原本/30,171,962 bytesを回収（__pycache__16除外）。新規POST/再実行なし。固定plan13ad316df8a25e6b70aac54aef8f6fd1ba6d9701f1c276769390458477bc6faf/helper33/base/Agent/全3重み/ZIP/環境/全原票を検査。
+計測ありseed26100211/Red/BenchMark/通常Aはsimulation1800秒/1800stepでDraw、完走原票/結果/候補計算込み3秒/RSS/観測弾/ゲート/キュー検査成功。対戦エラー0、行動最大0.372259836秒/RSS0.882171631 GiB。ノート全体764.537038秒、計測器全体547.128941秒、fightログ538.445218秒。計測器process CPU545.997734秒。
+停止はchecking_diagnosticのprefix_checkで、adapter_secondsしか除外せずmeasurement_secondsを残したこちらの照合不備。通常の実時間差を不一致として拒否し、baseline_fullは未開始、state.matches=[]/error_matches=1。これは対戦エラーとは区別する。元の代用検査はadapter時間差のみを試し、measurement秒の漏れを検出しなかった。保存版1のhelper/manifest/failure/原票を変更せず、元のエラーを再現した。
+別の回収解析でfallback最上位のadapter_secondsとmeasurement_secondsだけを除外。旧中断原票SHAと元の固定prefix SHAを先に照合し、trace1526/decisions1525/fallback2036/pipeline1526行と初期RNGが完全一致。fallback2036判断すべてで時間2値のみ差異。他ストリームは全項目比較、time/raw NN/decision/RNG改ざん拒否を確認。旧gzip欠損を修復原票へ置換せず、旧失敗試合を完走化しない。ローカルASRC/Ray/torchなし。元の完了専用verify_results.pyはfailedを拒否、complete_recovery_report.json未作成。
+exclusive内訳trace221.935647秒(40.56%)、env.step193.851442秒(35.43%、内側adapter除外)、Policy62.363639秒、adapter55.144822秒、初期化0.005929秒、その他13.827463秒。env.stepは物理だけでなく観測等も含む。記録省略の対照試験ではなく、記録なしの因果速度差とは扱わない。今回は同カードで600秒未満完走、旧600秒超過と両立するが旧区間計測がなくホスト速度等を原因と確定しない。
+次は時間値照合を修正した別の固定計画で、未実行baseline 1試合のNotebookを準備。今回計測あり完走をSHA/出所再検査で取り込んで全再現/時間差を確認する。計測あり再実行不要、新Notebook/実行は今回なし。診断全体はfailedのまま、2試合全再現/残り148再開条件は未達。本評価は12完走/残り148・not_evaluable、性能加算0/固定L50/ZIP/正式no_candidate_selected維持。詳細experiments/2026-10-02_tf1-time-diagnostic/recovery_result.md、recovery_verification.json、recovery_inventory.json、inspect_recovery.py。

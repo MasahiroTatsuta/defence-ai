@@ -1,0 +1,238 @@
+{
+  "status": "failed_time_diagnostic_recovered",
+  "run_id": "cpu_tf1_time_diag_20261002T143722Z_97e159",
+  "plan_id": "13ad316df8a25e6b70aac54aef8f6fd1ba6d9701f1c276769390458477bc6faf",
+  "recovered_output_files": 96,
+  "recovered_api_artifacts": 4,
+  "total_recovered_bytes": 30171962,
+  "notebook_status": "failed",
+  "notebook_error_matches": 1,
+  "completed_matches_verified": 1,
+  "match_errors": 0,
+  "checker_failures": 1,
+  "baseline_matches_started": 0,
+  "full_two_run_replay_verified": false,
+  "elapsed_seconds": 764.537038027,
+  "performance_samples_added": 0,
+  "auto_adopt": false,
+  "frozen_v1_failure_preserved": true,
+  "original_checker_failure_reproduced": true,
+  "root_cause": "measurement_seconds omitted from v1 timing-only exclusion",
+  "corrected_posthoc_prefix": {
+    "trace.jsonl.gz": {
+      "records": 1526,
+      "matched_excluding_timing": true,
+      "projected_sha256": "a42de80b14bba7c205851ccfd6eb904d4792cabc126a725ea78990d1a9367c3a",
+      "excluded_timing_differences": {}
+    },
+    "decisions.jsonl.gz": {
+      "records": 1525,
+      "matched_excluding_timing": true,
+      "projected_sha256": "3f09c4576480600639d400753d1f1440bf329b0697d06d47ac0717a84ce3e6a9",
+      "excluded_timing_differences": {}
+    },
+    "fallback.jsonl.gz": {
+      "records": 2036,
+      "matched_excluding_timing": true,
+      "projected_sha256": "a44672a9db78e7e81301517cf4812ae5097d9da6812e866931b511dd182e2449",
+      "excluded_timing_differences": {
+        "measurement_seconds": 2036,
+        "adapter_seconds": 2036
+      }
+    },
+    "weapon_pipeline.jsonl.gz": {
+      "records": 1526,
+      "matched_excluding_timing": true,
+      "projected_sha256": "285c72c8c04a02e97602bd92b1958f4c702be4e9e94a842bc9990ca8ec845181",
+      "excluded_timing_differences": {}
+    }
+  },
+  "match_check": {
+    "color": "Red",
+    "score": 0.5,
+    "outcome": "draw",
+    "end_reason": "TIMEUP",
+    "action_calls": 1800,
+    "max_team_action_seconds": 0.34447394400001485,
+    "peak_rss_bytes": 947224576,
+    "own_fire_commands": 24,
+    "own_missiles_fired": 21,
+    "own_remaining_missiles_all_assets": 0,
+    "own_remaining_missiles_alive": 0,
+    "trace": {
+      "canonicalization": "sorted JSON; known track UUIDs mapped to asset names; CRS m/e UUIDs labeled by first occurrence, preserving identity relationships; no float rounding",
+      "canonicalization_version": 2,
+      "completed": true,
+      "config_sha256": "202d043b58f199202155eab7af45c049d1f7472c2598bf06a0341f376123eaa6",
+      "frames": 1801,
+      "initial_state_sha256": "f713cff526407f46f8511266776c06128b5f1de73dfa3a622cfae2eccf711106",
+      "missile_recording_version": 2,
+      "recording_seconds": 221.9044169929996,
+      "steps": 1800,
+      "trace_sha256": "daeeeffcb782ada45ff3588a2dfc081f37904a896fa5ac2ee99695c0174c1edd",
+      "uncompressed_bytes": 36880958
+    },
+    "decision": {
+      "canonicalization_version": 2,
+      "changed_actions": 0,
+      "completed": true,
+      "frames": 1800,
+      "mws_priority_actions": 0,
+      "note": "Only evaluated shot gates logged; absent gates are short-circuited, not false. Policy wrapper including guard is timed.",
+      "policy_calls": 2400,
+      "recording_seconds": 22.441165814999295,
+      "return_actions": 0,
+      "sha256": "7d5a4678a398cfe0af6e2cc79b9075de8b5c8fab0bf49730be1595a835043355",
+      "uncompressed_bytes": 11989978,
+      "variant": "A"
+    },
+    "own_escort_alive": true,
+    "own_fighters_alive": 4,
+    "warning_actions": 113,
+    "fallback": {
+      "decisions": 2400,
+      "opportunities": 14,
+      "changed_actions": 0,
+      "first_change_time": null,
+      "max_conservative_action_seconds": 0.3722598360001257,
+      "observed_missile_targets_verified": true,
+      "queue_missing_samples": 0
+    }
+  },
+  "profile": {
+    "active_sections": [],
+    "completed": true,
+    "elapsed_seconds": 547.1289413750001,
+    "environment_steps": 1800,
+    "final": true,
+    "peak_rss_bytes": 947224576,
+    "process_cpu_seconds": 545.997734059,
+    "schema": 1,
+    "sections": {
+      "adapter_begin_deploy": {
+        "calls": 2400,
+        "cpu_seconds": 20.435244357000755,
+        "exclusive_cpu_seconds": 20.435244357000755,
+        "exclusive_wall_seconds": 20.448950056000285,
+        "max_wall_seconds": 0.022635238000020763,
+        "wall_seconds": 20.448950056000285
+      },
+      "adapter_close": {
+        "calls": 1,
+        "cpu_seconds": 0.005320096999980706,
+        "exclusive_cpu_seconds": 0.005320096999980706,
+        "exclusive_wall_seconds": 0.005317676999993637,
+        "max_wall_seconds": 0.005317676999993637,
+        "wall_seconds": 0.005317676999993637
+      },
+      "adapter_flush": {
+        "calls": 1800,
+        "cpu_seconds": 16.986783579000168,
+        "exclusive_cpu_seconds": 16.986783579000168,
+        "exclusive_wall_seconds": 16.996043116997043,
+        "max_wall_seconds": 0.04560795000008966,
+        "wall_seconds": 16.996043116997043
+      },
+      "adapter_pipeline": {
+        "calls": 1801,
+        "cpu_seconds": 17.68986710899903,
+        "exclusive_cpu_seconds": 17.68986710899903,
+        "exclusive_wall_seconds": 17.694510961001242,
+        "max_wall_seconds": 0.01539727599993057,
+        "wall_seconds": 17.694510961001242
+      },
+      "env_step": {
+        "calls": 1800,
+        "cpu_seconds": 214.13602875200064,
+        "exclusive_cpu_seconds": 193.70078439499986,
+        "exclusive_wall_seconds": 193.85144192399878,
+        "max_wall_seconds": 0.2238482530000283,
+        "wall_seconds": 214.30039197999906
+      },
+      "fight_init": {
+        "calls": 1,
+        "cpu_seconds": 0.005232383000000063,
+        "exclusive_cpu_seconds": 0.005232383000000063,
+        "exclusive_wall_seconds": 0.0059286359999646265,
+        "max_wall_seconds": 0.0059286359999646265,
+        "wall_seconds": 0.0059286359999646265
+      },
+      "policy_Blue": {
+        "calls": 1800,
+        "cpu_seconds": 0.2104924680012914,
+        "exclusive_cpu_seconds": 0.2104924680012914,
+        "exclusive_wall_seconds": 0.21053813300210322,
+        "max_wall_seconds": 0.0004917740000109916,
+        "wall_seconds": 0.21053813300210322
+      },
+      "policy_Red": {
+        "calls": 1800,
+        "cpu_seconds": 62.09436600400021,
+        "exclusive_cpu_seconds": 62.09436600400021,
+        "exclusive_wall_seconds": 62.15310126999867,
+        "max_wall_seconds": 0.3445516689999977,
+        "wall_seconds": 62.15310126999867
+      },
+      "trace_after_step": {
+        "calls": 1800,
+        "cpu_seconds": 221.59749495299997,
+        "exclusive_cpu_seconds": 1.3868277090017695,
+        "exclusive_wall_seconds": 1.40730359400186,
+        "max_wall_seconds": 0.40298954200000026,
+        "wall_seconds": 221.78190439999884
+      },
+      "trace_close": {
+        "calls": 1,
+        "cpu_seconds": 0.0011038720000442481,
+        "exclusive_cpu_seconds": 0.0011038720000442481,
+        "exclusive_wall_seconds": 0.001104250000025786,
+        "max_wall_seconds": 0.001104250000025786,
+        "wall_seconds": 0.001104250000025786
+      },
+      "trace_reset": {
+        "calls": 1,
+        "cpu_seconds": 0.15258703400000062,
+        "exclusive_cpu_seconds": 0.068504711000001,
+        "exclusive_wall_seconds": 0.06853835600003322,
+        "max_wall_seconds": 0.15263791000000992,
+        "wall_seconds": 0.15263791000000992
+      },
+      "trace_snapshot": {
+        "calls": 1801,
+        "cpu_seconds": 172.69291895899903,
+        "exclusive_cpu_seconds": 172.69291895899903,
+        "exclusive_wall_seconds": 172.8227289859982,
+        "max_wall_seconds": 0.3754296639999666,
+        "wall_seconds": 172.8227289859982
+      },
+      "trace_write": {
+        "calls": 1801,
+        "cpu_seconds": 47.601830607999176,
+        "exclusive_cpu_seconds": 47.601830607999176,
+        "exclusive_wall_seconds": 47.63597137399876,
+        "max_wall_seconds": 0.04285199100002046,
+        "wall_seconds": 47.63597137399876
+      }
+    },
+    "simulation_seconds": 1800.0
+  },
+  "exclusive_wall_groups": {
+    "adapter": 55.144821810998565,
+    "env_step": 193.85144192399878,
+    "fight_init": 0.0059286359999646265,
+    "policy": 62.363639403000775,
+    "trace": 221.93564655999887,
+    "other_unattributed": 13.827463041003057
+  },
+  "performance_status": "not_evaluable",
+  "performance_completed_cards": 12,
+  "performance_remaining_cards": 148,
+  "resumption_allowed": false,
+  "next_step": "correct timing-only prefix checker and run missing baseline diagnostic",
+  "local_tests": [
+    "only two top-level wall-time fields excluded from fallback prefix",
+    "time/NN action/decision/RNG tampering rejected; all other streams compared without projection",
+    "old frozen prefix hashes and original v1 failure reproduced on real recovered data",
+    "all recovered provenance and match integrity checked; no local simulator/torch/Ray imports"
+  ]
+}
