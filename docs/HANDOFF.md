@@ -1,5 +1,11 @@
 # 引き継ぎ資料（最新更新: 2026-10-02）
 
+**全試合時間診断2試合を開始（2026-10-02 23:37 JST）**: 変更前保存f73f947、実装/検証保存51f977f。停止したseed26100211/Red/BenchMark/通常Aを、区間計測あり→元コードの順に全記録付きで実行する。元helper30件・固定L50/NN/ミッション/射撃条件を維持。追加3件は区間計測と検査。外側上限のみ診断用1800秒、行動3秒/RSS7.5GiB/全体3時間。
+新規defence-ai16保存版1/kernel136793470をPOST1回で開始、23:37:45 JST時点running。保存実4セルSHA/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。起動Output0/ログ0、完走数・時間内訳・旧中断prefix/2試合全再現の一致は未回収。目安30〜60分（未実測）。
+診断2試合は性能標本0。元160戦は12完走/残り148、性能not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。12件を重複加算しない条件付き再開設計を記録したが、再開Notebookは未実装・未開始。次は同保存版1の成功/失敗原票を回収・全検査し、全試合上限と残り148の再開計画を固定する。
+追加Import/Save & Run All/POST再送不要。旧defence-ai15保存版1の失敗判定・原票・lockを保持する。
+[実行先](https://www.kaggle.com/code/masahirotatsuta/defence-ai16) / [診断・検証](../experiments/2026-10-02_tf1-time-diagnostic/result.md) / [開始記録](../experiments/2026-10-02_tf1-time-diagnostic/launch_result.md)。以下は診断準備前を含む履歴。
+
 **TF1比較第1回の回収：12完走、13試合目で全試合時間上限停止（2026-10-02）**: defence-ai15保存版1はAPI error。335出力＋API4原本を回収、保存版/実4セル/CPU/Private/Internet Off/Input2点/固定計画/全SHAと12試合・6対を再検査成功。全体1時間7分41.7秒。
 13試合目seed26100211/Red/BenchMark/通常Aが外側の試合全体600秒上限で停止。時刻1525秒まで物理進行、gzip4本の終了フッター・最終結果/metrics/manifest欠損。行動3秒制限とは別で、失敗試合の全時間/RSSは未検証。完走12戦の最大行動0.707257秒/RSS0.880627 GiB。
 第1回残り28（失敗1＋未着手27）、全160の残り148。性能not_evaluable/part_integrity=incomplete_failed、次回開始条件未達。第2〜4回未開始、固定L50/ZIP/正式no_candidate_selected維持。

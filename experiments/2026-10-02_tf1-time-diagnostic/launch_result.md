@@ -1,6 +1,10 @@
 # 時間診断2試合の開始記録
 
-CPU/Private/Internet Off、入力はdefence-ai4保存版2/defence-ai11保存版1のOutput。API事前照会で版/completeと新規defence-ai16の不存在を確認。開始前にNotebook・helper・固定計画・ローカル検査をコミット保存する。
+2026-10-02 **23:37:06 JST**、新規 [defence-ai16](https://www.kaggle.com/code/masahirotatsuta/defence-ai16) 保存版1/kernel136793470をPOST1回で開始。23:37:10 JST時点running、実保存4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点の一致を確認した。
+
+CPU/Private/Internet Off、入力はdefence-ai4保存版2/defence-ai11保存版1のOutput。API事前照会で版/completeと新規defence-ai16の不存在を確認。変更前保存f73f947、Notebook・helper・固定計画・ローカル検査の開始前保存51f977f。
+
+23:37:45 JSTの起動再照会もrunning、failureMessage空、Output0ファイル/ログ0 bytes。これは完走確認ではなく起動時点の状態。計画ID `13ad316df8a25e6b70aac54aef8f6fd1ba6d9701f1c276769390458477bc6faf`、元helper30件バイト一致、追加3件は計測と検査。今回の実完走数は未回収。
 
 開始状況の原本は `api_launch/launch_report.json`、実保存Notebook/metadata/statusは同ディレクトリに保存する。単一POSTの前に `post_once.lock` を作り、通信中断でも再送しない。保存実4セル/CPU/Private/Internet Off/Input2点を読戻し照合する。
 

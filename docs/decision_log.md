@@ -3250,3 +3250,12 @@ post_once.lock保持、再送/手動再実行不要。次は同保存版1を成�
 13試合目12_26100211_Red_BenchMark_Aでruntime.runの試合全体600秒上限が停止理由。失敗1、未着手27、第1回未完了28。全160では未完了148。trace時刻1525秒/1525step、実step1秒、判断時刻1524秒。gzip4本の終了フッターなし、最終結果/metrics/manifest欠損。中断全JSON行を診断用に読んだが、完走/勝敗/全行動3秒やRSS順守と扱わない。原票最終で自軍4機/護衛、敵F2/護衛生存。ミッションmaxTime1800、停止まで進行あり、遅延原因は未確定。
 weapon_pipelineのsample_interval_s=3はラベル、BenchMark実保存間隔1秒を確認。env.step保存なので「3秒サンプル」を全相手の実間隔と扱わない。今回固定helper変更なし。完了専用verify_results.pyはfailedを拒否、成功回収part1_recovery_report.jsonは未作成。失敗prefix用inspect_failed_part1.pyでpart_integrity=incomplete_failed/verified_parts=[]/next_part_allowed=false、性能not_evaluable/auto_adopt=false。
 次は同カード全試合時間・記録負荷のKaggle診断と残り148カードの再開設計（未準備・未開始）。3秒/7.5GiB/重み/候補/ミッションを維持し、外側上限や記録の改定は別の固定計画として保存する。失敗原票を成功化せず、12完走を重複加算しない。第2〜4回開始/再実行なし、固定L50/ZIP/正式no_candidate_selected維持。詳細experiments/2026-10-02_tf1-fresh/part1_recovery_result.md、part1_failure_verification.json、part1_failed_partial_analysis.json。
+
+
+## 2026-10-02: 600秒停止の同カード時間診断を固定し、2試合を開始
+
+続行依頼で失敗時原票と12完走の時間を照合。BenchMarkは実env.stepが1秒刻みで、完走4試合のtrace snapshot/write等の計測時間112〜164秒。残差にはシミュレーション/観測/別logger/起動を含むため、600秒超過を記録だけの原因と断定しない。時刻1525/step1525まで進行しているがCPU速度/全完走時間は未確定。時間レビューと診断意図をf73f947へ事前保存。
+元helper30件と固定L50/Agent/NN/LSTM/ミッション/射撃ゲートを完全保持し、追加3件でPolicy/env.step/trace/adapterのwall/CPU区間を入れ子exclusiveで記録する。停止したseed26100211/Red/BenchMark/通常Aをprofiled_full→baseline_fullで2回。両方全原票保存、外側上限だけ1800秒、行動3秒/RSS7.5GiB/候補計算0.25秒/全体3h維持。30秒程度のprogress checkpointと最終profileを保存。旧中断原票全保存済みprefix/RNGを照合し、2回の全物理/観測/raw NN/ゲート/RNG/結果一致を検査する。記録を省略した因果実験ではない。
+ローカルでexclusive時間/例外復元/元呼出順・行動・RNG一致、中断prefix/改ざん拒否、実4セル・代用2プロセス/異常時停止/重複実行拒否、本評価加算0、API単一POST・保存版/実セル/設定検査に成功。ASRC/Ray/torchはローカル実行なし。Notebookと検査を51f977fに保存。API事前照会でInput defence-ai4保存版2/defence-ai11保存版1のcompleteと、新規16の不存在を自分全一覧で確認。
+23:37:06 JSTにdefence-ai16保存版1/kernel136793470をPOST1回開始。実保存4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点照合成功。23:37:45 JST時点running、failureMessage空、Output0/ログ0。目安30〜60分は未実測の見積もり、実完走数/時間内訳/旧prefix/全再現は未回収。plan13ad316df8a25e6b70aac54aef8f6fd1ba6d9701f1c276769390458477bc6faf。lock保持、追加Save & Run All/POST再送不要。
+診断2試合は性能標本0、同カード完走を本評価へ代入しない。元160カードの先頭12件を原票再検査で1回だけ取り込み、index12〜159の148件を新しい外側上限で再開する条件付き設計を記録。上限・分割・取り込み検査器/再開Notebookは診断回収後に固定し、現時点で未実装・未開始。元15保存版1の失敗判定と原票/lockを保持。性能not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。次は同保存版1の成功/失敗原票回収と全検査。詳細experiments/2026-10-02_tf1-time-diagnostic/result.md、launch_result.md、RESUMPTION_DESIGN.md。
