@@ -1,0 +1,293 @@
+{
+  "row_counts": {
+    "events": 207,
+    "decisions": 8436,
+    "trajectories": 50110,
+    "controls": 8436
+  },
+  "join_checks": "all 8436 unique pairs: command present, Fire, target and MWS agree",
+  "horizontal_modes_by_mws": {
+    "zero:Az_BODY": 8169,
+    "positive:Az_NED": 267
+  },
+  "empty_gates": {
+    "launchable": 5350,
+    "simultaneous_ok": 5384,
+    "r_norm": 5414,
+    "range_ok": 5414,
+    "interval_ok": 8289
+  },
+  "launches_ammo_provenance": {
+    "own_launches": 74,
+    "assets_checked": 32,
+    "original_files_sha256_checked": 120
+  },
+  "heuristic_0_6s_launch_matching": {
+    "unique_candidates": 74,
+    "causal_command_id_confirmed": false
+  },
+  "c01_unmatched_fire": [
+    {
+      "candidate": "L50",
+      "asset": "Red/RedF1",
+      "time_s": "327.0",
+      "selected_target": "Blue/BlueF3"
+    },
+    {
+      "candidate": "L50",
+      "asset": "Red/RedF2",
+      "time_s": "417.0",
+      "selected_target": "Blue/BlueF2"
+    },
+    {
+      "candidate": "L50",
+      "asset": "Red/RedF2",
+      "time_s": "456.0",
+      "selected_target": "Blue/BlueF2"
+    },
+    {
+      "candidate": "L50",
+      "asset": "Red/RedF2",
+      "time_s": "489.0",
+      "selected_target": "Blue/BlueF2"
+    },
+    {
+      "candidate": "B42",
+      "asset": "Red/RedF4",
+      "time_s": "381.0",
+      "selected_target": "Blue/BlueF1"
+    }
+  ],
+  "c01_f4": {
+    "L50": {
+      "decision_rows": 485,
+      "truth_rows": 486,
+      "mws_positive": 0,
+      "targeted_launches": [
+        {
+          "asset": "Blue/BlueF2",
+          "missile": "Blue/BlueF2/Missile3",
+          "time_s": "331.0"
+        }
+      ]
+    },
+    "B42": {
+      "decision_rows": 237,
+      "truth_rows": 238,
+      "mws_positive": 0,
+      "targeted_launches": []
+    }
+  },
+  "c01_l50_f4_enemy_min_distance": {
+    "Blue/BlueF2": {
+      "distance_km": 44.98860290434411,
+      "time_s": 345.0
+    },
+    "Blue/BlueF4": {
+      "distance_km": 99.8026434809162,
+      "time_s": 330.0
+    }
+  },
+  "c01_l50_post_final_launch": {
+    "Red/RedF2": {
+      "decisions": 351,
+      "reasons": {
+        "interval_ok_blocked": 1,
+        "range_ok_blocked": 122,
+        "no_target_selected": 86,
+        "fire_command_accepted": 3,
+        "launchable_blocked": 1,
+        "no_observed_track": 138
+      },
+      "range_target_counts": {
+        "Blue/BlueF1": 8,
+        "Blue/BlueF2": 11,
+        "Blue/BlueE": 103
+      },
+      "r_norm_above_point5": 120
+    },
+    "Red/RedF3": {
+      "decisions": 280,
+      "reasons": {
+        "range_ok_blocked": 120,
+        "no_observed_track": 94,
+        "no_target_selected": 66
+      },
+      "range_target_counts": {
+        "Blue/BlueF2": 8,
+        "Blue/BlueE": 112
+      },
+      "r_norm_above_point5": 115
+    }
+  },
+  "h1_observable_upper_candidates": {
+    "C01": {
+      "range_blocked": 491,
+      "multiple_tracks": 99,
+      "actual_alternatives_launchable": "unknown"
+    },
+    "C04": {
+      "range_blocked": 544,
+      "multiple_tracks": 336,
+      "actual_alternatives_launchable": "unknown"
+    }
+  },
+  "selected_per_asset_shots": {
+    "C01_L50": {
+      "Red/RedF1": {
+        "shots": 1,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF2": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF4": {
+        "shots": 5,
+        "enemy_E_shots": 4
+      }
+    },
+    "C01_B42": {
+      "Red/RedF1": {
+        "shots": 4,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF2": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF4": {
+        "shots": 3,
+        "enemy_E_shots": 0
+      }
+    },
+    "C02_L50": {
+      "Red/RedF1": {
+        "shots": 4,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF2": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF4": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      }
+    },
+    "C02_B42": {
+      "Red/RedF1": {
+        "shots": 4,
+        "enemy_E_shots": 2
+      },
+      "Red/RedF2": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 1,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF4": {
+        "shots": 3,
+        "enemy_E_shots": 0
+      }
+    },
+    "C03_L50": {
+      "Red/RedF1": {
+        "shots": 3,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF2": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 5,
+        "enemy_E_shots": 4
+      },
+      "Red/RedF4": {
+        "shots": 4,
+        "enemy_E_shots": 2
+      }
+    },
+    "C03_B42": {
+      "Red/RedF1": {
+        "shots": 2,
+        "enemy_E_shots": 1
+      },
+      "Red/RedF2": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF3": {
+        "shots": 4,
+        "enemy_E_shots": 0
+      },
+      "Red/RedF4": {
+        "shots": 7,
+        "enemy_E_shots": 3
+      }
+    },
+    "C04_L50": {
+      "Blue/BlueF1": {
+        "shots": 1,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF2": {
+        "shots": 3,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF3": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF4": {
+        "shots": 3,
+        "enemy_E_shots": 3
+      }
+    },
+    "C04_B42": {
+      "Blue/BlueF1": {
+        "shots": 0,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF2": {
+        "shots": 1,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF3": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      },
+      "Blue/BlueF4": {
+        "shots": 2,
+        "enemy_E_shots": 0
+      }
+    }
+  },
+  "c01_l50_score": {
+    "initial_ammo": 24,
+    "terminal_alive_ammo": 8,
+    "lost_unfired_ammo": 6,
+    "denominator": 16,
+    "enemy_losses": 3,
+    "actual_launches": 10,
+    "hit_rate_proxy": 0.1875,
+    "time_bonus": 0.03833333333333333,
+    "score": 0.6945833333333333
+  },
+  "range_blocked_missing_interval": 2875
+}

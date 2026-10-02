@@ -2994,3 +2994,216 @@ lastRunTimeは2026-09-28を返すため鮮度根拠に使わず、実run/計画/
 旧132カード/再現戦/疎通を本評価へ合算せず、途中成績による停止/追加/採用なし。独立追試/最終提出検査/GPU NaN解明は未完了。
 ローカルは標準ライブラリ解析のみ、実torch/Ray/ASRC/TensorFlow未起動。
 詳細: experiments/2026-09-30_b42-l50-fresh/part3_recovery_result.md。
+
+
+## 2026-10-01: B42/L50第4回を保存版4で開始、環境切替後の回収は通信制限で未完了
+
+第1〜3回2,175原本/128カードと第4回の固定40戦/コードSHAを照合。入力版defence-ai4=2、defence-ai11=1、直前session completeを確認。
+09:32:11 JSTにPrivate/CPU/Internet Off/21600秒でPOST kernels/pushを1回送信、保存版4/kernel ID136498243を返却、invalid/errorなし。
+09:32:37 JSTに実保存4セル/入力2点/Private/CPU/Internet Offとrunningを確認。開始原本8点をpart4_launch/へ保存。
+直後のユーザー回収依頼とmanaged環境への切替後、kernels/statusへの通信がURLError/nodename nor servname provided, or not knownで失敗。
+第4回の現在の終了状態/完走数/原本は未確認。通信不通を対戦失敗や正常完走と扱わず、開始済み版を重複実行しない。
+確認済み第1〜3回128戦/64対を保持、性能not_evaluable、固定L50/ZIP維持。接続可能な環境で保存版4を回収して全4回検査・正式判定する。
+現環境はGit領域読み取り専用で、記録は未コミット。認証値は記録へ含めず、ローカルRay/シミュレータ未起動。
+詳細: experiments/2026-09-30_b42-l50-fresh/part4_launch_result.md。
+
+
+## 2026-10-01: 保存版4の回収を再試行、接続制限が継続
+
+2026-10-01 12:35:20 JST、ユーザーの「もう一度回収」に応じkernels/statusへtimeout25秒で再接続。URLError/nodename nor servname provided, or not knownで失敗。
+現在の終了状態・第4回原本は未確認、回収・正式比較は未完了。第1〜3回128戦と開始済み保存版4を維持、重複実行なし。
+ネットワーク接続可能な環境で再開が必要。記録はGit領域読み取り専用のため未コミット。詳細: experiments/2026-09-30_b42-l50-fresh/part4_recovery_retry.json。
+
+
+## 2026-10-01: defence-ai12保存版4を回収、B42/L50全168戦の正式判定を完了
+
+Kaggle接続が復旧しsession completeを確認。開始済み保存版4/run cpu_b42_l50_p4_20261001T003312Z_6c3406を回収した。
+最後の40戦/20対、エラー0、2時間54分4秒。fetch_kernel.pyの取得関数で681出力123,806,777 bytes＋API4原本を取得。
+API回収前後/開始原本/準備Notebookの実4セルと版/Private/CPU/Internet Off/Input2点を照合。重複Save & Run Allなし。
+全40カード/27,316フレーム/発射・残弾/20対を固定ローカル検査器で再検査。最大行動0.474695秒、初回0.431961秒、RSS約0.884 GiB。
+原本をログとバイナリに分離して保存、全件SHA台帳を作成。Bearer値/署名URLはGitへ保存していない。
+
+第1〜4回の2,860原本を保存先/サイズ/SHAで再検査し、バイナリも含め一時領域へ元の相対パスで再構成。
+固定verify_results.pyで全168戦/84対・126,896フレームの物理/判断ログ・全結果・コード/重み/環境/ZIP/初期配置/乱数を再検査した。
+全4回API保存版/実セルも再照合。重複/欠損/エラー0、自軍126,728行動、最大行動/初回0.577387秒、最大RSS約0.887 GiB。
+初回モデル未ロードと3秒内ロード、最大4コア/7.5 GiB/各回6時間を維持。任意Output Pythonや実torch/Ray/ASRC/TensorFlowはローカルで起動していない。
+
+事前固定した本評価160戦（新20 seed×赤青×2相手×2候補）だけで正式集計。疎通8/旧132/再現戦/過去追試は合算しない。
+H4平均±SEはL50 0.539522±0.039770、B42 0.517665±0.035088。対応差−0.021857±SE0.056004（−0.39 SE）。
+BenchMark平均±SEはL50 0.650630±0.029935、B42 0.648033±0.031977。対応差−0.002597±SE0.033369（−0.08 SE）。
+SEはseedごとの赤青平均20個から計算。H4の正の2 SE基準未達、相手/陣営別の負の2 SE悪化信号もなし。
+正式判定complete_recovered/no_candidate_selected。B42の優位は未確認、劣るとの確定でもない。固定L50/提出ZIPを維持する。
+途中成績による打切り/追加/採用なし。全4回の固定計画は完了し、Notebook再実行や今回の成績に合わせたseed追加は不要。
+
+次の候補作業は固定L50の最終提出ZIPへの初期化対策反映と実ZIPでのオフライン検査準備。ZIP更新/新Notebook作成/実行は今回行っていない。
+新候補選定後の独立追試、最終提出適合、GPU NaN解明は別途残る。既存ユーザー変更と過去原本を保持した。
+詳細: experiments/2026-09-30_b42-l50-fresh/final_result.md。統計原本final_analysis.json、全原本検査final_verification_report.json。
+
+
+## 2026-10-01: B42/L50の同条件一対を多視点3Dリプレイ・MP4へ可視化
+
+ユーザーの動画作成と、多方向/戦闘機形状/挙動を見て効率改善を考えたいという依頼に対応。
+「最高性能」は確定した順位ではなく、現在維持している固定L50と解釈し、今回B42と同条件で比較した。
+第4回seed26093027/赤/H4の勝敗が分かれた一対を診断目的で選択。平均成績を代表する標本でも単発最高スコア選別でもない。
+両試合の初期状態SHA一致と全出力SHAを再照合。B42 0.28500/敗北/711秒、L50 0.69458/勝利/1455秒。
+正式な本評価160戦の判定no_candidate_selectedと固定L50/ZIP維持を変更しない。
+
+2本の1280×720/H264/20fps/24倍速MP4（B42 32.65秒、L50 63.65秒）と外部通信不要の3D比較HTMLを作成。
+MP4は6方向、HTMLは7視点＋自由回転/拡大/注目機変更/同期時間移動/警報/残弾/護衛距離/高度/イベント表示。
+位置/速度/生死/ミサイルは保存ログ、3秒の間は線形補間。実機外観は未配布・完全姿勢は未記録のため、汎用ジェット参考形状と推定バンク（OFF可）を区別して表示。
+近接は参考形状実寸、全域は見やすい倍率。敵真値・将来イベントをAgent入力に使わず、命中や架空の爆発を断定表示しない。
+公式GodViewの.datではなく検査済みtraceの3D再描画。ローカルRay/ASRC/学習未起動、依存/Agent/評価基盤の変更なし。
+
+この一対でB42は4機生存のまま護衛喪失。敵護衛向け発射0/全7発、L50は4/全10発。
+敵の自軍護衛向け最初の発射初観測時に、最寄り自軍→護衛はB42 175.0km（633秒）、L50 151.0km（1002秒）。
+初回自軍発射はB42 321秒/約43km、L50 290秒/約45km、いずれも敵より約15km低い。距離/高度は初観測フレームの値。
+護衛役割の条件付き切替、敵戦闘機への追加射撃と突破の配分、上昇条件を仮説として整理。
+以前の単純帰投/回避OFF/射撃上限固定案を今回の映像だけで再採用せず、別seed・平均/SEで検証する。新しい性能Notebookは未作成。
+
+MP4先頭/中間/末尾の復号と形式、旋回の座標方向/補間/終了保持を確認。隔離実Chromeで7視点/2パネル/時刻・注目機・推定バンク切替/再生・リセット/2動画metadata/例外0を確認。
+出所・SHA・計測・再作成手順・限界: experiments/2026-10-01_combat-visualization/result.md、manifest.json、tactical_metrics.json、browser_verification.json。
+最終ZIPの初期化対策反映/オフライン検査、GPU NaN解明は引き続き未完了。
+
+
+## 2026-10-01: 射撃の少なさを調べるDeep Research用ZIPをDesktopへ保存
+
+ユーザーの「成功例だけではアイデアが浮かばない」「Redが発射しない」「Work/モデル/effortを初心者向け・省エネも含め説明」に対応。
+第4回の勝敗逆転・両勝・両敗・引分・赤青・BenchMark変更の8対16試合を、固定上空/側面/自軍E付近/射撃判断の同期8動画へ再描画。
+76 PNG、全160戦集計と16試合の観測・判断/軌跡/発射CSV、採点分解、過去の不採用案、4プロンプト、初心者向けガイドを同梱。
+前回の参考3D HTML/多方向動画2本も収録。映像で見える敵真値とAgent観測を混同せず、未評価ゲートは不明、命中原因を断定しない。
+
+全本評価の平均実発射はL50/H4 9.15、L50/BenchMark 10.9、B42/H4 10.225、B42/BenchMark 10.575。L50に無発射戦なし。
+C01成功例のF1/2/3/4は1/2/2/5発、敵E4発はF4のみ。F2最後400秒、F3最後613秒。
+1565判断の航跡なし745/target未選択304/距離491/Fire指令14/launchable7/間隔4。初接触前込みで、撃てる機会の見逃しと確定しない。
+評価器はscore=.6+.3*hit_rate+time_bonus、分母に喪失機の未発射弾を含む。C01実10発だがF1残6発も入って分母16、敵機喪失3でscore .6945833。
+Ruler直接の戦闘機得点0だけを根拠にF1喪失をscore無関係とは言わない。物理的命中率も別。
+
+OpenAI Docsスキルと公式Work/models/model-selection/web-search/image-inputsを確認し、Work/Sol6.1/Mediumで観察後、Deep Research1回（選べる場合High）の運用を説明。
+同名TXT/MDを二重添付せず、少量の画像・CSVから開始。MP4/ZIPの読取りを保証せず、実際に読めた資料を先に列挙するプロンプトとした。
+省エネは入力/推論/重複調査を抑える提案で実電力測定ではない。ユーザーのモデルは変更していない。
+
+元ログSHA/8対初期状態/残弾/指令を再照合し、全160戦のseed単位平均/SEと選択勝者の採点式を独立再計算して一致。
+PNG構造、10動画の先頭/中間/末尾復号、HTML相対リンク、実Chromeの案内/8画像/8新MP4 metadata/例外0を確認。
+ZIP全件CRC/SHAとDesktopコピー同一を検査。認証・重み・wheel・API応答・提出ZIPを含めない。
+Desktop `defence_ai_deepresearch_20261001.zip`、49,853,975 bytes/202件、SHA f88c029567819df6108a26565496449e4d7b2f41e6f6115956dc1356ebde80fc。
+本体はdev下のgitignore resultsに保持、ZIP単体だけ指定Desktopへコピー。新しい対戦/学習/Deep Research/Agent変更なし。
+診断例を新たな性能標本にせず、正式no_candidate_selected/固定L50/提出ZIP維持。最終ZIP適合・初期化対策、GPU NaNは残る。
+詳細: experiments/2026-10-01_deepresearch-package/result.md、verification.json、browser_verification.json。
+
+
+## 2026-10-01: C01観察回答を受け、Deep Researchに添付する原票を8ファイル化
+
+ユーザーが返した「原票未添付」と比較候補C02/C03/C04に対応。C01〜C04の4対8試合を識別列付きCSV/summaryへまとめ、設定/採点/過去結果/列定義を添付8ファイルへ統合した。
+元CSV数値は補完/丸めず、06に元traceのstate.decisionsの方位/高度等指令と判断直前MWSを追加抽出。実機姿勢/実舵角とは区別する。
+イベント207行、判断/指令各8436行、軌跡50110行、原本SHA/初期状態4対/時刻対応/MWS/Fire/実発射を照合。
+「observed_time_s=633」は真値traceへのミサイル初出でAgent検知とは違うと補足。調査プロンプトへ添付名と収録箇所を追記。
+同じ会話なら既存画像/要約の再添付不要、追加3条件PNGは任意。命中原因/敵追跡意図/未選択標的射撃可否は未確定。
+Desktop `defence_ai_deepresearch_stage2_20261001.zip`、2985648 bytes/14件、SHA 6e910f39dfc8438410956c9575eee679d72eda926c5ef1dac67fd90a08678ffc。
+CRC/全ファイルSHA/コピー同一と元ZIP不変、秘匿文字列なしを確認。対戦/学習/Agent・依存・重み変更/Deep Research開始なし。
+詳細: experiments/2026-10-01_deepresearch-package/stage2_result.md、stage2_verification.json。
+
+## 2026-10-02: Downloadsの調査HTML受領・原票照合レビュー
+
+ユーザーの依頼で ASRCAISim1_Research_Report_20261002.html（69046 bytes）を全文確認。
+原本はDownloadsに残しdev内へコピー、SHA 5b5af982666c57a81e7b2e94757e2600232f4846b02766e4cc8f22b974dcf260。
+HTMLスクリプトを実行せず本文を抽出。C01〜C04のevents207/decisions8436/controls8436/trajectories50110を標準ライブラリで独立再集計、主要値一致。
+8436指令/判断は一対一・Fire/MWS/target一致、全74発・32機の残弾/生存/summary一致、参照原票120件のSHA一致。
+正式160戦平均/SEは保存済みfinal_analysisと照合し、本レビューで正式160戦全原票を再計算したとは扱わない。
+
+C01 L50 F4は全485判断でMWS=0、状態486点も警報なし。BlueF2の331秒RedF4向け弾1発は存在。
+MWS固定回避を繰り返したという説明は合わないが、学習方策の回避・脅威なし・敵追跡意図まで断定しない。
+F2最後400秒以後351判断にFire3件あり、近接照合で実発射なし。F3最後613秒以後280判断、航跡なし/未選択/距離阻害は94/66/120。
+C03ではL50 F3が敵E4発、F2実0発で勝利。F4固定役割や均等射撃を改善目標にしない。
+
+報告のH1優先は計測候補として妥当、性能は未確認。全観測候補ゲートの測定設計/API監査から進める。
+補正: range阻害は間隔未評価（全8試合2875件）、診断4条件0件で一般棄却しない、API副作用不明ならshadowでも照会しない。
+実deployはlastShotTimesの初回epoch登録/Fire時刻更新があるため、別標的ごとにdeployを回す影計測は不可。
+197seedは別候補分散の概算で上限でない。BenchMark許容差.02は新提案、許容差0かつ区間下限>0は正改善を要求する条件。
+行動マスク/DRQN/RL統計の3一次資料掲載ページ・要旨を確認し、全10文献本文の検証とは区別。HTMLのDeep Researchコネクタ未使用の自己申告も記録。
+新規対戦/学習/Agent・報酬・重み・提出ZIP変更なし。正式no_candidate_selected/固定L50を維持。
+詳細: experiments/2026-10-02_research-review/review.md、audit.py、audit_results.json、receipt.json。
+
+## 2026-10-02: 行動を変えない全標的射撃ゲートの計測Notebook準備
+
+ユーザーの「続きお願いします」で、前段の直近成果物（計測専用Notebook・ログ項目・進行条件）を作成。
+実行AgentのmakeObsは全標的のRNormを既に計算。raw-double戻り値だけを記録し、距離API追加呼出を0にした。
+target action_maskは観測リスト有無のみで、射撃条件の通過を示さない。isLaunchableAtは確認ソースで残弾/WeaponController/承認待ちの読取り、各機・判断最大5回の追加照会。
+deployの未登録lastShotTimes初期値はepoch、Fireで更新されるため、候補ごとにdeployを再実行せず副作用なく差を計算する。
+HumanIntervention delayとWeaponControllerの再追跡確認がある。C01 RedF1/2/3/4の実設定delay=5/4/1/3秒で近接指令/実発射の差と整合するが、未発射原因の確定ではない。
+
+cpu_shadow_gates.ipynb/貼付4セルを生成。新規Notebook・CPU/Internet Off/Private、Inputはdefence-ai4保存版2とdefence-ai11保存版1 Outputの2点。
+固定L50でC01〜C04通常/計測8試合＋C01通常再現1試合、計9、目安1〜2時間（未実測）/上限3時間。相手H4、3 seedの診断例、性能追加0。
+全9戦を保存原票に、各通常/計測を互いに照合。行動/物理/decision/結果/乱数/設定の一致と、履歴/RNG不変・コードSHA・3秒/7.5GiB等を検査。
+全標的/判断/キューのJSONL＋3 CSVを出力。キューと現追跡は3秒サンプル、公式内部指令ID・連続受付/取消を取得したと扱わない。
+0件なら選択条件で根拠なしとして観測/LSTM監査を優先、一般H1棄却なし。候補ありでも区間確認から、候補変更/採用/GPU学習へ自動続行しない。
+
+軽量検証成功: 実deployスタブ9分岐の出力/距離呼出数一致、履歴/RNG/欠損拒否、観測raw値tap/独立正規化/キュー読取り、保存実4条件再検査。
+4セル代用9戦/CSV/回収検査、基準/プロセス/再現/時間枠/helper/RNG/計画改変の拒否を確認。仮のshadow値を実測にしない。ローカルASRC/Ray/torch起動なし。
+plan b4ff8fc93bedf9e717de0b99c17e3a36a4baf49bbcf557b275c854a62368b00d。
+実Kaggle未実行、compiled getter副作用/全ログ一致/射撃機会の実在は未確認。Agentファイル/重み/報酬/依存/提出ZIP変更なし、固定L50維持。
+詳細: experiments/2026-10-02_shadow-gates/result.md、API_AUDIT.md、DATA_DICTIONARY.md、manifest.json、verification.json。
+
+## 2026-10-02: 計測NotebookのAPI開始依頼・DNS制限でPOST未送信
+
+ユーザーがAPIからの操作を明示依頼。実行まで認可済み、再確認不要。11:38:49 JSTに既存Bearer方式でdefence-ai4 pullを試し、URLError/Errno 8（名前解決）で失敗。認証失敗とは扱わない。
+POST未送信、Notebook未作成、9試合未実行。準備済み16成果物SHA/サイズ・4セルAST一致。Notebook/計画は変更せず、api_launch/connection_check.json、launch_spec.json、API_RESULT.mdを追加。
+次は通信可能なセッションでInput期待版2/1・新規slug未存在を確認し、APIで1回開始、保存セル/設定/入力と版/状態を読み戻す。手動作業や再承認をユーザーへ要求しない。固定L50/提出ZIP維持。
+
+## 2026-10-02: 計測結果の回収照会・DNSエラーで未回収
+
+12:27:47 JST、ユーザーの回収依頼で候補defence-ai-shadow-gates-20261002をBearer API pullで照会。URLError/Errno 8、HTTP未到達、ダウンロード0件・POST未送信。
+リモート存在/現在の実行状態/出力は未知。前回もPOST未送信のため、こちらから9試合を開始した記録はない。旧B42/L50出力を新計測結果へ代用しない。
+recovery_checks/20261002T032747Z_report.json、RECOVERY_RESULT.mdに保存。接続回復時は対象特定と保存セル/計画ID確認後に回収、対象が未作成なら認可済みAPI開始へ。別名手動実行の場合は対象名/URLが必要。固定L50/提出ZIP維持。
+
+## 2026-10-02: ユーザー指定defence-ai13の回収照会
+
+ユーザーが回収先defence-ai13/editを指定。12:30:11 JSTにそのkernelをBearer API pullで照会したがURLError/Errno 8、HTTP未到達。Web閲覧でも編集URL取得不可。回収0件、版/状態/結果は未確認。
+対象をrecovery_checks/target.jsonへ保存。以降defence-ai13を回収、仮slug新規作成や再実行をしない。こちらの未開始とdefence-ai13の実行状態を混同せず、対象の再質問も不要。原本recovery_checks/20261002T033011Z_defence-ai13_report.json。固定L50/提出ZIP維持。
+
+## 2026-10-02: Kaggle側Internet ON後もAPI回収はDNSエラー
+
+ユーザーのInternet ON変更後、12:33:34 JSTにdefence-ai13 pullを再試行。こちらの環境でURLError/Errno 8、HTTP未到達・回収0件。保存版/状態/結果/保存版Internet値は未知。
+原本recovery_checks/20261002T033334Z_internet_on_retry.json。回収先defence-ai13維持、再実行なし。代替は完了した保存版Output ZIPをDownloadsから取り込み、準備manifestに対して検査。API再開もZIP取込みも未実施。
+
+## 2026-10-02: defence-ai13 Output ZIP回収・9試合検査成功、削除は権限制限
+
+ユーザーがDownloadsへ保存し回収後削除を依頼。results.zip 36375689 bytes/255件、SHA 641315fb26e0c289298d41f9082c98c2f14e4eef07f2fbb6e80ce537063b4215。results/shadow-gates-recoveryへZIP/全原票を回収、コピー同一/全CRC/展開全件SHAを照合。
+run cpu_shadow_gates_20261002T024522Z_aac527、plan b4ff8fc93bedf9e717de0b99c17e3a36a4baf49bbcf557b275c854a62368b00d、9試合完了エラー0、2230.534493秒。信頼ローカルmanifestとhelper/base/Agent/重み/原票/原結果/通常計測4対/C01通常再現を検証成功。ASRC/Ray/torchローカルimportなし。
+代替機会の判断39件、C01/C02/C03/C04=4/0/2/33、標的49行。C01 F2=324/435/438秒、F4=1395秒。敵Eは1395秒1標的行のみ。追加発射/性能改善/独立試合へ変換せず、次は時間区間/弾配分レビュー。最大行動0.441531秒、RSS約0.887GiB、shadow最大0.019956秒、キュー欠損0。
+API未到達のため保存版番号/保存4セル/Private/Internet設定は未確認。ZIP原票は計画一致、defence-ai13由来はユーザー指定。Internet ON変更と保存版の設定を混同しない。
+全検査後にDownloads/results.zipの削除を試したがPermissionError/Errno1、元ZIP残存・削除未完了。このセッションのDownloads書込み制限/追加権限申請不可。回収済み原本保持、他のDownloads未変更。
+詳細RECOVERED_RESULT.md、download_recovery_inventory.json、download_verification_report.json、recovered_analysis.json、opportunities.csv。固定L50/ZIP維持、性能追加0、候補採用/学習なし。
+
+## 2026-10-02: 39判断の区間レビューと標的再選択案TF1の設計
+
+ユーザー「続きお願いします」に対応。回収原本255/ZIP SHAを再確認して、全39判断/49標的行と残弾/自機追跡/キュー/自機・味方飛翔弾/後続敵E発射を照合。26連続区間を含む選択3 seed・4条件、独立試合や追加発射へ変換しない。
+元選択敵E22、最小RNorm別標的へ自機弾8、MWS4、全39判断で判断時追跡あり。元試合の承認待ち時間後ceilサンプルで失探4（C01 435/438、C03 303、C04 513）。未来の追跡を候補入力にしない。
+C01 F2の417/456/489 Fireは420/459/492キューに同登録時刻/標的、423/462/495でキュー空・失探、追加実発射なし。内部承認瞬間/公式指令ID不在で原因未確定。F1 327 Fireは喪失330より後のdelay5待ち、C02 201 Fireと216実発射の間には213の別指令があり紐付けない。C04 F3 444 Fire無近接発射だが447追跡あり、失探だけで説明しない。
+lastShotTimesはFire指令時刻。435秒elapsed18は417からで、実400からの35秒と区別。履歴基準変更はTF1と混ぜない。
+
+最初の候補TF1を設計: 正の元標的がlaunchable/同時条件を通りrange阻害した時だけ、同じ元条件を通る別観測標的から自機生存発射済み同標的弾がある対象を除外し、raw RNorm/index順に再選択。33判断（C01/C02/C03/C04=2/0/1/30）の事後見積もり。2判断は最小指標の既交戦標的を除外しても別候補があるため39−8=31ではない。
+診断の真値分類/機体名/敵E判定は方策へ入れない。自機ミサイル観測のtarget全文は前計測で保存していないので、次の実装で観測と真値を照合するまで33件をActor可視根拠の確定値にしない。NN/LSTM追加呼出/しきい値/間隔/回避/承認設定変更なしの案。原deploy1回で履歴/前回行動更新し、未来のNN/軌跡変化は実測が必要。
+
+候補のアダプタ案では生NN行動とeffective_deploy_actionの分離が必要。従来のNN行動==deploy入力仮定の検査器を明示対応し、targetだけの変更/制御との一致/初変更前一致を検査。候補全trace一致は要求しない。候補計算を行動秒数へ含め、3秒/RSS7.5GiBを緩和しない。
+診断8＋新seed26100200の赤青2相手8=16試合の動作確認、次にseed26100210〜29/赤青2相手2案=160試合4回40の比較仕様を設計。H4主指標はseed赤青平均の対応差/SE、20単位。主正2SE、相手色別負2SE信号なし、全エラー欠損0/原票照合で独立追試候補へ。旧データ/診断混入なし、途中得点による停止/seed追加なし、SE0正差は根拠不足、採用自動化なし。
+
+追加したのはanalyze.py/read-only HTML/JSON/CSV/設計と比較仕様のみ。候補/Notebook未実装、新対戦0、Agent/重み/報酬/依存/ZIP変更なし。次Agent変更にはRULESの変更前コミットが先行。現HEAD8a410aeで未コミット準備を保存済みとは扱わない。
+解析件数/キュー照合/CSV/仕様/AST/JS構文成功、Chrome DevTools起動未確認で実画面検証失敗（詳細理由未確認）。対話HTMLを実ブラウザ検査成功とは報告しない。
+詳細experiments/2026-10-02_target-fallback-review/result.md、analysis.json、opportunity_context.csv、review.html、CANDIDATE_DESIGN.md、comparison_plan.json、verification.json。正式no_candidate_selected/固定L50維持、性能追加0。
+
+
+## 2026-10-02: TF1実装前のコミットが権限制限で失敗
+
+続行依頼を受け、実装前に解析・設計・文書を保存するgit addを実行。
+.git/index.lockの作成がOperation not permittedで拒否（終了コード128）、ステージ済み差分なし、HEAD8a410aeのまま。
+Git管理領域は読み取り専用で、承認による解除も利用不可。RULES.md第1項の事前コミットを満たせず、Agentロジック変更には着手しなかった。
+TF1/比較Notebook未実装、TF1軽量試験未実行、新規対戦0。既存ユーザー変更・Agent・重み・提出ZIPは保持。
+Git書込み可能な環境で変更前コミット→実装/軽量検査→Kaggle疎通/16試合診断を再開。160試合は診断合格後、既存9試合の再実行不要。
+詳細: experiments/2026-10-02_target-fallback-implementation/result.md
+
+
+## 2026-10-02: 権限設定の読取り確認とGit再開手順
+
+ユーザー続行依頼を受け、ユーザーconfig.tomlの対象4項目未指定/カスタムpermissions0、プロジェクト/確認したsystem設定ファイルなし、CLI0.159.3のon-request/workspace-write対応を確認。設定の選択元は未特定。設定値以外の内容・認証情報は出力せず、設定変更/別エージェント起動なし。
+公式資料に基づき権限メニューAsk for approval、または通常ターミナルのcodex -C ... --sandbox workspace-write --ask-for-approval on-requestを再開手順として記録。on-requestでも.git保護は残り、必要なGit操作を承認する。上位管理制約があれば設定切替だけで解除される保証はない。
+現在セッションの制約は未変更、TF1/Notebook未実装・新規対戦0。詳細はexperiments/2026-10-02_target-fallback-implementation/result.md。
