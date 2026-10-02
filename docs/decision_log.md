@@ -3207,3 +3207,16 @@ Git書込み可能な環境で変更前コミット→実装/軽量検査→Kagg
 ユーザー続行依頼を受け、ユーザーconfig.tomlの対象4項目未指定/カスタムpermissions0、プロジェクト/確認したsystem設定ファイルなし、CLI0.159.3のon-request/workspace-write対応を確認。設定の選択元は未特定。設定値以外の内容・認証情報は出力せず、設定変更/別エージェント起動なし。
 公式資料に基づき権限メニューAsk for approval、または通常ターミナルのcodex -C ... --sandbox workspace-write --ask-for-approval on-requestを再開手順として記録。on-requestでも.git保護は残り、必要なGit操作を承認する。上位管理制約があれば設定切替だけで解除される保証はない。
 現在セッションの制約は未変更、TF1/Notebook未実装・新規対戦0。詳細はexperiments/2026-10-02_target-fallback-implementation/result.md。
+
+
+## 2026-10-02: 事前コミット後にTF1実装と16試合CPU診断を準備
+
+続行指示でGit add/commitを承認付き実行し、前段の解析・設計・記録を0583f52へ保存。大きなgzip原票はコミット対象から除外し保持。その後、実験専用の距離阻害標的再選択TF1を実装した。元の射撃条件/NN/LSTM/重み/承認設定を維持し、自機観測の生存発射済み同標的弾を除外。raw RNormを既存makeObsから再使用、原deploy本文1回、NN出力とeffective_deploy_actionを別々に記録・targetのみ変更を検査。
+
+軽量検証成功: 実deployスタブ18不変更/2変更、MWS/履歴/raw行動/range呼出、キャッシュ欠損/古さ/非有限値・生存弾target欠損・getter履歴/RNG変更の拒否、makeObs/NN/reset/done呼出、保存4条件原票anchor、C02仮TF1全試合/初変更前照合、checksum再計算後の改ざん拒否、Policy+adapter3秒合計、4セル/代用16プロセスの順序/相手/失敗保存、helper/base/agent/weight/plan/原票SHAの回収検査。元RuleBased軽量テスト全通過。仮観測弾targetは検査器fixtureで真値から作ったもの。実Actor観測照合/提出互換性の根拠にしない。ローカルASRC/Ray/torch起動なし。
+
+API preflightは通常DNSエラー、承認付き通信で接続。状態照会URL誤り404を修正、入力defence-ai4保存版2/defence-ai11保存版1のcompleteを確認。新規defence-ai14 pull403を不存在と即断せず、認証付き自分の全Notebook一覧13件と空の次ページに14なしを確認。CPU/Private/Internet Off/同Input2点/3h/実4セルSHAの開始要求を準備。API fixtureでPOST1回・保存版/設定/コード照合・二重送信拒否成功。**実POST未送信、TF1実対戦0**。
+
+途中でユーザー「全承認モードに切り替えて」。OpenAI Docsの公式Permissions/Sandboxを確認し、現在会話は入力欄下→Full accessでのユーザー操作が必要と案内。未表示ならSettings/General/Permissionsで有効化後メニュー選択。権限切替ツールはなく、ユーザーconfig.tomlの権限4項目未指定・カスタムpermissionsなしを読取り確認のみ。設定変更0、切替済みとは扱わない。モデル変更なし。
+
+次は15分以内のAPI事前照会更新→16試合診断を1回開始→成功/失敗の原票回収/全検査。旧shadow9試合再実行不要、160試合探索Notebookは診断合格後に準備。診断は性能標本へ追加せず正式no_candidate_selected/固定L50/ZIP維持。実観測弾target・将来NN/軌跡・強さ未確認。詳細experiments/2026-10-02_target-fallback-implementation/result.md、manifest.json、verification.json、api_verification.json、api_launch/。
