@@ -3328,3 +3328,16 @@ seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5�
 
 監視器はローカル標準ライブラリで実状態/原票検査と順次起動を行い、Gitは変更しない。監視のMac/ネットワーク停止時は開始済みKaggleのみ継続、次回起動・回収は監視再開待ち。全160原票回収前は性能not_evaluable、正式no_candidate_selected/固定L50/ZIP維持。
 [修正・並行計画・検査・運用](../experiments/2026-10-03_tf1-image-pinned-parallel/README.md)。
+
+## 2026-10-03 18:46 JST — 旧image復元検査合格後、2系統を開始し自動回収・順次起動を継続
+
+defence-ai19版1/kernel136890775はAPI complete。73出力＋API原本6件の版/旧実image/4セル/CPU/Private/Internet Off/Input2点/全SHA/指定ライブラリ/固定L50/元helper30を回収検査成功。対戦0・性能加算0、b2d915bへ保存してから本評価開始。
+
+18:46:08 JSTにdefence-ai18版2/kernel136850673で元index12〜19の再試行8件、18:46:44 JSTにdefence-ai20版1/kernel136892103でindex20〜27の次8件を各POST1回で開始した。18:52:46 JST両方running、実旧image/実4セル/CPU/offline/Input2点を再検査成功。旧18版1の原票・failed・lockは別に保持。元Notebookのコード/30 helper/Agent/固定L50/160カード/20 seed/対内順序/統計は保持し、独立対の壁時計順だけを並行化。外側1800秒/全体6h/行動3秒/RSS7.5GiB維持。
+
+監視器をPID24328で開始し、初回の未開始数表示が開始直後だけ2件多くなる不備を修正。accepted jobをattemptedへ反映するfixtureを追加、元回収検査器8ファイルのSHAも開始条件へ追加して67341c9へ保存。Kaggleの2実行を保持したままPID24467へ監視を再開し、再POST0・2running/17回未開始を確認。caffeinate -i -w 24467で監視中のみidle sleepを抑制（PID24535）、終了時解除。画面/手動sleep/蓋閉じは変更しない。
+
+148件は再試行8を含む。16件実行中/132件未開始、旧12件のみ検証済み・性能not_evaluable。各系統の原票再検査後に次を開始、失敗検知で全新規開始停止、既に動く別系統は完了を待って回収。監視器は原票/検査報告/集計をディレクトリへ保存しGitを変更しない。Mac/通信停止時、Kaggle開始済みのみ継続する。
+
+全体目安7〜10hは旧12完走平均H4約224秒/8件、BenchMark約349秒/4件と復元270秒/回から、奇数76件約6.9h・偶数72件約6.4hの単純予測に余裕を加えた未実測値。実完走・性能改善は未確認で、全160原票の再検査まで判定しない。正式no_candidate_selected/固定L50/ZIP維持、採用には独立追試が必要。
+[開始・実検査・監視・見積もり](../experiments/2026-10-03_tf1-image-pinned-parallel/launch_result.md)。

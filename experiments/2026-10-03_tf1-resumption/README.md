@@ -1,5 +1,7 @@
 # TF1比較：旧12完走を保持して残り148件を再開
 
+**2026-10-03並行計画へ移行**: 18版1のPython3.10不在を回収し、旧image固定で環境復元検査に合格。ユーザー指示により、[CPU2系統の再実行・自動回収手順](../2026-10-03_tf1-image-pinned-parallel/launch_result.md)へ移行した。元manifest/Notebookコード/統計は維持、旧単一kernel開始CLIは使用しない。以下は移行前の履歴。
+
 **2026-10-03 11:15 JST、第1回8試合を開始済み**。defence-ai18保存版1/kernel136850673、11:16:22 JST時点running。実保存セル/設定/Input2点を照合済み。追加完走未回収、本評価12件・not_evaluable。[開始記録・次の回収](launch_result.md)。
 
 変更前 `d0c945b`。[固定実行計画](../2026-10-03_tf1-resumption-plan/README.md)を変更せず実装した。

@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**エラー修正済み、TF1本評価をCPU2系統で再実行・並行開始（2026-10-03）**: 18版1は新Kaggle imageのPython3.10不在で対戦開始前に停止。全73原本を検査しfailed/lockを保存。正常完走した旧imageへAPI指定を固定し、19版1の環境復元確認はcomplete。73出力＋API6原本、指定ライブラリ/固定L50/元helper30/全SHA/旧image/CPU/Private/Internet Off/Input2点の検査成功、対戦0・性能加算0（確認保存b2d915b）。
+第1回8件をdefence-ai18版2/kernel136850673（18:46:08 JST）、第2回8件をdefence-ai20版1/kernel136892103（18:46:44 JST）に各POST1回で開始。18:52:46 JST両方running、実旧image/4セル/設定/Inputを再照合。元コード/148カード/対内順序/重み/統計を保持、外側1800秒/全体6h/行動3秒/RSS7.5GiB維持。148は再試行8を含み、現在16実行中/132未開始。本評価は旧12件のみ検証済み・not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。
+監視実装67341c9、PID24467がバックグラウンドで2系統を監視。以後17回を、系統内の過去原票再検査後に順次開始する。どこかの失敗で全新規開始停止、実行中の別系統は保持して回収。通常idle sleepは監視中だけ抑制。Mac/通信の稼働が必要。動く状態/原票/検査報告は実験ディレクトリへ保存し、Gitを自動変更しない。手動再保存/追加POST不要。目安7〜10hは旧時間からの未実測予測。
+次は監視状態と各jobの回収報告を確認し、全160原票の集計まで進める。監視中の--watch二重起動は排他lockで拒否。従来の単一kernel/全過去回収待ちCLIへ戻さない。
+[実行先1](https://www.kaggle.com/code/masahirotatsuta/defence-ai18) / [実行先2](https://www.kaggle.com/code/masahirotatsuta/defence-ai20) / [修正・開始・自動回収手順](../../experiments/2026-10-03_tf1-image-pinned-parallel/launch_result.md)。以下は回収前を含む履歴。
+
 **defence-ai18版1をエラー回収・イメージ修正中（2026-10-03）**: 69出力＋API4原本/22,981,071 bytesを回収検査成功。新規Kaggleイメージに/usr/bin/python3.10がなく、環境復元で停止。追加対戦0・対戦エラー0・構築エラー1、本評価12完走/残り148・not_evaluable。
 元failed/原票/lockを840f810へ保存。環境一致検査を緩めず、APIで完走済み旧dockerImageへ固定。defence-ai19版1/kernel136890775に0対戦の環境復元確認を18:33:56 JST開始し、実image/CPU/Private/Internet Off/Input2点を照合済み。実復元の回収確認後に本評価を再試行する。
 ユーザーの並行指示で、同時2件の独立CPU系統へ計画改訂。元19回のコード/148カード/重み/対/統計を維持し、系統内の原票再検査を次回条件にする。148には第1回8件の再試行を含み、その先は140件。並行本評価はまだ未開始。固定L50/ZIP/正式no_candidate_selected維持。
