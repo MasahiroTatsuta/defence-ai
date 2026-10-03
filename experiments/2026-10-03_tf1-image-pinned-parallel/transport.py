@@ -7,6 +7,7 @@ import socket
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 HERE=Path(__file__).resolve().parent
@@ -62,7 +63,6 @@ def preflight(job,tok):
         else:raise RuntimeError('target slug already exists; never overwrite or retry blindly')
         owned=[]
         for page in range(1,21):
-            import urllib.parse
             rows=get(API+'/kernels/list?'+urllib.parse.urlencode(dict(group='profile',user=OWNER,page=page,pageSize=100)),tok)
             assert isinstance(rows,list);save(dest/f'own-list-{page}.json',rows)
             if not rows:break

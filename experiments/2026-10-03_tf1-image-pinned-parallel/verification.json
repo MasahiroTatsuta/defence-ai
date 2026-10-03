@@ -6,14 +6,18 @@
   "implementation_sha256": {
     "build.py": "b9764be182133510e4278c34fcd5b65e5257c7cf9dd53d1f379342333152cc4d",
     "inspect_failure.py": "7ade84b7e5f52858cbde0cf38d6c3e1304597ef0f048c61241290f5961792433",
-    "transport.py": "5e84cfee540f989ffc142b17de38fe6d8c76f8a29fe583f409540bb1b10c92b7",
+    "run_campaign.py": "566d05026e630353752fc451557b91fc5989f19d61299da8ff5bf56cba4e80a4",
+    "transport.py": "e91b1efcfbc07015ecc93862ce8bd50946ad2736cb6044564915390c9878232d",
     "verify.py": "6ac8a900af2b16e842779ee3ce87d17ab7d8d11e1702e7476098dcddec780e3a",
-    "verify_local.py": "6515278d13c08507dea1f08679a5de3ba1007361d336f0f97988c9347d3556cd"
+    "verify_local.py": "a190dbfa9d943ff2fad5345332c945b0107d3241656190209e8fd7544bee3726"
   },
   "tests": [
     "all 19 performance notebooks and original 30 helpers remain byte-identical; unique indices12..159/19 whole-pair jobs",
     "smoke 4 cells with restore/import stubs activate same fixed L50 without simulator or matches",
     "explicit original dockerImage and CPU/private/offline/string source/timeout survive mocked saved readback",
-    "stale preflight/duplicate POST/changed actual image rejected; no Ray/ASRC/torch imports"
+    "stale preflight/duplicate POST/changed actual image rejected; authenticated 403 import/list pagination tested",
+    "all 19 jobs/148 indices assigned once across two lanes; uncertain job blocks its lane and is never resubmitted",
+    "two running jobs never resubmitted; stop request preserves active jobs; failed lane blocks all new starts",
+    "no Ray/ASRC/torch imports"
   ]
 }

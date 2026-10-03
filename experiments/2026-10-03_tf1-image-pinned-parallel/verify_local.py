@@ -78,18 +78,69 @@ def transport_tests(tmp,p):
             if 'pull?' in url:result['metadata']['dockerImage']='changed'
             return result
         with patch.object(transport,'get',changed):reject(current,job,'fixture-token')
+    # Exercise the authenticated 403 path itself, including imports and pagination.
+    another=copy.deepcopy(job);another['name']='absence_fixture'
+    def listing(url,tok):
+        if 'pull?' in url:
+            if job['slug'] in url:raise urllib.error.HTTPError(url,403,'Forbidden',{},io.BytesIO(b'{}'))
+            return dict(metadata=dict(currentVersionNumber=2 if 'defence-ai4' in url else 1))
+        if 'status?' in url:return dict(status='complete')
+        return [dict(ref=OWNER+'/'+s) for s in ('defence-ai4','defence-ai11','defence-ai18')] if 'page=1' in url else []
+    with patch.object(transport,'HERE',local),patch.object(transport,'get',listing):
+        checked=preflight(another,'fixture-token');assert checked['absence_source']=='complete_authenticated_own_listing'
+
+def scheduler_tests(tmp,p):
+    import run_campaign as scheduler
+    completed=set();attempted=set();seen=[]
+    while len(completed)<19:
+        ready=scheduler.ready_jobs(p,completed,[],attempted,False)
+        assert 1<=len(ready)<=2 and len({j['lane'] for j in ready})==len(ready)
+        for j in ready:
+            seen.extend(j['original_indices']);attempted.add(j['batch']);completed.add(j['batch'])
+    assert seen==list(range(12,160)) and len(set(seen))==148
+    assert scheduler.ready_jobs(p,set(),[],set(),True)==[]
+    first,second=p['jobs'][:2]
+    assert scheduler.ready_jobs(p,set(),[first],{1},False)==[second]
+    assert scheduler.ready_jobs(p,{2},[first],{1,2},False)==[p['jobs'][3]]
+    assert scheduler.ready_jobs(p,set(),[],{1},False)==[second],'uncertain first job must never be sent again'
+    reject(scheduler.ready_jobs,p,set(),p['jobs'][:3],set(),False)
+    local=tmp/'scheduler';local.mkdir();save(local/'failure_recovery.json',read(HERE/'failure_recovery.json'))
+    events=[]
+    def push_fake(j,pref,tok):
+        events.append(('push',j['batch']));d=local/j['name']/'launch';d.mkdir(parents=True,exist_ok=True)
+        save(d/'launch_report.json',dict(status='saved_version_verified',job=j))
+    statuses={1:'running',2:'running'}
+    def current_fake(j,tok):return dict(status=statuses[j['batch']]),{}
+    with patch.object(scheduler,'HERE',local),patch.object(transport,'HERE',local),patch.object(scheduler,'token',lambda:'fixture-token'), \
+            patch.object(verify,'plan',lambda:(p,{})),patch.object(scheduler,'safety_check',lambda:p), \
+            patch.object(scheduler,'preflight',lambda j,t:dict(job=j)),patch.object(scheduler,'push',push_fake), \
+            patch.object(scheduler,'current',current_fake):
+        result=scheduler.step();assert result['active_batches']==[1,2] and events==[('push',1),('push',2)]
+        result=scheduler.step();assert events==[('push',1),('push',2)],'running jobs not resubmitted'
+        (local/'stop_after_current.flag').write_text('fixture only')
+        result=scheduler.step();assert result['status']=='stopped_waiting_for_active_recovery' and len(events)==2
+        (local/'stop_after_current.flag').unlink()
+        statuses[2]='error';d=local/'batch02/recovered/files/fixture';d.mkdir(parents=True)
+        save(d/'summary.json',dict(status='failed',matches=[],error_matches=1))
+        save(local/'batch02/recovered/inventory.json',{})
+        with patch.object(scheduler,'archive',lambda *a:d):
+            result=scheduler.step();assert result['failed_batches']==[2] and result['active_batches']==[1] and len(events)==2
+            assert read(local/'batch02/failure_report.json')['completed_prefix_promoted'] is False
 
 def main():
     p=build();verify.plan()
     with tempfile.TemporaryDirectory() as d,contextlib.redirect_stdout(io.StringIO()):
-        tmp=Path(d);bootstrap(tmp,p);transport_tests(tmp,p)
+        tmp=Path(d);bootstrap(tmp,p);transport_tests(tmp,p);scheduler_tests(tmp,p)
     assert not any(n in sys.modules for n in ('torch','ray','ASRCAISim1'))
     report=dict(status='passed',campaign_id=p['campaign_id'],actual_kaggle_post=False,actual_matches=0,
         implementation_sha256={f.name:sha(f) for f in sorted(HERE.glob('*.py'))},tests=[
         'all 19 performance notebooks and original 30 helpers remain byte-identical; unique indices12..159/19 whole-pair jobs',
         'smoke 4 cells with restore/import stubs activate same fixed L50 without simulator or matches',
         'explicit original dockerImage and CPU/private/offline/string source/timeout survive mocked saved readback',
-        'stale preflight/duplicate POST/changed actual image rejected; no Ray/ASRC/torch imports'])
+        'stale preflight/duplicate POST/changed actual image rejected; authenticated 403 import/list pagination tested',
+        'all 19 jobs/148 indices assigned once across two lanes; uncertain job blocks its lane and is never resubmitted',
+        'two running jobs never resubmitted; stop request preserves active jobs; failed lane blocks all new starts',
+        'no Ray/ASRC/torch imports'])
     save(HERE/'verification.json',report);print(json.dumps(report,ensure_ascii=False))
 
 if __name__=='__main__':main()
