@@ -3424,3 +3424,5 @@ Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存�
 **条件**: 元30 helper/実行器/計測器/TF2方策/Agent/L50/ZIP/Input/旧image/3秒/7.5GiBを変更しない。job1の再POSTを禁止し、旧Notebook失敗を成功へ書き換えない。2診断を本比較へ加算しない。読取り12→動作12→新seed160を最大CPU2系統・原票再検査で通過し、異常で新規開始停止。正式採用なし、性能0/not_evaluable。ユーザーの長時間不在・全段階監視と再試行の指示に基づき継続、追加承認なし。
 
 [原因・修正・監視手順](../experiments/2026-10-04_tf2-recovery/README.md)。
+
+**再開結果（07:02:40 JST）**: 修正3566f8b保存後に監視PID34307/caffeinate34308起動。defence-ai39/40各版1へPOST一度、kernel136955815/136955837、両runningを保存実4セル/旧image/CPU/Private/offline/Input2点でGET照合。旧2診断を一度だけ取り込み、次10診断を並行開始。後続172は検査条件付き待機、性能0/not_evaluable・自動採用なし。[開始証拠と無人継続](../experiments/2026-10-04_tf2-recovery/launch_result.md)。

@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-04）
 
+**TF2の検査器エラーを修正して2系統で再開（2026-10-04 07:02:40 JST確認）**: 修正・軽量10群保存3566f8b。旧defence-ai38のerror/failed/error1/原票/lockは保持、完走済み2診断だけ全再現を検査して再利用。新規defence-ai39版1/kernel136955815に6診断、defence-ai40版1/kernel136955837に4診断をPOST各一度開始。両running、保存4セルSHA/実旧image/CPU/Private/Internet Off/TPU Off/Input2点をGET照合。監視PID34307/caffeinate34308稼働。検証2/184・新規10診断実行中・後続172待機・性能0/160/not_evaluable。全読取り12→全動作12→160比較を最大2系統で自動回収・原票検査、異常で新規停止。固定L50/ZIP/正式no_candidate_selected維持。Mac電源/通信・蓋を開けた状態を継続。以下は以前の履歴。
+[実行先・修正後開始証拠・自動監視](../experiments/2026-10-04_tf2-recovery/launch_result.md).
+
 **TF2のエラー回収・ID検査を修正、再開準備完了（2026-10-04）**: defence-ai38版1はAPI error。126原本/35,582,660 bytesを回収照合し、2試合の実対戦完走を確認。停止原因はプロセス固有座標UUIDを直接比較した追加検査器の不備。旧failed/error1/原票/POST lockは保持し、変更前3b31090へ保存。IDの連番label・参照共有関係を比較する修正で両実プロセス/保存TF1の全物理・NN・RNG・行動・結果一致を再検証。軽量10群合格、元30 helper/Agent/L50/ZIP/制限は保持。完走2診断だけ再利用し、性能標本0。残り182新規試合（読取り10→動作12→比較160）をCPU最大2系統の段階監視で再開する。現在2/184検証・性能0/160/not_evaluable。以下は以前の履歴。
 [原因・修正・再開と監視手順](../experiments/2026-10-04_tf2-recovery/README.md)。
 
