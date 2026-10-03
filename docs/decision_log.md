@@ -3365,3 +3365,15 @@ API照会2026-10-03 22:56:04 JSTで1〜8回completeと実版/旧image/4セル/CP
 
 API照会時点は9回defence-ai27版1/kernel136912920と10回defence-ai28版1/kernel136910491がrunning、残り84＝16実行中＋68未開始。今回は完了分だけで終了し、既存監視の自動回収/検査後の次回開始は継続。元gzip/重み/ZIP/重複helper/payloadはbyteを変更せずローカルに保持。生controller状態/log/aggregate/latest-statusをGitへ追加せず固定snapshotを保存。
 [今回の回収結果・対象固定・検査・API](../experiments/2026-10-03_tf1-image-pinned-parallel/recovery_through_08.md)。
+
+
+## 2026-10-04 05:18:21 JST — TF1全160原票を回収・再検査、2 SE未達で採用しない
+
+回収依頼時、監視器は19回すべてcomplete、追加84件を含む全148再開原票が取得済み。APIで全19回の実保存版/旧image/4セル/CPU/Private/Internet Off/Input2点/completeを確認。旧339原本/12完走/6対・環境復元確認と、19回の全SHA/サイズ/指定環境/元helper30/Agent/固定L50/全入力重み/ZIP/148試合/74対を独立に再検査成功。一度だけ旧12件を結合し、元index0〜159の160試合/80対・対戦エラー0。観測弾target/射撃ゲート/初変更前物理/観測/NN/RNG一致、変更0の全試合一致、キュー欠損0を確認。検査ソース保存状態/SHA合格、ローカルASRC/Ray/torchなし。今回追加84件は2622成果物/579,022,706 bytes、19回全体4590成果物/1,005,814,371 bytes。
+
+全160原票の検査後に元20 seed集計を再実行し、監視器最終集計と完全一致。別算術でも赤青平均を20 seed単位で対応させた差/SEが一致。通常A対H4平均0.518727755/SE0.044848818、TF1対H4平均0.575488893/SE0.037688507、TF1−A＋0.056761138/SE0.048222585＝1.177065 SE。対BenchMarkは通常A0.570629880/SE0.030247134、TF1 0.574559270/SE0.031761099、差＋0.003929390/SE0.029342924＝0.133913 SE。事前固定した主H4正の2 SE基準に届かず、独立追試候補なし/no_candidate_selected。相手/陣営別の負の2 SE悪化フラグはない。平均上昇を効果確定とは扱わず、今回はTF1を採用しない。固定L50/ZIP/正式no_candidate_selected維持、提出物更新なし。
+
+再開148試合の行動Policy＋adapter保守的合計最大0.742905389秒/RSS最大0.901958466 GiB/外側最大661.584138秒。行動3秒/RSS7.5GiB/外側1800秒を維持。旧600秒超の完走もあり、行動制限と試合全体の上限を区別する。旧未完走1試行/18版1構築失敗1/診断18件/環境0試合を性能へ加算せず、元failed/原票/lock保持。全20 seed/160カード/対内順序/統計を維持、途中結果による追加seed/終了変更なし。
+
+再開2026-10-03 18:46:08 JST〜監視器最終complete 2026-10-04 03:19:00 JST、2系統/復元/API/回収検査込み8時間32分51.9秒。実行中/未開始0、監視器PID24467/caffeinate PID24535終了を確認。今回手動POST/再実行/追加試合0。生のcontroller状態/log/aggregate/latest-statusを追加せず固定snapshotを保存、gzip/重み/ZIP/重複helper/payloadは元byteでローカル保持。次は原票から不安定な条件を分析し別仮説を設計する。最終提出ZIPの残検査も必要で、全CPU検証完了とは扱わない。
+[全回収結果・性能・根拠](../experiments/2026-10-03_tf1-image-pinned-parallel/final_recovery_result.md)。
