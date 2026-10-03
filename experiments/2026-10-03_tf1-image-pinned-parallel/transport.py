@@ -35,6 +35,9 @@ def require_saved():
         subprocess.run(['git','diff','--exit-code','HEAD','--',rel],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
     verified=read(HERE/'verification.json');assert verified['status']=='passed'
     for n,h in verified['implementation_sha256'].items():assert sha(HERE/n)==h,n
+    previous=read(RESUME/'verification.json')
+    assert previous['status']=='passed' and previous['plan_id']==read(RESUME/'manifest.json')['plan_id']
+    for n,h in previous['implementation_sha256'].items():assert sha(RESUME/n)==h,n
 
 def preflight(job,tok):
     socket.setdefaulttimeout(30);dest=directory(job)/'launch';dest.mkdir(parents=True,exist_ok=True)

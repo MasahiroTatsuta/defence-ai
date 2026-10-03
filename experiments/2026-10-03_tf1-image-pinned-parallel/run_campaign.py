@@ -70,7 +70,7 @@ def step(*,allow_starts=True):
             for prior in preceding:
                 checked=verify.performance(prior)
                 assert read(directory(prior)/'recovery_report.json')==checked
-            pref=preflight(job,tok);push(job,pref,tok);active.append(job);started.append(job['batch'])
+            pref=preflight(job,tok);push(job,pref,tok);active.append(job);started.append(job['batch']);attempted.add(job['batch'])
     report=dict(status='complete' if len(completed)==19 else
         ('failed_waiting_for_active_recovery' if failed and active else 'failed_stopped_new_starts' if failed else
          'stopped_waiting_for_active_recovery' if stopped and active else 'stopped' if stopped else 'running'),

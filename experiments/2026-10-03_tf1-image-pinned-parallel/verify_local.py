@@ -116,6 +116,7 @@ def scheduler_tests(tmp,p):
             patch.object(scheduler,'preflight',lambda j,t:dict(job=j)),patch.object(scheduler,'push',push_fake), \
             patch.object(scheduler,'current',current_fake):
         result=scheduler.step();assert result['active_batches']==[1,2] and events==[('push',1),('push',2)]
+        assert result['pending_batches']==list(range(3,20)),'newly accepted jobs are not still pending'
         result=scheduler.step();assert events==[('push',1),('push',2)],'running jobs not resubmitted'
         (local/'stop_after_current.flag').write_text('fixture only')
         result=scheduler.step();assert result['status']=='stopped_waiting_for_active_recovery' and len(events)==2
