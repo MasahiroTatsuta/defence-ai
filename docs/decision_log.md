@@ -3287,3 +3287,11 @@ seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5�
 事前固定した全4ストリームの行数/SHA・初期RNG/設定/結果と旧中断prefix一致を再検査。計測ありdefence-ai16保存版1の出所/全原票SHAと完走を再検査して直接pair_checkも成功、全1801物理フレーム/NN/観測/RNG/結果が全試合一致。両方通常Aでtarget変更0。fallback最上位adapter_seconds/measurement_secondsだけをSHAから除外し、他項目は全比較。時間診断2試合の検査完了だが旧16の照合失敗/failed/原票/lockは保持。ローカルASRC/Ray/torchなし、診断は性能加算0。
 計測ありfight538.445218秒に対しbaseline563.844881秒（＋25.399663秒）。別ホスト1対であり純粋な計測器負荷や旧600秒超過の原因とは断定しない。旧13試合目600秒停止と今回の外側574.442秒の小さい余裕を踏まえ、残り148は診断で使った外側1800秒を一律に採用する方針。行動3秒/RSS7.5GiBと元30 helper/Agent/NN/固定L50/ミッション/全記録は維持。
 本評価12完走/残り148・not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。次は旧先頭12原票の再検査・1回だけ取り込みと、元index12〜159の148件を同順序/20seed/統計で再開する新しい固定計画/Notebook/回収検査器を準備。今回は新規実対戦開始なし、診断2試合再実行不要。詳細experiments/2026-10-03_tf1-baseline-diagnostic/recovery_result.md、recovery_verification.json、recovery_inventory.json、recovery_checks/。
+
+
+## 2026-10-03: 回収合格後、元12件を保持した残り148カードの実行計画を固定
+
+回収結果をa6dbe83へ保存後、元defence-ai15保存版1の339原本SHA/サイズを再照合。元失敗回収報告のef0c712保存時とのbyte一致、先頭12カード/6対の順序/重み/全ファイルSHAを確認した。元160カードの20 seed・相手/陣営・A/TF1・交互順・統計設計を保持し、index12〜159の148件を重複なく19分割。旧12件はローカル回収と最終集計で1回だけ取り込み、Kaggle Inputは元4保存版2/11保存版1の2点とする。旧失敗Notebookを追加Inputへ入れる案を更新。
+旧外側600秒の小さい余裕と診断済み1800秒を踏まえ、148件に外側1800秒を一律適用。1回8カード/Notebook21600秒（6h）、18回×8＋最後4＝19回、対の途中で切らない。最大対戦枠4hに復元/照合/出力用約2hを確保。行動3秒/RSS7.5GiB/adapter0.25秒・元30 helper/Agent/NN/固定L50/ミッション/全記録を維持。主H4対応差を20 seed単位で平均/SE、正の2SE以上/SE>0/相手陣営の負の2SE悪化なしから独立追試候補とする条件も元のまま。全160件未完はnot_evaluable。
+新plan b184a65f14c1549b62cce6196fd979942a100fc14d1792114036c9544a5e0b6a。データSHA/カードの完全一致・20seed/順序・残り148の唯一性・対を切らない19分割・診断標本0・元失敗カードからの再試行を検査成功。旧失敗試行1件は履歴として保持し、診断2件とともに性能標本へは入れない。旧15/16/17の版/原票/lock保持。
+固定したのは計画のみ。自己完結Notebook/12取り込み検査器/19回の回収・統計器/前回回収APIガードは未実装、追加対戦/POST0。次はこれらの実装と軽量異常検査→保存→API入力/設定照合→最初の8試合開始。本評価12完走/残り148・not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。詳細experiments/2026-10-03_tf1-resumption-plan/README.md、manifest.json、verification.json、freeze_plan.py。
