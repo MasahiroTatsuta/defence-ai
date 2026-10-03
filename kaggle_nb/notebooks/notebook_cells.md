@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2のエラー回収・ID検査を修正、再開準備完了（2026-10-04）**: defence-ai38版1はAPI error。126原本/35,582,660 bytesを回収照合し、2試合の実対戦完走を確認。停止原因はプロセス固有座標UUIDを直接比較した追加検査器の不備。旧failed/error1/原票/POST lockは保持し、変更前3b31090へ保存。IDの連番label・参照共有関係を比較する修正で両実プロセス/保存TF1の全物理・NN・RNG・行動・結果一致を再検証。軽量10群合格、元30 helper/Agent/L50/ZIP/制限は保持。完走2診断だけ再利用し、性能標本0。残り182新規試合（読取り10→動作12→比較160）をCPU最大2系統の段階監視で再開する。現在2/184検証・性能0/160/not_evaluable。以下は以前の履歴。
+[原因・修正・再開と監視手順](../../experiments/2026-10-04_tf2-recovery/README.md)。
+
 **TF2の無人監視を開始（2026-10-04 06:19:31 JST確認）**: 実装・軽量検査保存2a6a4b9。最初の共有観測診断2試合を新規defence-ai38版1/kernel136953050にPOST一度開始、running・保存4セルSHA/旧image/CPU/Private/Internet Off/Input defence-ai4版2＋defence-ai11版1をGET再照合。監視PID33502/caffeinate33503稼働。最初1対の原票検査後に残り読取り診断→全12成功後にA/TF2動作診断→全24診断成功後に160比較、計184件をCPU最大2系統で自動開始・回収・原票検査・集計する。異常で全新規開始停止、実行中別系統は保持して回収。完走検証0/184・性能0/160/not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。Mac/通信・蓋を開けた状態の継続が必要、通常idle sleepだけ監視中に抑制。以下は開始前を含む履歴。
 [開始・自動実行・回収手順](../../experiments/2026-10-04_tf2-unattended/launch_result.md)。
 
