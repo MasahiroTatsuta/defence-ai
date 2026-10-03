@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/helpers/restore_runtime.py", line 7, in <module>
+    unpack_runtime(sys.argv[1], manifest['runtime_sha256'], manifest['system'])
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/helpers/artifacts.py", line 109, in unpack_runtime
+    assert system_fingerprint() == expected_system, 'Kaggle base image changed; rebuild the runtime bundle'
+           ~~~~~~~~~~~~~~~~~~^^
+  File "/kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/helpers/artifacts.py", line 81, in system_fingerprint
+    return dict(python310_sha256=sha('/usr/bin/python3.10'), machine=platform.machine(),
+                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/helpers/artifacts.py", line 19, in sha
+    with Path(path).open('rb') as f:
+         ~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/usr/bin/python3.10'

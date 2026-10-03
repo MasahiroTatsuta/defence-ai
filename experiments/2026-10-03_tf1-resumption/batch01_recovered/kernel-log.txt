@@ -1,0 +1,49 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+使用するCPU準備環境: /kaggle/input/notebooks/masahirotatsuta/defence-ai4/submission_bundle_20260923T083421Z_d67ac3/submission_runtime_bundle
+TF1再開の保存先: /kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec 8試合・固定L50・学習なし
+開始: restore_runtime.log
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=21600)
+                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+    raise_for_execution_errors(nb, output_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+    raise error
+papermill.exceptions.PapermillExecutionError: 
+---------------------------------------------------------------------------
+Exception encountered at "In [2]":
+---------------------------------------------------------------------------
+RuntimeError                              Traceback (most recent call last)
+/tmp/ipykernel_16/321361208.py in <cell line: 0>()
+      1 assert state['status'] == 'zip_prepared'
+      2 try:
+----> 3     run([sys.executable, str(HELPERS/'restore_runtime.py'), str(BUNDLE/'runtime.tar.gz'),
+      4          str(OUT/'bundle_manifest.json')], OUT/'restore_runtime.log', timeout=45*60, deadline=DEADLINE)
+      5     PY = str(VENV/'bin/python')
+
+/kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)
+     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))
+     52             if proc.returncode != 0:
+---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')
+     54         finally:
+     55             if proc is not None:
+
+RuntimeError: 終了コード1: /kaggle/working/cpu_tf1_resume_b01_20261003T021745Z_75d3ec/restore_runtime.log
+
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 252967 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 1180501 bytes to __results__.html
