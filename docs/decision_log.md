@@ -3278,3 +3278,12 @@ exclusive内訳trace221.935647秒(40.56%)、env.step193.851442秒(35.43%、内�
 実原票の全fallbackで時間2値を変更した回帰検査と、NN/時刻/判断/RNG変更・欠損/追加・結果/RNG SHA変更・NaN拒否に成功。4セル/代用1プロセスの設定/各異常停止/重複セル拒否、実原票を複製した回収fixtureで固定SHAと直接全試合比較・failed/原票SHA不一致拒否、API単一POST/保存版設定/実セル/二重送信拒否に成功。Notebook生成の初回fixtureで比較元run_idも文字列置換してしまう不一致を検出し、OUT代入の置換だけに限定して埋込みspec一致を追加検査。修正後検査成功。ローカルASRC/Ray/torchなし、実baseline完走とは扱わない。実装/計画/検証をec454f6へ保存。
 APIで入力defence-ai4保存版2/defence-ai11保存版1のcompleteと、認証付き自分の全一覧に新規17がないことを確認。01:48:21 JSTにdefence-ai17保存版1/kernel136806144へPOST1回。保存実4セルSHA/CPU/Private/Internet Off/TPU Off/Input2点を照合。01:49:11 JST時点running、failureMessage空、Output0/ログ0、実完走数/全再現は未回収。目安15〜30分は先行計測からの見積もり。post_once.lock保持、追加Import/Save & Run All/POST再送不要。
 次は同保存版1を成功/失敗とも回収してAPI実版/セル/全SHA・計測あり原票との直接全比較を検査。別ホスト1対の時間差を純粋な計測器負荷や旧600秒超過の原因と断定しない。診断の性能加算0、元本評価12完走/残り148・not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。計測あり再実行なし、旧16保存版1のfailed/原票/lock保持。残り148再開は今回回収合格後に計画を固定（未固定・未実装・未開始）。詳細experiments/2026-10-03_tf1-baseline-diagnostic/result.md、launch_result.md、manifest.json、verification.json、recovery_checker_verification.json、api_verification.json。
+
+
+## 2026-10-03: defence-ai17保存版1を回収、時間診断2試合の全再現検査完了
+
+回収依頼で10:31:56 JSTにdefence-ai17保存版1/kernel136806144のAPI completeを確認。実保存4セル/版/CPU/Private/Internet Off/Input2点を照合、fetch_kernel.pyで94出力＋API4原本/31,742,835 bytesを回収（__pycache__16除外）。新規POST/再実行なし。plan d97bcbfe68a75bce8142845077f4354859ca27eff0c7c39f2c00796e201091e8/helper31/base/Agent/ZIP/全3入力重み/環境/全原票と結果を再検査。
+seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5、1完走・エラー0。初回ロード込みPolicy＋adapter最大0.388204073秒/RSS0.884788513 GiB、観測弾target/ゲート/キュー検査成功。Notebook全体829.543003秒、外側プロセス574.441902秒、fightログ563.844881秒。
+事前固定した全4ストリームの行数/SHA・初期RNG/設定/結果と旧中断prefix一致を再検査。計測ありdefence-ai16保存版1の出所/全原票SHAと完走を再検査して直接pair_checkも成功、全1801物理フレーム/NN/観測/RNG/結果が全試合一致。両方通常Aでtarget変更0。fallback最上位adapter_seconds/measurement_secondsだけをSHAから除外し、他項目は全比較。時間診断2試合の検査完了だが旧16の照合失敗/failed/原票/lockは保持。ローカルASRC/Ray/torchなし、診断は性能加算0。
+計測ありfight538.445218秒に対しbaseline563.844881秒（＋25.399663秒）。別ホスト1対であり純粋な計測器負荷や旧600秒超過の原因とは断定しない。旧13試合目600秒停止と今回の外側574.442秒の小さい余裕を踏まえ、残り148は診断で使った外側1800秒を一律に採用する方針。行動3秒/RSS7.5GiBと元30 helper/Agent/NN/固定L50/ミッション/全記録は維持。
+本評価12完走/残り148・not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。次は旧先頭12原票の再検査・1回だけ取り込みと、元index12〜159の148件を同順序/20seed/統計で再開する新しい固定計画/Notebook/回収検査器を準備。今回は新規実対戦開始なし、診断2試合再実行不要。詳細experiments/2026-10-03_tf1-baseline-diagnostic/recovery_result.md、recovery_verification.json、recovery_inventory.json、recovery_checks/。

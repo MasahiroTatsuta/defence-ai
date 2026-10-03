@@ -1,5 +1,7 @@
 # 計測なしbaseline 1試合の準備
 
+**2026-10-03回収完了**: defence-ai17保存版1は正常終了、1完走・エラー0。計測ありと全原票/初期RNG/設定/結果が一致し、直接比較も全試合一致。対戦本体9分23.8秒、全体13分49.5秒、行動最大0.388204秒/RSS0.884789 GiB。診断2試合の検査完了、性能標本0。[回収・検査・次の再開条件](recovery_result.md)。以下は回収前を含む履歴。
+
 **2026-10-03 01:48 JST開始**: defence-ai17保存版1/kernel136806144、01:49:11 JST時点running。保存実4セル/設定/Input2点を照合済み。実完走・全一致は未回収。[開始原本と次の回収](launch_result.md)。以下は準備時の記録。
 
 停止していた2試合目だけを実行する。[設計](DESIGN.md)、[Notebook](../../kaggle_nb/notebooks/cpu_tf1_baseline_diagnostic.ipynb)、[貼付4セル](../../kaggle_nb/notebooks/cpu_tf1_baseline_diagnostic_cells.md)。変更前状態・診断意図はf94ab0bへ保存した。
