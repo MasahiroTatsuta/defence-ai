@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2の無人監視を開始（2026-10-04 06:19:31 JST確認）**: 実装・軽量検査保存2a6a4b9。最初の共有観測診断2試合を新規defence-ai38版1/kernel136953050にPOST一度開始、running・保存4セルSHA/旧image/CPU/Private/Internet Off/Input defence-ai4版2＋defence-ai11版1をGET再照合。監視PID33502/caffeinate33503稼働。最初1対の原票検査後に残り読取り診断→全12成功後にA/TF2動作診断→全24診断成功後に160比較、計184件をCPU最大2系統で自動開始・回収・原票検査・集計する。異常で全新規開始停止、実行中別系統は保持して回収。完走検証0/184・性能0/160/not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。Mac/通信・蓋を開けた状態の継続が必要、通常idle sleepだけ監視中に抑制。以下は開始前を含む履歴。
+[開始・自動実行・回収手順](../../experiments/2026-10-04_tf2-unattended/launch_result.md)。
+
 **TF2の無人一貫実行を準備、開始前（2026-10-04）**: ユーザーの長時間不在・前回同様の並行監視指示に対応。変更前830bc74、元30 helper/Agent/固定L50/ZIP/旧image/Input/3秒/7.5GiBを保持し、別helperと26 Notebookを作成。共有弾の読取り12診断→A/TF2の動作12診断→新20 seedの160比較、計184件を監視器で段階通過後にCPU2系統で順次開始・回収・原票検査する。最初の診断1対は単系統、異常で全新規開始停止・別系統の実行は保持。後段TF2は事前保存した待機コードで、全受信診断合格後のみ有効化。実対戦0/性能not_evaluable、自動採用なし。軽量検査8群成功、Input版と新規defence-ai38不存在をGET照合。以下は以前の履歴。
 [一貫実行・制約・監視手順](../../experiments/2026-10-04_tf2-unattended/README.md)。
 

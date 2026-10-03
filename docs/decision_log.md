@@ -3405,3 +3405,11 @@ job1〜3でTF1/同じTF1+側録の12診断、job4〜6でA/TF2の12診断。各�
 
 Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存在を認証GETで照合、開始前POST0。実Kaggle完走は未確認、性能not_evaluable・固定L50/ZIP/正式no_candidate_selected維持。原票/進捗は実験ディレクトリへ保存しGitに自動追加しない。前回8時間33分＋24診断から全体10〜14時間程度は未実測予測で、完了時刻を保証しない。Mac/通信の継続が必要、監視中idle sleepだけ抑制する。
 [実装・固定仕様・検査・監視手順](../experiments/2026-10-04_tf2-unattended/README.md)。
+
+
+## 2026-10-04 06:19 JST — TF2の最初の診断を開始、無人監視を継続
+
+実装・軽量8群を2a6a4b9へ保存、Git/SHA guard成功後06:17 JSTに監視器PID33502を起動。caffeinate -i -w33502のPID33503で監視中だけidle sleepを抑制。最初のTF1/TF1+共有側録の2試合（seed26100213/Blue/BenchMark）を新規defence-ai38版1/kernel136953050へPOST一度開始。06:19:31 JSTのGETでrunning、実保存4セルSHA/旧image/CPU/Private/Internet Off/TPU Off/Input defence-ai4版2とdefence-ai11版1を照合。監視器とcaffeinateの稼働確認。実環境復元/対戦完走は未回収、検証0/184・性能0/160/not_evaluable。
+
+最初1対の回収・原票検査後に残り10受信診断を2系統で進め、全12成功後に最初のA/TF2診断→残り10動作診断、全24成功後だけ新160比較を2系統で実行する。新規開始/回収/同系統既往原票再検査/途中・最終集計を監視器が行い、どの失敗でも全新規開始停止・既存別系統は保持して回収。POST応答不明は再送せず停止。候補自動採用/Git自動操作/提出物変更なし、固定L50/ZIP/正式no_candidate_selected維持。最終提出条件・GPU NaNの残作業も保持。手動sleep・蓋閉じ・Mac/ネット停止では未開始jobの自動開始/回収が停止、開始済みKaggleのみ継続。
+[開始の固定検査記録・手順](../experiments/2026-10-04_tf2-unattended/launch_result.md)。
