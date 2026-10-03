@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "status": "designed_not_implemented",
+  "experiment": "TF2 shared team missile target coverage",
+  "source_analysis_sha256": "b61da36dcfe08b1087474d57e02984a623290b7fd57db9fd1d32e90ee48a0b9a",
+  "source_code_commit": "f400905",
+  "candidate_definition": {
+    "base": "frozen TF1: same trigger/all shot gates/r_norm tie rule/own missile exclusion",
+    "only_new_condition": "eligible target UUID absent from all live launched missiles in existing agent.msls shared observable cache",
+    "inputs": "existing ourObservables/msls + lastTrackInfo, alive/hasLaunched/target UUID",
+    "unverified": "receiver actor shared live target UUID completeness; dead-shooter missile coverage",
+    "unchanged": [
+      "fixed L50",
+      "NN/LSTM/observation dimensions",
+      "target=0",
+      "shotThreshold/shotInterval",
+      "turn/pitch/MWS handling",
+      "HumanIntervention delay/capacity",
+      "lastShotTimes command-time semantics",
+      "timeout 3.0",
+      "RSS 7.5GiB"
+    ],
+    "missing_or_invalid_data": "explicit diagnostic failure, never assume zero",
+    "adoption": false
+  },
+  "phase1": {
+    "status": "not_implemented_not_run",
+    "kind": "read-only shared observable visibility and exact replay",
+    "cases": [
+      {
+        "seed": 26100213,
+        "color": "Blue",
+        "opponent": "BenchMark",
+        "a_original_index": 31,
+        "tf1_original_index": 30,
+        "reason": "初変更時の味方弾あり・スコア低下"
+      },
+      {
+        "seed": 26100227,
+        "color": "Red",
+        "opponent": "BenchMark",
+        "a_original_index": 140,
+        "tf1_original_index": 141,
+        "reason": "初変更時の味方弾あり・スコア上昇"
+      },
+      {
+        "seed": 26100211,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 10,
+        "tf1_original_index": 11,
+        "reason": "真値と他Actor観測合算が不一致"
+      },
+      {
+        "seed": 26100214,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 35,
+        "tf1_original_index": 34,
+        "reason": "勝ち→負け、敵護衛向け実発射3→0"
+      },
+      {
+        "seed": 26100221,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 90,
+        "tf1_original_index": 91,
+        "reason": "負け→勝ち、敵護衛向け実発射0→1"
+      },
+      {
+        "seed": 26100212,
+        "color": "Red",
+        "opponent": "H4",
+        "a_original_index": 16,
+        "tf1_original_index": 17,
+        "reason": "TF1変更0・全試合一致"
+      }
+    ],
+    "variants": [
+      "TF1 same frozen diagnostics",
+      "TF1 same actions plus separate shared_missile sidecar"
+    ],
+    "matches": 12,
+    "performance_samples_added": 0,
+    "first_step": "one baseline/shadow pair completes and full trace/NN/RNG/result replay passes before other pairs",
+    "success": "all actor input UUID sets captured; physical truth comparison annotated rather than supplied to actor; all original physical/NN/RNG/result streams equal apart from predeclared timing fields",
+    "stop": [
+      "missing live target UUID",
+      "base stream or NN/RNG change",
+      "3 seconds or 7.5GiB breach",
+      "recording/helper/weight/SHA mismatch"
+    ],
+    "normalizer": "separate sidecar normalizer; never mutate original reference-ID tables",
+    "new_cpu_notebook": true
+  },
+  "phase2": {
+    "status": "conditional_design_only",
+    "entry": "phase1 verified + commit pre-change state + pure selection tests",
+    "cases": [
+      {
+        "seed": 26100213,
+        "color": "Blue",
+        "opponent": "BenchMark",
+        "a_original_index": 31,
+        "tf1_original_index": 30,
+        "reason": "初変更時の味方弾あり・スコア低下"
+      },
+      {
+        "seed": 26100227,
+        "color": "Red",
+        "opponent": "BenchMark",
+        "a_original_index": 140,
+        "tf1_original_index": 141,
+        "reason": "初変更時の味方弾あり・スコア上昇"
+      },
+      {
+        "seed": 26100211,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 10,
+        "tf1_original_index": 11,
+        "reason": "真値と他Actor観測合算が不一致"
+      },
+      {
+        "seed": 26100214,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 35,
+        "tf1_original_index": 34,
+        "reason": "勝ち→負け、敵護衛向け実発射3→0"
+      },
+      {
+        "seed": 26100221,
+        "color": "Blue",
+        "opponent": "H4",
+        "a_original_index": 90,
+        "tf1_original_index": 91,
+        "reason": "負け→勝ち、敵護衛向け実発射0→1"
+      },
+      {
+        "seed": 26100212,
+        "color": "Red",
+        "opponent": "H4",
+        "a_original_index": 16,
+        "tf1_original_index": 17,
+        "reason": "TF1変更0・全試合一致"
+      }
+    ],
+    "variants": [
+      "A",
+      "TF2"
+    ],
+    "matches": 12,
+    "performance_samples_added": 0,
+    "first_step": "one Kaggle A/TF2 pair completes; target-only/gates/actor-visible coverage/first change before divergence checks pass",
+    "zero_change": "full match equality with A",
+    "normal_A_replay": "same physical/NN/RNG/result as saved A case",
+    "no_counterfactual_scores_from_saved_TF1": true
+  },
+  "phase3": {
+    "status": "conditional_design_only",
+    "entry": "phase2 implementation diagnostics passed; fixed code/spec/checker hashes saved before launch",
+    "seeds": [
+      26100410,
+      26100411,
+      26100412,
+      26100413,
+      26100414,
+      26100415,
+      26100416,
+      26100417,
+      26100418,
+      26100419,
+      26100420,
+      26100421,
+      26100422,
+      26100423,
+      26100424,
+      26100425,
+      26100426,
+      26100427,
+      26100428,
+      26100429
+    ],
+    "colors": [
+      "Red",
+      "Blue"
+    ],
+    "opponents": [
+      "H4",
+      "BenchMark"
+    ],
+    "variants": [
+      "A",
+      "TF2"
+    ],
+    "matches": 160,
+    "planned_batches": 20,
+    "batch_sizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "note": "batch decomposition is not yet executable; final exact schedule/runtime plan must be fixed after diagnostic pass",
+    "primary": "H4 TF2-A score difference, colors averaged per seed, n=20",
+    "selection": "positive >=2SE and SE>0, no opponent/color adverse >=2SE, 160 unique verified matches and zero errors; only independent retest candidate",
+    "independent_confirmation_required": true,
+    "previous_performance_matches_included": 0,
+    "auto_adopt": false
+  },
+  "execution_constraints": {
+    "cpu": true,
+    "private": true,
+    "internet": false,
+    "maximum_parallel_jobs": 2,
+    "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+    "inputs": [
+      "masahirotatsuta/defence-ai4 version2",
+      "masahirotatsuta/defence-ai11 version1"
+    ],
+    "match_outer_seconds": 1800,
+    "notebook_seconds": 21600,
+    "action_seconds": 3.0,
+    "rss_gib": 7.5,
+    "transport": "fresh target/preflight/input and image verification; POST-once lock; full raw verification per lane; all new starts stop on failure"
+  },
+  "current_status": {
+    "candidate_agent_implemented": false,
+    "notebook_implemented": false,
+    "new_matches_started": 0,
+    "new_gpu_training_started": false,
+    "formal_selection": "no_candidate_selected"
+  },
+  "plan_id": "b95a5dd57c88f61b77f4e22bf25265fff72f2fdf253ff5eb971391a243588c23"
+}
