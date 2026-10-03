@@ -3306,3 +3306,12 @@ seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5�
 
 新規defence-ai18へ第1回8件を一度だけ開始する実装。以降は同kernel保存版を更新するが、前回までの成功報告だけでなく原票も再検査する。POST lockは送信前保存し、応答不明ならGET調査のみ。全160件回収前not_evaluable、探索候補に独立追試が必要。正式no_candidate_selected/固定L50/ZIP維持。実装保存/API照合前の新規POST0・実完走追加0。
 [実装・検査・手順](../experiments/2026-10-03_tf1-resumption/README.md)。
+
+## 2026-10-03 11:15 JST — TF1再開第1回8件をAPIで一度だけ開始
+
+実装・検証を9fd52c4へ保存し、339原本/旧12件を再検査した上で、Input defence-ai4版2/defence-ai11版1のcompleteと認証済み自分の全一覧からdefence-ai18未存在をGETで確認。11:15:22 JST、POST前lockを保存して1回だけ送信、新規kernel136850673/保存版1を開始した。11:16:22 JST時点running、起動出力0/ログ0。要求SHA/Git保存/実4セルSHA/CPU/Private/Internet Off/Input2点を読戻し検査成功。
+
+元index12〜19、seed26100211赤青BenchMarkと26100212赤青H4、各A/TF1の8件。元160カード/20 seed/対/交互順/統計を維持。外側1800秒、Notebook6h、行動3秒/RSS7.5GiB/元30 helper/Agent/固定L50/全原票維持。目安1〜2hは未実測。追加実完走・性能は未回収、本評価12件/not_evaluable、8実行中/140未開始。正式no_candidate_selected/固定L50/ZIP維持。
+
+次は同保存版1の原票を回収し、実版/全SHA/8試合・4対/旧12件を検査。成功なら累計20/160を記録して保存版2へ進む。前回までの原票再検査合格を次回開始条件とし、未回収・不完了・エラーは成功にしない。追加POST/手動再保存は不要。旧15/16/17のfailed/原票/lockは保持。
+[開始記録・検査・次の回収](../experiments/2026-10-03_tf1-resumption/launch_result.md)。

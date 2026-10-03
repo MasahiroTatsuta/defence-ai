@@ -1,5 +1,7 @@
 # TF1比較：旧12完走を保持して残り148件を再開
 
+**2026-10-03 11:15 JST、第1回8試合を開始済み**。defence-ai18保存版1/kernel136850673、11:16:22 JST時点running。実保存セル/設定/Input2点を照合済み。追加完走未回収、本評価12件・not_evaluable。[開始記録・次の回収](launch_result.md)。
+
 変更前 `d0c945b`。[固定実行計画](../2026-10-03_tf1-resumption-plan/README.md)を変更せず実装した。
 実行plan `01e2219266eb57fa22c5e73855c17e840025161451a99114147b4ea21293ed76`。
 [実行仕様](manifest.json)、[軽量検査](verification.json)、[旧12件の再検査・出所](legacy_import.json)、

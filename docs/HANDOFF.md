@@ -1,5 +1,10 @@
 # 引き継ぎ資料（最新更新: 2026-10-03）
 
+**TF1再開の第1回8試合を開始（2026-10-03 11:15 JST）**: 実装・軽量検査保存9fd52c4。新規defence-ai18保存版1/kernel136850673をPOST1回で開始し、11:16:22 JST時点running。実保存4セルSHA/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。起動Output0/ログ0、追加完走・性能は未回収。
+元index12〜19、seed26100211赤青BenchMark＋26100212赤青H4、各A/TF1、元順序の8件。目安1〜2h（未実測）/全体6h、外側1800秒、行動3秒/RSS7.5GiB維持。本評価の検証済みは旧12件・not_evaluable、残り148のうち8実行中/140未開始。固定L50/ZIP/正式no_candidate_selected維持。
+次は同保存版1の成功/失敗原票をfetch_kernel経由で回収し、実版/全SHA/8試合・4対と旧12件を再検査する。成功なら累計20/160を記録して第2回を開始。前回までの未回収/失敗で次回を許可しない。追加Import/Save & Run All/POST再送は不要、旧failed/原票/lock保持。
+[実行先](https://www.kaggle.com/code/masahirotatsuta/defence-ai18) / [開始記録・次の回収](../experiments/2026-10-03_tf1-resumption/launch_result.md)。以下は開始前を含む履歴。
+
 **TF1比較の再開実装・軽量検査完了（2026-10-03）**: 変更前保存d0c945b。固定実行計画b184a65f…を維持し、旧12完走/6対を元339原本・match/pair検査器で再検査して一度だけ取り込む検査器を実装。残り148件の自己完結Notebook19回（18×8＋最後4）と出所付き回収/集計器を用意した。実行plan 01e2219266eb57fa22c5e73855c17e840025161451a99114147b4ea21293ed76。
 元30 helper/Agent/固定L50/全記録/160カード/20 seed/順序/統計を維持。代用148プロセス・最後4件・異常停止/改ざん/二重取り込み/20 seed SE/元集計との完全一致/前回未回収拒否/POST応答不明後の再送拒否に合格。ローカルASRC/Ray/torchなし。実対戦の追加完走は未確認で本評価12件・not_evaluable、固定L50/ZIP/正式no_candidate_selected維持。
 次は実装を保存し、Input版/CPU/Private/Internet Off・新規defence-ai18の空きをAPI照合して第1回8件を開始する。外側1800秒/全体6h、行動3秒/RSS7.5GiB維持。旧15/16/17のfailed/原票/lockを保持し、診断18件・旧未完走1試行を合算しない。
