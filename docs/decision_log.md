@@ -3393,3 +3393,15 @@ API照会時点は9回defence-ai27版1/kernel136912920と10回defence-ai28版1/k
 
 全80組と210判断のローカル対話HTML/CSVを生成、JSON埋込一致とJavaScript構文成功。headless Chromeの実操作検査は40秒でタイムアウト、実描画/操作未確認をbrowser_verification.jsonへ保存。元原票を書き換えず、正式no_candidate_selected/固定L50/ZIPを維持。最終提出条件とGPU NaNの残作業も維持。
 [結果・全80組・原票SHA](../experiments/2026-10-04_tf1-postmortem/result.md) / [次の診断仕様](../experiments/2026-10-04_tf1-postmortem/next_plan.md)。
+
+
+## 2026-10-04 — TF2を診断から160比較まで無人監視で準備
+
+ユーザーが長時間PCを触れないため、前回同様に全試合を並行監視で一貫実行するよう明示依頼。変更前830bc74を確認し、元30helper/実Agent/固定L50/ZIP/旧image/Input/3秒/7.5GiBを維持する別計測・候補選択・検査helperと26 Notebookを作成。元計画は診断後実装だったが、無人で進むためTF2を事前に待機実装して検査・保存、実有効化は全12受信診断の回収・再現検査成功後のみ。監視中のソース変更/Git自動操作/候補自動採用は行わない。
+
+共有受信キャッシュourObservables/mslsから生存・発射済み弾と実target UUIDを採取、独立正規化器が元ID表のcopyだけを読む。公開JSONに送信時刻は残らないため、データリンク送信時刻を計測したとはしない。キャッシュのミサイルmotion.time(TT)を実測し現在との差0〜1秒、無効/0 UUID・欠損・msls集合不一致を停止条件へ固定。死んだ射手の生存弾も読取り診断の通過条件。物理真値は回収後の照合にだけ使用。TF2は元TF1選択へ共有同標的弾除外を追加する単一変更、他のゲート/NN/制御/履歴/承認待ちを保持。TF1内部ログschemaを保持し、実variantはカード/shared_manifest.modeに区別する。
+
+job1〜3でTF1/同じTF1+側録の12診断、job4〜6でA/TF2の12診断。各最初1対が完走・原票検査後に残り2本をCPU2系統で開始。全24診断後のみjob7〜26で新seed26100410〜29×赤青×H4/BenchMark×A/TF2の160件、20回×8件を2系統で並行。各系統の原票再検査、段階/初1対の通過、全失敗で新規開始停止・既存別系統保持、POST一度lock・応答不明再送禁止を実装。全26/184カード、UUID・鮮度・死射手/非変更、実ASTアダプタtargetだけ変更、単送信/応答不明lock、全原票fixture再現、全160/24診断必須・SE/悪化/自動採用なしの軽量8群に合格。ローカルASRC/Ray/torch起動なし。
+
+Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存在を認証GETで照合、開始前POST0。実Kaggle完走は未確認、性能not_evaluable・固定L50/ZIP/正式no_candidate_selected維持。原票/進捗は実験ディレクトリへ保存しGitに自動追加しない。前回8時間33分＋24診断から全体10〜14時間程度は未実測予測で、完了時刻を保証しない。Mac/通信の継続が必要、監視中idle sleepだけ抑制する。
+[実装・固定仕様・検査・監視手順](../experiments/2026-10-04_tf2-unattended/README.md)。
