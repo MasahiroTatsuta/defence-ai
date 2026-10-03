@@ -3315,3 +3315,16 @@ seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5�
 
 次は同保存版1の原票を回収し、実版/全SHA/8試合・4対/旧12件を検査。成功なら累計20/160を記録して保存版2へ進む。前回までの原票再検査合格を次回開始条件とし、未回収・不完了・エラーは成功にしない。追加POST/手動再保存は不要。旧15/16/17のfailed/原票/lockは保持。
 [開始記録・検査・次の回収](../experiments/2026-10-03_tf1-resumption/launch_result.md)。
+
+## 2026-10-03 — defence-ai18の構築失敗を回収、旧イメージ固定と2系統計画へ改訂
+
+ユーザーがエラー回収・修正再実行と並行評価を依頼。69出力＋API4原本/22,981,071 bytesを回収して全SHA/実版/セル/CPU/Private/Internet Off/Input2点/元helper30/base/Agent/全3重み/ZIPを再検査。新規18版1は環境復元段階で/usr/bin/python3.10不在、対戦開始0・対戦エラー0・構築エラー1。元17の成功イメージdafd4ce…と新18の81b1e7…が異なる。failed/原票/lockを保持して840f810へ変更前保存。
+
+公式APIのdocker_image/docker_image_pinning_typeを確認し、要求へ旧dockerImageとoriginal指定を追加。system_fingerprintや指定バージョン検査を緩めず旧環境へ固定する。af255a2で0対戦復元確認のコード/fixtureを保存。最初の事前照会403処理でローカルurllib importのUnboundLocalErrorを検出し、POST前に停止（送信0）。importをモジュールへ移動し、403不存在証明/ページングの実分岐fixtureを追加して合格、e87f992へ保存した。
+
+18:33:56 JST、defence-ai19版1/kernel136890775をPOST1回開始し、実旧image/4セル/CPU/Private/Internet Off/Input2点を照合。環境復元/指定ライブラリ/固定L50の回収成功を本評価開始条件とする。診断対戦0・性能加算0。
+
+ユーザー指示で従来の全過去回収待ちを改訂、19回の独立8件（最後4）を奇数76件/偶数72件の2系統へ分ける。148には今回8の再試行を含み、その先は140。元160カード/20 seed/対内順序/元30 helper/Agent/重み/統計を維持し、独立対の壁時計順だけを並行化する。各系統の過去原票再検査後に次を開始、片系統失敗でも全新規開始停止、実行中の別系統は保持・回収。19回/148カード一度ずつ・同時2件・不明POST再送禁止・実行中再送なし・停止/失敗ガードのfixture合格。ローカルASRC/Ray/torchなし。計画1c29ee2d6aa3617e48444a82087186f981bb31cb597efd915a9fc432a6773c5a。
+
+監視器はローカル標準ライブラリで実状態/原票検査と順次起動を行い、Gitは変更しない。監視のMac/ネットワーク停止時は開始済みKaggleのみ継続、次回起動・回収は監視再開待ち。全160原票回収前は性能not_evaluable、正式no_candidate_selected/固定L50/ZIP維持。
+[修正・並行計画・検査・運用](../experiments/2026-10-03_tf1-image-pinned-parallel/README.md)。

@@ -1,5 +1,10 @@
 # 引き継ぎ資料（最新更新: 2026-10-03）
 
+**defence-ai18版1をエラー回収・イメージ修正中（2026-10-03）**: 69出力＋API4原本/22,981,071 bytesを回収検査成功。新規Kaggleイメージに/usr/bin/python3.10がなく、環境復元で停止。追加対戦0・対戦エラー0・構築エラー1、本評価12完走/残り148・not_evaluable。
+元failed/原票/lockを840f810へ保存。環境一致検査を緩めず、APIで完走済み旧dockerImageへ固定。defence-ai19版1/kernel136890775に0対戦の環境復元確認を18:33:56 JST開始し、実image/CPU/Private/Internet Off/Input2点を照合済み。実復元の回収確認後に本評価を再試行する。
+ユーザーの並行指示で、同時2件の独立CPU系統へ計画改訂。元19回のコード/148カード/重み/対/統計を維持し、系統内の原票再検査を次回条件にする。148には第1回8件の再試行を含み、その先は140件。並行本評価はまだ未開始。固定L50/ZIP/正式no_candidate_selected維持。
+[原因・修正・並行計画・監視手順](../experiments/2026-10-03_tf1-image-pinned-parallel/README.md)。以下は回収前を含む履歴。
+
 **TF1再開の第1回8試合を開始（2026-10-03 11:15 JST）**: 実装・軽量検査保存9fd52c4。新規defence-ai18保存版1/kernel136850673をPOST1回で開始し、11:16:22 JST時点running。実保存4セルSHA/CPU/Private/Internet Off/Input defence-ai4保存版2＋defence-ai11保存版1を照合済み。起動Output0/ログ0、追加完走・性能は未回収。
 元index12〜19、seed26100211赤青BenchMark＋26100212赤青H4、各A/TF1、元順序の8件。目安1〜2h（未実測）/全体6h、外側1800秒、行動3秒/RSS7.5GiB維持。本評価の検証済みは旧12件・not_evaluable、残り148のうち8実行中/140未開始。固定L50/ZIP/正式no_candidate_selected維持。
 次は同保存版1の成功/失敗原票をfetch_kernel経由で回収し、実版/全SHA/8試合・4対と旧12件を再検査する。成功なら累計20/160を記録して第2回を開始。前回までの未回収/失敗で次回を許可しない。追加Import/Save & Run All/POST再送は不要、旧failed/原票/lock保持。
