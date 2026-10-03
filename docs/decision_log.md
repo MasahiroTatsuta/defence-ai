@@ -3295,3 +3295,14 @@ seed26100211/Red/BenchMark/通常Aがsimulation1800秒/1800stepでDraw/score0.5�
 旧外側600秒の小さい余裕と診断済み1800秒を踏まえ、148件に外側1800秒を一律適用。1回8カード/Notebook21600秒（6h）、18回×8＋最後4＝19回、対の途中で切らない。最大対戦枠4hに復元/照合/出力用約2hを確保。行動3秒/RSS7.5GiB/adapter0.25秒・元30 helper/Agent/NN/固定L50/ミッション/全記録を維持。主H4対応差を20 seed単位で平均/SE、正の2SE以上/SE>0/相手陣営の負の2SE悪化なしから独立追試候補とする条件も元のまま。全160件未完はnot_evaluable。
 新plan b184a65f14c1549b62cce6196fd979942a100fc14d1792114036c9544a5e0b6a。データSHA/カードの完全一致・20seed/順序・残り148の唯一性・対を切らない19分割・診断標本0・元失敗カードからの再試行を検査成功。旧失敗試行1件は履歴として保持し、診断2件とともに性能標本へは入れない。旧15/16/17の版/原票/lock保持。
 固定したのは計画のみ。自己完結Notebook/12取り込み検査器/19回の回収・統計器/前回回収APIガードは未実装、追加対戦/POST0。次はこれらの実装と軽量異常検査→保存→API入力/設定照合→最初の8試合開始。本評価12完走/残り148・not_evaluable/固定L50/ZIP/正式no_candidate_selected維持。詳細experiments/2026-10-03_tf1-resumption-plan/README.md、manifest.json、verification.json、freeze_plan.py。
+
+## 2026-10-03 — TF1の12完走を再検査して保持、残り148件の再開実装
+
+変更前d0c945b、固定実行計画b184a65f…を変更せず実行plan 01e2219266eb57fa22c5e73855c17e840025161451a99114147b4ea21293ed76を実装。元339原本/旧版・実セル/設定/環境/Agent/重み/各12試合・6対を元検査器で再検査。旧runのfailed/エラー1を保持し、先頭完走12件だけを元index0〜11として取り込む。診断16＋2件・旧未完走1試行は性能に追加しない。
+
+元index12〜159を19回（18×8＋最後4）の自己完結Notebookに固定。元30 helper/Agent/NN/LSTM/重み/射撃ゲート/ミッション/ログ/160カード/20 seed/対/順序/統計は変更なし。外側1800秒、Notebook21600秒、復元2700秒。行動3秒/RSS7.5GiB/adapter0.25秒維持。Kaggle Inputは元2点、旧12件の結合はローカルのみ。
+
+19回全4セル・代用148プロセス、最後4件、process/gate/pair/budget/helper/time異常、原票/重み/helper改ざん、回収実版/全inventoryの出所、旧12件の二重加算/カード/回/run重複・欠損/NaN/旧plan拒否を検査成功。20 seed SEは独立値と一致し、元40×4形式に別に組み立てた160件fixtureの集計と完全一致。相手/陣営別悪化・SE=0・2SE境界、前回未回収での次回開始、古い事前照会/ソース差替え、POST二重送信/応答不明後再送を拒否。ASRC/Ray/torch起動なしで提出互換性の保証ではない。
+
+新規defence-ai18へ第1回8件を一度だけ開始する実装。以降は同kernel保存版を更新するが、前回までの成功報告だけでなく原票も再検査する。POST lockは送信前保存し、応答不明ならGET調査のみ。全160件回収前not_evaluable、探索候補に独立追試が必要。正式no_candidate_selected/固定L50/ZIP維持。実装保存/API照合前の新規POST0・実完走追加0。
+[実装・検査・手順](../experiments/2026-10-03_tf1-resumption/README.md)。

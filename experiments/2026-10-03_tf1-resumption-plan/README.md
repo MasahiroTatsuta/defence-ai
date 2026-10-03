@@ -1,5 +1,7 @@
 # TF1比較の残り148試合を再開する固定計画
 
+**2026-10-03実装済み**: 固定manifestは変更せず、[再開実装・旧12件の再検査・19回Notebook](../2026-10-03_tf1-resumption/README.md)を別ディレクトリに保存した。以下の未実装記述は計画固定時の履歴。
+
 診断2試合の全再現・資源制限の検査完了後、回収状態をa6dbe83へ保存して実行計画を固定した。[manifest.json](manifest.json)、[計画の検査](verification.json)、[生成・照合コード](freeze_plan.py)、[診断の回収結果](../2026-10-03_tf1-baseline-diagnostic/recovery_result.md)。
 
 計画ID `b184a65f14c1549b62cce6196fd979942a100fc14d1792114036c9544a5e0b6a`。**計画のみ固定済み。再開Notebook・取り込み検査器は未実装、追加実対戦0。**
