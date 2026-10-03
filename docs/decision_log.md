@@ -3353,3 +3353,15 @@ defence-ai19版1/kernel136890775はAPI complete。73出力＋API原本6件の版
 
 監視器は系統内の原票検査後に、第3回defence-ai21版1/kernel136897145を19:39:05 JST、第4回defence-ai22版1/kernel136897246を19:40:07 JSTに各POST1回開始。20:11:24 JSTのGETで両方running・実版/旧image/4セル/設定/Inputを再確認、PID24467とcaffeinate PID24535も稼働。残り132件＝16実行中＋116未開始。今回の手動POST0、既存監視を継続。生のcontroller状態/log/aggregate/最新statusをGitへ追加せず固定snapshotを保存。gzip/重み/ZIPと重複helper/payloadは元byteをローカルに保持。
 [回収結果・検査・API実状態](../experiments/2026-10-03_tf1-image-pinned-parallel/recovery_through_02.md)。
+
+
+## 2026-10-03 22:59:44 JST — 依頼時点の完了分だけ回収・再検査、TF1累計76/160
+
+「現段階で完了しているのだけ回収して」の依頼を受け、2026-10-03 22:55:48 JSTのcontroller確認で完了1〜8回を固定。監視器がfetch_kernel.py経由で回収済みの原票を再検査し、前回の1〜2回に加え3〜8回の48試合/24対を記録。第9・10回は実行中のため今回対象外、終了待ち/手動POST/再実行0。既存監視PID24467とcaffeinate PID24535を保持。
+
+API照会2026-10-03 22:56:04 JSTで1〜8回completeと実版/旧image/4セル/CPU/Private/Internet Off/Input2点を確認。3〜8回は各240出力＋API6原本、1476成果物/313,548,440 bytes。1〜8回全体1968成果物/426,791,665 bytesの全SHA/サイズ、指定環境/元helper30/Agent/固定L50/ZIP/全入力重みを元検査器で照合。64試合/32対の全原票・結果/初変更前の物理/観測/NN/RNG一致を独立に再検査成功。観測弾target照合成功/キュー欠損0、検査ソースの保存状態/SHA合格、ローカルASRC/Ray/torchなし。
+
+追加48試合は対戦エラー0、行動Policy＋adapter保守的合計最大0.742905389秒/RSS最大0.901958466 GiB、外側試合最大554.451077秒。行動3秒/RSS7.5GiB/外側1800秒を維持。旧339原本・12完走/6対も再検査して一度だけ結合、累計76試合/38対。全160原票までnot_evaluable、診断18件/旧未完走1試行/旧構築失敗1/環境0試合は加算しない。固定L50/ZIP/正式no_candidate_selected維持、途中結果で順序/seed/候補/終了条件を変えず、採用には独立追試が必要。
+
+API照会時点は9回defence-ai27版1/kernel136912920と10回defence-ai28版1/kernel136910491がrunning、残り84＝16実行中＋68未開始。今回は完了分だけで終了し、既存監視の自動回収/検査後の次回開始は継続。元gzip/重み/ZIP/重複helper/payloadはbyteを変更せずローカルに保持。生controller状態/log/aggregate/latest-statusをGitへ追加せず固定snapshotを保存。
+[今回の回収結果・対象固定・検査・API](../experiments/2026-10-03_tf1-image-pinned-parallel/recovery_through_08.md)。
