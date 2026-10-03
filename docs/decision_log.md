@@ -3341,3 +3341,15 @@ defence-ai19版1/kernel136890775はAPI complete。73出力＋API原本6件の版
 
 全体目安7〜10hは旧12完走平均H4約224秒/8件、BenchMark約349秒/4件と復元270秒/回から、奇数76件約6.9h・偶数72件約6.4hの単純予測に余裕を加えた未実測値。実完走・性能改善は未確認で、全160原票の再検査まで判定しない。正式no_candidate_selected/固定L50/ZIP維持、採用には独立追試が必要。
 [開始・実検査・監視・見積もり](../experiments/2026-10-03_tf1-image-pinned-parallel/launch_result.md)。
+
+
+## 2026-10-03 20:12 JST — TF1の並行第1・2回を回収・再検査、累計28/160
+
+回収依頼で監視器PID24467の保存済み第1・2回原票を元verify.aggregate()で独立に再検査。defence-ai18版2/kernel136850673とdefence-ai20版1/kernel136892103はAPI complete。各240出力＋API6原本、計492成果物/113,243,225 bytesの全SHA/サイズ・実版/旧image/4セル/CPU/Private/Internet Off/Input2点・指定環境・元helper30/Agent/固定L50/全入力重み/ZIPを照合。16試合・8対の全原票/結果/初変更前物理/観測/NN/RNG一致が成功、自機観測弾target照合成功・キュー欠損0。検査ソースのGit保存状態・SHAも確認。ローカルASRC/Ray/torch起動なし。
+
+各8完走・対戦エラー0。Notebook時間2671.252809秒/2752.313106秒、行動Policy＋adapter保守的合計最大0.662051099秒/0.463303793秒、RSS最大0.888076782/0.884883881 GiB。外側試合最大556.434238秒/547.449288秒、行動3秒/RSS7.5GiB/外側1800秒を維持して完走。2回の実測で今後の時間・全提出検査完了を保証しない。
+
+旧339原本・12完走/6対も再検査して一度だけ結合。本評価28/160・14対・not_evaluable。旧未完走1試行/旧18版1構築エラー1/診断18件/環境確認0試合を加算せず、正式no_candidate_selected/固定L50/ZIP維持。全160原票を再検査して元20 seed統計へ進め、採用には独立追試が必要。途中結果で順序/seed/候補/終了条件を変えない。
+
+監視器は系統内の原票検査後に、第3回defence-ai21版1/kernel136897145を19:39:05 JST、第4回defence-ai22版1/kernel136897246を19:40:07 JSTに各POST1回開始。20:11:24 JSTのGETで両方running・実版/旧image/4セル/設定/Inputを再確認、PID24467とcaffeinate PID24535も稼働。残り132件＝16実行中＋116未開始。今回の手動POST0、既存監視を継続。生のcontroller状態/log/aggregate/最新statusをGitへ追加せず固定snapshotを保存。gzip/重み/ZIPと重複helper/payloadは元byteをローカルに保持。
+[回収結果・検査・API実状態](../experiments/2026-10-03_tf1-image-pinned-parallel/recovery_through_02.md)。
