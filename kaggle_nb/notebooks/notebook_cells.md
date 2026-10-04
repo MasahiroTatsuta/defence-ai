@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2射撃入力の12診断＋別プロセス再推論を準備（2026-10-04）**: `cpu_feedback_job01..04.ipynb`は固定L50/CPU/offline/旧image/元Input2点。最初2試合→回収原票検査後に残り10を2系統→全12の独立検査後に9スナップショットの1判断再推論。最後だけ診断64/65/66版1のOutputを追加Inputにする。元NN行動/hidden/RNG再現・同入力対照・射撃6入力以外不変を必須にし、性能標本0/自動採用なし。スタブ9群成功・実NN未確認。手動Save再実行/POST追加をせず専用監視器を使用する。
+[実装・開始/回収手順](../../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。以下は以前の履歴。
+
 **TF2全184試合を回収完了、今回は不採用（2026-10-04 18:32:20 JST再検査完了）**: 前回以降32試合を追加し、診断24＋本比較160/80対/20 seed、対戦エラー0。新規25 Notebookの6074成果物/1,153,202,601 bytesと旧126原本を全SHA/実版/4セル/旧image/CPU/offline/Input/環境/元30 helper/Agent/L50/ZIPで照合し、全184原票と各対を独立に再検査。別算術の平均/対応差/SE・勝敗数も一致。通常A→TF2の対H4平均0.609136→0.634192、差+0.025056/SE0.025700＝0.975 SE。対BenchMark差+0.009075/SE0.023479＝0.386 SE。主指標が2 SE未満なので改善未確定、独立追試候補なし/no_candidate_selected。相手/陣営の負の2 SE悪化フラグなし。固定L50/ZIP/正式no_candidate_selectedを維持。行動合計最大0.892196秒/RSS0.898060 GiB。18:15:06 JSTに全回収検査終了、再開監視11時間14分42.6秒、実行中/未開始0・監視/idle sleep抑制終了。旧38のfailed/原票/lock保持、今回手動POST0。次はTF2の事後診断と別仮説の設計。以下は以前の履歴。
 [全回収結果・最終性能・独立検算](../../experiments/2026-10-04_tf2-recovery/final_recovery_result.md).
 

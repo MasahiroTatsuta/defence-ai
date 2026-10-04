@@ -3457,3 +3457,14 @@ Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存�
 
 対話HTMLを生成し、JS構文・埋込み80組/192判断・絞り込み/リセット/例選択の検査成功。実ブラウザ描画は未確認。ローカルASRC/Ray/torchなし。監視終了済み・実行中/待機中0。
 [診断原票・全組・検算](../experiments/2026-10-04_tf2-postmortem/result.md) / [次の固定仕様](../experiments/2026-10-04_tf2-postmortem/next_plan.md)。
+
+## 2026-10-04 — TF2射撃履歴入力の診断を実装、元行動の完全再現を次段階条件にする
+
+継続依頼に基づき、変更前dbaf901へ保存し、固定6条件の元TF2/推論前側録付きTF2計12診断、全12独立回収検査後の9スナップショット1判断再推論を実装。初変更機5機と変更0対照4機、対象時刻174/228/198/207/273/300秒を固定。今回のTF2保存原票6条件を実SHAでアンカー化。元30 helper/共有TF2 4 helper/Agent/L50/ZIP/旧image/依存版/3秒/7.5GiB/1800秒を保持、追加計測・検査・監視は別ディレクトリ。
+
+全実NN観測/Agent別hidden/推論前後のPython・NumPy・torch RNG/元行動/空間・step引数をコピーし、RNG/元観測不変をその場で検査。書込みは行動時間の計測外、コピーは元Policy時間に含まれる。Kaggleの別プロセスで同一入力/hidden/RNGへ戻し、元行動・実hidden遷移・RNG advanceの完全再現と同入力再計算一致を条件に、射撃6入力のみ無射撃one-hotへ変更したlogits/行動/hiddenを記録。対照4機は同入力のみ。元原票/NN/物理/共有観測/射撃/キュー/RNG/結果の一致、保存TF2全再現を回収時再検査する。
+
+最初1対の検査成功後だけ残り10をCPU最大2系統、全12成功後だけ再推論へ進む4 Notebookと監視器を固定。POST一度・排他lock・応答不明再送禁止・異常で新規開始停止/別系統保持回収、Git/Agent/ZIP自動変更なし。スタブ9群（captureの中立性、改変/乱数消費拒否、off/他時刻、段階ゲート、全Notebook構文/SHA）合格、実NN/対戦未確認。ローカルtorch/Ray/ASRCなし、性能追加0/正式no_candidate_selected/TF2不採用/提出前残課題を維持。
+
+GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。既存venv＋certifi CAで証明書検証を維持して再照会成功。defence-ai4版2・defence-ai11版1 complete、defence-ai64不存在を完全な認証済み所有一覧で確認。実装・検査をGit保存後に無人監視を開始する。
+[実装・段階監視・限界](../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。
