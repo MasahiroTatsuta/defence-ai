@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-04）
 
+**TF2射撃入力の診断を開始、段階監視中（2026-10-04 23:16:11 JST確認）**: 実装・スタブ9群を8e07aa5へ保存後、最初2試合をdefence-ai64版1/kernel137046417へPOST一度で開始、running。保存4セルSHA/実旧image/CPU/Private/Internet Off/TPU Off/Input defence-ai4版2＋defence-ai11版1をGET照合。監視PID44485/caffeinate44486稼働。検証0/12・再推論0/9・新規性能0、実NN/完走は未回収。最初1対の原票/保存TF2再現検査後に残り10を65/66の2系統へ、全12検査後に67へ再推論を自動開始・回収する。異常で新規開始停止・別系統回収。Agent/L50/ZIP/正式no_candidate_selected/TF2不採用を維持。Mac電源/通信・蓋を開けた状態が必要。以下は開始前を含む履歴。
+[開始証拠・自動継続・回収手順](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。
+
 **TF2射撃履歴の診断を実装、開始準備完了（2026-10-04）**: 変更前dbaf901、元30 helper/共有TF2の4 helper/Agent/L50/ZIP/旧image/制限を保持。6条件×元TF2/行動を変えない推論前側録の12診断と、全12の独立回収検査後に9スナップショットをKaggle CPU別プロセスで再推論する4 Notebook/2系統監視器を実装。最初1対は単系統・原票成功後に残り10、失敗で新規停止/別系統回収。観測/hidden/RNGの保存・元行動再現・同入力対照・射撃6入力のみ差し替えを検査する。スタブ9群/Notebook構文/SHA検査合格、Kaggle実NN未確認。診断12/再推論9は未開始・新規性能標本0、正式no_candidate_selected/TF2不採用を維持。以下は以前の履歴。
 [実装・段階監視と回収手順](../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。
 

@@ -3468,3 +3468,5 @@ Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存�
 
 GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。既存venv＋certifi CAで証明書検証を維持して再照会成功。defence-ai4版2・defence-ai11版1 complete、defence-ai64不存在を完全な認証済み所有一覧で確認。実装・検査をGit保存後に無人監視を開始する。
 [実装・段階監視・限界](../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。
+
+**開始結果（2026-10-04 23:16:11 JST確認）**: 実装・9群を8e07aa5へ保存後、23:14:16 JSTに監視PID44485/caffeinate44486を起動。23:14:22 JSTに最初の元TF2/側録付きの2試合をdefence-ai64版1/kernel137046417へPOST一度開始。GETでrunning、実保存4セルSHA/旧image/CPU/Private/Internet Off/TPU Off/Input版2点を照合、両PID稼働確認。検証0/12・再推論0/9・性能0、実環境/NN/完走未回収。最初1対の原票検査後に残り10を2系統、全12検査後に9再推論を自動継続。現行Agent/L50/ZIP/no_candidate_selected維持。以後手動Save/POST追加不要。[開始証拠と回収条件](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。

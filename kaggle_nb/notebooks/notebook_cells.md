@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2射撃入力の最初2診断を開始（2026-10-04 23:16:11 JST）**: defence-ai64版1/kernel137046417 running、実保存4セル/旧image/CPU/Private/offline/Input2点を照合。監視44485/caffeinate44486が最初2→原票成功後の残り10→全12成功後の9再推論を自動進行。検証0/12・再推論0/9・性能0、手動Save/POST追加不要。
+[開始証拠・自動回収条件](../../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。以下は開始前を含む履歴。
+
 **TF2射撃入力の12診断＋別プロセス再推論を準備（2026-10-04）**: `cpu_feedback_job01..04.ipynb`は固定L50/CPU/offline/旧image/元Input2点。最初2試合→回収原票検査後に残り10を2系統→全12の独立検査後に9スナップショットの1判断再推論。最後だけ診断64/65/66版1のOutputを追加Inputにする。元NN行動/hidden/RNG再現・同入力対照・射撃6入力以外不変を必須にし、性能標本0/自動採用なし。スタブ9群成功・実NN未確認。手動Save再実行/POST追加をせず専用監視器を使用する。
 [実装・開始/回収手順](../../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。以下は以前の履歴。
 

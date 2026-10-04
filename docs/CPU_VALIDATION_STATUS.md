@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-04）
 
+**TF2射撃入力の最初2診断を開始（2026-10-04 23:16:11 JST）**: defence-ai64版1/kernel137046417 running、保存4セル/実旧image/CPU/Private/offline/Input2点のGET照合済み。監視PID44485/caffeinate44486稼働。検証0/12・再推論0/9・性能追加0、実NN/完走未回収。最初1対原票成功→残り10を2系統→全12原票成功→別Notebookで9再推論を自動継続する。正式採否/L50/ZIP/提出前残課題は維持。
+[開始と回収条件](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。以下は開始前を含む履歴。
+
 **TF2射撃入力診断の実装・軽量検査完了、実NN未確認（2026-10-04）**: 推論前の全観測/hidden/Python・NumPy・torch RNG/元行動を別側録へ保存する12診断と、全12回収検査後の9スナップショット再推論を準備。元行動・hidden遷移・RNG advanceの再現と同入力対照成功を必須にし、射撃6入力の効果だけを測る。スタブ9群/全4 Notebook/SHA/段階ゲート検査合格。Kaggle未開始・性能追加0、元Agent/重み/ZIP/依存版/3秒/7.5GiBを維持。TF2不採用/提出前残検査/GPU NaNを維持。
 [実装と監視手順](../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。以下は以前の履歴。
 
