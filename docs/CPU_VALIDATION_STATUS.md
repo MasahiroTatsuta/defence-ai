@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-04）
 
+**TF2の完了分152試合を回収・独立再検査（2026-10-04 16:12:27 JST）**: 前回から150試合を新記録し、旧完走2診断を一度だけ結合。読取り12/12・動作12/12・本比較128/160（64対/16 seed）、今回対戦エラー0。新規21 Notebookの5038成果物/965,339,362 bytesと旧126原本を全SHA/実版/保存4セル/旧image/CPU/offline/Input/環境/元30 helper/Agent/固定L50/ZIPで照合。全152原票と診断/比較対を再検査合格、行動保守的合計最大0.892196秒/RSS0.898060 GiB。残り32比較、全160原票までnot_evaluable・正式no_candidate_selected/固定L50/ZIP維持。16:12:27 JSTにdefence-ai61版1/kernel137002533がrunning（8件）、job23・25・26の24件は監視器の原票再検査後に順次開始待ち。PID34307/caffeinate34308稼働、手動POST0、旧38のfailed/原票/lock保持。以下は以前の履歴。
+[完了分の回収結果・原票検査・継続状況](../experiments/2026-10-04_tf2-recovery/recovery_20261004_1558.md)。
+
 **TF2の検査器エラーを修正して2系統で再開（2026-10-04 07:02:40 JST確認）**: 修正・軽量10群保存3566f8b。旧defence-ai38のerror/failed/error1/原票/lockは保持、完走済み2診断だけ全再現を検査して再利用。新規defence-ai39版1/kernel136955815に6診断、defence-ai40版1/kernel136955837に4診断をPOST各一度開始。両running、保存4セルSHA/実旧image/CPU/Private/Internet Off/TPU Off/Input2点をGET照合。監視PID34307/caffeinate34308稼働。検証2/184・新規10診断実行中・後続172待機・性能0/160/not_evaluable。全読取り12→全動作12→160比較を最大2系統で自動回収・原票検査、異常で新規停止。固定L50/ZIP/正式no_candidate_selected維持。Mac電源/通信・蓋を開けた状態を継続。以下は以前の履歴。
 [実行先・修正後開始証拠・自動監視](../experiments/2026-10-04_tf2-recovery/launch_result.md).
 

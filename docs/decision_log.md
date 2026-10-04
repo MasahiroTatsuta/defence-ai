@@ -3426,3 +3426,11 @@ Input defence-ai4版2とdefence-ai11版1のcomplete、defence-ai38新規不存�
 [原因・修正・監視手順](../experiments/2026-10-04_tf2-recovery/README.md)。
 
 **再開結果（07:02:40 JST）**: 修正3566f8b保存後に監視PID34307/caffeinate34308起動。defence-ai39/40各版1へPOST一度、kernel136955815/136955837、両runningを保存実4セル/旧image/CPU/Private/offline/Input2点でGET照合。旧2診断を一度だけ取り込み、次10診断を並行開始。後続172は検査条件付き待機、性能0/not_evaluable・自動採用なし。[開始証拠と無人継続](../experiments/2026-10-04_tf2-recovery/launch_result.md)。
+
+
+## 2026-10-04 16:12 JST — TF2完了分152件を回収・独立再検査、性能判定は全160比較後
+
+ユーザーの回収依頼に対応し、監視器が取得済みの完了job1〜20・22を固定して全原票を再検査。確認中に完了したjob21の8件も追加検査。新規150試合＋再利用2診断＝152件、診断24/24・本比較128/160（64対/16 seed）・今回エラー0。新規21 Notebookの5038成果物/965,339,362 bytesと旧126原本の全SHA/版/4セル/旧image/CPU/Private/offline/Input/環境/元helper30/追加helper/Agent/L50/ZIPを照合。全物理/NN/RNG/共有UUID/targetだけ変更/初変更前一致/元診断再現を再検査合格。最大行動保守的合計0.892195954秒/RSS0.898059845 GiB、記録された外側時間最大684.594813秒。制限3秒/7.5GiB/1800秒を維持、ローカルASRC/Ray/torchなし。
+
+全160原票までnot_evaluable、途中得点で計画/seed/順序/採否を変えない。固定L50/ZIP/正式no_candidate_selected、旧38のerror/failed/error1/原票/lockを維持。16:12:27 JSTにdefence-ai61版1/kernel137002533がrunning、残り32のうち8実行中/24開始待ち。既存監視PID34307/caffeinate34308を継続、手動POST・再実行0。次は完了分回収、全160後に固定20 seedの対応差/SE。
+[回収と検査・次の状態](../experiments/2026-10-04_tf2-recovery/recovery_20261004_1558.md)。
