@@ -3470,3 +3470,12 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 [実装・段階監視・限界](../experiments/2026-10-04_tf2-feedback-diagnostic/README.md)。
 
 **開始結果（2026-10-04 23:16:11 JST確認）**: 実装・9群を8e07aa5へ保存後、23:14:16 JSTに監視PID44485/caffeinate44486を起動。23:14:22 JSTに最初の元TF2/側録付きの2試合をdefence-ai64版1/kernel137046417へPOST一度開始。GETでrunning、実保存4セルSHA/旧image/CPU/Private/Internet Off/TPU Off/Input版2点を照合、両PID稼働確認。検証0/12・再推論0/9・性能0、実環境/NN/完走未回収。最初1対の原票検査後に残り10を2系統、全12検査後に9再推論を自動継続。現行Agent/L50/ZIP/no_candidate_selected維持。以後手動Save/POST追加不要。[開始証拠と回収条件](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。
+
+## 2026-10-05 — TF2射撃入力12診断を回収・再検査、再推論のマスク-inf検査不備を記録
+
+回収依頼に対応し、64/65/66 v1のcompleteと67 v1のerrorを最新GETで実版/4セル/実旧image/CPU/Private/offline/Input照合。監視器が回収済みの全676成果物/135494053 bytesをinventory全SHA・コード/環境/Agent/固定L50/ZIPで再検査。12試合/6対・対戦エラー0、側録なし/ありの元行動/NN/物理/射撃/キュー/RNG/共有観測/結果の一致と保存TF2全再現に合格。9状態447610 bytesをSHA照合し、失敗再推論へコピーした最初の状態も元とbyte一致。最大行動の保守的合計0.740549732秒、最大RSS0.891716003 GiB、最大試合外側612.484891123秒。制限3秒/7.5GiB/1800秒を維持、ローカルpickleロード/torch/Ray/ASRCなし。
+
+67のcase00_00元入力の再推論で`finite(logits) and finite(hidden)`が失敗、成功0/9。凍結モデルはtarget apply_mask=trueで禁止標的のlogitsを-infにする。最初の174秒BlueF3はenemy5枠がすべて無効・target mask[1,0,0,0,0,0]のため正規の-infが5個生成される。追加検査器が全logitsへisfiniteを要求する不備を確認した。logits/hiddenのNaN/+infは別計測がなく未判定で、学習モデルのNaN発生とも全値健全とも判断しない。元行動/hidden遷移/RNG advanceの再現検査も後段なので未完了。入力差し替え/陰性対照/因果診断の結果は得られていない。
+
+00:20:20 JSTに監視はfailed_stopped_new_startsで終了、1時間6分3.9秒、PID44485/caffeinate44486終了・実行中/待機0。旧error/failure/failed summary/原票/lockを保持し、今回POST・再実行0。次は12診断を繰返さず9状態を再利用し、hidden/NaN/+inf/合法logitsの厳密検査と禁止スロット限定-inf許容、元bytesを保つlogits保存形式、失敗時の成分別記録を修正して再推論のみやり直す（未着手）。性能追加0/TF2不採用/no_candidate_selected/Agent/L50/ZIP・提出前残課題を維持。
+[回収・全検査・原票](../experiments/2026-10-05_tf2-feedback-recovery/result.md) / [次の修正手順](../experiments/2026-10-05_tf2-feedback-recovery/next_steps.md)。

@@ -1,4 +1,7 @@
-# 引き継ぎ資料（最新更新: 2026-10-04）
+# 引き継ぎ資料（最新更新: 2026-10-05）
+
+**TF2射撃入力診断12件を回収・独立再検査、再推論は検査器エラーで停止（2026-10-05）**: defence-ai64/65/66各v1 complete、12試合/6対・対戦エラー0、側録なし/ありの元行動/NN/物理/射撃/キュー/RNG/共有観測/結果と保存TF2全再現に合格。9状態447610 bytesをSHA照合。67 v1はerror、最初の元入力再推論でfinite(logits) and finite(hidden) assert失敗、成功0/9。実モデルが禁止標的を-infにするのに追加検査器が全有限を要求した不備を確認。NaN/+inf/hidden健全性と元行動/hidden/RNG再現は別計測がなく未判定。全676原本/135494053 bytes、版/4セル/旧image/CPU/Private/offline/Input/全SHA/環境/元helper/Agent/L50/ZIPを再検査。最大行動0.740550秒/RSS0.891716 GiB。00:20:20 JSTに監視1時間6分3.9秒で停止、PID44485/caffeinate44486終了・実行中/待機0。失敗原票/lock保持、今回POST0。次は診断を繰返さず、合法/禁止マスクと-inf保存形式を修正して9状態の再推論のみ再実行（未着手）。性能追加0/TF2不採用/no_candidate_selected維持。以下は以前の履歴。
+[回収結果・全検査・原因](../experiments/2026-10-05_tf2-feedback-recovery/result.md) / [次の修正と再推論](../experiments/2026-10-05_tf2-feedback-recovery/next_steps.md)。
 
 **TF2射撃入力の診断を開始、段階監視中（2026-10-04 23:16:11 JST確認）**: 実装・スタブ9群を8e07aa5へ保存後、最初2試合をdefence-ai64版1/kernel137046417へPOST一度で開始、running。保存4セルSHA/実旧image/CPU/Private/Internet Off/TPU Off/Input defence-ai4版2＋defence-ai11版1をGET照合。監視PID44485/caffeinate44486稼働。検証0/12・再推論0/9・新規性能0、実NN/完走は未回収。最初1対の原票/保存TF2再現検査後に残り10を65/66の2系統へ、全12検査後に67へ再推論を自動開始・回収する。異常で新規開始停止・別系統回収。Agent/L50/ZIP/正式no_candidate_selected/TF2不採用を維持。Mac電源/通信・蓋を開けた状態が必要。以下は開始前を含む履歴。
 [開始証拠・自動継続・回収手順](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。

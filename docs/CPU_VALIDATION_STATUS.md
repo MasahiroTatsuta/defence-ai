@@ -1,4 +1,7 @@
-# CPUでの確認状況（2026-10-04）
+# CPUでの確認状況（2026-10-05）
+
+**TF2射撃入力12診断回収・再検査合格、9再推論は未検証（2026-10-05）**: 64/65/66 v1 complete、12試合/6対・対戦エラー0、元行動/NN/物理/RNG/結果/共有観測と保存TF2再現に合格、9状態SHA保存。67 v1 error、正常な禁止標的-infを全有限検査が拒否する検査器不備。実NaN/+inf/hidden健全性と元入力の再現は未判定、再推論0/9。全676原本/135494053 bytesをSHA/実版/環境/コード/重み/ZIPで独立再検査、最大行動0.740550秒/RSS0.891716 GiB。監視終了・実行中0、旧error/failed/lock保持。今回POST0・追加性能0。次は9状態だけの再推論を修正・再実行する（未着手）。TF2不採用/no_candidate_selected、提出前残検査・既知依存整合性・GPU NaNを維持。
+[回収・検証と原因](../experiments/2026-10-05_tf2-feedback-recovery/result.md)。以下は以前の履歴。
 
 **TF2射撃入力の最初2診断を開始（2026-10-04 23:16:11 JST）**: defence-ai64版1/kernel137046417 running、保存4セル/実旧image/CPU/Private/offline/Input2点のGET照合済み。監視PID44485/caffeinate44486稼働。検証0/12・再推論0/9・性能追加0、実NN/完走未回収。最初1対原票成功→残り10を2系統→全12原票成功→別Notebookで9再推論を自動継続する。正式採否/L50/ZIP/提出前残課題は維持。
 [開始と回収条件](../experiments/2026-10-04_tf2-feedback-diagnostic/launch_result.md)。以下は開始前を含む履歴。
