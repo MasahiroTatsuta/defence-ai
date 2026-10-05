@@ -3484,3 +3484,8 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 
 変更前d87517f。元12診断のverify_jobを独立再実行し全3報告と完全一致、再対戦不要。新ディレクトリでマスク-aware logits検査とlossless bytes保存に修正。実Tuple/Dict順/target dummy+enemy mask/その他action mask/all-zero fallbackを再現し、NaN/+inf/合法-inf/マスク未適用/hidden非有限を拒否する。判定前に生logits/hidden/異常数を保存。元行動/hidden/RNGと陰性対照を完全再現する条件を維持し、回収時にIEEEデコード/マスク/hidden/射撃6値以外のparent bytes不変を独立検査。軽量11群合格、実NN未確認。68で最初1状態のみ、原票検査後に69で残り8を自動開始・回収する監視器を固定。旧67/元12/Agent/L50/ZIP/30 helper/環境/Input/9状態SHA維持、診断対戦/性能追加0・採用候補なし。
 [実装・検査と実行](../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。
+
+**実行・全回収結果（2026-10-05 10:10:20 JST独立再検査）**: 実装fc8fcbb保存後、68 v1/kernel137106004で最初1状態を正常終了・元行動/hidden/RNG/同入力対照と全原票を検査してから、69 v1/kernel137106548で残り8を開始。両complete、9/9元再現・陰性対照合格。射撃6値だけを変えた5状態すべてでlogits/hidden変化、操縦3/5変化（BlueF3 174s pitch7→5、RedF2 228s turn9→3、RedF2 198s turn4→0）、その他2例は取得行動同じ。取得target/shotInterval/shotThresholdは全5例同じ。変更0軌跡の4状態は入力・logits・hidden・行動・RNG全一致。27推論でNaN/+inf/合法-inf/hidden異常0、実マスク禁止-infだけ許容、元bytesのIEEE復号とfingerprint照合成功。
+
+全281原本/47531620 bytesのSHA/実版/4セル/旧image/CPU/Private/offline/5 Input版/環境/元30 helper/Agent/L50/ZIPを検査。両verify_jobを別に再実行して報告一致、最終GETでも両版1 completeと設定コード不変。監視09:51:07→10:08:33 JST、17分26.2秒、PID49148/caffeinate49149終了・実行中/待機/失敗0。旧67 v1のerror/failed/原票/lockを保持、元12診断を再対戦せず再利用。性能/対戦/学習追加0、TF2 0.975 SE不採用・正式no_candidate_selected/現行Agent/L50/ZIP維持。結果は当該1判断の射撃入力効果であり、後続戦況や強さの改善としない。次はNNへの射撃履歴経路だけを変える単一仮説の設計、次候補未実装・未実行。
+[回収・検査・9状態CSV](../experiments/2026-10-05_tf2-feedback-replay-retry/result.md) / [次の作業](../experiments/2026-10-05_tf2-feedback-replay-retry/next_steps.md)。

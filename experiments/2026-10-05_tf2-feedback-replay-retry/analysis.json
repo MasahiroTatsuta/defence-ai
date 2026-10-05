@@ -1,0 +1,638 @@
+{
+  "summary": {
+    "status": "all9_replays_independently_raw_verified",
+    "checked_at": "2026-10-05T01:10:20.508053+00:00",
+    "campaign_id": "233103cbd47a3cf66ad249e06742fd794c6ea201822be589a053de8078b6b7da",
+    "replay_snapshots_verified": 9,
+    "notebook_errors": 0,
+    "original_reproduction": 9,
+    "identical_input_controls": 9,
+    "intervention_states": 5,
+    "unchanged_trajectory_controls": 4,
+    "intervention_logit_changes": 5,
+    "intervention_hidden_changes": 5,
+    "intervention_action_changes": 3,
+    "intervention_control_changes": 3,
+    "invalid_logits": 0,
+    "invalid_hidden": 0,
+    "masked_inf_allowed_only_on_frozen_forbidden_slots": true,
+    "lossless_bytes_verified": true,
+    "all_old_snapshots_preserved": true,
+    "diagnostic_matches_added": 0,
+    "performance_samples_added": 0,
+    "selection_status": "no_candidate_selected",
+    "automatic_adoption": false,
+    "inventories": [
+      {
+        "job": 1,
+        "artifacts": 95,
+        "bytes": 23221427,
+        "inventory_sha256": "4becdf21fb4f0742b4e063757af09bcb53b41584be2733dda6ced2393367ddfd",
+        "notebook_elapsed_seconds": 211.18765107299998
+      },
+      {
+        "job": 2,
+        "artifacts": 186,
+        "bytes": 24310193,
+        "inventory_sha256": "b9677a6706053c914846b3fcee13ddaa5edec88636106d7de93d74da9cfef2c9",
+        "notebook_elapsed_seconds": 392.27903696299995
+      }
+    ],
+    "artifacts": 281,
+    "bytes": 47531620,
+    "reports_sha256": {
+      "1": "b6381e26e3f2e34cdc3dfd0b8808f1689c8ddfd71b37aae84ae8f44091eba57b",
+      "2": "20772cff64bd17254096340e944c24d96d1025571c44361351d48cfed7e21243"
+    },
+    "controller_ended_at": "2026-10-05T01:08:33.446272+00:00",
+    "watcher_elapsed_seconds": 1046.184775,
+    "original12_raw_reverified": true,
+    "original_failure_preserved": true,
+    "local_model_started": false,
+    "snapshot_loaded_locally": false
+  },
+  "rows": [
+    {
+      "snapshot_index": 0,
+      "case": 0,
+      "seed": 26100410,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "asset": "Blue/BlueF3",
+      "time_s": 174.0,
+      "snapshot_sha256": "cd18d23094d04ea0ad6b5a239902072d84984c63c117c34313e688875120d756",
+      "intervention": true,
+      "original_action": {
+        "pitch": 7,
+        "shotInterval": 2,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 5
+      },
+      "intervention_action": {
+        "pitch": 5,
+        "shotInterval": 2,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 5
+      },
+      "changed_action_heads": [
+        "pitch"
+      ],
+      "changed_control": true,
+      "sampled_action_changed": true,
+      "logits_changed": true,
+      "hidden_changed": true,
+      "finite_logits": 32,
+      "masked_negative_inf": 5,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 2.562115788459778,
+      "head_max_abs_delta": {
+        "pitch": 2.562115788459778,
+        "shotInterval": 1.1273894309997559,
+        "shotThreshold": 2.056441307067871,
+        "target": 0.1772087812423706,
+        "turn": 1.3444539308547974
+      },
+      "hidden_max_abs_delta": 0.03866076469421387,
+      "original_parent_shot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job01/recovered/files/cpu_feedback_retry_j01_20261005T005313Z_d5703e/replays/snapshot00_case00/replay_result.json"
+    },
+    {
+      "snapshot_index": 1,
+      "case": 1,
+      "seed": 26100423,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF2",
+      "time_s": 228.0,
+      "snapshot_sha256": "c43e0d1f84e275ac2d5a93b0801ca97c2bafe121f9c3080b8a2f919b531d1822",
+      "intervention": true,
+      "original_action": {
+        "pitch": 4,
+        "shotInterval": 1,
+        "shotThreshold": 3,
+        "target": 2,
+        "turn": 9
+      },
+      "intervention_action": {
+        "pitch": 4,
+        "shotInterval": 1,
+        "shotThreshold": 3,
+        "target": 2,
+        "turn": 3
+      },
+      "changed_action_heads": [
+        "turn"
+      ],
+      "changed_control": true,
+      "sampled_action_changed": true,
+      "logits_changed": true,
+      "hidden_changed": true,
+      "finite_logits": 34,
+      "masked_negative_inf": 3,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.5452787280082703,
+      "head_max_abs_delta": {
+        "pitch": 0.23843828216195107,
+        "shotInterval": 0.03285761922597885,
+        "shotThreshold": 0.1540852189064026,
+        "target": 0.054164350032806396,
+        "turn": 0.5452787280082703
+      },
+      "hidden_max_abs_delta": 0.1564759612083435,
+      "original_parent_shot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot01_case01/replay_result.json"
+    },
+    {
+      "snapshot_index": 2,
+      "case": 2,
+      "seed": 26100425,
+      "color": "Red",
+      "opponent": "BenchMark",
+      "asset": "Red/RedF2",
+      "time_s": 198.0,
+      "snapshot_sha256": "a1209558ac5f5e6e9914011409a6d0c53b60c7556cefac9369d5a163a2c22a02",
+      "intervention": true,
+      "original_action": {
+        "pitch": 2,
+        "shotInterval": 2,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 4
+      },
+      "intervention_action": {
+        "pitch": 2,
+        "shotInterval": 2,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 0
+      },
+      "changed_action_heads": [
+        "turn"
+      ],
+      "changed_control": true,
+      "sampled_action_changed": true,
+      "logits_changed": true,
+      "hidden_changed": true,
+      "finite_logits": 37,
+      "masked_negative_inf": 0,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.15213912725448608,
+      "head_max_abs_delta": {
+        "pitch": 0.03609684109687805,
+        "shotInterval": 0.02186649851500988,
+        "shotThreshold": 0.032357752323150635,
+        "target": 0.01623600721359253,
+        "turn": 0.15213912725448608
+      },
+      "hidden_max_abs_delta": 0.557589054107666,
+      "original_parent_shot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot02_case02/replay_result.json"
+    },
+    {
+      "snapshot_index": 3,
+      "case": 3,
+      "seed": 26100412,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "asset": "Blue/BlueF3",
+      "time_s": 207.0,
+      "snapshot_sha256": "3cb3a8e53f28e81fd48ca6f9af6701fb6abbcedf816a4bf11bdfc5a62b69acb3",
+      "intervention": true,
+      "original_action": {
+        "pitch": 4,
+        "shotInterval": 3,
+        "shotThreshold": 4,
+        "target": 1,
+        "turn": 5
+      },
+      "intervention_action": {
+        "pitch": 4,
+        "shotInterval": 3,
+        "shotThreshold": 4,
+        "target": 1,
+        "turn": 5
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": true,
+      "hidden_changed": true,
+      "finite_logits": 37,
+      "masked_negative_inf": 0,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.22564947605133057,
+      "head_max_abs_delta": {
+        "pitch": 0.0912666954100132,
+        "shotInterval": 0.07067746669054031,
+        "shotThreshold": 0.02130923792719841,
+        "target": 0.09080983698368073,
+        "turn": 0.22564947605133057
+      },
+      "hidden_max_abs_delta": 0.07498466968536377,
+      "original_parent_shot": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot03_case03/replay_result.json"
+    },
+    {
+      "snapshot_index": 4,
+      "case": 4,
+      "seed": 26100418,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF4",
+      "time_s": 273.0,
+      "snapshot_sha256": "91309c7df5153fbc1e6b16e5a88ce30dfd94ae5db83d55c257107faaa77ddbf8",
+      "intervention": true,
+      "original_action": {
+        "pitch": 0,
+        "shotInterval": 4,
+        "shotThreshold": 5,
+        "target": 3,
+        "turn": 7
+      },
+      "intervention_action": {
+        "pitch": 0,
+        "shotInterval": 4,
+        "shotThreshold": 5,
+        "target": 3,
+        "turn": 7
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": true,
+      "hidden_changed": true,
+      "finite_logits": 35,
+      "masked_negative_inf": 2,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.26530563831329346,
+      "head_max_abs_delta": {
+        "pitch": 0.023014456033706665,
+        "shotInterval": 0.01649513840675354,
+        "shotThreshold": 0.11820511147379875,
+        "target": 0.0819890946149826,
+        "turn": 0.26530563831329346
+      },
+      "hidden_max_abs_delta": 0.10836559534072876,
+      "original_parent_shot": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot04_case04/replay_result.json"
+    },
+    {
+      "snapshot_index": 5,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF4",
+      "time_s": 300.0,
+      "snapshot_sha256": "7e900a254e91fd20a04722b03d77aedb643029e27e82ccc39c862bbfc0c7e31b",
+      "intervention": false,
+      "original_action": {
+        "pitch": 4,
+        "shotInterval": 3,
+        "shotThreshold": 0,
+        "target": 0,
+        "turn": 5
+      },
+      "intervention_action": {
+        "pitch": 4,
+        "shotInterval": 3,
+        "shotThreshold": 0,
+        "target": 0,
+        "turn": 5
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": false,
+      "hidden_changed": false,
+      "finite_logits": 33,
+      "masked_negative_inf": 4,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.0,
+      "head_max_abs_delta": {
+        "pitch": 0.0,
+        "shotInterval": 0.0,
+        "shotThreshold": 0.0,
+        "target": 0.0,
+        "turn": 0.0
+      },
+      "hidden_max_abs_delta": 0.0,
+      "original_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot05_case05/replay_result.json"
+    },
+    {
+      "snapshot_index": 6,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF3",
+      "time_s": 300.0,
+      "snapshot_sha256": "f6340570dc2b1bc08f75eeed531d1ba951dbfefc11a6320f1d418d5cd303e282",
+      "intervention": false,
+      "original_action": {
+        "pitch": 8,
+        "shotInterval": 4,
+        "shotThreshold": 4,
+        "target": 1,
+        "turn": 7
+      },
+      "intervention_action": {
+        "pitch": 8,
+        "shotInterval": 4,
+        "shotThreshold": 4,
+        "target": 1,
+        "turn": 7
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": false,
+      "hidden_changed": false,
+      "finite_logits": 33,
+      "masked_negative_inf": 4,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.0,
+      "head_max_abs_delta": {
+        "pitch": 0.0,
+        "shotInterval": 0.0,
+        "shotThreshold": 0.0,
+        "target": 0.0,
+        "turn": 0.0
+      },
+      "hidden_max_abs_delta": 0.0,
+      "original_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot06_case05/replay_result.json"
+    },
+    {
+      "snapshot_index": 7,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF2",
+      "time_s": 300.0,
+      "snapshot_sha256": "7104a8b04709b5dc759adc7b226d190c81d5a8fcaad4f61bcf700c6f3e7db133",
+      "intervention": false,
+      "original_action": {
+        "pitch": 8,
+        "shotInterval": 0,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 0
+      },
+      "intervention_action": {
+        "pitch": 8,
+        "shotInterval": 0,
+        "shotThreshold": 3,
+        "target": 0,
+        "turn": 0
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": false,
+      "hidden_changed": false,
+      "finite_logits": 33,
+      "masked_negative_inf": 4,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.0,
+      "head_max_abs_delta": {
+        "pitch": 0.0,
+        "shotInterval": 0.0,
+        "shotThreshold": 0.0,
+        "target": 0.0,
+        "turn": 0.0
+      },
+      "hidden_max_abs_delta": 0.0,
+      "original_parent_shot": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot07_case05/replay_result.json"
+    },
+    {
+      "snapshot_index": 8,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF1",
+      "time_s": 300.0,
+      "snapshot_sha256": "286f691c0e686346db38af34ae0064223f92f87aeb99cbcb06ff24631e00aa4f",
+      "intervention": false,
+      "original_action": {
+        "pitch": 4,
+        "shotInterval": 4,
+        "shotThreshold": 3,
+        "target": 1,
+        "turn": 2
+      },
+      "intervention_action": {
+        "pitch": 4,
+        "shotInterval": 4,
+        "shotThreshold": 3,
+        "target": 1,
+        "turn": 2
+      },
+      "changed_action_heads": [],
+      "changed_control": false,
+      "sampled_action_changed": false,
+      "logits_changed": false,
+      "hidden_changed": false,
+      "finite_logits": 33,
+      "masked_negative_inf": 4,
+      "nan": 0,
+      "positive_inf": 0,
+      "hidden_finite": true,
+      "original_reproduced": true,
+      "negative_control_equal": true,
+      "non_shot_inputs_unchanged": true,
+      "finite_logits_max_abs_delta": 0.0,
+      "head_max_abs_delta": {
+        "pitch": 0.0,
+        "shotInterval": 0.0,
+        "shotThreshold": 0.0,
+        "target": 0.0,
+        "turn": 0.0
+      },
+      "hidden_max_abs_delta": 0.0,
+      "original_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "intervention_parent_shot": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_result": "experiments/2026-10-05_tf2-feedback-replay-retry/job02/recovered/files/cpu_feedback_retry_j02_20261005T005931Z_53e3d2/replays/snapshot08_case05/replay_result.json"
+    }
+  ]
+}

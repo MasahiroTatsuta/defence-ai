@@ -1,5 +1,7 @@
 # TF2保存9状態の再推論修正（2026-10-05）
 
+**完了**: 両Notebook正常終了・9/9回収と独立再検査合格、エラー0、監視終了。介入5状態のlogits/hiddenすべて変化、操縦3/5変化、同入力対照4状態は一致。[結果と限界](result.md)。以下は実行前からの設計記録。
+
 変更前をd87517fへ保存。12診断試合は原票から独立再検査済み（verify_job 1/2/3、元報告と完全一致）、再対戦は不要。旧67 v1のerror/failure/lock/原本を保持する。
 
 修正は別helperの検査・保存だけ。元Agent/L50/ZIP/30 helper/依存版/旧image/CPU/Private/offline/Input64/65/66 v1と全9状態SHAを固定。policyの実Tuple/Dict順にモデルと同じ禁止マスクを作り、NaN/+inf/合法-inf/マスク未適用を拒否。hiddenは全有限を要求。全-zero action maskのfallbackとtargetのdummy+enemy observation maskを維持する。

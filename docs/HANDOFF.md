@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-05）
 
+**保存9状態の再推論修正・回収完了（2026-10-05 10:10:20 JST独立再検査）**: defence-ai68/69 v1 complete、最初1状態の回収原票検査後だけ残り8を開始、9/9元行動/LSTM遷移/RNG advanceと同入力再計算が完全一致。介入5状態のlogits/hiddenは全変化、3/5で操縦変更（pitch 7→5、turn 9→3/4→0）、取得target/shotInterval/shotThresholdは同じ。同入力の軌跡対照4状態は全一致。27推論でNaN/+inf/合法-inf/hidden異常0、禁止スロットの正規-infだけ許容・全bytes保存。全281原本/47531620 bytesと実版/4セル/旧image/CPU/offline/Input/環境/元helper/Agent/L50/ZIP/SHAを独立照合。監視09:51:07→10:08:33 JST、17分26.2秒、PID49148/caffeinate49149終了・実行中/待機0。旧67の失敗を保持、対戦/学習/性能追加0・TF2不採用/no_candidate_selected維持。1判断の入力効果の確認で、勝敗・改善は未確認。次は射撃履歴の経路だけを変える単一仮説の設計（次候補未実装）。以下は履歴。
+[全結果と限界](../experiments/2026-10-05_tf2-feedback-replay-retry/result.md) / [次の作業](../experiments/2026-10-05_tf2-feedback-replay-retry/next_steps.md)。
+
 **保存9状態の再推論検査器を修正、Kaggle開始準備完了（2026-10-05）**: 変更前d87517fへ保存、旧67の失敗原本/lockを保持。元12診断を原票から独立再検査し再対戦不要を確認。実行動空間と凍結モデルのマスクを対応づけ、禁止スロットだけ-infを許容しNaN/+inf/合法-inf/hidden異常は拒否。logits/hiddenは元bytesで保存、成分別検査を判定前に記録。軽量11群合格、実NN再現は未確認。新規68で最初1状態→回収独立検査後に69で残り8、異常で新規停止の監視を実装。元Agent/L50/ZIP/旧image/CPU/offline/Inputと9状態SHA保持、性能追加0/no_candidate_selected維持。実行・回収状態を次の記録で確認。
 [修正内容・実行と回収](../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。
 
