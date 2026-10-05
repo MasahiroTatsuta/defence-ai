@@ -3554,3 +3554,13 @@ NN推論102389件のmask/hidden健全性を原票検査。最初の76試合検�
 22:47:25 JST GET時点、defence-ai118版1/kernel137184324 running。Input4版2・11版1・アンカー114版1がcomplete、新slug不存在を完全所有一覧で確認後POST一度。保存4セルSHA/実旧image/CPU/Private/offline/TPU Off/Inputを照合。監視62703/caffeinate62704稼働、独立検査捕捉0/6・推論0/12。最初2捕捉→4推論の完全再現/対照後、残り4捕捉最大2系統→8推論へ自動継続、最終予定122版1。診断専用・性能加算0・自動採用なし・正式no_candidate_selectedとAgent/L50/ZIP維持。次はその時点の完了分の原票回収と元再現の確認。
 
 [開始結果・全計画・証拠](../experiments/2026-10-05_tf2f-ammo-diagnostic/launch_result.md)。
+
+## 2026-10-06 — 残弾1値の1判断効果を確認、別CPUの元hidden再現失敗を保持
+
+**TF2F残弾診断の全出力回収・一部再推論失敗（2026-10-06 08:51:42 JST）**: 118〜121 v1 complete/122 v1 error、全717原本/132,874,916 bytes・版/4セル/旧image/CPU/offline/Input/環境/helper/Agent/L50/ZIP/SHAを照合。捕捉6/6・保存6状態・対戦エラー0、再推論4/12成功・1失敗・7未実行。300秒例で残弾1→2だけによりturn9→4、Aと行動一致、元/反復の行動/hidden/RNG/logits厳密再現。ただし味方ミサイル観測差を保持し、戻した入力/logits/hiddenはAと異なるので全分岐/勝敗の原因は未確定。122は243秒A元再推論のhidden一致で停止、512値中427差/最大2.31713e-06、logits25差/最大1.19209e-07、NN健全・制限内。保存/成功側Intelと失敗側AMD（両AVX2）の差を観測、原因未確定・許容誤差変更なし。2026-10-05 23:34:58 JSTに49分7.6秒で新規停止、両PID終了・実行中/待機0。原票/失敗/lock保持、今回POST0・性能追加0・no_candidate_selected/Agent/L50/ZIP維持。次は失敗側録と同CPU反復による原因切り分け、残り8推論のみ再開（未着手）。以下は以前の履歴。
+
+全717原本/132,874,916 bytesをGET実版/保存コード/実image/Output名/最終ログ・inventory全SHAで照合し、正常4 jobを原票から独立再検査。失敗jobを成功集計へ混ぜず、環境/入力原本/生logits/hidden/例外箇所を検査。別stdlib実装で元/反復・1float32値の介入・A行動一致と全入力/hidden不一致・件数を検算した。元行動assertは通過したと凍結コード順とtracebackから推定、RNG advance/logits元一致assertは未到達で未確認。CPUはIntel→AMDだが両AVX2、同CPU反復もなく原因未確定。小数値差だからとhidden一致を通さない。519秒は捕捉入力が完全一致しているが再推論対照は未実行。全3条件/12推論完了とは扱わない。
+
+今回の指示は回収なので、新規修正/学習/対戦/POSTは実施していない。次は失敗時も完全な側録を保存して同CPUで成功/失敗状態・反復/監視有無を切り分ける。元6捕捉は再実行せず、原因確認後に正常Outputから残り2条件/8推論を再開する。122 error/failed/原票/lock・現行Agent/L50/ZIP・正式no_candidate_selected保持。
+
+[回収結果と解釈の限界](../experiments/2026-10-06_tf2f-ammo-recovery/result.md) / [次の作業案](../experiments/2026-10-06_tf2f-ammo-recovery/next_steps.md)。

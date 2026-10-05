@@ -1,0 +1,101 @@
+{
+  "status": "failed_original_replay_evidence_verified",
+  "condition_index": 1,
+  "label": "A_original",
+  "attempted_forward_calls_observed": 1,
+  "verified_forward_calls": 0,
+  "unattempted_forward_calls_in_job": 7,
+  "failure": "original_hidden_exact_mismatch",
+  "action_assertion_passed_inferred_from_frozen_code_and_traceback": true,
+  "rng_advance_assertion_not_reached": true,
+  "original_logits_assertion_not_reached": true,
+  "hidden_difference": {
+    "expected_sha256": "14be410fd5c56ca913627f2c5673cfa4d5360d08f9f90d6c3b54147080f3c672",
+    "actual_sha256": "44f866a6d79d8c9216e34b201e3bc8b09896b282639ed3415a891579b22864d9",
+    "equal": false,
+    "elements": 512,
+    "changed_elements": 427,
+    "max_absolute_finite_difference": 2.3171305656433105e-06,
+    "rms_finite_difference": 3.9993778245411747e-07,
+    "nonfinite_pattern_equal": true
+  },
+  "logit_difference": {
+    "expected_sha256": "f923c12387ca9dc6a8da6a1c141dbf8da2f34d867b804574c392f34a4479ba2e",
+    "actual_sha256": "827f4c70d0977cf62333b76bc116134de5846262efe0ebbc8fa6b2c9cea50c20",
+    "equal": false,
+    "elements": 37,
+    "changed_elements": 25,
+    "max_absolute_finite_difference": 1.1920928955078125e-07,
+    "rms_finite_difference": 4.058710001334001e-08,
+    "nonfinite_pattern_equal": true
+  },
+  "masked_logits_and_hidden_healthy": true,
+  "limits": {
+    "action_limit_seconds": 3.0,
+    "action_seconds": 0.009766968000008092,
+    "memory_limit_gib": 7.5,
+    "model_construction_before_restoring_captured_state": true,
+    "peak_rss_bytes": 831959040
+  },
+  "source_capture_cpu": {
+    "cpu_capability": "AVX2",
+    "model_name": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "vendor_id": "GenuineIntel",
+    "torch_threads": 1,
+    "interop_threads": 2,
+    "deterministic_algorithms": true,
+    "torch_config_sha256": "001bd40a72b49b15e3d9f7b155d6e1e76376b7ee76a70dbbe384e7ed7816c16d",
+    "source": "experiments/2026-10-05_tf2f-ammo-diagnostic/job03/recovered/files/cpu_ammo_j03_20261005T140942Z_57fa22/matches/00_26100510_Blue_BenchMark_A/cpu_model_environment.json",
+    "source_sha256": "be68623729c0ab032da9416f36d3d59001e66a66c60974f46ad0f967aa1ccd38"
+  },
+  "replay_cpu": {
+    "cpu_capability": "AVX2",
+    "model_name": "AMD EPYC 7B12",
+    "vendor_id": "AuthenticAMD",
+    "torch_threads": 1,
+    "interop_threads": 2,
+    "deterministic_algorithms": true,
+    "torch_config_sha256": "001bd40a72b49b15e3d9f7b155d6e1e76376b7ee76a70dbbe384e7ed7816c16d",
+    "source": "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/cpu_model_environment.json",
+    "source_sha256": "ba378027e1003c89eff5af66cb21ea96b0cf7f99e1f818006e64ec44f1f3349e"
+  },
+  "cpu_causality": "different_vendor_observed_cause_not_established",
+  "source_entry": {
+    "action": [
+      {
+        "pitch": 6,
+        "shotInterval": 0,
+        "shotThreshold": 5,
+        "target": 3,
+        "turn": 8
+      }
+    ],
+    "agent": "Blue_0_2:Agent_0:Policy_0",
+    "asset": "Blue/BlueF2",
+    "bytes": 56901,
+    "file": "feedback_snapshot_00.pkl",
+    "full_input_file": "ammo_snapshot_00.json",
+    "full_input_sha256": "5d47e98e93d71d6467e39ccc0c6e86c0857f7f64d3a0a60d8fabf63c850905bd",
+    "hidden_after_sha256": "14be410fd5c56ca913627f2c5673cfa4d5360d08f9f90d6c3b54147080f3c672",
+    "hidden_sha256": "71bbb251bd636388f48cd9e7c37e6aa296fd01cec6fef55aafeece26c3573e94",
+    "model_arguments_sha256": "0a1babb060ae7adcf3b3e2a6718e032c4c1005a7c7687236a9f950082d624a81",
+    "observation_sha256": "386ec8ee194746ff85c88e60b1b2db0e75d751a814ce651e4e568fb842fbfdf0",
+    "policy_logits_sha256": "f923c12387ca9dc6a8da6a1c141dbf8da2f34d867b804574c392f34a4479ba2e",
+    "rng_after_sha256": "a7a52fc4c3e0cc45551306f0c402965bf3e8e4905dfa41fac528566782b5e746",
+    "rng_before_sha256": "4552c3ce46b5ae17fecd317e877f847aa34c1fae726aac53732a54068875b08f",
+    "sha256": "ac3b18d3f4b981f7ab18e2670f0f3fbaa00ee136bb3fd8dead613e7cccc82cd7",
+    "time_s": 243.0
+  },
+  "source_files_sha256": {
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/raw_hidden.json": "08cd1956b73782d8fbc447e2c4dac2637870e91fcc1c0d180095159b3558b746",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/raw_logits.json": "8ccf805e1b2ddaf1012e51c943d39d66df8e628b206c2615cc1b80552fa84b1d",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/validation.json": "f5310f1c6cb9b1562a58c93715c10627f3b4f4265200e5eded0e9ae5db5c3522",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/limits.json": "38db5dad3ef7047f1f2108b52611e22e93cdaef268b523b6bdb68999dc6c9d82",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job05/recovered/files/cpu_ammo_j05_20261005T143026Z_df886c/replays/condition01/A_original/replay.log": "cb499bef8580edc8c138523e33c9208a0534a2a7ca55a3025fbedf5e29d052de",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job03/recovered/files/cpu_ammo_j03_20261005T140942Z_57fa22/matches/00_26100510_Blue_BenchMark_A/ammo_snapshot_00.json": "5d47e98e93d71d6467e39ccc0c6e86c0857f7f64d3a0a60d8fabf63c850905bd",
+    "experiments/2026-10-05_tf2f-ammo-diagnostic/job03/recovered/files/cpu_ammo_j03_20261005T140942Z_57fa22/matches/00_26100510_Blue_BenchMark_A/feedback_snapshot_00.pkl": "ac3b18d3f4b981f7ab18e2670f0f3fbaa00ee136bb3fd8dead613e7cccc82cd7"
+  },
+  "original_status_and_lock_preserved": true,
+  "no_tolerance_relaxed": true,
+  "performance_samples_added": 0
+}

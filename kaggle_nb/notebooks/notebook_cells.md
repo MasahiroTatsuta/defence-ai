@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2F残弾診断の全出力回収・一部再推論失敗（2026-10-06 08:51:42 JST）**: 118〜121 v1 complete/122 v1 error、全717原本/132,874,916 bytes・版/4セル/旧image/CPU/offline/Input/環境/helper/Agent/L50/ZIP/SHAを照合。捕捉6/6・保存6状態・対戦エラー0、再推論4/12成功・1失敗・7未実行。300秒例で残弾1→2だけによりturn9→4、Aと行動一致、元/反復の行動/hidden/RNG/logits厳密再現。ただし味方ミサイル観測差を保持し、戻した入力/logits/hiddenはAと異なるので全分岐/勝敗の原因は未確定。122は243秒A元再推論のhidden一致で停止、512値中427差/最大2.31713e-06、logits25差/最大1.19209e-07、NN健全・制限内。保存/成功側Intelと失敗側AMD（両AVX2）の差を観測、原因未確定・許容誤差変更なし。2026-10-05 23:34:58 JSTに49分7.6秒で新規停止、両PID終了・実行中/待機0。原票/失敗/lock保持、今回POST0・性能追加0・no_candidate_selected/Agent/L50/ZIP維持。次は失敗側録と同CPU反復による原因切り分け、残り8推論のみ再開（未着手）。以下は以前の履歴。
+[全回収結果・失敗証拠・次の切り分け](../../experiments/2026-10-06_tf2f-ammo-recovery/result.md)。
+
 **TF2F残弾1値診断を実装・最初2試合を開始（2026-10-05 22:47:25 JST確認）**: 変更前8126bf9・実行版536fb4f、軽量/スタブ11群成功。固定3条件・通常A/TF2F捕捉6試合・別CPUプロセス各1forwardの12推論を5 Notebookへ固定。最初のdefence-ai118 v1/kernel137184324がrunning、保存4セル/実旧image/CPU/Private/offline/Input4 v2・11 v1・114 v1をGET照合、POST一度/lock。監視62703/caffeinate62704生存。捕捉0/6・推論0/12検証、実NN元再現未確認。最初捕捉2→元行動/hidden/RNG/logits厳密再現と反復4推論→残り4捕捉を最大2系統→8推論、全成功時の最終予定は122 v1。介入陽性を進行条件にしない。3秒/7.5GiB/1800秒・失敗で新規停止・別系統回収・追加性能0/自動採用なし/no_candidate_selected/Agent/L50/ZIP維持。Mac電源/通信・蓋を開けた状態で自動回収/検査を継続する。以下は以前の履歴。
 [実装・開始証拠・自動回収手順](../../experiments/2026-10-05_tf2f-ammo-diagnostic/launch_result.md)。
 
