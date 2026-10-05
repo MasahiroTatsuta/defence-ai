@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-05）
 
+**TF2F射撃履歴経路の単一変更を実装、開始準備（2026-10-05）**: 変更前51785b2、Agent/L50/ZIP/元30 helper/共有TF2/image/制限保持。元6値は射撃ゲート後・発射承認前の履歴と確認。TF2追加射撃後だけNNへ返す親観測6値を元NNのゲート後無射撃one-hotへ戻し、実Agent履歴/射撃/lastShotTimesは変更しない。全NNのmask/NaN/hidden、6値以外のbytes/物理状態/RNG不変を検査。軽量12群合格・実NN未確認。最初2→原票成功後の残り10→全12成功後の新規20 seed×赤青×2相手×A/TF2F計160比較を最大2系統で自動監視する23 Notebookを固定。主指標対H4のseed赤青平均対応差/SE、正の2 SEと負の悪化フラグなしでも独立追試待ち・自動採用なし。現行no_candidate_selected維持。以下は履歴。
+[仮説・実装・段階監視](../experiments/2026-10-05_tf2-feedback-channel/README.md)。
+
 **保存9状態の再推論修正・回収完了（2026-10-05 10:10:20 JST独立再検査）**: defence-ai68/69 v1 complete、最初1状態の回収原票検査後だけ残り8を開始、9/9元行動/LSTM遷移/RNG advanceと同入力再計算が完全一致。介入5状態のlogits/hiddenは全変化、3/5で操縦変更（pitch 7→5、turn 9→3/4→0）、取得target/shotInterval/shotThresholdは同じ。同入力の軌跡対照4状態は全一致。27推論でNaN/+inf/合法-inf/hidden異常0、禁止スロットの正規-infだけ許容・全bytes保存。全281原本/47531620 bytesと実版/4セル/旧image/CPU/offline/Input/環境/元helper/Agent/L50/ZIP/SHAを独立照合。監視09:51:07→10:08:33 JST、17分26.2秒、PID49148/caffeinate49149終了・実行中/待機0。旧67の失敗を保持、対戦/学習/性能追加0・TF2不採用/no_candidate_selected維持。1判断の入力効果の確認で、勝敗・改善は未確認。次は射撃履歴の経路だけを変える単一仮説の設計（次候補未実装）。以下は履歴。
 [全結果と限界](../experiments/2026-10-05_tf2-feedback-replay-retry/result.md) / [次の作業](../experiments/2026-10-05_tf2-feedback-replay-retry/next_steps.md)。
 

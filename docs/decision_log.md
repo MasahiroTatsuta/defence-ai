@@ -3489,3 +3489,12 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 
 全281原本/47531620 bytesのSHA/実版/4セル/旧image/CPU/Private/offline/5 Input版/環境/元30 helper/Agent/L50/ZIPを検査。両verify_jobを別に再実行して報告一致、最終GETでも両版1 completeと設定コード不変。監視09:51:07→10:08:33 JST、17分26.2秒、PID49148/caffeinate49149終了・実行中/待機/失敗0。旧67 v1のerror/failed/原票/lockを保持、元12診断を再対戦せず再利用。性能/対戦/学習追加0、TF2 0.975 SE不採用・正式no_candidate_selected/現行Agent/L50/ZIP維持。結果は当該1判断の射撃入力効果であり、後続戦況や強さの改善としない。次はNNへの射撃履歴経路だけを変える単一仮説の設計、次候補未実装・未実行。
 [回収・検査・9状態CSV](../experiments/2026-10-05_tf2-feedback-replay-retry/result.md) / [次の作業](../experiments/2026-10-05_tf2-feedback-replay-retry/next_steps.md)。
+
+## 2026-10-05 — TF2追加射撃の履歴がNNへ戻る経路だけを変えるTF2Fを固定
+
+変更前51785b2。元Agentのdeploy/親観測と保存5初変更原票を確認。6値は射撃ゲート後・発射承認前の指令を表し、TF2の発動は元標的range_ok=Falseなので元NNのゲート後履歴は無射撃になる。追加射撃後だけ親観測の返却6値をこの元履歴へ戻すTF2Fを実装。実last_action_obs/lastShotTimes/launchFlag/target/物理ゲートは一切書き換えず、他観測/NN重み/hidden/RNGへ直接変更なし。元希望標的のone-hot保持や全時刻無射撃化は採らない。物理の追加弾は他の観測に残るため学習分布との不整合は検証課題であり、改善を仮定しない。
+
+元TF2側録対TF2Fの固定6条件12診断、元全原票/保存9状態の元・介入行動/hidden/RNG/観測との照合、変更0対照の全一致を必須にする。全NNでmask-aware finite/hidden/形を検査。副作用なしの返却配列変更、初期/死機/非対象不変、env.stepが次観測を先に作る場合の時刻対応、全23 NotebookのAST/SHA、最初1対/全12/比較160/失敗停止のゲート、seed赤青平均の対応SEと悪化フラグをスタブ12群で検査合格。Macでモデル/ASRC/Ray/保存pickleを起動しない。Kaggle実NN未確認。
+
+全12独立原票合格後だけ新規seed26100510..29×赤青×H4/BenchMark×通常A/TF2F＝160試合を最大2系統で開始・回収。比較は事前固定・元TF2の標本を流用しない。主指標はH4相手のseed赤青平均対応差/SE、正の2 SE以上・エラー0・相手/陣営の負の2 SEなしなら独立追試候補、今回も自動採用なし。元Agent/L50/ZIP/旧RuleBasedV1/元30 helper/共有TF2/旧image/依存版/制限と正式no_candidate_selectedを保持。
+[実装・根拠・段階監視](../experiments/2026-10-05_tf2-feedback-channel/README.md)。
