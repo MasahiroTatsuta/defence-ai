@@ -1,0 +1,1021 @@
+{
+  "schema": 1,
+  "status": "implementation_frozen_before_remote_execution",
+  "hypothesis": "Parent remaining-missile scalar can independently change frozen L50 output after physical fallback; causal role not yet established.",
+  "diagnostic_only": true,
+  "performance_samples_added": 0,
+  "formal_selection": "no_candidate_selected",
+  "source_analysis_sha256": "4bc15951e9fac0b1e04a2ac809cd2bc3f926f1a10ac8bb6106f773cc29cc9f6f",
+  "source_inputs_sha256": "b1afe7c7205442aa4bef30b9ad0b16f4687b72c33b9d875738d7ff4fb755a82b",
+  "source_verification_sha256": "407f09874ffa4623b04773288946f817a685f1b66e85232e6356ce09ae921710",
+  "conditions": [
+    {
+      "condition": "immediate_steering",
+      "selection_rule": "only observed next-step steering divergence after first fallback",
+      "pair_id": 67,
+      "seed": 26100526,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF1",
+      "capture_time_s": 300.0,
+      "A_remaining": 2.0,
+      "TF2F_remaining": 1.0,
+      "anchors": {
+        "A": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job20/recovered/files/cpu_channel_retry_j20_20261005T110710Z_4c9449/matches/04_26100526_Red_H4_A",
+          "files_sha256": {
+            "0/validation_results.json": "4148b055127301d975ceb515877a2e4f0cd21aa04ce327796a8d4846a06d5657",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "c66b3c9dd2ed27c0a8c34ae8161953b43ab07a8666c11135dba28cdc62c7e7a8",
+            "channel_manifest.json": "8741ebfb94c9e0212a5a3261dea65602cee334fb8dc36154b2df36e84ceddaef",
+            "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+            "coordinate_ids.json": "010bb24e4c9a5e29d210ade2e7f34fe4a900373641dac18b40f196988138bd54",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+            "decision_manifest.json": "81f0c49b1e62409924e65faa2bebbd06074f248088f6b6e4c52f45f20fc8ba16",
+            "decisions.jsonl.gz": "e12104745e0b7a24b608f5d0dfeb4286163e77b6d24fccbd27d5fd9bd1675ff6",
+            "fallback.jsonl.gz": "891da002de9e48c887ee16bb180a5b01d75882717c64cf5ae130101b01103011",
+            "fallback_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+            "fallback_manifest.json": "3cc15e7f6e46d69c92b304b857e4c59fbaa785fae700210d3a066f90c5b05ca4",
+            "feedback_capture_manifest.json": "71bc1823516ad2c971b72d38e4c459bb292fe4518f107084f86e89ce6353a231",
+            "initial_config.json": "2692f436f19acf22c19ade7235b1135093fb268090ebbb6f73ee41ed1345f6f3",
+            "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+            "match.log": "271b8f05b58894564073c479a50383754e895b6ef9febc786b016c262936f3b0",
+            "metrics.json": "24f12179f39dc93b579c69a2b0d050816348ca03e3897359c700f072c35054fc",
+            "nn_validation_manifest.json": "8794b72849b5b8f20e24e3aef1cfc6651ed3550322d3dbcd7f6fd852c0d666ce",
+            "rng_initial.json": "0e147653f310929fc4fb8919155bee74f37fffa9a357159a29f9cafa5fa3d87e",
+            "shared_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+            "shared_manifest.json": "3cb94ee75a8b4b29c456cd3ab07456ce03e75330ab19a4ad290677d4a7f597e0",
+            "shared_missiles.jsonl.gz": "f7dd1461d05d934b643578edba474f404b3cadb6ccf4bfe9ee0c7135aaa9900e",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "30e63c92888bdfb081d77de174fb16907952d812b32092200184c889b439214c",
+            "trace_manifest.json": "c53a6425548d5749828fab14700a7d3df2745d72aa400a8cfc51e5fee496e2c5",
+            "track_ids.json": "efcc5ae968eb3f7bdad27f436b928f28afe843c004f5bb71f0b4ca89eb1820d2",
+            "weapon_pipeline.jsonl.gz": "cc73e1726a27e3643c3bff6d2b7fab90e3d4e303e108b02597ba1c2d1ead5aee"
+          },
+          "score": 0.3005833333333333,
+          "outcome": "loss",
+          "expected_next_action": [
+            {
+              "pitch": 0,
+              "shotInterval": 3,
+              "shotThreshold": 3,
+              "target": 2,
+              "turn": 4
+            }
+          ]
+        },
+        "TF2F": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job20/recovered/files/cpu_channel_retry_j20_20261005T110710Z_4c9449/matches/05_26100526_Red_H4_TF2F",
+          "files_sha256": {
+            "0/validation_results.json": "f18a8dc255925af16785f843f36fb1f7ec258e6ef73148ca644583cada84378a",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "b4ab2ff7713a9264ee866221409d378c61acbea061db14f9eefcf2e88bed25c0",
+            "channel_manifest.json": "b394997628c52508927325c114eae1c858e56367c44b0eee728ffefdf63cc1d4",
+            "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+            "coordinate_ids.json": "9f946a82dd23cecb85decff7ef299a30335667ac4debfa8f5e09aa67c949740f",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+            "decision_manifest.json": "cc236d9d350717d9fd1624981618833cbde9f14eafb0ae739fb6df25e3d62211",
+            "decisions.jsonl.gz": "300a5cdf3ea8f0dfcb22b288e3d8701050b44b2e27ecebef2e9f362667deee08",
+            "fallback.jsonl.gz": "c8d74edf9039e8d13e7c35e4c1229cba3661469cb5e4cc0acd9a7aff125b470d",
+            "fallback_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+            "fallback_manifest.json": "0b209092c7f34a4cd5978a833426509cd944e80779664a3db5f0be75da046746",
+            "feedback_capture_manifest.json": "a0128dbeec195d2a53c50b5e7c8149137f06752283c7581258db2700a86f1bb5",
+            "initial_config.json": "2692f436f19acf22c19ade7235b1135093fb268090ebbb6f73ee41ed1345f6f3",
+            "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+            "match.log": "8a7ef96db3d3e1a951df6204aceab4c876f95466e8a557565b12601f9471b1a5",
+            "metrics.json": "175230693b7eedaf830e995c06d191c1ca3ff75b10936fa26a82a35580c04e22",
+            "nn_validation_manifest.json": "91b2643eb9e7a0d70e6f48dd149a92da121bf0a5b1f9a9630784c870f7551e40",
+            "rng_initial.json": "0e147653f310929fc4fb8919155bee74f37fffa9a357159a29f9cafa5fa3d87e",
+            "shared_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+            "shared_manifest.json": "a80c0bb3ea5c96f5a7d2c0b98cec5132554d179f22c40e0924a83c044a6607e2",
+            "shared_missiles.jsonl.gz": "95595dea405b33c8442419ce33f0941fcf5a3b252ce146b5092843c68c73e046",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "3944e2c4f16118b8f2d43d76dcb86880bfa5d627ed68950eb6432da538478a82",
+            "trace_manifest.json": "74bfe0132b185482d9bbab67a17dddef9db375e3823dd850c5ad1ccdcca15183",
+            "track_ids.json": "ffbc72fca383415721a6807b9b19d9972e582ada76ca3418c888de0deb0056d0",
+            "weapon_pipeline.jsonl.gz": "f673b4c60df1a1b2855ea40047b1d19a003d90048fc8949f24792942f2614bdb"
+          },
+          "score": 0.2979166666666666,
+          "outcome": "loss",
+          "expected_next_action": [
+            {
+              "pitch": 0,
+              "shotInterval": 3,
+              "shotThreshold": 3,
+              "target": 2,
+              "turn": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "ammo_delta_same_steering",
+      "selection_rule": "smallest pair_id with ammo-only parent delta and equal next steering",
+      "pair_id": 0,
+      "seed": 26100510,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "asset": "Blue/BlueF2",
+      "capture_time_s": 243.0,
+      "A_remaining": 5.0,
+      "TF2F_remaining": 4.0,
+      "anchors": {
+        "A": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+          "files_sha256": {
+            "0/validation_results.json": "3c986d4d6aa9c3da83e364be0e60c0c8c3e30c8f48f25493f257b8eba8c7a8fd",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "a7b70fc2c1b4fd1a3de543462bd97a4c08e02412a3a94f13b722adbb4418320b",
+            "channel_manifest.json": "3940741ea0487e67dd18c6a6ce4d77b5c2ae0efa37afa13e53334fd6065d6b7e",
+            "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+            "coordinate_ids.json": "94c412193a69513f1e9fcf84f9bceec0195358f6df5bbc531f6fa7a0c31d134c",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+            "decision_manifest.json": "5485d76902ecc26185825f0df36ea5758975d9bca130c162b85cf5e2e29c7880",
+            "decisions.jsonl.gz": "8af1a0541b9ceb1bc3ecaab91c3ed1b63d672ce81d4551422d0a5712f4c36cfc",
+            "fallback.jsonl.gz": "9e930743c22684ade82154b7cd3d31f3b90e8ad655b2e55e8ea96bd6db6e17cd",
+            "fallback_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+            "fallback_manifest.json": "afec8bfd31bb6060cc22fa6deeb0df7aceae3e92ceb6cae6e7d29a4e16cdf919",
+            "feedback_capture_manifest.json": "d31016bd6978b2506be57288f5711898eff37639123d4bb552d07ba0a51fc2a2",
+            "initial_config.json": "c0e5df70a5b56be8479d63152429b14115e6063de37e7dc0a62e18029b2dbb63",
+            "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+            "match.log": "2eda38d60c5d2607fd874a6999d4d7ca9779688dd01a3fe85508c604bd079115",
+            "metrics.json": "fcbf16d6948676fc6a9a0900211ce8443847bcbd6dfbd8d5094d100daed83fdf",
+            "nn_validation_manifest.json": "ad8b44f38a6abaca11b1f50b28a9f041976956586c7c48031d9f6263e28393bc",
+            "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+            "shared_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+            "shared_manifest.json": "8d507e59073fc8fa9a3c6ef4c9c7bcf369b4ba4185d9afbd2032e5650e0ae04c",
+            "shared_missiles.jsonl.gz": "52684dc92af4cf166bcde0939ce7935afe42d70567f6e9d97360a3c18c65ece3",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "6af0730113df1b886cc1a5bf5717c37cb4f0bcf0179d15df34a6bde0d5c95025",
+            "trace_manifest.json": "8e2e752d567593706c6ae2505d0dc1121c839bd15dd8843fd68ec4dcdab9274d",
+            "track_ids.json": "2c0a5b84b441fda2ab4abd6c60e2c980732dd22fe4660d861a7b82400811e873",
+            "weapon_pipeline.jsonl.gz": "bd6fb1324065032f117b88d1f3ef1b8a214e3e9619b03a5c5027223083f53c76"
+          },
+          "score": 0.7545454545454545,
+          "outcome": "win",
+          "expected_next_action": [
+            {
+              "pitch": 6,
+              "shotInterval": 0,
+              "shotThreshold": 5,
+              "target": 3,
+              "turn": 8
+            }
+          ]
+        },
+        "TF2F": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/03_26100510_Blue_BenchMark_TF2F",
+          "files_sha256": {
+            "0/validation_results.json": "bce54908f9d4e4213a3a4656cde055ea3921977f9cf9f2b1ae15b87516506be4",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "38750557b5c2a11626abd93a3db4cde5a99cac87e8931a65c1b33b776ef94dc6",
+            "channel_manifest.json": "a94beb9ab21a42e705c207e1a09b147cd090ee3bf08a59092534db756559e0da",
+            "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+            "coordinate_ids.json": "abef7b7683747d1426145916f2cde728d6b278788f3a0145d907619140265fcf",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+            "decision_manifest.json": "241d0f3054d88d5b87993912c3a29865ab6c928fffd254ba281dac5f1c67ae64",
+            "decisions.jsonl.gz": "ce1e46b3734de8ad23f3a1467ae53fc089f28ce9640e48352a00d2f310d63377",
+            "fallback.jsonl.gz": "88a0435e7010fcd63cb36c82c65e70307bc547a99279aeca5fa01946808ac10d",
+            "fallback_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+            "fallback_manifest.json": "0707503f573962bad69eb1e7b61ab42cd54fd081c28168103b4d742a673fb966",
+            "feedback_capture_manifest.json": "95375665a11fda1a7f0eaac6401dfa542dc513746a96f35ecf9123832dfcbdda",
+            "initial_config.json": "c0e5df70a5b56be8479d63152429b14115e6063de37e7dc0a62e18029b2dbb63",
+            "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+            "match.log": "ee67cb3256b1dc4f68c985496dcffdc44413249435c88d7a3006c9c9c3f5bc73",
+            "metrics.json": "0c877fbd162d2818cbffd034f6341c9f7251ae0936f9c19191bcc3e1e120f86b",
+            "nn_validation_manifest.json": "4b552ec854ed00371ce1415bcff14851e528f4758c6464eaa7b2a35338fb3234",
+            "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+            "shared_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+            "shared_manifest.json": "1965ea44d03eb43e3e08a61d74778f61670acde6913d66d6fadbfb4fe800edb3",
+            "shared_missiles.jsonl.gz": "baa35c6257939b6b5dd843b2f8f8cfeb954815a169d63c9a095e13ac29d77955",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "85ca6c32e431a56f089f4aeb26dbc3a5c7907a92421253f67f8d6491afcf1605",
+            "trace_manifest.json": "f47d6275a3be1ecaf543eaadbac06970ea62c6b02ca002d9ec7317ea4977050f",
+            "track_ids.json": "53263c64080aa03b43d8ce680853809963c98e2832eb349ef78d20d256de76fe",
+            "weapon_pipeline.jsonl.gz": "ada4eb1796f4ef091e45aa807587f5bdd92a6926d9bd8ea3879ce4b23875889c"
+          },
+          "score": 0.7749999999999999,
+          "outcome": "win",
+          "expected_next_action": [
+            {
+              "pitch": 6,
+              "shotInterval": 0,
+              "shotThreshold": 5,
+              "target": 3,
+              "turn": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "condition": "same_input_control",
+      "selection_rule": "smallest pair_id with identical next observation excerpts",
+      "pair_id": 3,
+      "seed": 26100510,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF1",
+      "capture_time_s": 519.0,
+      "A_remaining": 5.0,
+      "TF2F_remaining": 5.0,
+      "anchors": {
+        "A": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+          "files_sha256": {
+            "0/validation_results.json": "467ca4af159f9bf02692a5b888aa1a0567ec16db77f7d9a266884040ca3174de",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "9b5928f2d3c3bfe045e37b8b1e96018f3118602d3a9cf59ce173154093fb376d",
+            "channel_manifest.json": "6bd11d6b476b9cf9d5acc0c533cfd772f9dd1a266d180df4cad23f64d3013906",
+            "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+            "coordinate_ids.json": "bfb8cfe66402acde49a61a1a605f415772474d1dcfaccd689668048695c73d88",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+            "decision_manifest.json": "8f1bcc392ede4ce2c887f3888bde3d31eb1644dc7b04eb0c4c8eb90b5df06409",
+            "decisions.jsonl.gz": "cb162b4d1c1d7f36d76ec0bffe92d97a488ff32f5fb99bef7267cae65d2daf4d",
+            "fallback.jsonl.gz": "1e03c3b88b79cbda2c8e0e8172423fcfb412e1d97cd9db9a5af8f1d27ad75010",
+            "fallback_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+            "fallback_manifest.json": "fd7bfd0c3c8cce7e6001d3eb56f16d7d86bec38e804b5e90275432e194709cdb",
+            "feedback_capture_manifest.json": "050d5959b8cff195af8b6cd233c299cd4d088f1c9bb5ab2289e5f6d748076465",
+            "initial_config.json": "0b624eda9a5936314c03b34ac560a8fbe30943aac329b137892f104e2daff912",
+            "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+            "match.log": "411974563f40875b77133904c6f0e309f0e1aed7764dcb138cfdd6c32ce2bbc6",
+            "metrics.json": "25eb6556a2ca73e2b901ad1070c81118a399db3ce667b5415181dc289c4dd1c1",
+            "nn_validation_manifest.json": "e4734e46b7635dcfb540528c79423bcfc21322031aac9e38b5b87912d0d120bd",
+            "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+            "shared_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+            "shared_manifest.json": "c65cc06f73a150865961d65920e390dc5c0aa769a39f467055bc45bd4a4cf9db",
+            "shared_missiles.jsonl.gz": "4ffbd82d67a93b5e20ab59de32643d402912f59eab0ef201fd35f67c385d90d9",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "4642bf6baf525fc499f9a331ee43ec9b87a27c2c2a2310c8cf8b59fce7a49918",
+            "trace_manifest.json": "c288b55f7dd44fcddbe10f80eb67663f469bed25d9b1f9c283e97c7f7b1bc7a3",
+            "track_ids.json": "669843f47c5bbaf9beb53367ccc34dcb3527f46495d43777f1ea6cc8a0c2331d",
+            "weapon_pipeline.jsonl.gz": "843fa51d8e97b6d6bd10e161f7992120dc166c864721a3c6b68e07cc173e2e5d"
+          },
+          "score": 0.3147142857142857,
+          "outcome": "loss",
+          "expected_next_action": [
+            {
+              "pitch": 6,
+              "shotInterval": 0,
+              "shotThreshold": 1,
+              "target": 2,
+              "turn": 10
+            }
+          ]
+        },
+        "TF2F": {
+          "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/05_26100510_Red_H4_TF2F",
+          "files_sha256": {
+            "0/validation_results.json": "89beb0981ef25d2751130cb45b73ed0603e4b0d49e2bfc05c0f015bc504bb5dd",
+            "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+            "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+            "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+            "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+            "channel.jsonl.gz": "87d998edc33a11915b9f50df6845acbd404196249a8eb012472b1ddd8c67baf0",
+            "channel_manifest.json": "36071bea0e3bcb08982b2cba2450723da313c5a161f3224f48a84afb82b4e194",
+            "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+            "coordinate_ids.json": "1c3535a1495700d6564ce5ccec14facdde01fb0dc74e759f0d47c1204585655d",
+            "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+            "decision_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+            "decision_manifest.json": "82cd0d05b7a4776305467b0edaf1ae8513f40297e256a9b7b6d1a1cebc883271",
+            "decisions.jsonl.gz": "2f419bd24c7f918369d8d9a3ed461f2bf9b54495b00e8a5aa6cbd07dc43e17e6",
+            "fallback.jsonl.gz": "240ee5c333fe83e8f1f77e1b7b72eec818f055f0fc77beb4c2fed4e228480a83",
+            "fallback_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+            "fallback_manifest.json": "30c572cdffd68c4ecd83b5a0472af0abef9c4715ad8cf9769f81dedc2709cdc5",
+            "feedback_capture_manifest.json": "4e95cfd2344753c7e7b8ff1c10bc7d28962cad72a6422ee62eb82315821682ab",
+            "initial_config.json": "0b624eda9a5936314c03b34ac560a8fbe30943aac329b137892f104e2daff912",
+            "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+            "match.log": "8838d68fdc0594377e85006716f9d3592c4110d9bf314ee77420073d0b340b2c",
+            "metrics.json": "1e90065b87c4ebf9d614cc3d27b508569fc074500d29b8f94bc96fd385e73335",
+            "nn_validation_manifest.json": "e4734e46b7635dcfb540528c79423bcfc21322031aac9e38b5b87912d0d120bd",
+            "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+            "shared_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+            "shared_manifest.json": "8bcd987ff22fa3fc15454eec1ebfb4db265e65cf0f61f973e17c29ef0fbcee85",
+            "shared_missiles.jsonl.gz": "a9447bacf2a38b04e7fdaf271b8220a5d6a41d12c7613411df6fc2ded5c789fe",
+            "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+            "trace.jsonl.gz": "e36c17cef87fa6b5c436de4ca98ec4e03dca2167b9afc75a8837cd1cdb7d3633",
+            "trace_manifest.json": "5535983cd2a940c4660fccf3b8cccc22f1b0d96f228e3a04acdfb1e771b86648",
+            "track_ids.json": "8fad4896af10b4588c2716bab67345ce8d33b79a3e4a8a6b70e7b147f984a73f",
+            "weapon_pipeline.jsonl.gz": "6409238c2f7ae1af1dce03032485d77d001eb2cb328df2f95c835f56f6b4a262"
+          },
+          "score": 0.3147142857142857,
+          "outcome": "loss",
+          "expected_next_action": [
+            {
+              "pitch": 6,
+              "shotInterval": 0,
+              "shotThreshold": 1,
+              "target": 2,
+              "turn": 10
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paired_capture_matches": 6,
+  "replay_forward_calls": 12,
+  "first_gate_matches": 2,
+  "first_gate_forward_calls": 4,
+  "schedule": "first A/TF2F capture pair -> raw/anchor and original replay/exact same-input checks -> remaining4 capture max2 -> remaining8 single-step replays",
+  "intervention": {
+    "target": "TF2F saved NN obs parent[0,17]",
+    "value": "same-time A remaining scalar recorded in condition",
+    "shape_and_dtype": "preserve original float32 array",
+    "allowed_changed_bytes": "parent column17 only; no other obs/masks/hidden/RNG/buffers/physical values",
+    "physically_consistent_policy_claim": false
+  },
+  "per_condition_forward_calls": [
+    "A original saved snapshot",
+    "TF2F original saved snapshot",
+    "TF2F same-input repeat",
+    "TF2F parent17-only intervention"
+  ],
+  "gates": [
+    "old full A/TF2F physical/action/observation/result anchors exactly reproduced by read-only capture",
+    "original snapshot action/hidden-after/RNG-advance exactly reproduced for A and TF2F",
+    "TF2F same-input repeat exactly equal; control parent scalar unchanged must be byte-identical",
+    "allow only frozen masked -inf; reject NaN/+inf/legal -inf/hidden nonfinite; preserve lossless arrays",
+    "parent17 is remaining ammunition in evaluated source/config; all other input bytes unchanged",
+    "do not demand intervention changes action: positive and negative results are both valid diagnostics"
+  ],
+  "environment": {
+    "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+    "cpu": true,
+    "internet": false,
+    "weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+    "action_seconds": 3.0,
+    "rss_gib": 7.5,
+    "match_seconds": 1800,
+    "maximum_parallel_jobs": 2,
+    "local_nn_ray_simulator_forbidden": true
+  },
+  "implementation_required": [
+    "save preimplementation commit; preserve current user edits",
+    "new capture/replay Notebook/helper; preserve prior snapshots/locks/results and original frozen helpers",
+    "save full actual NN obs, per-Agent hidden and Python/NumPy/torch RNG before and after inference",
+    "independent raw and IEEE array verification; preserve error evidence, stop new starts on failure",
+    "GET-check actual image/Input versions before execution; exact replay failures are not relaxed"
+  ],
+  "caveats": [
+    "Cases selected after results are diagnostic only, not independent performance evidence.",
+    "Restoring ammo while keeping an additional missile is deliberately inconsistent for one-input diagnosis.",
+    "Do not implement a policy that hides ammo, or launch fresh performance comparisons from this evidence.",
+    "Full NN performance snapshots were not captured in these 160 matches; observation logs cannot substitute."
+  ],
+  "preimplementation_commit": "8126bf9",
+  "maximum_parallel_jobs": 2,
+  "auto_adopt": false,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "original_plan_sha256": "8dedfb10cd6319b10f4a102838951542fb1603906fd2bf3c865f3ed0ac917c00",
+  "capture_matches": 6,
+  "replay_inferences": 12,
+  "match_timeout_seconds": 1800,
+  "action_timeout_seconds": 3.0,
+  "memory_limit_gib": 7.5,
+  "parallel_execution_authorized": true,
+  "remote_image_recheck_required": true,
+  "source_design_sha256": "9852250fcaf7773d9ba7c3d577844c0a7234430a6f6e62e2a7d0969d22e611ac",
+  "source_pins": {
+    "experiments/2026-10-05_tf2f-postmortem/next_plan.json": "8dedfb10cd6319b10f4a102838951542fb1603906fd2bf3c865f3ed0ac917c00",
+    "experiments/2026-10-05_tf2f-postmortem/analysis.json": "4bc15951e9fac0b1e04a2ac809cd2bc3f926f1a10ac8bb6106f773cc29cc9f6f",
+    "experiments/2026-10-05_tf2f-postmortem/input_details.json": "b1afe7c7205442aa4bef30b9ad0b16f4687b72c33b9d875738d7ff4fb755a82b",
+    "experiments/2026-10-05_tf2f-postmortem/verification.json": "407f09874ffa4623b04773288946f817a685f1b66e85232e6356ce09ae921710"
+  },
+  "local_dependencies_sha256": {
+    "experiments/2026-10-03_tf1-resumption/common.py": "7c1c75c9f49d859670adf04082b9c37db15d8b07de8d6b81da33cfd390037334",
+    "experiments/2026-10-03_tf1-resumption/api.py": "0dbdff10edd5c9321303150f76b5476d91d9af2c1da434908f7fc72ffde37adf",
+    "kaggle_nb/fetch_kernel.py": "372fa63040d038c22a1b747a3e3616d478da7e004bce3ff352d93dadf97ca15c",
+    "experiments/2026-10-02_tf1-fresh/fresh_analysis.py": "752e82d7790baa7144040c01df6c080da9885f65f0152fb5e4ee13681de3891b"
+  },
+  "core_helper_sha256": {
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+    "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+    "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+    "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+    "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+    "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+    "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+    "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+    "compare_validate.py": "c9b86d9f824f9674c502efbc2a5c9d8855a4e93d6ae3d45151cd0165283af017",
+    "inspect_decisions.py": "a438908c903595fc338f974c4cb71081a83b03c00201b7f13c32c4ce940efcfc",
+    "check_outputs.py": "486cf822689b0db0117ca373a6b0af926d4977de2db1301db5bebc2ce570a9be",
+    "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+    "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+    "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "cold_action_timing.py": "efd2cdecf401c12407e743d555c4468bd6eb1e22872c7f22c460af0b166addb8",
+    "shadow_core.py": "76e552aeb043b6ab3ea22cf9ae6ed9b7117e0ed4506245c6133ecadace535f66",
+    "shadow_runtime.py": "62ba87f8f67d32983ce42752ddcb285e565a0a6da5e284b15e9a1ea1a4f610bf",
+    "fallback_core.py": "943fd9079115d5d20527d9c7218ec278833af14b7591bea7137e1c6e51f44f51",
+    "fallback_runtime.py": "b03c0d18c52b175028518f4480e8f3159fcd8e239b24f49f63934d57ce793b15",
+    "fallback_validate.py": "5ed0e0d886fe53e10dc68fce7984657a62b5fbcddd04e72babfde6b35d4d5376",
+    "fallback_verify.py": "e34e1f687b5029e83c1bdc724020d33f04d8600b2723d7b198e725240da50bd4",
+    "export_fallback.py": "0f8f6860f8ac360cb42adc6621df986159f910420ecb62527d6f8f87990d4036"
+  },
+  "extra_helper_sha256": {
+    "shared_core.py": "1cf4ca15c5bd9d7cc97d11a50e95aaf39c9f56d4e1ca65a7fde42c53c1060fd8",
+    "shared_runtime.py": "a1a30a04340a92dd7edc63d628d7b57b3c337ab241af4151458356462b63a733",
+    "shared_validate.py": "7935a6581ec2c8ad9497f63cb527cdc37f24acb7bf5c2bf070698daf8c0ac4ae",
+    "shared_verify.py": "dfb667558ef714f07c29e5a9d46df84287aaad67dc4d1e9172acb898d1ca6a2a",
+    "snapshot_core.py": "853df6f35ff45d666b4614fdb2d908486229f902ca3ddb9cb64f92b14a01eb58",
+    "capture_runtime.py": "d446a18b58f3a18cb2213577aff72d96ffa198e0e1c7e9e4fd7d99b4c0de4504",
+    "capture_verify.py": "9c4a448d8720a82a312bbb84bbd9e6204e6ebb0527896b1860c66656c7bd3e33",
+    "logits_check.py": "2e1678920a1c452821c1d7272ecc5955726beddc696bc30c4439cc9a4ae4eba1",
+    "channel_core.py": "d8e9796f6e16d6b6fde1963a8432ce3b24b6ef779ee9775af4923a39543056e4",
+    "channel_runtime.py": "89f4247231c03f7c321728155e707e7563f651ab31f10cf8bfb4b1ab483cb920",
+    "channel_capture.py": "c63346b99d5a95f0803394f37ffb7f4ca064931e7e1a2405e024a55936ee111e",
+    "channel_validate.py": "a3ca1a4f4cc6f980cd5f1f8f0e41aa4a34e6ce859be41267988d67dfd9b18647",
+    "channel_verify.py": "7f39203104a9172ded686be83c0b4d7549cfc07cb7f9f6852f476aa849fd6be5",
+    "ammo_core.py": "541b13722ccce5e9ba85a9a2389ab4736ea8844591e969f2805cea12dde811da",
+    "ammo_capture.py": "80aa0a851bd36b4f2745d9eb55213b9f601fd570f59ba2d5c28a5738bf6108a6",
+    "ammo_validate.py": "2a022c65c471b747206eae0ad776c0136187d0226a261450d0bc24f587ae117d",
+    "ammo_verify.py": "bb554a6f7c8789caab31a3b250575a41e76f5dcd19e67a49ad85d73691a7cc9a",
+    "replay_one.py": "7ab56a7af2ab6fae2625cc5c50b762f2af96ab1bf4c92bd5c8a9799ff4b347c9"
+  },
+  "runner_sha256": {
+    "run_capture.py": "18669ef6e5a7f3e35329d90252f4254e2fcee035a546c24350614733df8926f5",
+    "run_replay.py": "6af7da1a5cb69ce785c50f2ff974dda758fe7e1fb4c7d974142e7e7f8a686375"
+  },
+  "fixed_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "anchors": {
+    "0": {
+      "A": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job20/recovered/files/cpu_channel_retry_j20_20261005T110710Z_4c9449/matches/04_26100526_Red_H4_A",
+        "files_sha256": {
+          "0/validation_results.json": "4148b055127301d975ceb515877a2e4f0cd21aa04ce327796a8d4846a06d5657",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "c66b3c9dd2ed27c0a8c34ae8161953b43ab07a8666c11135dba28cdc62c7e7a8",
+          "channel_manifest.json": "8741ebfb94c9e0212a5a3261dea65602cee334fb8dc36154b2df36e84ceddaef",
+          "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+          "coordinate_ids.json": "010bb24e4c9a5e29d210ade2e7f34fe4a900373641dac18b40f196988138bd54",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+          "decision_manifest.json": "81f0c49b1e62409924e65faa2bebbd06074f248088f6b6e4c52f45f20fc8ba16",
+          "decisions.jsonl.gz": "e12104745e0b7a24b608f5d0dfeb4286163e77b6d24fccbd27d5fd9bd1675ff6",
+          "fallback.jsonl.gz": "891da002de9e48c887ee16bb180a5b01d75882717c64cf5ae130101b01103011",
+          "fallback_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+          "fallback_manifest.json": "3cc15e7f6e46d69c92b304b857e4c59fbaa785fae700210d3a066f90c5b05ca4",
+          "feedback_capture_manifest.json": "71bc1823516ad2c971b72d38e4c459bb292fe4518f107084f86e89ce6353a231",
+          "initial_config.json": "2692f436f19acf22c19ade7235b1135093fb268090ebbb6f73ee41ed1345f6f3",
+          "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+          "match.log": "271b8f05b58894564073c479a50383754e895b6ef9febc786b016c262936f3b0",
+          "metrics.json": "24f12179f39dc93b579c69a2b0d050816348ca03e3897359c700f072c35054fc",
+          "nn_validation_manifest.json": "8794b72849b5b8f20e24e3aef1cfc6651ed3550322d3dbcd7f6fd852c0d666ce",
+          "rng_initial.json": "0e147653f310929fc4fb8919155bee74f37fffa9a357159a29f9cafa5fa3d87e",
+          "shared_coordinate_ids.json": "03b2dd5fa9c1b461da916469f588e209b20168a58310914336e5529b1f39ebf6",
+          "shared_manifest.json": "3cb94ee75a8b4b29c456cd3ab07456ce03e75330ab19a4ad290677d4a7f597e0",
+          "shared_missiles.jsonl.gz": "f7dd1461d05d934b643578edba474f404b3cadb6ccf4bfe9ee0c7135aaa9900e",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "30e63c92888bdfb081d77de174fb16907952d812b32092200184c889b439214c",
+          "trace_manifest.json": "c53a6425548d5749828fab14700a7d3df2745d72aa400a8cfc51e5fee496e2c5",
+          "track_ids.json": "efcc5ae968eb3f7bdad27f436b928f28afe843c004f5bb71f0b4ca89eb1820d2",
+          "weapon_pipeline.jsonl.gz": "cc73e1726a27e3643c3bff6d2b7fab90e3d4e303e108b02597ba1c2d1ead5aee"
+        },
+        "score": 0.3005833333333333,
+        "outcome": "loss",
+        "expected_next_action": [
+          {
+            "pitch": 0,
+            "shotInterval": 3,
+            "shotThreshold": 3,
+            "target": 2,
+            "turn": 4
+          }
+        ],
+        "source_run": "cpu_channel_retry_j20_20261005T110710Z_4c9449",
+        "source_match": "matches/04_26100526_Red_H4_A"
+      },
+      "TF2F": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job20/recovered/files/cpu_channel_retry_j20_20261005T110710Z_4c9449/matches/05_26100526_Red_H4_TF2F",
+        "files_sha256": {
+          "0/validation_results.json": "f18a8dc255925af16785f843f36fb1f7ec258e6ef73148ca644583cada84378a",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "b4ab2ff7713a9264ee866221409d378c61acbea061db14f9eefcf2e88bed25c0",
+          "channel_manifest.json": "b394997628c52508927325c114eae1c858e56367c44b0eee728ffefdf63cc1d4",
+          "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+          "coordinate_ids.json": "9f946a82dd23cecb85decff7ef299a30335667ac4debfa8f5e09aa67c949740f",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+          "decision_manifest.json": "cc236d9d350717d9fd1624981618833cbde9f14eafb0ae739fb6df25e3d62211",
+          "decisions.jsonl.gz": "300a5cdf3ea8f0dfcb22b288e3d8701050b44b2e27ecebef2e9f362667deee08",
+          "fallback.jsonl.gz": "c8d74edf9039e8d13e7c35e4c1229cba3661469cb5e4cc0acd9a7aff125b470d",
+          "fallback_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+          "fallback_manifest.json": "0b209092c7f34a4cd5978a833426509cd944e80779664a3db5f0be75da046746",
+          "feedback_capture_manifest.json": "a0128dbeec195d2a53c50b5e7c8149137f06752283c7581258db2700a86f1bb5",
+          "initial_config.json": "2692f436f19acf22c19ade7235b1135093fb268090ebbb6f73ee41ed1345f6f3",
+          "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+          "match.log": "8a7ef96db3d3e1a951df6204aceab4c876f95466e8a557565b12601f9471b1a5",
+          "metrics.json": "175230693b7eedaf830e995c06d191c1ca3ff75b10936fa26a82a35580c04e22",
+          "nn_validation_manifest.json": "91b2643eb9e7a0d70e6f48dd149a92da121bf0a5b1f9a9630784c870f7551e40",
+          "rng_initial.json": "0e147653f310929fc4fb8919155bee74f37fffa9a357159a29f9cafa5fa3d87e",
+          "shared_coordinate_ids.json": "ae171fd85938777e0eea63d43cc527d157349fe4939e13d1ab9ad7c911cafe5d",
+          "shared_manifest.json": "a80c0bb3ea5c96f5a7d2c0b98cec5132554d179f22c40e0924a83c044a6607e2",
+          "shared_missiles.jsonl.gz": "95595dea405b33c8442419ce33f0941fcf5a3b252ce146b5092843c68c73e046",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "3944e2c4f16118b8f2d43d76dcb86880bfa5d627ed68950eb6432da538478a82",
+          "trace_manifest.json": "74bfe0132b185482d9bbab67a17dddef9db375e3823dd850c5ad1ccdcca15183",
+          "track_ids.json": "ffbc72fca383415721a6807b9b19d9972e582ada76ca3418c888de0deb0056d0",
+          "weapon_pipeline.jsonl.gz": "f673b4c60df1a1b2855ea40047b1d19a003d90048fc8949f24792942f2614bdb"
+        },
+        "score": 0.2979166666666666,
+        "outcome": "loss",
+        "expected_next_action": [
+          {
+            "pitch": 0,
+            "shotInterval": 3,
+            "shotThreshold": 3,
+            "target": 2,
+            "turn": 9
+          }
+        ],
+        "source_run": "cpu_channel_retry_j20_20261005T110710Z_4c9449",
+        "source_match": "matches/05_26100526_Red_H4_TF2F"
+      }
+    },
+    "1": {
+      "A": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+        "files_sha256": {
+          "0/validation_results.json": "3c986d4d6aa9c3da83e364be0e60c0c8c3e30c8f48f25493f257b8eba8c7a8fd",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "a7b70fc2c1b4fd1a3de543462bd97a4c08e02412a3a94f13b722adbb4418320b",
+          "channel_manifest.json": "3940741ea0487e67dd18c6a6ce4d77b5c2ae0efa37afa13e53334fd6065d6b7e",
+          "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+          "coordinate_ids.json": "94c412193a69513f1e9fcf84f9bceec0195358f6df5bbc531f6fa7a0c31d134c",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+          "decision_manifest.json": "5485d76902ecc26185825f0df36ea5758975d9bca130c162b85cf5e2e29c7880",
+          "decisions.jsonl.gz": "8af1a0541b9ceb1bc3ecaab91c3ed1b63d672ce81d4551422d0a5712f4c36cfc",
+          "fallback.jsonl.gz": "9e930743c22684ade82154b7cd3d31f3b90e8ad655b2e55e8ea96bd6db6e17cd",
+          "fallback_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+          "fallback_manifest.json": "afec8bfd31bb6060cc22fa6deeb0df7aceae3e92ceb6cae6e7d29a4e16cdf919",
+          "feedback_capture_manifest.json": "d31016bd6978b2506be57288f5711898eff37639123d4bb552d07ba0a51fc2a2",
+          "initial_config.json": "c0e5df70a5b56be8479d63152429b14115e6063de37e7dc0a62e18029b2dbb63",
+          "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+          "match.log": "2eda38d60c5d2607fd874a6999d4d7ca9779688dd01a3fe85508c604bd079115",
+          "metrics.json": "fcbf16d6948676fc6a9a0900211ce8443847bcbd6dfbd8d5094d100daed83fdf",
+          "nn_validation_manifest.json": "ad8b44f38a6abaca11b1f50b28a9f041976956586c7c48031d9f6263e28393bc",
+          "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+          "shared_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+          "shared_manifest.json": "8d507e59073fc8fa9a3c6ef4c9c7bcf369b4ba4185d9afbd2032e5650e0ae04c",
+          "shared_missiles.jsonl.gz": "52684dc92af4cf166bcde0939ce7935afe42d70567f6e9d97360a3c18c65ece3",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "6af0730113df1b886cc1a5bf5717c37cb4f0bcf0179d15df34a6bde0d5c95025",
+          "trace_manifest.json": "8e2e752d567593706c6ae2505d0dc1121c839bd15dd8843fd68ec4dcdab9274d",
+          "track_ids.json": "2c0a5b84b441fda2ab4abd6c60e2c980732dd22fe4660d861a7b82400811e873",
+          "weapon_pipeline.jsonl.gz": "bd6fb1324065032f117b88d1f3ef1b8a214e3e9619b03a5c5027223083f53c76"
+        },
+        "score": 0.7545454545454545,
+        "outcome": "win",
+        "expected_next_action": [
+          {
+            "pitch": 6,
+            "shotInterval": 0,
+            "shotThreshold": 5,
+            "target": 3,
+            "turn": 8
+          }
+        ],
+        "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+        "source_match": "matches/02_26100510_Blue_BenchMark_A"
+      },
+      "TF2F": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/03_26100510_Blue_BenchMark_TF2F",
+        "files_sha256": {
+          "0/validation_results.json": "bce54908f9d4e4213a3a4656cde055ea3921977f9cf9f2b1ae15b87516506be4",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "38750557b5c2a11626abd93a3db4cde5a99cac87e8931a65c1b33b776ef94dc6",
+          "channel_manifest.json": "a94beb9ab21a42e705c207e1a09b147cd090ee3bf08a59092534db756559e0da",
+          "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+          "coordinate_ids.json": "abef7b7683747d1426145916f2cde728d6b278788f3a0145d907619140265fcf",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+          "decision_manifest.json": "241d0f3054d88d5b87993912c3a29865ab6c928fffd254ba281dac5f1c67ae64",
+          "decisions.jsonl.gz": "ce1e46b3734de8ad23f3a1467ae53fc089f28ce9640e48352a00d2f310d63377",
+          "fallback.jsonl.gz": "88a0435e7010fcd63cb36c82c65e70307bc547a99279aeca5fa01946808ac10d",
+          "fallback_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+          "fallback_manifest.json": "0707503f573962bad69eb1e7b61ab42cd54fd081c28168103b4d742a673fb966",
+          "feedback_capture_manifest.json": "95375665a11fda1a7f0eaac6401dfa542dc513746a96f35ecf9123832dfcbdda",
+          "initial_config.json": "c0e5df70a5b56be8479d63152429b14115e6063de37e7dc0a62e18029b2dbb63",
+          "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+          "match.log": "ee67cb3256b1dc4f68c985496dcffdc44413249435c88d7a3006c9c9c3f5bc73",
+          "metrics.json": "0c877fbd162d2818cbffd034f6341c9f7251ae0936f9c19191bcc3e1e120f86b",
+          "nn_validation_manifest.json": "4b552ec854ed00371ce1415bcff14851e528f4758c6464eaa7b2a35338fb3234",
+          "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+          "shared_coordinate_ids.json": "602122c2f67d81fed92e370859d93125f039926cb807ba67f2e6bad2ed5ceccc",
+          "shared_manifest.json": "1965ea44d03eb43e3e08a61d74778f61670acde6913d66d6fadbfb4fe800edb3",
+          "shared_missiles.jsonl.gz": "baa35c6257939b6b5dd843b2f8f8cfeb954815a169d63c9a095e13ac29d77955",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "85ca6c32e431a56f089f4aeb26dbc3a5c7907a92421253f67f8d6491afcf1605",
+          "trace_manifest.json": "f47d6275a3be1ecaf543eaadbac06970ea62c6b02ca002d9ec7317ea4977050f",
+          "track_ids.json": "53263c64080aa03b43d8ce680853809963c98e2832eb349ef78d20d256de76fe",
+          "weapon_pipeline.jsonl.gz": "ada4eb1796f4ef091e45aa807587f5bdd92a6926d9bd8ea3879ce4b23875889c"
+        },
+        "score": 0.7749999999999999,
+        "outcome": "win",
+        "expected_next_action": [
+          {
+            "pitch": 6,
+            "shotInterval": 0,
+            "shotThreshold": 5,
+            "target": 3,
+            "turn": 8
+          }
+        ],
+        "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+        "source_match": "matches/03_26100510_Blue_BenchMark_TF2F"
+      }
+    },
+    "2": {
+      "A": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+        "files_sha256": {
+          "0/validation_results.json": "467ca4af159f9bf02692a5b888aa1a0567ec16db77f7d9a266884040ca3174de",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "9b5928f2d3c3bfe045e37b8b1e96018f3118602d3a9cf59ce173154093fb376d",
+          "channel_manifest.json": "6bd11d6b476b9cf9d5acc0c533cfd772f9dd1a266d180df4cad23f64d3013906",
+          "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+          "coordinate_ids.json": "bfb8cfe66402acde49a61a1a605f415772474d1dcfaccd689668048695c73d88",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+          "decision_manifest.json": "8f1bcc392ede4ce2c887f3888bde3d31eb1644dc7b04eb0c4c8eb90b5df06409",
+          "decisions.jsonl.gz": "cb162b4d1c1d7f36d76ec0bffe92d97a488ff32f5fb99bef7267cae65d2daf4d",
+          "fallback.jsonl.gz": "1e03c3b88b79cbda2c8e0e8172423fcfb412e1d97cd9db9a5af8f1d27ad75010",
+          "fallback_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+          "fallback_manifest.json": "fd7bfd0c3c8cce7e6001d3eb56f16d7d86bec38e804b5e90275432e194709cdb",
+          "feedback_capture_manifest.json": "050d5959b8cff195af8b6cd233c299cd4d088f1c9bb5ab2289e5f6d748076465",
+          "initial_config.json": "0b624eda9a5936314c03b34ac560a8fbe30943aac329b137892f104e2daff912",
+          "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+          "match.log": "411974563f40875b77133904c6f0e309f0e1aed7764dcb138cfdd6c32ce2bbc6",
+          "metrics.json": "25eb6556a2ca73e2b901ad1070c81118a399db3ce667b5415181dc289c4dd1c1",
+          "nn_validation_manifest.json": "e4734e46b7635dcfb540528c79423bcfc21322031aac9e38b5b87912d0d120bd",
+          "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+          "shared_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+          "shared_manifest.json": "c65cc06f73a150865961d65920e390dc5c0aa769a39f467055bc45bd4a4cf9db",
+          "shared_missiles.jsonl.gz": "4ffbd82d67a93b5e20ab59de32643d402912f59eab0ef201fd35f67c385d90d9",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "4642bf6baf525fc499f9a331ee43ec9b87a27c2c2a2310c8cf8b59fce7a49918",
+          "trace_manifest.json": "c288b55f7dd44fcddbe10f80eb67663f469bed25d9b1f9c283e97c7f7b1bc7a3",
+          "track_ids.json": "669843f47c5bbaf9beb53367ccc34dcb3527f46495d43777f1ea6cc8a0c2331d",
+          "weapon_pipeline.jsonl.gz": "843fa51d8e97b6d6bd10e161f7992120dc166c864721a3c6b68e07cc173e2e5d"
+        },
+        "score": 0.3147142857142857,
+        "outcome": "loss",
+        "expected_next_action": [
+          {
+            "pitch": 6,
+            "shotInterval": 0,
+            "shotThreshold": 1,
+            "target": 2,
+            "turn": 10
+          }
+        ],
+        "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+        "source_match": "matches/04_26100510_Red_H4_A"
+      },
+      "TF2F": {
+        "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/05_26100510_Red_H4_TF2F",
+        "files_sha256": {
+          "0/validation_results.json": "89beb0981ef25d2751130cb45b73ed0603e4b0d49e2bfc05c0f015bc504bb5dd",
+          "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+          "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+          "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+          "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "channel.jsonl.gz": "87d998edc33a11915b9f50df6845acbd404196249a8eb012472b1ddd8c67baf0",
+          "channel_manifest.json": "36071bea0e3bcb08982b2cba2450723da313c5a161f3224f48a84afb82b4e194",
+          "channel_mode.json": "0cb2ab55c5b3e89841247e875ecdc7ac294030b5676845a23e1054b13a04915e",
+          "coordinate_ids.json": "1c3535a1495700d6564ce5ccec14facdde01fb0dc74e759f0d47c1204585655d",
+          "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+          "decision_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+          "decision_manifest.json": "82cd0d05b7a4776305467b0edaf1ae8513f40297e256a9b7b6d1a1cebc883271",
+          "decisions.jsonl.gz": "2f419bd24c7f918369d8d9a3ed461f2bf9b54495b00e8a5aa6cbd07dc43e17e6",
+          "fallback.jsonl.gz": "240ee5c333fe83e8f1f77e1b7b72eec818f055f0fc77beb4c2fed4e228480a83",
+          "fallback_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+          "fallback_manifest.json": "30c572cdffd68c4ecd83b5a0472af0abef9c4715ad8cf9769f81dedc2709cdc5",
+          "feedback_capture_manifest.json": "4e95cfd2344753c7e7b8ff1c10bc7d28962cad72a6422ee62eb82315821682ab",
+          "initial_config.json": "0b624eda9a5936314c03b34ac560a8fbe30943aac329b137892f104e2daff912",
+          "instrumentation.json": "0524407c4dafb6d75618f8466f64462bd5d6e50672941455c3ea5a950412ded8",
+          "match.log": "8838d68fdc0594377e85006716f9d3592c4110d9bf314ee77420073d0b340b2c",
+          "metrics.json": "1e90065b87c4ebf9d614cc3d27b508569fc074500d29b8f94bc96fd385e73335",
+          "nn_validation_manifest.json": "e4734e46b7635dcfb540528c79423bcfc21322031aac9e38b5b87912d0d120bd",
+          "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+          "shared_coordinate_ids.json": "cfab49af1ba33649eae190a497e2c80c5789428dde86dde6b74b9ab9a1eb7954",
+          "shared_manifest.json": "8bcd987ff22fa3fc15454eec1ebfb4db265e65cf0f61f973e17c29ef0fbcee85",
+          "shared_missiles.jsonl.gz": "a9447bacf2a38b04e7fdaf271b8220a5d6a41d12c7613411df6fc2ded5c789fe",
+          "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+          "trace.jsonl.gz": "e36c17cef87fa6b5c436de4ca98ec4e03dca2167b9afc75a8837cd1cdb7d3633",
+          "trace_manifest.json": "5535983cd2a940c4660fccf3b8cccc22f1b0d96f228e3a04acdfb1e771b86648",
+          "track_ids.json": "8fad4896af10b4588c2716bab67345ce8d33b79a3e4a8a6b70e7b147f984a73f",
+          "weapon_pipeline.jsonl.gz": "6409238c2f7ae1af1dce03032485d77d001eb2cb328df2f95c835f56f6b4a262"
+        },
+        "score": 0.3147142857142857,
+        "outcome": "loss",
+        "expected_next_action": [
+          {
+            "pitch": 6,
+            "shotInterval": 0,
+            "shotThreshold": 1,
+            "target": 2,
+            "turn": 10
+          }
+        ],
+        "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+        "source_match": "matches/05_26100510_Red_H4_TF2F"
+      }
+    }
+  },
+  "execution_id": "969bbc2079c932c8550c300765e63547dae5a1651ab7a0ac79756d039e069053",
+  "execution_sha256": "c42d65324cebcd7bb6d439973dfe83b55b552f6df88e914634476aa01ce73ed6",
+  "jobs": [
+    {
+      "job": 1,
+      "phase": 1,
+      "kind": "capture",
+      "condition_indices": [
+        0
+      ],
+      "schedule": [
+        {
+          "case": 0,
+          "seed": 26100526,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "capture_case": {
+            "case": 0,
+            "capture_time_s": 300.0,
+            "capture_assets": [
+              "Red/RedF1"
+            ],
+            "condition": "immediate_steering",
+            "first_change_s": 297.0
+          },
+          "capture_enabled": true
+        },
+        {
+          "case": 0,
+          "seed": 26100526,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "TF2F",
+          "capture_case": {
+            "case": 0,
+            "capture_time_s": 300.0,
+            "capture_assets": [
+              "Red/RedF1"
+            ],
+            "condition": "immediate_steering",
+            "first_change_s": 297.0
+          },
+          "capture_enabled": true
+        }
+      ],
+      "planned_matches": 2,
+      "planned_inferences": 0,
+      "name": "job01",
+      "lane": 0,
+      "requires": [],
+      "slug": "defence-ai118",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ammo_job01.ipynb",
+      "notebook_sha256": "cb5bd9691071a8f5948e9790b7cbb9041d2993ae71ecc4ccd9e0b46e9c10841e",
+      "run_prefix": "cpu_ammo_j01_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai114"
+      ]
+    },
+    {
+      "job": 2,
+      "phase": 2,
+      "kind": "replay",
+      "condition_indices": [
+        0
+      ],
+      "schedule": [],
+      "planned_matches": 0,
+      "planned_inferences": 4,
+      "name": "job02",
+      "lane": 0,
+      "requires": [
+        1
+      ],
+      "slug": "defence-ai119",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ammo_job02.ipynb",
+      "notebook_sha256": "0610d36830af19fc6ffbed1c2d2a6c9649c50c1f946dc3bc12661da36d2796d6",
+      "run_prefix": "cpu_ammo_j02_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai118"
+      ]
+    },
+    {
+      "job": 3,
+      "phase": 1,
+      "kind": "capture",
+      "condition_indices": [
+        1
+      ],
+      "schedule": [
+        {
+          "case": 1,
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "capture_case": {
+            "case": 1,
+            "capture_time_s": 243.0,
+            "capture_assets": [
+              "Blue/BlueF2"
+            ],
+            "condition": "ammo_delta_same_steering",
+            "first_change_s": 240.0
+          },
+          "capture_enabled": true
+        },
+        {
+          "case": 1,
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "TF2F",
+          "capture_case": {
+            "case": 1,
+            "capture_time_s": 243.0,
+            "capture_assets": [
+              "Blue/BlueF2"
+            ],
+            "condition": "ammo_delta_same_steering",
+            "first_change_s": 240.0
+          },
+          "capture_enabled": true
+        }
+      ],
+      "planned_matches": 2,
+      "planned_inferences": 0,
+      "name": "job03",
+      "lane": 0,
+      "requires": [
+        1,
+        2
+      ],
+      "slug": "defence-ai120",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ammo_job03.ipynb",
+      "notebook_sha256": "c6b545a343733fb3614e694d713b05bb824953d7fcb79804a1de46909e67cd4e",
+      "run_prefix": "cpu_ammo_j03_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 4,
+      "phase": 1,
+      "kind": "capture",
+      "condition_indices": [
+        2
+      ],
+      "schedule": [
+        {
+          "case": 2,
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "capture_case": {
+            "case": 2,
+            "capture_time_s": 519.0,
+            "capture_assets": [
+              "Red/RedF1"
+            ],
+            "condition": "same_input_control",
+            "first_change_s": 516.0
+          },
+          "capture_enabled": true
+        },
+        {
+          "case": 2,
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "TF2F",
+          "capture_case": {
+            "case": 2,
+            "capture_time_s": 519.0,
+            "capture_assets": [
+              "Red/RedF1"
+            ],
+            "condition": "same_input_control",
+            "first_change_s": 516.0
+          },
+          "capture_enabled": true
+        }
+      ],
+      "planned_matches": 2,
+      "planned_inferences": 0,
+      "name": "job04",
+      "lane": 1,
+      "requires": [
+        1,
+        2
+      ],
+      "slug": "defence-ai121",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ammo_job04.ipynb",
+      "notebook_sha256": "c3a09532d7913686d5fe4ab680473887113cfed67858a44f992a8ac8e752b2e9",
+      "run_prefix": "cpu_ammo_j04_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 5,
+      "phase": 2,
+      "kind": "replay",
+      "condition_indices": [
+        1,
+        2
+      ],
+      "schedule": [],
+      "planned_matches": 0,
+      "planned_inferences": 8,
+      "name": "job05",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slug": "defence-ai122",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ammo_job05.ipynb",
+      "notebook_sha256": "70517ba3f8bfc9418d5f4909e6319d3018d821063104a43aa11a0530511d69b7",
+      "run_prefix": "cpu_ammo_j05_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai120",
+        "masahirotatsuta/defence-ai121"
+      ]
+    }
+  ],
+  "campaign_id": "f6560e81173f2fafcd7b2967c1125a7153b074a0d8d5c250d8137e3d5e5de235"
+}
