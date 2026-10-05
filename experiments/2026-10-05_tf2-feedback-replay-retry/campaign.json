@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "preimplementation_commit": "d87517f",
+  "original_execution_id": "9040831f8c7d5d504fc240645cce485bdf40bae6c415ef7a03c0ddfcd6be01c2",
+  "source_pins": {
+    "experiments/2026-10-05_tf2-feedback-recovery/verification.json": "f3a91c72bc33b7f153e20e10d5267c77f28e73d4e24223271326ad4435e34661",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/campaign.json": "0642f79cb67ceabd53fd70ad86f1aef8d57776cae21226ce0035ab00ac6c29f1",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/execution.json": "f1c14c6d9483f9e2ada975f4e68e1011b9fb1766321ca8f84451c25a2c1cb1e7",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job04/failure_report.json": "d4915432af3d2d37f08ea04376a2c3b8569f6fcc21e421424945cda19618438e",
+    "experiments/2026-10-03_tf1-resumption/manifest.json": "4230193a9ffa9747f6cf2687a1869449943dc7adf15717d4a041baed0a5e2bc8",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job01/recovery_report.json": "0d77e1f37f2713747e16bb7dfa0d2f2e49f63a637b50aec97f588226f7d22689",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job01/recovered/inventory.json": "fda172560e3a7871b4f8a24a1612f25a97f157acfcd59e0373313f91eea81394",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovery_report.json": "7afbe861670561ec0c9960089109f5ed0aec9e45c1ba7478d4a22b020e7b22e2",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovered/inventory.json": "9e381c5481d0c1b460c34b7417389af5f077ffdff529cac429393aef704642ad",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovery_report.json": "e73c6830a53f7619f755b6311af4b344cd3c374eb7675484f115cf0d15c1211d",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/inventory.json": "d89569ee114cba4ba3f7befd692e8e81260724723d7de86acc84af56d730f5b5",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job01/recovered/files/cpu_feedback_j01_20261004T141437Z_0b2b43/matches/01_26100410_Blue_BenchMark_TF2_1/feedback_capture_manifest.json": "7b264aefa2091660ecec92e3d1271c6b800fde6a81ced8e73fbde24fdf3431c0",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovered/files/cpu_feedback_j02_20261004T143915Z_31aff7/matches/01_26100423_Red_H4_TF2_1/feedback_capture_manifest.json": "9e684528beac0c9a2ca7931125461d994012d69c863c1cf67b408391d0ea7c94",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovered/files/cpu_feedback_j02_20261004T143915Z_31aff7/matches/03_26100425_Red_BenchMark_TF2_1/feedback_capture_manifest.json": "8d7147e4bf21aec4f76b77e081e0ec2015df2a704a6b5cb13711d73883fb2638",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/01_26100412_Blue_BenchMark_TF2_1/feedback_capture_manifest.json": "3726c7db0dbf6583fc033151ca1747949791b8415a7871d36ab66bdc1ce312e2",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/03_26100418_Red_H4_TF2_1/feedback_capture_manifest.json": "35673c7e80718aa65899b2975d1f710798fb38d65338084491a9eded1b28e6a9",
+    "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/05_26100414_Blue_H4_TF2_1/feedback_capture_manifest.json": "29133a85c1ccd1c60a9728c7e4164ee1ccdc1fda64215a05798b10c11755b542"
+  },
+  "local_dependencies_sha256": {
+    "experiments/2026-10-03_tf1-resumption/common.py": "7c1c75c9f49d859670adf04082b9c37db15d8b07de8d6b81da33cfd390037334",
+    "experiments/2026-10-03_tf1-resumption/api.py": "0dbdff10edd5c9321303150f76b5476d91d9af2c1da434908f7fc72ffde37adf",
+    "experiments/2026-10-02_tf1-fresh/fresh_analysis.py": "752e82d7790baa7144040c01df6c080da9885f65f0152fb5e4ee13681de3891b",
+    "kaggle_nb/fetch_kernel.py": "372fa63040d038c22a1b747a3e3616d478da7e004bce3ff352d93dadf97ca15c"
+  },
+  "core_helper_sha256": {
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+    "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+    "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+    "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+    "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+    "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+    "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+    "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+    "compare_validate.py": "c9b86d9f824f9674c502efbc2a5c9d8855a4e93d6ae3d45151cd0165283af017",
+    "inspect_decisions.py": "a438908c903595fc338f974c4cb71081a83b03c00201b7f13c32c4ce940efcfc",
+    "check_outputs.py": "486cf822689b0db0117ca373a6b0af926d4977de2db1301db5bebc2ce570a9be",
+    "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+    "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+    "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "cold_action_timing.py": "efd2cdecf401c12407e743d555c4468bd6eb1e22872c7f22c460af0b166addb8",
+    "shadow_core.py": "76e552aeb043b6ab3ea22cf9ae6ed9b7117e0ed4506245c6133ecadace535f66",
+    "shadow_runtime.py": "62ba87f8f67d32983ce42752ddcb285e565a0a6da5e284b15e9a1ea1a4f610bf",
+    "fallback_core.py": "943fd9079115d5d20527d9c7218ec278833af14b7591bea7137e1c6e51f44f51",
+    "fallback_runtime.py": "b03c0d18c52b175028518f4480e8f3159fcd8e239b24f49f63934d57ce793b15",
+    "fallback_validate.py": "5ed0e0d886fe53e10dc68fce7984657a62b5fbcddd04e72babfde6b35d4d5376",
+    "fallback_verify.py": "e34e1f687b5029e83c1bdc724020d33f04d8600b2723d7b198e725240da50bd4",
+    "export_fallback.py": "0f8f6860f8ac360cb42adc6621df986159f910420ecb62527d6f8f87990d4036"
+  },
+  "extra_helper_sha256": {
+    "snapshot_core.py": "853df6f35ff45d666b4614fdb2d908486229f902ca3ddb9cb64f92b14a01eb58",
+    "logits_check.py": "2e1678920a1c452821c1d7272ecc5955726beddc696bc30c4439cc9a4ae4eba1",
+    "replay_snapshots.py": "cbe733b4732cd22a2a0551d4b67c3637ed93f9c9680d3807094821bd6f929355"
+  },
+  "replay_runner_sha256": "73bf10df11fc4fd8e6c56c3b2d0619eb42e4e0f9fdadd3af02d64663218a3aea",
+  "fixed_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "maximum_parallel_jobs": 1,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "snapshots": [
+    {
+      "job": 1,
+      "case": 0,
+      "seed": 26100410,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "asset": "Blue/BlueF3",
+      "time_s": 174.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job01/recovered/files/cpu_feedback_j01_20261004T141437Z_0b2b43/matches/01_26100410_Blue_BenchMark_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "cd18d23094d04ea0ad6b5a239902072d84984c63c117c34313e688875120d756",
+      "bytes": 49674,
+      "parent_shot_input": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 2,
+      "case": 1,
+      "seed": 26100423,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF2",
+      "time_s": 228.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovered/files/cpu_feedback_j02_20261004T143915Z_31aff7/matches/01_26100423_Red_H4_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "c43e0d1f84e275ac2d5a93b0801ca97c2bafe121f9c3080b8a2f919b531d1822",
+      "bytes": 49685,
+      "parent_shot_input": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 2,
+      "case": 2,
+      "seed": 26100425,
+      "color": "Red",
+      "opponent": "BenchMark",
+      "asset": "Red/RedF2",
+      "time_s": 198.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job02/recovered/files/cpu_feedback_j02_20261004T143915Z_31aff7/matches/03_26100425_Red_BenchMark_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "a1209558ac5f5e6e9914011409a6d0c53b60c7556cefac9369d5a163a2c22a02",
+      "bytes": 49612,
+      "parent_shot_input": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 3,
+      "seed": 26100412,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "asset": "Blue/BlueF3",
+      "time_s": 207.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/01_26100412_Blue_BenchMark_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "3cb3a8e53f28e81fd48ca6f9af6701fb6abbcedf816a4bf11bdfc5a62b69acb3",
+      "bytes": 49706,
+      "parent_shot_input": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 4,
+      "seed": 26100418,
+      "color": "Red",
+      "opponent": "H4",
+      "asset": "Red/RedF4",
+      "time_s": 273.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/03_26100418_Red_H4_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "91309c7df5153fbc1e6b16e5a88ce30dfd94ae5db83d55c257107faaa77ddbf8",
+      "bytes": 49677,
+      "parent_shot_input": [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF4",
+      "time_s": 300.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/05_26100414_Blue_H4_TF2_1/feedback_snapshot_00.pkl",
+      "sha256": "7e900a254e91fd20a04722b03d77aedb643029e27e82ccc39c862bbfc0c7e31b",
+      "bytes": 49814,
+      "parent_shot_input": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF3",
+      "time_s": 300.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/05_26100414_Blue_H4_TF2_1/feedback_snapshot_01.pkl",
+      "sha256": "f6340570dc2b1bc08f75eeed531d1ba951dbfefc11a6320f1d418d5cd303e282",
+      "bytes": 49814,
+      "parent_shot_input": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF2",
+      "time_s": 300.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/05_26100414_Blue_H4_TF2_1/feedback_snapshot_02.pkl",
+      "sha256": "7104a8b04709b5dc759adc7b226d190c81d5a8fcaad4f61bcf700c6f3e7db133",
+      "bytes": 49814,
+      "parent_shot_input": [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    },
+    {
+      "job": 3,
+      "case": 5,
+      "seed": 26100414,
+      "color": "Blue",
+      "opponent": "H4",
+      "asset": "Blue/BlueF1",
+      "time_s": 300.0,
+      "source_file": "experiments/2026-10-04_tf2-feedback-diagnostic/job03/recovered/files/cpu_feedback_j03_20261004T143944Z_d70f9f/matches/05_26100414_Blue_H4_TF2_1/feedback_snapshot_03.pkl",
+      "sha256": "286f691c0e686346db38af34ae0064223f92f87aeb99cbcb06ff24631e00aa4f",
+      "bytes": 49814,
+      "parent_shot_input": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "enemy_observation_mask": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "target_action_mask": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "snapshot_loaded_locally": false
+    }
+  ],
+  "diagnostic_matches": 0,
+  "performance_matches": 0,
+  "notebook_seconds": 21600,
+  "action_seconds": 3.0,
+  "rss_gib": 7.5,
+  "auto_adopt": false,
+  "prerequisite": "original12 independently reverified; first1 fully reproduced before remaining8",
+  "execution_id": "1f4ebebb95424b0aa211d008358f08e86c669a76dc47c4c8a349a055d3064f89",
+  "execution_sha256": "19a69c1d5649b3d71a50f4b493a49c38bdc1f4e010ea1700e8551638add5defa",
+  "jobs": [
+    {
+      "job": 1,
+      "phase": 2,
+      "planned_matches": 0,
+      "schedule": [],
+      "snapshot_indices": [
+        0
+      ],
+      "name": "job01",
+      "lane": 0,
+      "requires": [],
+      "slug": "defence-ai68",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_feedback_retry_job01.ipynb",
+      "notebook_sha256": "b0774e9067d7549f00944f398b4bc9eacd8a705e5fe77a260785a121ab827e8c",
+      "run_prefix": "cpu_feedback_retry_j01_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai64",
+        "masahirotatsuta/defence-ai65",
+        "masahirotatsuta/defence-ai66"
+      ]
+    },
+    {
+      "job": 2,
+      "phase": 2,
+      "planned_matches": 0,
+      "schedule": [],
+      "snapshot_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "name": "job02",
+      "lane": 0,
+      "requires": [
+        1
+      ],
+      "slug": "defence-ai69",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_feedback_retry_job02.ipynb",
+      "notebook_sha256": "9a40cd65610eb2cb521908a9ded4974a9daede5899635c13f0190e04939d62c8",
+      "run_prefix": "cpu_feedback_retry_j02_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai64",
+        "masahirotatsuta/defence-ai65",
+        "masahirotatsuta/defence-ai66"
+      ]
+    }
+  ],
+  "campaign_id": "233103cbd47a3cf66ad249e06742fd794c6ea201822be589a053de8078b6b7da"
+}

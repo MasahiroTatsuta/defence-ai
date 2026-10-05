@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**保存9状態の再推論検査器を修正、Kaggle開始準備完了（2026-10-05）**: 変更前d87517fへ保存、旧67の失敗原本/lockを保持。元12診断を原票から独立再検査し再対戦不要を確認。実行動空間と凍結モデルのマスクを対応づけ、禁止スロットだけ-infを許容しNaN/+inf/合法-inf/hidden異常は拒否。logits/hiddenは元bytesで保存、成分別検査を判定前に記録。軽量11群合格、実NN再現は未確認。新規68で最初1状態→回収独立検査後に69で残り8、異常で新規停止の監視を実装。元Agent/L50/ZIP/旧image/CPU/offline/Inputと9状態SHA保持、性能追加0/no_candidate_selected維持。実行・回収状態を次の記録で確認。
+[修正内容・実行と回収](../../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。
+
 **TF2射撃入力の12診断を回収、再推論の検査器エラーで停止（2026-10-05）**: 64/65/66 v1 complete・12試合/6対・対戦エラー0、元TF2/側録の全原票と保存TF2再現に合格、9状態をSHA照合。67 v1 error、最初の元入力で禁止標的-infを全有限検査が拒否、成功0/9。全676原本/135494053 bytesを独立再検査。監視44485/caffeinate44486終了・実行中/待機0。元error/failure/原本/POST lockは保持し、手動再Save/POSTをしない。次は9状態を再利用して検査器とlogits保存形式を修正した別Notebookで再推論だけを実行する（未着手）。性能追加0/正式no_candidate_selected維持。
 [回収と次の修正](../../experiments/2026-10-05_tf2-feedback-recovery/result.md)。以下は以前の履歴。
 

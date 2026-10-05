@@ -3479,3 +3479,8 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 
 00:20:20 JSTに監視はfailed_stopped_new_startsで終了、1時間6分3.9秒、PID44485/caffeinate44486終了・実行中/待機0。旧error/failure/failed summary/原票/lockを保持し、今回POST・再実行0。次は12診断を繰返さず9状態を再利用し、hidden/NaN/+inf/合法logitsの厳密検査と禁止スロット限定-inf許容、元bytesを保つlogits保存形式、失敗時の成分別記録を修正して再推論のみやり直す（未着手）。性能追加0/TF2不採用/no_candidate_selected/Agent/L50/ZIP・提出前残課題を維持。
 [回収・全検査・原票](../experiments/2026-10-05_tf2-feedback-recovery/result.md) / [次の修正手順](../experiments/2026-10-05_tf2-feedback-recovery/next_steps.md)。
+
+## 2026-10-05 — 保存状態の正規マスク-infを区別し、最初1状態から再推論を再開する
+
+変更前d87517f。元12診断のverify_jobを独立再実行し全3報告と完全一致、再対戦不要。新ディレクトリでマスク-aware logits検査とlossless bytes保存に修正。実Tuple/Dict順/target dummy+enemy mask/その他action mask/all-zero fallbackを再現し、NaN/+inf/合法-inf/マスク未適用/hidden非有限を拒否する。判定前に生logits/hidden/異常数を保存。元行動/hidden/RNGと陰性対照を完全再現する条件を維持し、回収時にIEEEデコード/マスク/hidden/射撃6値以外のparent bytes不変を独立検査。軽量11群合格、実NN未確認。68で最初1状態のみ、原票検査後に69で残り8を自動開始・回収する監視器を固定。旧67/元12/Agent/L50/ZIP/30 helper/環境/Input/9状態SHA維持、診断対戦/性能追加0・採用候補なし。
+[実装・検査と実行](../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。

@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-05）
 
+**保存9状態の再推論検査器を修正、Kaggle開始準備完了（2026-10-05）**: 変更前d87517fへ保存、旧67の失敗原本/lockを保持。元12診断を原票から独立再検査し再対戦不要を確認。実行動空間と凍結モデルのマスクを対応づけ、禁止スロットだけ-infを許容しNaN/+inf/合法-inf/hidden異常は拒否。logits/hiddenは元bytesで保存、成分別検査を判定前に記録。軽量11群合格、実NN再現は未確認。新規68で最初1状態→回収独立検査後に69で残り8、異常で新規停止の監視を実装。元Agent/L50/ZIP/旧image/CPU/offline/Inputと9状態SHA保持、性能追加0/no_candidate_selected維持。実行・回収状態を次の記録で確認。
+[修正内容・実行と回収](../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。
+
 **TF2射撃入力12診断回収・再検査合格、9再推論は未検証（2026-10-05）**: 64/65/66 v1 complete、12試合/6対・対戦エラー0、元行動/NN/物理/RNG/結果/共有観測と保存TF2再現に合格、9状態SHA保存。67 v1 error、正常な禁止標的-infを全有限検査が拒否する検査器不備。実NaN/+inf/hidden健全性と元入力の再現は未判定、再推論0/9。全676原本/135494053 bytesをSHA/実版/環境/コード/重み/ZIPで独立再検査、最大行動0.740550秒/RSS0.891716 GiB。監視終了・実行中0、旧error/failed/lock保持。今回POST0・追加性能0。次は9状態だけの再推論を修正・再実行する（未着手）。TF2不採用/no_candidate_selected、提出前残検査・既知依存整合性・GPU NaNを維持。
 [回収・検証と原因](../experiments/2026-10-05_tf2-feedback-recovery/result.md)。以下は以前の履歴。
 

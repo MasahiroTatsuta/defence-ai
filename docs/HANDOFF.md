@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-05）
 
+**保存9状態の再推論検査器を修正、Kaggle開始準備完了（2026-10-05）**: 変更前d87517fへ保存、旧67の失敗原本/lockを保持。元12診断を原票から独立再検査し再対戦不要を確認。実行動空間と凍結モデルのマスクを対応づけ、禁止スロットだけ-infを許容しNaN/+inf/合法-inf/hidden異常は拒否。logits/hiddenは元bytesで保存、成分別検査を判定前に記録。軽量11群合格、実NN再現は未確認。新規68で最初1状態→回収独立検査後に69で残り8、異常で新規停止の監視を実装。元Agent/L50/ZIP/旧image/CPU/offline/Inputと9状態SHA保持、性能追加0/no_candidate_selected維持。実行・回収状態を次の記録で確認。
+[修正内容・実行と回収](../experiments/2026-10-05_tf2-feedback-replay-retry/README.md)。
+
 **TF2射撃入力診断12件を回収・独立再検査、再推論は検査器エラーで停止（2026-10-05）**: defence-ai64/65/66各v1 complete、12試合/6対・対戦エラー0、側録なし/ありの元行動/NN/物理/射撃/キュー/RNG/共有観測/結果と保存TF2全再現に合格。9状態447610 bytesをSHA照合。67 v1はerror、最初の元入力再推論でfinite(logits) and finite(hidden) assert失敗、成功0/9。実モデルが禁止標的を-infにするのに追加検査器が全有限を要求した不備を確認。NaN/+inf/hidden健全性と元行動/hidden/RNG再現は別計測がなく未判定。全676原本/135494053 bytes、版/4セル/旧image/CPU/Private/offline/Input/全SHA/環境/元helper/Agent/L50/ZIPを再検査。最大行動0.740550秒/RSS0.891716 GiB。00:20:20 JSTに監視1時間6分3.9秒で停止、PID44485/caffeinate44486終了・実行中/待機0。失敗原票/lock保持、今回POST0。次は診断を繰返さず、合法/禁止マスクと-inf保存形式を修正して9状態の再推論のみ再実行（未着手）。性能追加0/TF2不採用/no_candidate_selected維持。以下は以前の履歴。
 [回収結果・全検査・原因](../experiments/2026-10-05_tf2-feedback-recovery/result.md) / [次の修正と再推論](../experiments/2026-10-05_tf2-feedback-recovery/next_steps.md)。
 
