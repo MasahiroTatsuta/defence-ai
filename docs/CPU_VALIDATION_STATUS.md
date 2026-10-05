@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-05）
 
+**TF2F検査器を修正・hidden診断を回収、最初1対を再開（2026-10-05）**: traceなし実行時行で1,800ステップ/1,630推論の全原票検査合格。94 v1/kernel137116037 complete、89原本/23,362,272 bytesを独立照合。旧/70両状態で同入力反復・NN出力検査の有無は完全一致。旧状態の行動/hidden/RNG再現は成功、70の遷移はhidden不一致。旧との差最大2.491474e-5、今回AVX2との計算環境差の可能性はあるが原因未確定。93は失敗Output Input拒否によりerror、83原本/23,088,567 bytesとlock保持。70完走1件を再利用せず、完全一致ゲートを維持。修正/軽量12群54a7ed8保存後、95 v1/kernel137116903 running・実4セル/旧image/CPU/Private/offline/Input版照合。監視51631/caffeinate51632稼働、診断0/12・比較0/160、2実行中/170待機。最初1対→残り10→全12後の160を最大2系統で自動開始/回収/原票検査、異常で新規停止。正式no_candidate_selected/Agent/L50/ZIP維持。以下は以前の履歴。
+[修正後の実行・自動回収](../experiments/2026-10-05_tf2-feedback-channel-retry/launch_result.md)。
+
 **TF2F初回エラーを回収、完走基準側1件を独立検査（2026-10-05）**: defence-ai70 v1/kernel137110637はerror。全123原本/30,084,323 bytesと実版/4セル/旧image/CPU/offline/Input/環境/helper/Agent/L50/ZIPを照合。TF2S1件は実対戦エラー0で完走、全行動/観測/物理/RNG/結果が旧TF2アンカーと一致し、1,630 NN出力の検査合格。停止原因はcapture_verifyが独立検査で得たcheckedではなく入力rowのtraceを読むKeyError。入力traceなしで再現、独立原票検査からtraceを補完すると全検査成功。ただし保存hiddenの推論前/後ハッシュに旧状態との不一致もあり、原因未確認・ゲートを緩めない。診断対合格0/6・TF2F未実行・性能0/160/not_evaluable。監視10:58:49 JST停止、両PID終了・実行中0・残り171未開始。旧failed/error1/lock保持、今回POST0・正式no_candidate_selected維持。次は検査器修正とKaggleでhidden差の原因切分け、最初1対の原票確認後に段階再開。以下は以前の履歴。
 [回収結果・次の修正](../experiments/2026-10-05_tf2f-recovery/result.md)。
 

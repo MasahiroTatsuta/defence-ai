@@ -3508,3 +3508,11 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 旧summaryはmatches空/error_matches1だが、失敗段階は対戦後checking_match。独立にvalidator成功・行動3秒/RSS7.5GiB・全原票を確認し、基準側1完走を診断として保存する。今回の実対戦エラー0と旧summaryの検査失敗1を区別する。新規性能加算0、旧ステータス/原本は改変しない。原票を補完した検査では成功するものの、保存hidden前後の完全一致条件は未成立。Kaggleで成分差と出力監視の有無を確認するまで、原因を数値誤差と断定したり一致ゲートを緩和したりしない。今回POST0・修正版再実行未着手。
 
 [回収結果](../experiments/2026-10-05_tf2f-recovery/result.md) / [全独立検査](../experiments/2026-10-05_tf2f-recovery/verification.json) / [具体的な次の修正](../experiments/2026-10-05_tf2f-recovery/next_steps.md)。
+
+## 2026-10-05 — trace参照修正、hidden差を保持して新規診断対から再開
+
+**TF2F検査器を修正・hidden診断を回収、最初1対を再開（2026-10-05）**: traceなし実行時行で1,800ステップ/1,630推論の全原票検査合格。94 v1/kernel137116037 complete、89原本/23,362,272 bytesを独立照合。旧/70両状態で同入力反復・NN出力検査の有無は完全一致。旧状態の行動/hidden/RNG再現は成功、70の遷移はhidden不一致。旧との差最大2.491474e-5、今回AVX2との計算環境差の可能性はあるが原因未確定。93は失敗Output Input拒否によりerror、83原本/23,088,567 bytesとlock保持。70完走1件を再利用せず、完全一致ゲートを維持。修正/軽量12群54a7ed8保存後、95 v1/kernel137116903 running・実4セル/旧image/CPU/Private/offline/Input版照合。監視51631/caffeinate51632稼働、診断0/12・比較0/160、2実行中/170待機。最初1対→残り10→全12後の160を最大2系統で自動開始/回収/原票検査、異常で新規停止。正式no_candidate_selected/Agent/L50/ZIP維持。以下は以前の履歴。
+
+変更前b4e3085。出力検査の同入力中立性を実モデルで確認した一方、70の状態差の起源は未証明。旧状態は今回CPUで完全再現するため、元9状態の完全一致・全アンカー・初回物理/NN前方一致ゲートを維持して新たな最初対を再実行し、不一致なら停止する。旧1完走を新キャンペーンへ合算しない。CPUモデル環境を側録追加し、状態差を次に検証可能にする。検査器はrowを補完して隠すのではなく、関数内の独立検査結果checkedを参照する。射撃履歴ロジック/NN/L50/ZIP/統計/制限は不変。旧70/93のerror/POST lockを保持し、新規95..117へ一度ずつPOST。93の無効InputはGETで版/id/実Input3点と保存コード一致を確認し、元コードの実行後失敗も回収。94では70snapshot bytesをPrivate Notebookへ同梱、SHAで検証。Macではpickle/torch/Ray/ASRCを起動しない。
+
+[hidden診断の全結果](../experiments/2026-10-05_tf2f-hidden-diagnostic-retry/result.md) / [修正・段階監視](../experiments/2026-10-05_tf2-feedback-channel-retry/README.md) / [実行先・開始照合](../experiments/2026-10-05_tf2-feedback-channel-retry/launch_result.md)。
