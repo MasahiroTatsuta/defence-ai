@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2Fの最初2診断を開始・段階監視中（2026-10-05）**: 実装/軽量12群0703c73保存後、defence-ai70 v1/kernel137110637へPOST一度、最新GET running・4セル/実旧image/CPU/Private/offline/TPU Off/Input版を照合。監視50062/caffeinate50063稼働。検証0/12・比較0/160、最初2実行中・残り170待機、実NN/完走/改善は未回収。最初1対の原票/保存9状態一致後に残り10、全12合格後に新規160比較を最大2系統で自動開始・回収・原票検査。異常で新規停止/別系統回収、手動Save/POST追加不要。現行Agent/L50/ZIP/正式no_candidate_selected維持。以下は準備段階を含む履歴。
+[開始・自動継続・回収](../../experiments/2026-10-05_tf2-feedback-channel/launch_result.md)。
+
 **TF2F射撃履歴経路の単一変更を実装、開始準備（2026-10-05）**: 変更前51785b2、Agent/L50/ZIP/元30 helper/共有TF2/image/制限保持。元6値は射撃ゲート後・発射承認前の履歴と確認。TF2追加射撃後だけNNへ返す親観測6値を元NNのゲート後無射撃one-hotへ戻し、実Agent履歴/射撃/lastShotTimesは変更しない。全NNのmask/NaN/hidden、6値以外のbytes/物理状態/RNG不変を検査。軽量12群合格・実NN未確認。最初2→原票成功後の残り10→全12成功後の新規20 seed×赤青×2相手×A/TF2F計160比較を最大2系統で自動監視する23 Notebookを固定。主指標対H4のseed赤青平均対応差/SE、正の2 SEと負の悪化フラグなしでも独立追試待ち・自動採用なし。現行no_candidate_selected維持。以下は履歴。
 [仮説・実装・段階監視](../../experiments/2026-10-05_tf2-feedback-channel/README.md)。
 

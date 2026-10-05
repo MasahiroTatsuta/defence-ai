@@ -3498,3 +3498,5 @@ GET事前確認ではシステムPython3.13のCA不足でSSLエラー、POST0。
 
 全12独立原票合格後だけ新規seed26100510..29×赤青×H4/BenchMark×通常A/TF2F＝160試合を最大2系統で開始・回収。比較は事前固定・元TF2の標本を流用しない。主指標はH4相手のseed赤青平均対応差/SE、正の2 SE以上・エラー0・相手/陣営の負の2 SEなしなら独立追試候補、今回も自動採用なし。元Agent/L50/ZIP/旧RuleBasedV1/元30 helper/共有TF2/旧image/依存版/制限と正式no_candidate_selectedを保持。
 [実装・根拠・段階監視](../experiments/2026-10-05_tf2-feedback-channel/README.md)。
+
+**開始結果（2026-10-05）**: 0703c73保存後、2026-10-05T01:48:59.093968+00:00 UTCに監視PID50062/caffeinate50063を開始。最初のTF2S/TF2F 2診断を70 v1/kernel137110637へPOST一度開始。最新GETでrunning、保存4セル/実旧image/CPU/Private/offline/TPU Off/5 Input版一致、両PID稼働。検証0/12・比較0/160、残り170は段階ゲート待ち。実NN互換/完走/改善は未回収。全172件を最大2系統の段階監視で自動回収・原票検査し、異常で新規開始停止・別系統回収。元Agent/L50/ZIP/制限/no_candidate_selected維持、手動POST追加不要。[開始証拠](../experiments/2026-10-05_tf2-feedback-channel/launch_result.md)。
