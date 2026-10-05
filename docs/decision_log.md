@@ -3540,3 +3540,17 @@ NN推論102389件のmask/hidden健全性を原票検査。最初の76試合検�
 全80対/171変更を偏りなく解析し、次観測のparent17以外の非射撃親値差0を確認。ただしミサイルmask等も変化するので残弾を原因確定としない。唯一の直後操縦分岐はpair67/RedF1/300秒（残弾2→1、turn4→9）。対照pair0/BlueF2/243秒（5→4、操縦一致）とpair3/RedF1/519秒（5→5、観測抜粋一致）は最小pair IDで固定し、勝敗を診断条件に使わない。全6捕捉/12再推論の仕様のみ、実装/実行/新方策/性能標本なし。元snapshot/action/hidden/RNG完全再現、禁止-inf限定許容・全bytes保持のゲートを維持する。過去TF2との別seed平均比較や事後小集団からのしきい値調整をしない。
 
 [結果と原票](../experiments/2026-10-05_tf2f-postmortem/result.md) / [次の固定仕様](../experiments/2026-10-05_tf2f-postmortem/next_plan.md)。
+
+## 2026-10-05: TF2F残弾1値診断の実装と段階実行を開始
+
+前回全80対の事後解析で固定した3条件を変更せず実装。変更前8126bf9へ全回収/事後解析/仕様を保存し、実装fb9f628と再推論の3秒/RSS検査536fb4fを保存。既存Agent/L50/ZIP/元30 helper/旧image/CPU/offline/制約を保持した。
+
+実NN前の全観測/Actor hidden/Python・NumPy・torch RNG/step引数/空間/モデル設定と、実バッチ化済みモデル引数・logits・hidden・乱数advanceを読取り保存。Macはlossless JSON/SHAのみで検査する。各再推論は独立プロセスでモデルを構築・strictロード後、元hidden/RNGを復元して1forwardのみ。初期化用の追加推論は行わない。parent[0,17]だけを同時刻A値へ戻し、元コピー・他観測/マスク・バッチ化後他bytes・hidden/RNGを保持する。元行動/hidden/RNG/logits厳密再現・同入力反復・残弾5→5対照を必須とし、介入で変化なしも有効結果。正常な禁止−infのみ許可、NaN/+inf/合法−inf/非有限hidden拒否。
+
+捕捉試合は固定A/TF2Fアンカーの物理/観測/NN/RNG/行動/結果を全比較する。既存のUUID参照関係正規化・wall-clock2除外を維持。channelの物理guardは生のtarget/lastShotTimes UUIDを含むため、2digestはプロセス内前後一致で検査し、それ以外の全channel項目と正規化済み全原票は厳密再現する。NN不一致の許容誤差は追加しない。旧70のhidden差原因未確定とerror/lockは履歴保持。
+
+軽量/スタブ11群成功（5 Notebookの全4セルAST/元・追加helper SHA、単一float32値変更・コピー非共有・他値/mask/非有限拒否、実捕捉callbackの行動/hidden/RNG不変と非選択通過、mask−inf/hidden検査、旧実9状態のlogits/hidden独立decode、段階2系統/失敗停止/性能0/1forward）。実NN/提出互換性は未確認。
+
+22:47:25 JST GET時点、defence-ai118版1/kernel137184324 running。Input4版2・11版1・アンカー114版1がcomplete、新slug不存在を完全所有一覧で確認後POST一度。保存4セルSHA/実旧image/CPU/Private/offline/TPU Off/Inputを照合。監視62703/caffeinate62704稼働、独立検査捕捉0/6・推論0/12。最初2捕捉→4推論の完全再現/対照後、残り4捕捉最大2系統→8推論へ自動継続、最終予定122版1。診断専用・性能加算0・自動採用なし・正式no_candidate_selectedとAgent/L50/ZIP維持。次はその時点の完了分の原票回収と元再現の確認。
+
+[開始結果・全計画・証拠](../experiments/2026-10-05_tf2f-ammo-diagnostic/launch_result.md)。
