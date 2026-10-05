@@ -1,5 +1,7 @@
 # TF2F開始結果（2026-10-05）
 
+2026-10-05回収更新：初回は検査器KeyErrorで停止。基準側1件のみ実対戦完走・原票検査済み、候補側未実行、hidden差は原因未確認。実行中0・残り171未開始。旧error/lockを保持。最新は[回収結果](../2026-10-05_tf2f-recovery/result.md)と[次の修正](../2026-10-05_tf2f-recovery/next_steps.md)を参照。以下は開始時点の記録。
+
 実装・軽量12群を0703c73へ保存後、2026-10-05T01:48:59.093968+00:00 UTCに監視PID50062 / caffeinate50063を開始した。
 
 最初1対2診断を [defence-ai70](https://www.kaggle.com/code/masahirotatsuta/defence-ai70) 保存版1 / kernel137110637へPOST一度で開始。最新GETでrunning、保存4セルSHA・実旧image・CPU/Private/Internet Off/TPU Off・Input4 v2＋11/64/65/66 v1を照合した。両PID稼働確認。

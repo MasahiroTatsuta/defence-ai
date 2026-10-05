@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2F初回エラーを回収、完走基準側1件を独立検査（2026-10-05）**: defence-ai70 v1/kernel137110637はerror。全123原本/30,084,323 bytesと実版/4セル/旧image/CPU/offline/Input/環境/helper/Agent/L50/ZIPを照合。TF2S1件は実対戦エラー0で完走、全行動/観測/物理/RNG/結果が旧TF2アンカーと一致し、1,630 NN出力の検査合格。停止原因はcapture_verifyが独立検査で得たcheckedではなく入力rowのtraceを読むKeyError。入力traceなしで再現、独立原票検査からtraceを補完すると全検査成功。ただし保存hiddenの推論前/後ハッシュに旧状態との不一致もあり、原因未確認・ゲートを緩めない。診断対合格0/6・TF2F未実行・性能0/160/not_evaluable。監視10:58:49 JST停止、両PID終了・実行中0・残り171未開始。旧failed/error1/lock保持、今回POST0・正式no_candidate_selected維持。次は検査器修正とKaggleでhidden差の原因切分け、最初1対の原票確認後に段階再開。以下は以前の履歴。
+[回収結果・次の修正](../../experiments/2026-10-05_tf2f-recovery/result.md)。
+
 **TF2Fの最初2診断を開始・段階監視中（2026-10-05）**: 実装/軽量12群0703c73保存後、defence-ai70 v1/kernel137110637へPOST一度、最新GET running・4セル/実旧image/CPU/Private/offline/TPU Off/Input版を照合。監視50062/caffeinate50063稼働。検証0/12・比較0/160、最初2実行中・残り170待機、実NN/完走/改善は未回収。最初1対の原票/保存9状態一致後に残り10、全12合格後に新規160比較を最大2系統で自動開始・回収・原票検査。異常で新規停止/別系統回収、手動Save/POST追加不要。現行Agent/L50/ZIP/正式no_candidate_selected維持。以下は準備段階を含む履歴。
 [開始・自動継続・回収](../../experiments/2026-10-05_tf2-feedback-channel/launch_result.md)。
 

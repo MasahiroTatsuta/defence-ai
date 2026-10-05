@@ -1,0 +1,23 @@
+KeyError                                  Traceback (most recent call last)
+/tmp/ipykernel_16/213696348.py in <cell line: 0>()
+     36         result = dict(check_result(dest,color),**card,candidate='L50',elapsed_seconds=elapsed,
+     37             weight_sha256=expected['model.pth'],directory='matches/'+name,job=JOB,execution_id=EXEC_ID)
+---> 38         result.update(check_match(dest,result))
+     39         for n,h in expected.items(): assert sha(agent/n) == h,n
+     40         for n,h in {**COMP_SPEC['helper_sha256'],**EXTRA_SHA}.items(): assert sha(HELPERS/n) == h,n
+
+/kaggle/working/cpu_channel_j01_20261005T014927Z_ea4f55/helpers/channel_verify.py in check_match(dest, row)
+     16     mode = row['variant']
+     17     legacy = dict(row,variant='A' if mode == 'A' else 'TF2')
+---> 18     checked = check_capture(dest,legacy)
+     19     manifest = read(dest/'channel_manifest.json')
+     20     assert manifest['completed'] and manifest['mode'] == mode == read(dest/'channel_mode.json')
+
+/kaggle/working/cpu_channel_j01_20261005T014927Z_ea4f55/helpers/capture_verify.py in check_capture(dest, row)
+     30     checked = check_match(dest, row)
+     31     times = manifest['compute_seconds']
+---> 32     assert len(times) == row['trace']['steps']
+     33     assert all(math.isfinite(t) and 0 <= t < 3 for t in times)
+     34     assert bool(any(times)) == row['capture_enabled']
+
+KeyError: 'trace'
