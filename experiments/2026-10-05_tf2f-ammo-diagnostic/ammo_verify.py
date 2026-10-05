@@ -78,6 +78,10 @@ def match_anchor(dest,anchor):
 
 def verify_call(dest,entry,encoded,remaining,config):
     dest=Path(dest);result=read(dest/'result.json')
+    limits=read(dest/'limits.json')
+    assert limits['action_limit_seconds']==3.0 and limits['memory_limit_gib']==7.5
+    assert 0 < limits['action_seconds'] < 3.0 and 0 < limits['peak_rss_bytes'] < 7.5*1024**3
+    assert limits['model_construction_before_restoring_captured_state']
     assert result['status']=='single_forward_verified' and result['forward_calls']==1
     assert result['snapshot_sha256']==entry['sha256']
     assert result['hidden_before_sha256']==entry['hidden_sha256'] and result['rng_before_sha256']==entry['rng_before_sha256']

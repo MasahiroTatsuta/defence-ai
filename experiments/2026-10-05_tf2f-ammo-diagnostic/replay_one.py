@@ -1,6 +1,8 @@
 """Kaggle CPU: exactly one forward per fresh process, restoring real hidden/RNG."""
 import copy
 import sys
+import time
+import resource
 from pathlib import Path
 from ammo_core import tree, tree_hash, verify_tree, intervene, verify_intervention
 from snapshot_core import fingerprint, unpack_checked, restore_rng, rng_state
@@ -52,8 +54,10 @@ def main():
     restore_rng(copy.deepcopy(snapshot['rng_before']))
     assert fingerprint(rng_state()) == snapshot['rng_before_sha256']
     try:
+        started=time.perf_counter()
         action = policy.step(observation,snapshot['reward'],snapshot['done'],copy.deepcopy(snapshot['info']),
             snapshot['agent'],snapshot['observation_space'],snapshot['action_space'])
+        action_seconds=time.perf_counter()-started
         rng_after = rng_state()
     finally:
         pre.remove();post.remove()
@@ -61,6 +65,10 @@ def main():
             save(dest/'raw_logits.json',encode_array(outputs['policy']))
             save(dest/'raw_hidden.json',hidden_tree(policy.hidden[snapshot['agent']]))
     assert count[0] == 1
+    limits=dict(action_seconds=action_seconds,peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+        action_limit_seconds=3.0,memory_limit_gib=7.5,model_construction_before_restoring_captured_state=True)
+    save(dest/'limits.json',limits)
+    assert 0 < action_seconds < 3.0 and limits['peak_rss_bytes'] < 7.5*1024**3
     observed = tree(observation)
     hidden = hidden_tree(policy.hidden[snapshot['agent']])
     hidden_values,hidden_sha = check_hidden_tree(hidden)
