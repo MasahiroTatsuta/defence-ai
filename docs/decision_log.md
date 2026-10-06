@@ -3564,3 +3564,13 @@ NN推論102389件のmask/hidden健全性を原票検査。最初の76試合検�
 今回の指示は回収なので、新規修正/学習/対戦/POSTは実施していない。次は失敗時も完全な側録を保存して同CPUで成功/失敗状態・反復/監視有無を切り分ける。元6捕捉は再実行せず、原因確認後に正常Outputから残り2条件/8推論を再開する。122 error/failed/原票/lock・現行Agent/L50/ZIP・正式no_candidate_selected保持。
 
 [回収結果と解釈の限界](../experiments/2026-10-06_tf2f-ammo-recovery/result.md) / [次の作業案](../experiments/2026-10-06_tf2f-ammo-recovery/next_steps.md)。
+
+## 2026-10-06 — 元hidden完全再現で残り8推論を完了、全3条件/12推論を確定
+
+**TF2F残弾診断の残り8推論を回収・全12推論完了（2026-10-06 10:25:39 JST）**: defence-ai123 v1/kernel137252282 complete、全310原本/27,607,026 bytes・実4セル/旧image/CPU/Private/offline/Input4 v2・11/118/120/121 v1/環境/helper/Agent/L50/ZIP/SHAを照合。成功300秒/旧失敗243秒の証拠診断8回で全入力/実NN引数/行動/hidden/RNG/logits完全一致、同入力反復と追加mask/hidden監視も全bytes一致。ゲート合格後だけ同じIntel/AVX2 Notebookで残り8推論を成功、前回4と合計12/12（証拠診断8は別計数）。300秒の残弾1→2でturn9→4、243秒の4→5はlogits/hidden変化・行動同じ、519秒の5→5は全一致。旧AMD122とのhidden427値/logits25値の差は残り、CPU原因は未確定・許容誤差変更なし。新規対戦/学習/性能追加0、TF2F不採用/no_candidate_selected/Agent/L50/ZIP維持。2026-10-06 10:25:24 JSTに監視完了、全体10.40分、両PID終了・実行中/待機0。POSTは新slugへ一度のみ、旧122 error/failed/原本/lock保持。弾数診断の未完了8推論は解消、次は1判断効果の限界を踏まえた次の単一仮説設計（未実装・未開始）。以下は以前の履歴。
+
+推論前後の全側録を一致assertより前に保存し、健全な不一致は診断データに留めて再開を拒否する設計。CPU選択/自動再試行をせず、1 Notebookの8診断→独立helper厳密ゲート→同じCPUで残り8へ進めた。新規16 forwardすべて成功、別Mac側stdlib実装も全原票/前後bytes/元再現/反復/監視/介入/件数を照合。旧失敗を削除・近似通過せず、低水準CPU原因は未確定のまま記録する。追加mask/hidden検査が今回結果を変えないことを確認した範囲に限定する。
+
+243秒では弾数を4→5へ戻すとlogits/hiddenは変わるが選択行動は同じ。519秒対照はすべて一致。300秒の陽性と合わせ、弾数観測の1判断効果は状態依存であり、全分岐/軌跡/勝敗改善は未検証。TF2F主比較0.049 SEによる不採用を維持し、残弾を隠すAgent/ZIPの作成へ直結しない。弾数診断の未完了は解消、次は次の単一仮説の設計（未実装・未開始）。
+
+[全回収結果](../experiments/2026-10-06_ammo-hidden-recovery/result.md) / [次の作業](../experiments/2026-10-06_ammo-hidden-recovery/next_steps.md)。

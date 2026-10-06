@@ -1,5 +1,8 @@
 # 元hiddenの証拠診断と、同じCPUでの残り再推論
 
+**2026-10-06完了**: 123 v1 complete、証拠診断8/8＋残り8/8成功、元の弾数検証12/12完了。全310原本の回収/独立再検算済み、実行中/待機0。以下は実行前に固定した仕様の記録。
+[確定結果・検査証拠](../2026-10-06_ammo-hidden-recovery/result.md)。
+
 変更前`a660d92`、診断仕様保存`bd00b84`。[前回回収の未解決事項](../2026-10-06_tf2f-ammo-recovery/next_steps.md)を切り分ける。Agent/固定L50/提出ZIP/元30 helper/旧image/CPU/offline/制限は保持し、新規対戦・学習・性能標本は追加しない。旧122のerror/failed/原本/lockは上書きせず保持する。
 
 新規defence-ai123保存版1を1回だけ実行する。Inputは環境4 v2、重み11 v1、正常捕捉118/120/121各v1。保存済み全6状態のpickle/JSON/manifest/元policy/CPUをSHA照合し、原本をコピーする。errorの122 OutputはInputにしない。

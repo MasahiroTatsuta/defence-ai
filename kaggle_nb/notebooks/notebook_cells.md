@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**TF2F残弾診断の残り8推論を回収・全12推論完了（2026-10-06 10:25:39 JST）**: defence-ai123 v1/kernel137252282 complete、全310原本/27,607,026 bytes・実4セル/旧image/CPU/Private/offline/Input4 v2・11/118/120/121 v1/環境/helper/Agent/L50/ZIP/SHAを照合。成功300秒/旧失敗243秒の証拠診断8回で全入力/実NN引数/行動/hidden/RNG/logits完全一致、同入力反復と追加mask/hidden監視も全bytes一致。ゲート合格後だけ同じIntel/AVX2 Notebookで残り8推論を成功、前回4と合計12/12（証拠診断8は別計数）。300秒の残弾1→2でturn9→4、243秒の4→5はlogits/hidden変化・行動同じ、519秒の5→5は全一致。旧AMD122とのhidden427値/logits25値の差は残り、CPU原因は未確定・許容誤差変更なし。新規対戦/学習/性能追加0、TF2F不採用/no_candidate_selected/Agent/L50/ZIP維持。2026-10-06 10:25:24 JSTに監視完了、全体10.40分、両PID終了・実行中/待機0。POSTは新slugへ一度のみ、旧122 error/failed/原本/lock保持。弾数診断の未完了8推論は解消、次は1判断効果の限界を踏まえた次の単一仮説設計（未実装・未開始）。以下は以前の履歴。
+[全回収結果・診断の限界・次の作業](../../experiments/2026-10-06_ammo-hidden-recovery/result.md)。
+
 **TF2F残弾診断の全出力回収・一部再推論失敗（2026-10-06 08:51:42 JST）**: 118〜121 v1 complete/122 v1 error、全717原本/132,874,916 bytes・版/4セル/旧image/CPU/offline/Input/環境/helper/Agent/L50/ZIP/SHAを照合。捕捉6/6・保存6状態・対戦エラー0、再推論4/12成功・1失敗・7未実行。300秒例で残弾1→2だけによりturn9→4、Aと行動一致、元/反復の行動/hidden/RNG/logits厳密再現。ただし味方ミサイル観測差を保持し、戻した入力/logits/hiddenはAと異なるので全分岐/勝敗の原因は未確定。122は243秒A元再推論のhidden一致で停止、512値中427差/最大2.31713e-06、logits25差/最大1.19209e-07、NN健全・制限内。保存/成功側Intelと失敗側AMD（両AVX2）の差を観測、原因未確定・許容誤差変更なし。2026-10-05 23:34:58 JSTに49分7.6秒で新規停止、両PID終了・実行中/待機0。原票/失敗/lock保持、今回POST0・性能追加0・no_candidate_selected/Agent/L50/ZIP維持。次は失敗側録と同CPU反復による原因切り分け、残り8推論のみ再開（未着手）。以下は以前の履歴。
 [全回収結果・失敗証拠・次の切り分け](../../experiments/2026-10-06_tf2f-ammo-recovery/result.md)。
 
