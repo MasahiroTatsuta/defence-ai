@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "candidate": "EP1",
+  "preimplementation_commit": "1bd1eb6604c22a83bea9d2bf8eee2ab5b3c8604c",
+  "status": "rule_frozen_before_shadow_analysis",
+  "hypothesis": "NNが既に発射条件を満たす時だけ、同じ条件を満たす観測済み敵のうち自軍護衛への3D距離が最小の標的へ指令を配分する",
+  "trigger": "requested_index>=0 and selected candidate exists and selected.all_pass is True",
+  "eligible": "all current candidates with all_pass is True; include original NN target; do not add shared-missile exclusion",
+  "rank": [
+    "3D distance from actor-observed enemy track to actor-observed alive friendly escort",
+    "raw r_norm",
+    "index"
+  ],
+  "escort_identification": "unique friendly shared observable with initial_missiles==0; no enemy type/name classification",
+  "invalid_geometry": "fail verification; do not use physical truth or guessed positions",
+  "dead_escort": "no override",
+  "scope": "target-only deploy intervention; positive valid NN shot only; target=0 or any original failed gate unchanged",
+  "preserve": [
+    "NN output and masks",
+    "L50 and architecture",
+    "shotThreshold/shotInterval/maxSimultaneous and all fire gates",
+    "turn/pitch/MWS",
+    "real ammo and missiles",
+    "natural last_action_obs and lastShotTimes feedback",
+    "approval queues",
+    "original 30 helpers",
+    "Agent and submission ZIP",
+    "image and dependency versions",
+    "action 3s and memory7.5GiB"
+  ],
+  "shadow_source": "all160 A/TF2F original matches from complete campaign (80 pairs); no score/outcome selection",
+  "source_proof_path": "experiments/2026-10-05_tf2f-final-recovery/verification.json",
+  "source_proof_sha256": "1e3d91ed4c405f2d6d42b258e5deaa3633b38f8f91ba56a4400158d64f786c41",
+  "performance_samples_added": 0,
+  "auto_adopt": false,
+  "candidate_selection": "no_candidate_selected",
+  "new_matches_started": 0,
+  "new_forwards_started": 0
+}
