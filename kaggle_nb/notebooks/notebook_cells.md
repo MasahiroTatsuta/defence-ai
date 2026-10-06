@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**EP1初回を回収：通常A 1戦完走、検査器の前提不備で停止（2026-10-06）**: defence-ai124 v1/kernel137257992はAPI error、105出力＋API6原本/35,838,342 bytesの全SHA・実4セル/旧image/CPU/offline/Input4 v2・11/98 v1を再照合。通常A_referenceは1161秒/387step/1548推論・対戦エラー0、行動合計最大0.505853秒/RSS0.889046 GiB。停止はNN直後と行動選択後RNGの同一要求という検査器不備。元PolicyはisDeterministic=Falseでsamplingが乱数を消費。1548全NN入力/hidden/logits/mask/bytes・forward内RNG不変とsampling後/次Policy/deployのリンクを独立検査成功。さらに生UUIDの直接比較という潜在不備を確認し、既存検証済み参照共有関係検査で全正規化4ストリーム/物理/観測/行動/RNG/結果が固定旧Aと完全一致。旧error/failed/原票/lock/実行コード保持、診断対0・元campaign検証0・175未実行・性能0・no_candidate_selected維持。11:32:31 JST異常停止、両PID終了・実行中0、今回POST0。次は2検査前提の修正と実原票回帰後に同CPU最初1対を新実行版で開始（未実装・未開始）。以下は以前の履歴。
+[全回収・停止原因・次の修正](../../experiments/2026-10-06_ep1-recovery/result.md)。
+
 **EP1の最初2診断を開始（2026-10-06 11:22:06 JST確認）**: 接続/軽量8群をa421c34へ保存後、defence-ai124 v1/kernel137257992へPOST一度、running・実4セルSHA/旧image/CPU/Private/offline/TPU Off/Input4 v2・11/98 v1をGET照合。通常A_reference→EP1_readonlyの同CPU1対、診断0/16・性能0/160検証、2実行中/174待機。監視70735/caffeinate70736生存。最初1対原票合格後だけ残り6読取り→全8後に8動作→全16後に160比較を最大2系統で自動開始/回収/独立検査、異常で新規停止・他系統回収。実完走/NN側録中立性/改善は未回収、Agent/L50/ZIP/no_candidate_selected/旧error・原票・lock保持。予定最終149は全段階合格時のみ、手動Save/POST追加不要。以下は以前の履歴。
 [EP1の開始・自動回収手順](../../experiments/2026-10-06_ep1-execution/launch_result.md)。
 

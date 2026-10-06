@@ -1,0 +1,9 @@
+{
+  "local_distribution_wheel": "dist/linux/handyrlutility-1.0.0-py3-none-any.whl",
+  "wheel_sha256": "6ac3dd64ff475df336ac0f72ef7d41c152b449d1213dafc2f9a1a4705070c9b8",
+  "member": "HandyRLUtility/distribution.py",
+  "source_sha256": "9a6ccc2fec5e2380ee8f81afa3096f0e3d04c991ba3961f98d8e70ffcc4fd1da",
+  "sample_method": "    def sample(self,deterministic=False,exploration=None):\n        if(exploration is None):\n            if(deterministic):\n                ret=self.dist.probs.argmax(dim=-1)\n            else:\n                ret=self.dist.sample()\n        else:\n            #\u03b5-greedy\n            if(np.random.random()<exploration):\n                ret=dist.Categorical(logits=self.exploration_logits, validate_args=self.dist._validate_args).sample()\n            else:\n                if(deterministic):\n                    ret=self.dist.probs.argmax(dim=-1)\n                else:\n                    ret=self.dist.sample()\n        if(self.asNumpy):\n            ret=ret.numpy()\n        return ret\n",
+  "local_ML_not_imported": true,
+  "recovered_installed_source_not_exported": true
+}
