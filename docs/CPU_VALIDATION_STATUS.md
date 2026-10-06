@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-06）
 
+**EP1修正版の最初2診断を開始（2026-10-06 15:47:36 JST確認）**: 実原票回帰/軽量9群合格の84b8f34保存後、defence-ai125 v1/kernel137284050へPOST一度。running・実4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/98 v1をGET照合。通常A_reference→EP1_readonlyを同Notebook/CPUで新規実行、原票検証は診断0/16・性能0/160、最初2試合実行中/174待機。監視73371/caffeinate73372生存。最初1対合格後だけ残り6読取り→全8後に8動作→全16後に160比較を最大2系統で自動開始/回収/独立検査、異常で新規停止。実完走/NN側録中立性/性能改善未確認、旧124 error/原票/lock/コードとAgent/L50/ZIP/no_candidate_selected保持。全段階合格時の予定最終150 v1、手動Save/POST追加不要。以下は以前の履歴。
+[修正版の開始・自動回収](../experiments/2026-10-06_ep1-retry/launch_result.md)。
+
 **EP1の2検査前提を修正・実原票回帰/軽量9群合格（2026-10-06）**: 変更前722f42b、旧124のerror/failed/原票/lock/コード保持。新実行版でNN forwardと確率的行動選択後RNGを区別し、forward/warm/Policy間/deploy整合を検査。生UUIDは既存検証済み関数のラベル/参照共有関係へ修正。旧1548 NN・確率的stub6推論・NN/乱数6異常・参照5異常・全4ストリーム/診断経路・26 Notebook/176段階カード/対応SEを検査成功。EP1規則/runtime/NN側録/元30 helper/Agent/L50/ZIP/image/Input/制限/統計保持、許容誤差追加なし。読取り8→動作8→新20seed160を同CPU対・最初1対先行・最大2で再固定。125不存在/Input版をGET確認、実開始・回収数は開始記録参照。旧完走Aを新対へ合算せず、性能未確認/no_candidate_selected維持。以下は以前の履歴。
 [修正・回帰・段階再開](../experiments/2026-10-06_ep1-retry/launch_result.md)。
 
