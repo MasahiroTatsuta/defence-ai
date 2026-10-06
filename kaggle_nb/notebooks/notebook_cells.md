@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**EP1を実験コードへ接続・軽量8群合格（2026-10-06）**: 変更前a0edec6、前回固定の護衛距離順位規則を同一SHAで接続。元30 helper/Agent/L50/ZIP/旧imageを保持し、全NN入力/実引数/hidden/logitsのbytes側録・ゲート/独立距離順位/物理検査を実装。26 Notebookで読取り8→動作8→未使用seed160を固定、各診断の最初1対原票合格後だけ次へ・最大2系統・異常で新規停止/他系統回収・POST一度。194入力/24接続fixture/4保存A原票/スタブ6forward/176カード/対応SE等8群と旧Policyテスト合格。ローカル実ASRC/Ray/torch/pickleなし。開始前GETでdefence-ai124不存在/Input4 v2・11/98 v1 completeを確認、実開始・回収数は下記記録を参照。性能未測定/no_candidate_selected維持。以下は以前の履歴。
+[EP1接続・段階実行・開始記録](../../experiments/2026-10-06_ep1-execution/launch_result.md)。
+
 **次の単一仮説EP1を設計・既存ログ診断完了（2026-10-06 10:45:46 JST）**: NNの元標的が全発射ゲートを満たすときだけ、同ゲート成立候補の自軍護衛への3D距離/raw RNorm/indexでtargetを選び直す案をe42ca9fで事前固定。通常Aが対照、TF1/TF2/TF2F fallback・入力/残弾/履歴の偽装は加えない。全80対/160試合・198,975 Actor判断を照合、通常Aの907発射可能判断中211が複数候補・111で規則上の射撃先差（H4 24、BenchMark87）。TF2F軌跡の差83も固定軌跡再計算だけで、新射撃/勝敗/性能は未測定。全547消費ファイルSHA/1,679判断CSV/194変更入力の独立距離順位・入力不変・敵名不使用・6条件の最小ID選出を検算合格。6確認点を4試合条件に集約し、読取り8戦→動作8戦→未使用20 seed26100610..29の通常A/EP1計160戦、主H4 seed赤青対応差/SE・正の2 SE/悪化フラグ/独立追試を固定。Agent接続/Notebook/監視器未実装・新規対戦/forward/学習/POST/性能0、実行中/待機0、現行Agent/L50/ZIP/no_candidate_selected/TF2F不採用と旧失敗を保持。次はEP1の実験専用接続と段階Kaggle診断。以下は以前の履歴。
 [EP1の根拠・未確認事項・固定計画](../../experiments/2026-10-06_escort-target-ranking/result.md)。
 

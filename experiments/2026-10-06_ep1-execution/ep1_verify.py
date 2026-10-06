@@ -1,0 +1,266 @@
+"""Independent raw gates/geometry/NN/physical checks; stdlib only on Mac."""
+import ast
+import copy
+import gzip
+import hashlib
+import inspect as python_inspect
+import itertools
+import math
+from pathlib import Path
+
+import fallback_verify as original
+from fallback_verify import read, rows, checked_rows
+from check_outputs import check_outputs, check_pair
+from compare_trace import compare
+from selection_probe import choose
+from nn_tree import arrays, floats, squeeze_tensors
+from logits_check import inspect as inspect_logits
+from trace_io import encoded
+
+
+def internal_variant(mode):
+    assert mode in ('A_reference','EP1_readonly','A','EP1')
+    return 'TF1' if mode == 'EP1' else 'A'
+
+
+def independent_decision(measurement, observation):
+    result = choose(measurement, observation)
+    if result['chosen_target'] is not None:
+        escorts = [f for f in observation['friends'].values() if f['initial_missiles'] == 0]
+        assert len(escorts) == 1 and escorts[0]['alive']
+        position = escorts[0]['pos']
+        eligible = [c for c in measurement['candidates'] if c['all_pass'] is True]
+        squared = {c['index']:sum((observation['enemy_tracks'][c['index']]['pos'][i]-position[i])**2
+                                  for i in range(3)) for c in eligible}
+        winner = min(eligible, key=lambda c:(squared[c['index']], c['r_norm'], c['index']))
+        assert result['chosen_target'] == winner['action_target'], 'independent distance rank differs'
+        for g in result['geometry']:
+            assert math.isclose(g['distance_m'], math.sqrt(squared[g['index']]), rel_tol=1e-14)
+    return result
+
+
+def ep1_inspector():
+    source = python_inspect.getsource(original.inspect)
+    start = source.index('            trigger = (')
+    end = source.index('            expected = copy.deepcopy', start)
+    source = source[:start]+'''            decision = independent_decision(r, n['observation'])
+            chosen = decision['chosen_target']
+            assert r['decision'] == decision
+'''+source[end:]
+    namespace = dict(original.__dict__, independent_decision=independent_decision)
+    exec(compile(ast.parse(source), 'fallback_verify#EP1-independent-rule', 'exec'), namespace)
+    return namespace['inspect']
+
+
+def nn_rows(dest):
+    dest = Path(dest)
+    manifest = read(dest/'nn_evidence_manifest.json')
+    assert manifest['completed'] and manifest['failed_calls'] == 0 and not manifest['additional_inference']
+    assert manifest['includes_cold_start'] and manifest['evidence_saved_before_assertions']
+    assert len(manifest['streams']) == 1
+    pin = manifest['streams'][0]
+    assert pin['file'] == 'nn_evidence.jsonl.gz'
+    count = size = 0
+    h = hashlib.sha256()
+    with gzip.open(dest/pin['file'],'rb') as stream:
+        for line in stream:
+            row = __import__('json').loads(line)
+            assert encoded(row)+b'\n' == line
+            count += 1; size += len(line); h.update(line)
+            yield row
+    assert count == pin['records'] == manifest['checked_forward_calls']
+    assert size == pin['uncompressed_bytes'] <= 512*1024**2 and h.hexdigest() == pin['sha256']
+    assert hashlib.sha256((dest/'standalone_policy_source.py').read_bytes()).hexdigest() == manifest['standalone_policy_sha256']
+
+
+def check_nn(dest, checked):
+    calls = iter(nn_rows(dest))
+    count = cold = 0
+    previous_hidden = {}
+    model = read(Path(dest)/'nn_model_config.json')
+    for frame in rows(Path(dest)/'decisions.jsonl.gz'):
+        # Encoded JSON dictionaries are sorted; match a frame by identity.
+        batch = [next(calls) for _ in frame['agents']]
+        by_name = {r['agent']:r for r in batch}
+        assert by_name.keys() == frame['agents'].keys() and len(by_name) == len(batch)
+        for name, normal in frame['agents'].items():
+            r = by_name[name]; f = r['forward']
+            assert (r['time'],r['asset']) == (frame['time'],normal['observation']['parent'])
+            assert r['action'] == normal['original_action']
+            assert r['policy_observation'] == r['policy_observation_after']
+            assert f['arguments_before'] == f['arguments_after']
+            args = dict(f['arguments_before'][1]); output = dict(f['output'][1])
+            assert squeeze_tensors(args['obs']) == r['policy_observation']
+            assert squeeze_tensors(output['hidden']) == r['hidden_after']
+            if name in previous_hidden:
+                assert r['hidden_before'] == previous_hidden[name]
+                assert squeeze_tensors(args['state']) == r['hidden_before']
+            else:
+                assert r['hidden_before'] == ['NoneType',None]
+                assert all(v == 0. for v in floats(args['state'])), 'initial hidden not zero'
+            previous_hidden[name] = r['hidden_after']
+            for key in ('policy_observation','hidden_before','hidden_after'):
+                list(arrays(r[key]))
+            list(arrays(f['arguments_before']));list(arrays(f['output']))
+            logits, hidden = floats(output['policy']), floats(output['hidden'])
+            assert len(logits) == 37 and len(hidden) == 512
+            diagnostic = inspect_logits(logits, f['diagnostics']['layout'], hidden)
+            mapping = diagnostic['layout'];offset=0;forbidden=[]
+            for head in mapping['heads']:
+                assert head['start'] == offset and head['parent'] == 0
+                key,size = head['head'],head['size'];offset += size
+                apply_mask = model['config']['actor'][key].get('apply_mask',True)
+                observation = normal['observation']
+                if key == 'target' and 'enemy' in model['entity_keys'] and apply_mask:
+                    mask = observation['observation_mask']['enemy']
+                    assert size == 1+len(mask)
+                    expected = [False]+[v!=1 for v in mask]
+                elif key in observation['action_mask'][0] and apply_mask:
+                    mask = observation['action_mask'][0][key];assert len(mask) == size
+                    expected = [False]*size if sum(mask)==0 else [v!=1 for v in mask]
+                else:expected = [False]*size
+                forbidden.extend(expected)
+            assert offset == 37 and forbidden == mapping['forbidden'], 'mask/logits correspondence differs'
+            diagnostic['fixed_shapes_valid'] = True
+            assert diagnostic == f['diagnostics'] and diagnostic['valid']
+            assert r['rng_after_sha256'] == f['rng_after_sha256']
+            for value in (r['rng_before_sha256'],r['rng_after_sha256'],f['rng_before_sha256'],f['rng_after_sha256']):
+                assert len(value) == 64 and all(c in '0123456789abcdef' for c in value)
+            cold += r['cold_model'];count += 1
+    assert next(calls,None) is None and count == checked['decision']['policy_calls'] and cold == 1
+    cpu = read(Path(dest)/'cpu_model_environment.json')
+    assert cpu['torch_threads'] == 1 and cpu['deterministic_algorithms'] and cpu['cpuinfo'] and cpu['torch_config']
+    return dict(checked_forward_calls=count,invalid_calls=0,cold_start_calls=cold,
+                full_arguments_hidden_logits_saved=True)
+
+
+def check_match(dest, row):
+    dest = Path(dest); mode = row['variant']; legacy = dict(row,variant=internal_variant(mode))
+    checked = check_outputs(dest, legacy)
+    checked['fallback'] = (ep1_inspector() if mode == 'EP1' else original.inspect)(dest, legacy, checked)
+    manifest = read(dest/'ep1_manifest.json')
+    assert manifest['completed'] and manifest['mode'] == mode
+    assert manifest['original_instrumentation_variant'] == legacy['variant']
+    assert manifest['active'] == (mode == 'EP1') and manifest['original_helpers_unchanged']
+    assert not manifest['enemy_roles_used'] and not manifest['additional_fallback_enabled']
+    proposals = records = 0
+    if mode == 'A_reference':
+        assert not manifest['streams'] and manifest['records'] == manifest['proposed_changes'] == 0
+    else:
+        assert len(manifest['streams']) == 1 and manifest['streams'][0]['file'] == 'ep1.jsonl.gz'
+        stream = iter(checked_rows(dest/'ep1.jsonl.gz',manifest['streams'][0]))
+        measurements = iter(rows(dest/'fallback.jsonl.gz'))
+        for frame in rows(dest/'decisions.jsonl.gz'):
+            batch = [next(stream) for _ in frame['agents']]
+            own = [next(measurements) for _ in frame['agents']]
+            assert len({r['agent'] for r in batch}) == len(batch)
+            by_name = {r['agent']:r for r in batch}; by_measurement = {r['agent']:r for r in own}
+            assert by_name.keys() == by_measurement.keys() == frame['agents'].keys()
+            for name, n in frame['agents'].items():
+                r = by_name[name]; m = by_measurement[name]
+                observation = {k:n['observation'][k] for k in ('time','parent','friends','enemy_tracks')}
+                assert r['observation'] == observation and r['mode'] == mode and r['inputs_unchanged']
+                assert (r['time'],r['asset']) == (frame['time'], observation['parent'])
+                assert r['decision'] == independent_decision(m, observation)
+                for key in ('raw_nn_action','effective_deploy_action','changed','effective_gates'):
+                    assert r[key] == m[key]
+                if mode != 'EP1':assert not r['changed']
+                if r['changed']:
+                    assert r['decision']['trigger'] and r['decision']['changed'] and r['effective_gates']['fire_accepted']
+                records += 1;proposals += r['decision']['changed']
+        assert next(stream,None) is None and next(measurements,None) is None
+        assert records == checked['decision']['policy_calls'] == manifest['records']
+        assert proposals == manifest['proposed_changes']
+    checked['ep1'] = dict(records=records, proposed_changes=proposals, mode=mode, target_only_verified=True)
+    checked['nn'] = check_nn(dest, checked)
+    return checked
+
+
+def same_cpu(a,b):
+    ca,cb = [read(Path(p)/'cpu_model_environment.json') for p in (a,b)]
+    for key in ('cpu_identity','cpu_capability','torch_threads','interop_threads','deterministic_algorithms','torch_config'):
+        assert ca[key] == cb[key], ('paired CPU differs',key)
+
+
+def equal_full(a,b):
+    a,b = Path(a),Path(b);assert check_pair(a,b) and compare(a,b)['matched']
+    for filename in ('trace.jsonl.gz','decisions.jsonl.gz','weapon_pipeline.jsonl.gz','fallback.jsonl.gz'):
+        for x,y in itertools.zip_longest(rows(a/filename),rows(b/filename)):
+            assert x is not None and y is not None
+            if filename == 'fallback.jsonl.gz':
+                for key in ('adapter_seconds','measurement_seconds'):x.pop(key);y.pop(key)
+            assert x == y, ('original full-match mismatch',filename)
+    for filename in ('coordinate_ids.json','decision_coordinate_ids.json','fallback_coordinate_ids.json','track_ids.json'):
+        assert read(a/filename) == read(b/filename)
+    x,y = [read(p/'0/validation_results.json') for p in (a,b)]
+    assert {k:x[k] for k in ('own','status','win','loss','draw')} == {k:y[k] for k in ('own','status','win','loss','draw')}
+    return True
+
+
+def nn_equal(a,b,first=None):
+    same_cpu(a,b);count=0
+    for x,y in itertools.zip_longest(nn_rows(a),nn_rows(b)):
+        if x is None or y is None:
+            assert first is not None;break
+        if first is not None and x['time'] > first:break
+        assert x == y, ('byte-exact NN mismatch',x['time'],x['asset'])
+        count += 1
+    return count
+
+
+def performance_pair(a,b):
+    a,b = Path(a),Path(b);assert check_pair(a,b)
+    first = read(b/'fallback_manifest.json')['first_change_time'];compared=0
+    for x,y in itertools.zip_longest(rows(a/'trace.jsonl.gz'),rows(b/'trace.jsonl.gz')):
+        if x is None or y is None:
+            assert first is not None;break
+        if x['kind'] == 'step' and first is not None and x['action_time'] >= first:
+            assert x['action_time'] == y['action_time'];break
+        assert x == y, 'physical prefix differs before EP1'
+        compared += 1
+    for x,y in itertools.zip_longest(rows(a/'decisions.jsonl.gz'),rows(b/'decisions.jsonl.gz')):
+        if x is None or y is None:
+            assert first is not None;break
+        if first is not None and x['time'] > first:break
+        assert x['time'] == y['time'] and x['agents'].keys() == y['agents'].keys()
+        for name,n in x['agents'].items():
+            for key in ('observation','original_action','applied_action'):
+                assert n[key] == y['agents'][name][key], ('pre-change mismatch',key)
+    for x,y in itertools.zip_longest(rows(a/'fallback.jsonl.gz'),rows(b/'fallback.jsonl.gz')):
+        if x is None or y is None:
+            assert first is not None;break
+        if first is not None and x['time'] > first:break
+        for key in ('time','agent','asset','candidates','own_observed_missiles','raw_nn_action','rng_before_sha256'):
+            assert x[key] == y[key], ('pre-change gates/RNG mismatch',key)
+    calls = nn_equal(a,b,first)
+    if first is None:
+        assert compare(a,b)['matched']
+        x,y=[read(p/'0/validation_results.json') for p in (a,b)]
+        assert {k:x[k] for k in ('own','status','win','loss','draw')} == {k:y[k] for k in ('own','status','win','loss','draw')}
+    return dict(first_change_time=first,matched_before_interference=True,
+        exact_physical_frames_compared=compared,exact_nn_calls_compared=calls,full_match_equal_if_unchanged=first is None)
+
+
+def diagnostic_pair(a,b,condition,anchor,phase):
+    assert equal_full(a,anchor), 'source A replay mismatch'
+    if phase == 1:
+        assert equal_full(a,b)
+        result = dict(full_original_streams_equal=True,exact_nn_calls_compared=nn_equal(a,b),
+                      full_match_equal_if_unchanged=True,first_change_time=None)
+    else:result = performance_pair(a,b)
+    found = []
+    for point in condition['checks']:
+        for r in rows(Path(a)/'fallback.jsonl.gz'):
+            if r['time'] != point['time_s'] or r['asset'] != point['asset']:continue
+            frame = next(f for f in rows(Path(a)/'decisions.jsonl.gz') if f['time'] == point['time_s'])
+            view = frame['agents'][r['agent']]['observation']
+            m = {k:r[k] for k in ('requested_index','candidates')}
+            o = {k:view[k] for k in ('time','parent','friends','enemy_tracks')}
+            sha = hashlib.sha256(__import__('json').dumps([m,o],ensure_ascii=False,allow_nan=False).encode()).hexdigest()
+            assert sha == point['input_sha256'], 'fixed diagnostic input differs'
+            decision = independent_decision(m,o)
+            if point['category'].startswith('changed_'):assert decision['changed']
+            else:assert not decision['changed']
+            found.append(point['category']);break
+        else:raise AssertionError('missing fixed diagnostic anchor point')
+    return dict(result,source_A_anchor_equal=True,fixed_A_points_verified=found)

@@ -1,5 +1,10 @@
 # 意思決定ログ
 
+## 2026-10-06 EP1の実験接続・段階実行を固定
+
+**EP1を実験コードへ接続・軽量8群合格（2026-10-06）**: 変更前a0edec6、前回固定の護衛距離順位規則を同一SHAで接続。元30 helper/Agent/L50/ZIP/旧imageを保持し、全NN入力/実引数/hidden/logitsのbytes側録・ゲート/独立距離順位/物理検査を実装。26 Notebookで読取り8→動作8→未使用seed160を固定、各診断の最初1対原票合格後だけ次へ・最大2系統・異常で新規停止/他系統回収・POST一度。194入力/24接続fixture/4保存A原票/スタブ6forward/176カード/対応SE等8群と旧Policyテスト合格。ローカル実ASRC/Ray/torch/pickleなし。開始前GETでdefence-ai124不存在/Input4 v2・11/98 v1 completeを確認、実開始・回収数は下記記録を参照。性能未測定/no_candidate_selected維持。以下は以前の履歴。
+[実装・検証](../experiments/2026-10-06_ep1-execution/result.md) / [開始記録](../experiments/2026-10-06_ep1-execution/launch_result.md)。
+
 アーキテクチャ選定・環境構築方針・報酬設計など、後から「なぜそうしたか」を説明できるようにするための
 記録。提出時の「創意工夫レポート」の元ネタにもなるため、都度追記する。
 
