@@ -1,5 +1,10 @@
 # 意思決定ログ
 
+## 2026-10-06 EP1の空出力回収修正・不足診断の再開準備
+
+**EP1の空出力回収を修正・不足2診断の再開版を固定（2026-10-06）**: 変更前120a414、旧124/129 error/原本/lock/コード/停止原本を保持。確認済み14診断を全原票/NN/同CPU対で再検査し、API/版/Input/重み/helper/SHAを継承manifestへ固定。空出力でもAPI6原本を保存し失敗を明示、archive例外をjob内で扱い別系統回収/全新規停止、通信中断は同版GETのみ再開。実129空応答・取得中断/改ざん・5失敗条件・21 Notebook/176総カード/対応SE等8群合格。EP1/NN/runtime/helper/Agent/L50/ZIP/image/制限/統計条件は同じ。新151..171：不足Blue/H4同CPU2試合の合格後だけ元160比較を最大2系統で開始。151不存在/Input4 v2・11/102 v1 completeをGET確認、実開始は開始記録参照。性能未確認/no_candidate_selected維持。以下は以前の履歴。
+[修正結果](../experiments/2026-10-06_ep1-resumption/result.md) / [開始記録](../experiments/2026-10-06_ep1-resumption/launch_result.md)。
+
 ## 2026-10-06 EP1修正版の14診断回収・空出力エラーを保存
 
 **EP1修正版の診断14/16を回収・129の出力なしerrorで停止（2026-10-06 18:30:52 JST）**: 125/126/127/128/130各v1 complete、129 v1/kernel137290862 error・出力0/ログ[]/原因未確認。全765成果物＋API36原本/262,985,349 bytes・実4セル/固定image/CPU/offline/Input版/環境/helper/Agent/L50/ZIPを照合。読取り8/4対は4,558 NN対応・全原票完全一致、動作6/3対は初変更339/255/294秒・target-only/介入前一致、標的変更7。全14試合15,892推論検査合格・対戦エラー0、行動最大1.043970秒/RSS0.889599 GiB。129の対戦開始/エラー数は不明。16:58:11 JSTに監視が空出力assertで停止、保存応答で再現。旧停止原本を保持し、失敗API原本と別系統130を回収、現在failed_stopped_new_starts・実行中0・両PID終了。Blue/H4動作2と性能160未検証、今回POST0/no_candidate_selected/not_evaluable/Agent/L50/ZIP保持。次は空出力回収・他系統継続の修正後に不足2診断だけ同CPUで新規実行（未実装・未開始）。以下は以前の履歴。
