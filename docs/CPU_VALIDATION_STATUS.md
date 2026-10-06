@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-06）
 
+**EP1修正版の診断14/16を回収・129の出力なしerrorで停止（2026-10-06 18:30:52 JST）**: 125/126/127/128/130各v1 complete、129 v1/kernel137290862 error・出力0/ログ[]/原因未確認。全765成果物＋API36原本/262,985,349 bytes・実4セル/固定image/CPU/offline/Input版/環境/helper/Agent/L50/ZIPを照合。読取り8/4対は4,558 NN対応・全原票完全一致、動作6/3対は初変更339/255/294秒・target-only/介入前一致、標的変更7。全14試合15,892推論検査合格・対戦エラー0、行動最大1.043970秒/RSS0.889599 GiB。129の対戦開始/エラー数は不明。16:58:11 JSTに監視が空出力assertで停止、保存応答で再現。旧停止原本を保持し、失敗API原本と別系統130を回収、現在failed_stopped_new_starts・実行中0・両PID終了。Blue/H4動作2と性能160未検証、今回POST0/no_candidate_selected/not_evaluable/Agent/L50/ZIP保持。次は空出力回収・他系統継続の修正後に不足2診断だけ同CPUで新規実行（未実装・未開始）。以下は以前の履歴。
+[完了分回収・停止原因・次の条件](../experiments/2026-10-06_ep1-progress-recovery/result.md)。
+
 **EP1修正版の最初2診断を開始（2026-10-06 15:47:36 JST確認）**: 実原票回帰/軽量9群合格の84b8f34保存後、defence-ai125 v1/kernel137284050へPOST一度。running・実4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/98 v1をGET照合。通常A_reference→EP1_readonlyを同Notebook/CPUで新規実行、原票検証は診断0/16・性能0/160、最初2試合実行中/174待機。監視73371/caffeinate73372生存。最初1対合格後だけ残り6読取り→全8後に8動作→全16後に160比較を最大2系統で自動開始/回収/独立検査、異常で新規停止。実完走/NN側録中立性/性能改善未確認、旧124 error/原票/lock/コードとAgent/L50/ZIP/no_candidate_selected保持。全段階合格時の予定最終150 v1、手動Save/POST追加不要。以下は以前の履歴。
 [修正版の開始・自動回収](../experiments/2026-10-06_ep1-retry/launch_result.md)。
 
