@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-06）
 
+**次の単一仮説EP1を設計・既存ログ診断完了（2026-10-06 10:45:46 JST）**: NNの元標的が全発射ゲートを満たすときだけ、同ゲート成立候補の自軍護衛への3D距離/raw RNorm/indexでtargetを選び直す案をe42ca9fで事前固定。通常Aが対照、TF1/TF2/TF2F fallback・入力/残弾/履歴の偽装は加えない。全80対/160試合・198,975 Actor判断を照合、通常Aの907発射可能判断中211が複数候補・111で規則上の射撃先差（H4 24、BenchMark87）。TF2F軌跡の差83も固定軌跡再計算だけで、新射撃/勝敗/性能は未測定。全547消費ファイルSHA/1,679判断CSV/194変更入力の独立距離順位・入力不変・敵名不使用・6条件の最小ID選出を検算合格。6確認点を4試合条件に集約し、読取り8戦→動作8戦→未使用20 seed26100610..29の通常A/EP1計160戦、主H4 seed赤青対応差/SE・正の2 SE/悪化フラグ/独立追試を固定。Agent接続/Notebook/監視器未実装・新規対戦/forward/学習/POST/性能0、実行中/待機0、現行Agent/L50/ZIP/no_candidate_selected/TF2F不採用と旧失敗を保持。次はEP1の実験専用接続と段階Kaggle診断。以下は以前の履歴。
+[EP1の根拠・未確認事項・固定計画](../experiments/2026-10-06_escort-target-ranking/result.md)。
+
 **TF2F残弾診断の残り8推論を回収・全12推論完了（2026-10-06 10:25:39 JST）**: defence-ai123 v1/kernel137252282 complete、全310原本/27,607,026 bytes・実4セル/旧image/CPU/Private/offline/Input4 v2・11/118/120/121 v1/環境/helper/Agent/L50/ZIP/SHAを照合。成功300秒/旧失敗243秒の証拠診断8回で全入力/実NN引数/行動/hidden/RNG/logits完全一致、同入力反復と追加mask/hidden監視も全bytes一致。ゲート合格後だけ同じIntel/AVX2 Notebookで残り8推論を成功、前回4と合計12/12（証拠診断8は別計数）。300秒の残弾1→2でturn9→4、243秒の4→5はlogits/hidden変化・行動同じ、519秒の5→5は全一致。旧AMD122とのhidden427値/logits25値の差は残り、CPU原因は未確定・許容誤差変更なし。新規対戦/学習/性能追加0、TF2F不採用/no_candidate_selected/Agent/L50/ZIP維持。2026-10-06 10:25:24 JSTに監視完了、全体10.40分、両PID終了・実行中/待機0。POSTは新slugへ一度のみ、旧122 error/failed/原本/lock保持。弾数診断の未完了8推論は解消、次は1判断効果の限界を踏まえた次の単一仮説設計（未実装・未開始）。以下は以前の履歴。
 [全回収結果・診断の限界・次の作業](../experiments/2026-10-06_ammo-hidden-recovery/result.md)。
 
