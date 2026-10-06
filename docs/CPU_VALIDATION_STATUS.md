@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-06）
 
+**EP1の最初2診断を開始（2026-10-06 11:22:06 JST確認）**: 接続/軽量8群をa421c34へ保存後、defence-ai124 v1/kernel137257992へPOST一度、running・実4セルSHA/旧image/CPU/Private/offline/TPU Off/Input4 v2・11/98 v1をGET照合。通常A_reference→EP1_readonlyの同CPU1対、診断0/16・性能0/160検証、2実行中/174待機。監視70735/caffeinate70736生存。最初1対原票合格後だけ残り6読取り→全8後に8動作→全16後に160比較を最大2系統で自動開始/回収/独立検査、異常で新規停止・他系統回収。実完走/NN側録中立性/改善は未回収、Agent/L50/ZIP/no_candidate_selected/旧error・原票・lock保持。予定最終149は全段階合格時のみ、手動Save/POST追加不要。以下は以前の履歴。
+[EP1の開始・自動回収手順](../experiments/2026-10-06_ep1-execution/launch_result.md)。
+
 **EP1を実験コードへ接続・軽量8群合格（2026-10-06）**: 変更前a0edec6、前回固定の護衛距離順位規則を同一SHAで接続。元30 helper/Agent/L50/ZIP/旧imageを保持し、全NN入力/実引数/hidden/logitsのbytes側録・ゲート/独立距離順位/物理検査を実装。26 Notebookで読取り8→動作8→未使用seed160を固定、各診断の最初1対原票合格後だけ次へ・最大2系統・異常で新規停止/他系統回収・POST一度。194入力/24接続fixture/4保存A原票/スタブ6forward/176カード/対応SE等8群と旧Policyテスト合格。ローカル実ASRC/Ray/torch/pickleなし。開始前GETでdefence-ai124不存在/Input4 v2・11/98 v1 completeを確認、実開始・回収数は下記記録を参照。性能未測定/no_candidate_selected維持。以下は以前の履歴。
 [EP1接続・段階実行・開始記録](../experiments/2026-10-06_ep1-execution/launch_result.md)。
 
