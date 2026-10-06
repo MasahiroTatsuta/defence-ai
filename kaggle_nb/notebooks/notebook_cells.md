@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**EP1再開151も空出力error、修正した回収は正常動作（2026-10-06 19:35:07 JST）**: b6b558cの8群/14実診断継承は合格、新151 v1/kernel137310758へPOST一度・running照合後、2026-10-06 19:31:47 JSTにerror。最新GETでも出力0/ログ[]/原因欄空、API6原本319,901 bytesの全SHA・実4セル/固定image/CPU/offline/Input4 v2・11/102 v1を照合。今回は空出力をfailed_recoveredへ保存して新規開始停止・監視正常終了（controllerクラッシュなし）。両PID終了/実行中0、継承診断14/16・新規0/2・性能0/160、後続POST/再送0。実対戦開始/エラー数/原因は未確認、旧129と同じ原因とは断定しない。旧124/129/151の版/原本/lock・EP1/NN/Agent/L50/ZIP/no_candidate_selected保持。Kaggle UIの実行履歴エラー文を質問、原因切分け前の同様POST追加は行わない。以下は以前の履歴。
+[再開の失敗回収・次の確認](../../experiments/2026-10-06_ep1-resumption-recovery/result.md)。
+
 **EP1不足2診断を新規151で開始（2026-10-06 19:31:15 JST確認）**: b6b558c保存後、defence-ai151 v1/kernel137310758へPOST一度、running・保存4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/102 v1をGET照合。確認済み14診断を全原票/NN/同CPU対再検査と全SHAで継承し、新規Blue/H4通常A→EP1を同Notebook/CPUで実行。診断14/16・新規0/2・性能0/160検証、2試合のNotebook実行中/160性能待機。監視76327/caffeinate76328生存。新2原票合格後だけ元160比較を最大2系統で自動開始/回収/独立検査。空出力API6原本の失敗保存・他系統回収・新規停止・通信時同版GET再開を8群で検査済み。旧124/129 error/原本/lock/停止原本とAgent/L50/ZIP/no_candidate_selected保持、実完走/改善は未回収。全段階合格時の予定最終171 v1、追加手動Save/POST不要。以下は以前の履歴。
 [不足診断の開始・自動回収](../../experiments/2026-10-06_ep1-resumption/launch_result.md)。
 
