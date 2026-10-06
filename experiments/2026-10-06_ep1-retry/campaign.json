@@ -1,0 +1,2649 @@
+{
+  "experiment": "EP1_escort_target_ranking",
+  "preimplementation_commit": "722f42b",
+  "validation_plan_sha256": "394e02f2c35a15766c34d30fddaf942069b6b1318c872d9aae413c8cf605a7a8",
+  "maximum_parallel_jobs": 2,
+  "auto_adopt": false,
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "performance_seeds": [
+    26100610,
+    26100611,
+    26100612,
+    26100613,
+    26100614,
+    26100615,
+    26100616,
+    26100617,
+    26100618,
+    26100619,
+    26100620,
+    26100621,
+    26100622,
+    26100623,
+    26100624,
+    26100625,
+    26100626,
+    26100627,
+    26100628,
+    26100629
+  ],
+  "source_pins": {
+    "experiments/2026-10-06_escort-target-ranking/design.json": "e03683cd35bf9f2d7303e528fbce57bea3496479c8c9340af5484c173294729e",
+    "experiments/2026-10-06_escort-target-ranking/validation_plan.json": "394e02f2c35a15766c34d30fddaf942069b6b1318c872d9aae413c8cf605a7a8",
+    "experiments/2026-10-06_escort-target-ranking/verification.json": "40587caabb7088dedea986fbe2d1b726cbacd91716b061e80d006417791034da",
+    "experiments/2026-10-06_escort-target-ranking/diagnostic_cases.json": "b00ac81659a3e2b2c35036c756c351f0382fa4a590d3b71d2ecf859cf94d25b3",
+    "experiments/2026-10-06_escort-target-ranking/changed_inputs.json": "f8b3cfb2f245a524bac04193404b6c430fb95a2d98e070dd4065ddcb43a80a56",
+    "experiments/2026-10-03_tf1-resumption/manifest.json": "4230193a9ffa9747f6cf2687a1869449943dc7adf15717d4a041baed0a5e2bc8",
+    "experiments/2026-10-06_ep1-recovery/verification.json": "f405e18d50bad7451431c87da405ed97690bafd9be7f5c36771e96614a2f0d00",
+    "experiments/2026-10-06_ep1-recovery/rng_analysis.json": "bbb94537e8df805aa31a04c3eb755b3c4b9a2e717eebb263444505c7ebc639f9",
+    "experiments/2026-10-06_ep1-recovery/reference_analysis.json": "12a36421ef405d54b15f1f2d8cc8e570b1e1e9e0603062502e3d2f3e5d762f49",
+    "experiments/2026-10-06_ep1-retry/checker_regression.json": "16345456da21dcb97b7efc38ae0e84b3f8fd489749f9cadcfbc3cc84cc0d37c0"
+  },
+  "local_dependencies_sha256": {
+    "experiments/2026-10-03_tf1-resumption/common.py": "7c1c75c9f49d859670adf04082b9c37db15d8b07de8d6b81da33cfd390037334",
+    "experiments/2026-10-03_tf1-resumption/api.py": "0dbdff10edd5c9321303150f76b5476d91d9af2c1da434908f7fc72ffde37adf",
+    "experiments/2026-10-02_tf1-fresh/fresh_analysis.py": "752e82d7790baa7144040c01df6c080da9885f65f0152fb5e4ee13681de3891b",
+    "kaggle_nb/fetch_kernel.py": "372fa63040d038c22a1b747a3e3616d478da7e004bce3ff352d93dadf97ca15c"
+  },
+  "core_helper_sha256": {
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "0dfcfaf0e691991a4b5f1b6e7e1db0b89c3608993a77810631da89c534fe14ad",
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "find_distribution.py": "d5a666872758acde4b261ae617e70fa57c5ea04e78e9d4e0079d9420fbe17b57",
+    "validate_instrumented.py": "a2c9ddbc1d01f18c40c22a7c0e77f3c7784e4bcc57a1bf6781a541882679f5c2",
+    "check_result.py": "5c113d3fd355c7fb247e0176e35b21b426caa48db6a5c93bad395e5716746359",
+    "select_runtime_bundle.py": "6dfb46ee54ff185dd99c04f0ccabd7641fd91cbb6511cb601113e41a0cc0de03",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "compare_trace.py": "8aedf3559151c343db1a11af97d28664358ac6384a5ceb5b75a4a9dab78b6893",
+    "guard_core.py": "2761808592f5f149c8f04bce8eb797e72fd8dd3b465557650cbe412c468ae377",
+    "instrument_deploy.py": "960ff6d28c13f4d5737e835c35b837b02c9734377a619cf3d2efe6313e629f5e",
+    "experiment_runtime.py": "5f36b04f44c138d13888ce84ab3bbae47012b8d50c8c9b74e760d6530ce43875",
+    "compare_results.py": "4079102575ff084f83bd74cad869c04a08b9f524f37c2779980a50bb9834de58",
+    "compare_validate.py": "c9b86d9f824f9674c502efbc2a5c9d8855a4e93d6ae3d45151cd0165283af017",
+    "inspect_decisions.py": "a438908c903595fc338f974c4cb71081a83b03c00201b7f13c32c4ce940efcfc",
+    "check_outputs.py": "486cf822689b0db0117ca373a6b0af926d4977de2db1301db5bebc2ce570a9be",
+    "threshold_core.py": "d6c0fb151a749c290a020f23efa3a1b3e1581c6a095d820aca011e9e42e35619",
+    "action_timing.py": "359e4403a8acd40a0a0478a170009de1d2bab80ff8075a7eba25d31271cf1856",
+    "weight_inputs.py": "9a69d73446281de9715b4dbe873b0524880e50b6155ef49d68a50191e580f2f0",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "cold_action_timing.py": "efd2cdecf401c12407e743d555c4468bd6eb1e22872c7f22c460af0b166addb8",
+    "shadow_core.py": "76e552aeb043b6ab3ea22cf9ae6ed9b7117e0ed4506245c6133ecadace535f66",
+    "shadow_runtime.py": "62ba87f8f67d32983ce42752ddcb285e565a0a6da5e284b15e9a1ea1a4f610bf",
+    "fallback_core.py": "943fd9079115d5d20527d9c7218ec278833af14b7591bea7137e1c6e51f44f51",
+    "fallback_runtime.py": "b03c0d18c52b175028518f4480e8f3159fcd8e239b24f49f63934d57ce793b15",
+    "fallback_validate.py": "5ed0e0d886fe53e10dc68fce7984657a62b5fbcddd04e72babfde6b35d4d5376",
+    "fallback_verify.py": "e34e1f687b5029e83c1bdc724020d33f04d8600b2723d7b198e725240da50bd4",
+    "export_fallback.py": "0f8f6860f8ac360cb42adc6621df986159f910420ecb62527d6f8f87990d4036"
+  },
+  "extra_helper_sha256": {
+    "selection_probe.py": "0193458bf4a1317fcc2268f650f75245e8971751f81886e3435c696dc5a36d9c",
+    "ep1_runtime.py": "0a0e9e33b8a81b75d9d766b00ed6cb1bb624be870c83b5efe921a5a883a1b0e0",
+    "nn_tree.py": "f9041e11983bc42c26afa8b90ba5197bbc0ec9fe2503bbd97420ae9e4de0c3d2",
+    "nn_capture.py": "0d0c021017cbb135b52326b3d72e9423a66c96b2e470b089cbfeb31c4580651c",
+    "ep1_validate.py": "6ada3adc42646bc6166e3b346fdbfee7428a407ba144707b2e1cae36631293f5",
+    "ep1_verify.py": "4390269ff725de101a2c30fc9bad3cf207845879db0132257c561c9445bafec0",
+    "logits_check.py": "2e1678920a1c452821c1d7272ecc5955726beddc696bc30c4439cc9a4ae4eba1",
+    "reference_checks.py": "f9e78977d1cf56f4e8fe4b70bbc93feb4a60ab71d95e3630bd414a1a0380ab0f"
+  },
+  "runner_sha256": "ea2779543f24fd78d000340cdcb994a95a742710133e83296863084bb43d6d4b",
+  "fixed_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "anchors": {
+    "0": {
+      "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+      "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+      "source_match": "matches/04_26100510_Red_H4_A",
+      "files_sha256": {
+        "0/validation_results.json": "467ca4af159f9bf02692a5b888aa1a0567ec16db77f7d9a266884040ca3174de",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+        "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "channel.jsonl.gz": "9b5928f2d3c3bfe045e37b8b1e96018f3118602d3a9cf59ce173154093fb376d",
+        "channel_manifest.json": "6bd11d6b476b9cf9d5acc0c533cfd772f9dd1a266d180df4cad23f64d3013906",
+        "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+        "coordinate_ids.json": "bfb8cfe66402acde49a61a1a605f415772474d1dcfaccd689668048695c73d88",
+        "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+        "decision_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+        "decision_manifest.json": "8f1bcc392ede4ce2c887f3888bde3d31eb1644dc7b04eb0c4c8eb90b5df06409",
+        "decisions.jsonl.gz": "cb162b4d1c1d7f36d76ec0bffe92d97a488ff32f5fb99bef7267cae65d2daf4d",
+        "fallback.jsonl.gz": "1e03c3b88b79cbda2c8e0e8172423fcfb412e1d97cd9db9a5af8f1d27ad75010",
+        "fallback_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+        "fallback_manifest.json": "fd7bfd0c3c8cce7e6001d3eb56f16d7d86bec38e804b5e90275432e194709cdb",
+        "feedback_capture_manifest.json": "050d5959b8cff195af8b6cd233c299cd4d088f1c9bb5ab2289e5f6d748076465",
+        "initial_config.json": "0b624eda9a5936314c03b34ac560a8fbe30943aac329b137892f104e2daff912",
+        "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+        "match.log": "411974563f40875b77133904c6f0e309f0e1aed7764dcb138cfdd6c32ce2bbc6",
+        "metrics.json": "25eb6556a2ca73e2b901ad1070c81118a399db3ce667b5415181dc289c4dd1c1",
+        "nn_validation_manifest.json": "e4734e46b7635dcfb540528c79423bcfc21322031aac9e38b5b87912d0d120bd",
+        "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+        "shared_coordinate_ids.json": "fd410de3223eb2cf35f182bbb41b7ad7baaeb339092eaed2562c0980683ce445",
+        "shared_manifest.json": "c65cc06f73a150865961d65920e390dc5c0aa769a39f467055bc45bd4a4cf9db",
+        "shared_missiles.jsonl.gz": "4ffbd82d67a93b5e20ab59de32643d402912f59eab0ef201fd35f67c385d90d9",
+        "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+        "trace.jsonl.gz": "4642bf6baf525fc499f9a331ee43ec9b87a27c2c2a2310c8cf8b59fce7a49918",
+        "trace_manifest.json": "c288b55f7dd44fcddbe10f80eb67663f469bed25d9b1f9c283e97c7f7b1bc7a3",
+        "track_ids.json": "669843f47c5bbaf9beb53367ccc34dcb3527f46495d43777f1ea6cc8a0c2331d",
+        "weapon_pipeline.jsonl.gz": "843fa51d8e97b6d6bd10e161f7992120dc166c864721a3c6b68e07cc173e2e5d"
+      },
+      "kernel": "masahirotatsuta/defence-ai98",
+      "version": 1
+    },
+    "1": {
+      "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job08/recovered/files/cpu_channel_retry_j08_20261005T055140Z_9f4dd2/matches/00_26100514_Blue_H4_A",
+      "source_run": "cpu_channel_retry_j08_20261005T055140Z_9f4dd2",
+      "source_match": "matches/00_26100514_Blue_H4_A",
+      "files_sha256": {
+        "0/validation_results.json": "e3302e4d72f3ee3c39b4cd23a42444d43f603f902bd40f5f1ce57e0c89bdafd8",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+        "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "channel.jsonl.gz": "6d0bd980e25c24321083b1669853d2530f25be8eefa88449a3c069dfad09c6eb",
+        "channel_manifest.json": "2d8c44eaca89630abcb0d3767f2eaca291269a161afaf2ed6c5bfc8bb4653eda",
+        "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+        "coordinate_ids.json": "32334283a36509611bdae88a42dc1755fd471d04e164b53d8a141de627bf2dd0",
+        "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+        "decision_coordinate_ids.json": "1c5372d44c234909522be52d599bc7f22679fb89646739d662045d0b44fd78eb",
+        "decision_manifest.json": "8348a9ce3ec0ceb87a318c0cbe056d7813ac61641c52d66b8ca0e1237c3f2fde",
+        "decisions.jsonl.gz": "1ba75e2c428676fbcdfda523d2fde9817cf4aed9163ad1af5d119d65d011a590",
+        "fallback.jsonl.gz": "414de91820c41baa94052bd7aadb4426268027406adad46c652fd0a2f8fc2c57",
+        "fallback_coordinate_ids.json": "1c5372d44c234909522be52d599bc7f22679fb89646739d662045d0b44fd78eb",
+        "fallback_manifest.json": "d4e16bccbcb222cde7dfaabf9e5d108b4fa3c786037fcb4969c1c1545b05cdb6",
+        "feedback_capture_manifest.json": "4205eacefc75fe9950c3795af55f2ed1ee4051e2da787d7dc9cbe575af44c3aa",
+        "initial_config.json": "b7362d2107b23b62b1424bb2e93e63824b776e0f526c4da257edfc78dff73e67",
+        "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+        "match.log": "9a239d6cd7dc0f3c4790126c94a5cd3ddbc6ced6d89ec394ef6edb22418384dc",
+        "metrics.json": "e3961d7e6c704c34fecd1cd510812254ddacb94d0e3c8b8f9db20626fb395d9c",
+        "nn_validation_manifest.json": "ef8090ce32789dd385c03efbca70ad8be98bf679ee7efc9f69034889b48c9b66",
+        "rng_initial.json": "a1ca3fdeb3f11f779cb416730ba7019c9406c11e40bacd6522a8ef1a4d22367d",
+        "shared_coordinate_ids.json": "1c5372d44c234909522be52d599bc7f22679fb89646739d662045d0b44fd78eb",
+        "shared_manifest.json": "d0baabe15b70428b53494fe1c62237ed6bdaad132e75696eef30e642d6651f3b",
+        "shared_missiles.jsonl.gz": "debd5806723409876e81f594c6e8fbaea89a88c32ad6f64f47003937668f3646",
+        "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+        "trace.jsonl.gz": "e748fb6d838ed6144cee5cecf0a255c184f07ae4d15f8ea091a3af29e4de11e6",
+        "trace_manifest.json": "f0e60274665305bca4f9647463e9644fbe14e254ce613a7a6d020bcb4eb0ef84",
+        "track_ids.json": "320d5e64753058bde0a1f6e240926ca37748be2df89bd86cb790e60919b87dd5",
+        "weapon_pipeline.jsonl.gz": "4b42b8230bfcdc40c8493650b8ebe0f1cecbb9889385a240ea2757f76db80d7c"
+      },
+      "kernel": "masahirotatsuta/defence-ai102",
+      "version": 1
+    },
+    "2": {
+      "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/06_26100510_Red_BenchMark_A",
+      "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+      "source_match": "matches/06_26100510_Red_BenchMark_A",
+      "files_sha256": {
+        "0/validation_results.json": "748c5fed81a745ee5da9d6f1f1219ec42f538353a617f8df7fb9c611688c684b",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+        "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "channel.jsonl.gz": "cbbbc9e79925aa0c7927ed9daec8614cd64bfe611be0c982d4644ea34661e39f",
+        "channel_manifest.json": "2206fee826137332c87c15ce4546932d38cc5e7ca67e4bbd57a0e4627960df56",
+        "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+        "coordinate_ids.json": "d29d895da8563ffb585e27a1496162833c0645a609f3829f8343309127da7cd0",
+        "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+        "decision_coordinate_ids.json": "8af566b63421359e179161edf42647b364043c33db58955ba5c6838d8d32ea9a",
+        "decision_manifest.json": "5aac86211d8f4a5be5f33a08d62c494970e9b3e97a5dc3bceb2fe38864aedc4b",
+        "decisions.jsonl.gz": "9bfe031a789eda0cde0a1db823ba04dd933ba0472e7508126d94b4944c82c725",
+        "fallback.jsonl.gz": "048c240eda8735f8a88cd3c553e3111fdff75264bd37eef418fa3a914c6e5bf0",
+        "fallback_coordinate_ids.json": "8af566b63421359e179161edf42647b364043c33db58955ba5c6838d8d32ea9a",
+        "fallback_manifest.json": "d8921f87982b2b580f30dd7404bf2b814b513473e2da0130b52bb836e8b7d03c",
+        "feedback_capture_manifest.json": "ad000fb8f6278223fb2081978bdc954ced9ea220a5fc09b8be651cd44a92de08",
+        "initial_config.json": "5eed98fb8036bd7c0bb2d1c3f781eae397d4c10d7579ce4b803c017ccca81ff1",
+        "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+        "match.log": "a59e778eb64d6182550b5e614a5e7342bd2b910a112a300d4e592f1c735a10c4",
+        "metrics.json": "3405c6f1b3aa4a0530f1686ef08ab5966341f0071615c0bfc13f045a705dc7f8",
+        "nn_validation_manifest.json": "105d782fe00c305e6ac0ba7971c0a26995184062263c113ab19634d8f00cb3f5",
+        "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+        "shared_coordinate_ids.json": "8af566b63421359e179161edf42647b364043c33db58955ba5c6838d8d32ea9a",
+        "shared_manifest.json": "6f5f0d05a787bd146eae2961075bea45c03207c20deae11a310b552b32ffc77d",
+        "shared_missiles.jsonl.gz": "1a7c5d799c84b34e50889a138b4eaab47eff9c346409557244ba5345e5d4a94a",
+        "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+        "trace.jsonl.gz": "7cd7153bdf37cb78e83956439c0d515f1703a5be82f5183ba4eeeb03137d3852",
+        "trace_manifest.json": "acf36e3012d037132bc4807fdde817729ecc50514612e31847cd2d621d761df1",
+        "track_ids.json": "919d7d066341ffb7b2731fb06cdef16267439b780c14f3e736f5adae6f4cc7ce",
+        "weapon_pipeline.jsonl.gz": "d8457d02bd35ff2191202cb17717966d7389afdeaa8a4753c6ce61f5eb214ba1"
+      },
+      "kernel": "masahirotatsuta/defence-ai98",
+      "version": 1
+    },
+    "3": {
+      "path": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+      "source_run": "cpu_channel_retry_j04_20261005T040605Z_ab300a",
+      "source_match": "matches/02_26100510_Blue_BenchMark_A",
+      "files_sha256": {
+        "0/validation_results.json": "3c986d4d6aa9c3da83e364be0e60c0c8c3e30c8f48f25493f257b8eba8c7a8fd",
+        "active_checkpoint.json": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5",
+        "agent_manifest.json": "cbb1feceabe4069efa6a3e2ebcbc0b9548c31f26780a78635bdc9543f997e0f9",
+        "capture_case.json": "a5df8cc7acd755b54cbc382b890278593be5ddc1f154d0e1e0974d5cb7d5f196",
+        "capture_enabled.json": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+        "channel.jsonl.gz": "a7b70fc2c1b4fd1a3de543462bd97a4c08e02412a3a94f13b722adbb4418320b",
+        "channel_manifest.json": "3940741ea0487e67dd18c6a6ce4d77b5c2ae0efa37afa13e53334fd6065d6b7e",
+        "channel_mode.json": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+        "coordinate_ids.json": "94c412193a69513f1e9fcf84f9bceec0195358f6df5bbc531f6fa7a0c31d134c",
+        "cpu_model_environment.json": "08cba72b0ea506197fb842502269706461af59de4c42ad73b7691d44780769da",
+        "decision_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+        "decision_manifest.json": "5485d76902ecc26185825f0df36ea5758975d9bca130c162b85cf5e2e29c7880",
+        "decisions.jsonl.gz": "8af1a0541b9ceb1bc3ecaab91c3ed1b63d672ce81d4551422d0a5712f4c36cfc",
+        "fallback.jsonl.gz": "9e930743c22684ade82154b7cd3d31f3b90e8ad655b2e55e8ea96bd6db6e17cd",
+        "fallback_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+        "fallback_manifest.json": "afec8bfd31bb6060cc22fa6deeb0df7aceae3e92ceb6cae6e7d29a4e16cdf919",
+        "feedback_capture_manifest.json": "d31016bd6978b2506be57288f5711898eff37639123d4bb552d07ba0a51fc2a2",
+        "initial_config.json": "c0e5df70a5b56be8479d63152429b14115e6063de37e7dc0a62e18029b2dbb63",
+        "instrumentation.json": "f586862e69b4c36138ee85ee83f3048faf5d1117d03d2a335780fd577b519d20",
+        "match.log": "2eda38d60c5d2607fd874a6999d4d7ca9779688dd01a3fe85508c604bd079115",
+        "metrics.json": "fcbf16d6948676fc6a9a0900211ce8443847bcbd6dfbd8d5094d100daed83fdf",
+        "nn_validation_manifest.json": "ad8b44f38a6abaca11b1f50b28a9f041976956586c7c48031d9f6263e28393bc",
+        "rng_initial.json": "3dd658d8bd5b1ffb7e92be49102c40805f75d24cd75505b188a79f7f3d1fded3",
+        "shared_coordinate_ids.json": "8643b5035048b2ce0290829c3d2de80b7ab1fb4d78808860c7acc90099d3ec6e",
+        "shared_manifest.json": "8d507e59073fc8fa9a3c6ef4c9c7bcf369b4ba4185d9afbd2032e5650e0ae04c",
+        "shared_missiles.jsonl.gz": "52684dc92af4cf166bcde0939ce7935afe42d70567f6e9d97360a3c18c65ece3",
+        "standalone_policy_source.py": "c225e87a60d110af709bfff57b5533bc9270eaa1b156c745273cbbb40b3427e1",
+        "trace.jsonl.gz": "6af0730113df1b886cc1a5bf5717c37cb4f0bcf0179d15df34a6bde0d5c95025",
+        "trace_manifest.json": "8e2e752d567593706c6ae2505d0dc1121c839bd15dd8843fd68ec4dcdab9274d",
+        "track_ids.json": "2c0a5b84b441fda2ab4abd6c60e2c980732dd22fe4660d861a7b82400811e873",
+        "weapon_pipeline.jsonl.gz": "bd6fb1324065032f117b88d1f3ef1b8a214e3e9619b03a5c5027223083f53c76"
+      },
+      "kernel": "masahirotatsuta/defence-ai98",
+      "version": 1
+    }
+  },
+  "match_timeout_seconds": 1800,
+  "Notebook_seconds": 21600,
+  "action_seconds": 3.0,
+  "memory_gib": 7.5,
+  "previous_campaign_id": "8f748a6612da39a07d94a0f044edb893b0bc4bf82813d9913080729321b48909",
+  "retain_failed_124": true,
+  "reuse_failed_reference_as_same_CPU_pair": false,
+  "primary": "H4 paired seed Red/Blue difference, positive >=2SE, SE>0 and no deterioration; confirmation only",
+  "execution_id": "43035fbc631568231980ba1b87e54f2d19a2e3765344b518f8e7babdea30d262",
+  "execution_sha256": "05438d32131c33673f6a39598bf364a564b9488ffbfd9e6844f3e9af6856b259",
+  "jobs": [
+    {
+      "job": 1,
+      "phase": 1,
+      "planned_matches": 2,
+      "schedule": [
+        {
+          "phase": 1,
+          "condition": 0,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+            "checks": [
+              {
+                "category": "changed_Red_H4",
+                "time_s": 339.0,
+                "asset": "Red/RedF3",
+                "input_sha256": "397245f5046d88036bd4657d01fbb36fc3061cf9b6a8fcf2beee55760089eec4"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A_reference"
+        },
+        {
+          "phase": 1,
+          "condition": 0,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+            "checks": [
+              {
+                "category": "changed_Red_H4",
+                "time_s": 339.0,
+                "asset": "Red/RedF3",
+                "input_sha256": "397245f5046d88036bd4657d01fbb36fc3061cf9b6a8fcf2beee55760089eec4"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1_readonly"
+        }
+      ],
+      "name": "job01",
+      "lane": 0,
+      "requires": [],
+      "slug": "defence-ai125",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job01.ipynb",
+      "notebook_sha256": "9a60dcb43ac1cdef39b798e51970548cd0d4ebe3486641306f4a6f2ed70cb285",
+      "run_prefix": "cpu_ep1_retry_j01_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 2,
+      "phase": 1,
+      "planned_matches": 2,
+      "schedule": [
+        {
+          "phase": 1,
+          "condition": 1,
+          "condition_spec": {
+            "seed": 26100514,
+            "color": "Blue",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job08/recovered/files/cpu_channel_retry_j08_20261005T055140Z_9f4dd2/matches/00_26100514_Blue_H4_A",
+            "checks": [
+              {
+                "category": "changed_Blue_H4",
+                "time_s": 288.0,
+                "asset": "Blue/BlueF2",
+                "input_sha256": "8b8b80583751b4167f4d7fe934dbe1bcc9398e404bd355e22623e9561408512d"
+              }
+            ]
+          },
+          "seed": 26100514,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A_reference"
+        },
+        {
+          "phase": 1,
+          "condition": 1,
+          "condition_spec": {
+            "seed": 26100514,
+            "color": "Blue",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job08/recovered/files/cpu_channel_retry_j08_20261005T055140Z_9f4dd2/matches/00_26100514_Blue_H4_A",
+            "checks": [
+              {
+                "category": "changed_Blue_H4",
+                "time_s": 288.0,
+                "asset": "Blue/BlueF2",
+                "input_sha256": "8b8b80583751b4167f4d7fe934dbe1bcc9398e404bd355e22623e9561408512d"
+              }
+            ]
+          },
+          "seed": 26100514,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1_readonly"
+        }
+      ],
+      "name": "job02",
+      "lane": 0,
+      "requires": [
+        1
+      ],
+      "slug": "defence-ai126",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job02.ipynb",
+      "notebook_sha256": "7d7be65d15e6afd7c26019dcc450ca4958821141c1099afc9f827d6522bd9f2d",
+      "run_prefix": "cpu_ep1_retry_j02_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai102"
+      ]
+    },
+    {
+      "job": 3,
+      "phase": 1,
+      "planned_matches": 4,
+      "schedule": [
+        {
+          "phase": 1,
+          "condition": 2,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/06_26100510_Red_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Red_BenchMark",
+                "time_s": 255.0,
+                "asset": "Red/RedF4",
+                "input_sha256": "f0c019b7609db7760d334b138fb04d7547b02bcfc7cc7a2358a495d84c6509fd"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A_reference"
+        },
+        {
+          "phase": 1,
+          "condition": 2,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/06_26100510_Red_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Red_BenchMark",
+                "time_s": 255.0,
+                "asset": "Red/RedF4",
+                "input_sha256": "f0c019b7609db7760d334b138fb04d7547b02bcfc7cc7a2358a495d84c6509fd"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1_readonly"
+        },
+        {
+          "phase": 1,
+          "condition": 3,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Blue_BenchMark",
+                "time_s": 294.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "12d0462d48e4f48a3379191e486035bfbfdfd4efa7badf3fc49be69d6c99cc52"
+              },
+              {
+                "category": "single_eligible_control",
+                "time_s": 369.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "622ce8e51a2b1279649678c8ca6b0f408521648fb9fca5a3638bc8b53e4c8f17"
+              },
+              {
+                "category": "target_zero_control",
+                "time_s": 0.0,
+                "asset": "Blue/BlueF1",
+                "input_sha256": "63e624635c983628798c2338ba77282173354d77e3cbd9534cea9fabb4425eee"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A_reference"
+        },
+        {
+          "phase": 1,
+          "condition": 3,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Blue_BenchMark",
+                "time_s": 294.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "12d0462d48e4f48a3379191e486035bfbfdfd4efa7badf3fc49be69d6c99cc52"
+              },
+              {
+                "category": "single_eligible_control",
+                "time_s": 369.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "622ce8e51a2b1279649678c8ca6b0f408521648fb9fca5a3638bc8b53e4c8f17"
+              },
+              {
+                "category": "target_zero_control",
+                "time_s": 0.0,
+                "asset": "Blue/BlueF1",
+                "input_sha256": "63e624635c983628798c2338ba77282173354d77e3cbd9534cea9fabb4425eee"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1_readonly"
+        }
+      ],
+      "name": "job03",
+      "lane": 1,
+      "requires": [
+        1
+      ],
+      "slug": "defence-ai127",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job03.ipynb",
+      "notebook_sha256": "ecd7eeb7b72b18a22d1953d331fb473b7555a85509068c784aa3800a5e1d3961",
+      "run_prefix": "cpu_ep1_retry_j03_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 4,
+      "phase": 2,
+      "planned_matches": 2,
+      "schedule": [
+        {
+          "phase": 2,
+          "condition": 0,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+            "checks": [
+              {
+                "category": "changed_Red_H4",
+                "time_s": 339.0,
+                "asset": "Red/RedF3",
+                "input_sha256": "397245f5046d88036bd4657d01fbb36fc3061cf9b6a8fcf2beee55760089eec4"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "phase": 2,
+          "condition": 0,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/04_26100510_Red_H4_A",
+            "checks": [
+              {
+                "category": "changed_Red_H4",
+                "time_s": 339.0,
+                "asset": "Red/RedF3",
+                "input_sha256": "397245f5046d88036bd4657d01fbb36fc3061cf9b6a8fcf2beee55760089eec4"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1"
+        }
+      ],
+      "name": "job04",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3
+      ],
+      "slug": "defence-ai128",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job04.ipynb",
+      "notebook_sha256": "42ccf3049cfb6202c1d40db9b28621941e9564c42f29d4d0e82ab64c65d0c01c",
+      "run_prefix": "cpu_ep1_retry_j04_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 5,
+      "phase": 2,
+      "planned_matches": 2,
+      "schedule": [
+        {
+          "phase": 2,
+          "condition": 1,
+          "condition_spec": {
+            "seed": 26100514,
+            "color": "Blue",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job08/recovered/files/cpu_channel_retry_j08_20261005T055140Z_9f4dd2/matches/00_26100514_Blue_H4_A",
+            "checks": [
+              {
+                "category": "changed_Blue_H4",
+                "time_s": 288.0,
+                "asset": "Blue/BlueF2",
+                "input_sha256": "8b8b80583751b4167f4d7fe934dbe1bcc9398e404bd355e22623e9561408512d"
+              }
+            ]
+          },
+          "seed": 26100514,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "phase": 2,
+          "condition": 1,
+          "condition_spec": {
+            "seed": 26100514,
+            "color": "Blue",
+            "opponent": "H4",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job08/recovered/files/cpu_channel_retry_j08_20261005T055140Z_9f4dd2/matches/00_26100514_Blue_H4_A",
+            "checks": [
+              {
+                "category": "changed_Blue_H4",
+                "time_s": 288.0,
+                "asset": "Blue/BlueF2",
+                "input_sha256": "8b8b80583751b4167f4d7fe934dbe1bcc9398e404bd355e22623e9561408512d"
+              }
+            ]
+          },
+          "seed": 26100514,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1"
+        }
+      ],
+      "name": "job05",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slug": "defence-ai129",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job05.ipynb",
+      "notebook_sha256": "9f06e870bdb2808d820a3a9b828833a030cce89dfbad731d9c0dddc9008a13bd",
+      "run_prefix": "cpu_ep1_retry_j05_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai102"
+      ]
+    },
+    {
+      "job": 6,
+      "phase": 2,
+      "planned_matches": 4,
+      "schedule": [
+        {
+          "phase": 2,
+          "condition": 2,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/06_26100510_Red_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Red_BenchMark",
+                "time_s": 255.0,
+                "asset": "Red/RedF4",
+                "input_sha256": "f0c019b7609db7760d334b138fb04d7547b02bcfc7cc7a2358a495d84c6509fd"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "phase": 2,
+          "condition": 2,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Red",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/06_26100510_Red_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Red_BenchMark",
+                "time_s": 255.0,
+                "asset": "Red/RedF4",
+                "input_sha256": "f0c019b7609db7760d334b138fb04d7547b02bcfc7cc7a2358a495d84c6509fd"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1"
+        },
+        {
+          "phase": 2,
+          "condition": 3,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Blue_BenchMark",
+                "time_s": 294.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "12d0462d48e4f48a3379191e486035bfbfdfd4efa7badf3fc49be69d6c99cc52"
+              },
+              {
+                "category": "single_eligible_control",
+                "time_s": 369.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "622ce8e51a2b1279649678c8ca6b0f408521648fb9fca5a3638bc8b53e4c8f17"
+              },
+              {
+                "category": "target_zero_control",
+                "time_s": 0.0,
+                "asset": "Blue/BlueF1",
+                "input_sha256": "63e624635c983628798c2338ba77282173354d77e3cbd9534cea9fabb4425eee"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "phase": 2,
+          "condition": 3,
+          "condition_spec": {
+            "seed": 26100510,
+            "color": "Blue",
+            "opponent": "BenchMark",
+            "source_match": "experiments/2026-10-05_tf2-feedback-channel-retry/job04/recovered/files/cpu_channel_retry_j04_20261005T040605Z_ab300a/matches/02_26100510_Blue_BenchMark_A",
+            "checks": [
+              {
+                "category": "changed_Blue_BenchMark",
+                "time_s": 294.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "12d0462d48e4f48a3379191e486035bfbfdfd4efa7badf3fc49be69d6c99cc52"
+              },
+              {
+                "category": "single_eligible_control",
+                "time_s": 369.0,
+                "asset": "Blue/BlueF3",
+                "input_sha256": "622ce8e51a2b1279649678c8ca6b0f408521648fb9fca5a3638bc8b53e4c8f17"
+              },
+              {
+                "category": "target_zero_control",
+                "time_s": 0.0,
+                "asset": "Blue/BlueF1",
+                "input_sha256": "63e624635c983628798c2338ba77282173354d77e3cbd9534cea9fabb4425eee"
+              }
+            ]
+          },
+          "seed": 26100510,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1"
+        }
+      ],
+      "name": "job06",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "slug": "defence-ai130",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job06.ipynb",
+      "notebook_sha256": "2d16cb6ae5666da5ef7114b1cfbd2f4289f262d182bb19edf4edd07c95c725ae",
+      "run_prefix": "cpu_ep1_retry_j06_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11",
+        "masahirotatsuta/defence-ai98"
+      ]
+    },
+    {
+      "job": 7,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 0,
+          "seed": 26100610,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 1,
+          "seed": 26100610,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 2,
+          "seed": 26100610,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 3,
+          "seed": 26100610,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 4,
+          "seed": 26100610,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 5,
+          "seed": 26100610,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 6,
+          "seed": 26100610,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 7,
+          "seed": 26100610,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job07",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "slug": "defence-ai131",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job07.ipynb",
+      "notebook_sha256": "d25fae5c0710b111b6c43bd4530e533b6a5fd996ee7ebb7f262d0cb5eb9ecba1",
+      "run_prefix": "cpu_ep1_retry_j07_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 8,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 8,
+          "seed": 26100611,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 9,
+          "seed": 26100611,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 10,
+          "seed": 26100611,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 11,
+          "seed": 26100611,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 12,
+          "seed": 26100611,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 13,
+          "seed": 26100611,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 14,
+          "seed": 26100611,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 15,
+          "seed": 26100611,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job08",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "slug": "defence-ai132",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job08.ipynb",
+      "notebook_sha256": "b57bac432eca9dfe201dae38a71e81fc1720da93ac64bcf794f408ad3a07d818",
+      "run_prefix": "cpu_ep1_retry_j08_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 9,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 16,
+          "seed": 26100612,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 17,
+          "seed": 26100612,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 18,
+          "seed": 26100612,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 19,
+          "seed": 26100612,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 20,
+          "seed": 26100612,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 21,
+          "seed": 26100612,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 22,
+          "seed": 26100612,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 23,
+          "seed": 26100612,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job09",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "slug": "defence-ai133",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job09.ipynb",
+      "notebook_sha256": "5e078a6d1c8dc49de12fc708e8789d517e0bdfe0b76f75b39cd315cde2f3d5ae",
+      "run_prefix": "cpu_ep1_retry_j09_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 10,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 24,
+          "seed": 26100613,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 25,
+          "seed": 26100613,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 26,
+          "seed": 26100613,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 27,
+          "seed": 26100613,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 28,
+          "seed": 26100613,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 29,
+          "seed": 26100613,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 30,
+          "seed": 26100613,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 31,
+          "seed": 26100613,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job10",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "slug": "defence-ai134",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job10.ipynb",
+      "notebook_sha256": "d5aea809d251ec2516b16eeca6244cb1a6d96a630d488da08a5876cb046305be",
+      "run_prefix": "cpu_ep1_retry_j10_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 11,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 32,
+          "seed": 26100614,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 33,
+          "seed": 26100614,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 34,
+          "seed": 26100614,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 35,
+          "seed": 26100614,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 36,
+          "seed": 26100614,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 37,
+          "seed": 26100614,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 38,
+          "seed": 26100614,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 39,
+          "seed": 26100614,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job11",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+      ],
+      "slug": "defence-ai135",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job11.ipynb",
+      "notebook_sha256": "523cb1844a9f14620f699f670f5cba08347698986d27c22964bcf53647ade267",
+      "run_prefix": "cpu_ep1_retry_j11_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 12,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 40,
+          "seed": 26100615,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 41,
+          "seed": 26100615,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 42,
+          "seed": 26100615,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 43,
+          "seed": 26100615,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 44,
+          "seed": 26100615,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 45,
+          "seed": 26100615,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 46,
+          "seed": 26100615,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 47,
+          "seed": 26100615,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job12",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ],
+      "slug": "defence-ai136",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job12.ipynb",
+      "notebook_sha256": "7e4f1bff2846a2bc84661e2daf992913b8ffbd9f5e1aa8511a8ecce7274beae8",
+      "run_prefix": "cpu_ep1_retry_j12_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 13,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 48,
+          "seed": 26100616,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 49,
+          "seed": 26100616,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 50,
+          "seed": 26100616,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 51,
+          "seed": 26100616,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 52,
+          "seed": 26100616,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 53,
+          "seed": 26100616,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 54,
+          "seed": 26100616,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 55,
+          "seed": 26100616,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job13",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11
+      ],
+      "slug": "defence-ai137",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job13.ipynb",
+      "notebook_sha256": "a6347b88d72882395bc8846f7e7d841e9cbb7445bd74788640a0bbecd841f393",
+      "run_prefix": "cpu_ep1_retry_j13_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 14,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 56,
+          "seed": 26100617,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 57,
+          "seed": 26100617,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 58,
+          "seed": 26100617,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 59,
+          "seed": 26100617,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 60,
+          "seed": 26100617,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 61,
+          "seed": 26100617,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 62,
+          "seed": 26100617,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 63,
+          "seed": 26100617,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job14",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        12
+      ],
+      "slug": "defence-ai138",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job14.ipynb",
+      "notebook_sha256": "c94cfacd32ca34724b7144a3ba7ad8752bdffd03addb317ad6e5e5c0758d7720",
+      "run_prefix": "cpu_ep1_retry_j14_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 15,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 64,
+          "seed": 26100618,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 65,
+          "seed": 26100618,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 66,
+          "seed": 26100618,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 67,
+          "seed": 26100618,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 68,
+          "seed": 26100618,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 69,
+          "seed": 26100618,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 70,
+          "seed": 26100618,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 71,
+          "seed": 26100618,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job15",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        13
+      ],
+      "slug": "defence-ai139",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job15.ipynb",
+      "notebook_sha256": "2d4d86c529ff86ba6fa48a056ada24c9ed06ed7d1f55168200c535d5a00ab29f",
+      "run_prefix": "cpu_ep1_retry_j15_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 16,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 72,
+          "seed": 26100619,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 73,
+          "seed": 26100619,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 74,
+          "seed": 26100619,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 75,
+          "seed": 26100619,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 76,
+          "seed": 26100619,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 77,
+          "seed": 26100619,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 78,
+          "seed": 26100619,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 79,
+          "seed": 26100619,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job16",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        14
+      ],
+      "slug": "defence-ai140",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job16.ipynb",
+      "notebook_sha256": "c07286a0c30424889b89c74d791eefd4af4732fcef61c45df20e4c2e78fe138f",
+      "run_prefix": "cpu_ep1_retry_j16_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 17,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 80,
+          "seed": 26100620,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 81,
+          "seed": 26100620,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 82,
+          "seed": 26100620,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 83,
+          "seed": 26100620,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 84,
+          "seed": 26100620,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 85,
+          "seed": 26100620,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 86,
+          "seed": 26100620,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 87,
+          "seed": 26100620,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job17",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        15
+      ],
+      "slug": "defence-ai141",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job17.ipynb",
+      "notebook_sha256": "448b566e73d2fd3a7cdee07a0a62ddc676e15f2fdd466e1228c04b85302137be",
+      "run_prefix": "cpu_ep1_retry_j17_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 18,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 88,
+          "seed": 26100621,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 89,
+          "seed": 26100621,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 90,
+          "seed": 26100621,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 91,
+          "seed": 26100621,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 92,
+          "seed": 26100621,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 93,
+          "seed": 26100621,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 94,
+          "seed": 26100621,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 95,
+          "seed": 26100621,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job18",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        16
+      ],
+      "slug": "defence-ai142",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job18.ipynb",
+      "notebook_sha256": "351338cc36319d4f150bfd9ed6cb526e5e9b09804f6f42057461313f97ef19b8",
+      "run_prefix": "cpu_ep1_retry_j18_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 19,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 96,
+          "seed": 26100622,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 97,
+          "seed": 26100622,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 98,
+          "seed": 26100622,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 99,
+          "seed": 26100622,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 100,
+          "seed": 26100622,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 101,
+          "seed": 26100622,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 102,
+          "seed": 26100622,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 103,
+          "seed": 26100622,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job19",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        17
+      ],
+      "slug": "defence-ai143",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job19.ipynb",
+      "notebook_sha256": "7fa77437a19a542f6abab88f361fc1dcef94d0ec4d56c39c778cdffbf64a7299",
+      "run_prefix": "cpu_ep1_retry_j19_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 20,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 104,
+          "seed": 26100623,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 105,
+          "seed": 26100623,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 106,
+          "seed": 26100623,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 107,
+          "seed": 26100623,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 108,
+          "seed": 26100623,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 109,
+          "seed": 26100623,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 110,
+          "seed": 26100623,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 111,
+          "seed": 26100623,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job20",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        18
+      ],
+      "slug": "defence-ai144",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job20.ipynb",
+      "notebook_sha256": "7efe9cb0cbbc246c7c23a9bf52315ff58cb242bd45ff202c024a338ab6324fba",
+      "run_prefix": "cpu_ep1_retry_j20_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 21,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 112,
+          "seed": 26100624,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 113,
+          "seed": 26100624,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 114,
+          "seed": 26100624,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 115,
+          "seed": 26100624,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 116,
+          "seed": 26100624,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 117,
+          "seed": 26100624,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 118,
+          "seed": 26100624,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 119,
+          "seed": 26100624,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job21",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        19
+      ],
+      "slug": "defence-ai145",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job21.ipynb",
+      "notebook_sha256": "db75356c0a89db54541f7f462a7e3c1fc60cd03d5af36a3ee26951d44a013b6e",
+      "run_prefix": "cpu_ep1_retry_j21_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 22,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 120,
+          "seed": 26100625,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 121,
+          "seed": 26100625,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 122,
+          "seed": 26100625,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 123,
+          "seed": 26100625,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 124,
+          "seed": 26100625,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 125,
+          "seed": 26100625,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 126,
+          "seed": 26100625,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 127,
+          "seed": 26100625,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job22",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        20
+      ],
+      "slug": "defence-ai146",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job22.ipynb",
+      "notebook_sha256": "4794d5ebb418a5dab1d97bf5e4d28db7f29d0e870cf40d3ab67933aaf1959db5",
+      "run_prefix": "cpu_ep1_retry_j22_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 23,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 128,
+          "seed": 26100626,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 129,
+          "seed": 26100626,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 130,
+          "seed": 26100626,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 131,
+          "seed": 26100626,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 132,
+          "seed": 26100626,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 133,
+          "seed": 26100626,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 134,
+          "seed": 26100626,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 135,
+          "seed": 26100626,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job23",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        21
+      ],
+      "slug": "defence-ai147",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job23.ipynb",
+      "notebook_sha256": "6a7249203aad50b00b6e3bece14ecf3398fab4d8b3089551a89a09428999383b",
+      "run_prefix": "cpu_ep1_retry_j23_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 24,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 136,
+          "seed": 26100627,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 137,
+          "seed": 26100627,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 138,
+          "seed": 26100627,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 139,
+          "seed": 26100627,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 140,
+          "seed": 26100627,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 141,
+          "seed": 26100627,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 142,
+          "seed": 26100627,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 143,
+          "seed": 26100627,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job24",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        22
+      ],
+      "slug": "defence-ai148",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job24.ipynb",
+      "notebook_sha256": "b03f0e69f9231c2205b4d196dfd037bed9306aca910554a6bbf871145a802395",
+      "run_prefix": "cpu_ep1_retry_j24_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 25,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 144,
+          "seed": 26100628,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 145,
+          "seed": 26100628,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 146,
+          "seed": 26100628,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 147,
+          "seed": 26100628,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 148,
+          "seed": 26100628,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 149,
+          "seed": 26100628,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 150,
+          "seed": 26100628,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 151,
+          "seed": 26100628,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        }
+      ],
+      "name": "job25",
+      "lane": 0,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        23
+      ],
+      "slug": "defence-ai149",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job25.ipynb",
+      "notebook_sha256": "a94f5d732c563e3fdfc48bad6677bad027bbc052b2eff921b6eee6e1ec02d6d8",
+      "run_prefix": "cpu_ep1_retry_j25_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    },
+    {
+      "job": 26,
+      "phase": 3,
+      "planned_matches": 8,
+      "schedule": [
+        {
+          "index": 152,
+          "seed": 26100629,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 153,
+          "seed": 26100629,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 154,
+          "seed": 26100629,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 155,
+          "seed": 26100629,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 156,
+          "seed": 26100629,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A",
+          "phase": 3
+        },
+        {
+          "index": 157,
+          "seed": 26100629,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 158,
+          "seed": 26100629,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "EP1",
+          "phase": 3
+        },
+        {
+          "index": 159,
+          "seed": 26100629,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A",
+          "phase": 3
+        }
+      ],
+      "name": "job26",
+      "lane": 1,
+      "requires": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        24
+      ],
+      "slug": "defence-ai150",
+      "version": 1,
+      "timeout_seconds": 21600,
+      "notebook": "kaggle_nb/notebooks/cpu_ep1_retry_job26.ipynb",
+      "notebook_sha256": "54d4bdf60e2e63495d62d676dea75bb0546ff862801f4bfa601f13e67ca847fd",
+      "run_prefix": "cpu_ep1_retry_j26_",
+      "kernel_inputs": [
+        "masahirotatsuta/defence-ai4",
+        "masahirotatsuta/defence-ai11"
+      ]
+    }
+  ],
+  "campaign_id": "31ccbf40191b5c357cc3c046436188b8be2ae43acaf2d797a01d6cb502fdcefc"
+}
