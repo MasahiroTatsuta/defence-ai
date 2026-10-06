@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**Input102を126へ変更し不足2診断を172で開始（2026-10-06 20:21:21 JST確認）**: e55c772保存後、defence-ai172 v1/kernel137316331へPOST一度、running・保存4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/126 v1をGET照合。元102と全原票/288秒入力一致の126を基準として、新Blue/H4通常A→EP1を同Notebook/CPUで実行。監視77294/caffeinate77295稼働、継承診断14/16・新規0/2・性能0/160検証。runningだけでマウント成功/完走と扱わず最初原票を確認中。新2合格後だけ元160比較を最大2系統で自動開始/回収/独立検査、全段階合格時の予定最終192 v1。旧版error/原本/lockとEP1/NN/Agent/L50/ZIP/no_candidate_selected保持、追加Save/POST不要。以下は以前の履歴。
+[参照修復後の開始・自動回収](../../experiments/2026-10-06_ep1-mount-resumption/launch_result.md)。
+
 **151の原因はInput102のマウント失敗、同等原票126へ参照修復（2026-10-06）**: ユーザー提示UI原文でERRORED_MOUNTING_DATASET・102 Output・30回retry exhaustedを確認。入力準備段階、GCS詳細/旧129の原因は未確認。元102 Aと126 v1 A_referenceは全4ストリーム/物理/観測/行動/RNG/結果/参照共有関係と288秒固定入力SHAが完全一致。Inputだけ126へ変更し、元確認点/カード/EP1/NN/全helper/run_batch/回収器/controller/Agent/L50/ZIP/image/制限/統計は保持。実run_batchの参照探索と欠損/改ざん/重複拒否を含む9群/全21 Notebook合格。新172..192：不足Blue/H4同CPU2診断の合格後だけ元160比較へ、最大2系統。172不存在/Input4 v2・11/126 v1 complete、126版/ソース/132成果物一覧一致をGET確認。継承14/16・新規0/2・性能0/160、実マウント/完走は未確認、開始は開始記録参照。旧124/129/151 error/原本/lockとno_candidate_selected保持。以下は以前の履歴。
 [マウント原因・参照修復・再開](../../experiments/2026-10-06_ep1-mount-resumption/launch_result.md)。
 
