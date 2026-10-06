@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-06）
 
+**Input126でマウント復旧確認・全16診断合格、173/174で性能比較開始（2026-10-06 20:32:03 JST）**: 172 v1/kernel137316331 complete、全133成果物＋API6原本/40,394,641 bytes・実4セル/固定image/CPU/offline/Input4 v2・11/126 v1/環境/helper/Agent/L50/ZIPを照合。新2048 NN推論合格・対戦エラー0、288秒標的変更1・固定入力一致・介入前物理97/NN388完全一致・target-only。行動合計最大0.409840秒/RSS0.893093 GiB。継承14＋新2で読取り8/8・動作8/8、診断16/16完了。最新GETで173 v1/kernel137317447・174 v1/kernel137317486 running、保存コード/設定/image/Input4 v2・11 v1照合。監視77294/caffeinate77295生存、性能0/160検証・16試合分の2 Notebook実行中/144待機、元20 seed/順序/対応SEを最大2で自動継続。マウント回避は実結果で確認、改善/採否は未確認/no_candidate_selected。旧124/129/151 error/原本/lockと現行Agent/L50/ZIP保持、予定最終192 v1は全段階合格時のみ、追加Save/POST不要。以下は以前の履歴。
+[マウント復旧・全診断・比較開始](../experiments/2026-10-06_ep1-mount-confirmation/result.md)。
+
 **Input102を126へ変更し不足2診断を172で開始（2026-10-06 20:21:21 JST確認）**: e55c772保存後、defence-ai172 v1/kernel137316331へPOST一度、running・保存4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/126 v1をGET照合。元102と全原票/288秒入力一致の126を基準として、新Blue/H4通常A→EP1を同Notebook/CPUで実行。監視77294/caffeinate77295稼働、継承診断14/16・新規0/2・性能0/160検証。runningだけでマウント成功/完走と扱わず最初原票を確認中。新2合格後だけ元160比較を最大2系統で自動開始/回収/独立検査、全段階合格時の予定最終192 v1。旧版error/原本/lockとEP1/NN/Agent/L50/ZIP/no_candidate_selected保持、追加Save/POST不要。以下は以前の履歴。
 [参照修復後の開始・自動回収](../experiments/2026-10-06_ep1-mount-resumption/launch_result.md)。
 

@@ -1,4 +1,9 @@
-# Input126へ変更した不足2診断：172開始
+# Input126で復旧・診断16/16完了、性能比較開始
+
+**2026-10-06 20:32:03 JST確認**: 172 v1はcomplete、全139原本/新2048推論/288秒変更/介入前一致/target-onlyを検査成功。旧14＋新2で診断16/16完了。173/174 v1 running・保存コード/設定/image/Input版照合、性能0/160検証（16試合分のNotebook実行中/144待機）。監視稼働、マウント回避を実結果で確認、性能改善は未確認。
+[復旧確認と全診断結果](../2026-10-06_ep1-mount-confirmation/result.md)。
+
+以下は開始時の履歴。
 
 2026-10-06 20:21:21 JSTにdefence-ai172 v1/kernel137316331のrunningをGET確認。実行版e55c772保存後、POST一度。保存4セルSHA・固定image・CPU/Private/offline/TPU Off・Input4 v2/11 v1/126 v1を照合。旧102をInputに指定しない。
 
