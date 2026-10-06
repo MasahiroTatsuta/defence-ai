@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**EP1不足2診断を新規151で開始（2026-10-06 19:31:15 JST確認）**: b6b558c保存後、defence-ai151 v1/kernel137310758へPOST一度、running・保存4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/102 v1をGET照合。確認済み14診断を全原票/NN/同CPU対再検査と全SHAで継承し、新規Blue/H4通常A→EP1を同Notebook/CPUで実行。診断14/16・新規0/2・性能0/160検証、2試合のNotebook実行中/160性能待機。監視76327/caffeinate76328生存。新2原票合格後だけ元160比較を最大2系統で自動開始/回収/独立検査。空出力API6原本の失敗保存・他系統回収・新規停止・通信時同版GET再開を8群で検査済み。旧124/129 error/原本/lock/停止原本とAgent/L50/ZIP/no_candidate_selected保持、実完走/改善は未回収。全段階合格時の予定最終171 v1、追加手動Save/POST不要。以下は以前の履歴。
+[不足診断の開始・自動回収](../../experiments/2026-10-06_ep1-resumption/launch_result.md)。
+
 **EP1の空出力回収を修正・不足2診断の再開版を固定（2026-10-06）**: 変更前120a414、旧124/129 error/原本/lock/コード/停止原本を保持。確認済み14診断を全原票/NN/同CPU対で再検査し、API/版/Input/重み/helper/SHAを継承manifestへ固定。空出力でもAPI6原本を保存し失敗を明示、archive例外をjob内で扱い別系統回収/全新規停止、通信中断は同版GETのみ再開。実129空応答・取得中断/改ざん・5失敗条件・21 Notebook/176総カード/対応SE等8群合格。EP1/NN/runtime/helper/Agent/L50/ZIP/image/制限/統計条件は同じ。新151..171：不足Blue/H4同CPU2試合の合格後だけ元160比較を最大2系統で開始。151不存在/Input4 v2・11/102 v1 completeをGET確認、実開始は開始記録参照。性能未確認/no_candidate_selected維持。以下は以前の履歴。
 [空出力修正・継承・段階再開](../../experiments/2026-10-06_ep1-resumption/launch_result.md)。
 
