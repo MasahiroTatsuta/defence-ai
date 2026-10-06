@@ -1,5 +1,10 @@
 # 意思決定ログ
 
+## 2026-10-06 Input102のマウント失敗を確認・同等原票126へ変更
+
+**151の原因はInput102のマウント失敗、同等原票126へ参照修復（2026-10-06）**: ユーザー提示UI原文でERRORED_MOUNTING_DATASET・102 Output・30回retry exhaustedを確認。入力準備段階、GCS詳細/旧129の原因は未確認。元102 Aと126 v1 A_referenceは全4ストリーム/物理/観測/行動/RNG/結果/参照共有関係と288秒固定入力SHAが完全一致。Inputだけ126へ変更し、元確認点/カード/EP1/NN/全helper/run_batch/回収器/controller/Agent/L50/ZIP/image/制限/統計は保持。実run_batchの参照探索と欠損/改ざん/重複拒否を含む9群/全21 Notebook合格。新172..192：不足Blue/H4同CPU2診断の合格後だけ元160比較へ、最大2系統。172不存在/Input4 v2・11/126 v1 complete、126版/ソース/132成果物一覧一致をGET確認。継承14/16・新規0/2・性能0/160、実マウント/完走は未確認、開始は開始記録参照。旧124/129/151 error/原本/lockとno_candidate_selected保持。以下は以前の履歴。
+[修復検証](../experiments/2026-10-06_ep1-mount-resumption/result.md) / [開始記録](../experiments/2026-10-06_ep1-mount-resumption/launch_result.md)。
+
 ## 2026-10-06 EP1再開151の空出力error・回収修正の実地確認
 
 **EP1再開151も空出力error、修正した回収は正常動作（2026-10-06 19:35:07 JST）**: b6b558cの8群/14実診断継承は合格、新151 v1/kernel137310758へPOST一度・running照合後、2026-10-06 19:31:47 JSTにerror。最新GETでも出力0/ログ[]/原因欄空、API6原本319,901 bytesの全SHA・実4セル/固定image/CPU/offline/Input4 v2・11/102 v1を照合。今回は空出力をfailed_recoveredへ保存して新規開始停止・監視正常終了（controllerクラッシュなし）。両PID終了/実行中0、継承診断14/16・新規0/2・性能0/160、後続POST/再送0。実対戦開始/エラー数/原因は未確認、旧129と同じ原因とは断定しない。旧124/129/151の版/原本/lock・EP1/NN/Agent/L50/ZIP/no_candidate_selected保持。Kaggle UIの実行履歴エラー文を質問、原因切分け前の同様POST追加は行わない。以下は以前の履歴。
