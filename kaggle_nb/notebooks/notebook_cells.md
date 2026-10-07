@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**EP2検査器を固定Python3.10 subprocessへ統一・段階再開を準備（2026-10-07）**: 変更前3b654af、旧193/194 complete・195 error/原本414件/失敗/POST lockを保持。試合/対比較の全原票検査を固定PYへ渡し、3.12直接呼出しを拒否、有限JSON/Python/executable/SHA/検査時間/RSS/affinityを保存・独立照合する。probe/NN/元30helper/Agent/L50/ZIPと厳密一致・制限は不変。正式4診断を全原票再検査して継承、旧195の2戦を成功へ加えない。修正版196〜225の30 Notebookを固定、まず195と同条件の読取り1対単独→残18診断→正式24/観測8分類/死亡guard後だけ元160性能比較、各段階最初1対単独/最大2/失敗時新規停止・他系統回収。性能0/160・no_candidate_selected、独立追試は未開始。開始の最新状況は下記記録を参照。以下は以前の履歴。
+[修正・開始・未確認事項](../../experiments/2026-10-07_ep2-checker-resumption/launch_result.md)。
+
 **EP2回収で195の検査器停止を確認（2026-10-07）**: 193/194 v1 complete・195 v1 error、全414原本/6完走/4,922 NN・同CPU一致・制限を指定3.10で検査。正式受入4/24、実動作/性能0/160。195は対戦後のhost3.12 builtin sumと独立逐次加算の距離変化率1bit差で停止、3.10では全一致。元error/原本/lock保持、後続196〜224未開始・両PID終了、Mac常時稼働と追加Save不要。次は原票検査を固定PY3.10 subprocessへ統一し新規最初1対から再開する案（未修正・未開始）。旧32 Notebookの正本は履歴保持、新コード/計画は別保存する。以下は以前の履歴。
 [回収結果と再開前の修正](../../experiments/2026-10-07_ep2-recovery/result.md)。
 
