@@ -1,3 +1,10 @@
+# EP2の193〜195を回収、検査器停止で後続未開始
+
+2026-10-07 22:58:40 JST GETで193/194 v1 complete・195 v1 error。6試合は完走・対戦エラー0、指定Python3.10で全4,922 NN/原票/同CPU対を検査。195は対戦後のNotebook側3.12の加算算法差により独立検査器が停止、正式受入4/24・性能0/160、元error/summary/error1/原本/lockを保持。全414原本/559消費源SHA照合成功。20:12:18 JSTに新規開始を止め他系統回収済み、両PID終了・実行中0、196〜224全29名未開始。旧予定224まで自動で進行中ではない。追加Save/POST・Macの常時稼働は不要。修正/再開は未着手。
+[回収・原因・全原票検査](../2026-10-07_ep2-recovery/result.md) / [次のPython3.10統一と段階再開](../2026-10-07_ep2-recovery/next_steps.md)。
+
+以下は開始時の履歴。
+
 # EP2最初の同CPU診断1対を開始
 
 2026-10-07 19:41:56 JSTのGETで [defence-ai193](https://www.kaggle.com/code/masahirotatsuta/defence-ai193) v1/kernel137472608はrunning。実装01e9407を保存してから新slugへPOST一度。Input4 v2/11 v1/173 v1、CPU・Private・offline・TPU Off、固定imageと保存4セルSHAの一致を確認した。全193〜224 slug不存在を完全所有一覧で確認、診断用173〜176 v1もcomplete・元コード/image/設定一致。旧102をInputに加えていない。

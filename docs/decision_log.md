@@ -1,5 +1,15 @@
 # 意思決定ログ
 
+## 2026-10-07 — EP2読取り6戦を回収、Python3.12の加算差で195の検査器が停止
+
+**EP2の193〜195を回収、195は検査器のPython算術差で停止（2026-10-07 22:58:40 JST GET）**: 193/194 v1 complete・195 v1 error。全414原本（396成果物＋API18）/115,282,249 bytesのSHA・実版/4セル/固定image/CPU/Private/offline/Input4 v2・11/173/174 v1/一覧/ログを照合、原archive不変。6戦はvalidator正常終了・対戦エラー0、指定Python3.10で全4,922 NN/ゲート/物理/元A/同CPU対/5固定分類を独立再検査成功。行動合計最大0.533752秒/RSS0.888729 GiB。193/194の正式4診断は保存報告と一致。195は対戦後check_match→independent_decisionの逐次加算対builtin sum一致assertで停止。Notebook側3.12系と対戦3.10.12の算法差を原票だけで再現し、全2,461判断で3.10不一致0/3.12は195の2レコードの距離変化率のみ末尾1bit差、標的/接近/順位など他値差0。初回630秒BlueF1、NN不一致/対戦/マウント失敗ではない。検査器の版違い呼出しを見落とした実装問題と判断、許容差追加/元規則変更なし。正式診断4/24・失敗195の2戦別記、実動作0/性能0/160/not_evaluable/no_candidate_selected。20:12:18 JST（31分23.1秒）に新規停止・他系統回収完了、両PID終了・実行中/回収待ち0、196〜224全29名未作成/18診断＋160比較未開始。195 error/summary/error1/原本/POST lockとAgent/L50/ZIP保持、今回POST/実対戦/forward/学習/性能追加0。414原本/559消費源SHA・CSV・数値比較を封印。追加Save不要・Mac常時稼働不要。次は検査を固定Python3.10 subprocessへ統一し新規最初1対から段階再開（未実装/新最終番号未確定）、旧224まで自動進行中ではない。以下は以前の履歴。
+
+失敗counter1は対戦後のchecking_matchのチェック失敗で、validator原本は6戦ともsuccess/error=false。対戦エラー0とNotebook error1を分ける。指定3.10で195の原票/同CPU全NN/固定411秒も検査成功したが、旧キャンペーンのfailed/正式受入4を書き換えず、新計画の受入規則を固定してから再開する。3.12の再現は保存3成分の幾何計算だけで、Agent/NNや別版ライブラリの実行互換性テストではない。現場で独立検査器が逐次加算、probeがhost builtin sumを使う違いを見落としていた。しきい値・EP2/NNの変更や近似通過で解決しない。
+
+次の修正はNotebookのmatch/pair原票チェックを指定3.10 subprocessへ移し、helperで版をassertする。旧6戦は解析根拠として保持。193/194の4正式診断を継承し、修正後の最初1対で195条件を確認してから残18診断、全24後に元160へ進む案。まだ修正/再開/新slugは未実施で、旧195にSave Versionを足さない。旧failed OutputをInputに加えず正常アンカー174を使う。CPUの引き直しや隠したNN差を通す再試行ではなく、判明した検査器の版依存を変更する段階検証。
+
+[全回収・原票・数値再現](../experiments/2026-10-07_ep2-recovery/result.md) / [次の修正方針](../experiments/2026-10-07_ep2-recovery/next_steps.md)。
+
 ## 2026-10-07 — EP2を実験接続、24診断から160比較への段階実行を開始
 
 **EP2を実験接続・最初同CPU1対を193で開始（2026-10-07 19:41:56 JST確認）**: 変更前f3e1255、実装01e9407保存。事前固定規則のSHA不変、読取り12→動作12→新20seed26100710〜29の160比較、32 Notebook/184戦を固定。軽量/保存原票9群合格：101接近順位/匿名ID/入力不変、32実adapter fixtureと24 guard、境界10/異常9、6保存Aの全4,789 NN/8固定点、NN capture・mask/hidden/RNG/bytes、空出力/転送再開/他系統回収/開始ゲート/全184カード/対応SE。ローカル実ASRC/Ray/torch/pickleなし。GETでInput4 v2・11 v1・173〜176 v1 complete/原コード/image/設定、193〜224全名不存在を確認後POST一度。defence-ai193 v1/kernel137472608 running・保存4セルSHA/固定image/CPU/Private/offline/TPU Off/Input4 v2・11/173 v1照合。監視91176/caffeinate91177稼働、診断0/24・性能0/160検証（最初2試合のNotebook実行中/182未開始）。runningをマウント成功/完走とは扱わない。各段階の最初1対原票合格後だけ残り、全24診断/観測8分類合格後だけ160、最大2系統で自動開始/回収/独立検査。異常で新規停止し他系統回収、POST再送/CPU再抽選/NN許容差追加なし。死亡分類は未観測でfixture/runtime guardのみ。全ゲート合格時の予定最終224 v1、追加Save/POST不要。性能/採否未確認・独立追試未開始/no_candidate_selected、現行Agent/L50/ZIPと旧124/129/151失敗保持。Macの電源・通信・蓋を開いた状態を維持する。以下は以前の履歴。
