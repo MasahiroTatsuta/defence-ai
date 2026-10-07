@@ -1,0 +1,172 @@
+{
+  "status": "all80_pairs_posthoc_only",
+  "observed_at": "2026-10-07T10:00:22.381197+00:00",
+  "source_proof_sha256": "39b2558602453ad6a0c275c3d19d8057472e44914c7c3ce337a90585600f1dbc",
+  "totals": {
+    "pairs": 80,
+    "changed_pairs": 49,
+    "changed_actions": 112,
+    "up": 21,
+    "down": 17,
+    "same": 42,
+    "escort_saved": 5,
+    "escort_lost": 3,
+    "A_missiles": 706,
+    "EP1_missiles": 714,
+    "A_hits": 211,
+    "EP1_hits": 228
+  },
+  "by_opponent": {
+    "H4": {
+      "pairs": 40,
+      "changed_pairs": 18,
+      "changed_actions": 29,
+      "up": 6,
+      "down": 9,
+      "same": 25,
+      "escort_saved": 1,
+      "escort_lost": 1,
+      "A_missiles": 355,
+      "EP1_missiles": 360,
+      "A_hits": 120,
+      "EP1_hits": 122
+    },
+    "BenchMark": {
+      "pairs": 40,
+      "changed_pairs": 31,
+      "changed_actions": 83,
+      "up": 15,
+      "down": 8,
+      "same": 17,
+      "escort_saved": 4,
+      "escort_lost": 2,
+      "A_missiles": 351,
+      "EP1_missiles": 354,
+      "A_hits": 91,
+      "EP1_hits": 106
+    }
+  },
+  "by_opponent_side": {
+    "H4/Red": {
+      "pairs": 20,
+      "changed_pairs": 10,
+      "changed_actions": 17,
+      "up": 3,
+      "down": 6,
+      "same": 11,
+      "escort_saved": 0,
+      "escort_lost": 0,
+      "A_missiles": 158,
+      "EP1_missiles": 165,
+      "A_hits": 56,
+      "EP1_hits": 59
+    },
+    "H4/Blue": {
+      "pairs": 20,
+      "changed_pairs": 8,
+      "changed_actions": 12,
+      "up": 3,
+      "down": 3,
+      "same": 14,
+      "escort_saved": 1,
+      "escort_lost": 1,
+      "A_missiles": 197,
+      "EP1_missiles": 195,
+      "A_hits": 64,
+      "EP1_hits": 63
+    },
+    "BenchMark/Red": {
+      "pairs": 20,
+      "changed_pairs": 15,
+      "changed_actions": 38,
+      "up": 7,
+      "down": 4,
+      "same": 9,
+      "escort_saved": 1,
+      "escort_lost": 2,
+      "A_missiles": 194,
+      "EP1_missiles": 195,
+      "A_hits": 48,
+      "EP1_hits": 52
+    },
+    "BenchMark/Blue": {
+      "pairs": 20,
+      "changed_pairs": 16,
+      "changed_actions": 45,
+      "up": 8,
+      "down": 4,
+      "same": 8,
+      "escort_saved": 3,
+      "escort_lost": 0,
+      "A_missiles": 157,
+      "EP1_missiles": 159,
+      "A_hits": 43,
+      "EP1_hits": 54
+    }
+  },
+  "event_totals": {
+    "changes": 112,
+    "chosen_not_closing": 27,
+    "original_closing_to_chosen_not_closing": 10,
+    "chosen_closing": 85,
+    "escort_to_fighter": 4,
+    "fighter_to_escort": 0,
+    "raw_RNorm_increased": 47,
+    "own_observed_same_target": 29,
+    "true_live_same_target": 54,
+    "teammate_pending": 6,
+    "simultaneous": 10,
+    "no_near_launch": 19,
+    "near_unknown_target": 0
+  },
+  "command_totals": {
+    "A": {
+      "commands": 822,
+      "launches": 706,
+      "commands_at_escort": 138,
+      "launches_at_escort": 131,
+      "unknown_launch_target": 0
+    },
+    "EP1": {
+      "commands": 820,
+      "launches": 714,
+      "commands_at_escort": 127,
+      "launches_at_escort": 119,
+      "unknown_launch_target": 0
+    }
+  },
+  "actor_decisions": 184748,
+  "actual_performance_pairs": 80,
+  "new_matches": 0,
+  "new_forwards": 0,
+  "performance_samples_added": 0,
+  "formal_statistics": {
+    "H4": {
+      "seeds": 20,
+      "matches_per_variant": 40,
+      "A_mean": 0.5520785062138583,
+      "EP1_mean": 0.5430964448090609,
+      "paired_difference": -0.00898206140479747,
+      "paired_se": 0.020365972591428985,
+      "difference_in_se": -0.4410327748637729
+    },
+    "BenchMark": {
+      "seeds": 20,
+      "matches_per_variant": 40,
+      "A_mean": 0.5610442959882395,
+      "EP1_mean": 0.5724119083616762,
+      "paired_difference": 0.011367612373436684,
+      "paired_se": 0.029832036075643165,
+      "difference_in_se": 0.3810538558150226
+    }
+  },
+  "fixed_selection": "no_candidate_selected",
+  "auto_adopt": false,
+  "limitations": [
+    "Observed range rate is current kinematics, not enemy intent or actual missile threat.",
+    "True target roles/pipeline queues/live missiles are diagnostic only, not policy inputs.",
+    "Shared-missile Actor sidecar absent: its knowledge is unknown, not zero.",
+    "Nearby launches without command IDs are association, not caused-launch counts.",
+    "Posthoc subsets provide no new performance samples, causal outcome claims or adoption evidence."
+  ]
+}

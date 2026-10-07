@@ -1,0 +1,26 @@
+{
+  "status": "diagnostic_fields_fixed_before_full_log_analysis",
+  "base_commit": "ff596d8",
+  "source": "experiments/2026-10-07_ep1-final-recovery/verification.json",
+  "scope": "all80 pairs/all160 performance matches; no outcome filtering; diagnostics excluded",
+  "fields": [
+    "all accepted fire commands and actual recorded launches, including unknown launch targets",
+    "own escort and fighter survival, missile count and validator hit count",
+    "original versus chosen target role for diagnosis only",
+    "original/chosen escort distance, raw RNorm and range rate from observed position/velocity",
+    "own observed missiles, true live same-target missiles and approval queues distinguished",
+    "all80 paired results and opponent/side descriptive totals"
+  ],
+  "range_rate": "dot(enemy_pos-escort_pos, enemy_vel-escort_vel)/distance; negative=closing, nonnegative=not closing",
+  "restrictions": [
+    "no subgroup adoption or SE-based posthoc threshold selection",
+    "no causal attribution of future trajectory/outcome to one changed command",
+    "nearby launches without command ID are associations only",
+    "truth labels/pipeline queues cannot be policy inputs",
+    "missing shared-missile sidecar is unknown, never zero",
+    "no Agent/weight/ZIP change, no new matches/forward/training/POST"
+  ],
+  "next_hypothesis": null,
+  "performance_samples_added": 0,
+  "selection": "no_candidate_selected"
+}
