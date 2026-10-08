@@ -1,0 +1,1443 @@
+{
+  "limits": {
+    "action_seconds": 3.0,
+    "memory_gib": 7.5,
+    "vCPU_max": 4,
+    "match_outer_seconds": 1800,
+    "Notebook_seconds": 21600,
+    "CPU": true,
+    "private": true,
+    "internet": false
+  },
+  "negative_flags": "for each H4/BenchMark and pooled/Red/Blue: difference<0 and difference<=-2SE",
+  "safeguards": [
+    "all source/code/input/version/weight hashes pinned; fetch_kernel.py saved versions only",
+    "first pair before rest; max2 lanes",
+    "no CPU lottery/retry or NN discrepancy tolerance; evidence before assertion",
+    "strict full source A reference and sameCPU diagnostic pair; old A never substituted as paired match",
+    "error/missing/NaN/limits stops new starts; recover other active output",
+    "private new slug absence and live Input versions verified before POST once",
+    "no score-based early stop/seed changes; preserve old failures and locks",
+    "natural observation/ammo/history/hidden; no local ASRC/Ray/torch/pickle"
+  ],
+  "unverified": [
+    "Agent/runtime/Notebook/controller connection",
+    "real NN sidecar neutrality/cold-start/strict original reproduction",
+    "target-only deployment/approval/flight dynamics",
+    "CPU strength/confirmation",
+    "remaining submission conditions"
+  ],
+  "candidate": "NR1",
+  "status": "planned_not_connected_or_started",
+  "design_sha256": "be95dbab52a5c358297d86f167d640168bd7f99a8829a0ba582c5d7acc2bf33b",
+  "rule_sha256": "8ce46c09ad48766e46df0300afdbaaa3024bd597fad6cfda421e1d99238ff94d",
+  "conditions": [
+    {
+      "condition": 0,
+      "seed": 26100710,
+      "color": "Blue",
+      "opponent": "BenchMark",
+      "anchor": "experiments/2026-10-07_ep2-checker-resumption/job11/recovered/files/cpu_ep2_retry_j11_20261007T162512Z_8943d8/matches/06_26100710_Blue_BenchMark_A",
+      "categories": [
+        "changed_Blue_BenchMark",
+        "original_gate_failed_control",
+        "original_minimum_multiple_control",
+        "single_eligible_original_control",
+        "target_zero_control"
+      ]
+    },
+    {
+      "condition": 1,
+      "seed": 26100710,
+      "color": "Blue",
+      "opponent": "H4",
+      "anchor": "experiments/2026-10-07_ep2-checker-resumption/job11/recovered/files/cpu_ep2_retry_j11_20261007T162512Z_8943d8/matches/05_26100710_Blue_H4_A",
+      "categories": [
+        "changed_Blue_H4"
+      ]
+    },
+    {
+      "condition": 2,
+      "seed": 26100711,
+      "color": "Red",
+      "opponent": "BenchMark",
+      "anchor": "experiments/2026-10-07_ep2-checker-resumption/job12/recovered/files/cpu_ep2_retry_j12_20261007T162816Z_b18225/matches/02_26100711_Red_BenchMark_A",
+      "categories": [
+        "changed_Red_BenchMark"
+      ]
+    },
+    {
+      "condition": 3,
+      "seed": 26100712,
+      "color": "Red",
+      "opponent": "H4",
+      "anchor": "experiments/2026-10-07_ep2-checker-resumption/job13/recovered/files/cpu_ep2_retry_j13_20261007T172840Z_837b34/matches/00_26100712_Red_H4_A",
+      "categories": [
+        "changed_Red_H4"
+      ]
+    }
+  ],
+  "diagnostic_categories": [
+    "changed_Red_H4",
+    "changed_Blue_H4",
+    "changed_Red_BenchMark",
+    "changed_Blue_BenchMark",
+    "single_eligible_original_control",
+    "original_minimum_multiple_control",
+    "target_zero_control",
+    "original_gate_failed_control"
+  ],
+  "stages": [
+    {
+      "phase": 1,
+      "name": "readonly",
+      "matches": 8,
+      "schedule": [
+        {
+          "index": 0,
+          "phase": 1,
+          "condition": 0,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A_reference"
+        },
+        {
+          "index": 1,
+          "phase": 1,
+          "condition": 0,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1_readonly"
+        },
+        {
+          "index": 2,
+          "phase": 1,
+          "condition": 1,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A_reference"
+        },
+        {
+          "index": 3,
+          "phase": 1,
+          "condition": 1,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1_readonly"
+        },
+        {
+          "index": 4,
+          "phase": 1,
+          "condition": 2,
+          "seed": 26100711,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A_reference"
+        },
+        {
+          "index": 5,
+          "phase": 1,
+          "condition": 2,
+          "seed": 26100711,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1_readonly"
+        },
+        {
+          "index": 6,
+          "phase": 1,
+          "condition": 3,
+          "seed": 26100712,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A_reference"
+        },
+        {
+          "index": 7,
+          "phase": 1,
+          "condition": 3,
+          "seed": 26100712,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1_readonly"
+        }
+      ],
+      "first_pair_alone": true,
+      "each_pair_same_Notebook_CPU": true,
+      "maximum_parallel": 2,
+      "matches_per_Notebook": 2,
+      "notebooks": 4,
+      "gate": "all previous stage raw/NN/source neutral or target-only checks passed; first sameCPU pair before remainder"
+    },
+    {
+      "phase": 2,
+      "name": "behavior",
+      "matches": 8,
+      "schedule": [
+        {
+          "index": 0,
+          "phase": 2,
+          "condition": 0,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 1,
+          "phase": 2,
+          "condition": 0,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 2,
+          "phase": 2,
+          "condition": 1,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 3,
+          "phase": 2,
+          "condition": 1,
+          "seed": 26100710,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 4,
+          "phase": 2,
+          "condition": 2,
+          "seed": 26100711,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 5,
+          "phase": 2,
+          "condition": 2,
+          "seed": 26100711,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 6,
+          "phase": 2,
+          "condition": 3,
+          "seed": 26100712,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 7,
+          "phase": 2,
+          "condition": 3,
+          "seed": 26100712,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        }
+      ],
+      "first_pair_alone": true,
+      "each_pair_same_Notebook_CPU": true,
+      "maximum_parallel": 2,
+      "matches_per_Notebook": 2,
+      "notebooks": 4,
+      "gate": "all previous stage raw/NN/source neutral or target-only checks passed; first sameCPU pair before remainder"
+    },
+    {
+      "phase": 3,
+      "name": "performance",
+      "matches": 160,
+      "schedule": [
+        {
+          "index": 0,
+          "seed": 26100810,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 1,
+          "seed": 26100810,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 2,
+          "seed": 26100810,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 3,
+          "seed": 26100810,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 4,
+          "seed": 26100810,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 5,
+          "seed": 26100810,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 6,
+          "seed": 26100810,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 7,
+          "seed": 26100810,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 8,
+          "seed": 26100811,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 9,
+          "seed": 26100811,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 10,
+          "seed": 26100811,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 11,
+          "seed": 26100811,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 12,
+          "seed": 26100811,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 13,
+          "seed": 26100811,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 14,
+          "seed": 26100811,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 15,
+          "seed": 26100811,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 16,
+          "seed": 26100812,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 17,
+          "seed": 26100812,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 18,
+          "seed": 26100812,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 19,
+          "seed": 26100812,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 20,
+          "seed": 26100812,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 21,
+          "seed": 26100812,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 22,
+          "seed": 26100812,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 23,
+          "seed": 26100812,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 24,
+          "seed": 26100813,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 25,
+          "seed": 26100813,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 26,
+          "seed": 26100813,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 27,
+          "seed": 26100813,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 28,
+          "seed": 26100813,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 29,
+          "seed": 26100813,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 30,
+          "seed": 26100813,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 31,
+          "seed": 26100813,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 32,
+          "seed": 26100814,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 33,
+          "seed": 26100814,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 34,
+          "seed": 26100814,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 35,
+          "seed": 26100814,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 36,
+          "seed": 26100814,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 37,
+          "seed": 26100814,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 38,
+          "seed": 26100814,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 39,
+          "seed": 26100814,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 40,
+          "seed": 26100815,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 41,
+          "seed": 26100815,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 42,
+          "seed": 26100815,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 43,
+          "seed": 26100815,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 44,
+          "seed": 26100815,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 45,
+          "seed": 26100815,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 46,
+          "seed": 26100815,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 47,
+          "seed": 26100815,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 48,
+          "seed": 26100816,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 49,
+          "seed": 26100816,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 50,
+          "seed": 26100816,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 51,
+          "seed": 26100816,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 52,
+          "seed": 26100816,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 53,
+          "seed": 26100816,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 54,
+          "seed": 26100816,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 55,
+          "seed": 26100816,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 56,
+          "seed": 26100817,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 57,
+          "seed": 26100817,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 58,
+          "seed": 26100817,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 59,
+          "seed": 26100817,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 60,
+          "seed": 26100817,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 61,
+          "seed": 26100817,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 62,
+          "seed": 26100817,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 63,
+          "seed": 26100817,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 64,
+          "seed": 26100818,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 65,
+          "seed": 26100818,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 66,
+          "seed": 26100818,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 67,
+          "seed": 26100818,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 68,
+          "seed": 26100818,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 69,
+          "seed": 26100818,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 70,
+          "seed": 26100818,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 71,
+          "seed": 26100818,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 72,
+          "seed": 26100819,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 73,
+          "seed": 26100819,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 74,
+          "seed": 26100819,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 75,
+          "seed": 26100819,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 76,
+          "seed": 26100819,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 77,
+          "seed": 26100819,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 78,
+          "seed": 26100819,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 79,
+          "seed": 26100819,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 80,
+          "seed": 26100820,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 81,
+          "seed": 26100820,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 82,
+          "seed": 26100820,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 83,
+          "seed": 26100820,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 84,
+          "seed": 26100820,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 85,
+          "seed": 26100820,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 86,
+          "seed": 26100820,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 87,
+          "seed": 26100820,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 88,
+          "seed": 26100821,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 89,
+          "seed": 26100821,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 90,
+          "seed": 26100821,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 91,
+          "seed": 26100821,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 92,
+          "seed": 26100821,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 93,
+          "seed": 26100821,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 94,
+          "seed": 26100821,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 95,
+          "seed": 26100821,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 96,
+          "seed": 26100822,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 97,
+          "seed": 26100822,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 98,
+          "seed": 26100822,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 99,
+          "seed": 26100822,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 100,
+          "seed": 26100822,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 101,
+          "seed": 26100822,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 102,
+          "seed": 26100822,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 103,
+          "seed": 26100822,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 104,
+          "seed": 26100823,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 105,
+          "seed": 26100823,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 106,
+          "seed": 26100823,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 107,
+          "seed": 26100823,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 108,
+          "seed": 26100823,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 109,
+          "seed": 26100823,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 110,
+          "seed": 26100823,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 111,
+          "seed": 26100823,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 112,
+          "seed": 26100824,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 113,
+          "seed": 26100824,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 114,
+          "seed": 26100824,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 115,
+          "seed": 26100824,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 116,
+          "seed": 26100824,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 117,
+          "seed": 26100824,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 118,
+          "seed": 26100824,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 119,
+          "seed": 26100824,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 120,
+          "seed": 26100825,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 121,
+          "seed": 26100825,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 122,
+          "seed": 26100825,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 123,
+          "seed": 26100825,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 124,
+          "seed": 26100825,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 125,
+          "seed": 26100825,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 126,
+          "seed": 26100825,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 127,
+          "seed": 26100825,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 128,
+          "seed": 26100826,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 129,
+          "seed": 26100826,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 130,
+          "seed": 26100826,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 131,
+          "seed": 26100826,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 132,
+          "seed": 26100826,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 133,
+          "seed": 26100826,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 134,
+          "seed": 26100826,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 135,
+          "seed": 26100826,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 136,
+          "seed": 26100827,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 137,
+          "seed": 26100827,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 138,
+          "seed": 26100827,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 139,
+          "seed": 26100827,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 140,
+          "seed": 26100827,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 141,
+          "seed": 26100827,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 142,
+          "seed": 26100827,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 143,
+          "seed": 26100827,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 144,
+          "seed": 26100828,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 145,
+          "seed": 26100828,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 146,
+          "seed": 26100828,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 147,
+          "seed": 26100828,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 148,
+          "seed": 26100828,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 149,
+          "seed": 26100828,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 150,
+          "seed": 26100828,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 151,
+          "seed": 26100828,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 152,
+          "seed": 26100829,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 153,
+          "seed": 26100829,
+          "color": "Red",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 154,
+          "seed": 26100829,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "A"
+        },
+        {
+          "index": 155,
+          "seed": 26100829,
+          "color": "Red",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 156,
+          "seed": 26100829,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "A"
+        },
+        {
+          "index": 157,
+          "seed": 26100829,
+          "color": "Blue",
+          "opponent": "H4",
+          "variant": "NR1"
+        },
+        {
+          "index": 158,
+          "seed": 26100829,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "NR1"
+        },
+        {
+          "index": 159,
+          "seed": 26100829,
+          "color": "Blue",
+          "opponent": "BenchMark",
+          "variant": "A"
+        }
+      ],
+      "each_pair_same_Notebook_CPU": true,
+      "matches_per_Notebook": 8,
+      "notebooks": 20,
+      "maximum_parallel": 2,
+      "gate": "all fixed diagnostics/category coverage and runtime/raw strict checks passed"
+    }
+  ],
+  "diagnostic_matches": 16,
+  "performance_matches": 160,
+  "total_Notebooks": 28,
+  "total_before_confirmation": 176,
+  "baseline": "ordinary A/L50, no TF/EP1/EP2 intervention",
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+  "fixed_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "tie_guards": "fixtures only unless genuinely observed; not a new live category",
+  "primary": {
+    "opponent": "H4",
+    "unit": "20 seed Red/Blue mean paired differences NR1-A",
+    "effect": "mean(d_i)",
+    "SE": "sample_stdev(d_i)/sqrt(20)",
+    "candidate_gate": "20 fresh seed RedBlue mean paired NR1-A versus H4; effect>0 and effect>=2SE and SE>0, errors0 and no negative2SE opponent/side flag; independent confirmation candidate only",
+    "zero_SE": "never select degenerate positive estimate; negative difference is deterioration"
+  },
+  "independent_confirmation": {
+    "only_after_full_exploration_positive_gate": true,
+    "seeds": [
+      26100830,
+      26100831,
+      26100832,
+      26100833,
+      26100834,
+      26100835,
+      26100836,
+      26100837,
+      26100838,
+      26100839,
+      26100840,
+      26100841,
+      26100842,
+      26100843,
+      26100844,
+      26100845,
+      26100846,
+      26100847,
+      26100848,
+      26100849
+    ],
+    "rule_unchanged": true,
+    "auto_adopt": false,
+    "started": false
+  },
+  "new_matches_started": 0,
+  "new_forwards_started": 0,
+  "performance_samples_added": 0,
+  "selection_status": "no_candidate_selected",
+  "auto_adopt": false
+}

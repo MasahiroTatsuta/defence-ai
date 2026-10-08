@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**2026-10-08：次候補NR1は設計・保存軌跡診断まで完了**。元NN射撃が全ゲート成立時だけ、同ゲート成立候補のraw RNorm最小へ変更（元最小同値は保持）。規則b6051e8を事前保存、全通常A80試合/94,095判断で106変更機会を確認したが、実射撃・性能は未測定。読取り8→動作8→新20seed26100810〜29の160比較、計176戦/28 Notebookを固定。8確認点/全SHA/別算術/19 fixture/全カード/seed非重複は合格。Agent/Notebook/監視器未接続、外部Input206/207/208等のlive再GETと新slug割当は未実施。新規対戦/NN/学習/POST/性能追加0、実行中0、Mac常時稼働不要。最初同CPU1対から固定Python3.10 workerで接続診断する。旧EP2は225まで完了・不採用、現行Agent/L50/ZIP/no_candidate_selectedと失敗記録は保持。
+[NR1の固定計画・未確認事項](../../experiments/2026-10-08_normalized-range-ranking/result.md) / [次の実装](../../experiments/2026-10-08_normalized-range-ranking/next_steps.md)。以下は以前の履歴。
+
 **EP2を225まで全回収、改善未確認で不採用（2026-10-08 11:13:29 JST GET）**: 成功193/194と196〜225の全32版v1 complete、正式184戦（診断24＋性能160）・対戦エラー0。全8,432原本/2,737,740,576 bytes・実4セル/image/CPU/Private/offline/Input6版/一覧/ログ/全SHAを照合、全211,906 NNとゲート/物理/自然な観測・弾数・履歴/hidden/RNG/元A/固定8分類を独立全再検査。新180戦の全270 worker実Python3.10.12/固定executable/affinity/要求・応答・順序拘束成功、前回算術差修正は実完走。行動合計最大1.038208秒/RSS0.900986 GiB、checker最大16.555284秒/RSS0.128929 GiB。20 seedの赤青平均対応差をDecimal50桁で原スコアから再計算し一致。主H4は通常A 0.5417535140→EP2 0.5220332674、差-0.0197202466/SE0.0213630837=-0.923099 SE。BenchMark差-0.0013297862/SE0.0297276237=-0.044732 SE、事前負2SEフラグなし。正2SEに届かずEP2不採用/独立追試対象外、有意悪化とは断定しない。性能80対の54対/target変更112回は実確認、通常A/L50・現行Agent/重み/ZIP/no_candidate_selected維持。10:55:22 JSTに監視正常終了（11時間22分57.8秒）、実行中/回収待ち/未開始0・両PID終了。追加Save・Mac常時稼働不要、今回回収POST/学習/新性能追加0。旧195 error/失敗1/原本/lockを保持し正式成功へ加えない。死亡分類は未観測guardのみ。全原票・統計・8,737消費源SHA/270 worker/CSVを封印。最終採用方策・提出条件の残検査は別、次は保存軌跡から別の単一仮説を検討（未着手）。以下は以前の履歴。
 [全回収・独立統計・不採用判断](../../experiments/2026-10-08_ep2-final-recovery/result.md)。
 
