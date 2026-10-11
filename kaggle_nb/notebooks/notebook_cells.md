@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12 02:41 JST：新版CPU7診断戦はdefence-ai226保存版1で実行中**。
+新Private Dataset asrc-simulator-v110-20261012版1の全11SHAと、保存4セル/image/CPU/offline/Private/Input版を照合済み。
+実検証済み0/7でnative/モデルロード・完走は未確認。GET監視54532/caffeinate54533が原本回収と独立検査まで自動継続する。
+追加Save/再開始不要、回収までMac電源/通信と蓋を開けた状態を維持。
+[開始・監視・未確認事項](../../experiments/2026-10-12_simulator-v110-cpu-smoke/result.md)。以下は開始前の手順・過去の履歴。
+
 **2026-10-12：配布版1.1.0の最初のCPU疎通は未実行**
 今回用は[新版7戦CPU疎通Notebook](simulator_v110_cpu_smoke.ipynb)と
 [貼付4セル](simulator_v110_cpu_smoke_cells.md)。CPU・Internet Off・Private、

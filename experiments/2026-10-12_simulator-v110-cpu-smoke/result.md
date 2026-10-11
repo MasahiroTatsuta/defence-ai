@@ -1,10 +1,25 @@
 # 配布版1.1.0のKaggle CPU疎通（2026-10-12）
 
-前回実装 `ae3b2ec` の7診断戦を実行・回収する作業。現時点は開始前。
+前回実装 `ae3b2ec` の7診断戦を開始した。2026-10-12 02:41 JSTに保存版1を受理、
+02:41:43 JSTの認証GETでrunningと保存設定を照合。実検証済み0/7で、完走・モデル互換性はまだ未確認。
 新Private Dataset `masahirotatsuta/asrc-simulator-v110-20261012` と
 新Private Notebook `masahirotatsuta/defence-ai226` を使う。既存Dataset/Notebookを上書きしない。
 
-認証GETで自己所有Notebook179件・最大番号225、新Dataset不存在、旧Inputの
+実行先：[defence-ai226](https://www.kaggle.com/code/masahirotatsuta/defence-ai226)、
+保存版1・kernel ID `138205902`。
+新Input：[asrc-simulator-v110-20261012](https://www.kaggle.com/datasets/masahirotatsuta/asrc-simulator-v110-20261012)、
+Private・保存版1・ready。保存版GETによる11ファイルの全SHA照合成功。
+[Input照合記録](dataset/roundtrip.json)、[開始受理](launch/accepted.json)、[保存設定](launch/latest-metadata.json)。
+実送信はblob開始POST1・Dataset作成POST1・Notebook開始POST1、storage PUT1。
+送信再試行0。Dataset readinessがJSON文字列だったため受取処理をd499708で修正、
+zip生成直後の一時404はGETだけ再確認して解消。これらは対戦エラーではない。
+
+監視54532・caffeinate54533の生存を確認した。監視はGETだけで、全原本回収と独立検査まで自動継続する。
+状態は [watch-state.json](watch-state.json)、履歴は [watch.log](watch.log)。
+回収までMacの電源/通信を保ち、蓋を開けた状態を維持する。追加Save/再開始は不要。
+現在のGETやrunning表示だけで、Inputの実マウント・nativeロード・最初の1戦成功とは扱わない。
+
+開始前の認証GETで自己所有Notebook179件・最大番号225、新Dataset不存在、旧Inputの
 defence-ai4保存版2 completeと固定imageを確認した。
 元Notebook/カード/wheel/Agent/L50/ZIPは[移行計画](../2026-10-12_simulator-v1.1.0-migration/result.md)のまま。
 Private新Inputの11ファイルは登録後に版1をGETダウンロードして全SHAを検査する。
@@ -26,7 +41,7 @@ RSS7.5GiB/CPU4、Python3.10の対戦と検査、エラー0を確認する。
 .venv/bin/python experiments/2026-10-12_simulator-v110-cpu-smoke/watch.py
 ```
 
-上記create/launchはlock付きで再送しない。状態は `remote.py --status` でGET確認する。
+上記create/launchは実行済み。lock付きで再送しない。状態は `remote.py --status` でGET確認する。
 ローカルでASRC/torch/Rayをロードしない。Kaggleの保存版を回収するまで実動作を合格と扱わない。
 初回登録のAPI仕様は[Kaggle公式Swagger](https://github.com/Kaggle/kaggle-cli/blob/1.5.16/KaggleSwagger.yaml)と
 [公式CLI実装](https://github.com/Kaggle/kaggle-cli/blob/main/src/kaggle/api/kaggle_api_extended.py)を確認した。

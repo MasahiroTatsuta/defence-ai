@@ -1,5 +1,13 @@
 # 意思決定ログ
 
+## 2026-10-12 — 新版Inputを別登録し、CPU7診断戦を226で開始
+
+ユーザーの「次行きましょう」を受け、新Private Input登録と7診断戦の実開始・自動回収を進めた。変更前ae3b2ec、送信/GET回収/独立検査をa69a000へ保存、readiness JSON文字列への受取修正d499708。自己所有Notebook179件/最大225・226不存在と旧Input defence-ai4 v2 complete/固定imageを認証GETで確認した。新Private Dataset asrc-simulator-v110-20261012 v1を別作成し、ready/Private/版1とGET再取得の11ファイル全SHAを照合。Dataset全zip生成待ちの一時404はGETのみで解消、外部POST再送なし。blob開始POST1・storage PUT1・Dataset作成POST1・Notebook開始POST1、旧Inputを上書きしない。
+
+02:41 JSTにdefence-ai226 v1/kernel138205902を受理し、保存4セルSHA/固定旧image/CPU/Internet Off/Private/Input4 v2・新Dataset v1一致とrunningをGET照合。元Notebook/カード/wheel/Agent/L50/ZIPを保持、BenchMark同士1戦の原票合格後だけ残6戦、初回cold3秒/RSS7.5GiB/CPU4・対戦とcheckerはPython3.10。実検証済み0/7、nativeロード・Inputマウント・実モデル互換性・完走・性能は未確認。監視54532/caffeinate54533の生存を確認、GETのみで成功/失敗とも原本回収・独立原票/設定/版/SHA・新runtime内wheel由来全bytes再検査まで自動継続する。追加Save/再POST不要、完了までMac電源/通信・蓋を開けた状態を維持。診断性能加算0・自動採用なし/no_candidate_selected維持、次は回収結果確認後に新版多数戦の基準再評価。
+
+[開始結果・固定Input・監視・未確認事項](../experiments/2026-10-12_simulator-v110-cpu-smoke/result.md)。
+
 ## 2026-10-12 — 配布版1.1.0へ差分移行、固定重みのCPU疎通を準備
 
 ユーザーの「次行きましょう」を受け、直前の推奨作業である差分移行とCPU疎通準備を実施。変更前を5aeecd6へ保存し、旧dist/linuxはgitignore対象zip_data/pre-v1.1.0-5aeecd6へ分離。監査61差分の55件を移行、Docker/HandyRL独自修正6件をSHA一致で保持、独自yaml3件は護衛条件だけ同期した。36件は配布同一bytes、18件は配布取り込み後の空白整理、fight1件は空白整理と終了後diagnostics追加。最終SHAをimport_manifestへ記録。H4/Agent/L50/ZIP/旧原票とno_candidate_selectedを維持する。

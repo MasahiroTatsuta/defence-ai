@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**新版CPU7診断戦を226保存版1で実行中、検証済み0/7（2026-10-12 02:41 JST）**: 新Private Dataset版1の11ファイル全SHAをGET再取得で照合後、defence-ai226 v1/kernel138205902へPOST一度。保存4セルSHA/image/CPU/Internet Off/Private/Input4 v2・新Dataset v1をGET確認しrunning。監視54532/caffeinate54533がGET回収・独立原票/runtime bytes検査まで自動継続する。最初BenchMark同士1戦→原票合格後H4/L50両陣営6戦、初回3秒/RSS7.5GiB/CPU4/固定Python3.10。nativeロード・マウント・実モデル互換性・完走・性能は未確認、runningだけで成功へ加算しない。性能追加0・自動採用なし。追加Save不要、回収終了までMac電源/通信と蓋を開けた状態を維持する。
+[開始・監視・残検査](../experiments/2026-10-12_simulator-v110-cpu-smoke/result.md)。
+
 **新版移行・CPU7戦の準備完了、実行と回収は未実施（2026-10-12）**: 変更前5aeecd6/旧Linux配布を保存し、新9wheel/本体/シナリオ/公式評価処理を移行、独自修正6件を保持。新版diagnostics/平均SE集計とSHAによる再インストール/installed native bytes検査を実装した。新Private Input用zip・simulator_v110_cpu_smoke.ipynb/貼付4セルを生成、軽量7件/fixture5群/旧Policy検査合格。実モデルロード/実ASRC/対戦/学習/外部POST0、新版CPU動作・性能・提出互換性は未確認。予定はBenchMark同士1戦→原票合格後にH4/L50の両陣営6戦、cold初回3秒/RSS7.5GiB/CPU4/offline検査。診断性能加算0、自動採用なし。次は新Input作成と7戦実行、保存版/4セル/image/Input版/原票の独立回収検査。旧版の成功数やスコアを新版へ加算しない。
 [移行・実行条件・残検査](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)。
 
