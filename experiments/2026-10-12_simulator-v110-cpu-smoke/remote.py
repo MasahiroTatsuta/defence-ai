@@ -111,7 +111,8 @@ def dataset_check(tok, download=False):
     entries = [r for r in owned('datasets', tok) if r['ref'] == OWNER+'/'+DATASET]
     assert len(entries) == 1 and entries[0]['isPrivate'] and entries[0]['currentVersionNumber'] == 1
     save(HERE / 'dataset' / 'metadata.json', entries[0])
-    assert status.get('status') == 'ready', 'Dataset is not ready'
+    ready = status if isinstance(status, str) else status.get('status')
+    assert ready == 'ready', 'Dataset is not ready'
     files = get(API + '/datasets/list/' + OWNER + '/' + DATASET + '?datasetVersionNumber=1', tok)
     save(HERE / 'dataset' / 'files.json', files)
     if download:
