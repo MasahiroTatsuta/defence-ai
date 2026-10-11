@@ -1,0 +1,69 @@
+--- current/simulator/sample/scripts/R8Contest/HandyRLSample/main.py
++++ v1.1.0/simulator/sample/scripts/R8Contest/HandyRLSample/main.py
+@@ -20,18 +20,10 @@
+ # * 学習率を固定化可能に
+ # * eval_rate(学習用と評価用のエピソードの割合)を固定化可能に
+ 
+-import os
+ import sys
+ import yaml
+ import ray
+-try:
+-    from ray._private.ray_constants import NODE_DEFAULT_IP
+-except ImportError:
+-    # [local patch, 2026-09-05] NODE_DEFAULT_IP はray>=2.7.0の非公開定数で、
+-    # このDockerイメージのray(pipで解決した最新版)では削除済み。
+-    # 単に「未指定時のデフォルトIP=ループバック」を表す値なのでハードコードで代替する。
+-    # 経緯は docs/decision_log.md 参照。
+-    NODE_DEFAULT_IP = "127.0.0.1"
++from ray._private.ray_constants import NODE_DEFAULT_IP
+ from ASRCAISim1.plugins.HandyRLUtility.model import DummyInternalModel
+ from r8_contest_sample.R8ContestTorchNNSampleForHandyRL import R8ContestTorchNNSampleForHandyRL
+ from r8_contest_models.R8ContestTwoTeamCombatMatchMaker import R8ContestTwoTeamCombatMatchMaker
+@@ -60,21 +52,11 @@
+     namespace=args.get("ray_args",{}).get("namespace","ASRCAISim1")
+     head_ip_address=args.get("ray_args",{}).get("head_ip_address","auto")
+     entrypoint_ip_address=args.get("ray_args",{}).get("entrypoint_ip_address",NODE_DEFAULT_IP)
+-    # [local patch, 2026-09-05] runtime_envでPYTHONPATHを明示的に全ワーカーへ配布する。
+-    # r8_contest_sample等はpipインストールされたパッケージではなくPYTHONPATH経由で読み込む
+-    # ローカルプラグインのため、rayが生成するLearner/Worker等の別プロセスにはこの環境変数が
+-    # 自動継承されず、"XXX is not registered as a class name in the Factory"エラーになる。
+-    # 経緯は docs/decision_log.md 参照。
+-    _runtime_env={"env_vars": {"PYTHONPATH": os.environ.get("PYTHONPATH", "")}}
+     try:
+-        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False,runtime_env=_runtime_env)
++        ray.init(address=head_ip_address,namespace=namespace,_node_ip_address=entrypoint_ip_address)
+     except:
+         print("Warning: Failed to init with the given head_ip_address. A new cluster will be launched instead.")
+-        # [local patch, 2026-09-05] include_dashboard=False: このDockerイメージはprotobufを
+-        # 3.20.3へダウングレードしているため、rayのdashboardモジュール(新しいprotobuf runtime_version
+-        # APIを要求)がcrashしてray.initがタイムアウトする。ダッシュボードは学習に必須ではないため無効化。
+-        # 経緯は docs/decision_log.md 参照。
+-        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address,include_dashboard=False,runtime_env=_runtime_env)
++        ray.init(namespace=namespace,_node_ip_address=entrypoint_ip_address)
+     node_ip_address=ray._private.services.get_node_ip_address()
+     if not "ray_args" in args:
+         args["ray_args"]={}
+@@ -92,21 +74,9 @@
+     import os
+     cwd=os.getcwd()
+     args["env_args"]["env_config"]["cwd"]=cwd
+-    _extra_pythonpath = os.environ.get("PYTHONPATH", "")
+     def importer():
+         #バックグラウンドで走るSimulationManager用の追加初期化関数。
+-        # [local patch, 2026-09-05] rayが生成するLearner/Worker等の別プロセスは、
+-        # 既にPythonインタプリタが起動済みの状態で使い回されるため、runtime_env経由で
+-        # 環境変数PYTHONPATHを渡すだけではsys.pathに反映されない(sys.pathはインタプリタ
+-        # 起動時に一度だけPYTHONPATHから構築されるため)。このフックはワーカー内で
+-        # SimulationManager初期化前に呼ばれるので、ここで直接sys.pathへ追加し、
+-        # r8_contest_sample(Reward/Agent等のFactory登録元)を明示的にimportする。
+-        # 経緯は docs/decision_log.md 参照。
+-        import sys
+-        for _p in _extra_pythonpath.split(os.pathsep):
+-            if _p and _p not in sys.path:
+-                sys.path.insert(0, _p)
+-        import r8_contest_sample  # noqa: F401
++        pass
+     args["env_args"]["env_config"]["additionalInitializer"]=importer
+ 
+     from handyrl.train import train_main as main

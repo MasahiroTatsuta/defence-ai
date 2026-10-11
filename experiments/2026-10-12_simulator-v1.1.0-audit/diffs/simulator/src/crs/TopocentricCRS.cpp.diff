@@ -1,0 +1,20 @@
+--- current/simulator/src/crs/TopocentricCRS.cpp
++++ v1.1.0/simulator/src/crs/TopocentricCRS.cpp
+@@ -318,6 +318,8 @@
+         ret=internalMotionState.velBtoP(value,location);
+     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+         ret=internalMotionState.omegaBtoP(value);
++    }else if(coordinateType==CoordinateType::FREE_VECTOR){
++        ret=internalMotionState.vecBtoP(value);
+     }else{
+         throw std::runtime_error("Invalide coordinate type.");
+     }
+@@ -342,6 +344,8 @@
+         ret=internalMotionState.velPtoB(value,location);
+     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+         ret=internalMotionState.omegaPtoB(value);
++    }else if(coordinateType==CoordinateType::FREE_VECTOR){
++        ret=internalMotionState.vecPtoB(value);
+     }else{
+         throw std::runtime_error("Invalide coordinate type.");
+     }

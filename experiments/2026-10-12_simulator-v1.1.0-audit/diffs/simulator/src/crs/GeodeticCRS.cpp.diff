@@ -1,0 +1,20 @@
+--- current/simulator/src/crs/GeodeticCRS.cpp
++++ v1.1.0/simulator/src/crs/GeodeticCRS.cpp
+@@ -1573,6 +1573,8 @@
+         return eciMotionInECEF.velBtoP(value,location);
+     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+         return eciMotionInECEF.omegaBtoP(value);
++    }else if(coordinateType==CoordinateType::FREE_VECTOR){
++        return eciMotionInECEF.vecBtoP(value);
+     }else{
+         throw std::runtime_error("Invalide coordinate type.");
+     }
+@@ -1603,6 +1605,8 @@
+         return eciMotionInECEF.velPtoB(value,location);
+     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+         return eciMotionInECEF.omegaPtoB(value);
++    }else if(coordinateType==CoordinateType::FREE_VECTOR){
++        return eciMotionInECEF.vecPtoB(value);
+     }else{
+         throw std::runtime_error("Invalide coordinate type.");
+     }

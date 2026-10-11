@@ -1,0 +1,41 @@
+--- current/simulator/doc/src/simulation/simulation_Coordinate.dox
++++ v1.1.0/simulator/doc/src/simulation/simulation_Coordinate.dox
+@@ -183,7 +183,7 @@
+ 
+ # 座標値の種類 {#section_simulation_Coordinate_CoordinateType}
+ 
+-本シミュレータにおいて、座標値の種類は以下の5種類を定義しており、 CoordinateType 列挙体として表現する。
++本シミュレータにおいて、座標値の種類は以下の6種類を定義しており、 CoordinateType 列挙体として表現する。
+ 互いに固定されていない座標系の間での座標変換や、正規直交基底を持たない座標系との間の座標変換等は、
+ この座標値の種類によって、異なる変換式が用いられる。
+ 
+@@ -191,9 +191,10 @@
+ ----------------|---------------
+ POSITION_ABS    | 絶対位置。原点からの変位を表す。
+ POSITION_REL    | 相対位置。ある点から別の点への相対的な変位を表す。
+-DIRECTION       | 方向。ある点から別の点への方向を表す。
++DIRECTION       | 方向。ある点から別の点への方向を表す。縮尺によらず変換後の長さを1に正規化する。
+ VELOCITY        | 並進速度。
+ ANGULAR_VELOCITY| 角速度。
++FREE_VECTOR     | 自由ベクトル。座標系の運動の影響を受けないセンサ観測値等が該当する。正規直交座標系間の変換ではPOSITION_RELと同じ。
+ 
+ 例えば、二つの座標系の原点が異なる場所にある場合、
+ POSITION_ABSの変換では原点位置の差分を加算する必要があるが
+@@ -205,6 +206,17 @@
+ また、二つの座標系が互いに回転している場合、
+ ANGULAR_VELOCITYの変換ではその回転角速度を加算する必要があり、
+ VELOCITYの変換では一方から見た他方の原点の見かけの移動速度を加算する必要がある。
++
++座標値の種類ごとの、座標変換時に考慮される座標系の幾何学的関係、運動状態をまとめると以下のとおりである。
++
++座標値の種類    | 原点の平行移動 | 座標軸の回転 | 原点の並進速度 | 座標軸の回転角速度
++----------------|----------------|--------------|----------------|-------------------
++POSITION_ABS    | あり | あり | なし | なし
++POSITION_REL    | なし | あり | なし | なし
++DIRECTION       | なし | あり | なし | なし
++VELOCITY        | なし | あり | あり | あり
++ANGULAR_VELOCITY| なし | あり | なし | あり
++FREE_VECTOR     | なし | あり | なし | なし
+ 
+ # CoordinateReferenceSystem オブジェクトを用いた座標変換 {#section_simulation_Coordinate_CRS_transformation}
+ 

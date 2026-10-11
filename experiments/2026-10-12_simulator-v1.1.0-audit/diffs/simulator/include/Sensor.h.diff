@@ -1,0 +1,18 @@
+--- current/simulator/include/Sensor.h
++++ v1.1.0/simulator/include/Sensor.h
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include <memory>
+ #include <vector>
++#include <map>
+ #include <pybind11/pybind11.h>
+ #include <Eigen/Core>
+ #include "MathUtility.h"
+@@ -122,6 +123,7 @@
+     double thetaFOR; //!< 覆域の角度(Field Of Regard)をdegで指定する
+     //internal variables
+     std::vector<Track2D> track;
++    std::map<boost::uuids::uuid, boost::uuids::uuid> trackUUIDs; //!< 探知したEntityのuuidForTrackからIRST航跡用の匿名UUIDへのマッピング。直前の観測ステップで探知できていたもののみ保持する。
+     public:
+     //constructors & destructor
+     using BaseType::BaseType;

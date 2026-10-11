@@ -1,0 +1,39 @@
+--- current/simulator/user_plugins/r8_contest_models/src/PlanarFighter.cpp
++++ v1.1.0/simulator/user_plugins/r8_contest_models/src/PlanarFighter.cpp
+@@ -81,22 +81,11 @@
+     auto extra=p->getExtraDynamicsState();
+     auto [pitchMin,pitchMax]=p->getPitchRateRange(p->motion,extra);
+     auto [yawMin,yawMax]=p->getYawRateRange(p->motion,extra);
+-    auto yaw=std::clamp(cmd.at("yaw").get<double>(),-1.,1.);
+-    yawMin=std::min(pitchMin,yawMin);
+-    yawMax=std::max(pitchMax,yawMax);
+-    if(yaw>=0){
+-        if(yawMax>0){
+-            yaw=std::max(yawMin,yaw*abs(yawMax));
+-        }else{
+-            yaw=yawMax;
+-        }
+-    }else{
+-        if(yawMin<0){
+-            yaw=std::min(yawMax,yaw*abs(yawMin));
+-        }else{
+-            yaw=yawMin;
+-        }
+-    }
++    double yawLimit=std::max(
++        std::max(abs(pitchMin),abs(pitchMax)),
++        std::max(abs(yawMin),abs(yawMax))
++    );
++    auto yaw=std::clamp(cmd.at("yaw").get<double>(),-1.,1.)*yawLimit;
+     double pCmd;
+     if(cmd.contains("throttle")){//0〜1
+         pCmd=std::clamp(cmd.at("throttle").get<double>(),0.,1.);
+@@ -121,7 +110,7 @@
+         throw std::runtime_error("Either 'throttle' or 'accel' must be in cmd keys.");
+     }
+     return {
+-        {"yaw",0.0},
++        {"yaw",yaw},
+         {"pCmd",pCmd}
+     };
+ }

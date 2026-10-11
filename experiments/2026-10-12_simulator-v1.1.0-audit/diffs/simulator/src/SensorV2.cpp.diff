@@ -1,0 +1,146 @@
+--- current/simulator/src/SensorV2.cpp
++++ v1.1.0/simulator/src/SensorV2.cpp
+@@ -71,15 +71,38 @@
+     Sensor3D::perceive(inReset);
+     if(isActive()){
+         double dt=interval[SimPhase::PERCEIVE]*manager->getBaseTimeStep();
++        // 航跡は親(機体座標系)上で保持しているが、Track3D::velはFREE_VECTOR(慣性速度をcrsの軸で表したもの)である。
++        // 親に固定されている場合、crs上での見かけの速度は自機の並進・回転を差し引いたものになるので、
++        // それを用いて外挿し、速度ベクトルもcrsの回転分だけ回す。
++        std::function<void(Track3D&)> extrapolateTrack;
++        if(isBoundToParent){
++            auto trackCRS=getParentCRS();
++            auto rootCRS=manager->getRootCRS();
++            Eigen::Vector3d myPosInTrackCRS=pos(trackCRS);
++            Eigen::Vector3d myVelFree=vel.transformTo(rootCRS).asTypeOf(CoordinateType::FREE_VECTOR)(trackCRS);
++            Eigen::Vector3d myOmegaFree=omega.transformTo(rootCRS).asTypeOf(CoordinateType::FREE_VECTOR)(trackCRS);
++            extrapolateTrack=[=](Track3D& t){
++                Eigen::Vector3d p=t.pos();
++                Eigen::Vector3d v=t.vel();
++                Eigen::Vector3d vApparent=v-myVelFree-myOmegaFree.cross(p-myPosInTrackCRS);
++                t.setPos(Eigen::Vector3d(p+vApparent*dt));
++                t.setVel(Eigen::Vector3d(v-myOmegaFree.cross(v)*dt));
++                t.setTime(t.time+dt);
++            };
++        }else{
++            extrapolateTrack=[=](Track3D& t){
++                t.updateByExtrapolation(dt);
++            };
++        }
+         for(int i=0;i<track.size();++i){
+             memoryCount[i].block(0,0,nMemory-1,1)=memoryCount[i].block(1,0,nMemory-1,1);
+             memoryCount[i](nMemory-1)=0;
+-            track[i].updateByExtrapolation(dt);
++            extrapolateTrack(track[i]);
+         }
+         for(int i=0;i<candidates.size();++i){
+             candidatesMemoryCount[i].block(0,0,nMemory-1,1)=candidatesMemoryCount[i].block(1,0,nMemory-1,1);
+             candidatesMemoryCount[i](nMemory-1)=0;
+-            candidates[i].updateByExtrapolation(dt);
++            extrapolateTrack(candidates[i]);
+         }
+         auto crs=getParentCRS();
+         for(auto&& e:manager->getAssets([&](const std::shared_ptr<const Asset>& asset)->bool {
+@@ -113,7 +136,9 @@
+                     }
+                 }
+                 if(count>=nNeedDetect){
+-                    Eigen::Vector3d fvel=f->vel(crs);
++                    // Track3D::velはFREE_VECTORなので、目標の速度もFREE_VECTORとしてcrsに変換する。
++                    // f->vel(crs)はVELOCITYとして変換され、crs(機体座標系)の運動が差し引かれてしまう。
++                    Eigen::Vector3d fvel=f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs);
+                     double dAngle= angleErrorSigma<=0 ? angleErrorMean : std::normal_distribution<double>(angleErrorMean,angleErrorSigma)(randomGen);
+                     double dRange= rangeErrorSigma<=0 ? rangeErrorMean : std::normal_distribution<double>(rangeErrorMean,rangeErrorSigma)(randomGen);
+                     double dRVel= rVelErrorSigma<=0 ? rVelErrorMean : std::normal_distribution<double>(rVelErrorMean,rVelErrorSigma)(randomGen);
+@@ -212,9 +237,15 @@
+ void IRSTV2::perceive(bool inReset){
+     Sensor2D::perceive(inReset);
+     track.clear();
++
++    // 今回の観測ステップで探知できた航跡だけ、前回のUUIDを保持する。
++    std::map<boost::uuids::uuid, boost::uuids::uuid> nextTrackUUIDs;
++
+     if(isActive()){
+         auto crs=getParentCRS();
+         Eigen::Vector3d myPos=pos(crs);
++        // Track2D::omegaはFREE_VECTORなので、視線角速度は慣性系での相対速度から求め、crsの軸で表す。
++        Eigen::Vector3d myVel=vel.transformTo(manager->getRootCRS()).asTypeOf(CoordinateType::FREE_VECTOR)(crs);
+         for(auto&& e:manager->getAssets([&](const std::shared_ptr<const Asset>& asset)->bool {
+             return asset->getTeam()!=getTeam() && isinstance<Fighter>(asset);
+         })){
+@@ -226,7 +257,7 @@
+                 if((thetaFOR<0 || rpos(0)>=L*cos(thetaFOR)) && (Lref<0 || L<=Lref*pow(f->irRadiationIntensityScale,0.5))){
+                     // まずは真値を計算
+                     Eigen::Vector3d dir=(fpos-myPos)/L;
+-                    Eigen::Vector3d omega=dir.cross(f->vel(crs))/L;
++                    Eigen::Vector3d omega=dir.cross(f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)-myVel)/L;
+ 
+                     // 方向への誤差付与
+                     double dAngle = angleErrorSigma<=0 ? 0 : std::normal_distribution<double>(0,angleErrorSigma)(randomGen);
+@@ -249,12 +280,32 @@
+                     q=Quaternion::fromAngle(ax,dOmegaDir);
+                     omega=q.transformVector((omega.norm()+dOmega)*ex);
+ 
+-                    // UUIDで識別できないようにランダムなUUIDを入れる
+-                    track.push_back(Track2D(boost::uuids::random_generator()(),crs,manager->getTime(),dir,myPos,omega));
+-                }
+-            }
+-        }
+-    }
++                    // UUIDで味方機の航跡と照合できないようにランダムなUUIDを入れる。
++                    // 自機の前ステップの航跡とは照合できるようにする。
++                    const auto trueUUID=f->getUUIDForTrack();
++                    boost::uuids::uuid anonymousUUID;
++                    auto found=trackUUIDs.find(trueUUID);
++                    if(found!=trackUUIDs.end()){
++                        // 前ステップから連続して探知中
++                        anonymousUUID=found->second;
++                    }else{
++                        // 新規探知または失探後の再探知
++                        anonymousUUID=boost::uuids::random_generator()();
++                    }
++                    nextTrackUUIDs.emplace(
++                        trueUUID,
++                        anonymousUUID
++                    );
++                    track.push_back(Track2D(anonymousUUID,crs,manager->getTime(),dir,myPos,omega));
++                }
++            }
++        }
++    }
++
++    // 今回探知されなかったFighterの対応はここで破棄される。
++    // 次回再探知された場合は新しいUUIDになる。
++    trackUUIDs.swap(nextTrackUUIDs);
++
+     observables["track"]=track;
+ }
+ 
+@@ -282,6 +333,8 @@
+     if(isActive()){
+         auto crs=getParentCRS();
+         Eigen::Vector3d myPos=pos(crs);
++        // Track2D::omegaはFREE_VECTORなので、視線角速度は慣性系での相対速度から求め、crsの軸で表す。
++        Eigen::Vector3d myVel=vel.transformTo(manager->getRootCRS()).asTypeOf(CoordinateType::FREE_VECTOR)(crs);
+         for(auto&& e:manager->getAssets([&](const std::shared_ptr<const Asset>& asset)->bool {
+             return asset->getTeam()!=getTeam() && isinstance<Missile>(asset);
+         })){
+@@ -307,7 +360,7 @@
+                 if(detect){
+                     // まずは真値を計算
+                     Eigen::Vector3d dir=(mpos-myPos)/L;
+-                    Eigen::Vector3d omega=dir.cross(m->vel(crs))/L;
++                    Eigen::Vector3d omega=dir.cross(m->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)-myVel)/L;
+ 
+                     // 方向への誤差付与
+                     double dAngle = angleErrorSigma<=0 ? 0 : std::normal_distribution<double>(0,angleErrorSigma)(randomGen);
+@@ -397,7 +450,8 @@
+                 Eigen::Vector3d rpos=absPtoB(fpos);
+                 double L=rpos.norm();
+                 if((thetaFOR<0 || rpos(0)>L*cos(thetaFOR)) && (Lref<0 || L<=Lref) && (thetaFOV<0 || rpos.dot(steer)>L*cos(thetaFOV))){
+-                    Eigen::Vector3d fvel=f->vel(crs);
++                    // Track3D::velはFREE_VECTORなので、目標の速度もFREE_VECTORとしてcrsに変換する。
++                    Eigen::Vector3d fvel=f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs);
+                     double dAngle= angleErrorSigma<=0 ? angleErrorMean : std::normal_distribution<double>(angleErrorMean,angleErrorSigma)(randomGen);
+                     double dRange= rangeErrorSigma<=0 ? rangeErrorMean : std::normal_distribution<double>(rangeErrorMean,rangeErrorSigma)(randomGen);
+                     double dRVel= rVelErrorSigma<=0 ? rVelErrorMean : std::normal_distribution<double>(rVelErrorMean,rVelErrorSigma)(randomGen);

@@ -1,0 +1,37 @@
+--- current/simulator/sample/scripts/R8Contest/HandyRLSample/handyrl/train.py
++++ v1.1.0/simulator/sample/scripts/R8Contest/HandyRLSample/handyrl/train.py
+@@ -233,12 +233,7 @@
+             replayBufferClass = DefaultReplayBuffer
+         on_which_node = self.args.get('replay_buffer_config',{}).get('node_designation',None)
+         if on_which_node is None:
+-            # [local patch, 2026-09-05] num_cpus=1→0.25: ReplayBuffer/MatchMaker/Learner/
+-            # BatcherWorkerが揃って各num_cpus=1をハードコード要求していたため、非力な
+-            # CPU数(ローカルDocker=2, Kaggle=4)の環境では合計要求が実コア数を超え、
+-            # rayがアクターをエラーなく無期限pendingにする(見かけ上ハングする)ことが
+-            # 判明した。分数CPUに下げて実コア数に収まるようにする。経緯はdocs/decision_log.md参照。
+-            remoteReplayBufferClass = ray.remote(num_cpus=0.25)(replayBufferClass)
++            remoteReplayBufferClass = ray.remote(num_cpus=1)(replayBufferClass)
+         else:
+             remoteReplayBufferClass = ray.remote(num_cpus=1,resources={"node:{}".format(on_which_node): 0.001})(replayBufferClass)
+         self.replay_buffer = remoteReplayBufferClass.remote(self.args)
+@@ -771,8 +766,7 @@
+     on_which_node=match_maker_args.get("node_designation",None)#MatchMakerを動かすノードのIPアドレスを指定
+     if(on_which_node is None):
+         #動作するノードを指定しなかった場合
+-        # [local patch, 2026-09-05] num_cpus=1→0.25: CPU要求超過対策。経緯はdocs/decision_log.md参照。
+-        remoteMatchMakerClass=ray.remote(num_cpus=0.25)(args['custom_classes'][match_maker_args['match_maker_class']])
++        remoteMatchMakerClass=ray.remote(num_cpus=1)(args['custom_classes'][match_maker_args['match_maker_class']])
+     else:
+         #動作するノードを指定した場合
+         if(on_which_node==args["ray_args"]["entrypoint_ip_address"]):
+@@ -789,9 +783,7 @@
+         on_which_node=train_args.get("node_designation",None)#Learnerを動かすノードのIPアドレスを指定
+         if(on_which_node is None):
+             #動作するノードを指定しなかった場合
+-            # [local patch, 2026-09-05] num_cpus=1→0.5: CPU要求超過対策。Learnerは主にGPU/学習
+-            # スレッドを使うため0.5でも十分。経緯はdocs/decision_log.md参照。
+-            remoteLearnerClass = ray.remote(num_gpus=num_gpus,num_cpus=0.5)(Learner)
++            remoteLearnerClass = ray.remote(num_gpus=num_gpus,num_cpus=1)(Learner)
+         else:
+             #動作するノードを指定した場合
+             if(on_which_node==args["ray_args"]["entrypoint_ip_address"]):

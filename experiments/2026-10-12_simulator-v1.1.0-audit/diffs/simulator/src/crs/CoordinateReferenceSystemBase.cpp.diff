@@ -1,0 +1,20 @@
+--- current/simulator/src/crs/CoordinateReferenceSystemBase.cpp
++++ v1.1.0/simulator/src/crs/CoordinateReferenceSystemBase.cpp
+@@ -545,6 +545,8 @@
+             return topoMotionState.velPtoB(value,location);
+         }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+             return topoMotionState.omegaPtoB(value);
++        }else if(coordinateType==CoordinateType::FREE_VECTOR){
++            return topoMotionState.vecPtoB(value);
+         }else{
+             throw std::runtime_error("Invalide coordinate type.");
+         }
+@@ -611,6 +613,8 @@
+             return topoMotionState.velBtoP(value,location);
+         }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
+             return topoMotionState.omegaBtoP(value);
++        }else if(coordinateType==CoordinateType::FREE_VECTOR){
++            return topoMotionState.vecBtoP(value);
+         }else{
+             throw std::runtime_error("Invalide coordinate type.");
+         }

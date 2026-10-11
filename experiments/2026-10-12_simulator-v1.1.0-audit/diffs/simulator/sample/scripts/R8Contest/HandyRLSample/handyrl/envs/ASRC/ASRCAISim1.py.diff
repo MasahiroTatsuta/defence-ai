@@ -1,0 +1,60 @@
+--- current/simulator/sample/scripts/R8Contest/HandyRLSample/handyrl/envs/ASRC/ASRCAISim1.py
++++ v1.1.0/simulator/sample/scripts/R8Contest/HandyRLSample/handyrl/envs/ASRC/ASRCAISim1.py
+@@ -15,55 +15,13 @@
+ from ...environment import BaseEnvironment
+ from ASRCAISim1.plugins.HandyRLUtility.distribution import getDefaultLegalActions
+ 
+-from ASRCAISim1.core import ExpertWrapper, SimpleMultiPortCombiner, nljson
++from ASRCAISim1.core import ExpertWrapper, SimpleMultiPortCombiner
+ from ASRCAISim1.GymManager import GymManager, getDefaultPolicyMapper
+-from ASRCAISim1.plugins.MatchMaker.TwoTeamCombatMatchMaker import managerConfigReplacer
+-from ASRCAISim1.plugins.rayUtility.utility.TransparentRemoteObject import unwrap_if_needed
++from ASRCAISim1.plugins.MatchMaker.TwoTeamCombatMatchMaker import wrapEnvForTwoTeamCombatMatchMaking, managerConfigReplacer
+ from ASRCAISim1.plugins.Supervised.libSupervised import UnsupervisedTaskMixer, SupervisedTaskMixer
+ 
+ def detach(src):
+     return map_r(src, copy.deepcopy)
+-
+-def factoryConfigReplacer(config,matchInfo):
+-    """対戦カードを表すmatchInfoに従い、SimulationManagerのFactory側のコンフィグを置き換える関数。
+-    configはSimulationManager::getFactoryModelConfig(True)で得られるものであり、
+-    Simulationmanagerのコンストラクタに渡すenv_configのうち"Factory"キー以下の部分となる。
+-
+-    MatchMakerプラグインの同名関数はmatchInfoのマージのみを行うが、R8年度コンテストでは
+-    護衛対象機の周回速度と周回方向を評価環境と同条件でランダム化する必要があるため、
+-    マージ後にそれらを設定する。(評価環境側のfight.py/evaluator.pyと同じ処理)
+-    """
+-    ret=nljson(config)
+-    if "Factory" in matchInfo.get("common", {}):
+-        ret.merge_patch(matchInfo["common"]["Factory"])
+-
+-        # 護衛対象機の周回速度を機体性能のランダム化結果に追随させる
+-        try:
+-            valueVMax = matchInfo["common"]["Factory"]["PhysicalAsset"]["BlueEscorted1"]["config"]["dynamics"]["scale"]["vMax"]
+-            valueVMin = matchInfo["common"]["Factory"]["PhysicalAsset"]["RedEscorted1"]["config"]["dynamics"]["scale"]["vMin"]
+-            ret["Agent"]["r8_contest_models.R8ContestBlueEscortedAgent"]["config"]["velocity"] = 250.0*valueVMax
+-            ret["Agent"]["r8_contest_models.R8ContestRedEscortedAgent"]["config"]["velocity"] = 250.0*valueVMin
+-        except KeyError:
+-            pass
+-
+-        # 護衛対象機の周回方向を両陣営独立にランダム化
+-        ret["Agent"]["r8_contest_models.R8ContestBlueEscortedAgent"]["config"]["isClockwise"] = np.random.choice(["right", "left"])
+-        ret["Agent"]["r8_contest_models.R8ContestRedEscortedAgent"]["config"]["isClockwise"] = np.random.choice(["right", "left"])
+-
+-    return ret()
+-
+-def wrapEnvForTwoTeamCombatMatchMaking(base_class):
+-    """MatchMakerの付帯情報をgym.Envに付加するラッパー
+-    MatchMakerプラグインの同名関数と異なり、上記のR8年度コンテスト用factoryConfigReplacerを使用する。
+-    """
+-    class WrappedEnvForTwoTeamCombatMatchMaking(base_class):
+-        def setMatch(self,matchInfo):
+-            self.matchInfo=matchInfo
+-            self.requestReconfigure(
+-                managerConfigReplacer(unwrap_if_needed(self.manager.getManagerConfig()()),matchInfo),
+-                factoryConfigReplacer(unwrap_if_needed(self.manager.getFactoryModelConfig(True)()),matchInfo)
+-            )
+-    return WrappedEnvForTwoTeamCombatMatchMaking
+ 
+ class Environment(BaseEnvironment):
+     def __init__(self, args={}):

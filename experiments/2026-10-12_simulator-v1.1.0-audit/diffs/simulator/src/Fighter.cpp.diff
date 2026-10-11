@@ -1,0 +1,27 @@
+--- current/simulator/src/Fighter.cpp
++++ v1.1.0/simulator/src/Fighter.cpp
+@@ -707,14 +707,14 @@
+                                         if(lhs.isSame(rhs)){
+                                             same=lhs;
+                                             sameID=idx;
+-                                            idx++;
+                                         }
++                                        idx++;
+                                     }
+                                     if(same.is_none()){
+                                         p->track.push_back(rhs.transformTo(p->getParentCRS()));
+                                         p->trackSource.push_back({e.key()});
+                                     }else{
+-                                        same.addBuffer(rhs);
++                                        p->track[sameID].addBuffer(rhs);
+                                         p->trackSource[sameID].push_back(e.key());
+                                     }
+                                 }
+@@ -894,7 +894,6 @@
+                 if(e.value().at("isAlive").get<bool>()){
+                     sf[e.key()]["motion"]=e.value().at("motion");
+                 }
+-                sf[e.key()]["motion"]=e.value().at("motion");
+                 sf[e.key()]["propulsion"]=e.value().at("propulsion");
+                 sf[e.key()]["weapon"]=e.value().at("weapon");
+             }

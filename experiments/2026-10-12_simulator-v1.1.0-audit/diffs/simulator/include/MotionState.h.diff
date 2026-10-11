@@ -1,0 +1,38 @@
+--- current/simulator/include/MotionState.h
++++ v1.1.0/simulator/include/MotionState.h
+@@ -116,6 +116,35 @@
+     Eigen::Vector3d relAtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< another系⇛parent系
+     Eigen::Vector3d relHtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛another系
+     Eigen::Vector3d relAtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< another系⇛horizontal系
++    ///@}
++
++    ///@name (2')自由ベクトルの変換 (transformation of "free vector")
++    ///@{
++    Eigen::Vector3d vecBtoP(const Eigen::Vector3d &v) const; //!< self系⇛parent系
++    Eigen::Vector3d vecPtoB(const Eigen::Vector3d &v) const; //!< paernt系⇛self系
++    Eigen::Vector3d vecHtoP(const Eigen::Vector3d &v,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛parent系
++    Eigen::Vector3d vecPtoH(const Eigen::Vector3d &v,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< parent系⇛horizontal系
++    Eigen::Vector3d vecHtoB(const Eigen::Vector3d &v,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛self系
++    Eigen::Vector3d vecBtoH(const Eigen::Vector3d &v,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< self系⇛horizontal系
++    Eigen::Vector3d vecBtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< self系⇛another系
++    Eigen::Vector3d vecAtoB(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< another系⇛self系
++    Eigen::Vector3d vecPtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< parent系⇛another系
++    Eigen::Vector3d vecAtoP(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< another系⇛parent系
++    Eigen::Vector3d vecHtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛another系
++    Eigen::Vector3d vecAtoH(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< another系⇛horizontal系
++
++    Eigen::Vector3d vecBtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r) const; //!< self系⇛parent系
++    Eigen::Vector3d vecPtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r) const; //!< parent系⇛self系
++    Eigen::Vector3d vecHtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛parent系
++    Eigen::Vector3d vecPtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< parent系⇛horizontal系
++    Eigen::Vector3d vecHtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛self系
++    Eigen::Vector3d vecBtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< self系⇛horizontal系
++    Eigen::Vector3d vecBtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< self系⇛another系
++    Eigen::Vector3d vecAtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< another系⇛self系
++    Eigen::Vector3d vecPtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< parent系⇛another系
++    Eigen::Vector3d vecAtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const; //!< another系⇛parent系
++    Eigen::Vector3d vecHtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< horizontal系⇛another系
++    Eigen::Vector3d vecAtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder="FSD",bool onSurface=false) const; //!< another系⇛horizontal系
+     ///@}
+ 
+     ///@name (3)絶対位置ベクトルの変換 (transformation of "absolute" position)

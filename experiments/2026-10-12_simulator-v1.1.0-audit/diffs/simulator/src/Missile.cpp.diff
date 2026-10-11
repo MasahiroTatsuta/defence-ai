@@ -1,0 +1,11 @@
+--- current/simulator/src/Missile.cpp
++++ v1.1.0/simulator/src/Missile.cpp
+@@ -140,7 +140,7 @@
+         target=Track3D();
+         mode=Mode::MEMORY;
+         estTPos=Coordinate(Eigen::Vector3d::Zero(),getParentCRS(),manager->getTime(),CoordinateType::POSITION_ABS);
+-        estTVel=Coordinate(Eigen::Vector3d::Zero(),Eigen::Vector3d::Zero(),getParentCRS(),manager->getTime(),CoordinateType::VELOCITY);
++        estTVel=Coordinate(Eigen::Vector3d::Zero(),Eigen::Vector3d::Zero(),getParentCRS(),manager->getTime(),CoordinateType::FREE_VECTOR);
+     }
+ 
+     //その他の内部変数

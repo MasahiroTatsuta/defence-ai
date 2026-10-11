@@ -1,0 +1,29 @@
+--- current/simulator/doc/src/tutorial/r8_contest_agent_observables_and_commands.dox
++++ v1.1.0/simulator/doc/src/tutorial/r8_contest_agent_observables_and_commands.dox
+@@ -50,11 +50,16 @@
+         },
+         "stealth": { # 被探知性能に関する値
+             "rcsScale": float, # RCS スケール(無次元量として扱う)
++            "irRadiationIntensityScale": float, # IR スケール(無次元量として扱う)
+         },
+         "sensor": { # センサに関する値
+             "radar": { # レーダに関する値 (護衛対象機のobservablesには含まれない)
+                 "Lref": float, # 基準探知距離(rcsScale=1の目標に対する最大探知距離)[m]
+                 "thetaFOR": float, # 探知可能覆域[rad]
++            },
++            "irst": { # IRSTに関する値 (護衛対象機のobservablesには含まれない)
++                "Lref": float, # 基準探知距離(irRadiationIntensityScale=1の目標に対する最大探知距離)[m]
++                "thetaFOR": float, # 探知可能覆域[deg]
+             },
+             "mws": { # MWS に関する値
+                 "isEsmIsh": bool, # 電波センサとして扱う場合にTrue、光波センサとして扱う場合にFalse
+@@ -70,6 +75,9 @@
+     "sensor": { # 現在の探知状況に関する値
+         "radar": { # 自機レーダの探知状況に関する値 (護衛対象機のobservablesには含まれない)
+             "track": list[Track3D], # 自機レーダが探知した3次元航跡のリスト
++        },
++        "irst": { # 自機IRSTの探知状況に関する値 (護衛対象機のobservablesには含まれない)
++            "track": list[Track2D], # 自機IRSTが探知した2次元航跡のリスト
+         },
+         "mws": { # 自機 MWS の探知状況に関する値
+             "track": list[Track2D], # 自機 MWS が探知した2次元航跡のリスト

@@ -1,0 +1,15 @@
+--- current/simulator/docker-compose.yml
++++ v1.1.0/simulator/docker-compose.yml
+@@ -15,11 +15,7 @@
+           --clean
+           -b
+           -i
+-    command: >-
+-      bash -c 'set -euo pipefail; mkdir -p /workspace/dist;
+-      shopt -s nullglob; artifacts=(/opt/data/dist/*);
+-      (($${#artifacts[@]})) || { echo "No build artifacts found in /opt/data/dist." >&2; exit 1; };
+-      cp -a "$${artifacts[@]}" /workspace/dist/'
++    command: bash -c "mkdir -p /workspace/dist && cp /opt/data/dist/* /workspace/dist/"
+     volumes:
+       - .:/workspace
+     tty: true
