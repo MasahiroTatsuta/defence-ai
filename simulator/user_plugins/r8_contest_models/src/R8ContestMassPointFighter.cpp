@@ -418,7 +418,7 @@ nl::json R8ContestMassPointFlightController::calcDirect(const nl::json &cmd){
         pCmd=std::clamp(cmd.at("throttle").get<double>(),0.,1.);
     }else if(cmd.contains("accel")){//-1〜+1
         double accel=std::clamp(cmd.at("accel").get<double>(),-1.,1.);
-        auto [accelMin,accelMax]=p->getRollRateRange(p->motion,extra);
+        auto [accelMin,accelMax]=p->getAccelRange(p->motion,extra);
         if(accel>=0){
             if(accelMax>0){
                 accel=std::max(accelMin,accel*abs(accelMax));

@@ -2,6 +2,7 @@
 #pragma once
 #include <memory>
 #include <vector>
+#include <map>
 #include <pybind11/pybind11.h>
 #include <Eigen/Core>
 #include "MathUtility.h"
@@ -101,17 +102,17 @@ ASRC_DECLARE_DERIVED_CLASS_WITHOUT_TRAMPOLINE(AircraftRadar,Sensor3D)
 /**
  * @class IRST
  * @brief IRセンサ(Infra-Red Search and Track)を表すクラス
- * 
+ *
  * @details
  *      最も基本的なIRSTモデル。
  *      目標の方向(と方向変化率)のみをTrack2Dとして観測できる。
- * 
+ *
  *      複数の戦闘機が生成したTrack2Dのtruthを照合してペアを特定して三角測量を行なうことを防ぐため、
  *      truthにはランダムなUUIDを入れる。
- * 
+ *
  *      - 探知誤差を無視し、真の値を航跡化する。
  *      - ジンバル等の首振りを無視し、瞬時視野角を考慮しない。
- * 
+ *
  *      赤外放射強度(irRadiationIntensityScale)が1の目標に対する基準探知距離をパラメータとして、
  *      赤外放射強度の平方根に比例する最大探知距離内に目標がいる場合に探知できるものとする。
  */
@@ -122,6 +123,7 @@ ASRC_DECLARE_DERIVED_CLASS_WITHOUT_TRAMPOLINE(IRST,Sensor2D)
     double thetaFOR; //!< 覆域の角度(Field Of Regard)をdegで指定する
     //internal variables
     std::vector<Track2D> track;
+    std::map<boost::uuids::uuid, boost::uuids::uuid> trackUUIDs; //!< 探知したEntityのuuidForTrackからIRST航跡用の匿名UUIDへのマッピング。直前の観測ステップで探知できていたもののみ保持する。
     public:
     //constructors & destructor
     using BaseType::BaseType;

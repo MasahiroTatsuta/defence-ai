@@ -23,6 +23,8 @@ set -euo pipefail
 
 MODE="${1:-validate}"
 REPO_DIR="${REPO_DIR:-/kaggle/working/defence-ai}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DIST_MANIFEST="${DIST_MANIFEST:-${SCRIPT_DIR}/distributions/v1.1.0.json}"
 # venv は /kaggle/working の外に置く。working配下だと Save Version のたびに
 # 数GBの venv が出力に含まれてしまうため。
 VENV_DIR="${VENV_DIR:-/tmp/venv310}"
@@ -68,16 +70,11 @@ echo "--- venv: $(${PY} -V)"
 # 2. Kaggle Dataset から dist/linux 一式を探す
 # -----------------------------------------------------------------------------
 DIST_DIR="${DIST_DIR:-}"
-if [ -z "${DIST_DIR}" ]; then
-    # /kaggle/input/datasets/<user>/<slug>/dist/linux/*.whl は深さ6になるため maxdepth は余裕を持たせる
-    DIST_DIR="$(find /kaggle/input -maxdepth 8 -name 'asrcaisim1-*.whl' -printf '%h\n' 2>/dev/null | head -1 || true)"
+DIST_ARGS=(--manifest "${DIST_MANIFEST}" --root /kaggle/input)
+if [ -n "${DIST_DIR}" ]; then
+    DIST_ARGS+=(--directory "${DIST_DIR}")
 fi
-if [ -z "${DIST_DIR}" ] || [ ! -d "${DIST_DIR}" ]; then
-    echo "ERROR: asrcaisim1-*.whl を /kaggle/input 配下から見つけられませんでした。" >&2
-    echo "  simulator_dist の dist/linux/ を Kaggle Dataset としてアップロードし、" >&2
-    echo "  Notebook に Add Data してください。明示指定する場合は DIST_DIR=... で渡せます。" >&2
-    exit 1
-fi
+DIST_DIR="$("${PY}" "${SCRIPT_DIR}/distribution.py" "${DIST_ARGS[@]}")"
 echo "--- wheels: ${DIST_DIR}"
 
 # -----------------------------------------------------------------------------
@@ -92,7 +89,14 @@ echo "--- wheels: ${DIST_DIR}"
 # 入っており、評価環境の torch 2.7.0 / pandas 2.1.4 と食い違っていた。
 # → whl を入れた「後」に、評価環境の指定バージョンへ強制的に揃える。
 echo "--- installing ASRCAISim1 wheels"
+# 同名・同版wheelの古いインストールを残さない。依存の一括再インストールは避け、
+# 先に通常解決し、配布wheel9個だけをno-depsで強制更新する。
 ( cd "${DIST_DIR}" && "${PY}" -m pip install -q -r requirements.txt )
+DIST_WHEELS=()
+while IFS= read -r wheel_name; do
+    DIST_WHEELS+=("${DIST_DIR}/${wheel_name}")
+done < <("${PY}" -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["wheels"]))' "${DIST_MANIFEST}")
+"${PY}" -m pip install -q --force-reinstall --no-deps "${DIST_WHEELS[@]}"
 
 echo "--- 評価環境の指定バージョンへ揃える (CLAUDE.md 3.評価環境の仕様)"
 if [ "${MODE}" = "train" ] && [ "${CUDA:-1}" = "1" ]; then
@@ -130,7 +134,7 @@ fi
 # したがってここでは protobuf を固定しない。ray が
 # google.protobuf.runtime_version の ImportError で起動しない場合にのみ、
 # 教材の案内どおり以下を試すこと:
-#     pip install "googleapis-common-protos==1.63.0" "google-api-core==2.15.0" 
+#     pip install "googleapis-common-protos==1.63.0" "google-api-core==2.15.0"
 
 # -----------------------------------------------------------------------------
 # 4. 動作確認

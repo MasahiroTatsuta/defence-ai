@@ -151,6 +151,8 @@ Coordinate AffineCRS::transformToBaseCRS(const Eigen::Vector3d& value_,const Eig
         ret=internalMotionState.velBtoP(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         ret=internalMotionState.omegaBtoP(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        ret=internalMotionState.vecBtoP(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }
@@ -175,6 +177,8 @@ Coordinate AffineCRS::transformFromBaseCRS(const Eigen::Vector3d& value,const Ei
         ret=internalMotionState.velPtoB(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         ret=internalMotionState.omegaPtoB(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        ret=internalMotionState.vecPtoB(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }
@@ -280,7 +284,7 @@ Quaternion AffineCRS::getEquivalentQuaternionToTopocentricCRS(const Eigen::Vecto
     );
     auto intermediateCRS=getIntermediateCRS();
     Coordinate cartesianOriginInIntermediateCRS = transformToIntermediateCRS(origin,time,CoordinateType::POSITION_ABS);
-    auto qToIntermediateCRSFromSelf=getQuaternionFrom(cartesianOriginInIntermediateCRS).conjugate();// [intermediateCRS <- this] 
+    auto qToIntermediateCRSFromSelf=getQuaternionFrom(cartesianOriginInIntermediateCRS).conjugate();// [intermediateCRS <- this]
     if(checkTopocentricCartesianAxisOrder(dstAxisOrder)){
         return (
             intermediateCRS->getEquivalentQuaternionToTopocentricCRS(cartesianOriginInIntermediateCRS(),time,dstAxisOrder) * //[new Topo <- intermediateCRS]

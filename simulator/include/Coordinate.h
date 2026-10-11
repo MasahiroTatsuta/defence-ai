@@ -1,7 +1,7 @@
 /**
  * Copyright (c) 2024-2025 Air Systems Research Center, Acquisition, Technology & Logistics Agency(ATLA)
  * @file
- * 
+ *
  * @brief ある座標系上の特定時刻における座標値を管理するクラス
  */
 #pragma once
@@ -19,7 +19,7 @@ ASRC_NAMESPACE_BEGIN(core)
 
 /**
  * @brief 座標の種類を表す列挙体。
- * 
+ *
  * @attention 座標系が互いに固定されていない場合の座標変換は、この種類に基づいて異なる変換式が使用される。
  */
 enum class CoordinateType{
@@ -28,6 +28,7 @@ enum class CoordinateType{
     DIRECTION, //!< 方向
     VELOCITY, //!< 並進速度
     ANGULAR_VELOCITY, //!< 角速度
+    FREE_VECTOR, //!< 自由ベクトル
 };
 DEFINE_SERIALIZE_ENUM_AS_STRING(CoordinateType)
 

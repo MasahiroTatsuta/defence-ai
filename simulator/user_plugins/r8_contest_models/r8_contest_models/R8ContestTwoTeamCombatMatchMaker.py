@@ -29,21 +29,21 @@ def getForEscort(phase,p1,p2,radius,vel):
     if phase < anchors[0]:
         angle=phase*phase2rad
         pos=p1+radius*(-ex*np.cos(angle)-ey*np.sin(angle))
-        heading=angle/np.pi*180
+        heading=90.0+angle/np.pi*180
     elif phase < anchors[1]:
         pos=p1+(ex*(phase-anchors[0])*length-ey*radius)
         heading=180.0
     elif phase < anchors[2]:
         angle=(phase-anchors[1])*phase2rad
         pos=p2+radius*(ex*np.sin(angle)-ey*np.cos(angle))
-        heading=90.0+angle/np.pi*180
+        heading=180.0+angle/np.pi*180
     elif phase < anchors[3]:
         pos=p2+(-ex*(phase-anchors[2])*length+ey*radius)
         heading=0.0
     else:
         angle=(1.0-phase)*phase2rad
         pos=p1+radius*(-ex*np.cos(angle)+ey*np.sin(angle))
-        heading=-angle/np.pi*180
+        heading=90.0-angle/np.pi*180
     return {
         "pos":pos,
         "vel":vel,
@@ -163,6 +163,32 @@ def getEscortedModelConfigs(division, table):
             escorted["config"]["dynamics"]["scale"]["vMin"]=scale_dummy1
     return escorted
 
+def getEscortedAgentModelConfigs(team, division, table):
+    # 各護衛対象機用Agentの性能設定を行なう
+    # 目標速度は"velocity"で指定する。実数値はそのまま、2要素リストはその値を上下限として一様サンプリング
+    # 周回方向は"isClockwise"で指定する。"right"と"left"をキーとし選択確率を値とする辞書で指定する。確率の正規化は自動で行うので不要。
+    escortedAgent={
+        "model":"r8_contest_models.R8Contest"+team+"EscortedAgent",
+        "config":{
+            "velocity":250.0,
+            "isClockwise":"right"
+        }
+    }
+    if "velocity" in table:
+        if isinstance(table["velocity"], float):
+            # for backward compatibility
+            escortedAgent["config"]["velocity"]=table["velocity"]
+        else:
+            escortedAgent["config"]["velocity"]=np.random.uniform(table["velocity"][0],table["velocity"][1])
+
+    if "isClockwise" in table:
+        if not isinstance(table["isClockwise"], dict):
+            raise TypeError("'isClockwise' randomization parameter must be a dict.")
+        if not ("right" in table["isClockwise"] and "left" in table["isClockwise"]):
+            raise KeyError("'isClockwise' randomization parameter dict must contain 'right' and 'left' key.")
+        escortedAgent["config"]["isClockwise"]=np.random.choice(["right","left"], p=[table["isClockwise"]["right"],table["isClockwise"]["left"]])
+    return escortedAgent
+
 class R8ContestTwoTeamCombatMatchMaker(TwoTeamCombatMatchMaker):
     def initialize(self,config):
         super().initialize(config)
@@ -183,6 +209,28 @@ class R8ContestTwoTeamCombatMatchMaker(TwoTeamCombatMatchMaker):
         ret["teams"]=self.setAgent(ret["teams"],matchType,worker_index)
         ret["teams"]=self.setInitialState(ret["teams"],matchType,worker_index)
         ret["common"]=self.setCommonCondition(ret["common"],matchType,worker_index)
+
+        # 護衛対象機Agentの目標速度と周回方向を、初期配置にも反映する。
+        # asset_slotでAgentとInitialStateを紐付けていた場合のみ反映可能。"Escorted1"として合わせておくこと。
+        use_asset_slots = "asset_slots" in self.match_config
+        if "initial_states" in self.match_config:
+            if use_asset_slots:
+                for config in self.match_config["initial_states"]:
+                    if not "asset_slots" in config:
+                        use_asset_slots = False
+            if use_asset_slots:
+                asset_slots = self.match_config["asset_slots"]
+
+                for team in self.teams:
+                    for sIdx, slot in enumerate(asset_slots):
+                        if team+slot in ret["common"]["Factory"]["Agent"]:
+                            # 同名slotのAgentが存在した場合のみ反映
+                            vel = ret["common"]["Factory"]["Agent"][team+slot]["config"]["velocity"]
+                            isClockwise = ret["common"]["Factory"]["Agent"][team+slot]["config"]["isClockwise"]
+
+                            ret["teams"][team]["InitialState"][sIdx]["vel"] = vel
+                            if isClockwise != "right":
+                                ret["teams"][team]["InitialState"][sIdx]["heading"] += 180.0
         return ret
 
     def setAgent(self,ret,matchType,worker_index):
@@ -287,6 +335,8 @@ class R8ContestTwoTeamCombatMatchMaker(TwoTeamCombatMatchMaker):
             "Controller":{
             },
             "PhysicalAsset":{
+            },
+            "Agent":{
             }
         }
 
@@ -310,7 +360,7 @@ class R8ContestTwoTeamCombatMatchMaker(TwoTeamCombatMatchMaker):
                             humanIntervention, radar, irst, fighter, missile = getFighterModelConfigs(division,table)
                         for tIdx, team in enumerate(self.teams):
                             if tIdx>0 and not symmetric:
-                                humanIntervention, radar, irst, fighter, missile = getFighterModelConfigs()
+                                humanIntervention, radar, irst, fighter, missile = getFighterModelConfigs(division,table)
                             index = i if tIdx==0 else order[i]
                             fac["PhysicalAsset"][team+slots[index]]=copy.deepcopy(fighter)
 
@@ -329,13 +379,25 @@ class R8ContestTwoTeamCombatMatchMaker(TwoTeamCombatMatchMaker):
                     order = np.random.permutation(range(number)) if shuffle else np.array(range(number))
                     escorted = None
                     for i in range(number):
-                        if heterogeneous or humanIntervention is None:
+                        if heterogeneous or escorted is None:
                             escorted = getEscortedModelConfigs(division,table)
                         for tIdx, team in enumerate(self.teams):
                             if tIdx>0 and not symmetric:
-                                escorted = getEscortedModelConfigs()
+                                escorted = getEscortedModelConfigs(division,table)
                             index = i if tIdx==0 else order[i]
                             fac["PhysicalAsset"][team+slots[index]]=copy.deepcopy(escorted)
+                elif assetType == "EscortedAgent":
+                    order = np.random.permutation(range(number)) if shuffle else np.array(range(number))
+                    escortedAgent = None
+                    for i in range(number):
+                        for tIdx, team in enumerate(self.teams):
+                            if tIdx==0:
+                                if heterogeneous or escortedAgent is None:
+                                    escortedAgent = getEscortedAgentModelConfigs(team,division,table)
+                            elif not symmetric:
+                                escortedAgent = getEscortedAgentModelConfigs(team,division,table)
+                            index = i if tIdx==0 else order[i]
+                            fac["Agent"][team+slots[index]]=copy.deepcopy(escortedAgent)
                 else:
                     raise KeyError(f"{assetType} is not registered as an Asset type for spec randomization in {type(self)}.")
         ret["Factory"]=fac

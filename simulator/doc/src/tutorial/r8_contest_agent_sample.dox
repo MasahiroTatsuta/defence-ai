@@ -27,8 +27,8 @@ sample/modules/[r8_contest_sample](\ref mainpage_r8_contest_sample)に、
 parentsのobservablesの取り扱いを容易にするため、以下の4つのメンバ関数によって種類ごとに自身のメンバ変数に格納する機能をもっている。
 - extractFriendObservables()…味方機のobservablesとmotionをparents→それ以外の順にメンバ変数ourObservablesとourMotionに格納する。
 - extractFriendMissileObservables()…味方誘導弾のobservablesを射撃時刻が古い順にソートしてメンバ変数mslsに格納する。
-- extractEnemyObservables()…味方全体で共有している彼機のTrack3Dを最寄りの味方との距離が小さい順にソートしてメンバ変数lastTrackInfoに格納する。併せて、味方各機がIRSTで探知している彼機のTrack2Dを自機正面に近い順にソートしてメンバ変数irstに格納する。
-- extractEnemyMissileObservables()…味方各機が探知している彼側誘導弾のTrack2Dを、自機正面に近い順にソートしてメンバ変数mwsに格納する。
+- extractFriendEnemyObservables()…味方全体で共有している彼機のTrack3Dを最寄りの味方との距離が小さい順にソートしてメンバ変数lastTrackInfoに格納する。
+- extractFriendEnemyMissileObservables()…味方各機が探知している彼側誘導弾のTrack2Dを、自機正面に近い順にソートしてメンバ変数mwsに格納する。
 
 ## observationの形式 {#section_r8_contest_agent_sample_observation}
 
@@ -101,14 +101,6 @@ parentsのobservablesの取り扱いを容易にするため、以下の4つの�
             - 位置(3)…x,y成分をhorizontalNormalizerで、z成分をverticalNormalizerで正規化したもの。
             - 速度(4)…速度のノルムをfgtrVelNormalizerで正規化したものと、速度方向の単位ベクトルの4次元に分解したもの。
 
-        - enemy_2d (Box)
-
-            IRSTによって探知した彼機の2次元航跡(Track2D)を、観測者の正面に近い順にソートして格納したもの。
-
-            - 観測点の位置(3)…x,y成分をhorizontalNormalizerで、z成分をverticalNormalizerで正規化したもの。
-            - 方向(3)…検出された方向(陣営座標系)
-            - 方向変化率(3)…検出された方向の変化率(陣営座標系)
-
         - friend_missile (Box)
 
             - 位置(3)…x,y成分をhorizontalNormalizerで、z成分をverticalNormalizerで正規化したもの。
@@ -145,7 +137,6 @@ parentsのobservablesの取り扱いを容易にするため、以下の4つの�
             - parent [maxParentNum]
             - friend [maxFriendNum]
             - enemy [maxEnemyNum]
-            - enemy_2d [maxEnemy2DNum]
             - friend_missile [maxFriendMissileNum]
             - enemy_missile [maxEnemyMissileNum]
             - friend_enemy_relative [maxParentNum+max]
@@ -236,7 +227,6 @@ Dictの内訳は以下の通り。
         - maxParentNum (int): observation,actionに用いるparentsの最大数
         - maxFriendNum (int): observationに用いるparents以外の味方機の最大数
         - maxEnemyNum (int): observationに用いる彼機航跡の最大数
-        - maxEnemy2DNum (int): observationに用いる彼機2次元航跡の最大数
         - maxFriendMissileNum (int): observationに用いる我側誘導弾の最大数
         - maxEnemyMissileNum (int): observationに用いる彼側誘導弾の最大数
         - horizontalNormalizer (float): 水平方向の位置・距離の正規化のための除数
@@ -289,10 +279,6 @@ Dictの内訳は以下の通り。
         - 彼機の状態量に関するobservation
             - use_enemy_position (bool): 位置情報を入れるかどうか
             - use_enemy_velocity (bool): 速度情報を入れるかどうか
-        - 彼機の2次元航跡に関するobservation
-            - use_enemy_2d_observer_position (bool): 観測点位置情報を入れるかどうか
-            - use_enemy_2d_direction (bool): 方向情報を入れるかどうか
-            - use_enemy_2d_angular_velocity (bool): 方向変化率情報を入れるかどうか
         - 味方誘導弾の状態量に関するobservation
             - use_friend_missile_position (bool): 位置情報を入れるかどうか
             - use_friend_missile_velocity (bool): 速度情報を入れるかどうか
@@ -367,7 +353,6 @@ Dictの内訳は以下の通り。
         - parent_dim (int): parent1機あたりの次元
         - friend_dim (int): parent以外の味方1機あたりの次元
         - enemy_dim (int): 彼機1機あたりの次元
-        - enemy_2d_dim (int): 彼機の2次元航跡1個あたりの次元
         - friend_missile_dim (int): 味方誘導弾1発あたりの次元
         - enemy_missile_dim (int): 彼側誘導弾1発あたりの次元
         - friend_enemy_relative_dim (int): 我機と彼機の関係性1組あたりの次元

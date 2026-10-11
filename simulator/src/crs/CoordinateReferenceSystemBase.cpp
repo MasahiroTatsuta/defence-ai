@@ -395,7 +395,7 @@ Eigen::Vector3d CoordinateReferenceSystem::toSpherical(const Eigen::Vector3d& v)
         return v;
     }else{
         return ellipsoidalToSpherical(v);
-    } 
+    }
 }
 Eigen::Vector3d CoordinateReferenceSystem::toEllipsoidal(const Eigen::Vector3d& v) const{
     if(isCartesian()){
@@ -404,7 +404,7 @@ Eigen::Vector3d CoordinateReferenceSystem::toEllipsoidal(const Eigen::Vector3d& 
         return sphericalToEllipsoidal(v);
     }else{
         return v;
-    } 
+    }
 }
 Eigen::Vector3d CoordinateReferenceSystem::fromCartesian(const Eigen::Vector3d& v) const{
     if(isCartesian()){
@@ -413,7 +413,7 @@ Eigen::Vector3d CoordinateReferenceSystem::fromCartesian(const Eigen::Vector3d& 
         return cartesianToSpherical(v);
     }else{
         return cartesianToEllipsoidal(v);
-    } 
+    }
 }
 Eigen::Vector3d CoordinateReferenceSystem::fromSpherical(const Eigen::Vector3d& v) const{
     if(isCartesian()){
@@ -422,7 +422,7 @@ Eigen::Vector3d CoordinateReferenceSystem::fromSpherical(const Eigen::Vector3d& 
         return v;
     }else{
         return sphericalToEllipsoidal(v);
-    } 
+    }
 }
 Eigen::Vector3d CoordinateReferenceSystem::fromEllipsoidal(const Eigen::Vector3d& v) const{
     if(isCartesian()){
@@ -431,7 +431,7 @@ Eigen::Vector3d CoordinateReferenceSystem::fromEllipsoidal(const Eigen::Vector3d
         return ellipsoidalToSpherical(v);
     }else{
         return v;
-    } 
+    }
 }
 Eigen::Vector3d CoordinateReferenceSystem::cartesianToSpherical(const Eigen::Vector3d& v) const{
     throw std::runtime_error("cartesian to spherical conversion is not defined for "+getDemangledName());
@@ -545,6 +545,8 @@ Eigen::Vector3d CoordinateReferenceSystem::transformToTopocentricCRS(const Eigen
             return topoMotionState.velPtoB(value,location);
         }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
             return topoMotionState.omegaPtoB(value);
+        }else if(coordinateType==CoordinateType::FREE_VECTOR){
+            return topoMotionState.vecPtoB(value);
         }else{
             throw std::runtime_error("Invalide coordinate type.");
         }
@@ -611,6 +613,8 @@ Eigen::Vector3d CoordinateReferenceSystem::transformFromTopocentricCRS(const Eig
             return topoMotionState.velBtoP(value,location);
         }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
             return topoMotionState.omegaBtoP(value);
+        }else if(coordinateType==CoordinateType::FREE_VECTOR){
+            return topoMotionState.vecBtoP(value);
         }else{
             throw std::runtime_error("Invalide coordinate type.");
         }

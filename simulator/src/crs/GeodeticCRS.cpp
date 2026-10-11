@@ -93,7 +93,7 @@ Quaternion getQuaternionFromECEFToTopocentricAtOriginInGeog(const Eigen::Vector3
     double lat_0=deg2rad(originInGeog(0));
     double lon_0=deg2rad(originInGeog(1));
     double alt_0=originInGeog(2);
-    
+
     Eigen::Matrix3d R({
         {           -sin(lon_0),             cos(lon_0),          0},
         {-sin(lat_0)*cos(lon_0), -sin(lat_0)*sin(lon_0), cos(lat_0)},
@@ -125,7 +125,7 @@ Eigen::Vector3d transformGeographicPositionToTopocentric(const Eigen::Vector3d& 
     // EPSG method 9837
     double f = 1.0/inverseFlattening;
     double e2 = f * (2 - f);
-    
+
     double lat=deg2rad(valueInGeog(0));
     double lon=deg2rad(valueInGeog(1));
     double alt=valueInGeog(2);
@@ -1514,7 +1514,7 @@ void IdealSteadyRotationECI::initialize(){
     }else{
         throw std::runtime_error("IdealSteadyRotationEC requires 'epoch' in the config.");
     }
-    
+
     //角速度ベクトル(ECEF座標)
     if(instanceConfig.contains("axis")){
         axis=instanceConfig.at("axis");
@@ -1538,7 +1538,7 @@ void IdealSteadyRotationECI::serializeInternalState(asrc::core::util::AvailableA
         }else{
             throw std::runtime_error("IdealSteadyRotationEC requires 'epoch' in the config.");
         }
-        
+
         //角速度ベクトル(ECEF座標)
         if(instanceConfig.contains("axis")){
             axis=instanceConfig.at("axis");
@@ -1573,6 +1573,8 @@ Eigen::Vector3d IdealSteadyRotationECI::transformECICoordinateToECEF(const Eigen
         return eciMotionInECEF.velBtoP(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         return eciMotionInECEF.omegaBtoP(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        return eciMotionInECEF.vecBtoP(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }
@@ -1603,6 +1605,8 @@ Eigen::Vector3d IdealSteadyRotationECI::transformECEFCoordinateToECI(const Eigen
         return eciMotionInECEF.velPtoB(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         return eciMotionInECEF.omegaPtoB(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        return eciMotionInECEF.vecPtoB(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }

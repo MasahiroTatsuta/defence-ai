@@ -1,5 +1,17 @@
 # 意思決定ログ
 
+## 2026-10-12 — 配布版1.1.0へ差分移行、固定重みのCPU疎通を準備
+
+ユーザーの「次行きましょう」を受け、直前の推奨作業である差分移行とCPU疎通準備を実施。変更前を5aeecd6へ保存し、旧dist/linuxはgitignore対象zip_data/pre-v1.1.0-5aeecd6へ分離。監査61差分の55件を移行、Docker/HandyRL独自修正6件をSHA一致で保持、独自yaml3件は護衛条件だけ同期した。36件は配布同一bytes、18件は配布取り込み後の空白整理、fight1件は空白整理と終了後diagnostics追加。最終SHAをimport_manifestへ記録。H4/Agent/L50/ZIP/旧原票とno_candidate_selectedを維持する。
+
+公式fightの実行ASTは診断import/終了後代入を除けば新版配布と一致する。イベント命中と全機残弾による発射数を記録し、旧診断の撃墜数近似を新版へ流用しない。run_matchesは新スキーマ/平均/SEへ対応し、版混合・非有限値を拒否。失敗や不明結果を成功平均から除外し、失敗だけは未計測。新wheel9個は同名同版でもSHA選別して再インストールし、native/Python等のinstalled bytesも照合する。
+
+新版Input用zipと固定L50/H4のCPU7戦Notebookを生成。旧defence-ai4保存版2のruntimeを同じimageで復元して新wheelだけ入れ直す。最初BenchMark同士1戦の原票合格後にH4/L50両陣営6戦、初回coldモデルロード込み3秒/RSS7.5GiB/CPU4/offlineを確認、異常時は後続停止・原票保存。診断性能加算0、自動採用なし。全7戦合格後に新runtimeをOutput保存し、保存版の独立回収検査で実動作を判定する。旧bundleの既知TensorFlow metadata競合2件は照合して明記、新競合は拒否する。現在のKaggle image提供状況/新Inputマウント/実ロード/新対戦は未確認。
+
+ローカル軽量7件・Notebook4セルfixture5群・既存Policy検査合格。これらは実ASRC/Ray/torchを使わず、提出互換性の証明にしない。実対戦/学習/外部POST0、Dataset作成・開始は次作業。次は新Private Inputを別slugで作り、保存image/設定/Input版/4セルSHA照合後に7戦実行・回収する。多数戦基準再評価/NR1/再学習は疎通後。
+
+[移行・固定入力・検証・未確認事項](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)。
+
 ## 2026-10-12 — 配布版1.1.0の確認、旧環境の成績を分離して移行を優先
 
 ユーザーが受領したsimulator_dist.zipのREADME版1.1.0と全7,187ファイルCRCを確認した。187,818,818 bytes、SHA `d6eb53468bc570fdc7675603d0151b3107d41f02c5a256fda7b371f25ec06751`、現行独自修正済み展開物と同一543/差分61/未展開等6,583。旧zipとの全量比較ではなく、未展開を新版追加と解釈しない。Linux wheel9個すべて同版・同名でSHA変更、本体はELF64 x86-64。命中判定/抗力、FREE_VECTORと航跡/観測、機体制御、護衛初期条件、イベント命中数と全機残弾による発射数へ変更するため、9月14日の「評価環境不変・既存測定有効」という判断はその更新時に限る。1.1.0では旧平均/SE/完走/アンカーを新環境へ流用しない。

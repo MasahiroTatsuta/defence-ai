@@ -1,5 +1,9 @@
 # 引き継ぎ資料（最新更新: 2026-10-12）
 
+**配布版1.1.0へ差分移行・新版CPU疎通7戦を準備（2026-10-12）**: 移行前5aeecd6と旧Linux配布を保存し、61差分の55件を取り込み/独自修正6件を保持。新wheel9個・本体/ヘッダ/シナリオ/公式fight・validatorを更新、HandyRL独自学習yaml3件の護衛条件を同期。fightの公式ロジックは保持し、終了後の独自diagnosticsと新版対応集計を追加、旧版混合/非有限値/失敗の成功計上を拒否する。新InputはSHA固定のzip_data/simulator_v1.1.0_kaggle_input.zip（50,627,462 bytes）、旧Datasetは上書きしない。Notebook simulator_v110_cpu_smoke.ipynbと貼付4セルを生成：defence-ai4保存版2 Output＋新版専用Private Dataset、固定旧image/CPU/Internet Off/Private、旧runtime復元後に新9wheelをforce-reinstallしてinstalled native bytesも照合。BenchMark同士1戦の原票合格後だけH4/L50の両陣営6戦へ進み、初回モデルロード込み3秒/RSS7.5GiB/affinity4を確認。全7戦合格後のみ新版runtime bundle保存。軽量7件/Notebook fixture5群/旧Policy検査合格、実ASRC/torch/Ray/モデルロード/対戦/学習/外部POST0。新版の動作・性能・提出互換性は未確認、診断7戦は性能へ加算しない。現行Agent/L50/ZIP/no_candidate_selectedと旧原票を保持。次は新Private Inputを作成し、実image/Input版/保存4セルを照合して7戦実行→保存版回収・独立原票検査。新版多数戦の基準再評価とNR1接続はその後。実行中/回収待ち0、Mac常時稼働不要。以下はこれまでの履歴。
+[移行結果・実行条件・未確認事項](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md) /
+[新版CPU疎通Notebook](../kaggle_nb/notebooks/simulator_v110_cpu_smoke.ipynb)。
+
 **配布版1.1.0を確認・次は新環境への移行と基準再評価（2026-10-12）**: Downloadsのsimulator_dist.zipはREADME版1.1.0、187,818,818 bytes、SHA `d6eb53468bc570fdc7675603d0151b3107d41f02c5a256fda7b371f25ec06751`。全7,187ファイルCRC成功、現行展開物と同一543/差分61/未展開等6,583。Linux wheel9個すべて同じファイル名・版でSHA変更。命中判定・抗力・航跡/観測速度・機体direct制御・護衛初期条件・Hitイベントによる公式得点集計が変わるため、以下の成績・完走・旧アンカーは旧環境の記録であり、新版の基準や提出互換性の証明に流用しない。配布BenchMark6ファイル等は同一でも再測定が必要。既存L50は保持し、まず新版CPUロード/疎通/制限/性能を確認する。fightの独自診断項目と集計、HandyRL独自修正、Notebook埋込設定を保持して差分移行する。zipはgitignore対象zip_data/simulator_dist_v1.1.0.zipに保存。今回は検査/記録のみ、依存/Agent/重み/ZIP変更・対戦/学習/外部API操作0。Kaggleの新配布反映・投稿サーバー切替日は未確認。NR1旧規則/計画とno_candidate_selectedは履歴保持、新版で旧アンカーのまま開始しない。次の優先作業は移行前コミット、旧配布分離、新Inputの版/SHA固定、Kaggle CPU疎通とH4/L50基準再評価。以下は旧環境の履歴。
 [検査結果・差分・移行手順](../experiments/2026-10-12_simulator-v1.1.0-audit/result.md)。
 

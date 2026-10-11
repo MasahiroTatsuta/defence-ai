@@ -146,7 +146,8 @@ def main():
     for v, r in results.items():
         t = r['summary']['total']
         scores = [m['scores'][m['color']] for m in r['matches']
-                  if not m['crashed'] and isinstance(m.get('scores'), dict)]
+                  if not m['crashed'] and not m.get('error')
+                  and m.get('outcome') in ('win', 'loss', 'draw') and isinstance(m.get('scores'), dict)]
         n = len(scores)
         mean = sum(scores) / n if n else float('nan')
         var = sum((s - mean) ** 2 for s in scores) / (n - 1) if n > 1 else 0.0

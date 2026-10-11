@@ -19,6 +19,7 @@ Kaggle の CPU セッションは 4 コア(評価環境の vCPU 4 と一致)な�
 """
 import argparse
 import json
+import math
 import os
 import shutil
 import statistics
@@ -92,13 +93,13 @@ def _run_one(job):
     # details は 1 試合分しか入っていない(--num-validation 1 のため)
     detail = next(iter(r['details'].values()))
 
-    # 勝敗は validator の win/loss/draw に頼らず scores から自前で判定する。
-    # 配布版 validator.py は引き分けを数え損ねていた('Draw' を '' と比較していた。
-    # ローカルで修正済みだが、配布版の挙動に依存しない形にしておく)。
+    # 勝敗はscoresから判定する。validatorのDraw修正はv1.1.0にも取り込まれた。
     scores = detail.get('scores') or {}
     opp = 'Blue' if color == 'Red' else 'Red'
     outcome = 'unknown'
-    if detail.get('error'):
+    error = (proc.returncode != 0 or r.get('status') != 'success' or bool(detail.get('error'))
+             or bool(detail.get('red_error_message')) or bool(detail.get('blue_error_message')))
+    if error:
         outcome = 'error'
     elif color in scores and opp in scores:
         if scores[color] > scores[opp]:
@@ -108,6 +109,7 @@ def _run_one(job):
         else:
             outcome = 'draw'
 
+    diagnostics = extract_diagnostics(detail, color)
     return {
         'outcome': outcome,
         'color': color,
@@ -118,22 +120,41 @@ def _run_one(job):
         'endReason': detail.get('endReason'),
         'scores': detail.get('scores'),
         'numAlives': detail.get('numAlives'),
-        'hit_rate': detail.get('hit_rate'),
-        'time_bonus': detail.get('time_bonus'),
         'step_count': detail.get('step_count'),
-        # src/fight.py のローカルパッチで追加した診断用の項目。
-        # hit_rate は勝者の分しか出ないため、自陣営の命中率はこちらを見る。
-        'my_hit_rate': (detail.get('hit_rates') or {}).get(color),
-        'my_hit_rate_all': (detail.get('hit_rates_all') or {}).get(color),
-        'my_hits': (detail.get('hitCounts') or {}).get(color),
-        'my_launched_all': (detail.get('launchedMissilesAll') or {}).get(color),
-        'spentTime': detail.get('spentTime'),
-        'launched': (detail.get('launchedMissiles') or {}).get(color),
-        'wasted': (detail.get('wastedMissiles') or {}).get(color),
-        'error': detail.get('error'),
+        **diagnostics,
+        'error': error or outcome == 'unknown',
         'red_error_message': detail.get('red_error_message'),
         'blue_error_message': detail.get('blue_error_message'),
     }
+
+
+def extract_diagnostics(detail, color):
+    """新版のイベント計数と旧版の撃墜数近似を明示して読み分ける。"""
+    if 'diagnostics' not in detail:
+        return dict(distribution_version='legacy', diagnostic_schema='legacy-aircraft-loss-proxy',
+            hit_rate=detail.get('hit_rate'), time_bonus=detail.get('time_bonus'),
+            my_hit_rate=(detail.get('hit_rates') or {}).get(color),
+            my_hit_rate_all=(detail.get('hit_rates_all') or {}).get(color),
+            my_hits=(detail.get('hitCounts') or {}).get(color),
+            my_launched_all=(detail.get('launchedMissilesAll') or {}).get(color),
+            spentTime=detail.get('spentTime'), launched=(detail.get('launchedMissiles') or {}).get(color),
+            wasted=(detail.get('wastedMissiles') or {}).get(color))
+    d = detail['diagnostics']
+    if (d.get('schema') != 'v1.1.0-hit-events-v1' or d.get('distribution_version') != '1.1.0'
+            or d.get('score_basis') != 'hit_events/all_fighters_remaining_missiles'):
+        raise ValueError('未知の診断形式です')
+    hits, launched, rate = d['hit_counts'][color], d['launched_missiles'][color], d['hit_rates'][color]
+    if any(type(v) is not int or v < 0 for v in (hits, launched)):
+        raise ValueError('命中/発射計数が不正です')
+    for value in (rate, d['winner_hit_rate'], d['time_bonus'], d['spent_time']):
+        if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            raise ValueError('診断値に欠損/非有限/負値があります')
+    if rate != (hits / launched if launched > 0 else 0.0):
+        raise ValueError('命中率と計数が一致しません')
+    return dict(distribution_version='1.1.0', diagnostic_schema=d['schema'],
+        hit_rate=d['winner_hit_rate'], time_bonus=d['time_bonus'],
+        my_hit_rate=rate, my_hit_rate_all=rate, my_hits=hits, my_launched_all=launched,
+        spentTime=d['spent_time'], launched=launched, wasted=None)
 
 
 def summarize(results, color=None):
@@ -141,36 +162,46 @@ def summarize(results, color=None):
     if not rows:
         return None
     ok = [r for r in rows if not r['crashed']]
+    distributions = {r.get('distribution_version', 'legacy') for r in ok}
+    if len(distributions) > 1:
+        raise ValueError('配布版が異なる試合は混合集計できません')
+    valid = [r for r in ok if not r.get('error') and r.get('outcome') in ('win', 'loss', 'draw')]
     n = len(rows)
-    wins = sum(1 for r in ok if r.get('outcome') == 'win')
-    losses = sum(1 for r in ok if r.get('outcome') == 'loss')
-    draws = sum(1 for r in ok if r.get('outcome') == 'draw')
-    errors = sum(1 for r in ok if r.get('error')) + sum(1 for r in rows if r['crashed'])
+    wins = sum(1 for r in valid if r.get('outcome') == 'win')
+    losses = sum(1 for r in valid if r.get('outcome') == 'loss')
+    draws = sum(1 for r in valid if r.get('outcome') == 'draw')
+    errors = n - len(valid)
 
     def mean(key, rows_):
         vals = [r[key] for r in rows_ if isinstance(r.get(key), (int, float))]
-        return statistics.mean(vals) if vals else float('nan')
+        if any(not math.isfinite(v) for v in vals):
+            raise ValueError(f'診断値が非有限です: {key}')
+        return statistics.mean(vals) if vals else None
 
     # 自分の陣営のスコア。'color' が自分の陣営を表す。
-    my_scores = [r['scores'][r['color']] for r in ok
-                 if isinstance(r.get('scores'), dict) and r['color'] in r['scores']]
+    my_scores = [r['scores'][r['color']] for r in valid]
+    if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in my_scores):
+        raise ValueError('スコアが非有限または数値でありません')
     # 900秒以内の決着で時間点が付く。決着した試合のうち何割が間に合ったかを見る。
-    decided = [r for r in ok if isinstance(r.get('spentTime'), (int, float))
+    decided = [r for r in valid if isinstance(r.get('spentTime'), (int, float))
                and r.get('endReason') in ('ELIMINATION', 'PENALTY')]
     fast = [r for r in decided if r['spentTime'] < 900.0]
 
     return {
         'n': n,
+        'valid_n': len(valid),
+        'distribution_version': next(iter(distributions), None),
         'win': wins, 'loss': losses, 'draw': draws,
         'win_rate': wins / n if n else float('nan'),
         'error': errors,
-        'mean_score': statistics.mean(my_scores) if my_scores else float('nan'),
-        'mean_hit_rate': mean('my_hit_rate_all', ok),  # 自陣営・撃墜機の残弾を除外した実態値
-        'mean_hit_rate_official': mean('my_hit_rate', ok),  # 公式式(撃墜機の残弾も分母に入る)
-        'mean_hit_rate_winner': mean('hit_rate', ok),  # 公式の得点計算に使われる値
-        'mean_time_bonus': mean('time_bonus', ok),
-        'mean_step_count': mean('step_count', ok),
-        'mean_spent_time': mean('spentTime', ok),
+        'mean_score': statistics.mean(my_scores) if my_scores else None,
+        'score_se': statistics.stdev(my_scores) / math.sqrt(len(my_scores)) if len(my_scores) > 1 else None,
+        'mean_hit_rate': mean('my_hit_rate_all', valid),  # 新版はHitイベント/全機残弾由来
+        'mean_hit_rate_official': mean('my_hit_rate', valid),
+        'mean_hit_rate_winner': mean('hit_rate', valid),
+        'mean_time_bonus': mean('time_bonus', valid),
+        'mean_step_count': mean('step_count', valid),
+        'mean_spent_time': mean('spentTime', valid),
         'sub900': f'{len(fast)}/{len(decided)}' if decided else '-',
         'endReason': dict(Counter(r['endReason'] for r in ok)),
     }
@@ -183,20 +214,23 @@ def dump(args, colors, results):
     tmp = args.json_out + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump({'args': vars(args), 'summary': summary, 'matches': results},
-                  f, ensure_ascii=False, indent=2, default=str)
+                  f, ensure_ascii=False, indent=2, default=str, allow_nan=False)
     os.replace(tmp, args.json_out)   # 書き込み途中のファイルを残さない
 
 
 def fmt(label, s):
     if s is None:
         return f'{label:<8} (試合なし)'
+    def number(key, precision):
+        value = s[key]
+        return f'{value:.{precision}f}' if value is not None else '未計測'
     return (f'{label:<8} {s["win"]:>3}勝 {s["loss"]:>3}敗 {s["draw"]:>3}分  '
             f'勝率 {s["win_rate"]*100:5.1f}%  '
-            f'平均スコア {s["mean_score"]:.3f}  '
+            f'平均スコア {number("mean_score", 3)}  '
             f'エラー {s["error"]}\n'
-            f'{"":<8} 命中率 {s["mean_hit_rate"]:.3f}(公式式 {s["mean_hit_rate_official"]:.3f})  '
-            f'時間点 {s["mean_time_bonus"]:.3f}  '
-            f'平均決着時間 {s["mean_spent_time"]:.0f}s  '
+            f'{"":<8} 命中率 {number("mean_hit_rate", 3)}(公式式 {number("mean_hit_rate_official", 3)})  '
+            f'時間点 {number("mean_time_bonus", 3)}  '
+            f'平均決着時間 {number("mean_spent_time", 0)}s  '
             f'900秒以内 {s["sub900"]}\n'
             f'{"":<8} 終了理由 {s["endReason"]}')
 

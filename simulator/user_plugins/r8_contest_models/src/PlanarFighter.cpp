@@ -42,7 +42,7 @@ void PlanarFighter::calcMotion(double dt){
     }else{
         Eigen::Vector3d ex0=motion.vel()/V;
         Eigen::Vector3d ey0=omega.cross(ex0).normalized();
-        
+
         Eigen::Vector3d dr=V*dt*(ex0*sinc(wt)+ey0*oneMinusCos_x2(wt)*wt)+accel*dt*dt*(ex0*(sinc(wt)-oneMinusCos_x2(wt))+ey0*wt*(sincMinusOne_x2(wt)+oneMinusCos_x2(wt)));
         motion.setPos(motion.pos()+dr);
         auto posH=motion.absPtoH(motion.pos(),"NED",true);
@@ -81,22 +81,11 @@ nl::json PlanarFlightController::calcDirect(const nl::json &cmd){
     auto extra=p->getExtraDynamicsState();
     auto [pitchMin,pitchMax]=p->getPitchRateRange(p->motion,extra);
     auto [yawMin,yawMax]=p->getYawRateRange(p->motion,extra);
-    auto yaw=std::clamp(cmd.at("yaw").get<double>(),-1.,1.);
-    yawMin=std::min(pitchMin,yawMin);
-    yawMax=std::max(pitchMax,yawMax);
-    if(yaw>=0){
-        if(yawMax>0){
-            yaw=std::max(yawMin,yaw*abs(yawMax));
-        }else{
-            yaw=yawMax;
-        }
-    }else{
-        if(yawMin<0){
-            yaw=std::min(yawMax,yaw*abs(yawMin));
-        }else{
-            yaw=yawMin;
-        }
-    }
+    double yawLimit=std::max(
+        std::max(abs(pitchMin),abs(pitchMax)),
+        std::max(abs(yawMin),abs(yawMax))
+    );
+    auto yaw=std::clamp(cmd.at("yaw").get<double>(),-1.,1.)*yawLimit;
     double pCmd;
     if(cmd.contains("throttle")){//0〜1
         pCmd=std::clamp(cmd.at("throttle").get<double>(),0.,1.);
@@ -121,7 +110,7 @@ nl::json PlanarFlightController::calcDirect(const nl::json &cmd){
         throw std::runtime_error("Either 'throttle' or 'accel' must be in cmd keys.");
     }
     return {
-        {"yaw",0.0},
+        {"yaw",yaw},
         {"pCmd",pCmd}
     };
 }

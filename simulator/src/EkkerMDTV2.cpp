@@ -223,6 +223,17 @@ namespace EkkerMDTV2{
             1.405711843047642e0,
             -2.362628974278631e-1
         }};
+        if(Mach>5.58){
+            // 近似多項式がMach～5.585に変曲点を持ち、これより大きいところで近似が成立しなくなる。
+            // この関数はMach→∞で2/(γ*Mach^2)に下側から漸近するので、Machが大きいところでは
+            // そのような性質を持つ別の近似式に切り替える。
+            // 具体的には、Mach>5.58の領域では比熱比γを1.4としてf(M)=(2/1.4)/(M^2+A+C*exp(-λ*(x-5.58)))の形で近似することとし、
+            // Mach=5.58において両近似式とその1階、2階微分の値が一致するようにA、C、λを定める。
+            double A=2.63035490444532;
+            double C=0.176893774514883;
+            double lam=4.81581793472283;
+            return (2/1.4)/(Mach*Mach+A+C*exp(-lam*(Mach-5.58)));
+        }
         return -polyval(p,Mach);
     }
     double cdbbody(double d,double l,double ln,double Mach,double atr){

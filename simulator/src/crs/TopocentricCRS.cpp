@@ -318,6 +318,8 @@ Coordinate TopocentricCRS::transformToIntermediateCRS(const Eigen::Vector3d& val
         ret=internalMotionState.velBtoP(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         ret=internalMotionState.omegaBtoP(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        ret=internalMotionState.vecBtoP(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }
@@ -342,6 +344,8 @@ Coordinate TopocentricCRS::transformFromIntermediateCRS(const Eigen::Vector3d& v
         ret=internalMotionState.velPtoB(value,location);
     }else if(coordinateType==CoordinateType::ANGULAR_VELOCITY){
         ret=internalMotionState.omegaPtoB(value);
+    }else if(coordinateType==CoordinateType::FREE_VECTOR){
+        ret=internalMotionState.vecPtoB(value);
     }else{
         throw std::runtime_error("Invalide coordinate type.");
     }
@@ -472,7 +476,7 @@ void TopocentricCRS::calculateMotionStates() const{
             CoordinateType::POSITION_ABS
         )();
     }
-    
+
     // ENUへの変換
     if(auto geod = std::dynamic_pointer_cast<GeodeticCRS>(intermediateCRS)){
         if(givenByEllipsoidalOrigin){

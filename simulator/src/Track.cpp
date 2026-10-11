@@ -113,34 +113,34 @@ void TrackBase::serialize_impl(asrc::core::util::AvailableArchiveTypes& archive)
 Track3D::Track3D()
 :TrackBase(),
  _pos(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::POSITION_ABS),
- _vel(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::VELOCITY),
+ _vel(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::FREE_VECTOR),
  pos(_pos),vel(_vel){
 }
 Track3D::Track3D(const std::weak_ptr<PhysicalAsset>& truth_,const std::shared_ptr<CoordinateReferenceSystem>& crs_)
 :TrackBase(truth_,crs_),
  _pos(Eigen::Vector3d::Zero(),crs,time,CoordinateType::POSITION_ABS),
- _vel(Eigen::Vector3d::Zero(),crs,time,CoordinateType::VELOCITY),
+ _vel(Eigen::Vector3d::Zero(),crs,time,CoordinateType::FREE_VECTOR),
  pos(_pos),vel(_vel){
     if(truth!=boost::uuids::nil_uuid()){
         if(crs){
             _pos=truth_.lock()->pos.transformTo(crs);
-            _vel=truth_.lock()->vel.transformTo(crs);
+            _vel=truth_.lock()->vel.asTypeOf(CoordinateType::FREE_VECTOR).transformTo(crs);
         }else{
             _pos=truth_.lock()->pos;
-            _vel=truth_.lock()->vel;
+            _vel=truth_.lock()->vel.asTypeOf(CoordinateType::FREE_VECTOR);
         }
     }
 }
 Track3D::Track3D(const std::weak_ptr<PhysicalAsset>& truth_,const std::shared_ptr<CoordinateReferenceSystem>& crs_,const Time& time_,const Eigen::Vector3d& pos_,const Eigen::Vector3d& vel_)
 :TrackBase(truth_,crs_,time_),
  _pos(pos_,crs,time,CoordinateType::POSITION_ABS),
- _vel(vel_,pos_,crs,time,CoordinateType::VELOCITY),
+ _vel(vel_,pos_,crs,time,CoordinateType::FREE_VECTOR),
  pos(_pos),vel(_vel){
 }
 Track3D::Track3D(const boost::uuids::uuid& truth_,const std::shared_ptr<CoordinateReferenceSystem>& crs_,const Time& time_,const Eigen::Vector3d &pos_,const Eigen::Vector3d  &vel_)
 :TrackBase(truth_,crs_,time_),
  _pos(pos_,crs,time,CoordinateType::POSITION_ABS),
- _vel(vel_,pos_,crs,time,CoordinateType::VELOCITY),
+ _vel(vel_,pos_,crs,time,CoordinateType::FREE_VECTOR),
  pos(_pos),vel(_vel){
 }
 Track3D::Track3D(const nl::json& j_):Track3D(){
@@ -215,7 +215,8 @@ void Track3D::setVel(const Eigen::Vector3d& vel_){
     _vel.setValue(vel_);
 }
 void Track3D::setVel(const Coordinate& vel_){
-    setVel(vel_(crs));
+    // velはFREE_VECTORなので、与えられた座標の種類によらず自由ベクトルとして変換する。
+    setVel(vel_.asTypeOf(CoordinateType::FREE_VECTOR)(crs));
 }
 double Track3D::getHeight() const{
     //楕円体高度(幾何高度)を返す。ellipsoid (geometric) height
@@ -243,8 +244,8 @@ void Track3D::addBuffer(const Track3D& other){
 void Track3D::merge(){
     // このクラスでは算術平均でマージするが、必要に応じて派生クラスでオーバーライドすること。
     if(buffer.size()>0){
-        Eigen::Vector3d meanPos(0,0,0);
-        Eigen::Vector3d meanVel(0,0,0);
+        Eigen::Vector3d meanPos=pos();
+        Eigen::Vector3d meanVel=vel();
         for(auto& e:buffer){
             Track3D extrapolated=e.transformTo(crs);
             extrapolated.updateByExtrapolation(time-e.time);
@@ -311,7 +312,7 @@ void Track3D::serialize_impl(asrc::core::util::AvailableArchiveTypes& archive){
             ,cereal::make_nvp("vel",vel_)
         );
         _pos=Coordinate(pos_,crs,time,CoordinateType::POSITION_ABS);
-        _vel=Coordinate(vel_,pos(),crs,time,CoordinateType::VELOCITY);
+        _vel=Coordinate(vel_,pos(),crs,time,CoordinateType::FREE_VECTOR);
     }
 
     ASRC_SERIALIZE_NVP(archive
@@ -323,14 +324,14 @@ Track2D::Track2D()
 :TrackBase(),
  _origin(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::POSITION_ABS),
  _dir(Eigen::Vector3d(1,0,0),nullptr,Time(),CoordinateType::DIRECTION),
- _omega(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::ANGULAR_VELOCITY),
+ _omega(Eigen::Vector3d::Zero(),nullptr,Time(),CoordinateType::FREE_VECTOR),
  origin(_origin),dir(_dir),omega(_omega){
 }
 Track2D::Track2D(const std::weak_ptr<PhysicalAsset>& truth_,const std::shared_ptr<CoordinateReferenceSystem>& crs_,const Eigen::Vector3d  &origin_)
 :TrackBase(truth_,crs_),
  _origin(origin_,crs,time,CoordinateType::POSITION_ABS),
  _dir(Eigen::Vector3d(1,0,0),origin_,crs,time,CoordinateType::DIRECTION),
- _omega(Eigen::Vector3d::Zero(),origin_,crs,time,CoordinateType::ANGULAR_VELOCITY),
+ _omega(Eigen::Vector3d::Zero(),origin_,crs,time,CoordinateType::FREE_VECTOR),
  origin(_origin),dir(_dir),omega(_omega){
     if(truth!=boost::uuids::nil_uuid()){
         if(crs){
@@ -338,13 +339,13 @@ Track2D::Track2D(const std::weak_ptr<PhysicalAsset>& truth_,const std::shared_pt
             Eigen::Vector3d dr=truth_.lock()->pos(crs)-origin_;
             double R=dr.norm();
             _dir=Coordinate(dr/R,origin_,crs,time,CoordinateType::DIRECTION);
-            _omega=Coordinate(dir().cross(truth_.lock()->vel(crs))/R,origin_,crs,time,CoordinateType::ANGULAR_VELOCITY);
+            _omega=Coordinate(dir().cross(truth_.lock()->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs))/R,origin_,crs,time,CoordinateType::FREE_VECTOR);
         }else{
             _origin=Coordinate(origin_,crs,time,CoordinateType::POSITION_ABS);
             Eigen::Vector3d dr=truth_.lock()->pos()-origin_;
             double R=dr.norm();
             _dir=Coordinate(dr/R,origin_,crs,time,CoordinateType::DIRECTION);
-            _omega=Coordinate(dir().cross(truth_.lock()->vel())/R,origin_,crs,time,CoordinateType::ANGULAR_VELOCITY);
+            _omega=Coordinate(dir().cross(truth_.lock()->vel.asTypeOf(CoordinateType::FREE_VECTOR)())/R,origin_,crs,time,CoordinateType::FREE_VECTOR);
         }
     }
 }
@@ -352,14 +353,14 @@ Track2D::Track2D(const std::weak_ptr<PhysicalAsset>& truth_,const std::shared_pt
 :TrackBase(truth_,crs_,time_),
  _origin(origin_,crs,time,CoordinateType::POSITION_ABS),
  _dir(dir_,origin_,crs,time,CoordinateType::DIRECTION),
- _omega(omega_,origin_,crs,time,CoordinateType::ANGULAR_VELOCITY),
+ _omega(omega_,origin_,crs,time,CoordinateType::FREE_VECTOR),
  origin(_origin),dir(_dir),omega(_omega){
 }
 Track2D::Track2D(const boost::uuids::uuid& truth_,const std::shared_ptr<CoordinateReferenceSystem>& crs_,const Time& time_,const Eigen::Vector3d &dir_,const Eigen::Vector3d  &origin_,const Eigen::Vector3d  &omega_)
 :TrackBase(truth_,crs_,time_),
  _origin(origin_,crs,time_,CoordinateType::POSITION_ABS),
  _dir(dir_,origin_,crs,time_,CoordinateType::DIRECTION),
- _omega(omega_,origin_,crs,time_,CoordinateType::ANGULAR_VELOCITY),
+ _omega(omega_,origin_,crs,time_,CoordinateType::FREE_VECTOR),
  origin(_origin),dir(_dir),omega(_omega){
 }
 Track2D::Track2D(const nl::json& j_):Track2D(){
@@ -446,7 +447,8 @@ void Track2D::setOmega(const Eigen::Vector3d& omega_){
     _omega.setValue(omega_);
 }
 void Track2D::setOmega(const Coordinate& omega_){
-    setOmega(omega_(crs));
+    // omegaはFREE_VECTORなので、与えられた座標の種類によらず自由ベクトルとして変換する。
+    setOmega(omega_.asTypeOf(CoordinateType::FREE_VECTOR)(crs));
 }
 double Track2D::getAZ() const{
     // 方位角(真北を0、東向きを正)を返す
@@ -491,9 +493,9 @@ void Track2D::merge(){
     // このクラスでは算術平均でマージするが、必要に応じて派生クラスでオーバーライドすること。
     // 例えば、観測点が複数ヶ所にわたる場合には明らかに不適切である。
     if(buffer.size()>0){
-        Eigen::Vector3d meanOrigin(0,0,0);
-        Eigen::Vector3d meanDir(0,0,0);
-        Eigen::Vector3d meanOmega(0,0,0);
+        Eigen::Vector3d meanOrigin=origin();
+        Eigen::Vector3d meanDir=dir();
+        Eigen::Vector3d meanOmega=omega();
         for(auto& e:buffer){
             Track2D extrapolated=e.transformTo(crs);
             extrapolated.updateByExtrapolation(time-e.time);
@@ -524,7 +526,7 @@ void Track2D::update(const Track2D& other){
 void Track2D::updateByExtrapolation(const double& dt){
     // このクラスではcrs上の見かけの位置、角速度で外挿するが、必要に応じて派生クラスでオーバーライドすること。
     // あるいは、慣性座標系等の外挿しても問題ないcrsに変換してから外挿すること
-    double w=omega.norm();   
+    double w=omega.norm();
     if(w>0){
         Quaternion q=Quaternion::fromAngle(omega()/w,w*dt);
         _dir.setValue(q.transformVector(dir()));
@@ -578,7 +580,7 @@ void Track2D::serialize_impl(asrc::core::util::AvailableArchiveTypes& archive){
         );
         _origin=Coordinate(origin_,crs,time,CoordinateType::POSITION_ABS);
         _dir=Coordinate(dir_,origin(),crs,time,CoordinateType::DIRECTION);
-        _omega=Coordinate(omega_,origin(),crs,time,CoordinateType::ANGULAR_VELOCITY);
+        _omega=Coordinate(omega_,origin(),crs,time,CoordinateType::FREE_VECTOR);
     }
 
     ASRC_SERIALIZE_NVP(archive

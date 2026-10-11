@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**新版移行・CPU7戦の準備完了、実行と回収は未実施（2026-10-12）**: 変更前5aeecd6/旧Linux配布を保存し、新9wheel/本体/シナリオ/公式評価処理を移行、独自修正6件を保持。新版diagnostics/平均SE集計とSHAによる再インストール/installed native bytes検査を実装した。新Private Input用zip・simulator_v110_cpu_smoke.ipynb/貼付4セルを生成、軽量7件/fixture5群/旧Policy検査合格。実モデルロード/実ASRC/対戦/学習/外部POST0、新版CPU動作・性能・提出互換性は未確認。予定はBenchMark同士1戦→原票合格後にH4/L50の両陣営6戦、cold初回3秒/RSS7.5GiB/CPU4/offline検査。診断性能加算0、自動採用なし。次は新Input作成と7戦実行、保存版/4セル/image/Input版/原票の独立回収検査。旧版の成功数やスコアを新版へ加算しない。
+[移行・実行条件・残検査](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)。
+
 **配布版1.1.0のCPU動作・性能・提出互換性は未確認（2026-10-12）**: 新zipの全CRCとLinux wheel9個のSHA変更を確認した。物理・観測・初期条件・公式スコア集計が変わるため、以下は旧環境での検証履歴として保持する。旧版の制限内完走や平均スコアを新版の検証済みへ加算しない。次は独自修正を保つ差分移行、新Kaggle Input/環境の版・SHA固定、H4/L50のCPU疎通・両陣営での基準再評価、初回行動3秒/RSS7.5GiB/オフライン等の提出残検査。今回は配布物の確認のみで外部実行0。
 [新版の検査結果と必要な移行](../experiments/2026-10-12_simulator-v1.1.0-audit/result.md)。
 

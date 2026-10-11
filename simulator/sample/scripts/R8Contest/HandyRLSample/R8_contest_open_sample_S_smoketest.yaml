@@ -10,7 +10,7 @@ ray_args:
 env_args:
     env: ASRCAISim1
     env_config:
-        config: 
+        config:
         - ./configs/R8_contest_open_mission_config.json
         - ./configs/R8_contest_open_asset_placeholder.json
         - ./configs/R8_contest_learning_config_S.json
@@ -432,6 +432,18 @@ match_maker_args:
                 heterogeneous: true
                 shuffle: true
                 randomized_asset_spec:
-                    rcs_scale: [6.4,16.0] # 探知距離にして約1.6〜2.0倍
-                    ir_radiation_intensity_scale: [2.56,4.0] # 探知距離にして約1.6〜2.0倍
-                    maximum_speed: [0.8,1.2]
+                    #rcs_scale: [6.4,16.0] # 探知距離にして約1.6〜2.0倍
+                    #ir_radiation_intensity_scale: [2.56,4.0] # 探知距離にして約1.6〜2.0倍
+                    #maximum_speed: [0.8,1.2]
+            escorted_agent:
+                number: 1
+                type: EscortedAgent
+                asset_slots: ["Escorted1"] # escortedのasset_slotsと一致させること。
+                symmetric: false
+                heterogeneous: true
+                shuffle: true
+                randomized_asset_spec:
+                    velocity: [225.0, 275.0] #目標速度 = 初期速度として設定
+                    isClockwise: # 周回方向をそれぞれの確率で指定
+                        right: 0.5
+                        left: 0.5

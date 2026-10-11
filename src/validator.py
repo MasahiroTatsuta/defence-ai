@@ -171,10 +171,7 @@ class BaseValidator(Validator):
                 num_wins += 1
             elif winner == color_opponent:
                 num_losses += 1
-            elif winner in ('', 'Draw'):
-                # [local patch, 2026-09-09] fight.py の run() は引き分け時に 'Draw' を返すが
-                # ここが '' としか比較しておらず、draw が常に0になっていた。
-                # 今年は TIMEUP による引き分けが多く、勝率の分母がずれて実測を誤読するため修正。
+            elif winner == 'Draw':
                 num_draw += 1
             print('match {}: Red {} vs Blue {}, winner {}'.format(i, self.agent_info['userModelID'], self.opponent_info['userModelID'], winner))
         print('\nnum fights: {}'.format(num_validation))

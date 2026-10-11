@@ -200,7 +200,7 @@ bool EkkerMissile::hitCheck(const Eigen::Vector3d &tpos,const Eigen::Vector3d &t
     }else if(b<1e-8){//相対速度がほぼ0}
         return a<hitD;
     }
-    double tMin=std::min(1.,std::max(0.,-2*A.dot(B)/(b*b)));
+    double tMin=std::min(1.,std::max(0.,-A.dot(B)/(b*b)));
     return (A+B*tMin).norm()<hitD;
 }
 bool EkkerMissile::checkDeactivateCondition(double tAftLaunch){

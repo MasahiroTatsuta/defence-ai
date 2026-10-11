@@ -7,8 +7,9 @@ from collections import defaultdict
 import traceback
 import numpy as np
 from timeout_decorator import timeout, TimeoutError
+from .result_metrics import build_diagnostics
 
-from ASRCAISim1.core import Factory, nljson, Fighter # type: ignore
+from ASRCAISim1.core import Factory, nljson, Fighter, Entity # type: ignore
 from ASRCAISim1.common import addPythonClass
 from ASRCAISim1.GymManager import GymManager
 from ASRCAISim1.plugins.rayUtility.utility.TransparentRemoteObject import unwrap_if_needed # type: ignore
@@ -141,7 +142,7 @@ class Fight():
                 "p1": [100000.0,120000.0,-10000.0],
                 "p2": [-100000.0,120000.0,-10000.0],
                 "radius": 5000.0,
-                "vel": 250.0
+                "vel": 250.0 # 護衛対象機Agentの目標速度で上書きされるので指定無効
             }
         ]
         if not match_config["youth"]:
@@ -176,32 +177,28 @@ class Fight():
                     "heterogeneous": True,
                     "shuffle": True,
                     "randomized_asset_spec": {
-                        "rcs_scale": [6.4,16.0], # 探知距離にして約1.6〜2.0倍
-                        "ir_radiation_intensity_scale": [2.56,4.0], # 探知距離にして約1.6〜2.0倍
-                        "maximum_speed": [0.9,1.1],
-                        "velocity": 250.0
+                        # "rcs_scale": [0.4,1.0], # 探知距離にして約1.6〜2.0倍
+                        # "ir_radiation_intensity_scale": [0.64,1.0], # 探知距離にして約1.6〜2.0倍
+                        # "maximum_speed": [0.9,1.1],
+                        # "velocity": 250.0
+                    }
+                },
+                "escorted_agent": {
+                    "number": 1,
+                    "type": "EscortedAgent",
+                    "asset_slots": ["Escorted1"], # escortedのasset_slotsと一致させること。
+                    "symmetric": False,
+                    "heterogeneous": True,
+                    "shuffle": True,
+                    "randomized_asset_spec": {
+                        "velocity": [225.0, 275.0], #目標速度 = 初期速度として設定
+                        "isClockwise": { # 周回方向をそれぞれの確率で指定
+                            "right": 0.5,
+                            "left": 0.5
+                        }
                     }
                 }
             }
-        # else:
-        #     match_config["asset_spec_randomization"] = {
-        #         "fighter": {
-        #             "number": 4,
-        #             "type": "Fighter",
-        #             "asset_slots": ["Fighter1", "Fighter2", "Fighter3", "Fighter4"],
-        #             "symmetric": True,
-        #             "heterogeneous": True,
-        #             "shuffle": True
-        #         },
-        #         "escorted": {
-        #             "number": 1,
-        #             "type": "Escorted",
-        #             "asset_slots": ["Escorted1"],
-        #             "symmetric": True,
-        #             "heterogeneous": True,
-        #             "shuffle": True
-        #         }
-        #     }
         self.match_config = match_config
         self.matchMaker = R8ContestMatchMakerForEvaluation({"match_config":match_config})
         self.reverse = False
@@ -221,13 +218,6 @@ class Fight():
         tmp=self.matchInfo["teams"][teams[0]]["Agent"]
         self.matchInfo["teams"][teams[0]]["Agent"]=self.matchInfo["teams"][teams[1]]["Agent"]
         self.matchInfo["teams"][teams[1]]["Agent"]=tmp
-        try:
-            valueVMax = self.matchInfo["common"]["Factory"]["PhysicalAsset"]["BlueEscorted1"]["config"]["dynamics"]["scale"]["vMax"]
-            valueVMin = self.matchInfo["common"]["Factory"]["PhysicalAsset"]["RedEscorted1"]["config"]["dynamics"]["scale"]["vMin"]
-            self.matchInfo["common"]["Factory"]["PhysicalAsset"]["BlueEscorted1"]["config"]["dynamics"]["scale"]["vMax"] = valueVMin
-            self.matchInfo["common"]["Factory"]["PhysicalAsset"]["RedEscorted1"]["config"]["dynamics"]["scale"]["vMin"] = valueVMax
-        except KeyError:
-            pass
 
         self.reverse = True
 
@@ -300,7 +290,7 @@ class Fight():
 
     def run(self, random_test: bool = False) -> tuple:
         if random_test:
-            return random.choice(['Red', 'Blue', '']), {}
+            return random.choice(['Red', 'Blue', 'Draw']), {}
 
         # StandalonePolicyの生成
         policies = {
@@ -346,22 +336,30 @@ class Fight():
         # 各戦闘（エピソード）の勝利時に、以下の要領で戦闘スコアを計算する。
         # 所定のエピソード数が終了した時点の戦闘スコアの合計値を対戦スコアとし、対戦スコアの大きい方を対戦の勝者として扱う。
         #
-        # - 決着した場合（失格による決着、又は護衛対象機の撃破（撃墜又は相手の自滅）による決着）は、
-        #   勝者に 0.6 + 0.3 * hit_rate + time_bonus 点を加算し、敗者には 1.0 - (勝者の得点) を加算する。
-        #     - hit_rate   … 勝者の誘導弾の命中率。1 - (無効弾数 / 射撃弾数)。射撃弾数が0の場合は0.0。
-        #     - time_bonus … 決着までの速さに応じたボーナス。0.1 * (1 if 経過秒数 < 900 else max(0, 2.0 - 経過秒数/900))で0.0〜0.1。
-        # - 時間切れ、又は双方失格による引き分けの場合は双方に0.5点を加算する。
-        # - プログラム的なエラーによる無効試合の場合は双方0点とする。
+        # - 失格による決着の場合、失格となっていない陣営を勝者としてに護衛対象機撃破時と同じ得点計算を行う。双方失格の場合は引き分けとして+0.5点。
+        # - 護衛対象機の撃破（撃墜又は相手の自滅）による決着の場合、先に撃破した陣営を勝者として0.6 + 0.3 * (命中弾数/射撃弾数) + 0.1 * min(1, max(0, 2-経過秒数/900))点を与え、敗者の得点は1-(勝者の得点)とする。同時撃破の場合は引き分けとして双方に+0.5点。
 
         # 各陣営の初期弾数、初期機数の計算
         initialNumMissiles = defaultdict(lambda: 0)
-        initialNumAircrafts = defaultdict(lambda: 0)
+
         for team in teams:
             for wFighter in self.env.manager.getAssets(lambda a:a.getTeam()==team and isinstance(a,Fighter)):
                 # 戦闘機も護衛対象機もFighterクラス
                 fighter = wFighter() # weakref(weak_ptr)から強参照に変更
                 initialNumMissiles[team] += fighter.numMsls
-                initialNumAircrafts[team] += 1
+
+        # 各陣営の命中数のカウント
+        hitCounts = defaultdict(lambda: 0)
+
+        def onHit(args: nljson):
+            # 命中数を数えるためのイベントハンドラ
+            # argsは{"wpn":wpn,"tgt":tgt}
+            wpn = Entity.from_json(args["wpn"])
+            hitCounts[wpn.getTeam()] += 1
+
+        # イベントハンドラはSimulationManagerAccessorForCallbackからしか追加できないのでRuler経由で取得して追加する。
+        managerAccessorForCB=self.env.manager.getRuler()().manager
+        managerAccessorForCB.addEventHandler("Hit",onHit)
 
         # シミュレーションの実行
         start_time = time.time()
@@ -408,7 +406,7 @@ class Fight():
                 break
             if self.match_config['make_log']:
                 self.update_logs(red_fighter_names, blue_fighter_names, logs, obs, infos, red_actions, blue_actions)
-            
+
             actions = dict(red_actions, **blue_actions)
 
             obs, rewards, terminateds, truncateds, infos = self.env.step(actions)
@@ -420,25 +418,16 @@ class Fight():
 
         # 戦闘スコアを計算
         remainedNumMissiles = defaultdict(lambda: 0)
-        survivedNumAircrafts =defaultdict(lambda: 0)
-        wastedMissiles = defaultdict(lambda: 0) # 非命中弾数
         launchedMissiles = defaultdict(lambda: 0) # 射撃弾数
         episodeScores ={team: 0.0 for team in teams}
-        # [local patch, 2026-09-09] 撃墜機も含めた残弾。診断用の命中率算出に使う。
-        remainedNumMissilesAll = defaultdict(lambda: 0)
         for team in teams:
             for wFighter in self.env.manager.getAssets(lambda a:a.getTeam()==team and isinstance(a,Fighter)):
                 # 戦闘機も護衛対象機もFighterクラス
                 fighter = wFighter() # weakref(weak_ptr)から強参照に変更
-                remainedNumMissilesAll[team] += fighter.remMsls
-                if fighter.isAlive():
-                    remainedNumMissiles[team] += fighter.remMsls
-                    survivedNumAircrafts[team] += 1
+                remainedNumMissiles[team] += fighter.remMsls
 
         for team in teams:
             launchedMissiles[team] = initialNumMissiles[team] - remainedNumMissiles[team]
-            hitCount = initialNumAircrafts[opponents[team]] - survivedNumAircrafts[opponents[team]]
-            wastedMissiles[team] = launchedMissiles[team] - hitCount
 
         ruler = self.env.manager.getRuler()()
         endReason = ruler.getEndReason()
@@ -455,40 +444,6 @@ class Fight():
             else:
                 winner = 'Draw'
                 loser = 'Draw'
-
-        hit_rate = 1 - (wastedMissiles[winner] / launchedMissiles[winner]) if winner in teams and launchedMissiles[winner] > 0 else 0.0
-        time_bonus = 0.1 * (1 if spentTime < 900.0 else max(0, 2.0-spentTime/900.0))
-
-        # [local patch, 2026-09-09] 陣営別の命中率と弾数を記録する。
-        # 上の hit_rate は勝者の分しか計算されず、引き分け(winner=='Draw')や無効試合では
-        # 0.0 に潰れてしまう(初級セミナー 22:21 で講師も言及)。得点計算には勝者の値しか
-        # 使わないので hit_rate 自体はそのまま残し、診断用の内訳を別キーで追加する。
-        # 算出式は公式のものと同一にして比較可能性を保つ。したがって以下の癖も引き継ぐ:
-        #   - 撃墜された機体が抱えていた残弾も「射撃した」と数えられる
-        #     (remainedNumMissiles が生存機の分しか集計されないため)
-        #   - 誘導弾以外の要因(墜落など)で彼機が減ると命中率が 1.0 を超えうる
-        hit_rates = {
-            team: (1 - wastedMissiles[team] / launchedMissiles[team]) if launchedMissiles[team] > 0 else 0.0
-            for team in teams
-        }
-
-        # [local patch, 2026-09-09] 撃墜機の残弾を「射撃した」に数えない版の命中率。
-        # 公式式は生存機の残弾しか引かないため、自軍が多く撃墜されるほど分母が水増しされ、
-        # 命中率が実態より大幅に低く出る(2026-09-09の実測でBenchMark同士でも0.03だった)。
-        # 改善の方向を見るにはこちらの方が使える。公式の hit_rate/hit_rates とは別物なので
-        # 混同しないこと。
-        launchedMissilesAll = {
-            team: initialNumMissiles[team] - remainedNumMissilesAll[team] for team in teams
-        }
-        hitCounts = {
-            team: initialNumAircrafts[opponents[team]] - survivedNumAircrafts[opponents[team]]
-            for team in teams
-        }
-        hit_rates_all = {
-            team: (hitCounts[team] / launchedMissilesAll[team]) if launchedMissilesAll[team] > 0 else 0.0
-            for team in teams
-        }
-
         if not error:
             if endReason == 'PENALTY':
                 # 失格で決着した場合
@@ -500,8 +455,8 @@ class Fight():
                     # 一方だけ失格の場合は、失格になっていない方に護衛対象機撃破時と同等の対戦スコアを加算し、失格者には（1-勝者の得点）を加算
                     winnerScore = (
                         0.6
-                        + 0.3 * hit_rate
-                        + time_bonus
+                        + 0.3 * (hitCounts[winner] / launchedMissiles[winner] if launchedMissiles[winner] > 0 else 0.0)
+                        + 0.1 * (1 if spentTime < 900.0 else max(0, 2.0-spentTime/900.0))
                     )
                     episodeScores[winner] += winnerScore
                     episodeScores[loser] += 1.0 - winnerScore
@@ -516,8 +471,8 @@ class Fight():
                     # そうでない場合は、勝者に命中率と撃墜までの速さを加味した得点を加算し、敗者には（1-勝者の得点）を加算
                     winnerScore = (
                         0.6
-                        + 0.3 * hit_rate
-                        + time_bonus
+                        + 0.3 * (hitCounts[winner] / launchedMissiles[winner] if launchedMissiles[winner] > 0 else 0.0)
+                        + 0.1 * (1 if spentTime < 900.0 else max(0, 2.0-spentTime/900.0))
                     )
                     episodeScores[winner] += winnerScore
                     episodeScores[loser] += 1.0 - winnerScore
@@ -527,9 +482,6 @@ class Fight():
                 for team in teams:
                     episodeScores[team] += 0.5
                 pass
-        else:
-            episodeScores['Red'] += 0
-            episodeScores['Blue'] += 0
 
         detail = {
             "finishedTime": finishtime,
@@ -537,23 +489,16 @@ class Fight():
             "numAlives":{team:float(np.sum([f.isAlive() for f in [f() for f in self.env.manager.getAssets(lambda a:isinstance(a,Fighter) and a.getTeam()==team)]])) for team in self.env.manager.getRuler()().score},
             "endReason":self.env.manager.getRuler()().endReason.name,
             "scores": episodeScores,
-            "hit_rate": hit_rate,
-            "time_bonus": time_bonus,
-            # [local patch, 2026-09-09] 以下4つは診断用の追加項目。
-            # 出力項目を増やしても投稿ファイルには影響しない(初級セミナー 22:07)。
-            "hit_rates": hit_rates,
-            "hit_rates_all": hit_rates_all,   # 撃墜機の残弾を分母に含めない版(実態に近い)
-            "launchedMissiles": {team: int(launchedMissiles[team]) for team in teams},
-            "launchedMissilesAll": {team: int(launchedMissilesAll[team]) for team in teams},
-            "hitCounts": {team: int(hitCounts[team]) for team in teams},
-            "wastedMissiles": {team: int(wastedMissiles[team]) for team in teams},
-            "spentTime": float(spentTime),   # シミュレーション内の経過秒数(900秒が時間点の境界)
             "error": error,
             "red_error_message": red_error_message,
             "blue_error_message": blue_error_message,
             "logs": logs,
             "config": self.env.manager.getManagerConfig()() # for testing
         }
+        # [local diagnostic, 2026-10-12] 公式計数を読取り保存する。旧撃墜数近似と区別する。
+        detail["diagnostics"] = build_diagnostics(
+            teams, initialNumMissiles, remainedNumMissiles, hitCounts, spentTime, winner
+        )
         print("winner=", winner)
 
         return winner, detail
@@ -584,7 +529,7 @@ def wrap_get_action_from_obs(args, time_out):
                 if team in suff_k:
                     actions[k] = policies[policyMapper(k)].step(o, rewards[k], terminateds[k] or truncateds[k], infos[k], k, observation_space[k], action_space[k])
         return actions
-    
+
     return get_action_from_obs(*args)
 
 
@@ -597,7 +542,9 @@ def step_foward(func, args, time_out):
         return r
     except TimeoutError:
         print('TimeOut')
-        return args[6].sample()
+        team = args[9]
+        full_sample = args[6].sample()
+        return {k: v for k, v in full_sample.items() if team in k.split('_')[0]}
 
 
 def managerConfigReplacer(config,matchInfo):
@@ -629,17 +576,6 @@ def factoryConfigReplacer(config,matchInfo):
     ret=nljson(config)
     if "Factory" in matchInfo.get("common", {}):
         ret.merge_patch(matchInfo["common"]["Factory"])
-
-        try:
-            valueVMax = matchInfo["common"]["Factory"]["PhysicalAsset"]["BlueEscorted1"]["config"]["dynamics"]["scale"]["vMax"]
-            valueVMin = matchInfo["common"]["Factory"]["PhysicalAsset"]["RedEscorted1"]["config"]["dynamics"]["scale"]["vMin"]
-            ret["Agent"]["r8_contest_models.R8ContestBlueEscortedAgent"]["config"]["velocity"] = 250.0*valueVMax
-            ret["Agent"]["r8_contest_models.R8ContestRedEscortedAgent"]["config"]["velocity"] = 250.0*valueVMin
-        except KeyError:
-            pass
-
-        ret["Agent"]["r8_contest_models.R8ContestBlueEscortedAgent"]["config"]["isClockwise"] = np.random.choice(["right", "left"])
-        ret["Agent"]["r8_contest_models.R8ContestRedEscortedAgent"]["config"]["isClockwise"] = np.random.choice(["right", "left"])
 
     return ret
 

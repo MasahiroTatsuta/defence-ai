@@ -2,6 +2,12 @@
 
 Kaggle Notebooks 上で ASRCAISim1 を動かすためのセットアップとバッチ実行スクリプト。
 
+**2026-10-12 配布版1.1.0へコード移行、実Kaggle検証は未実施。**
+`setup.sh`は[新版manifest](distributions/v1.1.0.json)の全wheel/requirements SHAを検査し、
+同名・同版の旧wheelを拒否する。新版専用InputとCPU疎通は
+[移行記録](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)を参照。
+以下の「事前準備済み」は旧配布Datasetの履歴で、新版のアップロード完了を示さない。
+
 ## なぜ Docker ではなく Kaggle なのか
 
 ローカルの `dockerfiles/Dockerfile.cpu` は「Intel Mac(x86_64) で Linux 用 whl を動かす」

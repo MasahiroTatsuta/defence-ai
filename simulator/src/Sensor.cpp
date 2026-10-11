@@ -86,7 +86,9 @@ void AircraftRadar::perceive(bool inReset){
                 Eigen::Vector3d rpos=absPtoB(fpos);
                 double L=rpos.norm();
                 if((thetaFOR<0 || rpos(0)>L*cos(thetaFOR)) && (Lref<0 || L<=Lref*pow(f->rcsScale,0.25))){
-                    track.push_back(Track3D(f,crs,manager->getTime(),fpos,f->vel(crs)));
+                    // Track3D::velはFREE_VECTORなので、目標の速度もFREE_VECTORとしてcrsに変換する。
+                    // f->vel(crs)はVELOCITYとして変換され、crs(機体座標系)の運動が差し引かれてしまう。
+                    track.push_back(Track3D(f,crs,manager->getTime(),fpos,f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)));
                 }
             }
         }
@@ -134,6 +136,10 @@ void IRST::initialize(){
     BaseType::initialize();
     Lref=getValueFromJsonKR(modelConfig,"Lref",randomGen);
     thetaFOR=deg2rad(getValueFromJsonKR(modelConfig,"thetaFOR",randomGen));
+
+    track.clear();
+    trackUUIDs.clear();
+
     observables={
         {"spec",{
             {"Lref",Lref},
@@ -153,6 +159,7 @@ void IRST::serializeInternalState(asrc::core::util::AvailableArchiveTypes & arch
     }
     ASRC_SERIALIZE_NVP(archive
         ,track
+        ,trackUUIDs
     )
 }
 
@@ -163,9 +170,15 @@ void IRST::setDependency(){
 void IRST::perceive(bool inReset){
     BaseType::perceive(inReset);
     track.clear();
+
+    // 今回の観測ステップで探知できた航跡だけ、前回のUUIDを保持する。
+    std::map<boost::uuids::uuid, boost::uuids::uuid> nextTrackUUIDs;
+
     if(isActive()){
         auto crs=getParentCRS();
         Eigen::Vector3d myPos=pos(crs);
+        // Track2D::omegaはFREE_VECTORなので、視線角速度は慣性系での相対速度から求め、crsの軸で表す。
+        Eigen::Vector3d myVel=vel.transformTo(manager->getRootCRS()).asTypeOf(CoordinateType::FREE_VECTOR)(crs);
         for(auto&& e:manager->getAssets([&](const std::shared_ptr<const Asset>& asset)->bool {
             return asset->getTeam()!=getTeam() && isinstance<Fighter>(asset);
         })){
@@ -177,14 +190,34 @@ void IRST::perceive(bool inReset){
                 if((thetaFOR<0 || rpos(0)>=L*cos(thetaFOR)) && (Lref<0 || L<=Lref*pow(f->irRadiationIntensityScale,0.5))){
                     // まずは真値を計算
                     Eigen::Vector3d dir=(fpos-myPos)/L;
-                    Eigen::Vector3d omega=dir.cross(f->vel(crs))/L;
+                    Eigen::Vector3d omega=dir.cross(f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)-myVel)/L;
 
-                    // UUIDで識別できないようにランダムなUUIDを入れる
-                    track.push_back(Track2D(boost::uuids::random_generator()(),crs,manager->getTime(),dir,myPos,omega));
+                    // UUIDで味方機の航跡と照合できないようにランダムなUUIDを入れる。
+                        // 自機の前ステップの航跡とは照合できるようにする。
+                    const auto trueUUID=f->getUUIDForTrack();
+                    boost::uuids::uuid anonymousUUID;
+                    auto found=trackUUIDs.find(trueUUID);
+                    if(found!=trackUUIDs.end()){
+                        // 前ステップから連続して探知中
+                        anonymousUUID=found->second;
+                    }else{
+                        // 新規探知または失探後の再探知
+                        anonymousUUID=boost::uuids::random_generator()();
+                    }
+                    nextTrackUUIDs.emplace(
+                        trueUUID,
+                        anonymousUUID
+                    );
+                    track.push_back(Track2D(anonymousUUID,crs,manager->getTime(),dir,myPos,omega));
                 }
             }
         }
     }
+
+    // 今回探知されなかったFighterの対応はここで破棄される。
+    // 次回再探知された場合は新しいUUIDになる。
+    trackUUIDs.swap(nextTrackUUIDs);
+
     observables["track"]=track;
 }
 
@@ -204,7 +237,12 @@ std::pair<bool,Track2D> IRST::isTracking(const std::weak_ptr<PhysicalAsset>& tar
     if(target_.expired()){
         return std::make_pair(false,Track2D());
     }else{
-        return isTracking(target_.lock()->getUUIDForTrack());
+        const auto trueUUID=target_.lock()->getUUIDForTrack();
+        auto found=trackUUIDs.find(trueUUID);
+        if(found==trackUUIDs.end()){
+            return std::make_pair(false,Track2D());
+        }
+        return isTracking(found->second);
     }
 }
 
@@ -275,6 +313,16 @@ void MWS::perceive(bool inReset){
     if(isActive()){
         auto crs=getParentCRS();
         Eigen::Vector3d myPos=pos(crs);
+        // Track2D::omegaはFREE_VECTORなので、視線角速度は慣性系での相対速度から求め、crsの軸で表す。
+        // Track2D(m,crs,myPos)は観測点を静止点として扱い自機の運動を考慮しないため、ここで明示的に計算する。
+        Eigen::Vector3d myVel=vel.transformTo(manager->getRootCRS()).asTypeOf(CoordinateType::FREE_VECTOR)(crs);
+        auto makeTrueTrack=[&](const std::shared_ptr<Missile>& m){
+            Eigen::Vector3d dr=m->pos(crs)-myPos;
+            double R=dr.norm();
+            Eigen::Vector3d dir=dr/R;
+            Eigen::Vector3d omega=dir.cross(m->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)-myVel)/R;
+            return Track2D(m,crs,manager->getTime(),dir,myPos,omega);
+        };
         for(auto&& e:manager->getAssets([&](const std::shared_ptr<const Asset>& asset)->bool {
             return asset->getTeam()!=getTeam() && isinstance<Missile>(asset);
         })){
@@ -285,12 +333,12 @@ void MWS::perceive(bool inReset){
                 if(m->hasLaunched && m->isAlive() && m->sensor.lock()->isActive()){
                     std::pair<bool,Track3D> r=m->sensor.lock()->isTracking(Track3D(parent,crs));
                     if(r.first && (thetaFOR<0 || rpos(0)>=L*cos(thetaFOR)) && (Lref<0 || L<=Lref)){
-                        track.push_back(Track2D(m,crs,myPos));//真値を入れる
+                        track.push_back(makeTrueTrack(m));//真値を入れる
                     }
                 }
             }else{
                 if(m->hasLaunched && m->isAlive() && (thetaFOR<0 || rpos(0)>=L*cos(thetaFOR)) && (Lref<0 || L<=Lref)){
-                    track.push_back(Track2D(m,crs,myPos));//真値を入れる
+                    track.push_back(makeTrueTrack(m));//真値を入れる
                 }
             }
         }
@@ -396,7 +444,8 @@ void MissileSensor::perceive(bool inReset){
                 Eigen::Vector3d rpos=absPtoB(fpos);
                 double L=rpos.norm();
                 if((thetaFOR<0 || rpos(0)>L*cos(thetaFOR)) && (Lref<0 || L<=Lref) && (thetaFOV<0 || rpos.dot(steer)>L*cos(thetaFOV))){
-                    track.push_back(Track3D(f,crs,manager->getTime(),fpos,f->vel(crs)));
+                    // Track3D::velはFREE_VECTORなので、目標の速度もFREE_VECTORとしてcrsに変換する。
+                    track.push_back(Track3D(f,crs,manager->getTime(),fpos,f->vel.asTypeOf(CoordinateType::FREE_VECTOR)(crs)));
                 }else{
                 }
             }
@@ -422,7 +471,7 @@ void MissileSensor::control(){
                     p.getCRS(),
                     p.getTime(),
                     p(),
-                    v(p.getCRS())
+                    v.asTypeOf(CoordinateType::FREE_VECTOR)(p.getCRS())
                 ).extrapolateTo(manager->getTime());
             }
             estTPos=target.pos.transformTo(getParentCRS());

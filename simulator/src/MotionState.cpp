@@ -336,6 +336,117 @@ Eigen::Vector3d MotionState::relAtoH(const Eigen::Vector3d &v,const Eigen::Vecto
     return relPtoH(relAtoP(v,r,another),absAtoP(r,r,another),dstAxisOrder,onSurface);
 }
 
+//(2')自由ベクトルの変換 (transformation of "free vector")
+Eigen::Vector3d MotionState::vecBtoP(const Eigen::Vector3d &v) const{
+    return vecBtoP(v,Eigen::Vector3d::Zero());
+}
+Eigen::Vector3d MotionState::vecPtoB(const Eigen::Vector3d &v) const{
+    return vecPtoB(v,Eigen::Vector3d::Zero());
+}
+Eigen::Vector3d MotionState::vecHtoP(const Eigen::Vector3d &v,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecHtoP(v,Eigen::Vector3d::Zero(),dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecPtoH(const Eigen::Vector3d &v,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecPtoH(v,Eigen::Vector3d::Zero(),dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecHtoB(const Eigen::Vector3d &v,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecHtoB(v,Eigen::Vector3d::Zero(),dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecBtoH(const Eigen::Vector3d &v,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecBtoH(v,Eigen::Vector3d::Zero(),dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecBtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    return vecBtoA(v,Eigen::Vector3d::Zero(),another);
+}
+Eigen::Vector3d MotionState::vecAtoB(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    return vecAtoB(v,Eigen::Vector3d::Zero(),another);
+}
+Eigen::Vector3d MotionState::vecPtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    return vecPtoA(v,Eigen::Vector3d::Zero(),another);
+}
+Eigen::Vector3d MotionState::vecAtoP(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    return vecAtoP(v,Eigen::Vector3d::Zero(),another);
+}
+Eigen::Vector3d MotionState::vecHtoA(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecHtoA(v,Eigen::Vector3d::Zero(),another,dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecAtoH(const Eigen::Vector3d &v,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecAtoH(v,Eigen::Vector3d::Zero(),another,dstAxisOrder,onSurface);
+}
+
+Eigen::Vector3d MotionState::vecBtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r) const{
+    return fromCartesian(q.transformVector(v));
+}
+Eigen::Vector3d MotionState::vecPtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r) const{
+    return q.conjugate().transformVector(toCartesian(v));
+}
+Eigen::Vector3d MotionState::vecHtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder,bool onSurface) const{
+    if(!crs){
+        throw std::runtime_error("MotionState without CRS cannot be converted to another CRS.");
+    }
+    if(checkTopocentricCartesianAxisOrder(dstAxisOrder)){
+        return crs->transformFromTopocentricCRS(v,r,time,CoordinateType::FREE_VECTOR,pos(),dstAxisOrder,onSurface);
+    }else if(checkBodyCartesianAxisOrder(dstAxisOrder)){
+        if(!isValid()){validate();}
+        auto qSwap=qToFSDFromNED.conjugate()*getAxisSwapQuaternion(dstAxisOrder,"FSD");
+        auto vNED=qSwap.transformVector(v);
+        auto rNED=qSwap.transformVector(r);
+        return crs->transformFromTopocentricCRS(vNED,rNED,time,CoordinateType::FREE_VECTOR,pos(),"NED",onSurface);
+    }else{
+        throw std::runtime_error("'"+dstAxisOrder+"' is not a valid dstAxisOrder.");
+    }
+}
+Eigen::Vector3d MotionState::vecPtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder,bool onSurface) const{
+    if(!crs){
+        throw std::runtime_error("MotionState without CRS cannot be converted to another CRS.");
+    }
+    if(checkTopocentricCartesianAxisOrder(dstAxisOrder)){
+        return crs->transformToTopocentricCRS(v,r,time,CoordinateType::FREE_VECTOR,pos(),dstAxisOrder,onSurface);
+    }else if(checkBodyCartesianAxisOrder(dstAxisOrder)){
+        auto vNED=crs->transformToTopocentricCRS(v,r,time,CoordinateType::FREE_VECTOR,pos(),"NED",onSurface);
+        if(!isValid()){validate();}
+        return (getAxisSwapQuaternion("FSD",dstAxisOrder)*qToFSDFromNED).transformVector(vNED);
+    }else{
+        throw std::runtime_error("'"+dstAxisOrder+"' is not a valid dstAxisOrder.");
+    }
+}
+Eigen::Vector3d MotionState::vecHtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecPtoB(vecHtoP(v,r,dstAxisOrder,onSurface),absHtoP(r,r,dstAxisOrder,onSurface));
+}
+Eigen::Vector3d MotionState::vecBtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::string& dstAxisOrder,bool onSurface) const{
+    return vecPtoH(vecBtoP(v,r),absBtoP(r,r),dstAxisOrder,onSurface);
+}
+Eigen::Vector3d MotionState::vecBtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    //self系⇛another系
+    return vecPtoA(vecBtoP(v,r),absBtoP(r,r),another);
+}
+Eigen::Vector3d MotionState::vecAtoB(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    //another系⇛self系
+    return vecPtoB(vecAtoP(v,r,another),absAtoP(r,r,another));
+}
+Eigen::Vector3d MotionState::vecPtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    //parent系⇛another系
+    if(!crs){
+        throw std::runtime_error("MotionState without CRS cannot be converted to another CRS.");
+    }
+    return crs->transformTo(v,r,time,another,CoordinateType::FREE_VECTOR)();
+}
+Eigen::Vector3d MotionState::vecAtoP(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another) const{
+    //another系⇛parent系
+    if(!crs){
+        throw std::runtime_error("MotionState without CRS cannot be converted to another CRS.");
+    }
+    return crs->transformFrom(v,r,time,another,CoordinateType::FREE_VECTOR)();
+}
+Eigen::Vector3d MotionState::vecHtoA(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder,bool onSurface) const{
+    //horizontal系⇛another系
+    return vecPtoA(vecHtoP(v,r,dstAxisOrder,onSurface),absHtoP(r,r,dstAxisOrder,onSurface),another);
+}
+Eigen::Vector3d MotionState::vecAtoH(const Eigen::Vector3d &v,const Eigen::Vector3d &r,const std::shared_ptr<CoordinateReferenceSystem>& another,const std::string& dstAxisOrder,bool onSurface) const{
+    //another系⇛horizontal系
+    return vecPtoH(vecAtoP(v,r,another),absAtoP(r,r,another),dstAxisOrder,onSurface);
+}
+
 //(3)絶対位置ベクトルの変換 (transformation of "absolute" position)
 Eigen::Vector3d MotionState::absBtoP(const Eigen::Vector3d &v) const{
     return absBtoP(v,Eigen::Vector3d::Zero());
@@ -928,6 +1039,31 @@ void exportMotionState(py::module &m)
     .def("relAtoP",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::relAtoP,py::const_))
     .def("relHtoA",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::relHtoA,py::const_),"v"_a,"r"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
     .def("relAtoH",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::relAtoH,py::const_),"v"_a,"r"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    //(2')自由ベクトルの変換 (transformation of "free vector")
+    .def("vecBtoP",py::overload_cast<const Eigen::Vector3d&>(&MotionState::vecBtoP,py::const_))
+    .def("vecPtoB",py::overload_cast<const Eigen::Vector3d&>(&MotionState::vecPtoB,py::const_))
+    .def("vecHtoP",py::overload_cast<const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecHtoP,py::const_),"v"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecPtoH",py::overload_cast<const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecPtoH,py::const_),"v"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecHtoB",py::overload_cast<const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecHtoB,py::const_),"v"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecBtoH",py::overload_cast<const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecBtoH,py::const_),"v"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecBtoA",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecBtoA,py::const_))
+    .def("vecAtoB",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecAtoB,py::const_))
+    .def("vecPtoA",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecPtoA,py::const_))
+    .def("vecAtoP",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecAtoP,py::const_))
+    .def("vecHtoA",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::vecHtoA,py::const_),"v"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecAtoH",py::overload_cast<const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::vecAtoH,py::const_),"v"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecBtoP",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&>(&MotionState::vecBtoP,py::const_))
+    .def("vecPtoB",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&>(&MotionState::vecPtoB,py::const_))
+    .def("vecHtoP",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecHtoP,py::const_),"v"_a,"r"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecPtoH",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecPtoH,py::const_),"v"_a,"r"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecHtoB",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecHtoB,py::const_),"v"_a,"r"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecBtoH",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::string&,bool>(&MotionState::vecBtoH,py::const_),"v"_a,"r"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecBtoA",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecBtoA,py::const_))
+    .def("vecAtoB",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecAtoB,py::const_))
+    .def("vecPtoA",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecPtoA,py::const_))
+    .def("vecAtoP",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&>(&MotionState::vecAtoP,py::const_))
+    .def("vecHtoA",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::vecHtoA,py::const_),"v"_a,"r"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
+    .def("vecAtoH",py::overload_cast<const Eigen::Vector3d&,const Eigen::Vector3d&,const std::shared_ptr<CoordinateReferenceSystem>&,const std::string&,bool>(&MotionState::vecAtoH,py::const_),"v"_a,"r"_a,"another"_a,"dstAxisOrder"_a="FSD","onSurface"_a=false)
     //(3)絶対位置ベクトルの変換 (transformation of "absolute" position)
     .def("absBtoP",py::overload_cast<const Eigen::Vector3d&>(&MotionState::absBtoP,py::const_))
     .def("absPtoB",py::overload_cast<const Eigen::Vector3d&>(&MotionState::absPtoB,py::const_))

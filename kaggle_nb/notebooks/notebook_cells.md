@@ -1,5 +1,16 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12：配布版1.1.0の最初のCPU疎通は未実行**
+今回用は[新版7戦CPU疎通Notebook](simulator_v110_cpu_smoke.ipynb)と
+[貼付4セル](simulator_v110_cpu_smoke_cells.md)。CPU・Internet Off・Private、
+Inputはdefence-ai4保存版2 Outputと新版専用Private Dataset。
+別Input用zipは`zip_data/simulator_v1.1.0_kaggle_input.zip`。
+旧bundleと同じKaggle imageを指定し、復元後に新版wheel9個をSHA検査してforce-reinstallする。
+BenchMark同士1戦の原票検査成功後だけH4/L50の両陣営6戦へ進む。診断7戦・性能加算0・自動採用なし。
+ローカルのfixtureは合格、実モデルロード・実対戦・提出互換性は未確認。
+[移行・入力・検査条件](../../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)。
+以下の旧Notebookの再現手順・旧成績と区別する。
+
 **2026-10-08：次候補NR1は設計・保存軌跡診断まで完了**。元NN射撃が全ゲート成立時だけ、同ゲート成立候補のraw RNorm最小へ変更（元最小同値は保持）。規則b6051e8を事前保存、全通常A80試合/94,095判断で106変更機会を確認したが、実射撃・性能は未測定。読取り8→動作8→新20seed26100810〜29の160比較、計176戦/28 Notebookを固定。8確認点/全SHA/別算術/19 fixture/全カード/seed非重複は合格。Agent/Notebook/監視器未接続、外部Input206/207/208等のlive再GETと新slug割当は未実施。新規対戦/NN/学習/POST/性能追加0、実行中0、Mac常時稼働不要。最初同CPU1対から固定Python3.10 workerで接続診断する。旧EP2は225まで完了・不採用、現行Agent/L50/ZIP/no_candidate_selectedと失敗記録は保持。
 [NR1の固定計画・未確認事項](../../experiments/2026-10-08_normalized-range-ranking/result.md) / [次の実装](../../experiments/2026-10-08_normalized-range-ranking/next_steps.md)。以下は以前の履歴。
 

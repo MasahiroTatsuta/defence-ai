@@ -234,6 +234,7 @@ void exportCoordinate(py::module &m){
         ,"DIRECTION"
         ,"VELOCITY"
         ,"ANGULAR_VELOCITY"
+        ,"FREE_VECTOR"
     );
 
     expose_common_class<Coordinate>(m,"Coordinate")
