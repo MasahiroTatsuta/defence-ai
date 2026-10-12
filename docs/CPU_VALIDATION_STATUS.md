@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**初回8診断を全回収・独立再検査（2026-10-12）**: defence-ai237 v1/kernel138290974 complete、90原本/5,562,899 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・環境/Agent/固定重みを照合。初回8/8成功・失敗0、2.188604〜2.346054秒、最大RSS0.900375 GiB。4同CPU対の観測/NN/hidden/315state/行動/乱数前後SHAが完全一致し、今回の計測中立性を確認。root forwardの4回合計は1.925311〜2.068784秒（全体87.97〜88.24%）、重み読込み0.109428〜0.116346秒。短縮対象は初回推論内部へ絞るが、内部原因・短縮効果は未確認。phase 1計測完了、次はphase 2の内部切分けと短縮案実装。対戦完走/性能追加0、旧233失敗1件・旧300戦failed_not_evaluable/no_candidate_selectedとAgent/L50/ZIPを保持。監視は18:31:18 JST回収完了、両PID終了・実行中/回収待ち0、追加Save/再POST・Mac常時稼働不要。今回新規対戦/推論/学習/POST/ローカルnative0。以下は以前の履歴。
+[回収結果・内訳・残る段階](../experiments/2026-10-12_v110-cold-action-recovery/result.md)。
+
 **初回処理の8診断を237で開始（2026-10-12 16:56:47 JST）**: 変更前7d786f3、計画36db20e、実装1f0c025/軽量8群と旧Policyテスト合格後にPOST一度。237 v1/kernel138290974 running、実4セル/image/CPU/offline/Private/Input226 v1＋新Dataset v1をGET照合。失敗seed26101242/L50対BM・H4の赤青をcapture_only/phase_timing同CPU対として8冷process、最初のチーム行動だけを3秒/7.5 GiB/warmupなしで測り終了。構築/torch.load/state適用/forward/分布/sampleのspanと観測/NN/hidden/315state/行動/RNG前後SHAを比較。タイムアウトは診断失敗として保持、性能/完走0。内訳・計測中立性・短縮効果は未回収。監視65961/caffeinate65962がGET回収・独立検査まで継続、追加Save/再POST不要、終了までMac電源/通信・蓋を開ける。旧300戦停止/失敗1件/原本とAgent/L50/ZIP/no_candidate_selectedを保持。以下は以前の履歴。
 [診断条件・実行・回収](../experiments/2026-10-12_v110-cold-action/result.md)。
 

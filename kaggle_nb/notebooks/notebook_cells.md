@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**初回8診断を全回収・独立再検査（2026-10-12）**: defence-ai237 v1/kernel138290974 complete、90原本/5,562,899 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・環境/Agent/固定重みを照合。初回8/8成功・失敗0、2.188604〜2.346054秒、最大RSS0.900375 GiB。4同CPU対の観測/NN/hidden/315state/行動/乱数前後SHAが完全一致し、今回の計測中立性を確認。root forwardの4回合計は1.925311〜2.068784秒（全体87.97〜88.24%）、重み読込み0.109428〜0.116346秒。短縮対象は初回推論内部へ絞るが、内部原因・短縮効果は未確認。phase 1計測完了、次はphase 2の内部切分けと短縮案実装。対戦完走/性能追加0、旧233失敗1件・旧300戦failed_not_evaluable/no_candidate_selectedとAgent/L50/ZIPを保持。監視は18:31:18 JST回収完了、両PID終了・実行中/回収待ち0、追加Save/再POST・Mac常時稼働不要。今回新規対戦/推論/学習/POST/ローカルnative0。以下は以前の履歴。
+[回収結果・内訳・残る段階](../../experiments/2026-10-12_v110-cold-action-recovery/result.md)。
+
 **2026-10-12 16:56 JST：初回行動8診断をdefence-ai237版1で開始（running）。**
 Input226 v1＋新版Dataset v1・CPU/offline/Private/固定image、同seed26101242でL50対BM/H4赤青の計測なし/内訳計測を比較。
 最初のチーム行動だけを3秒で測り終了、対戦完走/性能加算0。内訳・中立性は回収前で未確認。

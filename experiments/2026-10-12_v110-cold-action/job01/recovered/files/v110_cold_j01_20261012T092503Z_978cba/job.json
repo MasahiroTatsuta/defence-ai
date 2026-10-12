@@ -1,0 +1,76 @@
+{
+  "job": 1,
+  "name": "job01",
+  "slug": "defence-ai237",
+  "version": 1,
+  "requires": [],
+  "run_prefix": "v110_cold_j01_",
+  "timeout_seconds": 3600,
+  "notebook": "kaggle_nb/notebooks/v110_cold_action.ipynb",
+  "schedule": [
+    {
+      "condition": "L50_BenchMark",
+      "agent": "SubmissionAgent",
+      "opponent": "Agents/BenchMark",
+      "color": "Blue",
+      "seed": 26101242,
+      "mode": "capture_only"
+    },
+    {
+      "condition": "L50_BenchMark",
+      "agent": "SubmissionAgent",
+      "opponent": "Agents/BenchMark",
+      "color": "Blue",
+      "seed": 26101242,
+      "mode": "phase_timing"
+    },
+    {
+      "condition": "L50_BenchMark",
+      "agent": "SubmissionAgent",
+      "opponent": "Agents/BenchMark",
+      "color": "Red",
+      "seed": 26101242,
+      "mode": "capture_only"
+    },
+    {
+      "condition": "L50_BenchMark",
+      "agent": "SubmissionAgent",
+      "opponent": "Agents/BenchMark",
+      "color": "Red",
+      "seed": 26101242,
+      "mode": "phase_timing"
+    },
+    {
+      "condition": "L50_H4",
+      "agent": "SubmissionAgent",
+      "opponent": "H4",
+      "color": "Blue",
+      "seed": 26101242,
+      "mode": "capture_only"
+    },
+    {
+      "condition": "L50_H4",
+      "agent": "SubmissionAgent",
+      "opponent": "H4",
+      "color": "Blue",
+      "seed": 26101242,
+      "mode": "phase_timing"
+    },
+    {
+      "condition": "L50_H4",
+      "agent": "SubmissionAgent",
+      "opponent": "H4",
+      "color": "Red",
+      "seed": 26101242,
+      "mode": "capture_only"
+    },
+    {
+      "condition": "L50_H4",
+      "agent": "SubmissionAgent",
+      "opponent": "H4",
+      "color": "Red",
+      "seed": 26101242,
+      "mode": "phase_timing"
+    }
+  ]
+}

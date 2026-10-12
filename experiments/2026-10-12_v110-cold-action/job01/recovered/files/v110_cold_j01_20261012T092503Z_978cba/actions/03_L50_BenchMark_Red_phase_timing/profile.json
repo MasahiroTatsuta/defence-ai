@@ -1,0 +1,803 @@
+{
+  "status": "first_action_complete",
+  "card": {
+    "condition": "L50_BenchMark",
+    "agent": "SubmissionAgent",
+    "opponent": "Agents/BenchMark",
+    "color": "Red",
+    "seed": 26101242,
+    "mode": "phase_timing"
+  },
+  "mode": "phase_timing",
+  "distribution_version": "1.1.0",
+  "python_version": [
+    3,
+    10,
+    12
+  ],
+  "python_executable": "/tmp/defence_submission_venv310/bin/python",
+  "rng_seed_sources": [
+    "random",
+    "numpy",
+    "torch",
+    "simulator"
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "team_action_seconds": {
+    "Red": [
+      2.34605430099964
+    ],
+    "Blue": []
+  },
+  "target_attempted": true,
+  "target_completed": true,
+  "target_exception": null,
+  "exception": null,
+  "includes_first_model_load": true,
+  "model_warmup": false,
+  "peak_rss_bytes": 965021696,
+  "spans": [
+    {
+      "id": 0,
+      "parent": null,
+      "label": "model_construct",
+      "status": "complete",
+      "seconds": 0.1171249760000137
+    },
+    {
+      "id": 1,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0010575420001259772
+    },
+    {
+      "id": 2,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00023081799918145407
+    },
+    {
+      "id": 3,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.002232750999610289
+    },
+    {
+      "id": 4,
+      "parent": 3,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00041478999992250465
+    },
+    {
+      "id": 5,
+      "parent": 3,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.000925211000321724
+    },
+    {
+      "id": 6,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010439099969516974
+    },
+    {
+      "id": 7,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.001698154999758117
+    },
+    {
+      "id": 8,
+      "parent": 7,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00033422100023017265
+    },
+    {
+      "id": 9,
+      "parent": 7,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005325330002960982
+    },
+    {
+      "id": 10,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00038409999979194254
+    },
+    {
+      "id": 11,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010574199950497132
+    },
+    {
+      "id": 12,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0017173480000565178
+    },
+    {
+      "id": 13,
+      "parent": 12,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003974250003011548
+    },
+    {
+      "id": 14,
+      "parent": 12,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005122160000610165
+    },
+    {
+      "id": 15,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00011286399967502803
+    },
+    {
+      "id": 16,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.001709559000119043
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003937800001949654
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005068680002295878
+    },
+    {
+      "id": 19,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003190870002072188
+    },
+    {
+      "id": 20,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00012931399942317512
+    },
+    {
+      "id": 21,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0018771349996313802
+    },
+    {
+      "id": 22,
+      "parent": 21,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003913630007446045
+    },
+    {
+      "id": 23,
+      "parent": 21,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005323200002749218
+    },
+    {
+      "id": 24,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010555600056250114
+    },
+    {
+      "id": 25,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0017195469999933266
+    },
+    {
+      "id": 26,
+      "parent": 25,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003985879993706476
+    },
+    {
+      "id": 27,
+      "parent": 25,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005294470001899754
+    },
+    {
+      "id": 28,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003237000000808621
+    },
+    {
+      "id": 29,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00012823099950765027
+    },
+    {
+      "id": 30,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0017781930000637658
+    },
+    {
+      "id": 31,
+      "parent": 30,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003776200001084362
+    },
+    {
+      "id": 32,
+      "parent": 30,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.000544065999747545
+    },
+    {
+      "id": 33,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.969299935619347e-05
+    },
+    {
+      "id": 34,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.001801393999812717
+    },
+    {
+      "id": 35,
+      "parent": 34,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003839860000880435
+    },
+    {
+      "id": 36,
+      "parent": 34,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005917550006415695
+    },
+    {
+      "id": 37,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00034515600054874085
+    },
+    {
+      "id": 38,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010714700056269066
+    },
+    {
+      "id": 39,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.001811481000004278
+    },
+    {
+      "id": 40,
+      "parent": 39,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003878839997923933
+    },
+    {
+      "id": 41,
+      "parent": 39,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005463640000016312
+    },
+    {
+      "id": 42,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.62349995461409e-05
+    },
+    {
+      "id": 43,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0018779990004986757
+    },
+    {
+      "id": 44,
+      "parent": 43,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0004147989993725787
+    },
+    {
+      "id": 45,
+      "parent": 43,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005428610002127243
+    },
+    {
+      "id": 46,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00031265699999494245
+    },
+    {
+      "id": 47,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010045300041383598
+    },
+    {
+      "id": 48,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0017538890006107977
+    },
+    {
+      "id": 49,
+      "parent": 48,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003757089998543961
+    },
+    {
+      "id": 50,
+      "parent": 48,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.0005289520004225778
+    },
+    {
+      "id": 51,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.79449996520998e-05
+    },
+    {
+      "id": 52,
+      "parent": 0,
+      "label": "makeLayer:ResidualBlock",
+      "status": "complete",
+      "seconds": 0.0017967370004043914
+    },
+    {
+      "id": 53,
+      "parent": 52,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003887820003001252
+    },
+    {
+      "id": 54,
+      "parent": 52,
+      "label": "makeLayer:BatchNorm1d",
+      "status": "complete",
+      "seconds": 0.000556916999812529
+    },
+    {
+      "id": 55,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00011467400054243626
+    },
+    {
+      "id": 56,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0006629800000155228
+    },
+    {
+      "id": 57,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010652000037225662
+    },
+    {
+      "id": 58,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0013141420004103566
+    },
+    {
+      "id": 59,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00014087500039750012
+    },
+    {
+      "id": 60,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0005591310000454541
+    },
+    {
+      "id": 61,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.000512378000166791
+    },
+    {
+      "id": 62,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00012059799973940244
+    },
+    {
+      "id": 63,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003462329996182234
+    },
+    {
+      "id": 64,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.0001018980001390446
+    },
+    {
+      "id": 65,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00030663100005767774
+    },
+    {
+      "id": 66,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00041460600004938897
+    },
+    {
+      "id": 67,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00012357600007817382
+    },
+    {
+      "id": 68,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00035300099989399314
+    },
+    {
+      "id": 69,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.52299997152295e-05
+    },
+    {
+      "id": 70,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0002935700003945385
+    },
+    {
+      "id": 71,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003218199999537319
+    },
+    {
+      "id": 72,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00011837300007755402
+    },
+    {
+      "id": 73,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003384750007171533
+    },
+    {
+      "id": 74,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.988999954657629e-05
+    },
+    {
+      "id": 75,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0002890519999709795
+    },
+    {
+      "id": 76,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00036291499964136165
+    },
+    {
+      "id": 77,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.834299999056384e-05
+    },
+    {
+      "id": 78,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003444799995122594
+    },
+    {
+      "id": 79,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.065999984159134e-05
+    },
+    {
+      "id": 80,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00029947700022603385
+    },
+    {
+      "id": 81,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00032589599959464977
+    },
+    {
+      "id": 82,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00010521399963181466
+    },
+    {
+      "id": 83,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.000326286000017717
+    },
+    {
+      "id": 84,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 9.439600034966134e-05
+    },
+    {
+      "id": 85,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003105929999946966
+    },
+    {
+      "id": 86,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0004298799995012814
+    },
+    {
+      "id": 87,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003435870003158925
+    },
+    {
+      "id": 88,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 0.00012204900031065335
+    },
+    {
+      "id": 89,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.00029630799963342724
+    },
+    {
+      "id": 90,
+      "parent": 0,
+      "label": "makeLayer:ReLU",
+      "status": "complete",
+      "seconds": 8.984000032796757e-05
+    },
+    {
+      "id": 91,
+      "parent": 0,
+      "label": "makeLayer:Linear",
+      "status": "complete",
+      "seconds": 0.0003234149999116198
+    },
+    {
+      "id": 92,
+      "parent": null,
+      "label": "torch_load",
+      "status": "complete",
+      "seconds": 0.11537589999988995
+    },
+    {
+      "id": 93,
+      "parent": null,
+      "label": "load_state_dict",
+      "status": "complete",
+      "seconds": 0.023752602999593364
+    },
+    {
+      "id": 94,
+      "parent": null,
+      "label": "forward",
+      "status": "complete",
+      "seconds": 1.9774850000003426
+    },
+    {
+      "id": 95,
+      "parent": null,
+      "label": "distribution",
+      "status": "complete",
+      "seconds": 0.002046682000582223
+    },
+    {
+      "id": 96,
+      "parent": null,
+      "label": "sample",
+      "status": "complete",
+      "seconds": 0.0007431860003634938
+    },
+    {
+      "id": 97,
+      "parent": null,
+      "label": "forward",
+      "status": "complete",
+      "seconds": 0.02297518100021989
+    },
+    {
+      "id": 98,
+      "parent": null,
+      "label": "distribution",
+      "status": "complete",
+      "seconds": 0.002153273999283556
+    },
+    {
+      "id": 99,
+      "parent": null,
+      "label": "sample",
+      "status": "complete",
+      "seconds": 0.0008067210001172498
+    },
+    {
+      "id": 100,
+      "parent": null,
+      "label": "forward",
+      "status": "complete",
+      "seconds": 0.03558623300068575
+    },
+    {
+      "id": 101,
+      "parent": null,
+      "label": "distribution",
+      "status": "complete",
+      "seconds": 0.0017875980001917924
+    },
+    {
+      "id": 102,
+      "parent": null,
+      "label": "sample",
+      "status": "complete",
+      "seconds": 0.0005612489994746284
+    },
+    {
+      "id": 103,
+      "parent": null,
+      "label": "forward",
+      "status": "complete",
+      "seconds": 0.03273754299971188
+    },
+    {
+      "id": 104,
+      "parent": null,
+      "label": "distribution",
+      "status": "complete",
+      "seconds": 0.002581499000370968
+    },
+    {
+      "id": 105,
+      "parent": null,
+      "label": "sample",
+      "status": "complete",
+      "seconds": 0.0013019089992667432
+    }
+  ],
+  "hashes": {
+    "input": "973e07a7e97bc03c3342e52e82261c47ef9cdeb70527b4fb15dff00d9e360cdb",
+    "rng_before": "61abed765046d7c8eb845f58b026bd9a4910f493e4f0dedb3dc51edae1e1b93d",
+    "rng_after": "ee43e5e255496339ccae931d24c005a5a61de2d011edcda2e9443e2871920750",
+    "nn": "9de35ee268d8adc3b4fd59553fd02d640ff0ecf2d3120b879e92e7570b48a942",
+    "hidden": "701740c61c71a7b98fb0a025162d368d7e52145cf7ccc4772d541df4165e3e49",
+    "model": "d1ef93ce208a61a1747fbb2ccde838370fb9de8126986a0d3907b97b0cba7014",
+    "action": "0ecc29f16db10ad42b236f5bf0af02d70847854b26f1a39e91bdd24e00be0513"
+  },
+  "forward_calls": 4,
+  "model_count": 1,
+  "state_tensors": 315,
+  "finite_model_state": true,
+  "performance_samples_added": 0,
+  "native_steps_after_target_action": 0
+}
