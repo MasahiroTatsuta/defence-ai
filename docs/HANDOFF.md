@@ -1,4 +1,7 @@
-# 引き継ぎ資料（最新更新: 2026-10-12）
+# 引き継ぎ資料（最新更新: 2026-10-13）
+
+**PC容量整理完了（2026-10-13）**: 空き5.461→31.106 GiB、実測25.645 GiB増。再生成キャッシュと未使用インストール残骸を削除し、ユーザー許可後にMySQLエラーログ2本を各末尾10MiBへ縮小、古いCodex/Claude実行ファイルと未使用Xcode本体を削除。現行＋直前のツール版、会話・設定、Command Line Tools、MySQL本体、Agent/重み/ZIP/配布物/実験原本/Git/評価用venvは保持。使用中Chrome署名コピーとOS保護領域は保持。監視71911/caffeinate71912生存、整理後は正式210/300戦、job08/09実行中・job10待機。残試合の独立回収は未実施、旧233失敗も保持。Mac電源/通信・蓋を開ける継続条件は不変。
+[削除内容・許可・容量実測](../experiments/2026-10-13_disk-cleanup/result.md)。
 
 **新版300戦の残120戦を240で再開（2026-10-12 22:41 JST）**: 239で約84%の初回短縮・全4条件の8完走/全行動/得点一致を確認後、変更前98d38a4/計画3349b89/実装1b7f8c8・軽量10群合格。旧227〜232の正式180戦を全原票/全SHA・live保存版/実4セル/image/CPU/Private/offline/Input版で再検査し一度だけ参照。旧233の15部分完走/失敗1件/lockと旧300戦failed_not_evaluableを保持。元予定後半120戦を同seed/順序で新240〜243各v1へ固定し、240 v1/kernel138336850へPOST一度、保存4セルSHA/固定image/CPU/Private/offline/Input226 v1＋新版Dataset v1をGET照合しrunning。239と同SHAの候補2ファイルを別workだけに配置、元Agent/L50/ZIP/nativeと初回込み3秒/7.5GiB/warmupなしを保持。通常対戦計測・原票検査とScope実呼出し/復元/entry-exit一致を確認する。正式180/300、新検証0/120・最初30実行中/残90待機、全300までnot_evaluable/no_candidate_selected。最初30原票合格後だけ最大2並列で残90開始/全回収/独立集計、異常で新規停止・他系統回収。主/副/50seed単位SE/2SE条件は元計画不変、自動採用なし。監視71911/caffeinate71912生存、追加Save/POST不要、終了までMac電源/通信・蓋を開ける。以下は以前の履歴。
 [再利用180戦の由来・新120戦の条件と実行記録](../experiments/2026-10-12_v110-baseline-resume/result.md)。
