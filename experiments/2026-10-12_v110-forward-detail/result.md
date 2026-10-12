@@ -1,5 +1,8 @@
 # 初回forward内部の切分け（2026-10-12）
 
+**初回forward内部の8診断を238で開始（2026-10-12 18:53 JST）**: 変更前14ec28d/計画a2a6c18/実装323a709と軽量11群・旧Policyテスト合格後、defence-ai238 v1/kernel138311010へPOST一度。実保存4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をGET照合しrunning。237の4同CPU対厳密一致を保持し、同seed26101242・対BM/H4赤青・capture_only/phase_timingの8冷processで、子Module.forwardの包含spanと最初のroot forwardだけのcProfile（関数自己/包含時間・呼出元）を追加する。forward hook/warmupなし、初回構築/重み読込み込み3秒/RSS7.5 GiB。診断検証0/8・性能0、内部原因/短縮案の効果は未確認、既存Agent/L50/ZIP/no_candidate_selectedと旧233失敗1件/旧300戦停止を保持。監視69157/caffeinate69158がGET全回収・独立検査まで継続、追加Save/再POST不要、終了までMac電源/通信と蓋を開いた状態を維持。以下は以前の履歴。
+[受理](job01/launch/accepted.json) / [監視状態](controller_state.json)。以下は固定条件。
+
 変更前14ec28d、計画a2a6c18。237で最初のforwardが約1.9秒、同じチーム行動の残り3回は1回約0.02〜0.04秒だったため、初回だけの負担を特定する。
 
 元のAgent/L50/提出ZIP/固定runtimeを保持し、8冷processの同CPU診断を用意した。計測版は子Moduleのforwardを戻り値不変のinstanceラッパーで計測し、最初のroot forwardだけcProfileを開始/停止する。forward hookを増やして高速経路条件を変えない。包含span・Python/C関数の自己/包含時間・呼出元を測定後にJSON保存する。ローカルはstdlib/スタブのみで、torch/native/pickleをロードしない。
