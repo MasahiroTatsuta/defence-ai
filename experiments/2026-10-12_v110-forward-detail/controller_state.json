@@ -1,8 +1,90 @@
 {
-  "status": "running",
-  "observed_at": "2026-10-12T09:56:04.114146+00:00",
-  "active_jobs": 1,
+  "status": "complete",
+  "observed_at": "2026-10-12T10:01:17.681311+00:00",
+  "active_jobs": 0,
   "performance_samples_added": 0,
   "auto_adopt": false,
-  "candidate_selected": false
+  "candidate_selected": false,
+  "checks": {
+    "status": "diagnostic_gate_not_passed",
+    "attempted_actions": 8,
+    "completed_actions": 4,
+    "failed_actions": 4,
+    "failures": [
+      {
+        "card": {
+          "condition": "L50_BenchMark",
+          "agent": "SubmissionAgent",
+          "opponent": "Agents/BenchMark",
+          "color": "Blue",
+          "seed": 26101242,
+          "mode": "phase_timing"
+        },
+        "status": "first_action_timeout"
+      },
+      {
+        "card": {
+          "condition": "L50_BenchMark",
+          "agent": "SubmissionAgent",
+          "opponent": "Agents/BenchMark",
+          "color": "Red",
+          "seed": 26101242,
+          "mode": "phase_timing"
+        },
+        "status": "first_action_timeout"
+      },
+      {
+        "card": {
+          "condition": "L50_H4",
+          "agent": "SubmissionAgent",
+          "opponent": "H4",
+          "color": "Blue",
+          "seed": 26101242,
+          "mode": "phase_timing"
+        },
+        "status": "first_action_timeout"
+      },
+      {
+        "card": {
+          "condition": "L50_H4",
+          "agent": "SubmissionAgent",
+          "opponent": "H4",
+          "color": "Red",
+          "seed": 26101242,
+          "mode": "phase_timing"
+        },
+        "status": "first_action_timeout"
+      }
+    ],
+    "pairs": [
+      {
+        "condition": "L50_BenchMark",
+        "color": "Blue",
+        "both_complete": false,
+        "hashes_match": null
+      },
+      {
+        "condition": "L50_BenchMark",
+        "color": "Red",
+        "both_complete": false,
+        "hashes_match": null
+      },
+      {
+        "condition": "L50_H4",
+        "color": "Blue",
+        "both_complete": false,
+        "hashes_match": null
+      },
+      {
+        "condition": "L50_H4",
+        "color": "Red",
+        "both_complete": false,
+        "hashes_match": null
+      }
+    ],
+    "performance_samples_added": 0,
+    "completed_matches": 0,
+    "candidate_selected": false,
+    "auto_adopt": false
+  }
 }

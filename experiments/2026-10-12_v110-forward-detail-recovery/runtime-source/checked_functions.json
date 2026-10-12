@@ -1,0 +1,14 @@
+{
+  "_check_key_padding_mask": {
+    "runtime_member": "defence_submission_venv310/lib/python3.10/site-packages/torch/nn/functional.py",
+    "source_sha256": "0c02464c208daff72bcfcb3f0eed09a136e0766d926c08c4bfd0038eb977bc28",
+    "line": 5981,
+    "source": "def _check_key_padding_mask(\n    key_padding_mask: torch.Tensor, src_len: int, bsz: int\n) -> None:\n    torch._check_with(\n        AssertionError,\n        key_padding_mask.shape[0] == bsz,\n        lambda: f\"Expected key_padded_mask.shape[0] to be {bsz}, but got {key_padding_mask.shape[0]}\",\n    )\n    torch._check_with(\n        AssertionError,\n        key_padding_mask.shape[1] == src_len,\n        lambda: f\"Expected key_padded_mask.shape[1] to be {src_len}, but got {key_padding_mask.shape[1]}\",\n    )"
+  },
+  "_check_with": {
+    "runtime_member": "defence_submission_venv310/lib/python3.10/site-packages/torch/__init__.py",
+    "source_sha256": "9801e75447c7f585545f989f8a21940b60e0c4cc888effb2f08e739664b4b904",
+    "line": 1613,
+    "source": "def _check_with(\n    error_type,\n    cond: _Union[builtins.bool, SymBool],\n    message: _Callable[[], str],\n):  # noqa: F811\n    if not isinstance(cond, (builtins.bool, SymBool)):\n        raise TypeError(f\"cond must be a bool, but got {type(cond)}\")\n\n    from torch.fx.experimental.symbolic_shapes import expect_true\n\n    if expect_true(cond):\n        return\n\n    # error_type must be a subclass of Exception and not subclass of Warning\n    assert issubclass(error_type, Exception) and not issubclass(error_type, Warning)\n\n    if message is None:\n        message_evaluated = (\n            \"Expected cond to be True, but got False. (Could this error \"\n            \"message be improved? If so, please report an enhancement request \"\n            \"to PyTorch.)\"\n        )\n\n    else:\n        if not callable(message):\n            raise TypeError(\"message must be a callable\")\n\n        message_evaluated = str(message())\n\n    raise error_type(message_evaluated)"
+  }
+}

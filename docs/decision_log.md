@@ -1,5 +1,13 @@
 # 意思決定ログ
 
+## 2026-10-12 — 内部診断4件超過を保持、マスク検査からのSymPy初期読込みを確認
+
+**238内部診断を全回収、計測版4件はタイムアウト（2026-10-12）**: defence-ai238 v1/kernel138311010 complete、90原本/14,183,629 bytesの全SHA・実4セル/image/CPU/Private/offline/Input版・環境/Agent/重みを再照合。capture_onlyの4件は2.623224〜2.853621秒で成功し237同条件の観測/NN/hidden/315state/行動/乱数前後SHAすべて一致。詳細計測版4件は3.000502〜3.002388秒で超過、4成功/4失敗・diagnostic_gate_not_passed、全4対の出力中立性は未確認。最大RSS0.902195 GiB。途中cProfile/層別spanにattention→_check_key_padding_mask→torch._check_with→symbolic_shapes→SymPy初期読込み（マスク検査包含2.327537〜2.530719秒）を確認。固定runtimeのSHA/同梱Torch実コードも読取り照合し、成功サイズ検査でもsymbolic_shapesを先にimportする経路を確認。Phase 2は原因経路切分けまで、次は同じ形状検査・数値計算を保ち不要な初期importを避ける単一短縮案。短縮実装/効果/旧233解消は未確認。試合完走/性能追加0、旧233失敗1件/旧300戦failed_not_evaluableとAgent/L50/ZIP/no_candidate_selectedを保持。19:01:17 JST自動回収完了、両PID終了・実行中/回収待ち0、追加Save/POST・Mac常時稼働不要。今回POST/対戦/推論/学習/ローカルnative0。以下は以前の履歴。
+
+重いcProfile/子層計測を3秒の同等性ゲートへ併用した設計は未合格。失敗4件を成功に換算せず、部分時間は通常版の時間へ流用しない。237との厳密一致は238のcapture_only4件でのみ確認できた。次は3秒の範囲内で、通常整数の同じ形状検査を保ってsymbolic importを避ける方法を別版に固定する。モデル/乱数/数値経路の省略、制限緩和や同seed再試行だけによる解消判定は行わない。
+
+[回収結果・初回import経路・次の短縮候補](../experiments/2026-10-12_v110-forward-detail-recovery/result.md)。
+
 ## 2026-10-12 — 初回forward内部の計測を238で開始
 
 **初回forward内部の8診断を238で開始（2026-10-12 18:53 JST）**: 変更前14ec28d/計画a2a6c18/実装323a709と軽量11群・旧Policyテスト合格後、defence-ai238 v1/kernel138311010へPOST一度。実保存4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をGET照合しrunning。237の4同CPU対厳密一致を保持し、同seed26101242・対BM/H4赤青・capture_only/phase_timingの8冷processで、子Module.forwardの包含spanと最初のroot forwardだけのcProfile（関数自己/包含時間・呼出元）を追加する。forward hook/warmupなし、初回構築/重み読込み込み3秒/RSS7.5 GiB。診断検証0/8・性能0、内部原因/短縮案の効果は未確認、既存Agent/L50/ZIP/no_candidate_selectedと旧233失敗1件/旧300戦停止を保持。監視69157/caffeinate69158がGET全回収・独立検査まで継続、追加Save/再POST不要、終了までMac電源/通信と蓋を開いた状態を維持。以下は以前の履歴。
