@@ -3,7 +3,7 @@
 旧 `CLAUDE.md` の詳細を移した背景資料。パス表記は特記がなければリポジトリルート基準。
 作業指示の正本は [`AGENTS.md`](../AGENTS.md)、必須ルールは [`docs/RULES.md`](RULES.md)。
 
-**2026-10-12 配布版1.1.0へ差分移行・CPU検証は未実行**: パッケージ版ASRCAISim1 2.0.1は据え置きでもwheelの中身・物理・観測・対戦条件・得点集計が変更された。`simulator_dist_README.md`と本体/評価/設定/新9wheelは新版へ更新し、HandyRL等の独自修正を保持した。旧配布を保管し、新Private Input用zipとCPU7戦Notebookを準備、軽量検査は合格。実ロード・対戦・性能・提出互換性は未確認。以下の旧構築記録と旧成績は当時の環境によるもの。[事前監査](../experiments/2026-10-12_simulator-v1.1.0-audit/result.md)と[移行・実行条件](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)を参照する。
+**2026-10-12 配布版1.1.0へ差分移行・CPU疎通7戦を確認**: パッケージ版ASRCAISim1 2.0.1は据え置きでもwheelの中身・物理・観測・対戦条件・得点集計が変更された。本体/評価/設定/新9wheelを新版へ更新し、HandyRL等の独自修正を保持。defence-ai226 v1の全7戦完走・エラー0、初回モデルロード込み最大2.545秒/RSS0.954 GiB・CPU4/Python3.10/offlineを回収原票から確認した。FREE_VECTOR・固定L50のCPUロード/両陣営完走、新runtime内wheel由来17,019ファイルSHAは成功。強さの多数戦評価と最終投稿環境の全確認は残る。旧成績は当時の環境によるもので新版に合算しない。[回収結果](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)、[事前監査](../experiments/2026-10-12_simulator-v1.1.0-audit/result.md)、[移行条件](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)を参照する。
 
 **2026-09-14 の運用整理**: 現在地は [`HANDOFF.md`](HANDOFF.md) を優先する。
 対戦評価は Kaggle CPU、RL/ray は Kaggle で実行する。以下の Docker 手順は過去の構築記録と

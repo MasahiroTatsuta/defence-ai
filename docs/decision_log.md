@@ -1,5 +1,12 @@
 # 意思決定ログ
 
+## 2026-10-12 — 新版CPU7戦を回収、動作確認合格・多数戦評価へ
+
+ユーザーの「回収して」を受け、GETのみでdefence-ai226 v1 completeと保存版設定/Input/123成果物一覧・ソース・ログを再確認。自動監視は03:33:34 JSTに7戦独立検査を完了して終了していた。全129原本/3,352,611,069 bytesを再SHA照合し、固定ZIP由来の実Agent12ファイルと7戦原票・公式得点を独立再計算して成功。新wheel9個の17,019ファイルは自動回収時にruntime内で全SHA照合済み。Kaggle metadata lastRunTimeはGETで変わり実行日とも不整合のため、日時証拠は受理記録・Notebook/監視ログとし、それ以外の全metadataを厳密一致で確認した。
+
+7/7完走・エラー0、初回モデルロードを含む最大2.544887420秒/RSS0.953709 GiB、Python3.10.12/CPU4/GPUなし/offlineで制限内。L50の4戦はwarmupなし、結果2勝1敗1分は診断専用として性能標本へ追加しない。新版の動作確認は合格、H4/L50の強さや最終投稿環境の全確認は残る。既知TF metadata競合2件を継承した環境記録を保持し、提出条件を全確認済みとは扱わない。現行Agent/重み/ZIP/no_candidate_selectedと旧版原票を保持。新版の基準・SEは新版多数戦で作り直し、旧版アンカーや成績と合算しない。今回POST/新規対戦/学習0、監視両PID終了・実行中/回収待ち0、Mac常時稼働不要。
+[回収結果・原票・再照合](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。
+
 ## 2026-10-12 — 新版Inputを別登録し、CPU7診断戦を226で開始
 
 ユーザーの「次行きましょう」を受け、新Private Input登録と7診断戦の実開始・自動回収を進めた。変更前ae3b2ec、送信/GET回収/独立検査をa69a000へ保存、readiness JSON文字列への受取修正d499708。自己所有Notebook179件/最大225・226不存在と旧Input defence-ai4 v2 complete/固定imageを認証GETで確認した。新Private Dataset asrc-simulator-v110-20261012 v1を別作成し、ready/Private/版1とGET再取得の11ファイル全SHAを照合。Dataset全zip生成待ちの一時404はGETのみで解消、外部POST再送なし。blob開始POST1・storage PUT1・Dataset作成POST1・Notebook開始POST1、旧Inputを上書きしない。

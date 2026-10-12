@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**新版CPU7診断戦を回収・独立確認、7/7合格（2026-10-12）**: defence-ai226保存版1/kernel138205902はcomplete、全7戦完走・エラー0。初回モデルロード込み行動最大2.544887420秒/RSS0.953709 GiB、Python3.10.12/CPU4/offlineで制限内。新9wheel由来17,019ファイルをruntime内で自動独立照合、今回も全129原本/3,352,611,069 bytes・実Agent12ファイル・保存版/設定/Input/一覧/原票と得点を再検査した。Notebook処理38分49秒、自動回収は03:33:34 JST完了。FREE_VECTOR・有限315テンソル・L50のwarmupなし4戦を実確認。診断性能加算0・採用変更なし/no_candidate_selected維持、旧版成績へ合算しない。強さの統計評価・最終投稿環境の全確認は残る。監視両PID終了・実行中/回収待ち0、追加Save/再開始・Mac常時稼働不要。今回の新規対戦/学習/外部POST0。次は新版の両陣営多数戦によるH4/L50基準再評価。以下は以前の履歴。
+[回収結果・検証範囲・残作業](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。
+
 **新版CPU7診断戦を226保存版1で実行中、検証済み0/7（2026-10-12 02:41 JST）**: 新Private Dataset版1の11ファイル全SHAをGET再取得で照合後、defence-ai226 v1/kernel138205902へPOST一度。保存4セルSHA/image/CPU/Internet Off/Private/Input4 v2・新Dataset v1をGET確認しrunning。監視54532/caffeinate54533がGET回収・独立原票/runtime bytes検査まで自動継続する。最初BenchMark同士1戦→原票合格後H4/L50両陣営6戦、初回3秒/RSS7.5GiB/CPU4/固定Python3.10。nativeロード・マウント・実モデル互換性・完走・性能は未確認、runningだけで成功へ加算しない。性能追加0・自動採用なし。追加Save不要、回収終了までMac電源/通信と蓋を開けた状態を維持する。
 [開始・監視・残検査](../experiments/2026-10-12_simulator-v110-cpu-smoke/result.md)。
 

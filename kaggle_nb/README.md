@@ -2,7 +2,9 @@
 
 Kaggle Notebooks 上で ASRCAISim1 を動かすためのセットアップとバッチ実行スクリプト。
 
-**2026-10-12 配布版1.1.0へコード移行、実Kaggle検証は未実施。**
+**2026-10-12 配布版1.1.0へ移行、CPU疎通7戦は完走・回収検査合格（エラー0）。**
+初回読込み込み最大2.545秒/RSS約0.95 GiB、CPU4/Python3.10/offline。強さの多数戦評価と最終投稿環境の全確認は残る。
+[回収結果・残作業](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。
 `setup.sh`は[新版manifest](distributions/v1.1.0.json)の全wheel/requirements SHAを検査し、
 同名・同版の旧wheelを拒否する。新版専用InputとCPU疎通は
 [移行記録](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)を参照。

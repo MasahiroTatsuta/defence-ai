@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-12）
 
+**新版CPU7診断戦を回収・独立確認、7/7合格（2026-10-12）**: defence-ai226保存版1/kernel138205902はcomplete、全7戦完走・エラー0。初回モデルロード込み行動最大2.544887420秒/RSS0.953709 GiB、Python3.10.12/CPU4/offlineで制限内。新9wheel由来17,019ファイルをruntime内で自動独立照合、今回も全129原本/3,352,611,069 bytes・実Agent12ファイル・保存版/設定/Input/一覧/原票と得点を再検査した。Notebook処理38分49秒、自動回収は03:33:34 JST完了。FREE_VECTOR・有限315テンソル・L50のwarmupなし4戦を実確認。診断性能加算0・採用変更なし/no_candidate_selected維持、旧版成績へ合算しない。強さの統計評価・最終投稿環境の全確認は残る。監視両PID終了・実行中/回収待ち0、追加Save/再開始・Mac常時稼働不要。今回の新規対戦/学習/外部POST0。次は新版の両陣営多数戦によるH4/L50基準再評価。以下は以前の履歴。
+[回収結果・検証範囲・残作業](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。
+
 **新版Private Inputを登録・CPU7診断戦を226で開始（2026-10-12 02:41 JST）**: 実装a69a000/受取形式修正d499708を保存、新Private Dataset masahirotatsuta/asrc-simulator-v110-20261012版1 ready、GET再取得で9wheel＋requirements＋manifestの全11SHA合格。旧Datasetを上書きしない。開始前自己所有179件/最大225・226不存在、旧Input defence-ai4 v2 complete/固定imageをGET確認後、新defence-ai226 v1/kernel138205902へPOST一度。保存4セルSHA/固定image/CPU/GPU・TPU Off/Internet Off/Private/Input4 v2＋新Dataset v1を照合しrunning。Notebook内でBenchMark同士1戦の原票合格後だけH4/L50両陣営6戦、初回モデルロード込み3秒/RSS7.5GiB/CPU4・対戦と原票検査はPython3.10。実検証済み0/7、新版nativeロード・マウント・モデル互換性・完走は未確認。監視54532/caffeinate54533生存、GETのみで成功/失敗の原本回収と独立検査（新runtime内wheel由来bytesも再照合）まで自動継続。診断性能加算0・自動採用なし、Agent/L50/ZIP/no_candidate_selectedと旧原票を保持。追加Save/再POST不要、回収終了までMac電源/通信・蓋を開けた状態を維持。次は保存版の全回収結果と7戦原票を確認し、その後に新版多数戦の基準再評価。以下は以前の履歴。
 [開始・固定Input・監視・未確認事項](../experiments/2026-10-12_simulator-v110-cpu-smoke/result.md)。
 

@@ -1,5 +1,9 @@
 # 配布版1.1.0のKaggle CPU疎通（2026-10-12）
 
+**回収完了（2026-10-12）**: 保存版1 complete、7/7検査合格・対戦エラー0。
+初回モデルロード込み最大2.545秒/RSS0.954 GiB。監視両PID終了・実行中/回収待ち0、Mac常時稼働不要。
+[回収結果・独立照合・残検査](../2026-10-12_simulator-v110-smoke-recovery/result.md)。以下は開始時の履歴。
+
 前回実装 `ae3b2ec` の7診断戦を開始した。2026-10-12 02:41 JSTに保存版1を受理、
 02:41:43 JSTの認証GETでrunningと保存設定を照合。実検証済み0/7で、完走・モデル互換性はまだ未確認。
 新Private Dataset `masahirotatsuta/asrc-simulator-v110-20261012` と

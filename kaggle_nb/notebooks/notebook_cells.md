@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12：新版CPU7戦はdefence-ai226保存版1で完走・回収済み、7/7検査合格・エラー0。**
+初回モデルロード込み最大2.545秒、RSS約0.95 GiB、CPU4/Python3.10/offlineで制限内。
+全原本SHA・原票・新runtimeのwheel由来bytes照合成功。実行中/回収待ち0、監視両PID終了。
+追加Save/再開始・Mac常時稼働不要。強さの確認は新版多数戦で別途行う。
+[回収結果・残検査](../../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。以下は以前の履歴。
+
 **2026-10-12 02:41 JST：新版CPU7診断戦はdefence-ai226保存版1で実行中**。
 新Private Dataset asrc-simulator-v110-20261012版1の全11SHAと、保存4セル/image/CPU/offline/Private/Input版を照合済み。
 実検証済み0/7でnative/モデルロード・完走は未確認。GET監視54532/caffeinate54533が原本回収と独立検査まで自動継続する。
