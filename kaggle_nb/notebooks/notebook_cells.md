@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**239の短縮・全試合同等性を回収完了（2026-10-12）**: defence-ai239 v1/kernel138316933 complete、215原本/18,549,051 bytesを全SHA/実4セル/image/CPU/Private/offline/Input版/元・候補Agent/固定L50で再照合。初回8/8成功・失敗0、元2.157854〜2.209477秒→候補0.348225〜0.360070秒（平均約83.9%短縮）、4対全7SHA一致、SymPy初期import回避・同じ整数形状検査/復元を確認。8試合完走・エラー0、4対の全2,979チーム行動/5,418 NNと勝敗/得点/診断が完全一致。候補行動最大0.397467秒/RSS0.864567 GiB、実Tensor28境界/例外復元/RNG不変も合格。Phase 2短縮・Phase 3の4条件CPU全試合確認まで完了、全seed/最終投稿条件は未確認。性能加算0/自動採用なし、Agent/L50/ZIP/旧233失敗1件/旧300戦failed_not_evaluableを保持。20:15:07 JST全回収完了、両PID終了・実行中/回収待ち0。次は正式180戦を一度だけ保持し同じ予定の残120戦を短縮版で再開、233の15部分完走は加算しない。以下は以前の履歴。
+[全回収・独立検査・短縮効果と次の評価](../../experiments/2026-10-12_v110-static-mask-recovery/result.md)。
+
 **2026-10-12 19:47 JST：整数マスク短縮候補の初回/完走検証をdefence-ai239 v1で開始（running）。**
 固定Input226 v1＋新版Dataset v1/CPU/Private/offline/固定image、実4セルSHAをGET照合。
 [今回用Notebook](v110_static_mask.ipynb)は元/候補8冷診断の完全一致・短縮ゲート後だけ同CPUで8完走を比較する。

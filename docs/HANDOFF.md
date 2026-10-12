@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-12）
 
+**239の短縮・全試合同等性を回収完了（2026-10-12）**: defence-ai239 v1/kernel138316933 complete、215原本/18,549,051 bytesを全SHA/実4セル/image/CPU/Private/offline/Input版/元・候補Agent/固定L50で再照合。初回8/8成功・失敗0、元2.157854〜2.209477秒→候補0.348225〜0.360070秒（平均約83.9%短縮）、4対全7SHA一致、SymPy初期import回避・同じ整数形状検査/復元を確認。8試合完走・エラー0、4対の全2,979チーム行動/5,418 NNと勝敗/得点/診断が完全一致。候補行動最大0.397467秒/RSS0.864567 GiB、実Tensor28境界/例外復元/RNG不変も合格。Phase 2短縮・Phase 3の4条件CPU全試合確認まで完了、全seed/最終投稿条件は未確認。性能加算0/自動採用なし、Agent/L50/ZIP/旧233失敗1件/旧300戦failed_not_evaluableを保持。20:15:07 JST全回収完了、両PID終了・実行中/回収待ち0。次は正式180戦を一度だけ保持し同じ予定の残120戦を短縮版で再開、233の15部分完走は加算しない。以下は以前の履歴。
+[全回収・独立検査・短縮効果と次の評価](../experiments/2026-10-12_v110-static-mask-recovery/result.md)。
+
 **整数マスク短縮案を239で開始（2026-10-12 19:47 JST）**: 変更前07cdd18/計画432a556/実装d69275e、stdlib・スタブ12群と旧Policyテスト合格。確認済みTorchのマスク検査で、通常整数の同じ検査順序/型/文言を保ちsymbolic初期importを避ける候補を別workに配置。CpuPolicy.step中だけ置換しfinally復元、特殊入力は元へ委譲、NN/重み/数値/乱数/warmup/制限は保持。defence-ai239 v1/kernel138316933 running、実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をGET照合。固定seed26101242・対BM/H4赤青の元/候補8初回診断が全7SHA一致・3秒以内・全条件短縮・symbolic import回避を満たした場合のみ、同CPUの8完走比較へ自動継続。全行動の観測/NN/hidden/行動/RNG・得点と通常原票を一致検査。初回検証0/8・完走検証0/8・性能0、実短縮/全試合同等性は未確認。旧233失敗1件/旧300戦failed_not_evaluable/no_candidate_selectedとAgent/L50/ZIPを保持。監視70124/caffeinate70125がGET全回収・独立検査まで継続、追加Save/再POST不要、終了までMac電源/通信・蓋を開いた状態を維持。以下は以前の履歴。
 [単一短縮案・初回/完走ゲートと実行記録](../experiments/2026-10-12_v110-static-mask/result.md)。
 
