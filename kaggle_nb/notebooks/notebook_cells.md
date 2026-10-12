@@ -1,5 +1,12 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12 19:47 JST：整数マスク短縮候補の初回/完走検証をdefence-ai239 v1で開始（running）。**
+固定Input226 v1＋新版Dataset v1/CPU/Private/offline/固定image、実4セルSHAをGET照合。
+[今回用Notebook](v110_static_mask.ipynb)は元/候補8冷診断の完全一致・短縮ゲート後だけ同CPUで8完走を比較する。
+初回検証0/8・完走検証0/8・性能0。3秒/7.5 GiB・warmupなし、短縮効果は未回収。
+監視70124/caffeinate70125がGET全回収・独立検査まで継続、追加Save/POST不要、終了までMac電源/通信・蓋を開ける。
+[実装・条件・実行記録](../../experiments/2026-10-12_v110-static-mask/result.md)。以下は以前の履歴。
+
 **238内部診断を全回収、計測版4件はタイムアウト（2026-10-12）**: defence-ai238 v1/kernel138311010 complete、90原本/14,183,629 bytesの全SHA・実4セル/image/CPU/Private/offline/Input版・環境/Agent/重みを再照合。capture_onlyの4件は2.623224〜2.853621秒で成功し237同条件の観測/NN/hidden/315state/行動/乱数前後SHAすべて一致。詳細計測版4件は3.000502〜3.002388秒で超過、4成功/4失敗・diagnostic_gate_not_passed、全4対の出力中立性は未確認。最大RSS0.902195 GiB。途中cProfile/層別spanにattention→_check_key_padding_mask→torch._check_with→symbolic_shapes→SymPy初期読込み（マスク検査包含2.327537〜2.530719秒）を確認。固定runtimeのSHA/同梱Torch実コードも読取り照合し、成功サイズ検査でもsymbolic_shapesを先にimportする経路を確認。Phase 2は原因経路切分けまで、次は同じ形状検査・数値計算を保ち不要な初期importを避ける単一短縮案。短縮実装/効果/旧233解消は未確認。試合完走/性能追加0、旧233失敗1件/旧300戦failed_not_evaluableとAgent/L50/ZIP/no_candidate_selectedを保持。19:01:17 JST自動回収完了、両PID終了・実行中/回収待ち0、追加Save/POST・Mac常時稼働不要。今回POST/対戦/推論/学習/ローカルnative0。以下は以前の履歴。
 [回収結果・初回import経路・次の短縮候補](../../experiments/2026-10-12_v110-forward-detail-recovery/result.md)。
 
