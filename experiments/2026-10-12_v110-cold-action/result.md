@@ -1,0 +1,22 @@
+# 新版の初回行動内訳診断（2026-10-12）
+
+変更前7d786f3、事前計画36db20e。失敗seed26101242のL50対BenchMark/対H4を赤青で、
+capture_onlyとphase_timingの同CPU対として固定。8診断は各冷状態の別processで、
+最初のL50チーム行動を測った時点で終了する。対戦完走・性能標本は0。
+Input226 v1＋新版Dataset v1、固定image/CPU4/Python3.10/offline、3秒/7.5 GiB、
+warmupなし、Agent/L50/ZIP/旧失敗原本/no_candidate_selectedを保持する。
+
+モデル構築（形状確認のdummy forwardを含む）、torch.load、load_state_dict、root forward、
+分布生成、sampleの内訳を観察する。spanはメモリ内だけに保持し、SHA・保存は測定後。
+capture_onlyも同じ入出力観察経路を使い、componentの時計読取りだけを無効にする。
+両版の観測/NN入出力/hidden/315モデルstate/行動/Python・numpy・torch RNG前後SHAを照合する。
+初回タイムアウトは途中span・例外を保存し、全対成功・中立性確認とは扱わない。
+診断は最初のチーム行動で終了するため、タイムアウト後のランダム代替/native stepへは進まない。
+
+stdlib/スタブ8群と既存RuleBased軽量テストは合格。実CPU計測・中立性・短縮案は未確認。
+新Private CPU Notebook237保存版1を一度だけ開始し、GET監視で全原本回収・独立検査まで継続する。
+実際の受理・実行数はlaunch/controller記録で確認する。Kaggle実行の事前承認は元の継続指示に含まれる。
+今回の診断の結果を見てから、別実行版の短縮案と検証範囲を固定する。
+
+[事前計画](plan.md) / [軽量検査](verification.json) /
+[4セルNotebook](../../kaggle_nb/notebooks/v110_cold_action.ipynb)。
