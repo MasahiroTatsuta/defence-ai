@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12 11:37 JST：新版300戦の最初30戦をdefence-ai227保存版1で開始（running）。**
+保存4セル/image/CPU/offline/Private/Input226 v1＋新版Dataset v1をGET確認、検証0/300。
+最初30戦の全原票合格後だけ残270戦を最大2並列で自動開始・回収。監視59481/caffeinate59482生存。
+追加Save/POST不要、監視完了までMac電源/通信・蓋を開けた状態を維持。
+[開始・監視・残検査](../../experiments/2026-10-12_v110-baseline/result.md)。以下は以前の履歴。
+
 **2026-10-12：新版H4・Learner-50の300戦基準評価を準備。**
 共通50 seedの赤青×3条件、10 Notebook各30戦。最初の30戦原票合格後に最大2並列、失敗時新規停止。
 Input226版1の新版runtime/固定ZIPと新版Private Dataset版1、固定image/CPU4/Python3.10/offline。

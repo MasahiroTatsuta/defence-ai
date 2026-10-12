@@ -1,5 +1,10 @@
 # 配布版1.1.0の基準評価300戦（2026-10-12）
 
+**開始済み（2026-10-12 11:37 JST）**: 実装8a280fcを保存後、[defence-ai227](https://www.kaggle.com/code/masahirotatsuta/defence-ai227)保存版1/kernel138253921へPOST一度。認証GETで実保存4セル/固定image/CPU/GPU・TPU Off/Internet Off/Private/Input226 v1＋新版Dataset v1を照合し、現在running。検証済み0/300、最初30戦の実行中。nativeロード・Inputマウント・torch seed固定後の実完走は回収前のため未確認。job02〜10は未開始。最初30戦の全原票合格後だけ残270戦を最大2並列で自動開始・回収・独立検査。監視59481/caffeinate59482生存、追加Save/再POST不要。監視終了までMacの電源/通信を保ち、蓋を開けた状態を維持する。半日程度を見込み、監視上限24時間。今回の新Dataset/学習/Agent・重み・ZIP変更は0、自動採用なし。
+[開始受理](job01/launch/accepted.json) / [実保存設定](job01/launch/latest-metadata.json) / [監視記録](monitor-start.json)。
+
+以下は計画・検査と運用手順。
+
 新版CPU疎通7/7合格を受け、[事前計画](plan.md)をa258239へ固定した。
 H4対BenchMark、固定Learner-50対BenchMark、Learner-50対H4を各100戦、計300戦。
 各条件は同じ50 seed（26101210〜59）を赤青両方で使い、6戦を同じNotebookへ置く。

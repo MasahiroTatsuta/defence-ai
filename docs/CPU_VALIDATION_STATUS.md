@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**新版基準評価300戦を227で段階開始（2026-10-12 11:37 JST）**: 実装8a280fc/軽量8群合格後にPOST一度、227 v1/kernel138253921 running。実4セル/image/CPU/offline/Private/Input226 v1＋新Dataset v1をGET照合。共通50 seed・H4/BM、L50/BM、L50/H4の赤青各100/計300戦、検証0/300・最初30戦実行中・残270未開始。最初30戦原票合格後だけ最大2並列で後続開始/回収/独立検査、失敗時新規停止・他系統回収。監視59481/caffeinate59482生存、追加Save/POST不要、完了までMac電源/通信・蓋を開いた状態を維持。半日程度見込/監視上限24時間。torchを含む全乱数seed固定後の実native/完走は未回収、性能/最終投稿条件は未確認。旧版/診断7戦を合算せずAgent/L50/ZIP/no_candidate_selected保持。以下は以前の履歴。
+[開始・固定条件・監視・未確認事項](../experiments/2026-10-12_v110-baseline/result.md)。
+
 **新版300戦の基準評価を準備（2026-10-12）**: 変更前eaf74d5、事前計画a258239。H4/BM・L50/BM・L50/H4を共通50 seedの赤青で各100/計300戦、10 Notebook各30戦。主は直接L50/H4のseed単位赤青平均−0.5、副は共通BMへの対応差、独立50 seedのSE。全300原票合格後だけ正2SE/副の負2SEなしなら独立追試候補まで、自動採用なし。Input226版1の検証済み新版runtime/固定ZIPと新版Private Dataset版1、固定image/CPU4/Python3.10/offline/初回3秒/RSS7.5GiB。random/numpy/torch/シミュレータseed固定、Agent/重み/ZIP保持。最初30戦の全回収合格後に残9 Notebook最大2並列、失敗時新規停止・他系統回収、POST再送なし。軽量8群合格、実行/検証数は実行記録を参照。旧版/診断7戦を加算しない。以下は以前の履歴。
 [計画・条件・実行記録](../experiments/2026-10-12_v110-baseline/result.md)。
 
