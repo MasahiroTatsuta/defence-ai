@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-12）
 
+**新版300戦の基準評価を準備（2026-10-12）**: 変更前eaf74d5、事前計画a258239。H4/BM・L50/BM・L50/H4を共通50 seedの赤青で各100/計300戦、10 Notebook各30戦。主は直接L50/H4のseed単位赤青平均−0.5、副は共通BMへの対応差、独立50 seedのSE。全300原票合格後だけ正2SE/副の負2SEなしなら独立追試候補まで、自動採用なし。Input226版1の検証済み新版runtime/固定ZIPと新版Private Dataset版1、固定image/CPU4/Python3.10/offline/初回3秒/RSS7.5GiB。random/numpy/torch/シミュレータseed固定、Agent/重み/ZIP保持。最初30戦の全回収合格後に残9 Notebook最大2並列、失敗時新規停止・他系統回収、POST再送なし。軽量8群合格、実行/検証数は実行記録を参照。旧版/診断7戦を加算しない。以下は以前の履歴。
+[計画・条件・実行記録](../experiments/2026-10-12_v110-baseline/result.md)。
+
 **新版CPU7診断戦を回収・独立確認、7/7合格（2026-10-12）**: defence-ai226保存版1/kernel138205902はcomplete、全7戦完走・エラー0。初回モデルロード込み行動最大2.544887420秒/RSS0.953709 GiB、Python3.10.12/CPU4/offlineで制限内。新9wheel由来17,019ファイルをruntime内で自動独立照合、今回も全129原本/3,352,611,069 bytes・実Agent12ファイル・保存版/設定/Input/一覧/原票と得点を再検査した。Notebook処理38分49秒、自動回収は03:33:34 JST完了。FREE_VECTOR・有限315テンソル・L50のwarmupなし4戦を実確認。診断性能加算0・採用変更なし/no_candidate_selected維持、旧版成績へ合算しない。強さの統計評価・最終投稿環境の全確認は残る。監視両PID終了・実行中/回収待ち0、追加Save/再開始・Mac常時稼働不要。今回の新規対戦/学習/外部POST0。次は新版の両陣営多数戦によるH4/L50基準再評価。以下は以前の履歴。
 [回収結果・検証範囲・残作業](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)。
 

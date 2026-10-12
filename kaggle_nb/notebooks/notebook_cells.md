@@ -1,5 +1,11 @@
 # Kaggle Notebook セル一式
 
+**2026-10-12：新版H4・Learner-50の300戦基準評価を準備。**
+共通50 seedの赤青×3条件、10 Notebook各30戦。最初の30戦原票合格後に最大2並列、失敗時新規停止。
+Input226版1の新版runtime/固定ZIPと新版Private Dataset版1、固定image/CPU4/Python3.10/offline。
+全乱数seedを固定し、初回モデルロード込み3秒/7.5GiBを維持。実行数は[実行記録](../../experiments/2026-10-12_v110-baseline/result.md)を参照。
+[Notebook一覧](v110_baseline/README.md)。以下は以前の履歴。
+
 **2026-10-12：新版CPU7戦はdefence-ai226保存版1で完走・回収済み、7/7検査合格・エラー0。**
 初回モデルロード込み最大2.545秒、RSS約0.95 GiB、CPU4/Python3.10/offlineで制限内。
 全原本SHA・原票・新runtimeのwheel由来bytes照合成功。実行中/回収待ち0、監視両PID終了。
