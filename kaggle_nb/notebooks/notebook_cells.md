@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**新版300戦の残120戦を240で再開（2026-10-12 22:41 JST）**: 239で約84%の初回短縮・全4条件の8完走/全行動/得点一致を確認後、変更前98d38a4/計画3349b89/実装1b7f8c8・軽量10群合格。旧227〜232の正式180戦を全原票/全SHA・live保存版/実4セル/image/CPU/Private/offline/Input版で再検査し一度だけ参照。旧233の15部分完走/失敗1件/lockと旧300戦failed_not_evaluableを保持。元予定後半120戦を同seed/順序で新240〜243各v1へ固定し、240 v1/kernel138336850へPOST一度、保存4セルSHA/固定image/CPU/Private/offline/Input226 v1＋新版Dataset v1をGET照合しrunning。239と同SHAの候補2ファイルを別workだけに配置、元Agent/L50/ZIP/nativeと初回込み3秒/7.5GiB/warmupなしを保持。通常対戦計測・原票検査とScope実呼出し/復元/entry-exit一致を確認する。正式180/300、新検証0/120・最初30実行中/残90待機、全300までnot_evaluable/no_candidate_selected。最初30原票合格後だけ最大2並列で残90開始/全回収/独立集計、異常で新規停止・他系統回収。主/副/50seed単位SE/2SE条件は元計画不変、自動採用なし。監視71911/caffeinate71912生存、追加Save/POST不要、終了までMac電源/通信・蓋を開ける。以下は以前の履歴。
+[再利用180戦の由来・新120戦の条件と実行記録](../../experiments/2026-10-12_v110-baseline-resume/result.md)。
+
 **239の短縮・全試合同等性を回収完了（2026-10-12）**: defence-ai239 v1/kernel138316933 complete、215原本/18,549,051 bytesを全SHA/実4セル/image/CPU/Private/offline/Input版/元・候補Agent/固定L50で再照合。初回8/8成功・失敗0、元2.157854〜2.209477秒→候補0.348225〜0.360070秒（平均約83.9%短縮）、4対全7SHA一致、SymPy初期import回避・同じ整数形状検査/復元を確認。8試合完走・エラー0、4対の全2,979チーム行動/5,418 NNと勝敗/得点/診断が完全一致。候補行動最大0.397467秒/RSS0.864567 GiB、実Tensor28境界/例外復元/RNG不変も合格。Phase 2短縮・Phase 3の4条件CPU全試合確認まで完了、全seed/最終投稿条件は未確認。性能加算0/自動採用なし、Agent/L50/ZIP/旧233失敗1件/旧300戦failed_not_evaluableを保持。20:15:07 JST全回収完了、両PID終了・実行中/回収待ち0。次は正式180戦を一度だけ保持し同じ予定の残120戦を短縮版で再開、233の15部分完走は加算しない。以下は以前の履歴。
 [全回収・独立検査・短縮効果と次の評価](../../experiments/2026-10-12_v110-static-mask-recovery/result.md)。
 
