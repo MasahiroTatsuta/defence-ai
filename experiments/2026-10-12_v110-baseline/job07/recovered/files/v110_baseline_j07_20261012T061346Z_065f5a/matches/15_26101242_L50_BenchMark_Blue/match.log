@@ -1,0 +1,100 @@
+/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+agent.deploy() failed. agent=Blue_0_4:Agent_0:Policy_0
+ValueError: Blue_0_4:Agent_0:Policy_0's action 'target' at 4 for Blue/BlueF4 is masked but sampled somehow. Check your sampler method.
+
+At:
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/SubmissionAgent/R8ContestPyAgentSample01.py(1755): deploy
+  /tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py(71): step
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/fight.py(412): run
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/validator.py(143): _fight
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/validator.py(76): validate
+  validate.py(39): main
+  validate.py(54): <module>
+  /usr/lib/python3.10/runpy.py(86): _run_code
+  /usr/lib/python3.10/runpy.py(96): _run_module_code
+  /usr/lib/python3.10/runpy.py(289): run_path
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/helpers/validate_seeded.py(41): main
+  /kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/helpers/validate_seeded.py(53): <module>
+
+w=0,v=0
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Blue
+
+---fight 1---
+=====Agent classes=====
+Agent_0  =  <class 'SubmissionAgent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+Agent_1  =  <class 'BasicAirToAirCombatModels01.libBasicAirToAirCombatModels01.BasicAACRuleBasedAgent01'>
+=====Policies=====
+Policy_0  =  <class 'SubmissionAgent.CpuPolicy'>
+Policy_1  =  <class 'Agents.BenchMark.DummyPolicy'>
+=====Policy Map (at reset)=====
+Blue_0_1:Agent_0:Policy_0  ->  Policy_0
+Blue_0_2:Agent_0:Policy_0  ->  Policy_0
+Blue_0_3:Agent_0:Policy_0  ->  Policy_0
+Blue_0_4:Agent_0:Policy_0  ->  Policy_0
+Red_1_1:Agent_1:Policy_1  ->  Policy_1
+Red_1_2:Agent_1:Policy_1  ->  Policy_1
+Red_1_3:Agent_1:Policy_1  ->  Policy_1
+Red_1_4:Agent_1:Policy_1  ->  Policy_1
+=====Agent to Asset map=====
+BlueE_Agent:BlueEscorted1:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_0_1:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_0_2:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_0_3:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_0_4:Agent_0:Policy_0  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:RedEscorted1:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_1_1:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF1
+}
+Red_1_2:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF2
+}
+Red_1_3:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF3
+}
+Red_1_4:Agent_1:Policy_1  ->  {
+   0  :  Red/RedF4
+}
+TimeOut
+Traceback (most recent call last):
+  File "/kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/helpers/validate_seeded.py", line 53, in <module>
+    main()
+  File "/kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/helpers/validate_seeded.py", line 41, in main
+    runpy.run_path('validate.py', run_name='__main__')
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/validator.py", line 143, in _fight
+    winner, detail = fighting.run(random_test)
+  File "/kaggle/working/v110_baseline_j07_20261012T061346Z_065f5a/payload/eval/src/fight.py", line 412, in run
+    obs, rewards, terminateds, truncateds, infos = self.env.step(actions)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 71, in step
+    return self.manager.step(action)
+RuntimeError: std::exception

@@ -1,5 +1,8 @@
 # 配布版1.1.0の基準評価300戦（2026-10-12）
 
+**停止・回収完了（2026-10-12 16:36 JST再確認）**: job01〜06の180戦は全原票検査合格。job07/233の15完走は診断のみ、16戦目L50/BM Blue初回3.000461秒のタイムアウトから代替ランダム行動/無効targetで終了コード1。計196開始/195完走/1失敗/104未開始、300戦未完了でfailed_not_evaluable/no_candidate_selected。job08〜10新規開始停止、並行job06も回収済み、実行中/回収待ち0・監視/caffeinate終了・Mac常時稼働不要。自動error数0は原票未生成の失敗を数えておらず、独立検査で失敗1件を確認した。全1,557原本のSHAと195完走を再検査。次は初回行動の内訳計測・短縮、同版をそのまま再送しない。
+[停止原因・確定件数・次の作業](../2026-10-12_v110-baseline-failure/result.md)。以下は開始時の履歴・事前計画。
+
 **開始済み（2026-10-12 11:37 JST）**: 実装8a280fcを保存後、[defence-ai227](https://www.kaggle.com/code/masahirotatsuta/defence-ai227)保存版1/kernel138253921へPOST一度。認証GETで実保存4セル/固定image/CPU/GPU・TPU Off/Internet Off/Private/Input226 v1＋新版Dataset v1を照合し、現在running。検証済み0/300、最初30戦の実行中。nativeロード・Inputマウント・torch seed固定後の実完走は回収前のため未確認。job02〜10は未開始。最初30戦の全原票合格後だけ残270戦を最大2並列で自動開始・回収・独立検査。監視59481/caffeinate59482生存、追加Save/再POST不要。監視終了までMacの電源/通信を保ち、蓋を開けた状態を維持する。半日程度を見込み、監視上限24時間。今回の新Dataset/学習/Agent・重み・ZIP変更は0、自動採用なし。
 [開始受理](job01/launch/accepted.json) / [実保存設定](job01/launch/latest-metadata.json) / [監視記録](monitor-start.json)。
 

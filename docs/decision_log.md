@@ -1,5 +1,15 @@
 # 意思決定ログ
 
+## 2026-10-12 — 新版基準評価の冷状態初回タイムアウトを確認、未完了の採否を保留
+
+**新版基準評価は初回3秒超過で停止・全出力回収済み（2026-10-12 16:36 JST再確認）**: 227〜232各v1 completeの180戦を正式再検査、233 v1 errorの完走15戦は診断として再検査（性能追加0）。seed26101242/L50対BM Blueの初回行動3.000461秒でTimeOut→公式ランダム代替→無効target4→deploy例外、対戦失敗1件を確認。原票未生成なので自動confirmed_match_errors=0/all_match_errors_known=falseをエラーなしと読まない。計196開始/195完走/1失敗/104未開始、全1,557原本47,118,576 bytesのSHA・実版/4セル/image/CPU/offline/Private/Input版/helper/Agent/重みを照合。完走最大行動2.843827秒/RSS0.959 GiB。監視はjob08〜10新規停止後にjob06も回収し16:20:49 JST正常終了、両PID終了・実行中/回収待ち0、Mac常時稼働不要。全300未完了でfailed_not_evaluable/no_candidate_selected維持。次は初回構築/重み読込み/推論の内訳計測と短縮、3秒制限・cold条件は維持。今回POST/新規対戦/学習/ローカルnative0。以下は以前の履歴。
+
+初回Blue行動の計測配列は1要素3.000461049秒、Redも1要素、RSS0.885 GiB。公式step_fowardのTimeoutError経路がaction_space.sampleへ切り替え、無効targetがdeployで拒否されGymManager.step例外となる。通常NNの標的mask不具合と断定しない。初回の構築/読込み/推論内訳は未計測。成功時最大2.844秒も3秒への余裕が小さく、同じseedを再試行して通るだけでは解決としない。
+
+元の自動失敗記録は生成済み原票のerrorしか数えないため0/unknownで保持。summary failed_matches=1とlog/metricsを根拠に独立verificationへ失敗1件を明記し、未生成原票を成功へ換算しない。部分15戦は性能へ追加せず、180戦の途中2 SEを採用根拠にしない。モデル短縮が初期化RNG消費を変え得るため、通常行動/hidden/RNGを照合してから継承範囲を固定する。次の計測・最適化・再対戦は未実施。
+
+[原本と独立検査・次の条件](../experiments/2026-10-12_v110-baseline-failure/result.md)。
+
 ## 2026-10-12 — 新版300戦を227 v1で開始、最初30戦合格後だけ後続へ
 
 8a280fcに実装/10 Notebook/固定300カード/軽量8群を保存し、require_savedで全source/Notebook SHAとコミット一致を確認した。自己所有一覧で227不存在、Input226 v1 complete/固定image、Private新Dataset v1 readyを認証GET確認。11:37 JSTに227 v1/kernel138253921へPOST一度、保存4セル/固定image/CPU/offline/Private/Input参照一致とqueued→runningをGET確認した。

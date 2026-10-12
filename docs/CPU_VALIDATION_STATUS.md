@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-12）
 
+**新版基準評価は初回3秒超過で停止・全出力回収済み（2026-10-12 16:36 JST再確認）**: 227〜232各v1 completeの180戦を正式再検査、233 v1 errorの完走15戦は診断として再検査（性能追加0）。seed26101242/L50対BM Blueの初回行動3.000461秒でTimeOut→公式ランダム代替→無効target4→deploy例外、対戦失敗1件を確認。原票未生成なので自動confirmed_match_errors=0/all_match_errors_known=falseをエラーなしと読まない。計196開始/195完走/1失敗/104未開始、全1,557原本47,118,576 bytesのSHA・実版/4セル/image/CPU/offline/Private/Input版/helper/Agent/重みを照合。完走最大行動2.843827秒/RSS0.959 GiB。監視はjob08〜10新規停止後にjob06も回収し16:20:49 JST正常終了、両PID終了・実行中/回収待ち0、Mac常時稼働不要。全300未完了でfailed_not_evaluable/no_candidate_selected維持。次は初回構築/重み読込み/推論の内訳計測と短縮、3秒制限・cold条件は維持。今回POST/新規対戦/学習/ローカルnative0。以下は以前の履歴。
+[停止原因・回収結果・次の作業](../experiments/2026-10-12_v110-baseline-failure/result.md)。
+
 **新版基準評価300戦を227で段階開始（2026-10-12 11:37 JST）**: 実装8a280fc/軽量8群合格後にPOST一度、227 v1/kernel138253921 running。実4セル/image/CPU/offline/Private/Input226 v1＋新Dataset v1をGET照合。共通50 seed・H4/BM、L50/BM、L50/H4の赤青各100/計300戦、検証0/300・最初30戦実行中・残270未開始。最初30戦原票合格後だけ最大2並列で後続開始/回収/独立検査、失敗時新規停止・他系統回収。監視59481/caffeinate59482生存、追加Save/POST不要、完了までMac電源/通信・蓋を開いた状態を維持。半日程度見込/監視上限24時間。torchを含む全乱数seed固定後の実native/完走は未回収、性能/最終投稿条件は未確認。旧版/診断7戦を合算せずAgent/L50/ZIP/no_candidate_selected保持。以下は以前の履歴。
 [開始・固定条件・監視・未確認事項](../experiments/2026-10-12_v110-baseline/result.md)。
 

@@ -1,0 +1,687 @@
+{
+  "actionDistributionClassGetter": "actionDistributionClassGetter",
+  "use_lstm": true,
+  "lstm_cell_size": 256,
+  "lstm_num_layers": 1,
+  "lstm_dropout": 0.2,
+  "common": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 16
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 16
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 16
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "parent": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "friend": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "enemy": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "enemy_2d": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "friend_missile": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "enemy_missile": {
+    "layers": [
+      [
+        "Linear",
+        {
+          "out_features": 64
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "ResidualBlock",
+        {
+          "layers": [
+            [
+              "Linear",
+              {
+                "out_features": 64
+              }
+            ],
+            [
+              "BatchNorm1d",
+              {}
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "entity_equivariant": {
+    "type": "SetTransformer",
+    "layers": [
+      [
+        "ISAB",
+        {
+          "num_heads": 4,
+          "num_inds": 16,
+          "ln": true,
+          "skip_rff": false
+        }
+      ],
+      [
+        "ISAB",
+        {
+          "num_heads": 4,
+          "num_inds": 16,
+          "ln": true,
+          "skip_rff": false
+        }
+      ]
+    ]
+  },
+  "entity_invariant": {
+    "type": "SetTransformer",
+    "layers": [
+      [
+        "ISAB",
+        {
+          "num_heads": 4,
+          "num_inds": 16,
+          "ln": true,
+          "skip_rff": false
+        }
+      ],
+      [
+        "PMA",
+        {
+          "num_heads": 4,
+          "num_seeds": 1,
+          "ln": true,
+          "skip_rff": false
+        }
+      ]
+    ]
+  },
+  "merge": {
+    "layers": [
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "Linear",
+        {
+          "out_features": 256
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ],
+      [
+        "Linear",
+        {
+          "out_features": 256
+        }
+      ],
+      [
+        "ReLU",
+        {}
+      ]
+    ]
+  },
+  "apply_merged_to_entity": {
+    "type": "TransformerDecoder",
+    "layers": [
+      [
+        "TransformerEncoderLayer",
+        {
+          "nhead": 4,
+          "dim_feedforward": 16,
+          "dropout": 0.1,
+          "batch_first": true
+        }
+      ],
+      [
+        "TransformerEncoderLayer",
+        {
+          "nhead": 4,
+          "dim_feedforward": 16,
+          "dropout": 0.1,
+          "batch_first": true
+        }
+      ],
+      [
+        "TransformerDecoderLayer",
+        {
+          "nhead": 4,
+          "dim_feedforward": 16,
+          "dropout": 0.1,
+          "batch_first": true
+        }
+      ],
+      [
+        "TransformerDecoderLayer",
+        {
+          "nhead": 4,
+          "dim_feedforward": 16,
+          "dropout": 0.1,
+          "batch_first": true
+        }
+      ]
+    ]
+  },
+  "critic": {
+    "value": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "return": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    }
+  },
+  "actor": {
+    "turn": {
+      "apply_mask": true,
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "pitch": {
+      "apply_mask": true,
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "accel": {
+      "apply_mask": true,
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "target": {
+      "apply_mask": true,
+      "type": "TransformerDecoder",
+      "layers": [
+        [
+          "TransformerDecoderLayer",
+          {
+            "nhead": 4,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "batch_first": true
+          }
+        ],
+        [
+          "TransformerDecoderLayer",
+          {
+            "nhead": 4,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "batch_first": true
+          }
+        ]
+      ]
+    },
+    "shotInterval": {
+      "apply_mask": true,
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "shotThreshold": {
+      "apply_mask": true,
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 32
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    }
+  }
+}
