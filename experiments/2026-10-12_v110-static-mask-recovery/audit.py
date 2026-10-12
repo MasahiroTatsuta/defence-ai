@@ -56,7 +56,7 @@ def audit():
                 assert detail['config']['seed'] == 26101242
                 assert not detail['error']
     with (HERE/'timings.csv').open('w',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     cold=rows[:4]
     cold_orig=[r['original_seconds'] for r in cold]
     cold_fast=[r['candidate_seconds'] for r in cold]
