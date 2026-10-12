@@ -1,5 +1,8 @@
 # 新版の初回行動内訳診断（2026-10-12）
 
+**開始済み（2026-10-12 16:56:47 JST）**: 実装1f0c025保存後、defence-ai237版1/kernel138290974へPOST一度。実保存4セルSHA/image/CPU/Private/offline/Input226 v1＋新Dataset v1をGET照合してrunning。初回8診断/性能0戦、内訳と中立性は未回収。監視65961/caffeinate65962がGETだけで全原本回収・独立検査まで継続。追加Save/再POST不要。監視終了までMac電源/通信・蓋を開いた状態を維持。短縮案の実装/採用・300戦再開はまだ行わない。
+[受理](job01/launch/accepted.json) / [現在の状態](controller_state.json)。以下は固定条件。
+
 変更前7d786f3、事前計画36db20e。失敗seed26101242のL50対BenchMark/対H4を赤青で、
 capture_onlyとphase_timingの同CPU対として固定。8診断は各冷状態の別processで、
 最初のL50チーム行動を測った時点で終了する。対戦完走・性能標本は0。
