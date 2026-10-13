@@ -1,0 +1,3228 @@
+{
+  "status": "preregistered_design_pending_implementation",
+  "base_commit": "42e08767d93e58f73395048d82277d5e88dd3df0",
+  "distribution_version": "1.1.0",
+  "fixed_input": {
+    "kernel": "masahirotatsuta/defence-ai226",
+    "kernel_version": 1,
+    "dataset": "masahirotatsuta/asrc-simulator-v110-20261012",
+    "dataset_version": 1,
+    "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9",
+    "runtime_sha256": "a56c1fa629c5caccff26c956f17acf2777191b8ed67eb6fdda56915f3f0f5205"
+  },
+  "limits": {
+    "action_seconds": 3.0,
+    "memory_gib": 7.5,
+    "cpu_vcpus": 4,
+    "offline": true,
+    "private": true,
+    "warmup": false,
+    "max_parallel": 2,
+    "notebook_max_seconds": 14400,
+    "campaign_monitor_max_seconds": 86400
+  },
+  "h4_final_zip": {
+    "path": "submissions/h4_20261013_candidate.zip",
+    "sha256": "7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5",
+    "bytes": 15433,
+    "validation_cards": [
+      {
+        "agent": "H4_final_zip",
+        "opponent": "BenchMark",
+        "seed": 26101301,
+        "color": "Red"
+      },
+      {
+        "agent": "H4_final_zip",
+        "opponent": "BenchMark",
+        "seed": 26101301,
+        "color": "Blue"
+      },
+      {
+        "agent": "H4_final_zip",
+        "opponent": "L50_static_mask",
+        "seed": 26101301,
+        "color": "Red"
+      },
+      {
+        "agent": "H4_final_zip",
+        "opponent": "L50_static_mask",
+        "seed": 26101301,
+        "color": "Blue"
+      }
+    ],
+    "performance_samples_added": 0,
+    "passed": false
+  },
+  "diagnostics": {
+    "cold_action_cards": [
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "readonly_logger"
+      }
+    ],
+    "whole_neutrality_cards": [
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Red",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "H4",
+        "seed": 26101302,
+        "color": "Blue",
+        "variant": "readonly_logger"
+      }
+    ],
+    "known_timeup_pair_cards": [
+      {
+        "opponent": "BenchMark",
+        "seed": 26101214,
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101214,
+        "color": "Red",
+        "variant": "readonly_logger"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101210,
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "opponent": "BenchMark",
+        "seed": 26101210,
+        "color": "Blue",
+        "variant": "readonly_logger"
+      }
+    ],
+    "conditional_action_max_matches": 8,
+    "cold_first_pair_alone": true,
+    "whole_first_pair_alone": true,
+    "known_outcome_cards_never_performance": true,
+    "posthoc_added_cases_allowed": false,
+    "conditional_action_cases_must_be_pinned_before_run": true
+  },
+  "exploration": {
+    "seeds": [
+      26101310,
+      26101311,
+      26101312,
+      26101313,
+      26101314,
+      26101315,
+      26101316,
+      26101317,
+      26101318,
+      26101319,
+      26101320,
+      26101321,
+      26101322,
+      26101323,
+      26101324,
+      26101325,
+      26101326,
+      26101327,
+      26101328,
+      26101329
+    ],
+    "cards": [
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101310,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101311,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101312,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101313,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101314,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101315,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101316,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101317,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101318,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101319,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101320,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101321,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101322,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101323,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101324,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101325,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101326,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101327,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101328,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "BenchMark",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "BenchMark",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "H4",
+        "color": "Red",
+        "variant": "NR1_v110"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "L50_static_mask"
+      },
+      {
+        "phase": "exploration",
+        "seed": 26101329,
+        "opponent": "H4",
+        "color": "Blue",
+        "variant": "NR1_v110"
+      }
+    ],
+    "n_matches": 160,
+    "paired_independent_seed_units": 20,
+    "primary": "per-seed RedBlue average score difference NR1 minus baseline L50 against BenchMark",
+    "secondary": "same paired difference against H4",
+    "pass": "primary effect>0, SE>0 and effect>=2SE; no prespecified negative2SE opponent/color flag; all raw verified and errors0",
+    "optional_stopping_or_score_selected_seeds": false
+  },
+  "confirmation": {
+    "seeds": [
+      26101410,
+      26101411,
+      26101412,
+      26101413,
+      26101414,
+      26101415,
+      26101416,
+      26101417,
+      26101418,
+      26101419,
+      26101420,
+      26101421,
+      26101422,
+      26101423,
+      26101424,
+      26101425,
+      26101426,
+      26101427,
+      26101428,
+      26101429,
+      26101430,
+      26101431,
+      26101432,
+      26101433,
+      26101434,
+      26101435,
+      26101436,
+      26101437,
+      26101438,
+      26101439,
+      26101440,
+      26101441,
+      26101442,
+      26101443,
+      26101444,
+      26101445,
+      26101446,
+      26101447,
+      26101448,
+      26101449,
+      26101450,
+      26101451,
+      26101452,
+      26101453,
+      26101454,
+      26101455,
+      26101456,
+      26101457,
+      26101458,
+      26101459
+    ],
+    "cards": [
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101410,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101411,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101412,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101413,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101414,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101415,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101416,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101417,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101418,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101419,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101420,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101421,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101422,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101423,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101424,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101425,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101426,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101427,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101428,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101429,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101430,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101431,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101432,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101433,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101434,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101435,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101436,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101437,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101438,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101439,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101440,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101441,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101442,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101443,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101444,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101445,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101446,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101447,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101448,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101449,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101450,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101451,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101452,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101453,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101454,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101455,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101456,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101457,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101458,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "candidate_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "candidate_BenchMark",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "candidate_H4",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "candidate_H4",
+        "color": "Blue"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "H4_BenchMark",
+        "color": "Red"
+      },
+      {
+        "phase": "confirmation",
+        "seed": 26101459,
+        "condition": "H4_BenchMark",
+        "color": "Blue"
+      }
+    ],
+    "n_matches": 300,
+    "paired_independent_seed_units": 50,
+    "primary": "candidate_H4 per-seed RedBlue mean minus 0.5",
+    "secondary": "candidate_BenchMark minus H4_BenchMark per-seed RedBlue paired difference",
+    "gateway": "primary positive2SE and no secondary negative2SE; all raw verified/errors0",
+    "new_candidate_practical_replacement_condition": "secondary point mean>=0; this is NOT a noninferiority proof",
+    "auto_adopt": false,
+    "final_zip_offline_required_after_candidate_selection": true
+  },
+  "calendar": {
+    "posting_open_date": null,
+    "daily_post_limit": null,
+    "deadline_confirmed": false,
+    "conservative_internal_deadline_date": "2026-12-04",
+    "stop_new_gpu_training_start_days_before_deadline": 14,
+    "freeze_candidate_days_before_deadline": 7,
+    "final_zip_test_days_before_deadline": 3,
+    "submit_and_confirm_days_before_deadline": 1
+  },
+  "storage": {
+    "diagnostic_budget_gib": 2,
+    "campaign_output_budget_gib": 3,
+    "free_reserve_gib": 10,
+    "large_runtime_recovery_duplicate": false,
+    "auto_delete_evidence": false
+  },
+  "new_kaggle_slugs_assigned": false,
+  "new_jobs_started": 0,
+  "external_posts": 0,
+  "submitted": false
+}

@@ -1,0 +1,38 @@
+{
+  "name": "NR1_v110",
+  "status": "conditional_hypothesis_not_implemented_or_measured",
+  "prior_NR1_rule_sha256": "8ce46c09ad48766e46df0300afdbaaa3024bd597fad6cfda421e1d99238ff94d",
+  "hypothesis": "Only when original NN target passes all unchanged launch gates, selecting a strictly smaller raw RNorm target from the same all-pass set may improve score against BenchMark.",
+  "eligibility": "requested_index=(NN target-1)>=0 and original selected passes unchanged launchable, track, range, interval and simultaneous gates; alternatives pass exactly those gates",
+  "rank": [
+    "raw RNorm ascending",
+    "original NN target wins exact-minimum tie",
+    "track index ascending for other ties"
+  ],
+  "strict_change": "new raw RNorm < original raw RNorm; no epsilon, clipping, added thresholds or extra range computation",
+  "keep": [
+    "NN weights and sampling",
+    "turn/pitch/accel",
+    "shot threshold and interval",
+    "maxSimulShot",
+    "natural ammo/history/hidden",
+    "no privileged enemy identity or roles"
+  ],
+  "no_change_cases": [
+    "target=0",
+    "original gate failure",
+    "single eligible target",
+    "original already minimum or minimum tie"
+  ],
+  "read_only_support_gate": "At least one mechanically eligible shadow change against BenchMark in each color; not evidence of causal explanation or performance.",
+  "unsupported_branch": "Do not launch NR1 exploration if either BenchMark color has zero mechanically eligible shadow changes; preregister recontact/tracking or new-condition training diagnostics separately.",
+  "read_only_requires_all_steps_exact": true,
+  "action_variant_requires_exact_until_first_intervention": true,
+  "post_intervention_observation_history_hidden_change_naturally": true,
+  "input_fake_or_extra_forward_or_warmup_allowed": false,
+  "separate_model_hypothesis": "If diagnostics warrant, later train against v110 observation/escort conditions and multiple opponents; do not combine with NR1 in the same experiment.",
+  "auto_adopt": false,
+  "performance_samples_added": 0,
+  "index_semantics": "NN action target is 1-based with 0 meaning no shot; requested_index=NN target-1 is 0-based.",
+  "diagnostic_rates": "Report separate denominators: all decisions, NN fire-request decisions, original all-gate-pass decisions. Detection absence/target0/gate rejection shares are descriptive and do not add an undefined majority stopping gate."
+}
