@@ -1,0 +1,225 @@
+{
+  "status": "job_complete_pending_recovery",
+  "campaign_id": "h4_final_zip_resume_v110_20261013",
+  "job": 1,
+  "distribution_version": "1.1.0",
+  "completed_matches": [
+    {
+      "card": {
+        "condition": "H4_BenchMark",
+        "agent": "FinalH4",
+        "opponent": "Agents/BenchMark",
+        "color": "Red",
+        "seed": 26101301
+      },
+      "status": "passed",
+      "scores": {
+        "Blue": 0.27,
+        "Red": 0.73
+      },
+      "diagnostic_schema": "v1.1.0-hit-events-v1",
+      "max_action_seconds": {
+        "Red": 0.0013347230000135824,
+        "Blue": 0.0005128270000795965
+      },
+      "peak_rss_bytes": 885776384,
+      "end_reason": "ELIMINATION",
+      "verification_python": [
+        3,
+        10,
+        12
+      ],
+      "verification_executable": "/tmp/defence_submission_venv310/bin/python",
+      "directory": "matches/00_26101301_H4_BenchMark_Red"
+    }
+  ],
+  "planned_matches": 1,
+  "error_matches": 0,
+  "active_match": null,
+  "auto_adopt": false,
+  "candidate_selected": false,
+  "old_environment_matches_added": 0,
+  "network_check": {
+    "probes": [
+      {
+        "address": "1.1.1.1",
+        "reachable": false,
+        "error": "TimeoutError"
+      },
+      {
+        "address": "8.8.8.8",
+        "reachable": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "requires_saved_metadata_internet_off": true
+  },
+  "input_bundle": "/kaggle/input/notebooks/masahirotatsuta/defence-ai226/v110_cpu_smoke_20261011T174313Z_c28c9d/v110_runtime_bundle",
+  "distribution_directory": "/kaggle/input/datasets/masahirotatsuta/asrc-simulator-v110-20261012/dist/linux",
+  "submission_zip_sha256": "7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5",
+  "submission_zip_bytes": 15433,
+  "performance_samples_added": 0,
+  "submitted": false,
+  "environment": {
+    "status": "new_wheels_checked_with_known_metadata_conflicts",
+    "distribution_version": "1.1.0",
+    "versions": {
+      "tensorflow": "2.13.0",
+      "torch": "2.7.0+cpu",
+      "ray": "2.46.0",
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.6.1",
+      "lightgbm": "4.5.0",
+      "timeout-decorator": "0.5.0",
+      "opencv-python-headless": "4.11.0.86",
+      "protobuf": "4.25.8",
+      "typing-extensions": "4.15.0"
+    },
+    "installed_wheels": {
+      "asrcaisim1-2.0.1-py3-none-any.whl": {
+        "sha256": "43450f334f56cdc79541f93c03431a50e68e430076ad1d6c7d560d6f1579310e",
+        "installed_files_checked": 16882
+      },
+      "basicagentutility-1.0.1-py3-none-any.whl": {
+        "sha256": "f1be8e257ca7dcdd911ca2c222979820e1969a13eb8f3ea32a622c4f71016339",
+        "installed_files_checked": 23
+      },
+      "basicairtoaircombatmodels01-1.0.1-py3-none-any.whl": {
+        "sha256": "43e74406b1549d3aea2e1a4b15a2b7d76b26ee20d3c10ddc98c5ef7feab56402",
+        "installed_files_checked": 17
+      },
+      "handyrlutility-1.0.0-py3-none-any.whl": {
+        "sha256": "e60010e434a13e240221ea15a5d536c5a91b2606dcfb6e35455809a627616a90",
+        "installed_files_checked": 12
+      },
+      "matchmaker-1.0.0-py3-none-any.whl": {
+        "sha256": "914b8a5bff3eb4fea1074e88353ade244a292f564b95e416438eb5f6236b63ee",
+        "installed_files_checked": 10
+      },
+      "r8_contest_models-1.0.0-py3-none-any.whl": {
+        "sha256": "1050305d85b33b6a3e2fe6d24bd696aaac8d5fff43bd4c00840e9d838591cb3b",
+        "installed_files_checked": 26
+      },
+      "rayutility-1.0.0-py3-none-any.whl": {
+        "sha256": "c221271add50d307f3d04d9235c3bfbbf8b823db5f9783db4f1177bc38fee75a",
+        "installed_files_checked": 28
+      },
+      "supervised-1.0.0-py3-none-any.whl": {
+        "sha256": "5527d940712d4fe07a74bd0347e74ac2aade66dd553072307b4c7a5598df63a5",
+        "installed_files_checked": 13
+      },
+      "torch_truncnorm-1.0.0-py3-none-any.whl": {
+        "sha256": "61dac5932757a7eb1e5d95c13bf425ef1c2bdb052349b5f08f617b2cd2251175",
+        "installed_files_checked": 8
+      }
+    },
+    "FREE_VECTOR": true,
+    "finite_weight_tensors": 315,
+    "policy_model_loaded": false,
+    "strict_model_load": "pending_first_action",
+    "known_dependency_conflicts": [
+      "tensorflow 2.13.0 has requirement numpy<=1.24.3,>=1.22, but you have numpy 1.26.4.",
+      "tensorflow 2.13.0 has requirement typing-extensions<4.6.0,>=3.6.6, but you have typing-extensions 4.15.0."
+    ],
+    "note": "重みのCPU読込みと有限値のみ。strictモデルロード・行動空間・3秒は実対戦で確認。"
+  },
+  "h4_probe": {
+    "status": "passed",
+    "python_version": [
+      3,
+      10,
+      12
+    ],
+    "python_executable": "/tmp/defence_submission_venv310/bin/python",
+    "module_file": "work/eval/FinalH4/__init__.py",
+    "files_sha256": {
+      "__init__.py": "042a57daab944b3859a05ee86f79b38d51e4dd7bb1a20a8e51e529953c9b30b7",
+      "agent.py": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+      "args.json": "22ca17d2d2f9f44e52f96ca9f40a32d1d60b647eadb504a1a2a54eddea7ced07",
+      "baseline_policy.py": "9adcb498fe24f3914be65472f6b623d721f48fed3ffa1a3bdf6a05fe695ab2e7",
+      "config.json": "7ae285da505f6dc5ffb1b06b0d06043d76a45a74d472fa575b46743c3136edc3"
+    },
+    "zip_sha256": "7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5",
+    "zip_name": "h4_20261013_candidate.zip",
+    "zip_bytes": 15433,
+    "called_functions": [
+      "getUserAgentClass",
+      "getUserAgentModelConfig",
+      "isUserAgentSingleAsset",
+      "getUserPolicy"
+    ],
+    "is_single_asset": true,
+    "agent_class": "FinalH4.agent.RuleBasedV1Agent",
+    "policy_class": "FinalH4.H4Policy",
+    "model_config": {
+      "interval": {
+        "unit": "time",
+        "step": 3.0,
+        "perceive": 1.0,
+        "control": 1.0,
+        "behave": 1.0
+      },
+      "turnTable": [
+        -180.0,
+        -165.0,
+        -150.0,
+        -135.0,
+        -120.0,
+        -105.0,
+        -90.0,
+        -75.0,
+        -60.0,
+        -45.0,
+        -30.0,
+        -15.0,
+        0.0,
+        15.0,
+        30.0,
+        45.0,
+        60.0,
+        75.0,
+        90.0,
+        105.0,
+        120.0,
+        135.0,
+        150.0,
+        165.0
+      ],
+      "speedTable": [
+        220.0,
+        280.0,
+        340.0
+      ],
+      "altTable": [
+        3000.0,
+        6000.0,
+        9000.0,
+        12000.0,
+        15000.0,
+        18000.0,
+        20000.0
+      ],
+      "maxEnemyNum": 5,
+      "altMin": 2000.0,
+      "altMax": 20000.0,
+      "maxSimulShot": 2,
+      "escortedSpeed": 250.0,
+      "escortedSpeedTol": 100.0,
+      "wSpeed": 30.0,
+      "altitudeKeeper": {
+        "pGain": -0.3,
+        "dGain": -0.1,
+        "minPitch": -0.524,
+        "maxPitch": 0.524
+      },
+      "escortedMinXKm": 60.0
+    },
+    "reset_called": true,
+    "model_warmup": false,
+    "policy_step_called": false
+  },
+  "elapsed_seconds": 368.6909400299999,
+  "output_sha256_manifest": "5b221a369547896f7c7d1160c43a7fae8db5f5a4042e6aee740cabf9dedaeafd",
+  "runtime_sha256": "a56c1fa629c5caccff26c956f17acf2777191b8ed67eb6fdda56915f3f0f5205"
+}
