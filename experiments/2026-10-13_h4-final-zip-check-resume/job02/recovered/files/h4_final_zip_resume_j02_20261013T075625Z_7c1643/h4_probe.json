@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "python_version": [
+    3,
+    10,
+    12
+  ],
+  "python_executable": "/tmp/defence_submission_venv310/bin/python",
+  "module_file": "work/eval/FinalH4/__init__.py",
+  "files_sha256": {
+    "__init__.py": "042a57daab944b3859a05ee86f79b38d51e4dd7bb1a20a8e51e529953c9b30b7",
+    "agent.py": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+    "args.json": "22ca17d2d2f9f44e52f96ca9f40a32d1d60b647eadb504a1a2a54eddea7ced07",
+    "baseline_policy.py": "9adcb498fe24f3914be65472f6b623d721f48fed3ffa1a3bdf6a05fe695ab2e7",
+    "config.json": "7ae285da505f6dc5ffb1b06b0d06043d76a45a74d472fa575b46743c3136edc3"
+  },
+  "zip_sha256": "7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5",
+  "zip_name": "h4_20261013_candidate.zip",
+  "zip_bytes": 15433,
+  "called_functions": [
+    "getUserAgentClass",
+    "getUserAgentModelConfig",
+    "isUserAgentSingleAsset",
+    "getUserPolicy"
+  ],
+  "is_single_asset": true,
+  "agent_class": "FinalH4.agent.RuleBasedV1Agent",
+  "policy_class": "FinalH4.H4Policy",
+  "model_config": {
+    "interval": {
+      "unit": "time",
+      "step": 3.0,
+      "perceive": 1.0,
+      "control": 1.0,
+      "behave": 1.0
+    },
+    "turnTable": [
+      -180.0,
+      -165.0,
+      -150.0,
+      -135.0,
+      -120.0,
+      -105.0,
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0,
+      105.0,
+      120.0,
+      135.0,
+      150.0,
+      165.0
+    ],
+    "speedTable": [
+      220.0,
+      280.0,
+      340.0
+    ],
+    "altTable": [
+      3000.0,
+      6000.0,
+      9000.0,
+      12000.0,
+      15000.0,
+      18000.0,
+      20000.0
+    ],
+    "maxEnemyNum": 5,
+    "altMin": 2000.0,
+    "altMax": 20000.0,
+    "maxSimulShot": 2,
+    "escortedSpeed": 250.0,
+    "escortedSpeedTol": 100.0,
+    "wSpeed": 30.0,
+    "altitudeKeeper": {
+      "pGain": -0.3,
+      "dGain": -0.1,
+      "minPitch": -0.524,
+      "maxPitch": 0.524
+    },
+    "escortedMinXKm": 60.0
+  },
+  "reset_called": true,
+  "model_warmup": false,
+  "policy_step_called": false
+}

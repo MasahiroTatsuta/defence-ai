@@ -1,0 +1,35 @@
+{
+  "job": 2,
+  "name": "job02",
+  "slug": "defence-ai245",
+  "version": 1,
+  "notebook": "kaggle_nb/notebooks/h4_final_zip_resume_j02.ipynb",
+  "run_prefix": "h4_final_zip_resume_j02_",
+  "schedule": [
+    {
+      "condition": "H4_BenchMark",
+      "agent": "FinalH4",
+      "opponent": "Agents/BenchMark",
+      "color": "Blue",
+      "seed": 26101301
+    },
+    {
+      "condition": "H4_L50",
+      "agent": "FinalH4",
+      "opponent": "SubmissionAgent",
+      "color": "Red",
+      "seed": 26101301
+    },
+    {
+      "condition": "H4_L50",
+      "agent": "FinalH4",
+      "opponent": "SubmissionAgent",
+      "color": "Blue",
+      "seed": 26101301
+    }
+  ],
+  "requires": [
+    1
+  ],
+  "timeout_seconds": 14400
+}

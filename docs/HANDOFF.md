@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-13）
 
+**H4最終ZIPの新版オフライン4戦検査完了（2026-10-13）**: defence-ai244/245各v1 complete。実ZIPをFinalH4へ展開しBM/短縮L50×赤青の4戦・エラー0、全216原本/19,354,683 bytesのSHA、保存4セル/固定image/CPU4/Private/Internet Off/Input226 v1＋新版Dataset v1、必須4関数実呼出し/reset・actual FinalH4.H4Policyの由来を別stdlib監査で照合。初回込み両軍行動最大0.425181313秒（H4自身0.001334723秒）、RSS0.863659 GiBで3秒/7.5 GiB内。実ZIP15,433 bytes・SHA7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5、Desktop一致。08:10:03 UTCの再GETでも両実版/4セル/最新Output一覧/ログが一致。submission_zip_offline_verified、未提出・性能加算0・H4維持。08:08:57 UTC（17:08:57 JST）監視完了、86325/86326終了・実行中/待機/回収待ち0、Mac常時稼働不要。旧POST前403停止は原本保持。次は投稿開始後にこのZIPをユーザーが提出し、研究は別にL50の8初回＋12完走の中立性/既知TIMEUP診断を実装する。投稿サーバーの実wheel/受理/順位は未確認。以下は以前の履歴。
+[全回収・独立検査・ZIPと制限の確認](../experiments/2026-10-13_h4-final-zip-recovery/result.md)。
+
 **H4最終ZIPの新版オフライン検査を開始（2026-10-13 16:45 JST）**: 再作成した実ZIPをNotebookに固定し、defence-ai244 v1/kernel138456066で最初のBM Red 1戦を開始。保存4セル/固定image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。初回込み3秒/7.5 GiB・warmupなし・方策5ファイル無変更。最初1戦の原票/ZIP/実Policy由来/4関数検査合格後だけ245のBM Blue＋短縮L50赤青3戦へ進む。現在0/4検証、未提出・性能加算0。実装d23b641と軽量14群合格。旧版の開始前403停止はPOST未到達として原本保持し、全ページ自己所有一覧＋既知private/Input直接GET方式で再開。監視86325/caffeinate86326稼働、終了までMac電源/通信・蓋を開く。追加Save/POSTは不要。以下は以前の履歴。
 [固定4カード・実装・開始確認](../experiments/2026-10-13_h4-final-zip-check-resume/result.md)。
 

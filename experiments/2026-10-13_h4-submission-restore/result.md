@@ -16,3 +16,8 @@ Desktopコピーも同一SHA。ローカルnative・モデル読込みは行っ�
 **生成・静的検査済み、未提出。最終ZIPを展開した新版Kaggleオフライン対戦は未実施。**
 既存の新版300戦はH4方策の確認であり、このZIPの最終動作検査の代わりにしない。
 提出ZIPはGit対象外、検査内容と内部SHAは `verification.json` に保存。
+
+## 2026-10-13追記：最終ZIPの新版オフライン検査に合格
+
+上記と同じZIP（全bytes無変更）を244/245各v1で展開し、BM/短縮L50赤青の4戦を完走、エラー0。全原票・4関数/actual Policy/CPU4・初回込み3秒/7.5 GiB・保存版/Internet Off・ZIP/Desktop全SHAを独立再検査。**新版Kaggleオフライン確認済み・未提出**へ更新。
+[最終ZIPの全回収・独立検査](../2026-10-13_h4-final-zip-recovery/result.md)。
