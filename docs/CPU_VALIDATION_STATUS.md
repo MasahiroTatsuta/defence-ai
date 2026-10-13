@@ -1,4 +1,7 @@
-# CPUでの確認状況（2026-10-12）
+# CPUでの確認状況（2026-10-13）
+
+**新版300戦の基準評価を全回収・独立検査完了（2026-10-13）**: 227〜232/240〜243各v1 complete、正式180再利用＋新120＝300戦・エラー0。全2,478原本/87,486,560 bytesのSHA、実4セル/image/CPU/Private/offline/Input版/最新出力一覧とログ・100初期条件群を再照合。共通50seed赤青平均でH4/BM 0.615595（SE0.023546、75勝23敗2分）、L50/BM 0.541819（SE0.025147、44勝31敗25分）、L50/H4 0.601861（SE0.032272、61勝39敗）。主直接差+3.156SEだが、副BM対応差−0.073776/−2.234SEで事前条件不通過。H4維持/no_candidate_selected、独立追試候補なし。新L50初回80件0.200391〜0.489451秒、新120行動最大0.552690秒/RSS約0.870GiB、全Scope呼出し/復元を確認。旧233失敗1/15部分完走/原本/lockは除外保持。01:52:02 JST監視完了、両PID終了・実行中/未開始/回収待ち0、追加Save/POST・Mac常時稼働不要。既存提出ZIPは短縮未反映、最終提出条件は別。次は新版BM戦25TIMEUPを起点に診断計画を固定。以下は以前の履歴。
+[全回収・原票と統計・判断・次の作業](../experiments/2026-10-13_v110-baseline-recovery/result.md)。
 
 **238内部診断を全回収、計測版4件はタイムアウト（2026-10-12）**: defence-ai238 v1/kernel138311010 complete、90原本/14,183,629 bytesの全SHA・実4セル/image/CPU/Private/offline/Input版・環境/Agent/重みを再照合。capture_onlyの4件は2.623224〜2.853621秒で成功し237同条件の観測/NN/hidden/315state/行動/乱数前後SHAすべて一致。詳細計測版4件は3.000502〜3.002388秒で超過、4成功/4失敗・diagnostic_gate_not_passed、全4対の出力中立性は未確認。最大RSS0.902195 GiB。途中cProfile/層別spanにattention→_check_key_padding_mask→torch._check_with→symbolic_shapes→SymPy初期読込み（マスク検査包含2.327537〜2.530719秒）を確認。固定runtimeのSHA/同梱Torch実コードも読取り照合し、成功サイズ検査でもsymbolic_shapesを先にimportする経路を確認。Phase 2は原因経路切分けまで、次は同じ形状検査・数値計算を保ち不要な初期importを避ける単一短縮案。短縮実装/効果/旧233解消は未確認。試合完走/性能追加0、旧233失敗1件/旧300戦failed_not_evaluableとAgent/L50/ZIP/no_candidate_selectedを保持。19:01:17 JST自動回収完了、両PID終了・実行中/回収待ち0、追加Save/POST・Mac常時稼働不要。今回POST/対戦/推論/学習/ローカルnative0。以下は以前の履歴。
 [回収結果・初回import経路・次の短縮候補](../experiments/2026-10-12_v110-forward-detail-recovery/result.md)。
