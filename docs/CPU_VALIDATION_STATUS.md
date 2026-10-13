@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-13）
 
+**H4最終ZIPの新版オフライン検査を開始（2026-10-13 16:45 JST）**: 再作成した実ZIPをNotebookに固定し、defence-ai244 v1/kernel138456066で最初のBM Red 1戦を開始。保存4セル/固定image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。初回込み3秒/7.5 GiB・warmupなし・方策5ファイル無変更。最初1戦の原票/ZIP/実Policy由来/4関数検査合格後だけ245のBM Blue＋短縮L50赤青3戦へ進む。現在0/4検証、未提出・性能加算0。実装d23b641と軽量14群合格。旧版の開始前403停止はPOST未到達として原本保持し、全ページ自己所有一覧＋既知private/Input直接GET方式で再開。監視86325/caffeinate86326稼働、終了までMac電源/通信・蓋を開く。追加Save/POSTは不要。以下は以前の履歴。
+[固定4カード・実装・開始確認](../experiments/2026-10-13_h4-final-zip-check-resume/result.md)。
+
 **H4提出ZIPを再作成し、投稿準備と改善計画を固定（2026-10-13）**: ユーザーの誤削除依頼に対応しH4確定版5ファイルを無変更でsubmissions/h4_20261013_candidate.zipへ再作成、15,433 bytes・SHA7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5、Desktop同一。CRC/flat/内部SHA/構文/JSON/4関数静的export合格、最終ZIPの新版offline対戦は未実施・未提出。次は実ZIPのBM/短縮L50赤青4戦を最優先に検査し、改善研究を待たず投稿準備を完了する。L50は8初回＋12完走の同CPU中立性/既知TIMEUP診断後、BM赤青各1変更機会以上がある場合だけNR1標的変更案の動作診断→20新seed160戦主BM/副H4→50別seed300戦独立確認へ。元L50からの改善とH4置換を分け、旧NR1未実装/未測定と旧不採用案を区別。新予約26101301/02・26101310〜29・26101410〜59は旧固定/予約287seedと重複0。投稿開始日/日次枠/日程差/実サーバー版は未確定、レポート・期限前固定・容量予算も計画化。新slug未割当、新規POST/対戦/学習0・実行中0、Mac常時稼働不要。
 [固定計画・仮説・次の実装](../experiments/2026-10-13_submission-improvement-plan/plan.md)。H4専用の最終ZIP検査Notebookはまだ未作成。
 
