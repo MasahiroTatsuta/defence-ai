@@ -13,3 +13,5 @@
 新seed26101401を使用。246 v1でL50対BenchMark Red 1戦→全原票/ZIP/Probe/Scope/actualPolicy合格後だけ247 v1へ残3戦（BM Blue/H4 Red/Blue）。slug不存在は完全所有一覧と既知privateの可視性でPOST直前照合。各POST一度・受理不明は再送禁止。最大1並列、監視4時間、異常で新規停止し既存出力をGET回収、原本/失敗/lockを保持。
 
 ZIP/全内部SHA/重み・実model strictロード/4関数・actualPolicyとTorch AST/Scope実呼出し復元・初回3秒/7.5 GiB/CPU4・全原票/得点/Hitイベント・保存版/image/Input/4セル/offlineを検査。全4合格で最終ZIP offline確認済みと記録。4戦勝敗は性能採否に使わない。実SIGNATE投稿/サーバー受理/順位は未確認のまま。
+
+生成形式はZIP_STORED/固定timestamp/属性/ソート順とし、Notebook内で旧固定ZIPと候補2ファイルから同一bytesを再現・全ZIP SHAで照合する。重みのbase64をGit管理Notebookへ埋め込まない。初回DEFLATED草稿は未実行のままdraft_deflated.zipへ保管し、公式候補から外した。
