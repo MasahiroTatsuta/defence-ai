@@ -1,5 +1,13 @@
 # 意思決定ログ
 
+## 2026-10-14 — L50追加比較候補の最終ZIPに新版オフライン4戦合格
+
+**L50提出ZIPの新版オフライン4戦・独立検査完了（2026-10-14）**: 248/249各v1 complete。実ZIPをFinalL50へ展開しBM/H4×赤青4戦・エラー0、全230原本/37,487,669 bytesのSHA、実4セル/固定image/CPU4/Private/Internet Off/Input226 v1＋新版Dataset v1、実4関数/reset/actualPolicy/Scope実呼出し復元を別stdlib監査で照合。初回込み行動最大0.377951547秒、RSS0.857880 GiBで3秒/7.5 GiB内。learner50_20261014_candidate.zipは4,539,323 bytes・SHAe5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994、Desktop同一。固定重み/config/NNは保持、初回短縮2ファイルだけ反映。指定torch2.7.0公開ソースのmask ASTも一致。最新GETで両保存版/4セル/Output一覧/ログ不変。submission_zip_offline_verified・未提出・性能加算0、H4を第一候補/L50を追加比較候補として保持。21:06:31 JST監視完了、92816/92817終了・実行中/待機/回収待ち0、Mac常時稼働不要。旧246/247は対戦前の検査器不備として原本/失敗/lock保持、今回4戦へ加算しない。実投稿サーバーのwheel/受理/順位は未確認。次は投稿開始後にユーザーがH4/L50を提出し受理・相手別原票を確認する。研究用L50中立性/既知TIMEUP診断は別に未実装。以下は以前の履歴。
+
+4戦は1勝1敗2分（BM赤0.5/青0.723888889、H4赤0.341333333/青0.5）。包装/制限検査として扱い、性能標本へ加算しない。新版300戦の主+3.156SE/副−2.234SEによるH4維持を変更せず、L50は本番相手依存の比較候補として準備する。旧L50 ZIP、元モデル/設定、旧検査器の失敗2件を保持。最終提出候補の重み・NN出力規則は変えず、239/正式300戦の短縮と同bytesの2ファイルを梱包した。指定Torch公開ソースとのAST一致は確認できたが、投稿サーバーの独自変更/実受理は別確認となる。既知TensorFlow依存metadata競合2件は環境原票に保持。
+
+[全原票の独立監査](../experiments/2026-10-14_l50-final-zip-recovery/result.md) / [最新実版GET再照合](../experiments/2026-10-14_l50-final-zip-recovery/live/verification.json)。
+
 ## 2026-10-14 — Probeの不要なpsutil依存を除去、実Probeのstub回帰を追加
 
 **L50最終ZIPのProbe保存をstdlibへ修正し再開（2026-10-14 20:40 JST）**: 旧247 v1も対戦前のProbe importで停止。runtime.saveがCPU venvにないpsutilへ間接依存した。旧246/247の全原本/失敗/lockと実戦0を保持。Probeはjson/Pathだけで保存、実Probeをnative部分だけstubにしruntime/psutil等のimportを拒否した模擬環境で実行/4関数/保存を検査する17群へ拡充し合格。実装6935993、ZIP/重み/4カード/seed26101401/環境/制限は無変更。248最初1戦→原票合格後249残3戦を開始、監視92816/caffeinate92817稼働・旧92454/92455終了。検証0/4・未提出/性能0・H4維持。終了までMac電源/通信・蓋を開く。以下は以前の履歴。

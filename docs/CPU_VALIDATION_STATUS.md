@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-13）
 
+**L50提出ZIPの新版オフライン4戦・独立検査完了（2026-10-14）**: 248/249各v1 complete。実ZIPをFinalL50へ展開しBM/H4×赤青4戦・エラー0、全230原本/37,487,669 bytesのSHA、実4セル/固定image/CPU4/Private/Internet Off/Input226 v1＋新版Dataset v1、実4関数/reset/actualPolicy/Scope実呼出し復元を別stdlib監査で照合。初回込み行動最大0.377951547秒、RSS0.857880 GiBで3秒/7.5 GiB内。learner50_20261014_candidate.zipは4,539,323 bytes・SHAe5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994、Desktop同一。固定重み/config/NNは保持、初回短縮2ファイルだけ反映。指定torch2.7.0公開ソースのmask ASTも一致。最新GETで両保存版/4セル/Output一覧/ログ不変。submission_zip_offline_verified・未提出・性能加算0、H4を第一候補/L50を追加比較候補として保持。21:06:31 JST監視完了、92816/92817終了・実行中/待機/回収待ち0、Mac常時稼働不要。旧246/247は対戦前の検査器不備として原本/失敗/lock保持、今回4戦へ加算しない。実投稿サーバーのwheel/受理/順位は未確認。次は投稿開始後にユーザーがH4/L50を提出し受理・相手別原票を確認する。研究用L50中立性/既知TIMEUP診断は別に未実装。以下は以前の履歴。
+[実ZIPと全原票・独立検査・制限確認](../experiments/2026-10-14_l50-final-zip-recovery/result.md)。
+
 **L50実ZIPの最初1戦を独立検査合格、残3戦実行中（2026-10-14）**: 248 v1 complete、109原本/18,701,994 bytesの全SHA・実ZIP/13内部SHA/4関数/actualPolicy/Scope復元・得点を別stdlibコードで照合合格。初回/最大0.330732763秒・RSS0.857880 GiB、CPU4/3秒/7.5 GiB内・エラー0。最初合格後249 v1/kernel138666228へ残3戦をPOST一度、実4セル/固定image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。1/4検証、実ZIP最終offlineは未確定・未提出/性能0・H4維持。92816/92817稼働、終了までMac電源/通信・蓋を開く。旧246/247は対戦前検査器エラーの原本として保持。以下は以前の履歴。
 [最初1戦と残3戦の記録](../experiments/2026-10-14_l50-final-zip-check-resume2/result.md)。
 
