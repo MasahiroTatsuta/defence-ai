@@ -211,6 +211,27 @@ def check_exact_reconstruction(campaign):
         assert {p.name:sha(p) for p in (out/'work/eval/FinalL50').iterdir()}==campaign['l50_files']
 
 
+def check_helper_references(notebook):
+    """子process等から呼ぶ実helper名が埋込み一覧に存在することを確認。"""
+    first=ast.parse(notebook['cells'][0]['source'])
+    assignment=next(n for n in first.body if isinstance(n,ast.Assign) and
+        any(isinstance(t,ast.Name) and t.id=='HELPER_FILES' for t in n.targets))
+    helper_files=ast.literal_eval(assignment.value)
+    referenced=set()
+    for cell in notebook['cells']:
+        for node in ast.walk(ast.parse(cell['source'])):
+            if isinstance(node,ast.BinOp) and isinstance(node.op,ast.Div) and isinstance(node.left,ast.Name) and node.left.id=='HELPERS':
+                if isinstance(node.right,ast.Name):
+                    assert node.right.id=='name'  # 埋込み一覧を展開する既存のfor name,contentだけ。
+                    continue
+                assert isinstance(node.right,ast.Constant) and isinstance(node.right.value,str)
+                name=node.right.value
+                assert name in helper_files and name==Path(name).name, name
+                referenced.add(name)
+    assert {'probe_l50.py','restore_runtime.py','check_runtime.py','validate_seeded.py','check_result.py'} <= referenced
+    return referenced
+
+
 def verify():
     assert sys.version_info[:2] == (3, 10)
     campaign = plan()
@@ -242,6 +263,10 @@ def verify():
         assert sha(ROOT / job['notebook']) == manifest['notebooks_sha256'][job['notebook']]
         notebook = read(ROOT / job['notebook'])
         assert len(code_hashes(notebook)) == 4
+        check_helper_references(notebook)
+        wrong=copy.deepcopy(notebook)
+        wrong['cells'][1]['source']=wrong['cells'][1]['source'].replace("HELPERS/'probe_l50.py'","HELPERS/'probe_h4.py'")
+        rejects(lambda: check_helper_references(wrong))
         for cell in notebook['cells']:
             if cell['cell_type'] == 'code':
                 ast.parse(''.join(cell['source']) if isinstance(cell['source'], list) else cell['source'])
@@ -452,12 +477,13 @@ def verify():
             'lost POST acceptance keeps lock and GET-only empty archive',
             'unknown acceptance stops new starts and drains started job',
             'real nested package capture AST with shared two-color policy dict',
-            'actual Notebook reconstruction produces identical final ZIP bytes without model embedding'],
+            'actual Notebook reconstruction produces identical final ZIP bytes without model embedding',
+            'all actual child helper references exist and old missing probe name refuses'],
         fixture_matches_checked=4, real_matches_executed=0, performance_matches_added=0,
         native_torch_ray_imports=0, external_requests=0, submitted=False,
         implementation_sha256={p.name: sha(p) for p in HERE.glob('*.py')}, campaign_sha256=sha(HERE / 'campaign.json'))
     save(HERE / 'verification.json', result)
-    print('軽量15群合格。4戦fixtureとZIP再現のみ、実対戦・native・外部通信なし。')
+    print('軽量16群合格。4戦fixtureとZIP再現/実helper参照のみ、実対戦・native・外部通信なし。')
     return result
 
 
