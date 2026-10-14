@@ -1,0 +1,57 @@
+[{"stream_name":"stderr","time":11.263639103,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.263823944,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.263835795,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.263840763,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.182456061,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.182493936,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.18250012,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.182505267,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":21.16248544,"data":"新版基準評価の保存先: /kaggle/working/l50_final_zip_resume_j01_20261014T113107Z_7e2839 最終L50 ZIPの 1 戦\n"}
+,{"stream_name":"stdout","time":21.365436772,"data":"開始: restore_runtime.log\n"}
+,{"stream_name":"stdout","time":51.387896575,"data":"restore_runtime.log 実行中 / 経過 0.5 分\n"}
+,{"stream_name":"stdout","time":81.407508034,"data":"restore_runtime.log 実行中 / 経過 1.0 分\n"}
+,{"stream_name":"stdout","time":111.42975871,"data":"restore_runtime.log 実行中 / 経過 1.5 分\n"}
+,{"stream_name":"stdout","time":141.452899485,"data":"restore_runtime.log 実行中 / 経過 2.0 分\n"}
+,{"stream_name":"stdout","time":171.472051552,"data":"restore_runtime.log 実行中 / 経過 2.5 分\n"}
+,{"stream_name":"stdout","time":201.510419475,"data":"restore_runtime.log 実行中 / 経過 3.0 分\n"}
+,{"stream_name":"stdout","time":231.519985766,"data":"restore_runtime.log 実行中 / 経過 3.5 分\n"}
+,{"stream_name":"stdout","time":233.521619067,"data":"完了: restore_runtime.log\n"}
+,{"stream_name":"stdout","time":233.522822257,"data":"開始: environment.log\n"}
+,{"stream_name":"stdout","time":258.17906902,"data":"完了: environment.log\n"}
+,{"stream_name":"stdout","time":258.18018762,"data":"開始: l50_probe.log\n"}
+,{"stream_name":"stderr","time":259.634879288,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":259.634927875,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":259.634933792,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":259.636308079,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":259.636956883,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":259.636980506,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":259.636987052,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":259.636992897,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":259.63699876,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":259.637004814,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":259.637010835,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":259.637031606,"data":"/tmp/ipykernel_16/1948939599.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":259.637035527,"data":"     14     state['environment'] = read(OUT/'environment.json')\n"}
+,{"stream_name":"stderr","time":259.637038694,"data":"     15     assert state['environment'] == SPEC['bundle_environment']\n"}
+,{"stream_name":"stderr","time":259.63704206,"data":"---\u003e 16     run([PY, str(HELPERS/'probe_l50.py'), str(OUT), str(OUT/'l50_probe.json')], OUT/'l50_probe.log',\n"}
+,{"stream_name":"stderr","time":259.637045422,"data":"     17         timeout=120, deadline=DEADLINE, cwd=REPO, env=env)\n"}
+,{"stream_name":"stderr","time":259.637048479,"data":"     18     state['l50_probe'] = read(OUT/'l50_probe.json')\n"}
+,{"stream_name":"stderr","time":259.637051547,"data":"\n"}
+,{"stream_name":"stderr","time":259.637054534,"data":"/kaggle/working/l50_final_zip_resume_j01_20261014T113107Z_7e2839/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+,{"stream_name":"stderr","time":259.637057836,"data":"     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+,{"stream_name":"stderr","time":259.637060929,"data":"     52             if proc.returncode != 0:\n"}
+,{"stream_name":"stderr","time":259.63706389,"data":"---\u003e 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+,{"stream_name":"stderr","time":259.63706789,"data":"     54         finally:\n"}
+,{"stream_name":"stderr","time":259.63707086,"data":"     55             if proc is not None:\n"}
+,{"stream_name":"stderr","time":259.637073902,"data":"\n"}
+,{"stream_name":"stderr","time":259.637076747,"data":"RuntimeError: 終了コード1: /kaggle/working/l50_final_zip_resume_j01_20261014T113107Z_7e2839/l50_probe.log\n"}
+,{"stream_name":"stderr","time":259.63708025,"data":"\n"}
+,{"stream_name":"stderr","time":263.075086389,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":263.075131779,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":263.314816404,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":263.314850778,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":264.126902175,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":264.539480241,"data":"[NbConvertApp] Writing 65721 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":267.649591683,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":268.837456208,"data":"[NbConvertApp] Writing 463620 bytes to __results__.html\n"}
+]

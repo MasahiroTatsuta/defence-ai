@@ -1,0 +1,99 @@
+{
+  "status": "failed",
+  "campaign_id": "l50_final_zip_resume_v110_20261014",
+  "job": 1,
+  "distribution_version": "1.1.0",
+  "completed_matches": [],
+  "planned_matches": 1,
+  "error_matches": 0,
+  "active_match": null,
+  "auto_adopt": false,
+  "candidate_selected": false,
+  "old_environment_matches_added": 0,
+  "network_check": {
+    "probes": [
+      {
+        "address": "1.1.1.1",
+        "reachable": false,
+        "error": "TimeoutError"
+      },
+      {
+        "address": "8.8.8.8",
+        "reachable": false,
+        "error": "TimeoutError"
+      }
+    ],
+    "requires_saved_metadata_internet_off": true
+  },
+  "input_bundle": "/kaggle/input/notebooks/masahirotatsuta/defence-ai226/v110_cpu_smoke_20261011T174313Z_c28c9d/v110_runtime_bundle",
+  "distribution_directory": "/kaggle/input/datasets/masahirotatsuta/asrc-simulator-v110-20261012/dist/linux",
+  "submission_zip_sha256": "e5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994",
+  "submission_zip_bytes": 4539323,
+  "performance_samples_added": 0,
+  "submitted": false,
+  "environment": {
+    "status": "new_wheels_checked_with_known_metadata_conflicts",
+    "distribution_version": "1.1.0",
+    "versions": {
+      "tensorflow": "2.13.0",
+      "torch": "2.7.0+cpu",
+      "ray": "2.46.0",
+      "numpy": "1.26.4",
+      "pandas": "2.1.4",
+      "scikit-learn": "1.6.1",
+      "lightgbm": "4.5.0",
+      "timeout-decorator": "0.5.0",
+      "opencv-python-headless": "4.11.0.86",
+      "protobuf": "4.25.8",
+      "typing-extensions": "4.15.0"
+    },
+    "installed_wheels": {
+      "asrcaisim1-2.0.1-py3-none-any.whl": {
+        "sha256": "43450f334f56cdc79541f93c03431a50e68e430076ad1d6c7d560d6f1579310e",
+        "installed_files_checked": 16882
+      },
+      "basicagentutility-1.0.1-py3-none-any.whl": {
+        "sha256": "f1be8e257ca7dcdd911ca2c222979820e1969a13eb8f3ea32a622c4f71016339",
+        "installed_files_checked": 23
+      },
+      "basicairtoaircombatmodels01-1.0.1-py3-none-any.whl": {
+        "sha256": "43e74406b1549d3aea2e1a4b15a2b7d76b26ee20d3c10ddc98c5ef7feab56402",
+        "installed_files_checked": 17
+      },
+      "handyrlutility-1.0.0-py3-none-any.whl": {
+        "sha256": "e60010e434a13e240221ea15a5d536c5a91b2606dcfb6e35455809a627616a90",
+        "installed_files_checked": 12
+      },
+      "matchmaker-1.0.0-py3-none-any.whl": {
+        "sha256": "914b8a5bff3eb4fea1074e88353ade244a292f564b95e416438eb5f6236b63ee",
+        "installed_files_checked": 10
+      },
+      "r8_contest_models-1.0.0-py3-none-any.whl": {
+        "sha256": "1050305d85b33b6a3e2fe6d24bd696aaac8d5fff43bd4c00840e9d838591cb3b",
+        "installed_files_checked": 26
+      },
+      "rayutility-1.0.0-py3-none-any.whl": {
+        "sha256": "c221271add50d307f3d04d9235c3bfbbf8b823db5f9783db4f1177bc38fee75a",
+        "installed_files_checked": 28
+      },
+      "supervised-1.0.0-py3-none-any.whl": {
+        "sha256": "5527d940712d4fe07a74bd0347e74ac2aade66dd553072307b4c7a5598df63a5",
+        "installed_files_checked": 13
+      },
+      "torch_truncnorm-1.0.0-py3-none-any.whl": {
+        "sha256": "61dac5932757a7eb1e5d95c13bf425ef1c2bdb052349b5f08f617b2cd2251175",
+        "installed_files_checked": 8
+      }
+    },
+    "FREE_VECTOR": true,
+    "finite_weight_tensors": 315,
+    "policy_model_loaded": false,
+    "strict_model_load": "pending_first_action",
+    "known_dependency_conflicts": [
+      "tensorflow 2.13.0 has requirement numpy<=1.24.3,>=1.22, but you have numpy 1.26.4.",
+      "tensorflow 2.13.0 has requirement typing-extensions<4.6.0,>=3.6.6, but you have typing-extensions 4.15.0."
+    ],
+    "note": "重みのCPU読込みと有限値のみ。strictモデルロード・行動空間・3秒は実対戦で確認。"
+  },
+  "reason": "終了コード1: /kaggle/working/l50_final_zip_resume_j01_20261014T113107Z_7e2839/l50_probe.log"
+}
