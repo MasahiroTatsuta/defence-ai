@@ -14,8 +14,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SOURCE = ROOT / 'experiments/2026-10-14_l50-final-zip-check'
-COMMIT = '6139f53'
+SOURCE = ROOT / 'experiments/2026-10-14_l50-final-zip-check-resume'
+COMMIT = '8c06785'
 PYTHON = '/tmp/defence_submission_venv310/bin/python'
 API_FILES = {'metadata.json', 'status.json', 'output-index.json', 'notebook.ipynb', 'kernel-log.json', 'kernel-log.txt'}
 L50_NAMES = {'GenericTorchModelUtil.py','PyVirtualSimulatorSample.py','R8ContestPyAgentSample01.py','R8ContestTorchNNSampleForHandyRL.py','SetTransformer.py','__init__.py','agent_config.json','args.json','checkpoint.json','config.json','model.pth','model_config.json','static_mask.py'}
@@ -104,7 +104,7 @@ def frozen_sources(campaign):
     assert campaign['submitted'] is False and campaign['public_server_verified'] is False
     assert campaign['action_seconds'] == 3.0 and campaign['memory_gib'] == 7.5
     assert campaign['max_parallel'] == 1 and campaign['monitor_hours'] == 4
-    assert [j['slug'] for j in campaign['jobs']] == ['defence-ai246', 'defence-ai247']
+    assert [j['slug'] for j in campaign['jobs']] == ['defence-ai247', 'defence-ai248']
     assert [j['requires'] for j in campaign['jobs']] == [[], [1]]
     assert [len(j['schedule']) for j in campaign['jobs']] == [1, 3]
     fixed = [dict(condition=condition, agent='FinalL50', opponent=opponent, color=color, seed=26101401)
@@ -448,7 +448,7 @@ def result_markdown(result):
         '性能への標本追加0、実投稿なし。勝敗は動作検査の合格条件に使っていない。', '',
         f"確認日時: {result['observed_at']}。保存source commit `{COMMIT}`。", '',
         f"全{result['inventory_files']}原本・{result['inventory_bytes']:,} bytesのinventoryと全SHAを照合。",
-        '246/247各保存版1・実4セル・固定image・CPU/Private/Internet Off・Input226版1/新版Dataset版1を照合。',
+        '247/248各保存版1・実4セル・固定image・CPU/Private/Internet Off・Input226版1/新版Dataset版1を照合。',
         '最新GET証拠は監視器が保存したlaunch/latest-*とAPI原本を使用し、本監査は外部通信しない。', '',
         f"最終ZIP {result['l50_zip_bytes']:,} bytes、SHA256 `{result['l50_zip_sha256']}`。",
         'CRC/flat/内部13SHA、Desktopコピー、実FinalL50展開先、4関数実呼出し/resetの証拠と',

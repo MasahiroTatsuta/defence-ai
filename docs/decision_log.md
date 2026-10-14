@@ -1,5 +1,13 @@
 # 意思決定ログ
 
+## 2026-10-14 — Probe呼出し名の不備を保存し、同じL50 ZIPの検査を再開
+
+**L50 ZIP検査のProbe参照を修正して再開（2026-10-14 20:29 JST）**: 旧246 v1はhelpers/probe_h4.pyという欠損参照で対戦前停止（環境復元・ZIP展開まで到達、実戦0）。全95出力＋API6原本/失敗/lockを保持。ZIP/13内部SHA/重み/seed26101401/4カード/環境/3秒/7.5 GiBは無変更、検査器の呼出し名だけ修正。欠損helper拒否を加えた軽量16群に合格、実装8c06785で247最初1戦→原票合格後248残3戦を開始。監視92454/caffeinate92455稼働、旧92081/92082終了。0/4・未提出/性能0・H4維持、終了までMac電源/通信・蓋を開く。以下は以前の履歴。
+
+最初の報告で保存版終了を1戦完走と誤認し、原票確認後に訂正した。生成NotebookのAST/模擬原票検査だけでは子processの欠損ファイル名を検出できなかった。実際にHELPERSから参照する全literalファイル名と埋込み一覧を照合し、旧probe_h4.py参照の拒否を回帰検査へ追加した。対戦前の検査器エラーであり、L50のタイムアウト/強さの評価ではない。
+
+[失敗原本](../experiments/2026-10-14_l50-final-zip-check/result.md) / [同じZIPの検査再開](../experiments/2026-10-14_l50-final-zip-check-resume/result.md)。
+
 ## 2026-10-14 — 追加比較候補L50の最終ZIPを作成・検査開始
 
 **L50追加候補の最終ZIP検査を開始（2026-10-14 20:18 JST）**: 旧L50固定重み/config/NNを維持し、検査済み初回短縮の__init__.py＋static_mask.pyだけを反映した13ファイルflat、learner50_20261014_candidate.zip（4,539,323 bytes・SHAe5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994）、Desktop一致。指定torch2.7.0公式ソースの内部mask ASTも固定runtimeと一致。実装6139f53・軽量15群合格、固定Inputから実ZIPを同一bytesへ再現するNotebookで246 v1/kernel138662398のBM Red 1戦を開始。実保存4セル/image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。初回込み3秒/7.5 GiB・warmupなし。最初1戦全原票合格後だけ247のBM Blue/H4赤青3戦へ。検証0/4・実ZIP offline未完了・未提出/性能0、H4維持。監視92081/caffeinate92082稼働、終了までMac電源/通信・蓋を開く。追加Save/POST不要。以下は以前の履歴。
