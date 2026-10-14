@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-14）
 
+**L50実ZIPの最初1戦を独立検査合格、残3戦実行中（2026-10-14）**: 248 v1 complete、109原本/18,701,994 bytesの全SHA・実ZIP/13内部SHA/4関数/actualPolicy/Scope復元・得点を別stdlibコードで照合合格。初回/最大0.330732763秒・RSS0.857880 GiB、CPU4/3秒/7.5 GiB内・エラー0。最初合格後249 v1/kernel138666228へ残3戦をPOST一度、実4セル/固定image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。1/4検証、実ZIP最終offlineは未確定・未提出/性能0・H4維持。92816/92817稼働、終了までMac電源/通信・蓋を開く。旧246/247は対戦前検査器エラーの原本として保持。以下は以前の履歴。
+[最初1戦と残3戦の記録](../experiments/2026-10-14_l50-final-zip-check-resume2/result.md)。
+
 **L50最終ZIPのProbe保存をstdlibへ修正し再開（2026-10-14 20:40 JST）**: 旧247 v1も対戦前のProbe importで停止。runtime.saveがCPU venvにないpsutilへ間接依存した。旧246/247の全原本/失敗/lockと実戦0を保持。Probeはjson/Pathだけで保存、実Probeをnative部分だけstubにしruntime/psutil等のimportを拒否した模擬環境で実行/4関数/保存を検査する17群へ拡充し合格。実装6935993、ZIP/重み/4カード/seed26101401/環境/制限は無変更。248最初1戦→原票合格後249残3戦を開始、監視92816/caffeinate92817稼働・旧92454/92455終了。検証0/4・未提出/性能0・H4維持。終了までMac電源/通信・蓋を開く。以下は以前の履歴。
 [検査器依存の修正と再開](../experiments/2026-10-14_l50-final-zip-check-resume2/result.md)。
 
