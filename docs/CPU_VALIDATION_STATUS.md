@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-13）
 
+**L50追加候補の最終ZIP検査を開始（2026-10-14 20:18 JST）**: 旧L50固定重み/config/NNを維持し、検査済み初回短縮の__init__.py＋static_mask.pyだけを反映した13ファイルflat、learner50_20261014_candidate.zip（4,539,323 bytes・SHAe5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994）、Desktop一致。指定torch2.7.0公式ソースの内部mask ASTも固定runtimeと一致。実装6139f53・軽量15群合格、固定Inputから実ZIPを同一bytesへ再現するNotebookで246 v1/kernel138662398のBM Red 1戦を開始。実保存4セル/image/CPU/Private/Internet Off/Input226 v1＋新版Dataset v1をGET照合。初回込み3秒/7.5 GiB・warmupなし。最初1戦全原票合格後だけ247のBM Blue/H4赤青3戦へ。検証0/4・実ZIP offline未完了・未提出/性能0、H4維持。監視92081/caffeinate92082稼働、終了までMac電源/通信・蓋を開く。追加Save/POST不要。以下は以前の履歴。
+[固定4カードと開始記録](../experiments/2026-10-14_l50-final-zip-check/result.md)。
+
 **H4最終ZIPの新版オフライン4戦検査完了（2026-10-13）**: defence-ai244/245各v1 complete。実ZIPをFinalH4へ展開しBM/短縮L50×赤青の4戦・エラー0、全216原本/19,354,683 bytesのSHA、保存4セル/固定image/CPU4/Private/Internet Off/Input226 v1＋新版Dataset v1、必須4関数実呼出し/reset・actual FinalH4.H4Policyの由来を別stdlib監査で照合。初回込み両軍行動最大0.425181313秒（H4自身0.001334723秒）、RSS0.863659 GiBで3秒/7.5 GiB内。実ZIP15,433 bytes・SHA7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5、Desktop一致。08:10:03 UTCの再GETでも両実版/4セル/最新Output一覧/ログが一致。submission_zip_offline_verified、未提出・性能加算0・H4維持。08:08:57 UTC（17:08:57 JST）監視完了、86325/86326終了・実行中/待機/回収待ち0、Mac常時稼働不要。旧POST前403停止は原本保持。次は投稿開始後にこのZIPをユーザーが提出し、研究は別にL50の8初回＋12完走の中立性/既知TIMEUP診断を実装する。投稿サーバーの実wheel/受理/順位は未確認。以下は以前の履歴。
 [全回収・独立検査・ZIPと制限の確認](../experiments/2026-10-13_h4-final-zip-recovery/result.md)。
 
