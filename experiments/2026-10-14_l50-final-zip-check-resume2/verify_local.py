@@ -232,6 +232,55 @@ def check_helper_references(notebook):
     return referenced
 
 
+def check_actual_probe(run,campaign):
+    """実Probeをnative部分だけstubにして実行し、不要な依存と保存処理を検査。"""
+    import builtins
+    source=(HERE/'probe_l50.py').read_text()
+    tree=ast.parse(source)
+    dependencies={n.module.split('.')[0] for n in tree.body if isinstance(n,ast.ImportFrom)}
+    dependencies|={a.name.split('.')[0] for n in tree.body if isinstance(n,ast.Import) for a in n.names}
+    assert dependencies <= {'importlib','json','pathlib','sys','artifacts'}
+    artifacts_spec=importlib.util.spec_from_file_location('l50_probe_artifacts',FROZEN/'helpers/artifacts.py')
+    artifacts=importlib.util.module_from_spec(artifacts_spec)
+    artifacts_spec.loader.exec_module(artifacts)
+    package=run/'work/eval/FinalL50'
+    module=types.ModuleType('FinalL50')
+    module.__file__=str(package/'__init__.py')
+    args=read(package/'args.json')
+    calls=[]
+    klass=type('R8ContestPyAgentSample01',(),{'__module__':'FinalL50.R8ContestPyAgentSample01'})
+    scope=types.SimpleNamespace(source_sha256=campaign['torch_internal_ast_sha256'],entries=0,exits=0,static_calls=0)
+    policy_type=type('CpuPolicy',(),{'__module__':'FinalL50','reset':lambda self:calls.append('reset')})
+    policy=policy_type();policy._static_mask_scope=scope
+    def record(name,value):
+        def invoke(given):
+            assert given==args
+            calls.append(name)
+            return value
+        return invoke
+    module.getUserAgentClass=record('getUserAgentClass',klass)
+    module.getUserAgentModelConfig=record('getUserAgentModelConfig',read(package/'agent_config.json'))
+    module.isUserAgentSingleAsset=record('isUserAgentSingleAsset',True)
+    module.getUserPolicy=record('getUserPolicy',policy)
+    original_import=builtins.__import__
+    def guarded_import(name,*args,**kwargs):
+        if name.split('.')[0] in {'runtime','psutil','torch','ray','ASRCAISim1','numpy'}:
+            raise ImportError('模擬CPU環境で追加依存を拒否: '+name)
+        return original_import(name,*args,**kwargs)
+    output=run/'actual_probe_fixture.json'
+    namespace={'__name__':'l50_probe_fixture'}
+    with patch.dict(sys.modules,{'FinalL50':module,'artifacts':artifacts}), \
+         patch.object(sys,'argv',['probe_l50.py',str(run),str(output)]), \
+         patch.object(sys,'version_info',(3,10,12,'final',0)), \
+         patch.object(sys,'executable',VENV), \
+         patch.object(builtins,'__import__',guarded_import):
+        exec(compile(source,'actual_probe_l50_fixture','exec'),namespace)
+        namespace['main']()
+    assert calls==['getUserAgentClass','getUserAgentModelConfig','isUserAgentSingleAsset','getUserPolicy','reset']
+    output.replace(run/'l50_probe.json')
+    verifier.verify_l50_probe(run,campaign)
+
+
 def verify():
     assert sys.version_info[:2] == (3, 10)
     campaign = plan()
@@ -287,6 +336,8 @@ def verify():
         for job in campaign['jobs']:
             run = tmp / ('raw_' + job['name'])
             state = make_fixture(run, job, campaign)
+            check_actual_probe(run,campaign)
+            seal(run,state)
             assert len(verifier.verify_run(run, job, campaign)) == len(job['schedule'])
             fixtures.append((run, state, job))
         check_package_capture(fixtures[0][0])
@@ -478,12 +529,13 @@ def verify():
             'unknown acceptance stops new starts and drains started job',
             'real nested package capture AST with shared two-color policy dict',
             'actual Notebook reconstruction produces identical final ZIP bytes without model embedding',
-            'all actual child helper references exist and old missing probe name refuses'],
+            'all actual child helper references exist and old missing probe name refuses',
+            'actual probe executes and saves with native stubs while runtime/psutil imports are blocked'],
         fixture_matches_checked=4, real_matches_executed=0, performance_matches_added=0,
         native_torch_ray_imports=0, external_requests=0, submitted=False,
         implementation_sha256={p.name: sha(p) for p in HERE.glob('*.py')}, campaign_sha256=sha(HERE / 'campaign.json'))
     save(HERE / 'verification.json', result)
-    print('軽量16群合格。4戦fixtureとZIP再現/実helper参照のみ、実対戦・native・外部通信なし。')
+    print('軽量17群合格。4戦fixtureと実Probe stub/ZIP再現/参照検査のみ、実対戦・native・外部通信なし。')
     return result
 
 
