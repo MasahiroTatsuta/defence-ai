@@ -1,0 +1,116 @@
+{
+  "status": "evaluation_text_and_selection_report_recorded",
+  "report_date": "2026-10-15",
+  "primary_source": "full evaluation rules pasted by user in conversation",
+  "independent_official_page_readable": false,
+  "observed_server_label": "Ok",
+  "ok_label_semantics_confirmed": false,
+  "selection": {
+    "H4": true,
+    "L50": true,
+    "source": "user confirmation both selected",
+    "independently_verified_online": false
+  },
+  "submission_period": {
+    "daily_upload_limit": 6,
+    "max_selected_agents": 2,
+    "batch_start_times_as_written": [
+      "06:00",
+      "13:00",
+      "21:00"
+    ],
+    "time_zone_explicit_in_pasted_text": false,
+    "approximately_matches_per_agent_per_batch": 10,
+    "selection_change_effect": "after next match table incorporates agent",
+    "automatic_selection_when_no_manual_choice": "latest single submission",
+    "leaderboard": "highest-rated historically scored agent regardless of selection state"
+  },
+  "evaluation_period": {
+    "max_selected_agents": 2,
+    "approximately_matches_per_agent": 600,
+    "rating_reset": "initial rating from default algorithm validation",
+    "new_uploads_allowed": false,
+    "selection_changes_allowed": false,
+    "leaderboard": "higher score of the final selected agents"
+  },
+  "scoring": {
+    "winner_base": "0.6",
+    "hit_point": "0.3 * hit_rate",
+    "time_point_at_or_before_900_seconds": "0.1",
+    "time_point_after_900_seconds": "0.1 * (2 - elapsed_simulation_seconds / 900)",
+    "loser": "1 - winner_score",
+    "draw": "0.5",
+    "rating": "Glicko-2",
+    "reported_ratings_may_be_initial_default_opponent_scores": true,
+    "reported_ratings_prove_participant_match_performance": false
+  },
+  "constraints": {
+    "cpu": 4,
+    "memory_environment_gb": 16,
+    "gpu": false,
+    "internet": false,
+    "python": "3.10",
+    "tensorflow": "2.13.0",
+    "torch": "2.7.0",
+    "scikit_learn": "1.6.1",
+    "lightgbm": "4.5.0",
+    "action_seconds": "3.0",
+    "action_timeout_response": "random action from action space",
+    "memory_execution_gb": "7.5",
+    "zip_max_mb": 64,
+    "default_validation_wall_hours": 3,
+    "participant_match_wall_hours": 2,
+    "participant_first_program_error": "losing side; published exception handling also applies"
+  },
+  "final_award": {
+    "ranking_nominees": 10,
+    "quantitative_max": 100,
+    "qualitative_max": 100,
+    "report_a4_pages_max": 5,
+    "anonymous_body": true,
+    "username_or_team_in_filename": true,
+    "each_axis_max": 20,
+    "axes": [
+      "ML use",
+      "ML architecture",
+      "RL reward design",
+      "multiple objectives or different sensors in ML",
+      "other original ideas"
+    ],
+    "no_ml_forced_zero_axes": [
+      "ML use",
+      "ML architecture"
+    ],
+    "no_rl_forced_zero_axes": [
+      "RL reward design"
+    ],
+    "rule_only_forced_zero_total": 60,
+    "rule_only_entire_report_automatically_zero": false,
+    "sample_architecture_alone_does_not_establish_original_architecture_points": true
+  },
+  "distributed_readme": {
+    "path": "docs/simulator_dist_README.md",
+    "sha256": "8849f0e35957986a72656e1399a16e7c7a8e698d58224cf868b9b81040901dfe",
+    "matches_v110_distribution_zip_readme_bytes": true,
+    "log_header_fields": {
+      "score": "current rating",
+      "record.win": "wins",
+      "record.loss": "losses",
+      "record.draw": "draws",
+      "record.nocontest": "invalid matches"
+    },
+    "match_logs_overwritten_per_batch": true,
+    "per_match_step_log_cap_gb": "0.08",
+    "default_validation_detailed_logs_excluded": true,
+    "old_json_example_scores_are_not_current_scoring_authority": true
+  },
+  "pending": [
+    "actual button position for log download",
+    "logs and matches played",
+    "whether displayed scores already include participant batches",
+    "daily upload quota reset time and failed-upload quota handling",
+    "formal dates"
+  ],
+  "remote_mutations": 0,
+  "new_matches": 0
+}
