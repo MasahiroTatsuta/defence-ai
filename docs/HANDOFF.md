@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**Epoch修正後の最初1対を252で開始（2026-10-16 01:09 JST頃）**: 251の失敗69原本をb14c8aaへ保存後、2644815でgetEpoch()->Epochの公開origin.valueへ取得修正。実l50_view型契約と配布C++宣言を含む軽量20群合格。defence-ai252 v1/kernel138882327 running、実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をAPI照合。元250/251原本・lockとAgent/NN/shadow規則/重み/ZIP/seed26101501/2カード/制限保持。中立性合格0対・完走/性能0、後続未開始。正本experiments/2026-10-16_loss-diagnostics-retry2、launcher同cold-retry2。次はこの同版の全回収・独立検査。
+[実行記録](../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+
 **251は通常側完了・記録側resetの診断時刻取得で停止、全回収（2026-10-16 01:07 JST頃）**: SubmissionAgent配置漏れは解消、環境検査とreferenceのcold prefix完了。recordedのl50_viewがEpochをTimeと取り違えgetEpoch().toTT()を引数なしで呼びTypeError、行動前停止。69原本/4,964,190 bytesと全SHA/実4セル/image/CPU/Private/offline/Inputを独立照合。通常側の保守最大1.269342160秒/RSS917,409,792 bytes、中立性合格0対/完走・性能0。元251/250原本/lockを保持、監視1395/1396終了・後続なし。次は別retry2へorigin.value取得と実型を模したl50_view回帰検査を追加して同じ2カードを確認する。
 [原因・回収証拠](../experiments/2026-10-16_loss-diagnostics-cold-retry1/result.md)。
 
