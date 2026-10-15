@@ -1,0 +1,57 @@
+{
+  "status": "rules_frozen_for_future_read_only_diagnosis_no_candidate_selected",
+  "LI1": {
+    "name": "観測侵入機への1機迎撃",
+    "base": "L50",
+    "priority": 1,
+    "hypothesis": "観測できた侵入機へ必要時だけ1機の旋回を向けると、護衛喪失を減らし平均スコアを改善する可能性がある",
+    "single_intervention": "Agent.deployへ渡すコピーのaction[0]['turn']だけ。NNの返却値・他フィールドは維持",
+    "permitted_inputs": "元AgentがmakeObsで取得済みの自軍共有位置/速度/生存/初期弾数と、lastTrackInfoの位置/速度/匿名ID。敵の実名・役割・真値・未検知敵を加えない",
+    "native_implementation": "getUserAgentClassで返す派生AgentのmakeObsは元観測を無変更で返し、許可情報だけを時刻/陣営別の共有キャッシュへ保存。deployで担当を一度選出し、元deployへ適用行動を渡す。Policyとのプロセス間の隠れた共有変数に依存しない",
+    "fixed_parameters": {
+      "radius_m": 60000,
+      "horizon_seconds": 120,
+      "parameter_sweep": false,
+      "rationale": "局所侵入を定義する未検証の実験値。最適距離/ミサイル安全距離/正確な軌道予測という意味はない"
+    },
+    "trigger": "同一CRS水平相対位置r=enemy-escort、相対速度u。||r+u*t||<=60000となる最初のtが0<=t<=120なら候補。既に円内ならt=0。a=u.u,b=2r.u,c=r.r-R^2、正の二次方程式根を使う。相対速度0/解なし/進入が時間窓外は無介入",
+    "ranking": "進入時刻、進入時の相対距離、現在距離、元track indexの昇順。敵の役割を順位に使わない",
+    "aim_point": "選択された観測敵の位置+速度*進入時刻。現在の護衛座標への単純帰投ではない",
+    "assignment": "同時刻の全自軍makeObsが揃った後、機体名順先頭の生存自軍視点を基準に一度選出。目標点への水平直線ETA=距離/max(水平速さ,元minimumV)が最小の生存戦闘機。同値は自軍機体名順。1時刻の担当は1機以下。自軍護衛は共有情報の初期弾数0の一意な機体として識別",
+    "steering": "元Agentと同じMotionState.dirPtoH(...,'FSD',False)で観測目標点の方位を変換し、実runtimeのラジアンturnTableから角誤差最小を選ぶ。同値は元NN turnを優先、残る同値はindex昇順。JSONの度数と混同しない",
+    "no_change": "危険候補なし/担当外/自機MWSあり/護衛死亡/正当な航跡欠落/done。MWS時も他機への担当移譲はしない。元の場外・高度補正を順序ごと維持",
+    "state": "cacheは時刻・陣営・manager epochで分離。reset/試合巻戻しで破棄。呼出順変更で選出が変わる、同時に複数機へ適用、CRS不一致、曖昧な護衛、非有限値は診断失敗として止める",
+    "preserve": [
+      "model.pth/NN shape/forward/sampling/hidden",
+      "元のNN観測とaction mask",
+      "pitch/accel/target/shotThreshold/shotInterval",
+      "MWS回避とnative安全補正",
+      "適用後のlast_action_obs/残弾/履歴の自然な更新"
+    ],
+    "support_gate": "固定診断のH4相手で赤青各1件以上、真値を事後照合した自軍護衛向け敵弾の発射より前に、その射手が許可された航跡として見え、LI1 shadowが厳密に異なるturnを提案。実行時の規則にはこの事後真値を渡さない。性能の証拠ではない",
+    "primary": "H4",
+    "secondary": "BenchMark"
+  },
+  "NR1": {
+    "name": "全ゲート成立内でraw RNorm最小",
+    "base": "L50",
+    "priority": 2,
+    "exact_rule_source": "experiments/2026-10-13_submission-improvement-plan/design.json",
+    "rule_change": false,
+    "support_gate": "既存規則どおりBenchMarkの赤青各1件以上で厳密に小さい別の全ゲート成立候補がある",
+    "primary": "BenchMark",
+    "secondary": "H4",
+    "purpose": "射撃品質の別仮説。Publicの護衛敗戦を解消する証明ではない"
+  },
+  "H4": {
+    "name": "条件付き経由点完了のshadow",
+    "status": "parked_after_public_shadow_support_only_in_existing_win",
+    "rule": "外周1/4・警報なし・境界余裕>=元margin・未経由のとき、残弾ありかつ推定護衛航跡が存在しRNorm<=1なら経由点完了とみなす単一仮説",
+    "plan": "今回の10明細で初回介入可能点だけを読取り。成績標本ではない。固定条件の新診断で目標推定/到達/損耗を分けるまで動作候補へ進めない"
+  },
+  "training": {
+    "status": "separate_future_design_not_scheduled",
+    "hypothesis": "必要なら新版条件で観測・対戦分布を更新する学習。報酬・アーキテクチャ・相手分布を同時に変えない。NaN/環境/計算枠を別途確認"
+  },
+  "branch_selection": "Phase1の中立性と全原票が合格しLI1 supportを満たせばLI1だけ。LI1が未支持でNR1 supportが成立する場合だけNR1。両方未支持なら性能比較は開始しない。勝敗/平均スコアで枝を選ばない。探索不通過後に同じseedで別枝を試さない"
+}

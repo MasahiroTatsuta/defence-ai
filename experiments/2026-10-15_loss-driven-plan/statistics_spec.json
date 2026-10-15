@@ -1,0 +1,27 @@
+{
+  "objective": "元L50からの改善とL50選択枠の置換判断。H4置換/未知投稿者への優位はこの比較では判定しない",
+  "primary_by_candidate": {
+    "LI1": "H4",
+    "NR1": "BenchMark"
+  },
+  "secondary_by_candidate": {
+    "LI1": "BenchMark",
+    "NR1": "H4"
+  },
+  "independent_units": "同seedの赤青平均を先に作り、候補−元L50の対応差をseedごとに1個。探索n=20、追試n=50",
+  "formula": "d_s=((C_R+C_B)-(A_R+A_B))/2; mean=sum(d_s)/n; SE=sqrt(sum((d_s-mean)^2)/(n*(n-1)))",
+  "pass_gate": "全件原票/対照/環境/有限値/制限合格・エラー0、主mean>0かつSE>0かつmean>=2*SE、副mean>=0、相手別/陣営別の負2SEフラグなし",
+  "side_flags": "各opponent/colorのseed単位対応差が負かつmean<=-2*SEなら悪化。SE=0かつ負も悪化。主SE=0は改善確定にしない",
+  "inference_limit": "副平均非負/悪化フラグなしは非劣性の証明ではない。2SEは本プロジェクトの事前ゲートで、未知相手の性能保証ではない",
+  "confirmation": "探索通過した同一ルール・同一パラメータだけを別50seed400戦で元L50と再比較。探索と合算しない。追試不通過は不採用。途中seed追加/早期成績停止/良い陣営だけ採用なし",
+  "diagnostic_metrics": [
+    "自軍護衛喪失時刻と最初の敵護衛向け実発射/命中",
+    "敵護衛の正しい探知と誤推定",
+    "自軍護衛を撃った機体の観測可否とNN選択/短絡ゲート",
+    "射撃要求/実発射/命中/残弾",
+    "LI1発動時の配置・担当一意性・警報優先",
+    "H4の中央損耗/外周の目標推定・進出時刻"
+  ],
+  "diagnostic_metrics_do_not_replace_mean_score": true,
+  "no_candidate_selected": true
+}
