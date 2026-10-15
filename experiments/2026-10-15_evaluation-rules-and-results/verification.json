@@ -1,15 +1,16 @@
 {
-  "status": "evaluation_text_and_selection_report_recorded",
+  "status": "evaluation_rules_and_public_score_ui_recorded",
   "report_date": "2026-10-15",
   "primary_source": "full evaluation rules pasted by user in conversation",
   "independent_official_page_readable": false,
-  "observed_server_label": "Ok",
+  "observed_server_label": "ok",
   "ok_label_semantics_confirmed": false,
   "selection": {
     "H4": true,
     "L50": true,
-    "source": "user confirmation both selected",
-    "independently_verified_online": false
+    "source": "user confirmation plus both checked in user-provided screenshot",
+    "independently_verified_online": false,
+    "visually_verified_from_user_screenshot": true
   },
   "submission_period": {
     "daily_upload_limit": 6,
@@ -41,8 +42,9 @@
     "loser": "1 - winner_score",
     "draw": "0.5",
     "rating": "Glicko-2",
-    "reported_ratings_may_be_initial_default_opponent_scores": true,
-    "reported_ratings_prove_participant_match_performance": false
+    "reported_ratings_prove_participant_match_performance": false,
+    "public_score_column_visually_confirmed": true,
+    "public_scores_initial_or_batch_provenance": "unconfirmed; Public label is confirmed and should not be described as unknown"
   },
   "constraints": {
     "cpu": 4,
@@ -105,12 +107,14 @@
     "old_json_example_scores_are_not_current_scoring_authority": true
   },
   "pending": [
-    "actual button position for log download",
+    "whether and where match logs can be downloaded in the current UI; no control visible in provided screenshots",
     "logs and matches played",
     "whether displayed scores already include participant batches",
     "daily upload quota reset time and failed-upload quota handling",
     "formal dates"
   ],
   "remote_mutations": 0,
-  "new_matches": 0
+  "new_matches": 0,
+  "observed_server_label_context": "実行結果 in 投稿ファイル memo modal, confirmed visually; backend semantics remain unconfirmed",
+  "ui_screenshot_confirmation": "screenshot_confirmation.json"
 }
