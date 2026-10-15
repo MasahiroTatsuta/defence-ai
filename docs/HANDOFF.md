@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**Phase1の最初のcold通常/記録1対を開始（2026-10-16 00:20:37 JST）**: defence-ai250 v1/kernel138875670 running、実4セル/指定image/Private/CPU/Internet Off/Input226 v1＋新版Dataset v1をAPI照合。L50/BM Red・seed26101501の隣接fresh process2prefixだけ。CPU5並列可能とのユーザー報告は記録し、同CPU厳密照合のため今回は1 Notebook内で順次。0/2 prefix検証・完走/性能追加0、途中ログ/保存版出力は未公開。監視364/caffeinate365がGET回収まで稼働、再POST/再開始/後続起動なし。元実装523938cとカード/ZIP/重みを保持。次は同版の終了出力を回収し、中立性/保守的3秒/7.5GiBと全SHAを独立確認する。
+[起動条件・実行記録](../experiments/2026-10-16_loss-diagnostics-cold-pilot/result.md)。
+
 **Phase1の診断ログ・中立性・shadowを実装（2026-10-16、native未実行）**: 変更前2559af4。実験専用nativeフックで元NN入力/行動を保持し、LI1の同時刻1機迎撃とNR1のraw RNorm全成立順位をshadow保存。短絡ゲートは未評価と区別、真値/Shot/Hit/Crashは対戦側に分離。実ZIPのdeploy/相対観測関数を含むstdlib・ASRCスタブ19群合格、ZIP2本と内部SHA不変。8個の4セルNotebookに12初回prefix＋20完走を固定し、最初1対のAPI原本/CPU/offline/全SHA回収検査後だけ後続を解除。3秒に初回構築/記録費用を保守加算、7.5GiB・2GiB出力・空き10GiB・各戦1800秒/各job4h/全体24h。C++内部RNG直接比較とnative CRSの独立再実行は未実装で検査範囲を明記。native初回0/12・完走0/20・新規POST/学習/性能追加0、動作候補/枝選択/Phase2 binding未実施。次は最初L50/BM Redの初回1対をKaggle固定CPUで実行・回収する。H4/L50両選択・既存戦績・Agent/重み/提出ZIPを維持。
 [実装結果・検査と回収手順](../experiments/2026-10-15_loss-diagnostics/result.md)。
 

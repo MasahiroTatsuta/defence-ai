@@ -1,5 +1,16 @@
 # 意思決定ログ
 
+## 2026-10-16 — Phase1最初のcold1対を固定CPUで開始
+
+ユーザー指示によりL50/BM Red・seed26101501のreference/recordedだけをdefence-ai250 v1/kernel138875670へPOST一度。
+全ページ所有一覧で未使用slugを確認し、固定Input226 v1/新版Dataset v1の状態と版、実保存4セル/image/CPU/Private/offlineをAPI照合。
+起動固定a0c9ee9・受理/GET監視3b7b7af、元診断実装523938c。通常/記録を同Notebookのfresh processで順次実行する。
+CPU5並列可能との報告は後続計画用に記録し、この同CPU1対を別Notebookへ分けない。
+00:32 JST頃はrunningで途中ログ/出力未公開、prefix0/2検証・完走/性能追加0。監視364/caffeinate365稼働。
+再POST/CPU再抽選/後続起動なし。終了版の全原本回収と独立検査まで続け、結果を更新する。
+
+[起動・回収記録](../experiments/2026-10-16_loss-diagnostics-cold-pilot/result.md)。
+
 ## 2026-10-16 — 敗戦診断の読取り接続とLI1/NR1 shadowを実装
 
 変更前2559af4の固定計画から、Agent/重み/提出ZIPを変更せずPhase1専用フックを追加。
