@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-16）
 
+**最初の通常/記録1対を252で全回収・独立検査合格（2026-10-16 01:18 JST）**: 250の環境検査用package配置漏れと251のEpoch型誤認を修正、失敗41/69原本は保持。252 v1/kernel138882327 complete、77原本/5,043,547 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・最新一覧/ログを照合。L50/BM Red seed26101501のfresh process2prefix、NN4件/側・cold各1回、共通15行/物理2フレーム/公開乱数/hidden/行動厳密一致、真値イベント0。保守的最大1.366849611秒/RSS0.857853 GiB、3秒/7.5GiB内。LI1/NR1 shadow各変更0・適用変更0、初回2/12/完走0/20/性能追加0。C++内部RNG直接比較・全試合/実イベント・改善支持は未確認。監視2638/2639終了、後続未開始・実行中/回収待ち0、Mac常時稼働不要。正本retry2、次は残り初回10件＋完走20戦。CPU5本可能との報告を保持、今回1対は同Notebook順次。Agent/重み/ZIP/両選択/既存成績保持。
+[修正・全回収・検査範囲・次の作業](../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+
 **Phase1診断の実装・軽量19群合格（2026-10-16）**: LI1/NR1は行動を変えないshadow。nativeログ・真値分離・同CPU厳密照合・原票回収ゲートを実装し、8個の4セルNotebookを準備。固定12初回prefix/20完走の検証はまだ0件、新規POST/学習/性能追加0。実ZIP ASTの射撃短絡/履歴/API回数、raw double採取、担当/陣営/reset、欠損/異なるCPU/乱数/制限超過拒否、現行L50 ZIPの完全再現をスタブで確認。C++内部RNG直接比較とnative CRS変換の独立再実行は未確認として機械結果へ明記。次は最初の初回1対のKaggle CPU検査。提出ZIP/重み/既存成績とH4/L50両選択を保持。
 [実装結果・残る検証](../experiments/2026-10-15_loss-diagnostics/result.md)。
 

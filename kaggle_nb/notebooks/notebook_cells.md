@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**最初の通常/記録1対を252で全回収・独立検査合格（2026-10-16 01:18 JST）**: 250の環境検査用package配置漏れと251のEpoch型誤認を修正、失敗41/69原本は保持。252 v1/kernel138882327 complete、77原本/5,043,547 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・最新一覧/ログを照合。L50/BM Red seed26101501のfresh process2prefix、NN4件/側・cold各1回、共通15行/物理2フレーム/公開乱数/hidden/行動厳密一致、真値イベント0。保守的最大1.366849611秒/RSS0.857853 GiB、3秒/7.5GiB内。LI1/NR1 shadow各変更0・適用変更0、初回2/12/完走0/20/性能追加0。C++内部RNG直接比較・全試合/実イベント・改善支持は未確認。監視2638/2639終了、後続未開始・実行中/回収待ち0、Mac常時稼働不要。正本retry2、次は残り初回10件＋完走20戦。CPU5本可能との報告を保持、今回1対は同Notebook順次。Agent/重み/ZIP/両選択/既存成績保持。
+[修正・全回収・検査範囲・次の作業](../../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+
 **敗戦診断Phase1の読取り4セルを準備（2026-10-16、未実行）**: `loss_diagnostics_phase1_j01.ipynb`が最初のL50/BM Red通常/記録cold1対。以後j02〜08は全前段のAPI原本回収検査まで解除不可。全体12初回prefix＋20完走、固定Input226 v1＋新版Dataset v1、指定image/CPU4/Private/offline、3秒/7.5GiB・初回モデル構築/追加記録費用込み。LI1/NR1は行動変更なし、真値は対戦側別記録。実ZIP AST等の軽量19群合格だがnative接続/費用/中立性/支持0件。C++内部RNG直接比較/native CRS独立再実行は未実装。新規POST/性能追加0、H4/L50提出ZIPと重みを維持。生成正本は`experiments/2026-10-15_loss-diagnostics/build_notebooks.py`、回収/後続解除は同dirのREADMEを参照。実行開始後にbuilderを再実行して解除状態を消さない。
 [実装結果・実行と回収](../../experiments/2026-10-15_loss-diagnostics/result.md)。
 

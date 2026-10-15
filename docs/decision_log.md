@@ -1,5 +1,21 @@
 # 意思決定ログ
 
+## 2026-10-16 — 診断処理2箇所を修正、最初の通常/記録1対の中立性を実確認
+
+250は環境検査用SubmissionAgentの配置漏れでworker前停止、251はreference初回完了後、recordedのl50_viewがEpochをTimeと誤認してresetで停止。
+失敗原本41/69ファイルとlock/元コードを保持。前者は元ZIP展開、後者は公開Epoch.origin.valueの取得へ修正し、実関数/配布C++契約を軽量20群へ含めた。
+変更前b14c8aa、修正2644815、起動固定a0d1c61、252 v1/kernel138882327へ同seed/2カード/制限でPOST一度。Agent/NN/重み/提出ZIP/規則を変更せず、CPU/seedの成績選別はしていない。
+
+252 complete、72出力＋API5原本/5,043,547 bytesと全SHA・実4セル/固定image/CPU/Private/offline/Input版/最新一覧/ログを独立照合。
+L50/BM Red seed26101501の初回通常/記録2件、NN各4/構築各1/hidden512、共通15行/物理2フレーム/公開RNG/行動が厳密一致。
+保守的最大1.366849611秒、RSS0.857853 GiBで制限内。LI1/NR1 shadow4判断/各変更0、適用変更0、真値イベント0。
+記録側の単発時間が通常より短くても高速化効果とは扱わず、cold初回2/12件の中立性だけを確認した。
+C++内部RNG/全試合/実イベント/仮説支持/勝敗改善は未確認、完走0/20・性能0。提出2候補/両選択・既存成績を維持。
+01:18:23 JST監視2638/2639終了、後続未開始・実行中/回収待ち0、Mac常時稼働不要。
+正本はretry2、次は残り初回10件＋完走20戦。CPU5本可能との報告は保持するが、同CPU対を別Notebookに分けない。
+
+[修正原因・全原本・独立検査・残る範囲](../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+
 ## 2026-10-16 — Phase1最初のcold1対を固定CPUで開始
 
 ユーザー指示によりL50/BM Red・seed26101501のreference/recordedだけをdefence-ai250 v1/kernel138875670へPOST一度。

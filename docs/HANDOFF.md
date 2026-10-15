@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**最初の通常/記録1対を252で全回収・独立検査合格（2026-10-16 01:18 JST）**: 250の環境検査用package配置漏れと251のEpoch型誤認を修正、失敗41/69原本は保持。252 v1/kernel138882327 complete、77原本/5,043,547 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・最新一覧/ログを照合。L50/BM Red seed26101501のfresh process2prefix、NN4件/側・cold各1回、共通15行/物理2フレーム/公開乱数/hidden/行動厳密一致、真値イベント0。保守的最大1.366849611秒/RSS0.857853 GiB、3秒/7.5GiB内。LI1/NR1 shadow各変更0・適用変更0、初回2/12/完走0/20/性能追加0。C++内部RNG直接比較・全試合/実イベント・改善支持は未確認。監視2638/2639終了、後続未開始・実行中/回収待ち0、Mac常時稼働不要。正本retry2、次は残り初回10件＋完走20戦。CPU5本可能との報告を保持、今回1対は同Notebook順次。Agent/重み/ZIP/両選択/既存成績保持。
+[修正・全回収・検査範囲・次の作業](../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+
 **Epoch修正後の最初1対を252で開始（2026-10-16 01:09 JST頃）**: 251の失敗69原本をb14c8aaへ保存後、2644815でgetEpoch()->Epochの公開origin.valueへ取得修正。実l50_view型契約と配布C++宣言を含む軽量20群合格。defence-ai252 v1/kernel138882327 running、実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をAPI照合。元250/251原本・lockとAgent/NN/shadow規則/重み/ZIP/seed26101501/2カード/制限保持。中立性合格0対・完走/性能0、後続未開始。正本experiments/2026-10-16_loss-diagnostics-retry2、launcher同cold-retry2。次はこの同版の全回収・独立検査。
 [実行記録](../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
 

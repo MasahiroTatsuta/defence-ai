@@ -1,5 +1,11 @@
 # Epoch型の読取りを修正したPhase1
 
+**252 v1の最初1対は全回収・独立検査合格（2026-10-16 01:18 JST）**。
+初回2/12・完走0/20、保守的最大1.366850秒/RSS0.857853 GiB、NN/hidden/行動/公開乱数/物理厳密一致。
+後続未開始・実行中/回収待ち0。次はこの回収ゲートを用いて残り初回10件＋完走20戦。
+[実測結果・検査範囲・残る確認](../2026-10-16_loss-diagnostics-cold-retry2/result.md)。
+以下の「未確認」は実装時点の記録で、全試合/実イベント/改善支持は引き続き未確認。
+
 251では環境検査とreferenceのcold prefixは完了したが、recordedがreset中に停止。
 getEpoch()が返すEpochをTimeと取り違えていたため、公開origin.valueの取得へ修正した。
 配布C++はEpoch.originをTT換算原点と定義し、toTTはTime引数を取るstatic関数。
