@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**251は通常側完了・記録側resetの診断時刻取得で停止、全回収（2026-10-16 01:07 JST頃）**: SubmissionAgent配置漏れは解消、環境検査とreferenceのcold prefix完了。recordedのl50_viewがEpochをTimeと取り違えgetEpoch().toTT()を引数なしで呼びTypeError、行動前停止。69原本/4,964,190 bytesと全SHA/実4セル/image/CPU/Private/offline/Inputを独立照合。通常側の保守最大1.269342160秒/RSS917,409,792 bytes、中立性合格0対/完走・性能0。元251/250原本/lockを保持、監視1395/1396終了・後続なし。次は別retry2へorigin.value取得と実型を模したl50_view回帰検査を追加して同じ2カードを確認する。
+[原因・回収証拠](../experiments/2026-10-16_loss-diagnostics-cold-retry1/result.md)。
+
 **配置修正後の最初1対を251で開始（2026-10-16 00:43:18 JST）**: 元250の全回収/原因確認f6a0066後、実装dbd012eで環境検査用SubmissionAgentを元ZIPから/tmpへ展開。実際のFinalL50/NN/shadow/重み/2カード/seed26101501/制限は不変、実ASTから環境検査の参照3packageを検査する回帰確認を追加し軽量19群合格。旧版のcampaign/Notebook/失敗41原本/lockを保持し、別retry1の8 Notebookへ固定行列をコピーした。今回の起動は最初1対だけ。defence-ai251 v1/kernel138878748 running、実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1をAPI照合。prefix0/2検証・完走/性能追加0、監視1395/caffeinate1396がGET回収まで稼働。再POST/後続起動なし。現在の正本はexperiments/2026-10-16_loss-diagnostics-retry1、launcherは同cold-retry1。次はこの同版の全原本回収と独立検査。
 [修正内容・実行記録](../experiments/2026-10-16_loss-diagnostics-cold-retry1/result.md)。
 
