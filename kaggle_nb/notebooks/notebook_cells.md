@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**敗戦診断Phase1の読取り4セルを準備（2026-10-16、未実行）**: `loss_diagnostics_phase1_j01.ipynb`が最初のL50/BM Red通常/記録cold1対。以後j02〜08は全前段のAPI原本回収検査まで解除不可。全体12初回prefix＋20完走、固定Input226 v1＋新版Dataset v1、指定image/CPU4/Private/offline、3秒/7.5GiB・初回モデル構築/追加記録費用込み。LI1/NR1は行動変更なし、真値は対戦側別記録。実ZIP AST等の軽量19群合格だがnative接続/費用/中立性/支持0件。C++内部RNG直接比較/native CRS独立再実行は未実装。新規POST/性能追加0、H4/L50提出ZIPと重みを維持。生成正本は`experiments/2026-10-15_loss-diagnostics/build_notebooks.py`、回収/後続解除は同dirのREADMEを参照。実行開始後にbuilderを再実行して解除状態を消さない。
+[実装結果・実行と回収](../../experiments/2026-10-15_loss-diagnostics/result.md)。
+
 **L50提出ZIPの新版オフライン4戦・独立検査完了（2026-10-14）**: 248/249各v1 complete。実ZIPをFinalL50へ展開しBM/H4×赤青4戦・エラー0、全230原本/37,487,669 bytesのSHA、実4セル/固定image/CPU4/Private/Internet Off/Input226 v1＋新版Dataset v1、実4関数/reset/actualPolicy/Scope実呼出し復元を別stdlib監査で照合。初回込み行動最大0.377951547秒、RSS0.857880 GiBで3秒/7.5 GiB内。learner50_20261014_candidate.zipは4,539,323 bytes・SHAe5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994、Desktop同一。固定重み/config/NNは保持、初回短縮2ファイルだけ反映。指定torch2.7.0公開ソースのmask ASTも一致。最新GETで両保存版/4セル/Output一覧/ログ不変。submission_zip_offline_verified・未提出・性能加算0、H4を第一候補/L50を追加比較候補として保持。21:06:31 JST監視完了、92816/92817終了・実行中/待機/回収待ち0、Mac常時稼働不要。旧246/247は対戦前の検査器不備として原本/失敗/lock保持、今回4戦へ加算しない。実投稿サーバーのwheel/受理/順位は未確認。次は投稿開始後にユーザーがH4/L50を提出し受理・相手別原票を確認する。研究用L50中立性/既知TIMEUP診断は別に未実装。以下は以前の履歴。
 [実ZIPと全原票・独立検査・制限確認](../../experiments/2026-10-14_l50-final-zip-recovery/result.md)。
 
