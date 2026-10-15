@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**250は対戦前の環境検査で停止・全回収済み（2026-10-16 00:37 JST頃）**: `check_runtime.py`が参照するSubmissionAgentを準備セルに展開していなかった。FinalL50だけを配置しており、ModuleNotFoundErrorで停止。runtime復元完了、prefix開始0/2・完走/性能追加0。全36出力＋API5原本=41ファイル/4,868,163 bytesのSHA・保存版1/実4セル/image/CPU/Private/offline/Inputを独立照合、失敗原本/lock/Notebookを保持。監視364/caffeinate365終了、後続未開始。次は別のretryディレクトリで環境検査用の元SubmissionAgentを配置し、同じseed/2カード/制限で未開始分を実行する。Agent/重み/提出ZIPは変更しない。
+[失敗原因と回収証拠](../experiments/2026-10-16_loss-diagnostics-cold-pilot/result.md)。
+
 **Phase1の最初のcold通常/記録1対を開始（2026-10-16 00:20:37 JST）**: defence-ai250 v1/kernel138875670 running、実4セル/指定image/Private/CPU/Internet Off/Input226 v1＋新版Dataset v1をAPI照合。L50/BM Red・seed26101501の隣接fresh process2prefixだけ。CPU5並列可能とのユーザー報告は記録し、同CPU厳密照合のため今回は1 Notebook内で順次。0/2 prefix検証・完走/性能追加0、途中ログ/保存版出力は未公開。監視364/caffeinate365がGET回収まで稼働、再POST/再開始/後続起動なし。元実装523938cとカード/ZIP/重みを保持。次は同版の終了出力を回収し、中立性/保守的3秒/7.5GiBと全SHAを独立確認する。
 [起動条件・実行記録](../experiments/2026-10-16_loss-diagnostics-cold-pilot/result.md)。
 
