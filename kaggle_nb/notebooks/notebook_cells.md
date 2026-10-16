@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**セミナー/新Publicによる次計画の見直し（2026-10-16、今回は実行なし）**: 画像24/24・MD全文・動画7本の抜粋と15/21時Public全40明細を確認。既存のNR1 Phase2最初1対→固定8動作のNotebookは維持、native0/8。以後の旧BenchMark主160戦へ自動進行せず、固定H4＋固定L50を含む主相手の別計画を実行前に保存する案。新しい対戦/学習Notebookの生成・API/POSTはまだ行っていない。現L50の既存LSTM/SetTransformer/3秒周期と過去B42不採用を踏まえ、v1.1.0学習の相手分布だけを変える比較を優先して設計する。既存Agent/重み/ZIP/両選択保持、実行中/回収待ち0。
+[資料・原票・敗戦型](../../experiments/2026-10-16_seminar-and-public-review/result.md) / [比較・学習の設計案](../../experiments/2026-10-16_seminar-and-public-review/direction.md)。
+
 **NR1標的変更とPhase2固定8戦の診断を実装（2026-10-16、未実行）**: 変更前870be59。元NN全射撃ゲート成立時にだけraw RNormが厳密に小さい標的へ変更し、実標的の履歴/one-hot/Fire/control指令を検査する。BM赤26101214・408秒RedF1、青26101210・201秒BlueF1の機械支持とH4新seed26101502赤青を元L50/NR1の8カードへ固定。支持原本/候補SHAをbindingへ保存し、最初1対の回収合格後だけ残3対を解除する4セルNotebook2本と起動/回収器を準備。軽量17群・Phase1全882原本SHA・20 shadow提案の独立順位再生に合格。Kaggle0/8戦・新規API/POST/学習/性能追加/提出0、native動作/介入前一致/初回込み時間/RSSは未確認。既存Agent/NN/重み/ZIP/両選択を保持。次は最初2戦の実行・回収。実行中/回収待ち0、Mac常時稼働不要。
 [実装・固定8戦・検査・実行手順](../../experiments/2026-10-16_nr1-behavior/result.md)。
 

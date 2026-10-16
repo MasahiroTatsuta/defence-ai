@@ -1,0 +1,172 @@
+{
+  "local_method": "stdlib ZIP/JSON/AST/text inspection only; no pth execution or torch/native import",
+  "l50_zip": {
+    "path": "submissions/learner50_20261014_candidate.zip",
+    "bytes": 4539323,
+    "sha256": "e5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994",
+    "members": [
+      {
+        "path": "GenericTorchModelUtil.py",
+        "bytes": 17213,
+        "sha256": "e4af2c3704954828834242b24f86748acc0508e0921506c0a5163b2e20f491c7"
+      },
+      {
+        "path": "PyVirtualSimulatorSample.py",
+        "bytes": 7239,
+        "sha256": "e6f3c6ddb490168ab81493745fcb0ad3e527f40db84c188cb026fed2ae40310c"
+      },
+      {
+        "path": "R8ContestPyAgentSample01.py",
+        "bytes": 101401,
+        "sha256": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745"
+      },
+      {
+        "path": "R8ContestTorchNNSampleForHandyRL.py",
+        "bytes": 18801,
+        "sha256": "64df56b1babbd3bd0126af1382a8981ff76287ab4c8c6cee50970362ac1d6be1"
+      },
+      {
+        "path": "SetTransformer.py",
+        "bytes": 8343,
+        "sha256": "522d8d2933a8d7caf51f8e1f54e7c6e7930c0d8635ff22aa0feb128ea82ca30a"
+      },
+      {
+        "path": "__init__.py",
+        "bytes": 2597,
+        "sha256": "ceca101767824b50c29886c00590cf8998f3a6a70d3055a543c71269283d21ba"
+      },
+      {
+        "path": "agent_config.json",
+        "bytes": 3739,
+        "sha256": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f"
+      },
+      {
+        "path": "args.json",
+        "bytes": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      {
+        "path": "checkpoint.json",
+        "bytes": 597,
+        "sha256": "b55fb61f20f0050e95e9e14619e19194c596a54fe05f6559d7fd4c0042d574a5"
+      },
+      {
+        "path": "config.json",
+        "bytes": 3739,
+        "sha256": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f"
+      },
+      {
+        "path": "model.pth",
+        "bytes": 4360524,
+        "sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d"
+      },
+      {
+        "path": "model_config.json",
+        "bytes": 10760,
+        "sha256": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c"
+      },
+      {
+        "path": "static_mask.py",
+        "bytes": 2891,
+        "sha256": "adc11d32e869d159cb3c38890524680a59d7ca20146166d81afcab88abb2003c"
+      }
+    ]
+  },
+  "agent_config": {
+    "interval": {
+      "unit": "time",
+      "step": 3.0,
+      "perceive": 1.0,
+      "control": 1.0,
+      "behave": 1.0
+    },
+    "maxParentNum": 1,
+    "maxFriendNum": 4,
+    "maxEnemyNum": 5,
+    "horizontalNormalizer": 200000.0,
+    "verticalNormalizer": 20000.0,
+    "fgtrVelNormalizer": 300.0,
+    "use_parent_last_action": true,
+    "use_friend_current_fuel": true,
+    "use_enemy_position": true,
+    "use_enemy_velocity": true,
+    "use_enemy_2d_observer_position": true,
+    "use_enemy_2d_direction": true,
+    "use_enemy_2d_angular_velocity": true,
+    "use_enemy_missile_observer_position": true,
+    "use_enemy_missile_direction": true,
+    "use_enemy_missile_angular_velocity": true
+  },
+  "model_memory": {
+    "use_lstm": true,
+    "lstm_cell_size": 256,
+    "lstm_num_layers": 1,
+    "lstm_dropout": 0.2
+  },
+  "set_transformer_already_present": true,
+  "config_equals_agent_config": true,
+  "zip_source": "R8ContestPyAgentSample01.py",
+  "functions": [
+    {
+      "name": "makeParentStateObservation",
+      "line": 1412,
+      "end_line": 1438
+    },
+    {
+      "name": "makeEnemyStateObservation",
+      "line": 1547,
+      "end_line": 1567
+    },
+    {
+      "name": "makeEnemyMissileStateObservation",
+      "line": 1666,
+      "end_line": 1689
+    },
+    {
+      "name": "makeFriendEnemyRelativeStateObservation",
+      "line": 1690,
+      "end_line": 1706
+    }
+  ],
+  "position_encoding": "enemy position/velocity in teamOrigin basis, not own horizontal heading polar; friend-enemy relation six missile-range features",
+  "track2d_observation": "origin, dir, omega; not true missile range/position",
+  "source_files": [
+    {
+      "path": "simulator/include/Track.h",
+      "sha256": "c979b4f3e3779b18ba6013717842ae356beff2696d5d62ba46311b9f195aebe9",
+      "bytes": 13148
+    },
+    {
+      "path": "simulator/sample/scripts/R8Contest/HandyRLSample/handyrl/train.py",
+      "sha256": "56d24932467c517341db41904c9eb78c2ed9cf0822dcdcdc0304bd393e95fe3c",
+      "bytes": 41102
+    }
+  ],
+  "handyrl_prioritized_replay": "train.py:230; configurable with default True; targets/advantages include lambda/gamma/importance correction",
+  "old_training": {
+    "source": "experiments/2026-09-21_gpu-duration/result.md",
+    "batch": 4,
+    "matches": 206,
+    "Initial": 79,
+    "self": 127,
+    "optimizer_updates": 38126
+  },
+  "previous_h4_mix": {
+    "source": "experiments/2026-09-30_b42-l50-fresh/final_result.md",
+    "candidate": "B42",
+    "formal_matches": 160,
+    "adopted": false,
+    "h4_delta": -0.021857,
+    "h4_paired_se": 0.056004,
+    "simulator": "pre-v1.1.0"
+  },
+  "numeric_diagnosis": {
+    "source": "experiments/2026-09-29_h4-numeric-diagnostics/diagnostic_result.md",
+    "saved_updates": 19159,
+    "target_updates": 20000,
+    "nan_reproduced": false,
+    "root_cause_resolved": false
+  },
+  "native_runs": 0,
+  "model_loads": 0
+}
