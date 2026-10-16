@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**固定L50 adapterの中立性4戦（2026-10-17）**: 正本は `pool_adapter_j01.ipynb`（Red通常/adapter2戦）と `pool_adapter_j02.ipynb`（Blue2戦、最初のAPI全回収合格まで解除不可）。各4セル・CPU4/Private/offline・Input226 v1＋新版Dataset v1/固定image、初回込み3秒/RSS7.5GiB。軽量10群合格後、ユーザー就寝中指示により起動と後続の自動回収を行う。実行先/状態は実装dirのjob*/execution.json・watch_state.json・recovery_report.json。実装のbuilderはpreflight/実行後に再実行しない。性能加算/採用/投稿/GPU学習への自動進行なし。実GPU生成ループとA/B新版学習ランチャーは別途必要。
+[実装・起動/監視手順・未確認事項](../../experiments/2026-10-16_pool-runtime/README.md)。
+
 **新しい比較・学習条件を事前固定（2026-10-16、Notebook未実装/起動0）**: 主H4＋固定L50、BM補助。NR1は元の固定8動作のNotebookを維持、0/8。以後は新しいL50相手4動作・探索180/追試440の計画を使う。主開発T1は元L50から同じT4各3hのA/B（既存相手生成/固定H4＋固定L50）で、実L50のbatch4/replay64/20000と報酬/入力を保持。C0/A/Bの探索270→追試660、選択1本は差替え禁止。アダプター中立性4・重み疎通18・実ZIP7は性能に加算しない。新比較は最初の同CPU1組を回収後だけ最大4Notebook、GPU全体8h。新実行binding/比較器/adapter/GPU移行は次の実装であり、旧160への自動進行も新POSTもなし。
 [新しい事前計画とカード](../../experiments/2026-10-16_pool-and-training-plan/plan.md) / [静的検査結果](../../experiments/2026-10-16_pool-and-training-plan/result.md)。
 

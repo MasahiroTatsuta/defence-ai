@@ -1,4 +1,7 @@
-# CPUでの確認状況（2026-10-16）
+# CPUでの確認状況（2026-10-17）
+
+**CPU比較器/固定相手adapterを実装、まず中立性4戦（2026-10-17）**: 事前計画の完全組/同CPU/新規process/原票・初回込み3秒/RSS/期限/容量を実装。軽量10群合格、ローカルnative/重み読込み0。固定L50相手を元CpuPolicyへ直接委譲し、実HandyRLの固定側外部推論と標本化を通さずreplayを学習4機へ限定。赤通常/adapter2戦を先にKaggle起動し、API全回収合格後にだけ青2戦へ自動進行する。進捗の正本は実装dirのexecution/recovery_report/watch_state。GPU実生成ループと新版GPUランチャー/追加A/B学習は未確認・未実装。NR1は別の0/8、性能追加0、既存2ZIP/重み/選択保持。
+[実装・4戦・未確認事項](../experiments/2026-10-16_pool-runtime/result.md)。
 
 **主相手プール・学習比較を事前固定（2026-10-16、実対戦追加0）**: 主H4/固定L50を等重み・BM補助。NR1既存8動作＋L50相手4→探索180/追試440/ZIP7。T1は同じ元L50から相手方式だけ違うA/B各3h、C0含む3者で探索270/追試660、探索選択1本を追試で差替えない。batch4/replay64/20000・モデル/入力/報酬R0不変を実原本と照合。固定L50 adapterは学習前の同CPU4戦厳密中立性、学習後3重みは18戦疎通が必要。新CPU最初1組回収後最大4/5枠、cold込み3秒/RSS7.5GiB/offline/4CPU・原票検査、探索24h/追試48h。新145予約seed重複0・全1598条件付きカード/採否を静的検査したが、新native/学習/API/性能0、NR1は0/8。CPU比較器/adapter/新版GPU/実行binding未実装。既存Agent/重み/ZIP/選択/旧結果保持。
 [固定した条件・カード・限界](../experiments/2026-10-16_pool-and-training-plan/result.md)。

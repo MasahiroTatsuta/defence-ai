@@ -1,4 +1,7 @@
-# 引き継ぎ資料（最新更新: 2026-10-16）
+# 引き継ぎ資料（最新更新: 2026-10-17）
+
+**CPU比較器と固定L50学習用adapterを実装（2026-10-17）**: 変更前eb90a52。事前計画ead37abを保持し、同CPUの完全2/3候補組・独立process・初回回収ゲート・段階の時計と容量・原票集計を実装。元提出CpuPolicyへ1回委譲するFrozenL50と実Generator/replay接続を追加。軽量10群合格（stdlib/stub、実固定AST、native/学習/モデル読込み0）。通常C0相手/adapter相手の赤2戦→全原本/API回収合格→青2戦の4セルNotebook2本を準備。ユーザー就寝中実行指示により直ちに最初1対を起動し、watch.pyで残1対まで自動実行・回収する。異常時停止、性能加算/採用/投稿なし。実行先と最新状態は下記実装dirのjob*/execution.json・watch_state.json・recovery_report.jsonを参照。実GPU生成ループ・新版GPUランチャー/A/B各3h・新規A/B重みは未完了。NR1既存0/8は別枝、提出ZIP/重み/両選択保持。以下の「未実装」は当時の記録。
+[実装・起動・回収・接続と限界](../experiments/2026-10-16_pool-runtime/result.md)。
 
 **比較実験と追加学習の条件を事前固定（2026-10-16、未実装/未実行）**: 513abdfを基点に、主相手H4＋固定L50/赤青を等重み、BMを補助へ変更。NR1既存8動作はそのまま→L50相手4動作→新20seed180探索→別50seed440追試→ZIP7。主開発T1は元L50からA=既存Initial/自己コピー生成、B=固定H4/L50半分ずつ、同じT4各3h・全体GPU8h。実L50のbatch4/replay64/20000とZIP設定/報酬R0を固定、現yamlのbatch16を流用しない。C0/A/Bの探索270→追試660、探索でeligible差最大1本（同値A）を固定し差替え禁止。元L50超えとB−Aの相手分布効果を別判定。seed平均正2SE/相手別非負/色とBMの負2SEなし・エラー0、SE0は通過不可。既存433予約と新CPU145 seed重複0、全1598条件付きカード/順序/設定/採否境界を静的検査。新CPUは最初1組回収後最大4/5枠、探索24h/追試48hの時計固定、出力合計5GiB・予備10GiB。NR1既存0/8・native/API/学習/投稿/性能追加0、Agent/重み/ZIP/両選択保持。新CPU比較器/FrozenL50学習adapter/新版GPUランチャーと具体実行bindingは未実装。次は既存NR1最初1対と独立に、T1の共通比較器・adapter/4戦中立性・新版GPU条件の実装。新計画のfreeze前の案は下記履歴として読む。
 [事前計画・全カード・検査](../experiments/2026-10-16_pool-and-training-plan/result.md) / [採否・予算・次の実装](../experiments/2026-10-16_pool-and-training-plan/plan.md)。
