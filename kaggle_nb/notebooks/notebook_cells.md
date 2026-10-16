@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**Phase1中立性の全実行・回収完了（2026-10-16 11:52 JST）**: 252〜259各v1 complete、初回12/12・完走20/20・全16対厳密一致・エラー0。全882原本/105,661,768 bytesのサイズ/SHA/実4セル/CPU/Private/offline/image/Input/最新一覧・ログを照合。共通94,364行/物理9,285フレーム/真値289イベント・NN/hidden/公開RNG/原得点一致、適用変更0。保守最大2.680274593秒/RSS0.872 GiBで制限内。既知TIMEUP赤青と自軍護衛喪失赤青も再現。LI1提案19だが必要支持0、NR1提案20（BM赤12/青6）で事前規則の次枝NR1。性能未測定/最終採用なし、次はNR1 binding＋固定8戦の動作診断。監視7181/7182正常終了・実行中/回収待ち0、Mac常時稼働不要。C++内部RNG直接比較/native CRS独立再実行は範囲外。既存Agent/NN/重み/ZIP/両選択/成績と失敗原本を保持。別件6:00 Publicも回収済み。
+[全回収・支持・範囲・次の作業](../../experiments/2026-10-16_loss-diagnostics-remaining/result.md)。
+
 **最初の通常/記録1対を252で全回収・独立検査合格（2026-10-16 01:18 JST）**: 250の環境検査用package配置漏れと251のEpoch型誤認を修正、失敗41/69原本は保持。252 v1/kernel138882327 complete、77原本/5,043,547 bytesの全SHA・実4セル/image/CPU/Private/offline/Input226 v1＋新版Dataset v1・最新一覧/ログを照合。L50/BM Red seed26101501のfresh process2prefix、NN4件/側・cold各1回、共通15行/物理2フレーム/公開乱数/hidden/行動厳密一致、真値イベント0。保守的最大1.366849611秒/RSS0.857853 GiB、3秒/7.5GiB内。LI1/NR1 shadow各変更0・適用変更0、初回2/12/完走0/20/性能追加0。C++内部RNG直接比較・全試合/実イベント・改善支持は未確認。監視2638/2639終了、後続未開始・実行中/回収待ち0、Mac常時稼働不要。正本retry2、次は残り初回10件＋完走20戦。CPU5本可能との報告を保持、今回1対は同Notebook順次。Agent/重み/ZIP/両選択/既存成績保持。
 [修正・全回収・検査範囲・次の作業](../../experiments/2026-10-16_loss-diagnostics-cold-retry2/result.md)。
 
