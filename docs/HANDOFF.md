@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**Phase1初回12/12を独立検査合格、255で最初の完走1対（2026-10-16 09:00 JST）**: 252〜254の全321原本/15,633,296 bytesを再照合。6対の共通/NN/hidden/公開RNG/行動/物理が厳密一致、保守最大1.366849611秒/RSS0.857853 GiB。LI1/NR1初回変更0・性能0。255 v1/kernel138937306 runningでL50/BM Red seed26101501の通常/記録完走2戦、完走検証0/20。以後全回収ゲート通過時だけ残り18戦へ。監視7181/7182・session11573継続、正本retry2/launcher同remaining/run.py。各版/制限/24h起点/Agent/重み/ZIP/両選択保持。6:00 Publicは別に回収済み（H4 NoContest1件）。
+[回収進捗・原票](../experiments/2026-10-16_loss-diagnostics-remaining/result.md)。
+
 **残りPhase1を253から開始（2026-10-16 08:33:59 JST）**: ユーザーの実行・回収指示によりjob02〜08の残り初回10件＋完走20戦を順次実行する。252の全回収証拠を再照合しjob02を07b4520で解除、e217892で起動固定。253 v1/kernel138934982 running、実4セル/CPU/offline/Private/image/Input226 v1＋新版Dataset v1＋252 v1照合。現時点の検証済み初回2/12/完走0/20・性能0。各前段の回収合格後だけ後続を解除し、不一致/失敗/制限超過で停止・全原本保持。監視7181/caffeinate7182、session11573、正本retry2/launcher experiments/2026-10-16_loss-diagnostics-remaining/run.py。CPU5本報告保持、全前段依存のため直列。Phase1起点の24h上限不変、候補動作/性能実験は起動しない。実行中はMac電源/通信・蓋を開く。別件6:00 Publicログは下記の通り回収済み。
 [実行・回収記録](../experiments/2026-10-16_loss-diagnostics-remaining/result.md)。
 
