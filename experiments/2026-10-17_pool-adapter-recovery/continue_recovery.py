@@ -67,6 +67,12 @@ def main():
             if prior['status'] in ('complete','stopped'):break
             if time.monotonic()>deadline:raise TimeoutError('24h continuation budget exceeded')
             time.sleep(30)
+        # 旧監視のfinallyにある原本/state commitが終わるまで、Git操作を重ねない。
+        for _ in range(60):
+            try:os.kill(prior['pid'],0)
+            except ProcessLookupError:break
+            time.sleep(.5)
+        else:raise RuntimeError('previous monitor has not exited; preserve state and stop')
         if prior['status']=='complete':
             command(HERE/'audit_retry.py','--run-dir',OLD)
             state.update(status='complete',verified_matches=4,run_dir=str(OLD))
