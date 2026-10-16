@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-16）
 
+**新seed中立性12完走を独立検査合格、残り既知診断8戦（2026-10-16 10:31 JST）**: 252〜257の全657原本/62,864,083 bytesを照合、初回12/12・完走12/20・エラー0・性能0。新seed6対の行動/NN/hidden/公開RNG/物理/174真値イベント/得点が厳密一致、保守最大1.739636515秒/RSS0.857853 GiB。NR1はBM赤6/青3の支持あり、LI1は現時点変更0、全完了まで枝未確定/候補動作なし。258 v1/kernel138947264 runningで既知TIMEUP赤青4戦、その回収合格後だけ既知護衛喪失4戦へ。監視7181/7182・session11573継続。正本retry2/launcher remaining/run.py、24h起点/制限/提出2候補保持。Public6:00原本も別件で回収済み。
+[全回収・進捗・残る範囲](../experiments/2026-10-16_loss-diagnostics-remaining/result.md)。
+
 **Phase1初回12/12を独立検査合格、255で最初の完走1対（2026-10-16 09:00 JST）**: 252〜254の全321原本/15,633,296 bytesを再照合。6対の共通/NN/hidden/公開RNG/行動/物理が厳密一致、保守最大1.366849611秒/RSS0.857853 GiB。LI1/NR1初回変更0・性能0。255 v1/kernel138937306 runningでL50/BM Red seed26101501の通常/記録完走2戦、完走検証0/20。以後全回収ゲート通過時だけ残り18戦へ。監視7181/7182・session11573継続、正本retry2/launcher同remaining/run.py。各版/制限/24h起点/Agent/重み/ZIP/両選択保持。6:00 Publicは別に回収済み（H4 NoContest1件）。
 [回収進捗・原票](../experiments/2026-10-16_loss-diagnostics-remaining/result.md)。
 
