@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**adapter実行開始（2026-10-17 00:23 JST）**: pool_adapter_j01をdefence-ai260 v1/kernel139048325で開始、running/実4セル/CPU/Private/offline/image/InputをGET確認。初回赤2戦の全原本/API合格後にだけj02青2戦を自動解除・起動する。回収0/4・性能0。監視24515/caffeinate24516、最新は実装dirのwatch_state.json。builder再実行/手動重複POST不要、Mac電源/通信・蓋を開いた状態を保つ。
+[実行記録](../../experiments/2026-10-16_pool-runtime/result.md)。
+
 **固定L50 adapterの中立性4戦（2026-10-17）**: 正本は `pool_adapter_j01.ipynb`（Red通常/adapter2戦）と `pool_adapter_j02.ipynb`（Blue2戦、最初のAPI全回収合格まで解除不可）。各4セル・CPU4/Private/offline・Input226 v1＋新版Dataset v1/固定image、初回込み3秒/RSS7.5GiB。軽量10群合格後、ユーザー就寝中指示により起動と後続の自動回収を行う。実行先/状態は実装dirのjob*/execution.json・watch_state.json・recovery_report.json。実装のbuilderはpreflight/実行後に再実行しない。性能加算/採用/投稿/GPU学習への自動進行なし。実GPU生成ループとA/B新版学習ランチャーは別途必要。
 [実装・起動/監視手順・未確認事項](../../experiments/2026-10-16_pool-runtime/README.md)。
 

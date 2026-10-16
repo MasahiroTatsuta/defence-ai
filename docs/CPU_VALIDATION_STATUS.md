@@ -1,5 +1,8 @@
 # CPUでの確認状況（2026-10-17）
 
+**2026-10-17 00:23 JST**: adapter赤2戦を260 v1/kernel139048325 runningで開始。実4セル/CPU/offline/image/Input照合、native回収0/4・性能0。監視24515が初回全回収合格後だけ青2戦へ自動進行する。最新進捗は実装dirのwatch_state.json/各recovery_report.json。
+[実行記録](../experiments/2026-10-16_pool-runtime/result.md)。
+
 **CPU比較器/固定相手adapterを実装、まず中立性4戦（2026-10-17）**: 事前計画の完全組/同CPU/新規process/原票・初回込み3秒/RSS/期限/容量を実装。軽量10群合格、ローカルnative/重み読込み0。固定L50相手を元CpuPolicyへ直接委譲し、実HandyRLの固定側外部推論と標本化を通さずreplayを学習4機へ限定。赤通常/adapter2戦を先にKaggle起動し、API全回収合格後にだけ青2戦へ自動進行する。進捗の正本は実装dirのexecution/recovery_report/watch_state。GPU実生成ループと新版GPUランチャー/追加A/B学習は未確認・未実装。NR1は別の0/8、性能追加0、既存2ZIP/重み/選択保持。
 [実装・4戦・未確認事項](../experiments/2026-10-16_pool-runtime/result.md)。
 

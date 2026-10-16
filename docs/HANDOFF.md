@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-17）
 
+**adapter最初2戦をKaggleで起動（2026-10-17 00:23 JST）**: defence-ai260 v1/kernel139048325 running。実装156a0e5/実行固定915895f、実4セル・CPU/Private/offline/固定image/Input226 v1＋新版Dataset v1をGET照合。赤通常/adapter2戦が実行中、回収0/4・性能0。監視24515/caffeinate24516生存、初回全回収/API合格後だけ青2戦を自動起動・全回収、異常時停止。進捗は実装dirのwatch_state.jsonと各jobのrecovery_report.jsonを優先。Macの電源/通信・蓋を開いた状態が必要。GPU学習/投稿へは進まない。
+[実行と回収状態](../experiments/2026-10-16_pool-runtime/result.md)。
+
 **CPU比較器と固定L50学習用adapterを実装（2026-10-17）**: 変更前eb90a52。事前計画ead37abを保持し、同CPUの完全2/3候補組・独立process・初回回収ゲート・段階の時計と容量・原票集計を実装。元提出CpuPolicyへ1回委譲するFrozenL50と実Generator/replay接続を追加。軽量10群合格（stdlib/stub、実固定AST、native/学習/モデル読込み0）。通常C0相手/adapter相手の赤2戦→全原本/API回収合格→青2戦の4セルNotebook2本を準備。ユーザー就寝中実行指示により直ちに最初1対を起動し、watch.pyで残1対まで自動実行・回収する。異常時停止、性能加算/採用/投稿なし。実行先と最新状態は下記実装dirのjob*/execution.json・watch_state.json・recovery_report.jsonを参照。実GPU生成ループ・新版GPUランチャー/A/B各3h・新規A/B重みは未完了。NR1既存0/8は別枝、提出ZIP/重み/両選択保持。以下の「未実装」は当時の記録。
 [実装・起動・回収・接続と限界](../experiments/2026-10-16_pool-runtime/result.md)。
 

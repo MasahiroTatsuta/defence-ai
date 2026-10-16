@@ -1,5 +1,11 @@
 # 意思決定ログ
 
+## 2026-10-17 00:23 JST — adapter最初2戦を260で起動、自動回収監視を開始
+
+実装156a0e5/実行固定915895f後、defence-ai260 v1/kernel139048325へ一度だけPOST。GETでrunning、保存実4セル/固定image/CPU/Private/offline/Input226 v1＋新版Dataset v1を照合。native回収0/4・性能0。
+監視24515/caffeinate24516生存。初回全原本/API合格後に青2戦を解除・記録・起動し全回収する。異常時は原本保存後停止、GPU学習/投稿へ進まない。
+[実行・最新状態の参照先](../experiments/2026-10-16_pool-runtime/result.md)。
+
 ## 2026-10-17 — CPU比較器/FrozenL50学習用adapterを実装、就寝中の4戦起動を許可
 
 変更前eb90a52、事前計画ead37ab。完全な候補組を同CPU内の新規processへ割り当て、初回回収・段階時計・原票・容量・重み同一性を検査する比較器を実装。

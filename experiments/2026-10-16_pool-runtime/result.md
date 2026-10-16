@@ -1,5 +1,14 @@
 # CPU比較器・学習用アダプターの実装記録
 
+## 2026-10-17 00:23 JST 実行開始
+
+`defence-ai260` v1 / kernel139048325 にPOST一度、GETでrunningを確認。
+実4セル・固定CPU image・Private/offline・Input226 v1＋新版Dataset v1を保存版から照合した。
+実装156a0e5、実行固定915895f。赤通常/adapter2戦が実行中、native回収0/4・性能0。
+監視PID24515、caffeinate24516を起動し生存確認。初回全原本/API合格後に青2戦を自動起動する。
+以後の最新状態は [watch_state.json](watch_state.json)、[最初の実行先](job01/execution.json)、各jobのrecovery_report.jsonを参照。
+失敗時は原本回収後停止。学習・投稿へは進まない。監視中はMacの電源/通信・蓋を開いた状態を維持する。
+
 2026-10-17。変更前 `eb90a52`、事前計画 `ead37ab`。
 
 CPUで完全な候補組を同一環境の別processへ割り当てる比較器と、固定提出L50をHandyRLの生成器へ接続するアダプターを実装した。
