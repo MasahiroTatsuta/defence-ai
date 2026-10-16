@@ -110,7 +110,7 @@ def main():
     parser.add_argument('--run-dir',type=Path,default=RUN)
     args=parser.parse_args()
     RUN=args.run_dir.resolve()
-    assert RUN.parent==ROOT/'experiments' and RUN.name in ('2026-10-17_pool-runtime-retry1','2026-10-17_pool-runtime-retry2')
+    assert RUN.parent==ROOT/'experiments' and re.fullmatch(r'2026-10-17_pool-runtime-retry[1-9][0-9]*',RUN.name)
     label=RUN.name.rsplit('-',1)[1]
     spec = read(RUN/'campaign.json'); credential = token(); results=[]; total_files=total_bytes=0; clocks=[]
     for job in spec['jobs']:

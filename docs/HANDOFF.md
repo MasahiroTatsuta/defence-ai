@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-17）
 
+**継続監視を恒常ルール化し263で修正再実行（2026-10-17）**: ユーザー指定をAGENTS.md/RULES.mdへ保存。今後は起動だけで終了せず、低負荷30〜60秒監視→全原票回収→検査、エラーなら原本保存/原因修正/回帰検査/同条件の別版再実行まで同セッションで継続する。省トークンのため不変ログの再読を避ける。262は生成器の広域置換が準備セルのstr(Path)引数を壊し対戦前停止、52原本/4,997,911 bytesを09c33b7へ保存。別retry3で限定修正、実準備/起動/完了セルのstub実行を加え13群合格。実装520cc85/起動固定bfb440a、defence-ai263 v1/kernel139120341 running/実4セル・カーネル・CPU/offline/image/Input照合。監視30821/caffeinate30823、本セッションも継続。検証0/4・性能0、初回赤2全回収合格後だけ青2。旧260/261/262の原本/lockと既存Agent/重み/ZIPを保持。
+[実行記録](../experiments/2026-10-17_pool-runtime-retry3/result.md)。
+
 **adapter回収と既知依存の修正、自動後続を準備（2026-10-17 08:29 JST）**: 260の全5原本/214,935 bytes回収・カーネル指定漏れを確定。修正261 v1/kernel139117133はrunning/出力未公開、検証0/4。CPU比較器のホストruntime→未同梱psutil依存も静的確認し、別retry2のstdlib実行器へ修正（f968009/12群合格、Policy/NN/重み/4カード/seed/限界保持）。retry2未POST。監視28282が261を全回収。条件付き監視29393/caffeinate29395は既知psutil失敗の全原本/起動内容とnative開始0を確認した場合だけretry2を新slugへ起動し、赤2→全回収合格→青2→独立全原本/API監査へ進む。未知失敗/既にnative開始/中立性不一致は停止、重複起動なし。既知/未知/開始済みの3ゲート検査合格。最新はrecovery/continuation_state.jsonとruntime各watch/recovery_reportを優先。実行中はMac電源/通信・蓋を開く。性能加算/自動採用/GPU学習/投稿0。
 [回収・監視の条件・現在地](../experiments/2026-10-17_pool-adapter-recovery/result.md) / [CPU実行管理修正](../experiments/2026-10-17_pool-runtime-retry2/result.md)。
 
