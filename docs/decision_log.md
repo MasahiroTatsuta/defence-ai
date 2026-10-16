@@ -1,5 +1,8 @@
 # 意思決定ログ
 
+**adapter回収と既知依存の修正、自動後続を準備（2026-10-17 08:29 JST）**: 260の全5原本/214,935 bytes回収・カーネル指定漏れを確定。修正261 v1/kernel139117133はrunning/出力未公開、検証0/4。CPU比較器のホストruntime→未同梱psutil依存も静的確認し、別retry2のstdlib実行器へ修正（f968009/12群合格、Policy/NN/重み/4カード/seed/限界保持）。retry2未POST。監視28282が261を全回収。条件付き監視29393/caffeinate29395は既知psutil失敗の全原本/起動内容とnative開始0を確認した場合だけretry2を新slugへ起動し、赤2→全回収合格→青2→独立全原本/API監査へ進む。未知失敗/既にnative開始/中立性不一致は停止、重複起動なし。既知/未知/開始済みの3ゲート検査合格。最新はrecovery/continuation_state.jsonとruntime各watch/recovery_reportを優先。実行中はMac電源/通信・蓋を開く。性能加算/自動採用/GPU学習/投稿0。
+[回収・監視の条件・現在地](../experiments/2026-10-17_pool-adapter-recovery/result.md) / [CPU実行管理修正](../experiments/2026-10-17_pool-runtime-retry2/result.md)。
+
 **adapter旧260を全回収、指定漏れ修正後261で再実行（2026-10-17 08:16 JST）**: 旧260はPython kernelspec欠損によりセル実行前に停止、5原本/214,935 bytesと最新API/実4セル/CPU/offline/image/Input/ログ/出力0件を照合。開始0/検証0/4、青未起動。失敗原本c8f1d61とlockを保持。別retry1でPythonカーネル情報と欠損拒否検査を追加、軽量11群合格/native helper7本・4カード/seed/重み不変。実装0fba7c6/起動固定d9fda7e後、defence-ai261 v1/kernel139117133へPOST一度、GETでrunning/実4セル/カーネル指定/環境Input一致。監視28282/caffeinate28283が初回全回収合格後だけ残青2戦へ進む。最新正本はretry1/watch_state.jsonと各recovery_report.json。旧監視は停止、GPU学習/投稿/性能加算なし。
 [失敗原因・全回収](../experiments/2026-10-17_pool-adapter-recovery/result.md) / [修正再実行](../experiments/2026-10-17_pool-runtime-retry1/result.md)。
 
