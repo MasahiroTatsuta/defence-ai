@@ -1,5 +1,6 @@
 """再実行4戦を回収後、stdlibだけで全原本・最新API・厳密一致を独立再検査。"""
 import ast
+import argparse
 from datetime import datetime, timezone
 from decimal import Decimal
 import gzip
@@ -104,6 +105,13 @@ def match(path, card, c0):
 
 
 def main():
+    global RUN
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-dir',type=Path,default=RUN)
+    args=parser.parse_args()
+    RUN=args.run_dir.resolve()
+    assert RUN.parent==ROOT/'experiments' and RUN.name in ('2026-10-17_pool-runtime-retry1','2026-10-17_pool-runtime-retry2')
+    label=RUN.name.rsplit('-',1)[1]
     spec = read(RUN/'campaign.json'); credential = token(); results=[]; total_files=total_bytes=0; clocks=[]
     for job in spec['jobs']:
         dest = RUN/f"job{job['job']:02d}"; archive=dest/'recovered'; inventory=read(archive/'inventory.json')
@@ -142,13 +150,13 @@ def main():
             da,db=[next(iter(read(p/'0/validation_results.json')['details'].values())) for p in paths]
             for k in ('scores','endReason','numAlives','step_count','diagnostics','error','red_error_message','blue_error_message'): assert da[k]==db[k]
             results.append(dict(job=job['job'],kernel_ref=meta['ref'],kernel_id=meta['id'],matches=checked,strict_equal_rows=compared))
-        (HERE/f"retry1-job{job['job']:02d}-latest-api.json").write_text(json.dumps(dict(metadata=meta,status=status,output_names=sorted(names)),ensure_ascii=False,indent=2)+'\n')
+        (HERE/f"{label}-job{job['job']:02d}-latest-api.json").write_text(json.dumps(dict(metadata=meta,status=status,output_names=sorted(names)),ensure_ascii=False,indent=2)+'\n')
     assert len(set(clocks))==1 and len(results)==2
     report=dict(status='passed',checked_at=datetime.now(timezone.utc).isoformat(),original_files=total_files,
                 original_bytes=total_bytes,verified_native_matches=4,errors=0,performance_samples_added=0,
                 stage_started_utc=clocks[0],pairs=results,cpp_rng_internal_state_captured=False,
                 actual_gpu_generation_verified=False,training_runs=0,model_loads_local=0)
-    (HERE/'retry1_audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+    (HERE/f'{label}_audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
     print('独立検査合格: 4戦/2対、全原本',total_files,'件/',total_bytes,'bytes')
 
 
