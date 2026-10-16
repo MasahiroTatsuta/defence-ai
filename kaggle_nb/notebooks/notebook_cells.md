@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**adapter旧260を全回収、指定漏れ修正後261で再実行（2026-10-17 08:16 JST）**: 旧260はPython kernelspec欠損によりセル実行前に停止、5原本/214,935 bytesと最新API/実4セル/CPU/offline/image/Input/ログ/出力0件を照合。開始0/検証0/4、青未起動。失敗原本c8f1d61とlockを保持。別retry1でPythonカーネル情報と欠損拒否検査を追加、軽量11群合格/native helper7本・4カード/seed/重み不変。実装0fba7c6/起動固定d9fda7e後、defence-ai261 v1/kernel139117133へPOST一度、GETでrunning/実4セル/カーネル指定/環境Input一致。監視28282/caffeinate28283が初回全回収合格後だけ残青2戦へ進む。最新正本はretry1/watch_state.jsonと各recovery_report.json。旧監視は停止、GPU学習/投稿/性能加算なし。
+[失敗原因・全回収](../../experiments/2026-10-17_pool-adapter-recovery/result.md) / [修正再実行](../../experiments/2026-10-17_pool-runtime-retry1/result.md)。
+
 **adapter実行開始（2026-10-17 00:23 JST）**: pool_adapter_j01をdefence-ai260 v1/kernel139048325で開始、running/実4セル/CPU/Private/offline/image/InputをGET確認。初回赤2戦の全原本/API合格後にだけj02青2戦を自動解除・起動する。回収0/4・性能0。監視24515/caffeinate24516、最新は実装dirのwatch_state.json。builder再実行/手動重複POST不要、Mac電源/通信・蓋を開いた状態を保つ。
 [実行記録](../../experiments/2026-10-16_pool-runtime/result.md)。
 
