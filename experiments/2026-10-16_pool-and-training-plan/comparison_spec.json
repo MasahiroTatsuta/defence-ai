@@ -1,0 +1,262 @@
+{
+  "status": "preregistered_design_not_implemented_or_started",
+  "planning_base_commit": "513abdf",
+  "primary_opponents": {
+    "H4": 0.5,
+    "FrozenL50": 0.5
+  },
+  "primary_colors": {
+    "Red": 0.5,
+    "Blue": 0.5
+  },
+  "variants": {
+    "NR1": [
+      "C0",
+      "NR1"
+    ],
+    "T1": [
+      "C0",
+      "A",
+      "B"
+    ]
+  },
+  "fixed_model_definitions": {
+    "C0": "exact submitted L50 ZIP",
+    "NR1": "same C0 + frozen NR1 hook; no training",
+    "A": "L50 warm start; legacy Initial/dynamic-self opponent generation",
+    "B": "L50 warm start; fixed H4/FrozenL50 opponents; no NR1"
+  },
+  "adapter_baseline_definition": "focal C0 unchanged; compare original C0 opponent vs frozen training adapter opponent on same CPU/seed; strict trajectory/NN/hidden/public-RNG equality",
+  "nr1_support_and_eight_behavior_unchanged": true,
+  "seed_reservations": {
+    "NR1": {
+      "diagnostic": [
+        26101700
+      ],
+      "exploration": [
+        26101710,
+        26101711,
+        26101712,
+        26101713,
+        26101714,
+        26101715,
+        26101716,
+        26101717,
+        26101718,
+        26101719,
+        26101720,
+        26101721,
+        26101722,
+        26101723,
+        26101724,
+        26101725,
+        26101726,
+        26101727,
+        26101728,
+        26101729
+      ],
+      "confirmation": [
+        26101740,
+        26101741,
+        26101742,
+        26101743,
+        26101744,
+        26101745,
+        26101746,
+        26101747,
+        26101748,
+        26101749,
+        26101750,
+        26101751,
+        26101752,
+        26101753,
+        26101754,
+        26101755,
+        26101756,
+        26101757,
+        26101758,
+        26101759,
+        26101760,
+        26101761,
+        26101762,
+        26101763,
+        26101764,
+        26101765,
+        26101766,
+        26101767,
+        26101768,
+        26101769,
+        26101770,
+        26101771,
+        26101772,
+        26101773,
+        26101774,
+        26101775,
+        26101776,
+        26101777,
+        26101778,
+        26101779,
+        26101780,
+        26101781,
+        26101782,
+        26101783,
+        26101784,
+        26101785,
+        26101786,
+        26101787,
+        26101788,
+        26101789
+      ],
+      "final_zip": [
+        26101790
+      ]
+    },
+    "T1": {
+      "adapter": [
+        26101800
+      ],
+      "diagnostic": [
+        26101801
+      ],
+      "exploration": [
+        26101810,
+        26101811,
+        26101812,
+        26101813,
+        26101814,
+        26101815,
+        26101816,
+        26101817,
+        26101818,
+        26101819,
+        26101820,
+        26101821,
+        26101822,
+        26101823,
+        26101824,
+        26101825,
+        26101826,
+        26101827,
+        26101828,
+        26101829
+      ],
+      "confirmation": [
+        26101840,
+        26101841,
+        26101842,
+        26101843,
+        26101844,
+        26101845,
+        26101846,
+        26101847,
+        26101848,
+        26101849,
+        26101850,
+        26101851,
+        26101852,
+        26101853,
+        26101854,
+        26101855,
+        26101856,
+        26101857,
+        26101858,
+        26101859,
+        26101860,
+        26101861,
+        26101862,
+        26101863,
+        26101864,
+        26101865,
+        26101866,
+        26101867,
+        26101868,
+        26101869,
+        26101870,
+        26101871,
+        26101872,
+        26101873,
+        26101874,
+        26101875,
+        26101876,
+        26101877,
+        26101878,
+        26101879,
+        26101880,
+        26101881,
+        26101882,
+        26101883,
+        26101884,
+        26101885,
+        26101886,
+        26101887,
+        26101888,
+        26101889
+      ],
+      "final_zip": [
+        26101890
+      ]
+    }
+  },
+  "contrasts": {
+    "NR1": [
+      "NR1-C0"
+    ],
+    "T1": [
+      "A-C0",
+      "B-C0",
+      "B-A"
+    ]
+  },
+  "primary_difference": "D_s = mean over 2 opponents x 2 colors of (candidate score - reference score)",
+  "standard_error": "sqrt(sum((D_s-mean(D))**2)/(n*(n-1)))",
+  "sample_size": {
+    "exploration": 20,
+    "confirmation": 50
+  },
+  "improvement_gate": "mean > 0 and SE > 0 and mean >= 2*SE",
+  "opponent_gate": "paired mean difference >= 0 for both primary opponents",
+  "harm_gate": "reject if mean < 0 and (SE == 0 or mean <= -2*SE)",
+  "harm_cells": "each primary opponent/color and pooled-color BenchMark guard",
+  "benchmark_seed_counts": {
+    "exploration": 5,
+    "confirmation": 10
+  },
+  "benchmark_excluded_from_primary": true,
+  "benchmark_noninferiority_proven": false,
+  "training_exploration_selection": "eligible A/B vs C0; choose larger primary mean; exact tie -> A; none -> stop",
+  "selected_training_candidate_pinned_before_confirmation": true,
+  "confirmation": "same gates for previously selected candidate vs C0; no replacement by other arm",
+  "training_distribution_claim": "only if selected B passes confirmation AND B-A passes the predeclared primary/opponent/harm gates in independent confirmation seeds",
+  "pooling_exploration_confirmation": false,
+  "checkpoint_or_seed_cherry_picking": false,
+  "missing_error_nonfinite_timeout": "incomplete/not_evaluable; preserve raw and stop new launches; no success imputation",
+  "count_by_track_stage": {
+    "NR1": {
+      "inherited_behavior": 8,
+      "mirror_diagnostic": 4,
+      "exploration": 180,
+      "confirmation": 440,
+      "final_zip": 7
+    },
+    "T1": {
+      "adapter_baseline": 4,
+      "trained_weight_diagnostic": 18,
+      "exploration": 270,
+      "confirmation": 660,
+      "final_zip": 7
+    }
+  },
+  "max_cpu_matches": 1598,
+  "only_conditionally_run_later_stages": true,
+  "side_order": "NR1 alternate first variant; T1 cycle all 6 permutations separately per condition",
+  "same_hardware_block": "fresh process per variant; every 2/3-member block on same Notebook CPU with matched initial state/RNG",
+  "no_within_match_or_4_aircraft_independence": true,
+  "public_or_old_samples_added": 0,
+  "final_zip_requirements": {
+    "root_four_functions": true,
+    "max_bytes": 64000000,
+    "required_matches_per_track": 7
+  },
+  "automatic_adoption_or_submission": false,
+  "new_jobs_started": 0
+}

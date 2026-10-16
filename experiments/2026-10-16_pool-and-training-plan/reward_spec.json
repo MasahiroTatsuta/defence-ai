@@ -1,0 +1,114 @@
+{
+  "id": "R0_preserve_actual_dense",
+  "active_order": [
+    {
+      "model": "MyReward01-1",
+      "target": "All"
+    },
+    {
+      "model": "MyRewardSample01",
+      "target": "All"
+    },
+    {
+      "model": "MyReward02",
+      "target": "All"
+    }
+  ],
+  "models": {
+    "MyReward01-1": {
+      "class": "BasicAirToAirCombatModels01.BasicAACReward01",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "rElim": 0.0,
+        "rElimE": 0.0,
+        "rBreakRatio": 0.0,
+        "rBreak": 0.0,
+        "rBreakE": 0.0,
+        "adjustBreakEnd": true,
+        "rTimeup": 0.0,
+        "rDisq": 0.0,
+        "rDisqE": 0.0,
+        "rHitRatio": 0.0,
+        "rHit": {
+          "Default": 0.2
+        },
+        "rHitE": {
+          "Default": -0.0
+        },
+        "rAdvRatio": 0.0,
+        "acceptNegativeAdv": true,
+        "rCrashRatio": 0.0,
+        "rCrash": {
+          "Default": 0.0
+        },
+        "rCrashE": {
+          "Default": 0.0
+        },
+        "rAliveRatio": 0.0,
+        "rAlive": {
+          "Default": 0.0
+        },
+        "rAliveE": {
+          "Default": -0.0
+        },
+        "rOutRatio": 0.0,
+        "adjustZerosum": true,
+        "rHitPerAircraft": true,
+        "rHitEPerAircraft": true,
+        "rCrashPerAircraft": true,
+        "rCrashEPerAircraft": true,
+        "rAlivePerAircraft": true,
+        "rAliveEPerAircraft": true
+      }
+    },
+    "MyRewardSample01": {
+      "class": "r8_contest_sample.R8ContestPyRewardSample01",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "pBite": 0.05,
+        "pMemT": 0.0,
+        "pDetect": 0.002,
+        "pVel": 0.0,
+        "pOmega": 0.0,
+        "pLine": 1e-05,
+        "pEnergy": 0.0,
+        "pLineAsPeak": true
+      }
+    },
+    "MyReward02": {
+      "class": "r8_contest_sample.R8ContestPyRewardSample02",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "pAvoid": 0.0,
+        "pHitE_head": -0.0,
+        "pHitE_tail": 0.0,
+        "pCrash": -0.5,
+        "pHit_head": 0.1,
+        "pHit_tail": 0.1,
+        "pOut": -0.01,
+        "regardDefenseLineAsPenaltyLine": true,
+        "pAlive": 0.2,
+        "pFuelShortage": 0.0
+      }
+    }
+  },
+  "inactive_winlose_callback": "MyWinLoseReward is defined but not in Manager.Rewards",
+  "unchanged_from_actual_l50_source_manifest": "experiments/2026-09-17_gpu-smoke/payload_manifest.json -> L50 run summary base_source_sha256; both reward model JSON and active callbacks JSON bytes unchanged",
+  "outcome_channel": "handyrl/envs/ASRC/ASRCAISim1.py::outcome -> winner +1 / loser -1 / draw 0",
+  "reward_channel": "Manager Rewards -> per-step reward -> discounted return",
+  "score_channel": "HandyRL score() uses manager.scores; CPU primary uses official fight.py episode scores, not this logging metric",
+  "victory_not_absent": true,
+  "known_tension": "per-aircraft pAlive can be positive on a team escort-loss ending; value/outcome channel still carries loss -1",
+  "contribution_logging": "callback/term totals before return discount; sum must reproduce original reward; no extra RNG/launch API",
+  "structural_changes_allowed": false,
+  "parameters_changed": false
+}

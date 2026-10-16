@@ -1,5 +1,8 @@
 # Kaggle Notebook セル一式
 
+**新しい比較・学習条件を事前固定（2026-10-16、Notebook未実装/起動0）**: 主H4＋固定L50、BM補助。NR1は元の固定8動作のNotebookを維持、0/8。以後は新しいL50相手4動作・探索180/追試440の計画を使う。主開発T1は元L50から同じT4各3hのA/B（既存相手生成/固定H4＋固定L50）で、実L50のbatch4/replay64/20000と報酬/入力を保持。C0/A/Bの探索270→追試660、選択1本は差替え禁止。アダプター中立性4・重み疎通18・実ZIP7は性能に加算しない。新比較は最初の同CPU1組を回収後だけ最大4Notebook、GPU全体8h。新実行binding/比較器/adapter/GPU移行は次の実装であり、旧160への自動進行も新POSTもなし。
+[新しい事前計画とカード](../../experiments/2026-10-16_pool-and-training-plan/plan.md) / [静的検査結果](../../experiments/2026-10-16_pool-and-training-plan/result.md)。
+
 **セミナー/新Publicによる次計画の見直し（2026-10-16、今回は実行なし）**: 画像24/24・MD全文・動画7本の抜粋と15/21時Public全40明細を確認。既存のNR1 Phase2最初1対→固定8動作のNotebookは維持、native0/8。以後の旧BenchMark主160戦へ自動進行せず、固定H4＋固定L50を含む主相手の別計画を実行前に保存する案。新しい対戦/学習Notebookの生成・API/POSTはまだ行っていない。現L50の既存LSTM/SetTransformer/3秒周期と過去B42不採用を踏まえ、v1.1.0学習の相手分布だけを変える比較を優先して設計する。既存Agent/重み/ZIP/両選択保持、実行中/回収待ち0。
 [資料・原票・敗戦型](../../experiments/2026-10-16_seminar-and-public-review/result.md) / [比較・学習の設計案](../../experiments/2026-10-16_seminar-and-public-review/direction.md)。
 

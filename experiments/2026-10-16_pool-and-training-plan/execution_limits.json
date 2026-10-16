@@ -1,0 +1,68 @@
+{
+  "status": "design_only_no_remote_launch",
+  "cpu": {
+    "python": "3.10",
+    "vcpus": 4,
+    "memory_gib": 16,
+    "policy_rss_limit_gib": 7.5,
+    "action_seconds": 3.0,
+    "dependencies": {
+      "tensorflow": "2.13.0",
+      "torch": "2.7.0",
+      "scikit_learn": "1.6.1",
+      "lightgbm": "4.5.0",
+      "pandas": "2.1.4",
+      "timeout_decorator": "0.5.0",
+      "opencv_python_headless": "4.11.0.86"
+    },
+    "initial_model_load_included": true,
+    "warmup": false,
+    "internet": false,
+    "private": true,
+    "first_block_parallel": 1,
+    "max_parallel_after_recovery": 4,
+    "reported_available_cpu_slots": 5,
+    "fifth_slot_reserved_for_recovery_or_diagnostic": true,
+    "notebook_hours": 4,
+    "max_variants_per_notebook": 6,
+    "max_match_wall_seconds": 1800,
+    "exploration_wall_hours": 24,
+    "confirmation_wall_hours": 48,
+    "unstarted_cards_pending_not_failed": true,
+    "campaign_deadline": "immutable from first launch of each stage; pending may carry across Notebooks only before this deadline; after deadline incomplete/not_evaluable, no extension",
+    "do_not_split_2_or_3_member_blocks": true
+  },
+  "gpu": {
+    "max_parallel": 1,
+    "notebook_total_hours": 8,
+    "main_training_hours_total": 6,
+    "smoke_minutes_total": 30,
+    "setup_minutes": 60,
+    "shutdown_drain_minutes_total": 10,
+    "verification_save_minutes": 20,
+    "frameworks": {
+      "torch": "2.7.0",
+      "ray": "2.46.0"
+    },
+    "do_not_reuse_pre_v110_wheels": true
+  },
+  "storage": {
+    "cpu_outputs_gib_per_track": 2,
+    "gpu_outputs_gib": 1,
+    "local_new_total_gib": 5,
+    "local_free_reserve_gib": 10,
+    "stream_compressed": true,
+    "no_runtime_copy_per_notebook": true,
+    "preserve_all_raw_metrics_hashes_errors_and_failure_bundles": true,
+    "checkpoint_policy": "always initial/final/last3 and numeric-failure referenced snapshots; intermediates may be pruned before output per preregistered rule"
+  },
+  "scheduling": "priority T1 implementation/training; NR1 8+mirror behavior first, optional NR1 exploration; NR1 confirmation cannot block T1",
+  "prelaunch": "verify actual quotas, image/Input version + SHA, Python/wheels/native bytes, CPU/GPU topology and source/policy hashes",
+  "no_retry_on_new_cpu_or_seed": true,
+  "no_continuation_after_failed_started_card": true,
+  "incomplete_shutdown": "preserve output and metadata, stop new launches, collect other running jobs",
+  "native_matches_started": 0,
+  "training_started": false,
+  "api_calls": 0,
+  "submission_or_selection_change": false
+}
