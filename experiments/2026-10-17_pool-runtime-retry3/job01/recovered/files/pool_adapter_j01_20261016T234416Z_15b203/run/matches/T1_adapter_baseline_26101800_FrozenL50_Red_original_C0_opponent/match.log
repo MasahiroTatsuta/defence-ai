@@ -1,0 +1,38 @@
+In SimulationManager::ctor, parsing the config failed.
+[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON
+config_=["common/R8_contest_open_mission_config.json","common/R8_contest_open_asset_placeholder.json",{"Manager":{"AgentConfigDispatcher":{},"Loggers":{},"Rewards":[],"ViewerType":"None","seed":26101800}}]
+worker_index_=0
+vector_index_=0
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+Traceback (most recent call last):
+  File "/kaggle/working/pool_adapter_j01_20261016T234416Z_15b203/helpers/pool_worker.py", line 133, in <module>
+    if __name__=='__main__': main()
+  File "/kaggle/working/pool_adapter_j01_20261016T234416Z_15b203/helpers/pool_worker.py", line 109, in main
+    runpy.run_path('validate.py',run_name='__main__');completed=True
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/tmp/pool_card_z35b0y74/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/tmp/pool_card_z35b0y74/src/validator.py", line 134, in _fight
+    fighting = Fight(match_info)
+  File "/kaggle/working/pool_adapter_j01_20261016T234416Z_15b203/helpers/pool_worker.py", line 73, in instrumented_init
+    original_init(instance,dict(config,seed=seed))
+  File "/tmp/pool_card_z35b0y74/src/fight.py", line 111, in __init__
+    self.env = wrapEnvForTwoTeamCombatMatchMaking(GymManager)(context)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 48, in __init__
+    self.manager=manager_class(context["config"],self.worker_index,self.vector_index,context.get("overrider",None))
+RuntimeError: std::exception
