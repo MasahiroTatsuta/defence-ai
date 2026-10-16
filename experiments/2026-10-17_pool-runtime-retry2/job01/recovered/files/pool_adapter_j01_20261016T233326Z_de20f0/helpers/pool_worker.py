@@ -1,0 +1,133 @@
+"""Kaggle Python3.10のみ。各カードfresh process、両側別パッケージ、cold込み計測。"""
+import importlib
+import os
+from pathlib import Path
+import random
+import resource
+import runpy
+import sys
+import time
+from evidence import Budget,Stream,native,read,rng,save,sha
+from native_hooks import NativeHooks
+from truth import Truth
+from frozen_policy import FrozenL50Policy
+
+
+def main():
+    if sys.version_info[:2]!=(3,10): raise RuntimeError('Python3.10 worker required')
+    dest,card_path,spec_path=map(Path,sys.argv[1:])
+    card,spec=read(card_path),read(spec_path)
+    seed=card['seed']
+    if os.environ.get('PYTHONHASHSEED')!=str(seed) or os.environ.get('CUDA_VISIBLE_DEVICES')!='':
+        raise RuntimeError('CPU/hash seed environment mismatch')
+    os.sched_setaffinity(0,sorted(os.sched_getaffinity(0))[:4])
+    import numpy as np
+    import torch
+    random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
+    for package,pins in spec['projection'].items():
+        if {p.name:sha(p) for p in Path(package).iterdir() if p.is_file()}!=pins:
+            raise ValueError('package projection mismatch')
+    import src.fight as fight
+    import src.validator as validator
+    budget=Budget(dest,limit=spec['remaining_output_bytes'],reserve=10*1024**3+128*1024**2)
+    common=Stream(dest/'common.jsonl.gz',budget);decisions=Stream(dest/'decisions.jsonl.gz',budget)
+    live=card['variant']=='NR1'
+    focal=NativeHooks(live,common,decisions,live=live)
+    opponent=NativeHooks(False,common,decisions)
+    hooks=[focal,opponent]
+    truth=Truth(dest,budget)
+    op=card['opponent'];oppackage={'FrozenL50':'PoolOpponent','H4':'H4','BenchMark':'Agents.BenchMark'}[op]
+    packages=['PoolFocal']+([oppackage] if op!='BenchMark' else [])
+    construction=[0.]
+    adapter=op=='FrozenL50' and card['variant']!='original_C0_opponent'
+    for package in packages:
+        module=importlib.import_module(package);factory=module.getUserPolicy
+        def measured_factory(*args,original=factory,wrap=adapter and package=='PoolOpponent',**kwargs):
+            started=time.perf_counter()
+            try:
+                if wrap:
+                    if kwargs or len(args)>1: raise ValueError('Policy factory contract changed')
+                    return FrozenL50Policy(original,args[0] if args else None)
+                return original(*args,**kwargs)
+            finally: construction[0]+=time.perf_counter()-started
+        module.getUserPolicy=measured_factory
+    started=time.perf_counter()
+    focal.install({'L50':'PoolFocal'})
+    if op!='BenchMark': opponent.install({'L50' if op=='FrozenL50' else 'H4':oppackage})
+    setup=time.perf_counter()-started
+    initial_rng=rng()
+    original_info=validator.make_match_info
+    def fixed_info(*args,**kwargs):
+        value=original_info(*args,**kwargs);value['seed']=seed;return value
+    validator.make_match_info=fixed_info
+    original_init,original_action=fight.Fight.__init__,fight.wrap_get_action_from_obs
+    times=dict(Red=[],Blue=[]);conservative=dict(Red=[],Blue=[]);cycle={};stream_at=[0.];event_at=[0.]
+    def measured(args,limit):
+        if limit!=3.0: raise ValueError('action limit changed')
+        started=time.perf_counter()
+        try: return original_action(args,limit)
+        finally:
+            elapsed=time.perf_counter()-started
+            times[args[-1]].append(elapsed);cycle[args[-1]]=elapsed
+    def instrumented_init(instance,config):
+        original_init(instance,dict(config,seed=seed))
+        reset,step=instance.env.reset,instance.env.step
+        def observed_reset(*args,**kwargs):
+            nonlocal setup
+            for hook in hooks: hook.reset()
+            answer=reset(*args,**kwargs)
+            started=time.perf_counter();truth.reset(instance.env.manager,instance.matchInfo)
+            common.write(dict(kind='reset_rng',rng=rng()))
+            setup+=time.perf_counter()-started
+            return answer
+        def observed_step(actions):
+            nonlocal setup
+            before=float(instance.env.manager.getElapsedTime());saved=native(actions)
+            common.write(dict(kind='actions',time=before,actions=saved,rng=rng()))
+            answer=step(actions)
+            started=time.perf_counter();truth.step(instance.env.manager,saved,before)
+            common.write(dict(kind='after_step_rng',time=before,rng=rng()))
+            serialize=time.perf_counter()-started
+            stream_total=common.seconds+decisions.seconds+truth.events.seconds
+            size=sum(p.stat().st_size for p in dest.rglob('*') if p.is_file())
+            if size+1024**2>spec['match_output_cap_bytes']:
+                raise RuntimeError('compressed match output lease exhausted')
+            for color,elapsed in cycle.items():
+                conservative[color].append(elapsed+sum(h.native_seconds[color] for h in hooks)+serialize+setup+
+                    stream_total-stream_at[0]+truth.event_seconds-event_at[0]+construction[0])
+            for hook in hooks: hook.native_seconds=dict(Red=0.,Blue=0.)
+            cycle.clear();setup=0.;construction[0]=0.
+            stream_at[0]=stream_total;event_at[0]=truth.event_seconds
+            return answer
+        instance.env.reset,instance.env.step=observed_reset,observed_step
+    fight.Fight.__init__,fight.wrap_get_action_from_obs=instrumented_init,measured
+    completed=False;failure=None
+    try:
+        sys.argv=['validate.py','--myagent-module-path','PoolFocal','--opponent-module-path',oppackage.replace('.','/'),
+            '--color',card['color'],'--num-validation','1','--make-log','0','--time-out','3.0',
+            '--memory-limit','7.5','--result-dir',str(dest)]
+        runpy.run_path('validate.py',run_name='__main__');completed=True
+    except BaseException as exc:
+        failure=type(exc).__name__+': '+str(exc);raise
+    finally:
+        truth.close(completed)
+        streams=[common.close(),decisions.close()]
+        cpuinfo=Path('/proc/cpuinfo').read_text()
+        identity={k:sorted({line.split(':',1)[1].strip() for line in cpuinfo.splitlines()
+                    if line.startswith(k+'\t') or line.startswith(k+' ')})
+                  for k in ('vendor_id','model name','flags','cpu family','model','stepping')}
+        save(dest/'metrics.json',dict(completed=completed,failure=failure,card=card,seed=seed,
+            distribution_version='1.1.0',python_version=list(sys.version_info[:3]),python_executable=sys.executable,
+            peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,
+            cpu_affinity=sorted(os.sched_getaffinity(0)),cpu_identity=identity,
+            worker_session=os.environ['POOL_SESSION'],torch_config=torch.__config__.show(),
+            torch_threads=torch.get_num_threads(),torch_interop_threads=torch.get_num_interop_threads(),
+            deterministic_algorithms=torch.are_deterministic_algorithms_enabled(),
+            team_action_seconds=times,conservative_team_seconds=conservative,
+            includes_first_model_load=True,model_warmup=False,streams=streams,initial_rng=initial_rng,final_rng=rng(),
+            pending_deploy_records=sum(len(h.pending) for h in hooks),performance_samples_added=0,
+            cpp_rng_internal_state_captured=False,adapter_opponent=adapter,live_nr1=live,
+            projection_sha256=spec['projection'],focal_color=card['color'],opponent_kind=op))
+
+
+if __name__=='__main__': main()
