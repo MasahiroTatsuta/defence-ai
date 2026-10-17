@@ -1,5 +1,8 @@
 # 引き継ぎ資料（最新更新: 2026-10-17）
 
+**GPU本学習を270で起動（2026-10-17）**: ユーザーの起動・連続監視・全回収指示により実装ffec3e07/起動固定51ac5084後、defence-ai270 v1/kernel139168388へPOST一度。GETでrunning/実4セル/固定image/T4/Private/Internet On/Input264・265・269各v1＋新版Dataset v1を照合。新疎通8戦→fresh C0のA/B各10800秒、累計8h・300秒drain・保存1000更新/3epoch・全回収検査の条件を保持。監視44877/caffeinate44878、Codexも同セッションで終了・全回収・独立監査まで継続。新検証0戦/本学習未回収/性能0・既存提出ZIPと2選択保持。最新はmain/watch_state.jsonとjob01/recovery_report.jsonを優先。以下は起動前の履歴。
+[実装・実行・回収状態](../experiments/2026-10-17_gpu-pool-main/result.md)。
+
 **09:00 Public全回収とGPU本学習Notebook整備（2026-10-17）**: Downloads新2原本3,870,436 bytes/20明細error0を独立検算。H4 1471.8390252692768（+1.5043735062813、4勝6敗）、L50 1534.0108356334938（−9.7132596292427、2勝8敗）。L50の8敗中7件が自軍3〜4機残存、H4全6敗が2機以下。H4全7,216標的判断は固定ZIP規則一致。ヘッダ増分各5/明細10の不一致は継続、赤青ペア仮説は両立するがID/仕様なしで未確定。Publicを公平な優劣比較へ流用せず、固定H4/L50主相手の学習方針を維持。別main dirに4セルNotebook/終了・時計・候補保存・1GiB保持規則/全回収独立監査を実装、stdlib/stub/実ASTの25群合格（ML/native/モデル読込み0）。GPU累計8hから既使用2982.731秒を差引き、次Notebook最大25817秒、新疎通残1038秒、A/B各10800秒・drain各300秒・selected保存1000更新/3epoch以上を要求。新8戦疎通合格後にfresh C0で本学習へ進む構成。原票/ログ/故障束を保持し、pruneしたtensor cacheは独立再展開できない範囲を明記。今回Kaggle preflight/POST/新学習/性能/提出0・実行中/回収待ち0、既存ZIP/両選択保持。次はlive条件確認→起動→同セッション連続監視・全回収。以下は過去の履歴。
 [Publicの原票・敗戦型](../experiments/2026-10-17_public-batch-0900/result.md) / [本学習実装・検査・未確認範囲](../experiments/2026-10-17_gpu-pool-main/result.md)。
 

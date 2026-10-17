@@ -83,3 +83,10 @@ Mac側ではtorch/NumPy/Ray/native/pickleを読み込まない。
 POST前に実image/Input v1/残量/空き容量を確認し、新しいslugを所有一覧から割り当てる。
 起動後は30秒GET監視・全回収・独立監査まで続け、失敗は原本とlockを保持して同条件修正する。
 今回preflight/POSTは実行しておらず、slug未割当。
+
+## 起動記録（2026-10-17T05:48:58.587311+00:00）
+
+ユーザーの明示指示でdefence-ai270 v1/kernel139168388を起動。実装ffec3e07、実行固定51ac5084。
+実4セル/image/T4/Input/Private/Internet設定をGET照合、running。GPU live使用2982.731秒/予約0から起動。
+監視44877/caffeinate44878とCodexの同セッション監視を開始。現在検証済み0・native本学習未回収・性能0。
+上記の「今回未起動」は準備時点の履歴。最新状態はwatch_state.json/job01内の全回収票を優先する。
