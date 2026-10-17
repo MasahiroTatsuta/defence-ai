@@ -35,7 +35,15 @@ def main():
                 c=Counter('win' if s>Decimal('.5') else 'loss' if s<Decimal('.5') else 'draw'
                     for s in [(r['detail']['scores']['Red']+b['detail']['scores']['Blue'])/2 for r,b in zip(red,perm)])
                 compatible+=all(c[k]==results[agent]['header_record_delta'][k] for k in ['win','loss','draw','nocontest'])
-            pairings[agent]=dict(tested=120,compatible=compatible,pair_ids_known=False,conclusion='compatibility only; aggregation cause unconfirmed')
+            float_compatible=near_tie=0
+            for perm in itertools.permutations(blue):
+                averaged=[(float(r['detail']['scores']['Red'])+float(b['detail']['scores']['Blue']))/2 for r,b in zip(red,perm)]
+                near_tie+=any(abs(value-.5)<=1e-12 for value in averaged)
+                c=Counter('win' if value>.5+1e-12 else 'loss' if value<.5-1e-12 else 'draw' for value in averaged)
+                float_compatible+=all(c[k]==results[agent]['header_record_delta'][k] for k in ['win','loss','draw','nocontest'])
+            pairings[agent]=dict(tested=120,compatible=compatible,decimal_exact_compatible=compatible,
+                float_with_1e12_tie_tolerance_compatible=float_compatible,near_tie_pairings=near_tie,
+                pair_ids_known=False,conclusion='compatibility only; aggregation cause unconfirmed; inspect tie rounding sensitivity')
         an.save(HERE/'summary.json',dict(status='raw_recovered_and_analyzed',batch_label='2026-10-17 21:00 (filename; not embedded)',agents=results,
             L50_minus_H4=results['L50']['public_score']-results['H4']['public_score'],aggregation_hypothesis=pairings,
             controlled_performance_samples_added=0,submission_or_weights_changed=False,server_simulator_version_verified=False))
