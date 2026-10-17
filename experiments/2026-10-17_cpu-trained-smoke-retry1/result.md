@@ -21,3 +21,5 @@ A Learner-25/13,929更新、B Learner-26/13,125更新を証明書と270全回収
 軽量9群合格、ローカルML/native読込み0。native互換性は実行回収後に判定する。
 同セッションで30秒監視・終了即全回収・独立監査。探索270/追試660や投稿には自動進行しない。
 最新正本はwatch_state.jsonとjob*/recovery_report.json・audit.json。
+
+2026-10-17 22:13 JST defence-ai272 v1/kernel139234815 running、実4セル/CPU/offline/InputをGET照合。監視89518/caffeinate89519。

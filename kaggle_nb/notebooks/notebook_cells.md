@@ -1,3 +1,6 @@
+**CPU18戦の梱包照合情報を修正して272で再診断（2026-10-17 22:13 JST）**: 271はAのgetUserPolicyで旧C0のcheckpoint.json SHAを参照し戦闘前停止。87 raw/6,863,054 bytesを全回収、C0部分完走1/A行動0/完全組0。失敗とlockを保持し部分C0は流用しない。修正の事前記録33608ec7、実装62eb9dfb/起動固定bf905e30、軽量9群合格。A/Bのmodel.pthと対応checkpoint.jsonのみ変更、NN/Policy/設定/重み選定/18カードseed26101801/3秒・RSS7.5GiBは維持。defence-ai272 v1/kernel139234815 running、実4セル/CPU/Private/offline/image/Input一致。監視89518/caffeinate89519稼働、最初3戦の全API回収＋監査後だけ残15戦。旧失敗を成功へ戻さず追加18診断として実累計完走上限19、性能加算0。探索/追試/投稿へは自動進行しない。
+[修正と全回収の正本](../../experiments/2026-10-17_cpu-trained-smoke-retry1/result.md)。
+
 **学習後CPU疎通18戦を起動（2026-10-17 21:52 JST）**: 変更前d39b1424/実装215485d3/起動固定9e38f607。defence-ai271 v1/kernel139232081 running、実4セル/CPU/Private/Internet Off/固定image/Input226 v1＋270 v1＋新版Dataset v1をGET照合。seed26101801のH4赤C0→A→Bを同CPUで実行、最初3戦の全API回収＋独立監査後だけ残15戦を6/6/3の3Notebookへ進める。A25/B26の確定重みだけを交換し元C0の他12ファイル・固定相手CpuPolicyは維持。軽量7群合格、初回込み3秒/RSS7.5GiB/warmupなし、性能加算0・投稿なし。監視88148/caffeinate88149稼働、同じセッションで全18戦の回収まで監視する。探索270/追試660へは自動進行しない。最新正本は新dirのwatch_state.json・各recovery_report.json/audit.json。
 [条件・実装・実行と回収](../../experiments/2026-10-17_cpu-trained-smoke/result.md)。
 
