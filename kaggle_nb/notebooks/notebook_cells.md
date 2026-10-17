@@ -1,3 +1,6 @@
+**A実験候補ZIPの7戦検査が完了（2026-10-18）**: retry1の279/280 v1を全API回収・独立監査合格、実A25 ZIPのH4/C0/BenchMark赤青＋同型7戦エラー0。初回factory/観測費用込み最大0.633614502秒、RSS0.852905GiB、NN9,994回、cold10、13SHA/実Policy/4関数/reset/315有限CPU tensor/hidden/Scope復元を確認。Desktop ZIP SHA832a92b4010239c1b0dd1804a83bfc64164627398f570e88849648f45c9132c3（4,539,168bytes）一致。Aはsubmission_zip_offline_verified、性能未確定・未投稿。B最初281も回収監査済み、残6戦282とCPU残3戦277が実行中、監視3897/1854と同セッションを継続。旧278/274の失敗は保持。
+[現在の検査正本](../experiments/2026-10-18_experimental-zips-retry1/result.md)。
+
 **実ZIP検査のmanifest保存を修正し279で再開（2026-10-18）**: 278はA/H4赤1戦完走・全NN/4関数/reset/制限合格、初回factory込み最大0.456677秒/RSS0.8346GiBだが、準備セルのmanifest再JSON保存と元byteSHAの不一致により最終検査停止。全55raw/9,461,593 bytes/失敗/lock保持、元manifestとJSON厳密一致を確認。事前記録f8d3808c、別retry1の当該1文をshutil.copy2へ修正、実失敗原票の回帰を含む9群合格、ZIP/重み/seed/14カード/3秒・7.5GiB/環境は維持。defence-ai279 v1/kernel139252500で同条件最初1戦を再起動、実4セル/CPU/Private/offline/image/Input一致。監視3897/caffeinateはretry1/watch_state.json、277残3戦は1854で継続。278部分1戦は本14戦へ流用せず、全回収・独立監査後のみ後続。ZIP2本はDesktop保持・offline未完了・性能未確定・未投稿。
 [現在のZIP検査](../experiments/2026-10-18_experimental-zips-retry1/result.md) / [失敗と修正理由](../experiments/2026-10-17_experimental-zips/failure_analysis.json)。
 
