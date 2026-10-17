@@ -1,23 +1,23 @@
 **提出ZIP2本完成・全起動分の回収完了（2026-10-18 04:08 JST）**: A25/B26各7戦・計14戦、実ZIP offline/全回収/独立監査合格・エラー0。初回factory込み最大A0.633614502秒/B0.769631681秒、RSS0.853GiB以下、NN18973/cold20。両ZIP各4,539,168bytes/13flat、Desktop同一SHA。別の通常/詳細計時2戦も厳密中立性合格、277未着手3戦も全回収合格（公式最大1.188898277秒/旧上限2.125325825秒）。元18戦は18完走/15合格で、旧274の不通過1組3戦は保持・追認しない。SSEにより277実開始03:28JST/POST後約3h20の開始前待機を確認、具体原因未確認。共通live loggerとAGENTS/RULESに実開始確認を追加。今回7保存版の全560原票/84,029,920bytesを保持、最終GETで全terminal/実4セル/CPU/offline/Input照合。全監視/caffeinate終了・実行中/回収待ち0、Mac常時稼働不要。性能未確定/探索270・追試660未実施/未投稿/既存H4・L50選択保持。次は計時ゲートの再開条件を事前固定して公平比較を設計する。以下の実行中記述は履歴。
-[ZIP2本・検査結果](../experiments/2026-10-18_experimental-zip-recovery/result.md) / [全体完了と原票](../experiments/2026-10-18_experimental-zip-recovery/overall_completion.json) / [計時と残3戦](../experiments/2026-10-17_cpu-timing-resume/result.md)。
+[ZIP2本・検査結果](../../experiments/2026-10-18_experimental-zip-recovery/result.md) / [全体完了と原票](../../experiments/2026-10-18_experimental-zip-recovery/overall_completion.json) / [計時と残3戦](../../experiments/2026-10-17_cpu-timing-resume/result.md)。
 
 **277の実処理開始をSSEで確認（2026-10-18 03:28 JST）**: POST15:08UTCから約3h20後、Notebook OUT timestamp18:28:59UTCとrestore開始を現行公式CLI同様のSSEで確認。API runningだけでは実処理開始を断定できず、開始前遅延の具体原因は不明。環境復元・前提確認合格→3カード対戦処理中、同セッションで監視継続。元の4hはNotebook実開始からの予算を維持し、POST待機時間と区別。依存追加なしの共通SSE helper kaggle_nb/follow_logs.py、version vN/SSE/sentinel/replay/完了blob回帰に合格。AGENTS/RULESに併用方針を追加。共有logger27325はrecovery/shared_live/state.json（旧prototype26726は終了）、状態/回収監視1854/1856はtiming-resume/resume_watch_state.json。ZIP2本は各7戦/計14戦全回収・最終GET合格、未提出/性能未確定。
-[ZIP全原票・最終照合](../experiments/2026-10-18_experimental-zip-recovery/result.md)。
+[ZIP全原票・最終照合](../../experiments/2026-10-18_experimental-zip-recovery/result.md)。
 
 **A/B実験候補ZIPは各7戦・計14戦のoffline検査完了（2026-10-18）**: 279/280/281/282各v1を全回収・独立監査合格、エラー0。初回factory込み最大A0.633614502秒/B0.769631681秒、RSS0.853GiB以下、NN計18,973/cold20。両ZIP各4,539,168bytes・13flat、Desktop一致、元C0からPTH/対応metadataだけ変更。必須4関数/reset/実Policy/315有限CPU tensor/hidden/Scope/3秒/7.5GiB確認済み。性能未確定の実験候補・未投稿、270/660未実施、既存2選択保持。ZIP監視3897/3899は完了・終了、別の未着手3戦277は1854/1856で実行中のため、同セッションの監視を継続し全回収後に全体最終記録へ進む。
-[実ZIP7戦ずつの結果](../experiments/2026-10-18_experimental-zips-retry1/result.md)。
+[実ZIP7戦ずつの結果](../../experiments/2026-10-18_experimental-zips-retry1/result.md)。
 
 **A実験候補ZIPの7戦検査が完了（2026-10-18）**: retry1の279/280 v1を全API回収・独立監査合格、実A25 ZIPのH4/C0/BenchMark赤青＋同型7戦エラー0。初回factory/観測費用込み最大0.633614502秒、RSS0.852905GiB、NN9,994回、cold10、13SHA/実Policy/4関数/reset/315有限CPU tensor/hidden/Scope復元を確認。Desktop ZIP SHA832a92b4010239c1b0dd1804a83bfc64164627398f570e88849648f45c9132c3（4,539,168bytes）一致。Aはsubmission_zip_offline_verified、性能未確定・未投稿。B最初281も回収監査済み、残6戦282とCPU残3戦277が実行中、監視3897/1854と同セッションを継続。旧278/274の失敗は保持。
-[現在の検査正本](../experiments/2026-10-18_experimental-zips-retry1/result.md)。
+[現在の検査正本](../../experiments/2026-10-18_experimental-zips-retry1/result.md)。
 
 **実ZIP検査のmanifest保存を修正し279で再開（2026-10-18）**: 278はA/H4赤1戦完走・全NN/4関数/reset/制限合格、初回factory込み最大0.456677秒/RSS0.8346GiBだが、準備セルのmanifest再JSON保存と元byteSHAの不一致により最終検査停止。全55raw/9,461,593 bytes/失敗/lock保持、元manifestとJSON厳密一致を確認。事前記録f8d3808c、別retry1の当該1文をshutil.copy2へ修正、実失敗原票の回帰を含む9群合格、ZIP/重み/seed/14カード/3秒・7.5GiB/環境は維持。defence-ai279 v1/kernel139252500で同条件最初1戦を再起動、実4セル/CPU/Private/offline/image/Input一致。監視3897/caffeinateはretry1/watch_state.json、277残3戦は1854で継続。278部分1戦は本14戦へ流用せず、全回収・独立監査後のみ後続。ZIP2本はDesktop保持・offline未完了・性能未確定・未投稿。
-[現在のZIP検査](../experiments/2026-10-18_experimental-zips-retry1/result.md) / [失敗と修正理由](../experiments/2026-10-17_experimental-zips/failure_analysis.json)。
+[現在のZIP検査](../../experiments/2026-10-18_experimental-zips-retry1/result.md) / [失敗と修正理由](../../experiments/2026-10-17_experimental-zips/failure_analysis.json)。
 
 **計時2戦全回収と実験候補ZIP検査を開始（2026-10-18 00時台）**: 276 v1 completeの通常/詳細計時2戦は完全同挙動・同CPU/RNG/全SHA合格、詳細542応答の公式最大0.700736441秒/旧上限最大1.360184203秒/重複最大0.055846051秒。reset/次step/重複streamを加算する構造を確認したが、旧274の4.389秒の原因割合は不明で元の失敗は保持。回収時のローカル生成pyc12本をAPI外キャッシュと確認し別保存、-B/書込禁止で原票無変更の再検算合格。未着手BM赤3戦は277 v1/kernel139251155、監視1854、実ZIP A最初1戦は278 v1/kernel139251221、監視2050で実行中。最初1戦全回収後のみA6/B1→B6、各ZIP7戦。固定A25/B26の13flat ZIPを各4,539,168 bytesで作成しDesktop一致、静的8群合格・実offline未完了・性能未確定・未投稿。270探索/660追試は未実施、既存H4/L50選択保持。同セッションで両系統の連続監視・全回収まで継続。
-[計時](../experiments/2026-10-17_cpu-timing-resume/timing_analysis.json) / [実ZIPと検証範囲](../experiments/2026-10-17_experimental-zips/result.md)。
+[計時](../../experiments/2026-10-17_cpu-timing-resume/timing_analysis.json) / [実ZIPと検証範囲](../../experiments/2026-10-17_experimental-zips/result.md)。
 
 **初回計時の原因診断と未着手3戦を再開（2026-10-17）**: ユーザーの新指示で段階停止後の原因診断とBM赤3戦のみを再承認。変更前3d0ea8bd、実装aa437d61/起動固定d83ca8ab、軽量8群合格。defence-ai276 v1/kernel139248621に通常/項目別計時C0固定L50青2戦を起動、実4セル/CPU/Private/offline/固定image/Input226・270・272 v1を照合。全API回収・中立性・計時台帳監査後だけ未着手BM赤C0/A/B3戦へ進む。元274の失敗は保持し再抽選で成功へ置換しない。監視99121/caffeinate99122と同セッションで全回収まで継続。追加指示「提出ZIPを作るまで」により、A/B固定重みの実験候補ZIPと各実ZIP7戦の互換性確認も準備。270探索/660追試を省略した性能採用はせず、性能未確定/未投稿、既存H4/L50の2選択は保持。
-[計時・再開の正本](../experiments/2026-10-17_cpu-timing-resume/result.md)。
+[計時・再開の正本](../../experiments/2026-10-17_cpu-timing-resume/result.md)。
 
 **CPU疎通の全起動分を回収・監査し、時間検査不通過で段階停止（2026-10-17 23:13 JST）**: 272/273/275各v1 complete、274 v1 errorを最新GET/実4セル/CPU/Private/offline/image/Input/全出力/ログで再照合。予定18戦に対して15完走・12戦/4組合格、固定L50青3戦/1組はC0固定相手Red初回の保守値4.389191750秒で不通過、BM赤3戦は未着手。実行した15戦のプログラムエラー0、応答最大1.115260628秒、RSS0.859283GiB、NN23,371/cold21。公式応答と診断費用込み上限を混同せず、3秒以内は未認定。472出力＋API20＝492 raw/53,334,801 bytes、inventory4本も保存・独立検算。旧271の梱包不備は修正済みだが87 raw/6,863,054 bytes/部分C0完走1/A行動0の失敗を別途保持、最新APIも不変。両attempt実累計16完走・性能加算0。監視89518/89519・旧88148/88149終了、実行中/回収待ち0、Mac常時稼働不要。次の項目別/reset-step計時を実装・軽量5群合格だがnative未実測。元計画に従って新規起動・別CPU再抽選・270探索/660追試/投稿へ進めない。確定A25/B26/元C0/提出ZIP/現在の2選択は保持。
 [結果・全原票・未確認事項](../../experiments/2026-10-17_cpu-trained-smoke-recovery/result.md) / [次の計時原因診断](../../experiments/2026-10-17_cpu-trained-smoke-recovery/next_timing_diagnostic.md)。
