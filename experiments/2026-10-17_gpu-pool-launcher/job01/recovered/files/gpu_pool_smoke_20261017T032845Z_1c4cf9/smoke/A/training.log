@@ -1,0 +1,36 @@
+/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+2026-10-17 03:35:32,797	INFO worker.py:1888 -- Started a local Ray instance.
+[36m(pid=433)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=433)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(pid=441)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=441)[0m   from pkg_resources import resource_stream, resource_exists
+Traceback (most recent call last):
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/launch_arm.py", line 83, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve())
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/launch_arm.py", line 56, in main
+    ray.get(learner.setup_initial_models.remote(),timeout=300)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ray/_private/worker.py", line 2822, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ray/_private/worker.py", line 932, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died because of an error raised in its creation task, [36mray::Learner:PoolLearner.__init__()[39m (pid=441, ip=172.19.2.2, actor_id=ccf84cacb5b961ed2a7e756901000000, repr=<pool_hooks.PoolLearner object at 0x7e22b48cc550>)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/pool_hooks.py", line 164, in __init__
+    super().__init__(args,**kwargs)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/train.py", line 375, in __init__
+    self.env = make_env(env_args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/environment.py", line 37, in make_env
+    return env_module.Environment(env_args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/envs/ASRC/ASRCAISim1.py", line 62, in __init__
+    self._policySetup()
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/envs/ASRC/ASRCAISim1.py", line 316, in _policySetup
+    dummyEnv.reset()
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 64, in reset
+    ret=self.manager.reset(seed=seed,options=options)
+RuntimeError: std::exception

@@ -1,0 +1,18 @@
+:job_id:01000000
+/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+:actor_name:PoolLearner
+Exception raised in creation task: The actor died because of an error raised in its creation task, [36mray::Learner:PoolLearner.__init__()[39m (pid=441, ip=172.19.2.2, actor_id=ccf84cacb5b961ed2a7e756901000000, repr=<pool_hooks.PoolLearner object at 0x7e22b48cc550>)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/pool_hooks.py", line 164, in __init__
+    super().__init__(args,**kwargs)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/train.py", line 375, in __init__
+    self.env = make_env(env_args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/environment.py", line 37, in make_env
+    return env_module.Environment(env_args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/envs/ASRC/ASRCAISim1.py", line 62, in __init__
+    self._policySetup()
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/repo/handyrl/envs/ASRC/ASRCAISim1.py", line 316, in _policySetup
+    dummyEnv.reset()
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T032845Z_1c4cf9/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 64, in reset
+    ret=self.manager.reset(seed=seed,options=options)
+RuntimeError: std::exception

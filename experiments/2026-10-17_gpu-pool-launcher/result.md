@@ -30,3 +30,9 @@ TensorFlow2.13が宣言するNumPy/typing制約の既知不一致のみ保存し
 実装192ec6f/起動固定ffb1278後、defence-ai266 v1へPOST一度。
 APIでrunning・kernel identity・実4セル/カーネル・Private/GPU/T4/Internet On/固定イメージ・Input264/265各v1＋新版Dataset v1を照合。
 監視37240/caffeinate37241、同セッションで継続。疎通検証0/8、本学習/性能/投稿0。
+
+266はRay actor内のAgent登録漏れで、dummy環境reset時にPoolFrozenL50Agent未登録として停止。
+環境/新版wheel全bytes/CUDA backward/10数値故障注入と有効行動境界は合格、試合/更新0。
+全API・全原本・実4セル/画像/環境/Inputと各SHAを照合。失敗原本とPOST lockを保持する。
+追加初期化関数をcontextへ渡すだけでは当該GymManagerで実行されなかった。
+別retry1でLearnerとWorkerのコンストラクタから明示実行し、同条件で再実行する。

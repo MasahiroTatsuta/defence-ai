@@ -1,0 +1,9 @@
+開始: training.log
+Traceback (most recent call last):
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/run_pair.py", line 29, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve(),sys.argv[2])
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/run_pair.py", line 24, in main
+    run([sys.executable,'-u',str(Path(__file__).with_name('launch_arm.py')),str(folder/'config.json')],
+  File "/kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/helpers/cpu_runtime.py", line 24, in run
+    raise RuntimeError(f'終了コード{process.returncode}: {logfile}')
+RuntimeError: 終了コード1: /kaggle/working/gpu_pool_smoke_20261017T032845Z_1c4cf9/smoke/A/training.log
