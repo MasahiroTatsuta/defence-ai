@@ -1,0 +1,11 @@
+# A/B実験候補ZIPと実ファイル互換性検査
+
+2026-10-17ユーザー「最終的に何らかの提出zip作るまでやって」を受け、確定済みA25/B26を両方梱包する。追加の選択質問には回答未着のため、提示済みの推奨案（動作検査付き実験候補、強さ未確定）で進行する。これは性能採用ゲートの変更ではなく、研究用候補ZIPの作成・互換性検査。270探索/660追試は未実施と明記し、改善版/採用済みとは呼ばない。公開への投稿とH4/L50選択変更は行わない。
+
+元提出C0 ZIP SHA e5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994 の13メンバーを基準とし、model.pthと対応checkpoint.jsonのみを変更する。A25 SHA193ea98c69ee80ce6528a96cb160d5a2ab59a16e676112772b9ca7c2447203bc、B26 SHA94c8437631cb7d545653b844ec237757de614652c1cb79e12246854a75bcb7e9。GPU証明書とCPU前の固定bindingに結び、診断得点から重みを選び直さない。flat/CRC/AST/JSON/必須4関数/内部SHA/64,000,000bytes/Desktop同一bytesを確認する。
+
+各ZIPを実物から展開して7戦: H4・固定C0 L50・BenchMarkそれぞれ赤青6戦、当該ZIP同士1戦。seed26101890（T1最終ZIP用）固定、強さの測定へ加算しない。A最初1戦→全回収・独立監査→A残6戦とB最初1戦→B全回収・監査後にB残6戦。Notebook最大6戦/4h、同時CPU最大2本。元274の不通過はそのまま保持、旧18戦の合格数へ最終ZIP戦を流用しない。
+
+環境は226v1復元＋270v1固定重み＋v1.1.0Datasetv1、CPU指定image/Private/InternetOff、Python3.10/指定依存9wheelとheaders検査を維持。全4関数・実Policy由来/reset・coldモデル初回込み・CPU/315有限tensor・hidden・mask復元・両軍3秒/7.5GiBを確認。公式Fightのwrap_get_action_from_obs全体と検査フックを含む実経過時間を測る。factory費用も最初の当該teamへ一度加算し、resetおよび次env.stepのnativeを行動応答へ重ねて加算しない（公式Fightで境界を事前確認）。warmupしない。制限値やseedを不具合回避で変更しない。
+
+失敗原本/POSTlock保存→原因修正→軽量回帰→同条件別版、起動から全API出力回収・独立監査まで同じセッションで連続監視。ローカルでML/ASRC/Ray/重みloadはしない。CPU出力2GiB以内、全新出力5GiB以内、空き10GiBを残す。互換性成功は未知相手/投稿サーバー/性能改善の保証ではない。
