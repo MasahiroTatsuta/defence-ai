@@ -16,6 +16,7 @@ def commit(paths,message):
     if changed:subprocess.run(['git','commit','--only','-m',message,'--',*names],cwd=ROOT,check=True)
 
 def main():
+    os.environ['PYTHONDONTWRITEBYTECODE']='1'
     assert (HERE/'job01/post_once.lock').exists() and not (HERE/'watch_state.json').exists()
     state=dict(status='monitoring',pid=os.getpid(),started_utc=stamp(),active_jobs=[1],completed_jobs=[],failed_jobs=[],
         scope='actual experimental A/B ZIP compatibility14; strength unknown, no public upload')
