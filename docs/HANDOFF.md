@@ -1,3 +1,6 @@
+**実ZIP検査のmanifest保存を修正し279で再開（2026-10-18）**: 278はA/H4赤1戦完走・全NN/4関数/reset/制限合格、初回factory込み最大0.456677秒/RSS0.8346GiBだが、準備セルのmanifest再JSON保存と元byteSHAの不一致により最終検査停止。全55raw/9,461,593 bytes/失敗/lock保持、元manifestとJSON厳密一致を確認。事前記録f8d3808c、別retry1の当該1文をshutil.copy2へ修正、実失敗原票の回帰を含む9群合格、ZIP/重み/seed/14カード/3秒・7.5GiB/環境は維持。defence-ai279 v1/kernel139252500で同条件最初1戦を再起動、実4セル/CPU/Private/offline/image/Input一致。監視3897/caffeinateはretry1/watch_state.json、277残3戦は1854で継続。278部分1戦は本14戦へ流用せず、全回収・独立監査後のみ後続。ZIP2本はDesktop保持・offline未完了・性能未確定・未投稿。
+[現在のZIP検査](../experiments/2026-10-18_experimental-zips-retry1/result.md) / [失敗と修正理由](../experiments/2026-10-17_experimental-zips/failure_analysis.json)。
+
 **計時2戦全回収と実験候補ZIP検査を開始（2026-10-18 00時台）**: 276 v1 completeの通常/詳細計時2戦は完全同挙動・同CPU/RNG/全SHA合格、詳細542応答の公式最大0.700736441秒/旧上限最大1.360184203秒/重複最大0.055846051秒。reset/次step/重複streamを加算する構造を確認したが、旧274の4.389秒の原因割合は不明で元の失敗は保持。回収時のローカル生成pyc12本をAPI外キャッシュと確認し別保存、-B/書込禁止で原票無変更の再検算合格。未着手BM赤3戦は277 v1/kernel139251155、監視1854、実ZIP A最初1戦は278 v1/kernel139251221、監視2050で実行中。最初1戦全回収後のみA6/B1→B6、各ZIP7戦。固定A25/B26の13flat ZIPを各4,539,168 bytesで作成しDesktop一致、静的8群合格・実offline未完了・性能未確定・未投稿。270探索/660追試は未実施、既存H4/L50選択保持。同セッションで両系統の連続監視・全回収まで継続。
 [計時](../experiments/2026-10-17_cpu-timing-resume/timing_analysis.json) / [実ZIPと検証範囲](../experiments/2026-10-17_experimental-zips/result.md)。
 
