@@ -1,0 +1,26 @@
+# v1.1.0 GPU学習ランチャーと実GPU疎通
+
+変更前コミット3b11b62。事前計画 `2026-10-16_pool-and-training-plan` は変更しない。
+元提出L50のNN/13ファイル・学習batch4/replay64/20000・報酬R0を固定し、
+A=旧Initial/自己コピー、B=固定H4/L50の相手生成だけを切り替える。
+CPU actor2本・GPU learner1本、両群は同じT4 UUIDでfresh processを順次起動する。
+
+今回の範囲はA4戦+B4戦・各32更新以上の疎通。本学習各3時間・性能比較・提出は開始しない。
+中央の生成indexでseed/赤青/固定周期を決め、実初期位置と速度も対応照合する。
+固定/Initial/過去コピー側のobs/action/hiddenがreplayへ入らないことを圧縮実データで検査する。
+初期全315テンソル/worker/latest-selfの一致、optimizer/replay fresh、CPU actorのCUDA無効と1thread、
+数値故障注入10ケース、合法maskの-inf、実GPU更新、原子的重み保存、strict CPUロードまで確認する。
+
+実装は `build_notebooks.py` → `verify_local.py` → ソースコミット →
+`launch.py preflight` → executionコミット → `launch.py push` → `watch.py`。
+pushは排他的POST lockで一度だけ。監視は30秒GET、終了後全出力/実4セル/版/環境/Input/SHAを回収検査する。
+エラー時は原本とlockを保持し、別実装版へ修正して同条件を再実行する。
+
+旧GPUイメージはlive GETでT4/保存版2の一致を確認。2026-10-17の起動前GPU quotaは30h、予約0h。
+fresh Linux Python3.10環境へv1.1.0の9wheelを再インストールし、全installed bytes/ヘッダを検査する。
+TensorFlow2.13が宣言するNumPy/typing制約の既知不一致のみ保存し、他のpip check不一致は拒否する。
+ローカル検査はstdlib/stub/ASTのみで、ASRC/torch/Ray/NumPy/重みロードはしない。
+
+実行状況は `watch_state.json`、版固定は `job01/execution.json`、
+回収合格は `job01/recovery_report.json` を正本とする。未作成の記録は未実行。
+本学習CLIは疎通の全API回収合格ゲートを要求する。本学習Notebookと3時間の実測は別工程。
