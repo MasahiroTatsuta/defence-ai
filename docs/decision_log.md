@@ -1,5 +1,8 @@
 # 意思決定ログ
 
+**GPU本学習270を全回収・独立照合合格（2026-10-17）**: 同じT4/元C0でA/B各10800秒、新疎通8＋本学習220＝228試合。A107完走/総13999更新/確定13929・epoch25、B113/13648/確定13125・epoch26。終了待ち97.85/70.19秒、107共通初期物理/シナリオ一致、replay A428/B452・固定側混入0。全315キー/有限/変更/strict CPU loadをKaggleで確認。全1756出力＋API5＝1761原本/131,084,572 bytes、実4セル/image/T4/Input/環境/全SHA/実HandyRL4patch再生成を独立照合。回収器のJSON項目順SHA誤判定とsmoke時計のULP丸めを別dirで補正、実原票回帰2群合格。元ソース/原本/実験条件保持、学習エラー/再実行0。GPU累計25831.145秒で8h内/予約0。weightsはcheckpoints/2026-10-17_gpu-pool-main/A_Learner-25.pth・B_Learner-26.pthへSHA確認コピー。prune済みtensor blobは生成時監査票による範囲で、保持blobのみ再展開。正ID過去相手の実出現0/実Torch分岐4のみ。性能0、次はC0/A/BのCPU18疎通→条件付き270探索/660追試。監視44877/44878終了・実行中/回収待ち0、Mac常時稼働不要。既存提出ZIP/2選択保持。最新正本はmain-recovery/completion.json/audit.json。以下の「実行中」は履歴。
+[全回収・確定重み・検証と限界](../experiments/2026-10-17_gpu-main-recovery/result.md)。
+
 **GPU本学習を270で起動（2026-10-17）**: ユーザーの起動・連続監視・全回収指示により実装ffec3e07/起動固定51ac5084後、defence-ai270 v1/kernel139168388へPOST一度。GETでrunning/実4セル/固定image/T4/Private/Internet On/Input264・265・269各v1＋新版Dataset v1を照合。新疎通8戦→fresh C0のA/B各10800秒、累計8h・300秒drain・保存1000更新/3epoch・全回収検査の条件を保持。監視44877/caffeinate44878、Codexも同セッションで終了・全回収・独立監査まで継続。新検証0戦/本学習未回収/性能0・既存提出ZIPと2選択保持。最新はmain/watch_state.jsonとjob01/recovery_report.jsonを優先。以下は起動前の履歴。
 [実装・実行・回収状態](../experiments/2026-10-17_gpu-pool-main/result.md)。
 

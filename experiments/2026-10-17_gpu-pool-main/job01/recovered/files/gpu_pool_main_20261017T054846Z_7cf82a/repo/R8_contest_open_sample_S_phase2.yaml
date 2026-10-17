@@ -1,0 +1,450 @@
+
+save_dir: ./results/Open/Single_phase2
+
+ray_args:
+    namespace: ASRCAISim1
+    head_ip_address: auto
+    entrypoint_ip_address: 127.0.0.1 #ここを127.0.0.1として新規クラスタが生成された場合、別プロセスからのアクセスができなくなるらしい。
+                                     #アクセス可能なクラスタを事前に立ち上げておくか、127.0.0.1以外のIPアドレスで指定する必要がある。この例は前者の想定。
+
+env_args:
+    env: ASRCAISim1
+    env_config:
+        config:
+        - ./configs/R8_contest_open_mission_config.json
+        - ./configs/R8_contest_open_asset_placeholder.json
+        - ./configs/R8_contest_learning_config_S_phase2_dense.json # [phase2] 密報酬のみ(MyWinLoseReward除外)
+        - ./configs/R8_contest_agent_ruler_reward_models.json
+        - Manager:
+            ViewerType: None
+            Callbacks: {}
+            Loggers: {}
+
+policy_config:
+    Learner:
+        multi_port: false
+        active_limit: 50
+        is_internal: false
+        populate:
+            first_population: 1000
+            interval: 1000
+            on_start: false
+        rating_initial: 1500
+        rating_fixed: false
+        initial_weight: null # /designate/your/weight/path/hoge.pth
+        model_class: R8ContestTorchNNSampleForHandyRL
+        model_config:
+            actionDistributionClassGetter: actionDistributionClassGetter
+            use_lstm: true
+            lstm_cell_size: 256
+            lstm_num_layers: 1
+            lstm_dropout: 0.2
+            # image:
+            #     layers:
+            #         - ["Conv2d",{"kernel_size": 7,"out_channels": 32,"padding": 3,"stride": 2}]
+            #         - ["BatchNorm2d",{}]
+            #         - ["ReLU",{}]
+            #         - ["ResidualBlock",{
+            #             "layers":[
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 32,"padding": 1}],
+            #                 ["BatchNorm2d",{}],
+            #                 ["ReLU",{}],
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 32,"padding": 1}],
+            #                 ["BatchNorm2d",{}]
+            #             ]}]
+            #         - ["ReLU",{}]
+            #         - ["Conv2d",{"kernel_size": 4,"out_channels": 64,"padding": 1,"stride": 2}]
+            #         - ["BatchNorm2d",{}]
+            #         - ["ReLU",{}]
+            #         - ["ResidualBlock",{
+            #             "layers":[
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 64,"padding": 1}],
+            #                 ["BatchNorm2d",{}],
+            #                 ["ReLU",{}],
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 64,"padding": 1}],
+            #                 ["BatchNorm2d",{}]
+            #             ]}]
+            #         - ["ReLU",{}]
+            #         - ["Conv2d",{"kernel_size": 4,"out_channels": 128,"padding": 1,"stride": 2}]
+            #         - ["BatchNorm2d",{}]
+            #         - ["ReLU",{}]
+            #         - ["ResidualBlock",{
+            #             "layers":[
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 128,"padding": 1}],
+            #                 ["BatchNorm2d",{}],
+            #                 ["ReLU",{}],
+            #                 ["Conv2d",{"kernel_size": 3,"out_channels": 128,"padding": 1}],
+            #                 ["BatchNorm2d",{}]
+            #             ]}]
+            #         - ["ReLU",{}]
+            #         - ["AdaptiveAvgPool2d",{"output_size": 1}]
+            #         - ["Flatten",{}]
+            common:
+                layers:
+                    - ["Linear",{"out_features": 16}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 16}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 16}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            parent:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            friend:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            enemy:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            enemy_2d:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            friend_missile:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            enemy_missile:
+                layers:
+                    - ["Linear",{"out_features": 64}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+                    - ["ReLU",{}]
+                    - ["ResidualBlock",{
+                        "layers":[
+                            ["Linear",{"out_features": 64}],
+                            ["BatchNorm1d",{}]
+                        ]}]
+            entity_equivariant:
+                type: SetTransformer
+                layers:
+                    - ["ISAB",{"num_heads": 4,"num_inds": 16,"ln":true,"skip_rff":false}]
+                    - ["ISAB",{"num_heads": 4,"num_inds": 16,"ln":true,"skip_rff":false}]
+                #type: TransformerEncoder
+                #layers:
+                #    - ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                #    - ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+            entity_invariant:
+                type: SetTransformer
+                layers:
+                    - ["ISAB",{"num_heads": 4,"num_inds": 16,"ln":true,"skip_rff":false}]
+                    - ["PMA",{"num_heads": 4,"num_seeds": 1,"ln":true,"skip_rff":false}]
+                #type: TransformerDecoder
+                #layers:
+                #    - ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                #    - ["TransformerDecoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+            merge:
+                layers:
+                    - ["ReLU",{}]
+                    - ["Linear",{"out_features": 256}]
+                    - ["ReLU",{}]
+                    - ["Linear",{"out_features": 256}]
+                    - ["ReLU",{}]
+            apply_merged_to_entity:
+                #type: SetTransformerWithQuery
+                #layers:
+                #    - ["ISAB",{"num_heads": 4,"num_inds": 16,"ln":true,"skip_rff":false}]
+                #    - ["ISAB",{"num_heads": 4,"num_inds": 16,"ln":true,"skip_rff":false}]
+                #    - ["PMAWithQuery",{"num_heads": 4,"ln":true,"skip_rff":false}]
+                type: TransformerDecoder
+                layers:
+                    - ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                    - ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                    - ["TransformerDecoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                    - ["TransformerDecoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+            critic:
+                value: # 終了時の勝敗(±1)を割引率1で用いる本家HandyRL固有のcriticブランチ(NNにブランチを作らなければ無視される)
+                    layers:
+                        - ["Linear",{"out_features": 64}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 64}]
+                        - ["ReLU",{}]
+                return: # 環境側の本来の即時報酬を、yamlで指定した割引率で用いる通常のcriticブランチ(NNにブランチを作らなければ無視される)
+                    layers:
+                        - ["Linear",{"out_features": 64}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 64}]
+                        - ["ReLU",{}]
+            actor:
+                turn:
+                    apply_mask: True
+                    layers:
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                pitch:
+                    apply_mask: True
+                    layers:
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                accel:
+                    apply_mask: True
+                    layers:
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                target:
+                    apply_mask: True
+                    type: TransformerDecoder
+                    layers:
+                        #- ["TransformerEncoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                        - ["TransformerDecoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                        - ["TransformerDecoderLayer",{"nhead": 4,"dim_feedforward": 16,"dropout": 0.1,"batch_first": true}]
+                shotInterval:
+                    apply_mask: True
+                    layers:
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                shotThreshold:
+                    apply_mask: True
+                    layers:
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+                        - ["Linear",{"out_features": 32}]
+                        - ["ReLU",{}]
+    Initial:
+        multi_port: false
+        active_limit: null
+        is_internal: true
+        populate: null
+        rating_initial: 1500
+        rating_fixed: true
+        initial_weight: null
+        model_class: DummyInternalModel
+        model_config: {}
+# 模倣学習(Behavior cloning又はOffline RL)を実施する場合はコメントアウトを外す
+# R8_contest_learning_config_S.jsonにおいて、所望のExpertWrapperのalias名と一致していることを確認すること
+#    Expert:
+#        multi_port: false
+#        active_limit: null
+#        is_internal: true
+#        populate: null
+#        rating_initial: 1500
+#        rating_fixed: false
+#        initial_weight: null
+#        model_class: DummyInternalModel
+#        model_config: {}
+
+train_args:
+    Learner:
+        node_designation: null #127.0.0.1を指定してはいけない。
+        num_gpus: 1 # [kaggle] KaggleのGPU(T4等)を使用
+        match_monitor_class: TwoTeamCombatMatchMonitor
+        turn_based_training: false
+        observation: false
+        auto_tune_lr: false #本家HandyRLでは学習率はハードコーディングでスケジューリングされている。その有効/無効を切り替えるフラグ
+        default_lr: 1.0e-4 #学習率の基準値。本家HandyRLのスケジューリングでは3e-8であり、これにバッチ中のデータ数を乗じて、更に重み更新回数に応じて減衰させている。
+                           #スケジューリングを無効化した場合は何も乗じずこの値(省略時1e-4)をそのまま用いる。
+        gamma: 0.997
+        forward_steps: 64
+        burn_in_steps: 16  # for RNNs
+        compress_steps: 16
+        entropy_regularization: 4.0e-3
+        entropy_regularization_decay: 0.1
+        separate_policy_gradients: false
+        exploration_config:
+            use_exploration: true
+            only_one_explorer_per_policy: false
+            eps_start: 0.4
+            eps_end: 0.4
+            eps_decay: -1
+            alpha: 7.0
+            cycle: 16
+        checkpoint_interval: 5 # [phase2] 定期保存の頻度は維持
+        update_episodes: 20 # [phase2] 5→20: 勾配が安定する程度に増量
+        batch_size: 16 # [phase2] txfjw氏の実績値(128→16でレート向上)を参考に
+        minimum_episodes: 20 # [phase2] 5→20
+        epochs: -1 # [phase2] 無制限。time_limitで打ち切る
+        time_limit: 28800 # [phase2] 8時間(秒)。Kaggleの9時間セッション上限に対し1時間の安全マージン
+        num_batchers: 2 # [kaggle]
+        auto_adjust_eval_rate: false
+        eval_rate: 0.1
+        worker:
+            num_parallel: 4 # [kaggle] KaggleのvCPU数を目安に(要:実際のコア数確認)
+        lambda: 0.7
+        policy_target: UPGO # 'UPGO' 'VTRACE' 'TD' 'MC'
+        value_target: TD # 'VTRACE' 'TD' 'MC'
+        seed: 0
+        policy_to_train: Learner
+        policy_to_imitate: ["Expert"] # [phase2] Phase2でも有効のまま維持(ユーザー判断、2026-09-07)。
+        # Expertとの対戦が対戦相手プールに混ざるだけなので、密報酬RLと併存させて問題ない。
+        imitation_beta: 0.6
+        imitation_kl_threshold: 1.0
+        imitation_loss_scale: 1.0
+        imitation_loss_threshold: 1.0
+        deterministic:
+            g: 0.1
+            e: 0.1
+        record_hidden_in: False # NNの内部状態をリプレイバッファに保存するか否か。メモリ消費量が激増するためFalseを推奨する。
+        prioritized_replay: True # 優先度付き経験再生を有効化するかどうか。Falseの場合は本家HandyRLと同等のリプレイバッファ(DefaultReplayBuffer)となる。
+        replay_buffer_config:
+            node_designation: null
+            independent_replay_for_each_player: True # 各player単位でリプレイバッファに記録するかどうか
+            discard_untrainable_players: True # 学習対象以外のpolicyの情報を捨てるかどうか
+            ignore_noaction_timesteps: True # 誰も行動していない時刻のデータを無視するかどうか(Falseの場合は空の時刻として残す)
+            # ↓本家のReplayBuffer(DefaultReplayBuffer)
+            maximum_episodes: 3000 # [phase2] サンプル既定値に戻す
+            # ↓PrioritizedReplayBuffer
+            calc_initial_priority: False
+            priority_target: 'SAME' # 'VTRACE' 'TD' 'MC' 'SAME'
+            capacity: 2000000 # [phase2] サンプル既定値に戻す(長時間学習のため十分な容量が必要)
+            alpha: 0.6
+            beta: 0.4
+            beta_decay: 6000000
+            store_interval: 1
+            eta: 0.9
+            eps: 1.0e-8
+        worker_options:
+            num_cpus: 0.5 # [kaggle-diag] 1.0→0.5: CPU要求超過対策(train.py/batcher.pyのnum_cpus
+            # パッチと合わせて実施)。経緯はdocs/decision_log.md参照。
+
+match_maker_args:
+    match_maker_class: R8ContestTwoTeamCombatMatchMaker
+    node_designation: null #127.0.0.1を指定してはいけない。
+    seed: 12345
+    match_config:
+        #expert_ratio: 0.2 #模倣学習を行う際のみ指定する。
+        warm_up_episodes: 0
+        youth: false
+
+        asset_slots: ["Fighter1", "Fighter2", "Fighter3", "Fighter4", "Escorted1"]
+        initial_states:
+            - number: 4
+              type: normal
+              asset_slots: ["Fighter1", "Fighter2", "Fighter3", "Fighter4"]
+              symmetric: true
+              lower:
+                pos: [-20000.0,95000.0,-12000.]
+                vel: 260.0
+                heading: 225.0
+              upper:
+                pos: [20000.0,105000.0,-6000.0]
+                vel: 280.0
+                heading: 315.0
+            - number: 1
+              type: escorted
+              asset_slots: ["Escorted1"]
+              symmetric: false
+              p1: [100000.0,120000.0,-10000.0]
+              p2: [-100000.0,120000.0,-10000.0]
+              radius: 5000.0
+              vel: 250.0
+
+        asset_spec_randomization:
+            fighter:
+                number: 4
+                type: Fighter
+                asset_slots: ["Fighter1", "Fighter2", "Fighter3", "Fighter4"]
+                symmetric: true
+                heterogeneous: true
+                shuffle: true
+                randomized_asset_spec:
+                    # ランダムにしない値はコメントアウトすること。
+                    rcs_scale: [0.4,1.0] # 探知距離にして約0.8〜1.0倍
+                    radar_range: [0.8,1.2]
+                    radar_coverage: [60.0,120.0]
+                    ir_radiation_intensity_scale: [0.64,1.0] # 探知距離にして約0.8〜1.0倍
+                    irst_range: [0.8,1.2]
+                    irst_coverage: [60.0,120.0]
+                    maximum_speed: [0.8,1.2]
+                    num_missiles: [4,8]
+                    missile_thrust: [0.8,1.2]
+                    shot_approval_delay: [1,5]
+            escorted:
+                number: 1
+                type: Escorted
+                asset_slots: ["Escorted1"]
+                symmetric: true
+                heterogeneous: true
+                shuffle: true
+                randomized_asset_spec:
+                    #rcs_scale: [6.4,16.0] # 探知距離にして約1.6〜2.0倍
+                    #ir_radiation_intensity_scale: [2.56,4.0] # 探知距離にして約1.6〜2.0倍
+                    #maximum_speed: [0.8,1.2]
+            escorted_agent:
+                number: 1
+                type: EscortedAgent
+                asset_slots: ["Escorted1"] # escortedのasset_slotsと一致させること。
+                symmetric: false
+                heterogeneous: true
+                shuffle: true
+                randomized_asset_spec:
+                    velocity: [225.0, 275.0] #目標速度 = 初期速度として設定
+                    isClockwise: # 周回方向をそれぞれの確率で指定
+                        right: 0.5
+                        left: 0.5

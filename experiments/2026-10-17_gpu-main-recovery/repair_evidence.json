@@ -1,0 +1,34 @@
+{
+  "kind": "recovery_validator_only",
+  "native_files_unchanged": true,
+  "training_reruns": 0,
+  "source_json_equal": true,
+  "storage_source_sha256": "8ed7b53eccecb3abed8bc28326bd1f3b085590e9ab41812adc58a4f8e61deb62",
+  "storage_native_sha256": "e603ee69e9c014bf2c062ebe9c06c0cbe6cdce3639572158c9f5c89fba15d5d5",
+  "old_failure": {
+    "active_session": false,
+    "checked_at": "2026-10-17T12:09:56.611651+00:00",
+    "finished_utc": "2026-10-17T12:24:12.277426+00:00",
+    "kernel_status": "complete",
+    "monitor_interval_seconds": 30,
+    "pid": 44877,
+    "reason": "storage policy changed",
+    "same_session_required": true,
+    "scope": "smoke_then_main_3h_each",
+    "started_utc": "2026-10-17T05:48:42.300732+00:00",
+    "status": "stopped",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-main/watch.py\", line 19, in main\n    state['status']='recovering';save(HERE/'watch_state.json',state);recover()\n  File \"/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-main/launch.py\", line 116, in recover\n    report=verify_api(dest/'recovered',spec,ROOT/spec['notebook']);save(dest/'recovery_report.json',report)\n  File \"/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-main/recover.py\", line 76, in verify_api\n    if sha(root/'storage_policy.json')!=spec['storage_policy_sha256']:raise ValueError('storage policy changed')\nValueError: storage policy changed\n"
+  },
+  "original_recover_sha256": "ab01ca50e683d44592ce270f5d5520ccce3d46ca9f0f52cf070701044b966887",
+  "original_audit_sha256": "164c39f009c587a8717c716ba2251cdc3b2145f54493e8e0b72e38cb65369718",
+  "repaired_recover_sha256": "b6a889b7f972462173c6cfa2769938f82769fddeb2e0b044dcb6b59d16369f5e",
+  "repaired_audit_sha256": "c820a63e49e694ba86ba0345f3a3da6b5af284dbaedc5a8892d91a2e9f377231",
+  "archive_inventory_sha256": "3c4a93128e615f3f41b2cbc61c909a589e6cd00d281859a212583c68e8616248",
+  "smoke_A_clock": {
+    "deadline": 2338.784786127,
+    "gpu_uuid": "7c1de53c-2a94-34c0-683e-43219a4e78ef",
+    "mode": "smoke",
+    "release_utc": "2026-10-17T05:54:16.861708+00:00",
+    "t0": 538.784786127
+  }
+}

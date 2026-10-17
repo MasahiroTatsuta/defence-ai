@@ -1,22 +1,29 @@
 {
   "runtime": "experiments/2026-10-17_gpu-pool-main",
-  "watch_status_file": "experiments/2026-10-17_gpu-pool-main/watch_state.json",
+  "watch_status_file": "experiments/2026-10-17_gpu-main-recovery/completion.json",
   "monitor_pid": 44877,
   "caffeinate_pid": 44878,
-  "active_session": true,
-  "status": "watching",
-  "scope": "GPU smoke then A/B main 3h each; same-session full recovery",
-  "known_completed_matches": 0,
+  "active_session": false,
+  "status": "complete",
+  "scope": "GPU main A/B plus smoke fully recovered and independently verified",
+  "known_completed_matches": 228,
   "optimizer_updates": {
-    "A": 32,
-    "B": 32
+    "A": 13999,
+    "B": 13648
   },
-  "active_job": "defence-ai270",
-  "independent_audit": "experiments/2026-10-17_gpu-pool-recovery/audit.json",
-  "next_runtime": "experiments/2026-10-17_gpu-pool-main",
-  "next_runtime_status": "prepared_25_local_groups_passed_no_preflight_no_post",
-  "next_notebook": "kaggle_nb/notebooks/gpu_pool_main.ipynb",
-  "main_started": null,
-  "main_start_confirmation": "pending_saved_output; live output and logs unavailable",
-  "live_kernel_status": "running"
+  "active_job": null,
+  "independent_audit": "experiments/2026-10-17_gpu-main-recovery/audit.json",
+  "next_runtime_status": "CPU 18 smoke not implemented/launched for new weights",
+  "main_started": true,
+  "main_start_confirmation": "native original receipts verified",
+  "live_kernel_status": "complete",
+  "main_verified_matches": 220,
+  "smoke_verified_matches": 8,
+  "selected_optimizer_updates": {
+    "A": 13929,
+    "B": 13125
+  },
+  "original_watch_status_file": "experiments/2026-10-17_gpu-pool-main/watch_state.json",
+  "monitor_running": false,
+  "finished_utc": "2026-10-17T12:29:17.669238+00:00"
 }

@@ -1,5 +1,7 @@
 # Kaggle Notebook セル一式
 
+**GPU本学習270を全回収合格（2026-10-17）**: 新8疎通＋A107/B113本学習、両3h・確定A13929更新epoch25/B13125 epoch26。全1761原本と実4セル/image/T4/Input/環境/全SHA/実patchを照合、CPU strictロード成功。回収器2件の誤判定だけ別dirで補正し、原本/学習条件保持・GPU再実行0。8h枠内/予約0/監視PID終了。今後の再監査は[補正版audit.py](../../experiments/2026-10-17_gpu-main-recovery/audit.py)、学習Notebookの再起動は不要。次は固定C0/A/BのCPU18疎通、性能は未確認。[結果と重み対応](../../experiments/2026-10-17_gpu-main-recovery/result.md)。以下は実行前・実行中の履歴。
+
 **GPU本学習4セルを準備（2026-10-17、未実行）**: [gpu_pool_main.ipynb](gpu_pool_main.ipynb)。正本は[main実装](../../experiments/2026-10-17_gpu-pool-main/result.md)。新版Dataset v1＋264/265/269各v1 Output、同じT4・固定image。前回GPU疎通/API全回収を再照合し、新ランチャーの8戦/各32更新合格後だけfresh C0からA/B各3hへ。GPU累計8hの既使用分を差し引きNotebook上限25817秒、新疎通残1038秒。実装25群合格/native0・今回POST0。起動時は`launch.py preflight`→execution.jsonをコミット→push一度→watch.py、同セッションで終了・全回収・独立検査まで続ける。残り時間不足/失敗なら条件を短縮せず停止。現在実行中/回収待ち0。以下の旧「次」は履歴。
 
 **GPU学習ランチャー接続と8戦疎通を全回収合格（2026-10-17）**: 266/267/268のactor登録/nljson/static worker seed問題を原本保存して修正。269 v1で同じT4・C0からA/B各4戦/32更新、計8戦/64更新、NN有限・更新・strict CPUロード、CPU actor2/1thread/GPU不可、初期物理4対一致・固定側replay0、数値故障注入10+境界3を確認。全472原本/51,663,489 bytesと実4セル/環境/Input/全SHAを回収・独立patch再現合格。Notebook27分9秒/疎通12分36秒、修正後8戦完走・性能0。本学習3h×2/CPU性能/投稿なし。後続releaseに正IDコピーのログ型と32更新待ちを修正し軽量11群合格（追加GPU0/成功原票と区別）。次は本学習Notebook・bindingと長時間終了/容量の固定・実測。監視/旧全PID終了・実行中/回収待ち0、Mac常時稼働不要。Agent/H4/L50/ZIP/両選択を保持。

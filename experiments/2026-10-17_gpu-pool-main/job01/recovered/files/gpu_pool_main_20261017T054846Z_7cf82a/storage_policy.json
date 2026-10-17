@@ -1,0 +1,18 @@
+{
+  "checkpoints": "initial.pt, final/last3 and last eligible; all checkpoint metadata/hashes retained; no pruning after failure",
+  "failure_reserve_bytes": 67108864,
+  "frozen_plan_unchanged": true,
+  "on_capacity": "stop before reserve exhausted; no metric/error/failure evidence deletion",
+  "output_cap_bytes": 1073741824,
+  "preserve_all": [
+    "episode JSON and raw metrics",
+    "issued/request/update/checkpoint hash ledgers",
+    "all logs and failure bundles",
+    "initial and selected final model files",
+    "active past opponent weight pool"
+  ],
+  "rollout_tensors": "all blocks audited before storage; retain first4 and last2 completed episodes per arm, all inflight and failures; intermediate tensor blobs removed only after atomic hash/audit receipt",
+  "scope": "execution IO only; frozen NN/R0/optimizer/replay/pool/seeds unchanged",
+  "verification_scope": "all generation-time block audits; retained blobs decoded and audited again on Kaggle; pruned tensor blobs cannot be independently replayed after recovery",
+  "version": 1
+}
