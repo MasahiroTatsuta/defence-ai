@@ -1,0 +1,53 @@
+/tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+2026-10-17 03:57:00,357	INFO worker.py:1888 -- Started a local Ray instance.
+[36m(pid=432)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=432)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(PoolLearner pid=433)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+[36m(PoolLearner pid=433)[0m   warnings.warn(
+[36m(pid=433)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=433)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(pid=529)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=529)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(Worker pid=529)[0m opened worker 1
+[36m(BatcherWorker pid=608)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(BatcherWorker pid=608)[0m   from pkg_resources import resource_stream, resource_exists[32m [repeated 2x across cluster][0m
+[36m(Worker pid=529)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+[36m(Worker pid=529)[0m   warnings.warn(
+[36m(Worker pid=531)[0m opened worker 2
+[36m(PrioritizedReplayBuffer pid=607)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(PrioritizedReplayBuffer pid=607)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(Worker pid=531)[0m /tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+[36m(Worker pid=531)[0m   warnings.warn(
+Traceback (most recent call last):
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/launch_arm.py", line 83, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve())
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/launch_arm.py", line 64, in main
+    health=ray.get(learner.health.remote(),timeout=30)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/ray/_private/worker.py", line 2822, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/tmp/pool_gpu_gpu_pool_smoke_20261017T035026Z_ed19a0/lib/python3.10/site-packages/ray/_private/worker.py", line 930, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(ValueError): [36mray::PoolLearner.health()[39m (pid=433, ip=172.19.2.2, actor_id=f8b4b5148a23505d91df4fc501000000, repr=<pool_hooks.PoolLearner object at 0x7a391dd74550>)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/pool_hooks.py", line 207, in health
+    for ref in ready:ray.get(ref)
+ray.exceptions.RayTaskError(ValueError): [36mray::Worker.run()[39m (pid=529, ip=172.19.2.2, actor_id=33b6bf0b29e00c94f43e7a1901000000, repr=<handyrl.worker.Worker object at 0x7e904c38cf70>)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/repo/handyrl/worker.py", line 125, in run
+    episode = self.generator.execute(models_for_policies, args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/pool_hooks.py", line 120, in execute
+    episode=original(self,models,args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/training_adapter.py", line 167, in execute
+    episode=original(self,models,args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/repo/handyrl/generation.py", line 173, in execute
+    episode = self.generate(models, args)
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/repo/handyrl/generation.py#frozen-l50", line 45, in generate
+    err = self.env.reset()
+  File "/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/pool_hooks.py", line 104, in reset
+    if cfg['seed']!=info['seed']:raise ValueError('native seed differs from central generation seed')
+ValueError: native seed differs from central generation seed

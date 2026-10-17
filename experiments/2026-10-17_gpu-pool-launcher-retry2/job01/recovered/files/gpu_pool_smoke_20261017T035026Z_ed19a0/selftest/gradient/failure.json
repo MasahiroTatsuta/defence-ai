@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 111,
+  "stage": "gradients_before_clip",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "gradients_before_clip: [{'path': '/linear.weight', 'shape': [3, 3], 'dtype': 'torch.float32', 'nan': 9, 'positive_inf': 0, 'negative_inf': 0}, {'path': '/linear.bias', 'shape': [3], 'dtype': 'torch.float32', 'nan': 3, 'positive_inf': 0, 'negative_inf': 0}]",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/repo/handyrl/train.py\", line 287, in train\n    self.diagnostic.gradients('gradients_before_clip')\n  File \"/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/numeric_diagnostics.py\", line 129, in gradients\n    self.check(stage,grads)\n  File \"/kaggle/working/gpu_pool_smoke_20261017T035026Z_ed19a0/helpers/numeric_diagnostics.py\", line 105, in check\n    raise NumericFailure(stage+': '+str(bad[:3]))\nnumeric_diagnostics.NumericFailure: gradients_before_clip: [{'path': '/linear.weight', 'shape': [3, 3], 'dtype': 'torch.float32', 'nan': 9, 'positive_inf': 0, 'negative_inf': 0}, {'path': '/linear.bias', 'shape': [3], 'dtype': 'torch.float32', 'nan': 3, 'positive_inf': 0, 'negative_inf': 0}]\n",
+  "snapshot_saved": true
+}

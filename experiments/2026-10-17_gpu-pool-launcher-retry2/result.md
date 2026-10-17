@@ -63,3 +63,8 @@ GPU残量29.87848h、検証0/8、本学習/性能/投稿0。同セッション�
 修正実装と実行記録をコミット後、defence-ai268 v1へPOST一度。
 実4セル/Private/GPU/T4/Internet/固定image/Input照合、monitor39774/caffeinate39775。
 GPU残量29.75214h。検証0/8、本学習/性能/投稿0。同セッションで監視を継続。
+
+268はnljson型変換を通過したが中央seed不一致で検査停止。
+配布C++はworker indexをEntityManagerのstatic変数へ保持し、_policySetupのdummy環境(-1)構築で上書きされる。
+Python側のworker属性による差引きでは一致しないため、retry3では中央seedを明示キーへ保存し、
+元overriderのworker加算後へ依存せず、中央seedを直接選ぶ。検査を緩めず原本を保持。

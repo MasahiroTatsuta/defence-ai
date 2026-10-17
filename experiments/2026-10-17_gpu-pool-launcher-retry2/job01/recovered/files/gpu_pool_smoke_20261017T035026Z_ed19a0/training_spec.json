@@ -1,0 +1,1054 @@
+{
+  "NR1_LI1_EP_hooks_in_training": false,
+  "agent_and_model_code_source": "exact C0 ZIP members",
+  "agent_config": {
+    "accelTable": [
+      -10.0,
+      -5.0,
+      -2.5,
+      0.0,
+      2.5,
+      5.0,
+      10.0
+    ],
+    "altMax": 15000,
+    "altMin": 2000,
+    "altTable": [
+      -8000,
+      -4000,
+      -2000,
+      -1000,
+      0,
+      1000,
+      2000,
+      4000,
+      8000
+    ],
+    "altitudeKeeper": {
+      "dGain": -0.1,
+      "maxPitch": 0.524,
+      "minPitch": -0.524,
+      "pGain": -0.3
+    },
+    "always_maxAB": true,
+    "dOutLimit": 7500,
+    "dOutLimitStrength": 0.001,
+    "dOutLimitThreshold": 15000,
+    "draw_defense_line": true,
+    "draw_enemy_trajectory": true,
+    "draw_friend_missile_trajectory": true,
+    "draw_friend_radar_coverage": true,
+    "draw_friend_trajectory": true,
+    "draw_parent_radar_coverage": true,
+    "draw_parent_trajectory": true,
+    "draw_side_line": true,
+    "dstAz_relative": true,
+    "evasion_turnTable": [
+      -45,
+      -30,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      30,
+      45
+    ],
+    "fgtrVelNormalizer": 300.0,
+    "horizontalNormalizer": 200000.0,
+    "image_back_range": 0.0,
+    "image_front_range": 200000.0,
+    "image_horizon": 60,
+    "image_interval": 1,
+    "image_lateral_resolution": 24,
+    "image_longitudinal_resolution": 24,
+    "image_relative_position": true,
+    "image_rotate": false,
+    "image_side_range": 75000.0,
+    "interval": {
+      "behave": 1.0,
+      "control": 1.0,
+      "perceive": 1.0,
+      "step": 3.0,
+      "unit": "time"
+    },
+    "maxEnemy2DNum": 20,
+    "maxEnemyMissileNum": 12,
+    "maxEnemyNum": 5,
+    "maxFriendMissileNum": 16,
+    "maxFriendNum": 4,
+    "maxParentNum": 1,
+    "maxSimulShot": 4,
+    "minimumRecoveryDstV": 200.0,
+    "minimumRecoveryV": 180.0,
+    "minimumV": 150.0,
+    "mslVelNormalizer": 1200.0,
+    "no_vertical_maneuver": false,
+    "pitchTable": [
+      -45,
+      -30,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15
+    ],
+    "raise_when_invalid_action": true,
+    "refAltInterval": 1000,
+    "regardDefenseLineAsPenaltyLine": true,
+    "remaining_time_clipping": 10,
+    "shotIntervalTable": [
+      5,
+      10,
+      20,
+      40,
+      80
+    ],
+    "shotThresholdTable": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "turnTable": [
+      -45,
+      -30,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      30,
+      45
+    ],
+    "use_Rmax_fire": true,
+    "use_action_mask": true,
+    "use_altitude_command": false,
+    "use_enemy_2d_angular_velocity": true,
+    "use_enemy_2d_direction": true,
+    "use_enemy_2d_observer_position": true,
+    "use_enemy_missile_angular_velocity": true,
+    "use_enemy_missile_direction": true,
+    "use_enemy_missile_observer_position": true,
+    "use_enemy_position": true,
+    "use_enemy_velocity": true,
+    "use_friend_angular_velocity": true,
+    "use_friend_attitude": true,
+    "use_friend_current_fuel": true,
+    "use_friend_current_num_missile": true,
+    "use_friend_initial_num_missile": true,
+    "use_friend_maximum_speed_scale": true,
+    "use_friend_missile_flight_time": true,
+    "use_friend_missile_position": true,
+    "use_friend_missile_target_distance": true,
+    "use_friend_missile_target_mode": true,
+    "use_friend_missile_target_position": true,
+    "use_friend_missile_target_velocity": true,
+    "use_friend_missile_thrust_scale": true,
+    "use_friend_missile_velocity": true,
+    "use_friend_position": true,
+    "use_friend_radar_coverage": true,
+    "use_friend_radar_range": true,
+    "use_friend_rcs_scale": true,
+    "use_friend_velocity": true,
+    "use_image_observation": false,
+    "use_observation_mask": true,
+    "use_our_missile_range": true,
+    "use_override_evasion": true,
+    "use_parent_last_action": true,
+    "use_remaining_time": true,
+    "use_their_missile_range": true,
+    "use_virtual_simulator": false,
+    "verticalNormalizer": 20000.0,
+    "virtual_simulator_kShoot": 0.3,
+    "virtual_simulator_launchInterval": 5,
+    "virtual_simulator_maxNumPerParent": 10,
+    "virtual_simulator_value_when_no_missile": 100000.0
+  },
+  "all_updates_and_wall_start_recorded": true,
+  "arm_clock_start": "release of shared parent barrier after all initial models/workers/diagnostics ready, before episode 0; Trainer and parent deadlines use this t0",
+  "arm_order": [
+    "A",
+    "B"
+  ],
+  "arms": {
+    "A": {
+      "Initial_probability": 0.4,
+      "empty_past_fallback": "latest self",
+      "latest_self_probability": 0.4,
+      "opponent_regime": "legacy base setAgent",
+      "past_self_probability": 0.2,
+      "warm_up_episodes": 0
+    },
+    "B": {
+      "FrozenL50_fraction": 0.5,
+      "H4_fraction": 0.5,
+      "cycle": [
+        "H4/Blue",
+        "H4/Red",
+        "FrozenL50/Blue",
+        "FrozenL50/Red"
+      ],
+      "opponent_regime": "fixed balanced 4-card cycle",
+      "updating_opponents": false
+    }
+  },
+  "baseline_train_args_yaml": "  Learner:\n    node_designation: null\n    num_gpus: 1\n    match_monitor_class: TwoTeamCombatMatchMonitor\n    turn_based_training: false\n    observation: false\n    auto_tune_lr: false\n    default_lr: 0.0001\n    gamma: 0.997\n    forward_steps: 64\n    burn_in_steps: 16\n    compress_steps: 16\n    entropy_regularization: 0.004\n    entropy_regularization_decay: 0.1\n    separate_policy_gradients: false\n    exploration_config:\n      use_exploration: true\n      only_one_explorer_per_policy: false\n      eps_start: 0.4\n      eps_end: 0.4\n      eps_decay: -1\n      alpha: 7.0\n      cycle: 16\n    checkpoint_interval: 1\n    update_episodes: 4\n    batch_size: 4\n    minimum_episodes: 4\n    epochs: -1\n    time_limit: 21600\n    num_batchers: 1\n    auto_adjust_eval_rate: false\n    eval_rate: 0.0\n    worker:\n      num_parallel: 2\n    lambda: 0.7\n    policy_target: UPGO\n    value_target: TD\n    seed: 0\n    policy_to_train: Learner\n    policy_to_imitate: []\n    imitation_beta: 0.6\n    imitation_kl_threshold: 1.0\n    imitation_loss_scale: 1.0\n    imitation_loss_threshold: 1.0\n    deterministic:\n      g: 0.1\n      e: 0.1\n    record_hidden_in: false\n    prioritized_replay: true\n    replay_buffer_config:\n      node_designation: null\n      independent_replay_for_each_player: true\n      discard_untrainable_players: true\n      ignore_noaction_timesteps: true\n      maximum_episodes: 64\n      calc_initial_priority: false\n      priority_target: SAME\n      capacity: 20000\n      alpha: 0.6\n      beta: 0.4\n      beta_decay: 6000000\n      store_interval: 1\n      eta: 0.9\n      eps: 1.0e-08\n    worker_options:\n      num_cpus: 0.5\n",
+  "baseline_training_config": "experiments/2026-09-21_gpu-duration/recovered/gpu_duration_20260921T141918Z_a9558c/training_config.yaml",
+  "changed_factors_only": [
+    "opponent-generation regime"
+  ],
+  "checkpoint_selection": "highest optimizer update with completed atomic checkpoint timestamp <= t0+10800 seconds; never best score",
+  "copied_past_policy_version_logged": true,
+  "cpu_candidate_binding": "atomic checkpoint selection -> SHA/epoch/updates/time pinned before any CPU diagnostic score; cannot switch after smoke loss",
+  "expected_gpu": "Tesla T4; mismatch -> stop before training",
+  "expert_ratio": 0.0,
+  "frozen_l50_no_double_sampling_or_hidden_update": true,
+  "frozen_l50_policy": "separate CPU eval-mode adapter with exact submitted Policy sampling/reset/mask; no exploration override or optimizer",
+  "frozen_or_past_or_Initial_players_in_replay": 0,
+  "full_training_resume": false,
+  "generation_index": "central monotonic issued index, not worker return order",
+  "gpu_image_and_v110_runtime_live_verification_required": true,
+  "gpu_image_reference": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "gpu_internet": "setup may use pinned dependencies; CPU evaluation offline",
+  "hypothesis": "opponent-generation regime affects performance and escort loss; not an isolated H4-only causal effect",
+  "identical_policy_registry_in_both_arms": true,
+  "independence_limit": "asynchronous generation/update order is not deterministic; one training per arm cannot establish across-run learning reproducibility",
+  "initial_state_dict_check": "all keys/dtypes/shapes/values of Learner-0 and initial latest-self must equal C0; partial strict=False load alone is insufficient",
+  "initial_weight_sha256": "0a7bf60861232bcc8577ba11ff2d4bf91740666c46f8fbe418d240936840de4d",
+  "initialization_policy": "Learner-0 and initial latest-self snapshot equal C0; do not overwrite with random constructor model",
+  "learner_color": "even generation index Blue; odd Red, for both arms",
+  "learner_policy_population": {
+    "active_limit": 50,
+    "first_population": 1000,
+    "interval": 1000,
+    "on_start": false
+  },
+  "main": {
+    "all_finite": true,
+    "changed_from_initial": true,
+    "hard_child_seconds": 11100,
+    "max_completed_or_issued_episodes_per_arm": 2048,
+    "minimum_completed_matches": 16,
+    "minimum_matches_per_present_opponent_and_color": 1,
+    "minimum_saved_epochs": 3,
+    "minimum_saved_optimizer_updates": 1000,
+    "wall_seconds_per_arm": 10800
+  },
+  "match_maker_seed": 26101900,
+  "min_training_time_seconds": 10800,
+  "mission_parameters_source": "simulator/sample/scripts/R8Contest/HandyRLSample/R8_contest_open_sample_S_phase2.yaml::match_maker_args.match_config after v1.1.0 migration",
+  "model_config": {
+    "actionDistributionClassGetter": "actionDistributionClassGetter",
+    "actor": {
+      "accel": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      },
+      "pitch": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      },
+      "shotInterval": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      },
+      "shotThreshold": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      },
+      "target": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "TransformerDecoderLayer",
+            {
+              "batch_first": true,
+              "dim_feedforward": 16,
+              "dropout": 0.1,
+              "nhead": 4
+            }
+          ],
+          [
+            "TransformerDecoderLayer",
+            {
+              "batch_first": true,
+              "dim_feedforward": 16,
+              "dropout": 0.1,
+              "nhead": 4
+            }
+          ]
+        ],
+        "type": "TransformerDecoder"
+      },
+      "turn": {
+        "apply_mask": true,
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 32
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      }
+    },
+    "apply_merged_to_entity": {
+      "layers": [
+        [
+          "TransformerEncoderLayer",
+          {
+            "batch_first": true,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "nhead": 4
+          }
+        ],
+        [
+          "TransformerEncoderLayer",
+          {
+            "batch_first": true,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "nhead": 4
+          }
+        ],
+        [
+          "TransformerDecoderLayer",
+          {
+            "batch_first": true,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "nhead": 4
+          }
+        ],
+        [
+          "TransformerDecoderLayer",
+          {
+            "batch_first": true,
+            "dim_feedforward": 16,
+            "dropout": 0.1,
+            "nhead": 4
+          }
+        ]
+      ],
+      "type": "TransformerDecoder"
+    },
+    "common": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 16
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 16
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 16
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "critic": {
+      "return": {
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 64
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 64
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      },
+      "value": {
+        "layers": [
+          [
+            "Linear",
+            {
+              "out_features": 64
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ],
+          [
+            "Linear",
+            {
+              "out_features": 64
+            }
+          ],
+          [
+            "ReLU",
+            {}
+          ]
+        ]
+      }
+    },
+    "enemy": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "enemy_2d": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "enemy_missile": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "entity_equivariant": {
+      "layers": [
+        [
+          "ISAB",
+          {
+            "ln": true,
+            "num_heads": 4,
+            "num_inds": 16,
+            "skip_rff": false
+          }
+        ],
+        [
+          "ISAB",
+          {
+            "ln": true,
+            "num_heads": 4,
+            "num_inds": 16,
+            "skip_rff": false
+          }
+        ]
+      ],
+      "type": "SetTransformer"
+    },
+    "entity_invariant": {
+      "layers": [
+        [
+          "ISAB",
+          {
+            "ln": true,
+            "num_heads": 4,
+            "num_inds": 16,
+            "skip_rff": false
+          }
+        ],
+        [
+          "PMA",
+          {
+            "ln": true,
+            "num_heads": 4,
+            "num_seeds": 1,
+            "skip_rff": false
+          }
+        ]
+      ],
+      "type": "SetTransformer"
+    },
+    "friend": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "friend_missile": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "lstm_cell_size": 256,
+    "lstm_dropout": 0.2,
+    "lstm_num_layers": 1,
+    "merge": {
+      "layers": [
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 256
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "Linear",
+          {
+            "out_features": 256
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ]
+      ]
+    },
+    "parent": {
+      "layers": [
+        [
+          "Linear",
+          {
+            "out_features": 64
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ],
+        [
+          "ReLU",
+          {}
+        ],
+        [
+          "ResidualBlock",
+          {
+            "layers": [
+              [
+                "Linear",
+                {
+                  "out_features": 64
+                }
+              ],
+              [
+                "BatchNorm1d",
+                {}
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    "use_lstm": true
+  },
+  "normalized_config_diff_allowlist": [
+    "save/output paths",
+    "arm label",
+    "opponent-generation mode"
+  ],
+  "numerical_policy": "retain prior numeric diagnostics; invalid masked -inf allowed only by expected action mask; NaN/+inf on valid logits, hidden, loss, grad, weight, optimizer -> fail and save bundle",
+  "optimizer": {
+    "lr": 0.0001,
+    "name": "Adam",
+    "other_parameters": "torch 2.7.0 defaults; source train.py pinned",
+    "weight_decay": 1e-05
+  },
+  "require_same_hardware_and_numeric_instrumentation": true,
+  "reset_optimizer_replay_counters": true,
+  "reward_unchanged_between_arms": true,
+  "same_single_gpu_uuid": true,
+  "scenario_randomness": "reset/restore NumPy global and MatchMaker RNG to per-episode seed; choose base opponent also in B before overriding",
+  "shutdown": "stop new optimizer steps/rollouts at deadline; drain <=300s; later checkpoints ineligible; timeout invalidates arm",
+  "smoke": {
+    "changes_discarded_before_main": true,
+    "force_cases": {
+      "A": [
+        "Initial/Blue",
+        "Initial/Red",
+        "Self/Blue",
+        "Self/Red"
+      ],
+      "B": [
+        "H4/Blue",
+        "H4/Red",
+        "FrozenL50/Blue",
+        "FrozenL50/Red"
+      ]
+    },
+    "max_minutes_total": 30,
+    "min_updates_per_arm": 32,
+    "numerical_guard_selftest_required": true,
+    "rollouts_per_arm": 4,
+    "total_rollouts": 8
+  },
+  "source_current_yaml_is_not_training_baseline": "current phase2 YAML batch16/replay3000 differs from actual L50 batch4/replay64/20000",
+  "status": "conditions_frozen_runtime_and_launcher_not_implemented",
+  "train_args": {
+    "auto_adjust_eval_rate": false,
+    "auto_tune_lr": false,
+    "batch_size": 4,
+    "burn_in_steps": 16,
+    "checkpoint_interval": 1,
+    "compress_steps": 16,
+    "default_lr": 0.0001,
+    "deterministic": {
+      "e": 0.1,
+      "g": 0.1
+    },
+    "entropy_regularization": 0.004,
+    "entropy_regularization_decay": 0.1,
+    "epochs": -1,
+    "eval_rate": 0.0,
+    "exploration_config": {
+      "alpha": 7.0,
+      "cycle": 16,
+      "eps_decay": -1,
+      "eps_end": 0.4,
+      "eps_start": 0.4,
+      "only_one_explorer_per_policy": false,
+      "use_exploration": true
+    },
+    "forward_steps": 64,
+    "gamma": 0.997,
+    "imitation_beta": 0.6,
+    "imitation_kl_threshold": 1.0,
+    "imitation_loss_scale": 1.0,
+    "imitation_loss_threshold": 1.0,
+    "lambda": 0.7,
+    "match_monitor_class": "TwoTeamCombatMatchMonitor",
+    "minimum_episodes": 4,
+    "node_designation": null,
+    "num_batchers": 1,
+    "num_gpus": 1,
+    "observation": false,
+    "policy_target": "UPGO",
+    "policy_to_imitate": [],
+    "policy_to_train": "Learner",
+    "prioritized_replay": true,
+    "record_hidden_in": false,
+    "replay_buffer_config": {
+      "alpha": 0.6,
+      "beta": 0.4,
+      "beta_decay": 6000000,
+      "calc_initial_priority": false,
+      "capacity": 20000,
+      "discard_untrainable_players": true,
+      "eps": 1e-08,
+      "eta": 0.9,
+      "ignore_noaction_timesteps": true,
+      "independent_replay_for_each_player": true,
+      "maximum_episodes": 64,
+      "node_designation": null,
+      "priority_target": "SAME",
+      "store_interval": 1
+    },
+    "seed": 26101900,
+    "separate_policy_gradients": false,
+    "time_limit": 10800,
+    "turn_based_training": false,
+    "update_episodes": 4,
+    "value_target": "TD",
+    "worker": {
+      "num_parallel": 2
+    },
+    "worker_options": {
+      "num_cpus": 0.5
+    }
+  },
+  "trainable_players_per_match": 4,
+  "warm_start_weights_only": true,
+  "warm_up_episodes": 0,
+  "youth": false
+}

@@ -1,0 +1,11 @@
+2026-10-17T03:50:26.966615+00:00 running
+2026-10-17T03:57:45.395927+00:00 error
+  ... 168 件
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-launcher-retry2/watch.py", line 25, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-launcher-retry2/watch.py", line 18, in main
+    state['status']='recovering';save(HERE/'watch_state.json',state);recover()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-17_gpu-pool-launcher-retry2/launch.py", line 109, in recover
+    if status['status']!='complete':raise RuntimeError('failed Notebook all raw files recovered; no gate release')
+RuntimeError: failed Notebook all raw files recovered; no gate release
