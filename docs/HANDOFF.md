@@ -1,3 +1,6 @@
+**学習後CPU疎通18戦を起動（2026-10-17 21:52 JST）**: 変更前d39b1424/実装215485d3/起動固定9e38f607。defence-ai271 v1/kernel139232081 running、実4セル/CPU/Private/Internet Off/固定image/Input226 v1＋270 v1＋新版Dataset v1をGET照合。seed26101801のH4赤C0→A→Bを同CPUで実行、最初3戦の全API回収＋独立監査後だけ残15戦を6/6/3の3Notebookへ進める。A25/B26の確定重みだけを交換し元C0の他12ファイル・固定相手CpuPolicyは維持。軽量7群合格、初回込み3秒/RSS7.5GiB/warmupなし、性能加算0・投稿なし。監視88148/caffeinate88149稼働、同じセッションで全18戦の回収まで監視する。探索270/追試660へは自動進行しない。最新正本は新dirのwatch_state.json・各recovery_report.json/audit.json。
+[条件・実装・実行と回収](../experiments/2026-10-17_cpu-trained-smoke/result.md)。
+
 # 引き継ぎ資料（最新更新: 2026-10-17）
 
 **GPU本学習270を全回収・独立照合合格（2026-10-17）**: 同じT4/元C0でA/B各10800秒、新疎通8＋本学習220＝228試合。A107完走/総13999更新/確定13929・epoch25、B113/13648/確定13125・epoch26。終了待ち97.85/70.19秒、107共通初期物理/シナリオ一致、replay A428/B452・固定側混入0。全315キー/有限/変更/strict CPU loadをKaggleで確認。全1756出力＋API5＝1761原本/131,084,572 bytes、実4セル/image/T4/Input/環境/全SHA/実HandyRL4patch再生成を独立照合。回収器のJSON項目順SHA誤判定とsmoke時計のULP丸めを別dirで補正、実原票回帰2群合格。元ソース/原本/実験条件保持、学習エラー/再実行0。GPU累計25831.145秒で8h内/予約0。weightsはcheckpoints/2026-10-17_gpu-pool-main/A_Learner-25.pth・B_Learner-26.pthへSHA確認コピー。prune済みtensor blobは生成時監査票による範囲で、保持blobのみ再展開。正ID過去相手の実出現0/実Torch分岐4のみ。性能0、次はC0/A/BのCPU18疎通→条件付き270探索/660追試。監視44877/44878終了・実行中/回収待ち0、Mac常時稼働不要。既存提出ZIP/2選択保持。最新正本はmain-recovery/completion.json/audit.json。以下の「実行中」は履歴。

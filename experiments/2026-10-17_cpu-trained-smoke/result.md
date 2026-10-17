@@ -21,5 +21,5 @@ C++内部RNGの直接取得や別のnative実行の再現性は保証しない�
 315テンソルのstrict CPU load/有限値/全キー型形状は270の検査済み証明書で拘束する。
 
 軽量7群合格。stdlib/stubのみ、ローカルnative/ML読込み0。
-現在は未起動。実行後はjob*/execution.json・watch_state.json・recovery_report.json・audit.jsonを正本とする。
+2026-10-17 21:52 JST defence-ai271 v1/kernel139232081 running。実4セル/CPU/オフライン/固定InputをGET照合。実行後はjob*/execution.json・watch_state.json・recovery_report.json・audit.jsonを正本とする。
 同じセッションで連続監視・全回収する。探索270戦/独立追試660戦へは自動進行しない。

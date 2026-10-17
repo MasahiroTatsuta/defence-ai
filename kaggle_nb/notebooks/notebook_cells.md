@@ -1,3 +1,6 @@
+**学習後CPU疎通18戦を起動（2026-10-17 21:52 JST）**: 変更前d39b1424/実装215485d3/起動固定9e38f607。defence-ai271 v1/kernel139232081 running、実4セル/CPU/Private/Internet Off/固定image/Input226 v1＋270 v1＋新版Dataset v1をGET照合。seed26101801のH4赤C0→A→Bを同CPUで実行、最初3戦の全API回収＋独立監査後だけ残15戦を6/6/3の3Notebookへ進める。A25/B26の確定重みだけを交換し元C0の他12ファイル・固定相手CpuPolicyは維持。軽量7群合格、初回込み3秒/RSS7.5GiB/warmupなし、性能加算0・投稿なし。監視88148/caffeinate88149稼働、同じセッションで全18戦の回収まで監視する。探索270/追試660へは自動進行しない。最新正本は新dirのwatch_state.json・各recovery_report.json/audit.json。
+[条件・実装・実行と回収](../../experiments/2026-10-17_cpu-trained-smoke/result.md)。
+
 # Kaggle Notebook セル一式
 
 **GPU本学習270を全回収合格（2026-10-17）**: 新8疎通＋A107/B113本学習、両3h・確定A13929更新epoch25/B13125 epoch26。全1761原本と実4セル/image/T4/Input/環境/全SHA/実patchを照合、CPU strictロード成功。回収器2件の誤判定だけ別dirで補正し、原本/学習条件保持・GPU再実行0。8h枠内/予約0/監視PID終了。今後の再監査は[補正版audit.py](../../experiments/2026-10-17_gpu-main-recovery/audit.py)、学習Notebookの再起動は不要。次は固定C0/A/BのCPU18疎通、性能は未確認。[結果と重み対応](../../experiments/2026-10-17_gpu-main-recovery/result.md)。以下は実行前・実行中の履歴。
