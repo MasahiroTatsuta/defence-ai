@@ -102,7 +102,7 @@ def install_environment_and_generation():
         if info:
             cfg=self.env.manager.getManagerConfig()()
             context=dict(seed=cfg['seed'],expected_seed=info['seed'],python_worker=self.env.worker_index,
-                native_worker=self.env.manager.worker_index(),python_vector=self.env.vector_index,native_vector=self.env.manager.vector_index())
+                native_worker=self.env.manager.worker_index,python_vector=self.env.vector_index,native_vector=self.env.manager.vector_index)
             save(arm_dir()/'initial_contexts'/f"{info['index']:04d}.json",context)
             if cfg['seed']!=info['seed']:raise ValueError('native seed differs from central generation seed: '+str(context))
             from ASRCAISim1.core import Fighter

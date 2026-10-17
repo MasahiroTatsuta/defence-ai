@@ -159,6 +159,10 @@ class Tests(unittest.TestCase):
             overrides={'nljson':FakeNljson,'original_overrider':lambda c,w,v:c}
             exec(compile(ast.fix_missing_locations(ast.Module(body=[override],type_ignores=[])),'actual native overrider','exec'),overrides)
             hooks=ast.parse((HERE/'pool_hooks.py').read_text())
+            binding=(ROOT/'simulator/src/SimulationManager.cpp').read_text()
+            for prop in ('worker_index','vector_index'):
+                self.assertIn('.def_property_readonly("'+prop+'"',binding)
+                self.assertFalse(any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr==prop for n in ast.walk(hooks)))
             outer=next(n for n in hooks.body if isinstance(n,ast.FunctionDef) and n.name=='install_environment_and_generation')
             setter=next(n for n in outer.body if isinstance(n,ast.FunctionDef) and n.name=='set_match')
             module=types.ModuleType('ASRCAISim1.plugins.MatchMaker.TwoTeamCombatMatchMaker')
