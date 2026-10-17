@@ -1,0 +1,18 @@
+開始: match.log
+完了: match.log
+開始: match.log
+完了: match.log
+開始: match.log
+完了: match.log
+Traceback (most recent call last):
+  File "/kaggle/working/trained_cpu_retry1_j03_20261017T133431Z_b56554/helpers/compare_cpu.py", line 106, in <module>
+    run_job(Path(a.job),Path(a.base_repo),Path(a.out),read(a.binding),a.stage_started_utc,time.monotonic()+a.notebook_seconds_left,a.first_recovery)
+  File "/kaggle/working/trained_cpu_retry1_j03_20261017T133431Z_b56554/helpers/compare_cpu.py", line 85, in run_job
+    report=verify_block(dirs,group)
+  File "/kaggle/working/trained_cpu_retry1_j03_20261017T133431Z_b56554/helpers/check_block.py", line 77, in verify_block
+    reports=[verify_match(d,c) for d,c in zip(destinations,cards)]
+  File "/kaggle/working/trained_cpu_retry1_j03_20261017T133431Z_b56554/helpers/check_block.py", line 77, in <listcomp>
+    reports=[verify_match(d,c) for d,c in zip(destinations,cards)]
+  File "/kaggle/working/trained_cpu_retry1_j03_20261017T133431Z_b56554/helpers/check_block.py", line 30, in verify_match
+    raise ValueError('conservative cold/native/recording action time exceeds limit')
+ValueError: conservative cold/native/recording action time exceeds limit
