@@ -75,3 +75,8 @@ Python側のworker属性による差引きでは一致しないため、retry3�
 Managerのseedそのものも中央値で要求し、C++ reconfigureのsetSeedと最終configを同値にする。
 実set_match/overriderの12組（Python workerとnative worker不一致を含む）で指定seed一致。
 実seed/期待値/両worker/vector番号も各初期化へ保存する。軽量9群合格、比較条件/報酬/重み不変。
+
+起動前レビューでnative worker/vectorがmethodではなくread-only propertyと確認し、
+未POSTのpreflightをaborted_preflight_before_postへ保存して修正/再検査。POST重複なし。
+修正保存・実行固定後defence-ai269 v1へPOST一度、実4セル/環境/Input照合。
+monitor40949/caffeinate40950、GPU残り29.62915h。検証0/8、本学習/性能/投稿0、同セッションで継続監視。
