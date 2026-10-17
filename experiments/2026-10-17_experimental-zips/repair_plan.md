@@ -1,0 +1,5 @@
+# 実ZIP最終検査のmanifest保存修正（事前記録）
+
+278 v1はAの実ZIP/H4赤seed26101890を1戦完走し、4関数/reset/315有限CPU tensors/hidden/Scope/公式応答＋factory最大0.456677秒/RSS896139264bytes/エラー0まで合格。最終check_outputがinput_bundle_manifestの元ファイルSHAを要求する一方、準備セルが同JSONをcompactへ再保存していたため停止。JSON内容は固定226v1の元manifestと厳密一致、SHAは保存形式のみで相違。全55raw/原票/POSTlockを保持し、未認定/性能0、後続未起動。
+
+別retry1へランナーをコピーし、準備セルの当該1文を元manifestのshutil.copy2へ変更する。期待SHA・独立checker・ZIP2本・内部13SHA/重み/NN/報酬/seed26101890/14カード/3秒/7.5GiB/image/Inputを変えない。実失敗原票を一時コピーして元manifestのbyteコピー＋inventory再生成後に全checkerが通る回帰を追加する。元原票は変更しない。最初の同条件1戦から再実行し全回収合格後だけ残りへ。278の部分1戦は本14戦へ流用せず別記。性能未確定、投稿/既存2選択変更なし。
