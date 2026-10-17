@@ -1,3 +1,6 @@
+**CPU固定L50青3戦が初回の保守時間検査で停止、残る既起動1本を回収中（2026-10-17 23時台）**: 274 v1はC0/A/Bの3戦が実対戦完走・公式行動応答最大1.115260628秒/プログラムエラー0だが、C0の固定相手Red初回だけ診断/native/reset等を加算した保守値4.389191750秒で不通過。全108 raw/10,234,628 bytes/API103出力を回収、モデル/同CPU/初期状態/全SHA/有限NNを監査し、失敗を合格へ変換しない。内訳未記録のため3秒以内へ引き算して認定できず、原因を断定しない。次の分解記録を準備・軽量5群合格（native未実測）。275のBM青3戦は全回収/監査合格、現状6戦合格＋3戦不通過、273の6戦は実行中。BM赤3戦は未着手。固定計画の失敗後停止に従って新規Notebook/再抽選/探索270/投稿を開始せず、273を最後まで監視・回収する。
+[失敗の全原票監査](../../experiments/2026-10-17_cpu-trained-smoke-recovery/job03_failure_audit.json) / [次の原因診断](../../experiments/2026-10-17_cpu-trained-smoke-recovery/next_timing_diagnostic.md)。
+
 **CPU疎通の最初3戦を全回収・監査合格、残15戦を起動（2026-10-17 22:34 JST）**: 修正版272 v1 complete。C0/A/BのH4赤3戦は全原票/API/独立stdlib監査合格、同CPU/初期物理/公開RNG/モデル投影一致、エラー0。cold＋診断込み最大1.468335515秒、RSS最大0.858680GiBで3秒/7.5GiB内。最初の回収ゲート解除後に273/274/275各v1へ残6/6/3戦をPOST一度、実4セル/CPU/Private/offline/固定image/InputをGET照合しrunning。確定3/18、残15を3並列で連続監視・全回収中。性能0/投稿なし、旧271の失敗と部分C0は別途保持。正本retry1/watch_state.jsonと各recovery_report.json/audit.json。
 [原票・条件・回収状態](../../experiments/2026-10-17_cpu-trained-smoke-retry1/result.md)。
 
