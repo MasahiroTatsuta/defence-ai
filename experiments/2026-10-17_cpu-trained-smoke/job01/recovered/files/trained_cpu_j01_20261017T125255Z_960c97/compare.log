@@ -1,0 +1,11 @@
+開始: match.log
+完了: match.log
+開始: match.log
+Traceback (most recent call last):
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/compare_cpu.py", line 106, in <module>
+    run_job(Path(a.job),Path(a.base_repo),Path(a.out),read(a.binding),a.stage_started_utc,time.monotonic()+a.notebook_seconds_left,a.first_recovery)
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/compare_cpu.py", line 80, in run_job
+    run([sys.executable,str(Path(__file__).with_name('pool_worker.py')),str(dest.resolve()),
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/cpu_runtime.py", line 24, in run
+    raise RuntimeError(f'終了コード{process.returncode}: {logfile}')
+RuntimeError: 終了コード1: /kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/run/matches/T1_trained_weight_diagnostic_26101801_H4_Red_A/match.log

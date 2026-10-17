@@ -1,0 +1,37 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+Traceback (most recent call last):
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/pool_worker.py", line 133, in <module>
+    if __name__=='__main__': main()
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/pool_worker.py", line 109, in main
+    runpy.run_path('validate.py',run_name='__main__');completed=True
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/tmp/pool_card__g4a4kn7/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/tmp/pool_card__g4a4kn7/src/validator.py", line 143, in _fight
+    winner, detail = fighting.run(random_test)
+  File "/tmp/pool_card__g4a4kn7/src/fight.py", line 296, in run
+    policies = {
+  File "/tmp/pool_card__g4a4kn7/src/fight.py", line 297, in <dictcomp>
+    "Policy_"+info["userModelID"]: self.importedUserModules[info["userModuleID"]].getUserPolicy(info["args"])
+  File "/kaggle/working/trained_cpu_j01_20261017T125255Z_960c97/helpers/pool_worker.py", line 51, in measured_factory
+    return original(*args,**kwargs)
+  File "/tmp/pool_card__g4a4kn7/PoolFocal/__init__.py", line 55, in getUserPolicy
+    raise ValueError('学習重みのハッシュが不一致です')
+ValueError: 学習重みのハッシュが不一致です
