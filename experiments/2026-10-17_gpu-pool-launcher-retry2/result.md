@@ -59,3 +59,7 @@ GPU残量29.87848h、検証0/8、本学習/性能/投稿0。同セッション�
 元のworker/vector offsetを事前に差し引き、実seedの中央指定値との厳密一致を維持する。
 実set_matchと実overriderをnljson stub/worker2種・dummy2種で連結実行し、4ケースすべて中央seed一致。
 軽量9群合格。元18提出ファイル/NN/報酬/学習数値/8カードと時間上限を維持。
+
+修正実装と実行記録をコミット後、defence-ai268 v1へPOST一度。
+実4セル/Private/GPU/T4/Internet/固定image/Input照合、monitor39774/caffeinate39775。
+GPU残量29.75214h。検証0/8、本学習/性能/投稿0。同セッションで監視を継続。
