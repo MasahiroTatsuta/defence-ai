@@ -47,3 +47,7 @@ APIでrunning・kernel identity・実4セル/カーネル・Private/GPU/T4/Inter
 修正57e5c84/起動固定972ae2b後、defence-ai267 v1へPOST一度。
 実4セル/Private/GPU/T4/Internet/固定image/Input照合、monitor38683/caffeinate38684。
 GPU残量29.87848h、検証0/8、本学習/性能/投稿0。同セッションで監視を継続。
+
+267はAgent登録/全315tensorの初期一致/CPU actorのCUDA無効・1thread/GPU learner準備を通過。
+最初のresetで元Environment.overriderがnljson seedへ整数を加えTypeError。試合/更新0、全原本を保持。
+別retry2で所有コピーのoverrider入口をPython dictへ変換し、worker offsetを事前補正して中央seed一致を維持する。

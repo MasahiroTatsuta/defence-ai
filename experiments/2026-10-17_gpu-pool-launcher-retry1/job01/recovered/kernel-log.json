@@ -1,0 +1,68 @@
+[{"stream_name":"stderr","time":8.176018918,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.176058223,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.176064587,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.176068929,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.809243503,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.809269794,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.809274556,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.809278144,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.759591119,"data":"GPU疎通の保存先: /kaggle/working/gpu_pool_smoke_20261017T033914Z_30a879\n"}
+,{"stream_name":"stdout","time":13.777296103,"data":"開始: setup.log\n"}
+,{"stream_name":"stdout","time":43.805537977,"data":"setup.log 実行中 / 経過 0.5 分\n"}
+,{"stream_name":"stdout","time":73.831873052,"data":"setup.log 実行中 / 経過 1.0 分\n"}
+,{"stream_name":"stdout","time":103.851385594,"data":"setup.log 実行中 / 経過 1.5 分\n"}
+,{"stream_name":"stdout","time":133.874325163,"data":"setup.log 実行中 / 経過 2.0 分\n"}
+,{"stream_name":"stdout","time":163.897831529,"data":"setup.log 実行中 / 経過 2.5 分\n"}
+,{"stream_name":"stdout","time":193.918427364,"data":"setup.log 実行中 / 経過 3.0 分\n"}
+,{"stream_name":"stdout","time":223.941080112,"data":"setup.log 実行中 / 経過 3.5 分\n"}
+,{"stream_name":"stdout","time":253.967805122,"data":"setup.log 実行中 / 経過 4.0 分\n"}
+,{"stream_name":"stdout","time":283.986017809,"data":"setup.log 実行中 / 経過 4.5 分\n"}
+,{"stream_name":"stdout","time":314.009623295,"data":"setup.log 実行中 / 経過 5.0 分\n"}
+,{"stream_name":"stdout","time":344.033467923,"data":"setup.log 実行中 / 経過 5.5 分\n"}
+,{"stream_name":"stdout","time":374.057594792,"data":"setup.log 実行中 / 経過 6.0 分\n"}
+,{"stream_name":"stdout","time":387.060434333,"data":"完了: setup.log\n"}
+,{"stream_name":"stdout","time":387.061427534,"data":"開始: environment.log\n"}
+,{"stream_name":"stdout","time":402.072920595,"data":"完了: environment.log\n"}
+,{"stream_name":"stdout","time":402.097367866,"data":"開始: prepare.log\n"}
+,{"stream_name":"stdout","time":403.099316447,"data":"完了: prepare.log\n"}
+,{"stream_name":"stdout","time":403.10152579,"data":"開始: selftest.log\n"}
+,{"stream_name":"stdout","time":413.109421058,"data":"完了: selftest.log\n"}
+,{"stream_name":"stdout","time":413.133509489,"data":"開始: smoke.log\n"}
+,{"stream_name":"stdout","time":443.205830955,"data":"smoke.log 実行中 / 経過 0.5 分\n"}
+,{"stream_name":"stdout","time":447.263866394,"data":"GPU疎通結果: failed /kaggle/working/gpu_pool_smoke_20261017T033914Z_30a879\n"}
+,{"stream_name":"stderr","time":447.508055087,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":447.508083559,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":447.508090189,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":447.509166932,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":447.50919897,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":447.509404191,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":447.509653369,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":447.509661479,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":447.509665965,"data":"Exception encountered at \"In [4]\":\n"}
+,{"stream_name":"stderr","time":447.509669617,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":447.509673183,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":447.509676783,"data":"/tmp/ipykernel_23/3783390650.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":447.509680727,"data":"      4     state['status']='smoke_running';save(OUT/'summary.json',state)\n"}
+,{"stream_name":"stderr","time":447.509684302,"data":"      5     remaining=1800-(time.monotonic()-read(OUT/'smoke_clock.json')['t0'])\n"}
+,{"stream_name":"stderr","time":447.509687984,"data":"----\u003e 6     run([PY,str(HELPERS/'run_pair.py'),str(OUT),'smoke'],OUT/'smoke.log',timeout=remaining,deadline=DEADLINE-600,cwd=REPO,env=env)\n"}
+,{"stream_name":"stderr","time":447.509691927,"data":"      7     cpu_env=dict(env,CUDA_VISIBLE_DEVICES='')\n"}
+,{"stream_name":"stderr","time":447.509695517,"data":"      8     run([PY,str(HELPERS/'verify_training.py'),str(OUT),'smoke'],OUT/'verification.log',timeout=600,deadline=DEADLINE,cwd=REPO,env=cpu_env)\n"}
+,{"stream_name":"stderr","time":447.509699326,"data":"\n"}
+,{"stream_name":"stderr","time":447.509702661,"data":"/kaggle/working/gpu_pool_smoke_20261017T033914Z_30a879/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+,{"stream_name":"stderr","time":447.509706453,"data":"     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+,{"stream_name":"stderr","time":447.509710007,"data":"     52             if proc.returncode != 0:\n"}
+,{"stream_name":"stderr","time":447.509714184,"data":"---\u003e 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+,{"stream_name":"stderr","time":447.509719866,"data":"     54         finally:\n"}
+,{"stream_name":"stderr","time":447.509724422,"data":"     55             if proc is not None:\n"}
+,{"stream_name":"stderr","time":447.509728381,"data":"\n"}
+,{"stream_name":"stderr","time":447.509731769,"data":"RuntimeError: 終了コード1: /kaggle/working/gpu_pool_smoke_20261017T033914Z_30a879/smoke.log\n"}
+,{"stream_name":"stderr","time":447.509735585,"data":"\n"}
+,{"stream_name":"stderr","time":449.829325156,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":449.82935753,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":450.006578175,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":450.006601004,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":450.63572038,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":450.964853472,"data":"[NbConvertApp] Writing 248122 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":453.257118404,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":454.085653499,"data":"[NbConvertApp] Writing 552984 bytes to __results__.html\n"}
+]
