@@ -16,3 +16,5 @@
 | 2026-10-17 | learnerb26_20261017_experimental.zip | 固定B26・既存L50のmodel.pth/対応checkpoint.jsonのみ交換、13flat、4,539,168 bytes、SHAae2c118d2cd58852445853df737217a38dcee0a0f56d572827e4641119b32e21、Desktop一致 | 同上、静的合格・offline未検証・未提出・性能未確定 |
 
 | 2026-10-18 | learnera25_20261017_experimental.zip | 同一SHA832a92b4…/4,539,168bytes/Desktop一致。279/280v1の実ZIP offline7戦全回収・監査合格、エラー0、初回factory込み最大0.633614502秒/RSS0.852905GiB | submission_zip_offline_verified。性能探索270/660未実施・強さ未確定の実験候補、未提出、既存2選択保持。原票は2026-10-18_experimental-zips-retry1/job01・02 |
+
+| 2026-10-18 | learnerb26_20261017_experimental.zip | 同一SHAae2c118d…/4,539,168bytes/Desktop一致。281/282v1の実ZIP offline7戦全回収・監査合格、エラー0、初回factory込み最大0.769631681秒/RSS0.847965GiB/NN8979/cold10 | submission_zip_offline_verified。性能未確定の実験候補、未提出、既存2選択保持。原票は2026-10-18_experimental-zips-retry1/job03・04 |

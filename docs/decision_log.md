@@ -1,3 +1,6 @@
+**A/B実験候補ZIPは各7戦・計14戦のoffline検査完了（2026-10-18）**: 279/280/281/282各v1を全回収・独立監査合格、エラー0。初回factory込み最大A0.633614502秒/B0.769631681秒、RSS0.853GiB以下、NN計18,973/cold20。両ZIP各4,539,168bytes・13flat、Desktop一致、元C0からPTH/対応metadataだけ変更。必須4関数/reset/実Policy/315有限CPU tensor/hidden/Scope/3秒/7.5GiB確認済み。性能未確定の実験候補・未投稿、270/660未実施、既存2選択保持。ZIP監視3897/3899は完了・終了、別の未着手3戦277は1854/1856で実行中のため、同セッションの監視を継続し全回収後に全体最終記録へ進む。
+[実ZIP7戦ずつの結果](../experiments/2026-10-18_experimental-zips-retry1/result.md)。
+
 **A実験候補ZIPの7戦検査が完了（2026-10-18）**: retry1の279/280 v1を全API回収・独立監査合格、実A25 ZIPのH4/C0/BenchMark赤青＋同型7戦エラー0。初回factory/観測費用込み最大0.633614502秒、RSS0.852905GiB、NN9,994回、cold10、13SHA/実Policy/4関数/reset/315有限CPU tensor/hidden/Scope復元を確認。Desktop ZIP SHA832a92b4010239c1b0dd1804a83bfc64164627398f570e88849648f45c9132c3（4,539,168bytes）一致。Aはsubmission_zip_offline_verified、性能未確定・未投稿。B最初281も回収監査済み、残6戦282とCPU残3戦277が実行中、監視3897/1854と同セッションを継続。旧278/274の失敗は保持。
 [現在の検査正本](../experiments/2026-10-18_experimental-zips-retry1/result.md)。
 
