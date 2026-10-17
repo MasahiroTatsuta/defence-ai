@@ -20,6 +20,8 @@
 
 Macではstdlib/AST/stubとZIP/PTHのbytes・SHAだけを扱い、ML/native/モデルloadは実行していない。新出力はCPU2GiB・全体5GiB以内、空き10GiB以上を維持。
 
-計時診断276/未着手3戦277は別系列。このZIP最終再GET時点では277を同セッションで監視中で、ZIP14戦を元CPU18戦の合格へ流用しない。旧274の4.389秒不通過は保持。277の最終状態は別の全体完了記録とtiming-resume/resume_watch_state.jsonを参照する。
+計時診断276/未着手3戦277も全回収・独立監査に合格し、全作業が完了した。今回起動した7保存版は6 complete/旧278 errorで全てterminal、全560原票/84,029,920 bytesを保持し、最新GETで実4セル/ID/CPU/offline/Inputも確認。元CPU18戦は18完走/15合格で、旧274の4.389秒不通過1組は保持する。ZIP14戦を旧18戦へ流用しない。全監視/ログ追跡/caffeinate終了、実行中/回収待ち0。Mac常時稼働は不要。全体正本はoverall_completion.json、ZIPだけのcompletion.jsonは最終ZIP照合時点の履歴として保存。
 
 [全体数値・SHA・最新API照合](completion.json) / [14カード原票集計](matches.csv) / [各Notebookの全回収・監査](../2026-10-18_experimental-zips-retry1/result.md) / [計時診断](../2026-10-17_cpu-timing-resume/timing_analysis.json)。
+
+[計時・残3戦を含む全体完了](overall_completion.json) / [7保存版の最終GET](final_live_recheck.json)。

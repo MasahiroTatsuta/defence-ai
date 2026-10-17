@@ -1,3 +1,6 @@
+**提出ZIP2本完成・全起動分の回収完了（2026-10-18 04:08 JST）**: A25/B26各7戦・計14戦、実ZIP offline/全回収/独立監査合格・エラー0。初回factory込み最大A0.633614502秒/B0.769631681秒、RSS0.853GiB以下、NN18973/cold20。両ZIP各4,539,168bytes/13flat、Desktop同一SHA。別の通常/詳細計時2戦も厳密中立性合格、277未着手3戦も全回収合格（公式最大1.188898277秒/旧上限2.125325825秒）。元18戦は18完走/15合格で、旧274の不通過1組3戦は保持・追認しない。SSEにより277実開始03:28JST/POST後約3h20の開始前待機を確認、具体原因未確認。共通live loggerとAGENTS/RULESに実開始確認を追加。今回7保存版の全560原票/84,029,920bytesを保持、最終GETで全terminal/実4セル/CPU/offline/Input照合。全監視/caffeinate終了・実行中/回収待ち0、Mac常時稼働不要。性能未確定/探索270・追試660未実施/未投稿/既存H4・L50選択保持。次は計時ゲートの再開条件を事前固定して公平比較を設計する。以下の実行中記述は履歴。
+[ZIP2本・検査結果](../experiments/2026-10-18_experimental-zip-recovery/result.md) / [全体完了と原票](../experiments/2026-10-18_experimental-zip-recovery/overall_completion.json) / [計時と残3戦](../experiments/2026-10-17_cpu-timing-resume/result.md)。
+
 **277の実処理開始をSSEで確認（2026-10-18 03:28 JST）**: POST15:08UTCから約3h20後、Notebook OUT timestamp18:28:59UTCとrestore開始を現行公式CLI同様のSSEで確認。API runningだけでは実処理開始を断定できず、開始前遅延の具体原因は不明。環境復元・前提確認合格→3カード対戦処理中、同セッションで監視継続。元の4hはNotebook実開始からの予算を維持し、POST待機時間と区別。依存追加なしの共通SSE helper kaggle_nb/follow_logs.py、version vN/SSE/sentinel/replay/完了blob回帰に合格。AGENTS/RULESに併用方針を追加。共有logger27325はrecovery/shared_live/state.json（旧prototype26726は終了）、状態/回収監視1854/1856はtiming-resume/resume_watch_state.json。ZIP2本は各7戦/計14戦全回収・最終GET合格、未提出/性能未確定。
 [ZIP全原票・最終照合](../experiments/2026-10-18_experimental-zip-recovery/result.md)。
 
@@ -34,7 +37,7 @@
 **学習後CPU疎通18戦を起動（2026-10-17 21:52 JST）**: 変更前d39b1424/実装215485d3/起動固定9e38f607。defence-ai271 v1/kernel139232081 running、実4セル/CPU/Private/Internet Off/固定image/Input226 v1＋270 v1＋新版Dataset v1をGET照合。seed26101801のH4赤C0→A→Bを同CPUで実行、最初3戦の全API回収＋独立監査後だけ残15戦を6/6/3の3Notebookへ進める。A25/B26の確定重みだけを交換し元C0の他12ファイル・固定相手CpuPolicyは維持。軽量7群合格、初回込み3秒/RSS7.5GiB/warmupなし、性能加算0・投稿なし。監視88148/caffeinate88149稼働、同じセッションで全18戦の回収まで監視する。探索270/追試660へは自動進行しない。最新正本は新dirのwatch_state.json・各recovery_report.json/audit.json。
 [条件・実装・実行と回収](../experiments/2026-10-17_cpu-trained-smoke/result.md)。
 
-# 引き継ぎ資料（最新更新: 2026-10-17）
+# 引き継ぎ資料（最新更新: 2026-10-18）
 
 **GPU本学習270を全回収・独立照合合格（2026-10-17）**: 同じT4/元C0でA/B各10800秒、新疎通8＋本学習220＝228試合。A107完走/総13999更新/確定13929・epoch25、B113/13648/確定13125・epoch26。終了待ち97.85/70.19秒、107共通初期物理/シナリオ一致、replay A428/B452・固定側混入0。全315キー/有限/変更/strict CPU loadをKaggleで確認。全1756出力＋API5＝1761原本/131,084,572 bytes、実4セル/image/T4/Input/環境/全SHA/実HandyRL4patch再生成を独立照合。回収器のJSON項目順SHA誤判定とsmoke時計のULP丸めを別dirで補正、実原票回帰2群合格。元ソース/原本/実験条件保持、学習エラー/再実行0。GPU累計25831.145秒で8h内/予約0。weightsはcheckpoints/2026-10-17_gpu-pool-main/A_Learner-25.pth・B_Learner-26.pthへSHA確認コピー。prune済みtensor blobは生成時監査票による範囲で、保持blobのみ再展開。正ID過去相手の実出現0/実Torch分岐4のみ。性能0、次はC0/A/BのCPU18疎通→条件付き270探索/660追試。監視44877/44878終了・実行中/回収待ち0、Mac常時稼働不要。既存提出ZIP/2選択保持。最新正本はmain-recovery/completion.json/audit.json。以下の「実行中」は履歴。
 [全回収・確定重み・検証と限界](../experiments/2026-10-17_gpu-main-recovery/result.md)。
