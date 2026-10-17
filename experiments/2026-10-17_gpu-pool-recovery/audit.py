@@ -23,7 +23,7 @@ def audit(runtime):
     with tempfile.TemporaryDirectory(prefix='pool_patch_audit_') as folder:
         temp=Path(folder)
         with zipfile.ZipFile(io.BytesIO(base64.b64decode(payload))) as z:
-            for name in ['repo/handyrl/train.py','repo/handyrl/worker.py','repo/handyrl/ReplayBuffer.py','helpers/patch_training.py']:
+            for name in ['repo/handyrl/'+n for n in binding['handyrl_original_sha256']]+['helpers/patch_training.py']:
                 path=temp/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(z.read(name))
         sys.path.insert(0,str(temp/'helpers'))
         from patch_runtime import patch_sources
