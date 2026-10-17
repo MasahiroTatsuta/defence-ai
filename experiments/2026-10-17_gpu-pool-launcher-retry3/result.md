@@ -80,3 +80,10 @@ Managerのseedそのものも中央値で要求し、C++ reconfigureのsetSeed�
 未POSTのpreflightをaborted_preflight_before_postへ保存して修正/再検査。POST重複なし。
 修正保存・実行固定後defence-ai269 v1へPOST一度、実4セル/環境/Input照合。
 monitor40949/caffeinate40950、GPU残り29.62915h。検証0/8、本学習/性能/投稿0、同セッションで継続監視。
+
+## 全回収・独立検査完了
+
+269の8戦・64更新、全472原本/51,663,489 bytesを検査合格。
+Notebook27分9秒、疎通12分36秒。両群NN有限/変更/strict CPUロード、初期物理4対一致、固定側replay0。
+監視/旧全PID終了・実行中/回収待ち0。全結果と後続release版の範囲は
+[全回収結果](../2026-10-17_gpu-pool-recovery/result.md)を参照。

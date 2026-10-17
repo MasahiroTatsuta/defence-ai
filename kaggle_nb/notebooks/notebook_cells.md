@@ -1,5 +1,9 @@
 # Kaggle Notebook セル一式
 
+**GPU学習ランチャー接続と8戦疎通を全回収合格（2026-10-17）**: 266/267/268のactor登録/nljson/static worker seed問題を原本保存して修正。269 v1で同じT4・C0からA/B各4戦/32更新、計8戦/64更新、NN有限・更新・strict CPUロード、CPU actor2/1thread/GPU不可、初期物理4対一致・固定側replay0、数値故障注入10+境界3を確認。全472原本/51,663,489 bytesと実4セル/環境/Input/全SHAを回収・独立patch再現合格。Notebook27分9秒/疎通12分36秒、修正後8戦完走・性能0。本学習3h×2/CPU性能/投稿なし。後続releaseに正IDコピーのログ型と32更新待ちを修正し軽量11群合格（追加GPU0/成功原票と区別）。次は本学習Notebook・bindingと長時間終了/容量の固定・実測。監視/旧全PID終了・実行中/回収待ち0、Mac常時稼働不要。Agent/H4/L50/ZIP/両選択を保持。
+[全回収・検査・後続の範囲](../../experiments/2026-10-17_gpu-pool-recovery/result.md)。
+
+
 **GPU学習ランチャーを実装し疎通を準備（2026-10-17）**: 変更前3b11b62。元提出C0/NN/報酬R0と事前計画を保持し、同じT4上でA=旧生成/B=固定H4・L50をfresh processで順次起動する。中央index/seed/赤青、CPU actor2・GPU learner1、実圧縮replayの学習4機限定、原子的保存/期限/終了・全回収器を実装。今回の実行範囲は各4戦/32更新以上のGPU疎通、各3h本学習/性能/投稿なし。GPU起動前live残量30h/予約0と固定イメージを確認。軽量検査はstdlib/stub/ASTのみ。実行/回収の最新状態は実装dirのwatch_state/job01を優先し、起動後も同セッションで連続監視する。
 [実装・疎通範囲・未確認事項](../../experiments/2026-10-17_gpu-pool-launcher/result.md)。
 
