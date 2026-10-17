@@ -24,3 +24,9 @@ TensorFlow2.13が宣言するNumPy/typing制約の既知不一致のみ保存し
 実行状況は `watch_state.json`、版固定は `job01/execution.json`、
 回収合格は `job01/recovery_report.json` を正本とする。未作成の記録は未実行。
 本学習CLIは疎通の全API回収合格ゲートを要求する。本学習Notebookと3時間の実測は別工程。
+
+## 起動記録
+
+実装192ec6f/起動固定ffb1278後、defence-ai266 v1へPOST一度。
+APIでrunning・kernel identity・実4セル/カーネル・Private/GPU/T4/Internet On/固定イメージ・Input264/265各v1＋新版Dataset v1を照合。
+監視37240/caffeinate37241、同セッションで継続。疎通検証0/8、本学習/性能/投稿0。
