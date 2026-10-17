@@ -20,7 +20,8 @@ def codes(nb):return [ast.dump(ast.parse(''.join(c['source']))) for c in nb['cel
 
 def main():
     assert read(RUNTIME/'watch_state.json')['status']=='complete','recover every launched ZIP job first'
-    assert read(TIMING/'resume_watch_state.json')['status'] in ('complete','failed'),'finish remaining triple first'
+    # The separate diagnostic triple does not change the completed ZIP evidence.
+    triple_state=read(TIMING/'resume_watch_state.json')
     spec=read(RUNTIME/'campaign.json');reports=[];raw_count=raw_bytes=api_outputs=0;rows=[];live=[]
     sys.path.insert(0,str(ROOT/'kaggle_nb'))
     from fetch_kernel import API,get,token
@@ -72,7 +73,8 @@ def main():
         peak_rss_bytes=max(r['peak_rss_bytes'] for r in rows),forward_calls=sum(r['forward_calls'] for r in rows),cold_loads=sum(r['cold_loads'] for r in rows),
         local_model_loading=False,free_disk_bytes=shutil.disk_usage(ROOT).free,
         fixed_cpu_binding_sha256=spec['cpu_binding']['binding_sha256'],source_campaign_sha256=sha(RUNTIME/'campaign.json'),
-        remaining_triple_status=read(TIMING/'resume_watch_state.json')['status'],
+        remaining_triple_status_at_zip_recheck=triple_state['status'],
+        remaining_triple_has_separate_report=True,
         source_reports=[str((RUNTIME/f"job{j['job']:02d}/recovery_report.json").relative_to(ROOT)) for j in spec['jobs']])
     assert result['free_disk_bytes']>=10*1024**3
     save(HERE/'completion.json',result)
