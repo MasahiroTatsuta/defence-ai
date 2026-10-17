@@ -8,10 +8,25 @@ from pathlib import Path
 import signal
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from fetch_kernel import API,token
 
 UPSTREAM='https://github.com/Kaggle/kaggle-cli/blob/main/src/kaggle/api/kaggle_api_extended.py'
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    """完了ログのGCSへのredirect等へAPI認証を転送しない。"""
+    def redirect_request(self,request,fp,code,msg,headers,newurl):
+        target=urllib.parse.urlsplit(newurl)
+        if target.scheme.lower()!='https':
+            raise urllib.error.HTTPError(newurl,code,'HTTPS redirect required',headers,fp)
+        redirected=super().redirect_request(request,fp,code,msg,headers,newurl)
+        def origin(url):
+            value=urllib.parse.urlsplit(url)
+            return value.scheme.lower(),value.hostname,value.port or (443 if value.scheme.lower()=='https' else 80)
+        if redirected is not None and origin(request.full_url)!=origin(newurl):
+            redirected.remove_header('Authorization')
+        return redirected
+
 def stamp():return datetime.now(timezone.utc).isoformat()
 def version_label(version):
     value=str(version)
@@ -56,13 +71,14 @@ def follow(kernel,version,out,terminal_state=None):
     def interrupted(signum,frame):raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,interrupted)
     save(state_path,state)
+    opener=urllib.request.build_opener(SafeRedirect())
     try:
         while True:
             ended=False
             request=urllib.request.Request(API+'/kernels/logs/stream/'+kernel+'?versionLabel='+label,
                 headers={'Authorization':'Bearer '+token(),'Accept':'text/event-stream, */*'})
             try:
-                with urllib.request.urlopen(request,timeout=10) as response:
+                with opener.open(request,timeout=10) as response:
                     state['last_contact_utc']=stamp()
                     for index,event in enumerate(events(response),1):
                         if event is None:ended=True;break

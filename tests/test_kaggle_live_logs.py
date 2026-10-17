@@ -3,7 +3,9 @@ import io
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'kaggle_nb'))
-from follow_logs import events,version_label
+import urllib.error
+import urllib.request
+from follow_logs import events,version_label,SafeRedirect
 
 class Response(io.BytesIO):
     def __init__(self,data,content_type):super().__init__(data);self.headers={'Content-Type':content_type}
@@ -22,4 +24,12 @@ assert [item for index,item in enumerate(replay,1) if index>2]==[{'data':'new'}]
 assert list(events(Response(b'[{"data":"complete"}]','application/json')))==[{'data':'complete'},None]
 assert list(events(Response(b'first\nsecond\n','text/plain')))==[{'data':'first'},{'data':'second'},None]
 assert list(events(Response(b'data: not-json\n','text/event-stream')))==[{'data':'not-json'}]
+request=urllib.request.Request('https://www.kaggle.com/api/log',headers={'Authorization':'Bearer placeholder'})
+handler=SafeRedirect()
+same=handler.redirect_request(request,None,302,'Found',{},'https://www.kaggle.com/other')
+other=handler.redirect_request(request,None,302,'Found',{},'https://storage.googleapis.com/log')
+assert same.get_header('Authorization')=='Bearer placeholder' and other.get_header('Authorization') is None
+try:handler.redirect_request(request,None,302,'Found',{},'http://www.kaggle.com/other')
+except urllib.error.HTTPError:pass
+else:raise AssertionError('plaintext redirect accepted')
 print('Passed live-log version, SSE/sentinel/replay/blob/plaintext parser checks; no network/native/ML.')
