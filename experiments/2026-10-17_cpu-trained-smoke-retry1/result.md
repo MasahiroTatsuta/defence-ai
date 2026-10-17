@@ -23,3 +23,5 @@ A Learner-25/13,929更新、B Learner-26/13,125更新を証明書と270全回収
 最新正本はwatch_state.jsonとjob*/recovery_report.json・audit.json。
 
 2026-10-17 22:13 JST defence-ai272 v1/kernel139234815 running、実4セル/CPU/offline/InputをGET照合。監視89518/caffeinate89519。
+
+272の最初3戦は全回収・独立監査合格。cold/診断込み最大1.468335515秒、RSS最大921,976,832 bytes。273/274/275各v1へ残6/6/3戦を起動、3/18確定・15戦を監視/回収中。
