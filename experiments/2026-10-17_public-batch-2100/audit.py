@@ -7,16 +7,20 @@ import json
 import math
 from pathlib import Path
 import zipfile
+import subprocess
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(path):return json.loads(path.read_bytes())
 
 def main():
     report=read(HERE/'summary.json');rows=list(csv.DictReader((HERE/'matches.csv').open()));assert len(rows)==20
-    decisions=0;raw_bytes=0
+    decisions=0;raw_bytes=0;source_present={}
+    initial=json.loads(subprocess.check_output(['git','show','b9a22a29:experiments/2026-10-17_public-batch-2100/summary.json'],cwd=ROOT))
     with zipfile.ZipFile(ROOT/'submissions/h4_20261013_candidate.zip') as z:args=json.loads(z.read('args.json'))
     for agent,item in report['agents'].items():
-        path=HERE/item['raw_path'];assert path.read_bytes()==Path(item['source_path']).read_bytes()
+        path=HERE/item['raw_path'];source=Path(item['source_path']);source_present[agent]=source.exists()
+        if source.exists():assert path.read_bytes()==source.read_bytes()
+        else:assert item['sha256']==initial['agents'][agent]['sha256'] and sha(path)==item['sha256']
         assert sha(path)==item['sha256'] and path.stat().st_size==item['bytes'];raw_bytes+=item['bytes']
         data=read(path);head,matches=data[0],data[1:];assert len(matches)==10
         assert head['record']==item['header_record'] and Counter(m['result'] for m in matches)==Counter({k:v for k,v in item['detail_results'].items() if v})
@@ -42,7 +46,7 @@ def main():
     assert decisions==read(HERE/'h4_diagnosis.json')['summary']['decisions']
     for name,pin in read(HERE/'analysis_sources.json').items():assert sha(ROOT/name)==pin
     verified=dict(status='passed',raw_files=2,raw_bytes=raw_bytes,details=20,errors=0,h4_target_decisions=decisions,
-        independent_statistics=True,source_bytes_sha_verified=True,controlled_performance_samples_added=0)
+        independent_statistics=True,source_bytes_sha_verified=True,source_initial_copy_verified_at_commit='b9a22a29',download_sources_currently_present=source_present,controlled_performance_samples_added=0)
     (HERE/'audit.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2)+'\n');print(verified)
 
 if __name__=='__main__':main()
