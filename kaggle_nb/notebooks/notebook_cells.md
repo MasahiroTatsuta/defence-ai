@@ -1,3 +1,6 @@
+**ユーザー停止後、GPU疎通を289 v1へ再アップロード（2026-10-19、監視中）**: 288 v1は開始前cancelAcknowledged、Native出力0/API原本5件393,014bytesを全回収・SHA確認し旧lockを保持。新規289 v1へ同じ修正済み検査器/重み/seed/α0・1/各4戦32更新/固定相手/単一T4で一度だけPOST。保存実4セル/Private/T4/Internet/image/InputをGET照合。軽量13件合格、実処理開始とGPU合格はまだ未確定。30秒GET/SSEで終了・全回収・独立監査まで継続。本学習/性能/投稿は未開始。
+[最新状態](../../experiments/2026-10-19_reward-r1-smoke-retry2/result.md)。以下は履歴。
+
 **2026-10-19：R0/R1 GPU疎通は専用4セルで287 v1を実行・監視中。** [reward_r1_smoke.ipynb](reward_r1_smoke.ipynb) はPrivate/T4/Internet/固定GPU image/Input270 v1＋新版Dataset v1。固定seed各4戦/32更新と実batch照合だけを行い、本学習へ進まない。SSEで実処理開始と環境構築完了を確認、全回収・独立監査は未完了。監視8331/SSE8332/caffeinate8334とCodexが同セッションで継続。以下のCPU用設定はこの専用GPU疎通へ流用しない。
 [疎通・全回収の状況](../../experiments/2026-10-19_reward-r1-smoke/result.md)。
 

@@ -1,3 +1,6 @@
+**ユーザー停止後、GPU疎通を289 v1へ再アップロード（2026-10-19、監視中）**: 288 v1は開始前cancelAcknowledged、Native出力0/API原本5件393,014bytesを全回収・SHA確認し旧lockを保持。新規289 v1へ同じ修正済み検査器/重み/seed/α0・1/各4戦32更新/固定相手/単一T4で一度だけPOST。保存実4セル/Private/T4/Internet/image/InputをGET照合。軽量13件合格、実処理開始とGPU合格はまだ未確定。30秒GET/SSEで終了・全回収・独立監査まで継続。本学習/性能/投稿は未開始。
+[最新状態](../experiments/2026-10-19_reward-r1-smoke-retry2/result.md)。以下は履歴。
+
 **R0/R1 GPU疎通の検査器を修正し288 v1で再実行（2026-10-19、監視中）**: 287 v1はR0の4戦32更新後、固定batch用に構築後model_configを再利用して出力層を二重追加し失敗。全278原票34,218,652bytesとbatch/lockをe1ff3482で保存・SHA照合、R1未開始・8戦成功加算0。検査器だけをSHA固定の構築前C0設定へ修正、実NN head追加ASTを含む軽量13件合格、学習コード/重み/seed/係数/strict条件は保持。修正506c7d3d/実行固定050c3e93、288 v1/kernel139616520を新規POST一度。実4セル/Private/T4/Internet/image/Input照合、queuedからSSEで実開始を追跡。監視8702/SSE8703/caffeinate8706が同セッションで終了・全回収まで継続。次はretry1/watch_state.json・live/state.json・job01回収票を優先。本学習/性能/投稿へ進まない。
 [再実行と最新状態](../experiments/2026-10-19_reward-r1-smoke-retry1/result.md)。以下は過去の状態。
 

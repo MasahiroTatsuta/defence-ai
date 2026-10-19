@@ -1,3 +1,6 @@
+**ユーザー停止後、GPU疎通を289 v1へ再アップロード（2026-10-19、監視中）**: 288 v1は開始前cancelAcknowledged、Native出力0/API原本5件393,014bytesを全回収・SHA確認し旧lockを保持。新規289 v1へ同じ修正済み検査器/重み/seed/α0・1/各4戦32更新/固定相手/単一T4で一度だけPOST。保存実4セル/Private/T4/Internet/image/InputをGET照合。軽量13件合格、実処理開始とGPU合格はまだ未確定。30秒GET/SSEで終了・全回収・独立監査まで継続。本学習/性能/投稿は未開始。
+[最新状態](../experiments/2026-10-19_reward-r1-smoke-retry2/result.md)。以下は履歴。
+
 **R0/R1固定batch検査のNN構築設定を修正し再実行（2026-10-19、native検証待ち）**: 287 v1はR0の4完走32更新後、検査器のPoolStrictModel再構築でmissing Linear4/Linear2 keys。モデルの__init__がself.model_configのactor/criticへ出力層をappendするため、構築後設定を再利用すると二重追加することを実ソース/ASTで特定。strictロードや重みキーを緩めず、SHA固定C0/model_config.json（元GPU270 training_specと同一）＋captured runtime2情報から復元する検査器へ修正。失敗278原票34,218,652bytesと全batch/lockをe1ff3482で保持、GPU実使用608.651秒を予算へ残す。別retry1で修正506c7d3d・回帰込み軽量13件合格、学習train.pyのbyte/seed/α/両Critic/priority/同T4/4戦32更新を維持。288 v1/kernel139616520へPOST一度、queued/実開始未確認。8戦成功加算0・本学習/CPU性能/投稿0。最新はretry1の実行状態と結果を優先。
 [修正後の状態](../experiments/2026-10-19_reward-r1-smoke-retry1/result.md) / [失敗原本と原因](../experiments/2026-10-19_reward-r1-smoke/failure_analysis.json)。
 
