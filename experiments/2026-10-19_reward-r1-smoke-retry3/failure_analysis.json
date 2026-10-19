@@ -1,0 +1,18 @@
+{
+  "status": "raw_recovery_in_progress",
+  "gpu_smoke_matches": 8,
+  "updates": {
+    "R0": 32,
+    "R1": 32
+  },
+  "fixed_batch_checks": "both_passed",
+  "native_failure": "incomplete smoke/replay/shutdown",
+  "reported_replay_records": {
+    "R0": 12,
+    "R1": 16
+  },
+  "required_replay_records_per_arm": 16,
+  "cause": "PoolLearner.report may run concurrently with final feed_episodes under max_concurrency=2; report does not acquire pool_mutex. Worker feeds asynchronously and can shut down while feed is in progress.",
+  "correction": "serialize final report with feed mutex and require replay drain to 16 before returning; retain strict gate and all learning conditions",
+  "all_success_gate": "closed"
+}
