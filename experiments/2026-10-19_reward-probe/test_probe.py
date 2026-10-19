@@ -16,7 +16,7 @@ from unittest.mock import patch
 
 from reward_ast import instrument
 from reward_ledger import Ledger, returns
-from reward_probe import Probe, validate_binding, ruler_point
+from reward_probe import Probe, validate_binding, ruler_point, validate_native_alive
 from verify_neutrality import checked_stream, components, normalized_config
 
 HERE = Path(__file__).resolve().parent
@@ -325,6 +325,24 @@ class Tests(unittest.TestCase):
                 ruler_point(ruler,kind,team,'fighter')
                 expected=('Blue' if team=='Red' else 'Red') if kind=='Hit' else team
                 self.assertEqual(calls[-1],(kind+'-scale',kind+'-config',expected,'fighter'))
+
+    def test_alive_guard_uses_native_elimination_filter(self):
+        class GuardFighter:
+            def __init__(self,model,alive=True):self.model,self.alive=model,alive
+            def isAlive(self):return self.alive
+            def getTeam(self):return 'Red'
+            def getFactoryModelName(self):return self.model
+        calls=[]
+        def point(scale,config,team,model):
+            calls.append((team,model));return scale[team][model]*config[model]
+        ruler=SimpleNamespace(westSider='Red',eastSider='Blue',pAlive={'Escorted':0.},
+            pAliveScale={'Red':{'Escorted':1.}},_getPDownImpl=point,
+            isToBeConsideredForElimination=lambda t,m:m=='Escorted')
+        assets=[GuardFighter('regular'),GuardFighter('Escorted'),GuardFighter('Escorted',False)]
+        validate_native_alive(ruler,[lambda a=a:a for a in assets],GuardFighter)
+        self.assertEqual(calls,[('Red','Escorted')])
+        ruler.pAlive['Escorted']=.1
+        with self.assertRaises(ValueError):validate_native_alive(ruler,[lambda:assets[1]],GuardFighter)
 
     def test_local_native_start_refused(self):
         from run_d0 import run

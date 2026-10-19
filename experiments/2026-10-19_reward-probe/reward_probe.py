@@ -22,6 +22,16 @@ def ruler_point(ruler, kind, team, model):
     return ruler._getPDownImpl(getattr(ruler, 'p' + kind + 'Scale'), getattr(ruler, 'p' + kind), selected, model)
 
 
+def validate_native_alive(ruler, assets, fighter_type):
+    """元C++の終局alive枝と同じ対象だけ照会。対象外modelのscaleは存在しない。"""
+    for ref in assets:
+        asset = ref()
+        if isinstance(asset, fighter_type) and asset.isAlive():
+            team, model = asset.getTeam(), asset.getFactoryModelName()
+            if ruler.isToBeConsideredForElimination(team, model) and ruler_point(ruler, 'Alive', team, model) != 0:
+                raise ValueError('nonzero native terminal alive reward unsupported')
+
+
 class Probe:
     def __init__(self, detailed, common, details, binding):
         self.detailed, self.common, self.details, self.binding = detailed, common, details, binding
@@ -80,10 +90,7 @@ class Probe:
                         raise ValueError('unsupported nonzero native ruler term: ' + name)
                 if ruler.considerFuelConsumption:
                     raise ValueError('fuel/returnability regime changed')
-                for ref in cb.manager.getAssets():
-                    asset = ref()
-                    if isinstance(asset, Fighter) and ruler_point(ruler, 'Alive', asset.getTeam(), asset.getFactoryModelName()) != 0:
-                        raise ValueError('nonzero native terminal alive reward unsupported')
+                validate_native_alive(ruler, cb.manager.getAssets(), Fighter)
                 probe.begin_episode(cb, 'MyReward01-1', True)
 
             def onInnerStepEnd(cb):
