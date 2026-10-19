@@ -1,3 +1,5 @@
+**5分無応答時の再アップロード（2026-10-20以降）**: 起動後は既存の状態監視/SSEと併せて `.venv/bin/python -B kaggle_nb/response_watch.py --experiment experiments/<実行dir> --watch` を起動する。300秒間新規保存版ログ・進捗応答なしでresponse_watch/retry_request.jsonと検出時原本を保存。Codexは同セッションで同条件の新規保存版をアップロードする。API runningだけではタイマーを戻さず、終端なら回収優先。旧版を手動停止できなくても再POSTの必須待機条件にしないが、旧版の監視・全回収/実行枠/GPU枠/事前予算は維持。この検出器単体はPOSTしない。
+
 **GPU疎通を290 v1へ再アップロード（2026-10-20、監視中）**: 289 v1の停止cancelAcknowledgedと全5原本393,014bytesのSHAを確認・旧lock保持。準備済みretry3を新規290 v1へPOST一度、実4セル/Private/T4/Internet/image/Input照合。重み/seed/係数/各4戦32更新/strict条件保持、軽量13件合格。GPU quotaは予約0/残22.656hで289停止後は起動前値へ戻り、待機中の暫定増分は確定使用へ加算しない。30秒GET/SSE・スリープ防止とCodexで終了・全回収・独立監査まで継続。実開始/合格は未確定、本学習/性能/投稿0。
 [実行と最新状態](../../experiments/2026-10-19_reward-r1-smoke-retry3/result.md)。以下は履歴。
 

@@ -1,3 +1,5 @@
+**5分無応答なら同条件で再アップロードする運用を追加（2026-10-20）**: ユーザー指定をAGENTS.md/RULES.mdへ保存。起動POSTまたは最後の新規保存版ログから300秒でretry_required、running/API接続成功ではタイマーを戻さない。共通response_watch.pyは30秒間隔で検出し、検出時のPOST lock/実行記録/監視bytesとSHAを一度保存。再POST自体はCodexが許可済みランチャーで実行するため、検出器のみを自動POST済みとは報告しない。旧版の手動停止を必須とせず、未停止版も監視・全回収を継続し、実行枠/利用枠/事前予算は保持。299.999/300秒境界・進捗による延長・終端優先・二重要求防止/原本保全の4回帰合格（stdlibのみ）。290 v1はsetup/environment合格・smoke実行中、無応答監視10587を追加、GPU合格/全回収は未確定。
+
 **GPU疎通を290 v1へ再アップロード（2026-10-20、監視中）**: 289 v1の停止cancelAcknowledgedと全5原本393,014bytesのSHAを確認・旧lock保持。準備済みretry3を新規290 v1へPOST一度、実4セル/Private/T4/Internet/image/Input照合。重み/seed/係数/各4戦32更新/strict条件保持、軽量13件合格。GPU quotaは予約0/残22.656hで289停止後は起動前値へ戻り、待機中の暫定増分は確定使用へ加算しない。30秒GET/SSE・スリープ防止とCodexで終了・全回収・独立監査まで継続。実開始/合格は未確定、本学習/性能/投稿0。
 [実行と最新状態](../experiments/2026-10-19_reward-r1-smoke-retry3/result.md)。以下は履歴。
 
