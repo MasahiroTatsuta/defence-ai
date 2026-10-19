@@ -4146,3 +4146,14 @@ NN推論102389件のmask/hidden健全性を原票検査。最初の76試合検�
 本比較は16診断の原票合格後のみ160戦、各対同Notebook/CPU、最大2系統・主H4の20 seed赤青平均対応差/SE、正の2 SEと悪化フラグなしでも独立追試候補まで。旧試合/固定軌跡再計算/診断を新性能へ合算しない。新slug未割当、新規API操作なし・実行中0。
 
 [設計・全解析・解釈](../experiments/2026-10-06_escort-target-ranking/result.md) / [次の実装](../experiments/2026-10-06_escort-target-ranking/next_steps.md)。
+
+
+## 2026-10-19 — 項目別報酬D0の最初1対を実測・全回収
+
+C0対H4赤/seed26110100の通常/詳細2戦をdefence-ai285 v1で完走。全155原票9,201,231 bytesと実4セル/CPU/Private/offline/image/Input/環境/SHAを照合し、回収原票から独立監査合格。共通10,172行/物理253フレーム/真値36イベント/返却252行、全NN/hidden/公開RNG/行動/終局が厳密一致、5,796配賦も元順序再生と項目集約の明示丸め境界を検査。行動最大1.635314038秒、旧保守上限2.527224879秒、RSS0.862259 GiB。
+
+初回283はPython非公開getPAlive/Hit/Crash照会で、284はルーラーのalive対象外の通常戦闘機照会で、詳細の初期化に失敗。公開_getPDownImplを元引数で使い、元C++と同じisAlive/isToBeConsideredForElimination条件へ修正。軽量15群合格。2回の全296原票と失敗/lockを保持し、旧通常2完走を新しい対に流用しない。同一カード/重み/R0/seed/制限/環境/38helperの3回一致も静的確認。全3回451原票23,931,767 bytes、計4完走・初期化失敗2と検証済み1対2戦を区別する。
+
+これは同じR0を有効にした通常/詳細のH4赤1対の中立性であり、性能改善や一般的な無影響の証明ではない。C++内部RNG直接比較は未確認。残6戦/新学習/性能比較/提出は未開始、性能加算0。全監視/SSE/caffeinateは終了・実行中/回収待ち0。
+
+[実測・全回収と項目CSV](../experiments/2026-10-19_reward-probe-kaggle-retry2/result.md)。
