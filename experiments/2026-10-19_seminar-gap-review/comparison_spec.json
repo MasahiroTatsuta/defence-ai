@@ -1,0 +1,202 @@
+{
+  "status": "design_only_not_executable_not_started",
+  "hypothesis": "R1_actor_dense_advantage_weight",
+  "initial_weight": "C0",
+  "factor": {
+    "R0": 1,
+    "R1": 0
+  },
+  "actor_advantage": "A_value + alpha * A_return",
+  "unchanged": [
+    "both critic losses",
+    "replay priority calculation",
+    "entropy",
+    "exploration",
+    "observations",
+    "actions",
+    "reward callbacks",
+    "optimizer",
+    "mission",
+    "opponent cycle"
+  ],
+  "remaining_dense_influence": [
+    "return critic shared features",
+    "prioritized replay"
+  ],
+  "primary_opponents": [
+    "H4",
+    "C0"
+  ],
+  "heldout_opponents": [
+    "A25",
+    "B26"
+  ],
+  "auxiliary_opponent": "BenchMark",
+  "variants": [
+    "C0",
+    "R0",
+    "R1"
+  ],
+  "colors": [
+    "Red",
+    "Blue"
+  ],
+  "seeds": {
+    "D0": [
+      26110100
+    ],
+    "cpu_smoke": [
+      26110101
+    ],
+    "exploration": [
+      26110110,
+      26110111,
+      26110112,
+      26110113,
+      26110114,
+      26110115,
+      26110116,
+      26110117,
+      26110118,
+      26110119,
+      26110120,
+      26110121,
+      26110122,
+      26110123,
+      26110124,
+      26110125,
+      26110126,
+      26110127,
+      26110128,
+      26110129
+    ],
+    "confirmation": [
+      26110140,
+      26110141,
+      26110142,
+      26110143,
+      26110144,
+      26110145,
+      26110146,
+      26110147,
+      26110148,
+      26110149,
+      26110150,
+      26110151,
+      26110152,
+      26110153,
+      26110154,
+      26110155,
+      26110156,
+      26110157,
+      26110158,
+      26110159,
+      26110160,
+      26110161,
+      26110162,
+      26110163,
+      26110164,
+      26110165,
+      26110166,
+      26110167,
+      26110168,
+      26110169,
+      26110170,
+      26110171,
+      26110172,
+      26110173,
+      26110174,
+      26110175,
+      26110176,
+      26110177,
+      26110178,
+      26110179,
+      26110180,
+      26110181,
+      26110182,
+      26110183,
+      26110184,
+      26110185,
+      26110186,
+      26110187,
+      26110188,
+      26110189
+    ],
+    "final_zip": [
+      26110190
+    ]
+  },
+  "archives": {
+    "C0": {
+      "path": "submissions/learner50_20261014_candidate.zip",
+      "sha256": "e5ae091196bb2d084a8029c430b0fa9b9cb17adf5ca0bc2cd04be12b2ecbc994"
+    },
+    "H4": {
+      "path": "submissions/h4_20261013_candidate.zip",
+      "sha256": "7783eb6d5c4837c7b274515113f8ef78050accb5fe654ff433445d87428e40e5"
+    },
+    "A25": {
+      "path": "submissions/learnera25_20261017_experimental.zip",
+      "sha256": "832a92b4010239c1b0dd1804a83bfc64164627398f570e88849648f45c9132c3"
+    },
+    "B26": {
+      "path": "submissions/learnerb26_20261017_experimental.zip",
+      "sha256": "ae2c118d2cd58852445853df737217a38dcee0a0f56d572827e4641119b32e21"
+    }
+  },
+  "stages": {
+    "exploration": {
+      "primary": 240,
+      "heldout": 240,
+      "benchmark": 30,
+      "total": 510
+    },
+    "confirmation": {
+      "primary": 600,
+      "heldout": 600,
+      "benchmark": 60,
+      "total": 1260
+    }
+  },
+  "statistics": {
+    "unit": "seed",
+    "primary_delta": "mean over H4/C0 x Red/Blue of (R1-R0)",
+    "se": "sample_sd(D_s)/sqrt(n)",
+    "pass": [
+      "primary mean > 0 and SE > 0 and mean >= 2*SE",
+      "each primary opponent delta >= 0",
+      "no opponent/color negative 2SE harm",
+      "R1-C0 primary mean > 0 and SE > 0 and mean >= 2*SE",
+      "heldout mixture R1-R0 and R1-C0 means >= 0",
+      "no heldout or benchmark negative 2SE harm",
+      "complete matrix and errors/limit violations 0"
+    ],
+    "confirmation": "same fixed contrasts and gates; no candidate replacement",
+    "method_reproducibility": "independent training seed and reversed arm order required; not established by fixed-weight CPU confirmation"
+  },
+  "limits": {
+    "gpu_wall_per_arm_seconds": 10800,
+    "gpu_total_including_setup_smoke_shutdown_seconds": 28800,
+    "drain_seconds": 300,
+    "cpu_exploration_wall_seconds": 86400,
+    "cpu_confirmation_wall_seconds": 172800,
+    "cpu_parallel_notebooks_after_first_verified_block": 5,
+    "cpu_action_seconds": 3,
+    "cpu_memory_gib": 7.5,
+    "cpu_vcpus": 4,
+    "cpu_offline": true,
+    "per_match_outer_seconds": 1800,
+    "warmup": false,
+    "output_gib": 5,
+    "free_disk_gib": 10
+  },
+  "execution_blockers": [
+    "D0 instrumentation not implemented or verified",
+    "new timing gate not implemented or fixed",
+    "R1 trainer not implemented",
+    "new training RNG/scenario ranges and first arm order not bound",
+    "live Kaggle quota/image/Input not checked"
+  ],
+  "performance_cards_added": 0,
+  "new_training_runs": 0
+}
