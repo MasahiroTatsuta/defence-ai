@@ -1,3 +1,6 @@
+**R0/R1 GPU疎通を287 v1で開始（2026-10-19、監視中）**: 実装6d6b2c56/実行固定e1f6d8fd、kernel139613778。実4セル/Private/T4/Internet/固定image/Input270 v1＋新版Dataset v1をGET照合。SSEで実処理開始行OUT11.928755547とsetup開始を確認し、環境構築完了・environment検査へ。固定seed26111000〜03/各4戦32更新/内部B相手/単一T4/R0→R1を保持。97 runtimeファイルを固定、module参照と所有Ray watchdogを追加、軽量10件＋合成監査契約2件合格（native証拠ではない）。GPU疎通/勾配/CPU strict loadは未回収。監視8331/SSE8332/caffeinate8334、最新はreward-r1-smoke/watch_state.json・live/state.json・job01回収票。同セッションで全回収・失敗調査まで継続、本学習/CPU性能/投稿へ進まない。
+[現在の疎通と再開先](../experiments/2026-10-19_reward-r1-smoke/result.md)。以下は過去の状態。
+
 **項目別報酬を分析しR0/R1を隔離実装（2026-10-19、native未実行）**: 変更前1e3e3b0d/実装範囲保存8e47b296。D0成功392原票26,803,273bytesを再SHA照合し、25,125項目を再構成・未返却0。C0敗戦H4青/同型青でも1機平均総量1.7681/1.0023、前進ピーク2.1169/1.7879、生存はいずれも0.2。pLineAsPeak=trueで後退時の取消なし、生存は終了時加点。pAlive単独原因やadvantage/勾配対立を断定しない。実GPU270のtrain.pyを固定し方策へのreturn加算だけα1→0、両Critic/priority保持。内部pool.arm=Bを維持し固定相手周期を実コードで確認、両群共通replay RNG設定を追加。別payload84ファイル生成、Kaggle実batch/勾配/Adam/priority照合・両群4戦32更新疎通器・1770カードseed単位SE集計器を実装。stdlib/stub/AST27件合格、torch/Ray import・native・学習・API・性能追加・投稿0。実GPU検証/全回収binding、main8h・同UUID・checkpoint選択の実行回収接続、新CPU計時ゲート/24疎通/集計原票の監査接続は未完了。最初はKaggle疎通の環境bindingと全回収まで。既存Agent/重み/ZIP/原票/事前採否を保持、実行中/監視/回収待ち0。
 [分析・実装・未確認](../experiments/2026-10-19_reward-r1/result.md) / [公平条件と次のゲート](../experiments/2026-10-19_reward-r1/design_review.md)。以下は過去の状態。
 

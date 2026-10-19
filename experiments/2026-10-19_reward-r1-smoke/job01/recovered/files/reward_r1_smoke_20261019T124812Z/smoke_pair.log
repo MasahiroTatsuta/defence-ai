@@ -1,0 +1,20 @@
+開始: /kaggle/working/reward_r1_smoke_20261019T124812Z/smoke/R0/smoke.log
+R0 実行中 0.5 分
+R0 実行中 1.0 分
+R0 実行中 1.5 分
+R0 実行中 2.0 分
+R0 実行中 2.5 分
+R0 実行中 3.0 分
+R0 実行中 3.5 分
+R0 実行中 4.0 分
+R0 実行中 4.5 分
+R0 実行中 5.0 分
+完了: /kaggle/working/reward_r1_smoke_20261019T124812Z/smoke/R0/smoke.log
+Traceback (most recent call last):
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/run_smoke.py", line 91, in <module>
+    run(args.root)
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/run_smoke.py", line 69, in run
+    subprocess.run([sys.executable, '-B', str(root / 'gpu_verify.py'),
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/r1_gpu_reward_r1_smoke_20261019T124812Z/bin/python', '-B', '/kaggle/working/reward_r1_smoke_20261019T124812Z/gpu_verify.py', '--batch', '/kaggle/working/reward_r1_smoke_20261019T124812Z/smoke/R0/fixed_batch.pt', '--reference-train', '/kaggle/working/reward_r1_smoke_20261019T124812Z/reference_train.py', '--candidate-train', '/kaggle/working/reward_r1_smoke_20261019T124812Z/repo/handyrl/train.py', '--candidate-sha', '3fc7394b3ae1ff50122e6c9ac5c2d2031ec8de9c4fe49bcfef7855a687244de9', '--out', '/kaggle/working/reward_r1_smoke_20261019T124812Z/smoke/R0/fixed_batch_check.json']' returned non-zero exit status 1.

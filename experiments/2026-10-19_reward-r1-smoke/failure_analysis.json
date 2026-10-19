@@ -1,0 +1,19 @@
+{
+  "status": "failed_all_outputs_recovered",
+  "kernel_ref": "masahirotatsuta/defence-ai287",
+  "version": 1,
+  "all_raw_files": 278,
+  "all_raw_bytes": 34218652,
+  "fresh_api_output_count": 273,
+  "archive_inventory_sha256": "40998e5cb64368c297d5e43e7ee05b9d8f92b4cba16a691dc576f831a2067b33",
+  "native_inventory_sha256": "8e4f0bb6a756217561edb5371586f70639a2e139d885b79c2184c51b78d5dae0",
+  "failure": "gpu_verify reused model.model_config after constructor appended output heads; repeated constructor appended a second output head",
+  "source_lines": "C0/R8ContestTorchNNSampleForHandyRL.py:163,182,197,205",
+  "R0_completed_matches": 4,
+  "R0_optimizer_updates": 32,
+  "R1_started": false,
+  "verified_matches_added": 0,
+  "fixed_conditions_unchanged": true,
+  "next_fix": "use hash-bound pristine C0 model_config.json plus captured runtime aux/classes when reconstructing model",
+  "local_native_or_model_loads": 0
+}

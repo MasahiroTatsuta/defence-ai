@@ -1,3 +1,6 @@
+**2026-10-19：R0/R1 GPU疎通は専用4セルで287 v1を実行・監視中。** [reward_r1_smoke.ipynb](reward_r1_smoke.ipynb) はPrivate/T4/Internet/固定GPU image/Input270 v1＋新版Dataset v1。固定seed各4戦/32更新と実batch照合だけを行い、本学習へ進まない。SSEで実処理開始と環境構築完了を確認、全回収・独立監査は未完了。監視8331/SSE8332/caffeinate8334とCodexが同セッションで継続。以下のCPU用設定はこの専用GPU疎通へ流用しない。
+[疎通・全回収の状況](../../experiments/2026-10-19_reward-r1-smoke/result.md)。
+
 **提出ZIP2本完成・全起動分の回収完了（2026-10-18 04:08 JST）**: A25/B26各7戦・計14戦、実ZIP offline/全回収/独立監査合格・エラー0。初回factory込み最大A0.633614502秒/B0.769631681秒、RSS0.853GiB以下、NN18973/cold20。両ZIP各4,539,168bytes/13flat、Desktop同一SHA。別の通常/詳細計時2戦も厳密中立性合格、277未着手3戦も全回収合格（公式最大1.188898277秒/旧上限2.125325825秒）。元18戦は18完走/15合格で、旧274の不通過1組3戦は保持・追認しない。SSEにより277実開始03:28JST/POST後約3h20の開始前待機を確認、具体原因未確認。共通live loggerとAGENTS/RULESに実開始確認を追加。今回7保存版の全560原票/84,029,920bytesを保持、最終GETで全terminal/実4セル/CPU/offline/Input照合。全監視/caffeinate終了・実行中/回収待ち0、Mac常時稼働不要。性能未確定/探索270・追試660未実施/未投稿/既存H4・L50選択保持。次は計時ゲートの再開条件を事前固定して公平比較を設計する。以下の実行中記述は履歴。
 [ZIP2本・検査結果](../../experiments/2026-10-18_experimental-zip-recovery/result.md) / [全体完了と原票](../../experiments/2026-10-18_experimental-zip-recovery/overall_completion.json) / [計時と残3戦](../../experiments/2026-10-17_cpu-timing-resume/result.md)。
 

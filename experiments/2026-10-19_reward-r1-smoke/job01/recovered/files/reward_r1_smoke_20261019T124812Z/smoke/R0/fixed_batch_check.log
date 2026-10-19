@@ -1,0 +1,21 @@
+/tmp/r1_gpu_reward_r1_smoke_20261019T124812Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+/tmp/r1_gpu_reward_r1_smoke_20261019T124812Z/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/gpu_verify.py", line 240, in <module>
+    verify(args.batch, args.reference_train, args.candidate_train, args.candidate_sha, args.out)
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/gpu_verify.py", line 180, in verify
+    reference = run(reference_path, 1)
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/gpu_verify.py", line 107, in run
+    raw = cls(obs_space, action_space, action_dist, copy.deepcopy(model_config)).cuda()
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/helpers/pool_models.py", line 51, in __init__
+    self.load_state_dict(state,strict=True);equal_state(self.state_dict(),state)
+  File "/kaggle/working/reward_r1_smoke_20261019T124812Z/helpers/pool_models.py", line 52, in load_state_dict
+    def load_state_dict(self,state_dict,strict=True,assign=False):return super().load_state_dict(state_dict,strict=True,assign=assign)
+  File "/tmp/r1_gpu_reward_r1_smoke_20261019T124812Z/lib/python3.10/site-packages/torch/nn/modules/module.py", line 2593, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for PoolStrictModel:
+	Missing key(s) in state_dict: "critic_return_head.Linear4.weight", "critic_return_head.Linear4.bias", "critic_value_head.Linear4.weight", "critic_value_head.Linear4.bias", "actor_pitch_head.Linear4.weight", "actor_pitch_head.Linear4.bias", "actor_shotInterval_head.Linear4.weight", "actor_shotInterval_head.Linear4.bias", "actor_shotThreshold_head.Linear4.weight", "actor_shotThreshold_head.Linear4.bias", "actor_target_head.Linear2.weight", "actor_target_head.Linear2.bias", "actor_turn_head.Linear4.weight", "actor_turn_head.Linear4.bias". 
