@@ -1,0 +1,5 @@
+# 最後のreplay受信と終了報告の同期を修正
+
+290 v1は両群4戦32更新・実GPU固定batch検査合格だが、R0終了報告がreplay12件でCPU検査不通過。全原票/POST lockを保持し成功へ戻さない。PoolLearnerのfeed_episodesはmutexを保持するがreportは保持せず、完走数更新からreplay投入の間に並行して報告できる。reportに同じmutexと最大20秒の16件drain確認を追加する。
+
+学習式/Trainer/ReplayBuffer byte・C0重み・seed・相手・単一T4・両群4戦32更新・16replay・全strict検査・1800秒/Notebook7200秒・採否を維持。2群共通の終了同期だけ変更し、旧失敗の8完走は新疎通へ加算しない。軽量回帰後、290全回収SHA検査が終わってから新規POSTする。本学習・性能比較・投稿は未開始。起動後は5分無応答監視も併用する。
