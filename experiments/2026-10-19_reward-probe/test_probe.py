@@ -16,7 +16,7 @@ from unittest.mock import patch
 
 from reward_ast import instrument
 from reward_ledger import Ledger, returns
-from reward_probe import Probe, validate_binding
+from reward_probe import Probe, validate_binding, ruler_point
 from verify_neutrality import checked_stream, components, normalized_config
 
 HERE = Path(__file__).resolve().parent
@@ -298,7 +298,8 @@ class Tests(unittest.TestCase):
             self.assertEqual(overlay['Manager']['Rewards'],binding['active_order'])
             callback = registry['D0BasicReward']()
             ruler = SimpleNamespace(pAdv=0.,pBreak=0.,considerFuelConsumption=False,pOut=.01,
-                getPAlive=lambda *a:0.,getPHit=lambda t,m: 1. if m=='escort' else 0.,
+                westSider='Red',eastSider='Blue',pAlive={},pAliveScale={},pHit={},pHitScale={},pCrash={},pCrashScale={},
+                _getPDownImpl=lambda scale,config,t,m: 1. if m=='escort' else 0.,
                 hitCount={'Red':{'fighter':1},'Blue':{'escort':1}},crashCount={'Red':{},'Blue':{}},outDist={'Red':0.,'Blue':0.})
             callback.manager = SimpleNamespace(getRuler=lambda:lambda:ruler,getAssets=lambda:[],getElapsedTime=lambda:3.,getBaseTimeStep=lambda:.1,
                 agentsToAct={0:lambda:SimpleNamespace(getFullName=lambda:'R1',getTeam=lambda:'Red'),1:lambda:SimpleNamespace(getFullName=lambda:'B1',getTeam=lambda:'Blue')})
@@ -310,6 +311,20 @@ class Tests(unittest.TestCase):
             self.assertEqual(callback.reward['B1'],1.)
             self.assertEqual(len(rows),2)
             self.assertTrue(all(r['ordered_replay_equal'] for r in rows))
+
+    def test_native_public_point_helper_matches_cpp_contract(self):
+        source=(ROOT/'simulator/user_plugins/BasicAirToAirCombatModels01/src/BasicAACRuler01.cpp').read_text()
+        self.assertIn('DEF_FUNC(BasicAACRuler01,_getPDownImpl)',source)
+        for kind in ('Hit','Crash','Alive'):
+            self.assertNotIn('DEF_FUNC(BasicAACRuler01,getP'+kind+')',source)
+        calls=[]
+        ruler=SimpleNamespace(westSider='Red',eastSider='Blue',_getPDownImpl=lambda *args:calls.append(args) or 0.)
+        for kind in ('Hit','Crash','Alive'):
+            setattr(ruler,'p'+kind,kind+'-config');setattr(ruler,'p'+kind+'Scale',kind+'-scale')
+            for team in ('Red','Blue'):
+                ruler_point(ruler,kind,team,'fighter')
+                expected=('Blue' if team=='Red' else 'Red') if kind=='Hit' else team
+                self.assertEqual(calls[-1],(kind+'-scale',kind+'-config',expected,'fighter'))
 
     def test_local_native_start_refused(self):
         from run_d0 import run

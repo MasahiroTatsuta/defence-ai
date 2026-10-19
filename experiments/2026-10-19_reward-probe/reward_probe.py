@@ -16,6 +16,12 @@ def actors(callback):
     return result
 
 
+def ruler_point(ruler, kind, team, model):
+    """getPHit/Crash/Aliveは非公開。元C++と同じ公開helperへ同じ引数を渡す。"""
+    selected = (ruler.eastSider if team == ruler.westSider else ruler.westSider) if kind == 'Hit' else team
+    return ruler._getPDownImpl(getattr(ruler, 'p' + kind + 'Scale'), getattr(ruler, 'p' + kind), selected, model)
+
+
 class Probe:
     def __init__(self, detailed, common, details, binding):
         self.detailed, self.common, self.details, self.binding = detailed, common, details, binding
@@ -76,7 +82,7 @@ class Probe:
                     raise ValueError('fuel/returnability regime changed')
                 for ref in cb.manager.getAssets():
                     asset = ref()
-                    if isinstance(asset, Fighter) and ruler.getPAlive(asset.getTeam(), asset.getFactoryModelName()) != 0:
+                    if isinstance(asset, Fighter) and ruler_point(ruler, 'Alive', asset.getTeam(), asset.getFactoryModelName()) != 0:
                         raise ValueError('nonzero native terminal alive reward unsupported')
                 probe.begin_episode(cb, 'MyReward01-1', True)
 
@@ -85,11 +91,11 @@ class Probe:
                 for team in cb.target:
                     other = next(t for t in cb.target if t != team)
                     for model, count in ruler.hitCount[team].items():
-                        ledger.add(team, count * ruler.getPHit(team, model) * (1 + cb.rHitRatio), '+', 'native.hit_score')
+                        ledger.add(team, count * ruler_point(ruler, 'Hit', team, model) * (1 + cb.rHitRatio), '+', 'native.hit_score')
                         ledger.add(team, count * cb.getRHit(team, model), '+', 'native.hit_extra')
                         ledger.add(other, count * cb.getRHitE(other, model), '+', 'native.hit_enemy_extra')
                     for model, count in ruler.crashCount[team].items():
-                        ledger.add(team, count * ruler.getPCrash(team, model) * (1 + cb.rCrashRatio), '-', 'native.crash_score')
+                        ledger.add(team, count * ruler_point(ruler, 'Crash', team, model) * (1 + cb.rCrashRatio), '-', 'native.crash_score')
                         ledger.add(team, count * cb.getRCrash(team, model), '+', 'native.crash_extra')
                         ledger.add(other, count * cb.getRCrashE(other, model), '+', 'native.crash_enemy_extra')
                     value = (ruler.outDist[team] / 1000.) * ruler.pOut
