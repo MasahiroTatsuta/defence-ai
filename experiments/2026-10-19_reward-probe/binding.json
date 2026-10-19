@@ -1,0 +1,173 @@
+{
+  "preimplementation_commit": "921bd991",
+  "seed": 26110100,
+  "gamma": 0.997,
+  "active_order": [
+    {
+      "model": "MyReward01-1",
+      "target": "All"
+    },
+    {
+      "model": "MyRewardSample01",
+      "target": "All"
+    },
+    {
+      "model": "MyReward02",
+      "target": "All"
+    }
+  ],
+  "reward_models": {
+    "MyReward01-1": {
+      "class": "BasicAirToAirCombatModels01.BasicAACReward01",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "rElim": 0.0,
+        "rElimE": 0.0,
+        "rBreakRatio": 0.0,
+        "rBreak": 0.0,
+        "rBreakE": 0.0,
+        "adjustBreakEnd": true,
+        "rTimeup": 0.0,
+        "rDisq": 0.0,
+        "rDisqE": 0.0,
+        "rHitRatio": 0.0,
+        "rHit": {
+          "Default": 0.2
+        },
+        "rHitE": {
+          "Default": -0.0
+        },
+        "rAdvRatio": 0.0,
+        "acceptNegativeAdv": true,
+        "rCrashRatio": 0.0,
+        "rCrash": {
+          "Default": 0.0
+        },
+        "rCrashE": {
+          "Default": 0.0
+        },
+        "rAliveRatio": 0.0,
+        "rAlive": {
+          "Default": 0.0
+        },
+        "rAliveE": {
+          "Default": -0.0
+        },
+        "rOutRatio": 0.0,
+        "adjustZerosum": true,
+        "rHitPerAircraft": true,
+        "rHitEPerAircraft": true,
+        "rCrashPerAircraft": true,
+        "rCrashEPerAircraft": true,
+        "rAlivePerAircraft": true,
+        "rAliveEPerAircraft": true
+      }
+    },
+    "MyRewardSample01": {
+      "class": "r8_contest_sample.R8ContestPyRewardSample01",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "pBite": 0.05,
+        "pMemT": 0.0,
+        "pDetect": 0.002,
+        "pVel": 0.0,
+        "pOmega": 0.0,
+        "pLine": 1e-05,
+        "pEnergy": 0.0,
+        "pLineAsPeak": true
+      }
+    },
+    "MyReward02": {
+      "class": "r8_contest_sample.R8ContestPyRewardSample02",
+      "config": {
+        "interval": {
+          "unit": "time",
+          "value": 0.1
+        },
+        "pAvoid": 0.0,
+        "pHitE_head": -0.0,
+        "pHitE_tail": 0.0,
+        "pCrash": -0.5,
+        "pHit_head": 0.1,
+        "pHit_tail": 0.1,
+        "pOut": -0.01,
+        "regardDefenseLineAsPenaltyLine": true,
+        "pAlive": 0.2,
+        "pFuelShortage": 0.0
+      }
+    }
+  },
+  "python_sources": {
+    "R8ContestPyRewardSample01": "9535aa02be94238a8297e2b0a82dc22fc44dffb6c4d0ec3b5ffe919b70ef89a1",
+    "R8ContestPyRewardSample02": "c96c957a663e2d903142cd136814793c89d12d341254fe221b96b7c6af86501d"
+  },
+  "runtime_helpers": {
+    "pack_runtime.py": "0467dee817703cd2ee97ed53f773c80bdf3f07a543fba2e8c7d80b545de031e9",
+    "runtime.py": "0c0ab718afc4ed204fe3fc42ab4b0fff5d30cddaa7160e5b51d4efb7f9fb7db1",
+    "distribution.py": "2eed60f31dc05b9641acd749697b5413271715e8b2c715fc3b140eccad516d23",
+    "validate_instrumented.py": "8d3bfaf26618afa8bf6626ea3861f76be2b9a288cb4b896e6dc254c4c3f90d44",
+    "restore_runtime.py": "3008eec895794a289c0b4477eeab098d51c1b2bd685b26c27364ec64a417de3b",
+    "artifacts.py": "0a1f3962e15ca6bec24835c36510db115edbf1da4209412514e9bec89c6a2134",
+    "check_runtime.py": "b0d5826ba646b5aff98e31bde368c99d73cde204d6ad64ced332b6ff8920c492",
+    "check_result.py": "69d5530f52dfea6f54ad1af9baca8eedfb2d29f96b5154dfaf60136df135cf8b",
+    "candidate_agent.py": "ceca101767824b50c29886c00590cf8998f3a6a70d3055a543c71269283d21ba",
+    "static_mask.py": "adc11d32e869d159cb3c38890524680a59d7ca20146166d81afcab88abb2003c",
+    "evidence.py": "5bb2d35e7a72be5942139afe31d98a14218a98d4e6fb0f4e6d9b239a8b6c3b7c",
+    "shadow.py": "57f22fbb53e9559e9d4fa87c4d0f432e1b0e13ab1931aa8a62f678a40d128d46",
+    "truth.py": "7ed3e95916722be196be3d96666a05d549025e9ce9d23e2c6d6f296b57570fe3",
+    "nn_tree.py": "f9041e11983bc42c26afa8b90ba5197bbc0ec9fe2503bbd97420ae9e4de0c3d2",
+    "logits_check.py": "2e1678920a1c452821c1d7272ecc5955726beddc696bc30c4439cc9a4ae4eba1",
+    "trace_io.py": "fd47b8789f007870afa3ea42305f80a240ada21e5d80bb7254c4a6c401d4acae",
+    "missile_state.py": "956932f6772100d596eae1acf7c2c95b99f9d494c51676a37133173ac27b501b",
+    "binding.py": "0f61af2a9ca7c5c4179aa249415dfcf76d9be23a3b7f85205300b60b00d649c6",
+    "native_hooks.py": "aefb2b9dd03eb2de76d8f1c60167c8bdc6be3998da274cbba3c9ee7f61083f58",
+    "run_match.py": "70375cbd78169a00d34ae32d32df1d882228488c005ad2c91f2253493de7eb80",
+    "behavior_check.py": "fad4c03c2f69eadb46c250047ac29e336c1717976ea55493f7ec06a8dc1be7b3",
+    "verify_job.py": "e5499ef0327e318c2cccc27d8b20614c59ec047d36a7abbcb4f3e3d1a150110c",
+    "verify_pair.py": "9152a6992d2b8aad16e6c042c9c21022d676f4fe378d180e4c1e13c0f04b8bac",
+    "frozen_policy.py": "73594196975d0bbfd54f5ab67a0f6ad2d1459875dc3ef1b111c3b09615e41ca7",
+    "training_adapter.py": "a3f15a69415b73fd6d0ff5d09249ece2c47081d761ecc1e3f80841482ede6673",
+    "pool_data.py": "67868a6d4f1732fbaf20d22b391135c761b30fca70f48426aac9fbb7e12d2e90",
+    "pool_worker.py": "62c9286876920d8225e6aa52e78a8ea78fecdac7346f15901273330ea080301d",
+    "check_block.py": "5b89db0d1d76d91d9595a4729dee9d3bbe2c60124b9d737d859d849e1736c224",
+    "compare_cpu.py": "48dd4c4ef8fbd28fd9824994e9ba5e3101bcf02e77032a516cb218ce470e3847",
+    "check_output.py": "e8898d0fa97ce21e7d306af2f5ea075e09c995ceb78f66d14a93ebc728b35b48",
+    "cpu_runtime.py": "eee4a3026b6ac6a615bc16f80d1ae99cf6e08bdd38005b2d7a9292e07b934cc1",
+    "native_hooks_profile.py": "33538df441bf0a1045290fcba4ed48ac2b0df55ff0cd041761b5727a3e3d01f0",
+    "truth_profile.py": "44a167abfdbb224b59f06d1e8d4198db4495b06a9aa9d0ef7137ae8f8058cfa9",
+    "legacy_check_output.py": "a3cca5d8d9482c2599857b07f7e999a90f31af7058888e4af2eef9f28a3a17c8",
+    "diagnose.py": "b4faff0c885e284250f64ac43093de1d22695dd3eb682f7cc7c2b75adf249996",
+    "timing_components.py": "e2246b3ed73d9a5a61234bed117af6b297098625f845211d84fa5fa0c2c4aa3e",
+    "audit_local.py": "ed498cf0b7b7c06da9735c165d96b3b71ddc5a2cd4ca0575f265232c38e276e8",
+    "pool_worker_profile.py": "52cbe97d84300c78619d4fbf264793e49a29102d0a3108d58ee7811c6e5c0392"
+  },
+  "probe_sources": {
+    "reward_ast.py": "8ec648294e653dda9a0c4a1a7fcee081b23592b8ac9ad53a1cc91a1aa09ea745",
+    "reward_ledger.py": "d3fd16ab1ff75dd3834dfa0bd9056b9f5cf8a28d5320121c40adfb7bd9c93e3d",
+    "reward_probe.py": "a250b34c2bffc9576dfb0d4f87e058c025a40d459ab05936787631d0c7819875",
+    "d0_worker.py": "7853af78ad96ea664624313533209f108fb9dd089b634e1b007e03e64e6da8f1",
+    "run_d0.py": "62bb6a3959ab051e6f446bda8e9b18336833ed09a324bda75e6784a7940ad29c",
+    "verify_neutrality.py": "0ce2b049ae9a77ac67317c12030e4c020ec384be31bbdebeadc0dc0097e77c25",
+    "prepare.py": "31d1926f031a836f9716d0be5eea20824d20d2a72c77bca68d5585c055712e54"
+  },
+  "inherited_notebook": {
+    "path": "kaggle_nb/notebooks/timing_resume_j01.ipynb",
+    "sha256": "9774160acb07905d418ea629a7e150e587e15d71e5cfa960b8266ec86f95dce8"
+  },
+  "frozen_prerequisites": {
+    "experiments/2026-10-16_pool-and-training-plan/reward_spec.json": "b56871466bc39274b5f0e084ce6f7ed33f9404bc164b957d657ab4b604350bd1",
+    "simulator/sample/scripts/R8Contest/HandyRLSample/configs/R8_contest_agent_ruler_reward_models.json": "dfd1fc37c597a3708c8f1a93b893a2497220ba08929e136a22374b109213de2b",
+    "experiments/2026-10-19_seminar-gap-review/comparison_spec.json": "1b2ea4018d81a16c78c71b4ea173c860e9d0ddb84875b06b7f35f64a066d7f61"
+  },
+  "native_source_sha256": {
+    "simulator/user_plugins/BasicAirToAirCombatModels01/src/BasicAACReward01.cpp": "29ed7ee1106fc51799c92e795676cf99fc00b13f8105c8d41186011cbfae2051",
+    "simulator/src/Reward.cpp": "6a96633297be4068a5be6f32045b6b94b5df4acf525cb37356b49a14453b2e13",
+    "simulator/src/SimulationManager.cpp": "aba5b772d34086bd2dc2ce1c5cfd58d41605a31c87f8cf522891cac3ca4ebbbf"
+  }
+}
