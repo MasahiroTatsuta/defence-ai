@@ -1,0 +1,69 @@
+callback.ON_EPISODE_BEGIN() failed. callback=Reward/Reward1
+AttributeError: 'BasicAirToAirCombatModels01.libBasicAirToAirCombat' object has no attribute 'getPAlive'
+
+At:
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/reward_probe.py(79): onEpisodeBegin
+  /tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py(64): reset
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py(78): observed_reset
+  /tmp/d0_cold_56d0z_as/src/fight.py(302): run
+  /tmp/d0_cold_56d0z_as/src/validator.py(143): _fight
+  /tmp/d0_cold_56d0z_as/src/validator.py(76): validate
+  validate.py(39): main
+  validate.py(54): <module>
+  /usr/lib/python3.10/runpy.py(86): _run_code
+  /usr/lib/python3.10/runpy.py(96): _run_module_code
+  /usr/lib/python3.10/runpy.py(289): run_path
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py(109): main
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py(133): <module>
+  /usr/lib/python3.10/runpy.py(86): _run_code
+  /usr/lib/python3.10/runpy.py(96): _run_module_code
+  /usr/lib/python3.10/runpy.py(289): run_path
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/d0_worker.py(58): main
+  /kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/d0_worker.py(72): <module>
+
+w=0,v=0
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+Traceback (most recent call last):
+  File "/kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/d0_worker.py", line 72, in <module>
+    main()
+  File "/kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/d0_worker.py", line 58, in main
+    runpy.run_path(str(runtime / 'pool_worker.py'), run_name='__main__')
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py", line 133, in <module>
+    if __name__=='__main__': main()
+  File "/kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py", line 109, in main
+    runpy.run_path('validate.py',run_name='__main__');completed=True
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/tmp/d0_cold_56d0z_as/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/tmp/d0_cold_56d0z_as/src/validator.py", line 143, in _fight
+    winner, detail = fighting.run(random_test)
+  File "/tmp/d0_cold_56d0z_as/src/fight.py", line 302, in run
+    obs, info = self.env.reset() # 確認前にresetでエピソードを初期化しておく必要あり
+  File "/kaggle/working/reward_d0_first_20261019T070116Z_b08dec/probe/runtime/pool_worker.py", line 78, in observed_reset
+    answer=reset(*args,**kwargs)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/ASRCAISim1/GymManager.py", line 64, in reset
+    ret=self.manager.reset(seed=seed,options=options)
+RuntimeError: std::exception
