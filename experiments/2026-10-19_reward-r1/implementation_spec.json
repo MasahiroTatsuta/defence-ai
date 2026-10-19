@@ -1,0 +1,77 @@
+{
+  "status": "implemented_local_stdlib_tests_passed_native_pending",
+  "date": "2026-10-19",
+  "snapshot_commit": "8e47b296",
+  "previous_complete_commit": "1e3e3b0d",
+  "analysis": "analysis/summary.json",
+  "D0": {
+    "status": "passed",
+    "matches": 8,
+    "pairs": 4,
+    "independent_seeds": 1,
+    "performance_samples_added": 0
+  },
+  "factor": {
+    "R0": 1,
+    "R1": 0
+  },
+  "internal_pool_arm": "B",
+  "config_pair_allowed_differences": [
+    "save_dir",
+    "train_args.Learner.actor_return_weight"
+  ],
+  "common_new_seeding": "ReplayBuffer constructor Python/NumPy RNG",
+  "order": [
+    "R0",
+    "R1"
+  ],
+  "smoke": {
+    "scenario_seed_first": 26111000,
+    "scenario_seed_last": 26111003,
+    "replay_seed": 26115001,
+    "matches_per_arm": 4,
+    "updates_per_arm": 32
+  },
+  "main": {
+    "scenario_seed_first": 26120000,
+    "scenario_seed_last": 26122047,
+    "replay_seed": 26124001,
+    "seconds_per_arm": 10800,
+    "total_budget_seconds": 28800,
+    "drain_seconds_per_arm": 300,
+    "same_T4_UUID": true,
+    "fresh_C0_optimizer_replay": true,
+    "minimum_completed_per_arm": 16,
+    "minimum_saved_updates": 1000,
+    "minimum_epoch": 3,
+    "checkpoint": "latest maximal updates atomically saved by deadline"
+  },
+  "prior_design_sha256": "1b2ea4018d81a16c78c71b4ea173c860e9d0ddb84875b06b7f35f64a066d7f61",
+  "cpu_cards_sha256": "595255775e21a357d35dcbdd0a05421ac3c9dbdbadea666cf31cbd58360f170a",
+  "source_pins": {
+    "inventory.json": "d46a81f0e8831712fe958960190063b736e879d71ce81c20e39457283864b710",
+    "repo/handyrl/train.py": "0c53eecf89d52f19fc62b350b34ff1daa19be6fbda4f9533e4a0f827a3ba2a02",
+    "repo/handyrl/ReplayBuffer.py": "27ecd3bea03dadbf31cbf42ebb18ddc1fd866c98d63400035765dab2d37162c5",
+    "main/B/config.json": "cd9049f4d3b89f3ea4d77a932850a63f91b276ab7f50452e999d7e2f9bc8e1dc"
+  },
+  "generated_files": 84,
+  "generated_source_sha256": {
+    "gpu_verify.py": "c77204d1277a14a44692cae346ffe657aba0a79c73e42bdad00c858db063ae98",
+    "reference_train.py": "0c53eecf89d52f19fc62b350b34ff1daa19be6fbda4f9533e4a0f827a3ba2a02",
+    "repo/handyrl/ReplayBuffer.py": "8cf822bf8dcda103c87cb9edebc7820e6a7446027eca9f6cd2fd9a9674ff5b48",
+    "repo/handyrl/train.py": "3fc7394b3ae1ff50122e6c9ac5c2d2031ec8de9c4fe49bcfef7855a687244de9",
+    "reward_factor.py": "63996cbf4b2f3b1d99f5d600f4a2bb44e15b508905f0a9c75fc98fccc3527e69",
+    "run_smoke.py": "b229f55afacab5aac750e787e8b380071be7935a2eb165ead877721e82a55cb5"
+  },
+  "local_tests": 27,
+  "native_gpu_checks": 0,
+  "new_training_runs": 0,
+  "new_api_calls": 0,
+  "submission_posts": 0,
+  "remaining_gates": [
+    "live Kaggle quota/image/Input and full recovery binding",
+    "native fixed-batch equivalence and paired CUDA selftests plus 8 smoke matches, all-output recovery and independent audit",
+    "main orchestration: total budget, identical GPU UUID, eligible checkpoint and CPU strict finite load",
+    "new CPU timing gate, 24 smoke matches and recovered artifact/environment/mission binding for score aggregator"
+  ]
+}
