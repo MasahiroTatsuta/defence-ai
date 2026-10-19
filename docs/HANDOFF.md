@@ -1,3 +1,6 @@
+**R0/R1 GPU疎通の検査器を修正し288 v1で再実行（2026-10-19、監視中）**: 287 v1はR0の4戦32更新後、固定batch用に構築後model_configを再利用して出力層を二重追加し失敗。全278原票34,218,652bytesとbatch/lockをe1ff3482で保存・SHA照合、R1未開始・8戦成功加算0。検査器だけをSHA固定の構築前C0設定へ修正、実NN head追加ASTを含む軽量13件合格、学習コード/重み/seed/係数/strict条件は保持。修正506c7d3d/実行固定050c3e93、288 v1/kernel139616520を新規POST一度。実4セル/Private/T4/Internet/image/Input照合、queuedからSSEで実開始を追跡。監視8702/SSE8703/caffeinate8706が同セッションで終了・全回収まで継続。次はretry1/watch_state.json・live/state.json・job01回収票を優先。本学習/性能/投稿へ進まない。
+[再実行と最新状態](../experiments/2026-10-19_reward-r1-smoke-retry1/result.md)。以下は過去の状態。
+
 **R0/R1 GPU疎通を287 v1で開始（2026-10-19、監視中）**: 実装6d6b2c56/実行固定e1f6d8fd、kernel139613778。実4セル/Private/T4/Internet/固定image/Input270 v1＋新版Dataset v1をGET照合。SSEで実処理開始行OUT11.928755547とsetup開始を確認し、環境構築完了・environment検査へ。固定seed26111000〜03/各4戦32更新/内部B相手/単一T4/R0→R1を保持。97 runtimeファイルを固定、module参照と所有Ray watchdogを追加、軽量10件＋合成監査契約2件合格（native証拠ではない）。GPU疎通/勾配/CPU strict loadは未回収。監視8331/SSE8332/caffeinate8334、最新はreward-r1-smoke/watch_state.json・live/state.json・job01回収票。同セッションで全回収・失敗調査まで継続、本学習/CPU性能/投稿へ進まない。
 [現在の疎通と再開先](../experiments/2026-10-19_reward-r1-smoke/result.md)。以下は過去の状態。
 
