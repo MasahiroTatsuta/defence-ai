@@ -1,3 +1,6 @@
+**GPU疎通を290 v1へ再アップロード（2026-10-20、監視中）**: 289 v1の停止cancelAcknowledgedと全5原本393,014bytesのSHAを確認・旧lock保持。準備済みretry3を新規290 v1へPOST一度、実4セル/Private/T4/Internet/image/Input照合。重み/seed/係数/各4戦32更新/strict条件保持、軽量13件合格。GPU quotaは予約0/残22.656hで289停止後は起動前値へ戻り、待機中の暫定増分は確定使用へ加算しない。30秒GET/SSE・スリープ防止とCodexで終了・全回収・独立監査まで継続。実開始/合格は未確定、本学習/性能/投稿0。
+[実行と最新状態](../experiments/2026-10-19_reward-r1-smoke-retry3/result.md)。以下は履歴。
+
 **ユーザーの再実行指示を受けretry3を準備（2026-10-19、289停止確認待ち）**: 再アップロード済み289 v1は約1hでrunning/SSE0、実処理開始未確認。新規retry3は実行名/Notebook名だけ変更し軽量13件合格・コミット済み、POST0。公式Kaggle PR1173のmaintainer説明によりpush版数と停止session IDは別物で、当該IDは公開APIから取得できず版数1で停止しない。ユーザーへWebのStop Sessionを依頼済み。289の30秒GET/SSE/スリープ防止は稼働し、終端・全原本回収後に新規起動する。新旧とも本学習/性能/投稿なし。
 [最新の準備状態](../experiments/2026-10-19_reward-r1-smoke-retry3/result.md) / [公式の停止API制約](https://github.com/Kaggle/kaggle-cli/pull/1173)。以下は履歴。
 
