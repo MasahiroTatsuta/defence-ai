@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 773,
+  "stage": "loss",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "loss: [{'path': '/total', 'shape': [], 'dtype': 'torch.float32', 'nan': 1, 'positive_inf': 0, 'negative_inf': 0}]",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/reward_r1_smoke_retry4_20261019T230939Z/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/kaggle/working/reward_r1_smoke_retry4_20261019T230939Z/repo/handyrl/train.py\", line 285, in train\n    self.diagnostic.check('loss', losses)\n  File \"/kaggle/working/reward_r1_smoke_retry4_20261019T230939Z/helpers/numeric_diagnostics.py\", line 105, in check\n    raise NumericFailure(stage+': '+str(bad[:3]))\nnumeric_diagnostics.NumericFailure: loss: [{'path': '/total', 'shape': [], 'dtype': 'torch.float32', 'nan': 1, 'positive_inf': 0, 'negative_inf': 0}]\n",
+  "snapshot_saved": true
+}

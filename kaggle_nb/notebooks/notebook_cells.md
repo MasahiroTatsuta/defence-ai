@@ -1,3 +1,9 @@
+**R0/R1実GPU検証・全回収完了（2026-10-20）**: 291 v1が両群4戦32更新/エラー0、同T4 UUID、replay各16件・最後のfeed同期、初期物理4対一致、実固定batchの元コード対α1損失/勾配/clip/Adam/priority/target/RNG厳密一致・α0方策valueのみ/両Critic不変・CPU strict load/全replay再展開合格。全444出力＋API5＝449原本62,570,524bytesと実4セル/image/Input/環境/98ソースを照合・独立監査合格。旧290はR0のreportと最後のfeedが並行可能でreplay12件、全442原本保持して失敗維持。report mutexと16件drain同期だけを追加し77c430d9/fed5d4adで再実行、学習式/seed/重み/4戦32更新/16件/strict条件を保持。軽量16件＋5分無応答回帰4件合格。全5回1,179原本160,122,606bytesのSHAを再検査、全terminal・全監視/SSE/caffeinate/無応答検出器終了・回収待ち0。300秒無応答で同条件再POSTする運用もAGENTS/RULESと共通検出器へ保存。GPU予約0・残22.134h、本学習/CPU性能/投稿0・性能改善未判定。次は本dirの修正済み検査器/終了同期を使い本学習binding・予算・全回収を接続確認する。Mac常時稼働不要。
+[結果・全原票・限界](../../experiments/2026-10-20_reward-r1-smoke-retry4/result.md) / [全体完了票](../../experiments/2026-10-20_reward-r1-smoke-retry4/overall_completion.json)。以下は履歴。
+
+**終了時replay drainを同期して291 v1で再検証（2026-10-20、監視中）**: 290 v1は両群4戦32更新/同T4/実固定batch損失・勾配・Adam・priority・RNG検査合格だが、R0報告replay12件でCPU検査不通過。全442原本62,547,402bytes/lockを保持し内外SHA照合。PoolLearner.reportを最後のfeedと同じmutexで同期し、最大20秒で16件drainを要求・受領票追加。学習式/重み/seed/4戦32更新/16件/strict条件維持、旧12件再現と修正・欠損拒否を含む軽量16件合格。新291 v1の実4セル/Private/T4/Internet/image/Input照合、30秒GET/SSE/5分無応答検出とCodexで終了・全回収まで継続。本学習/性能/投稿0。
+[修正と最新状態](../../experiments/2026-10-20_reward-r1-smoke-retry4/result.md)。以下は履歴。
+
 **5分無応答時の再アップロード（2026-10-20以降）**: 起動後は既存の状態監視/SSEと併せて `.venv/bin/python -B kaggle_nb/response_watch.py --experiment experiments/<実行dir> --watch` を起動する。300秒間新規保存版ログ・進捗応答なしでresponse_watch/retry_request.jsonと検出時原本を保存。Codexは同セッションで同条件の新規保存版をアップロードする。API runningだけではタイマーを戻さず、終端なら回収優先。旧版を手動停止できなくても再POSTの必須待機条件にしないが、旧版の監視・全回収/実行枠/GPU枠/事前予算は維持。この検出器単体はPOSTしない。
 
 **GPU疎通を290 v1へ再アップロード（2026-10-20、監視中）**: 289 v1の停止cancelAcknowledgedと全5原本393,014bytesのSHAを確認・旧lock保持。準備済みretry3を新規290 v1へPOST一度、実4セル/Private/T4/Internet/image/Input照合。重み/seed/係数/各4戦32更新/strict条件保持、軽量13件合格。GPU quotaは予約0/残22.656hで289停止後は起動前値へ戻り、待機中の暫定増分は確定使用へ加算しない。30秒GET/SSE・スリープ防止とCodexで終了・全回収・独立監査まで継続。実開始/合格は未確定、本学習/性能/投稿0。
