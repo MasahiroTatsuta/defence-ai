@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 119,
+  "stage": "gradient_norm",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "gradient_norm: [{'path': '', 'shape': [], 'dtype': 'torch.float32', 'nan': 0, 'positive_inf': 1, 'negative_inf': 0}]",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/reward_r1_smoke_retry3_20261019T143525Z/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/kaggle/working/reward_r1_smoke_retry3_20261019T143525Z/repo/handyrl/train.py\", line 291, in train\n    self.diagnostic.check('gradient_norm', norm)\n  File \"/kaggle/working/reward_r1_smoke_retry3_20261019T143525Z/helpers/numeric_diagnostics.py\", line 105, in check\n    raise NumericFailure(stage+': '+str(bad[:3]))\nnumeric_diagnostics.NumericFailure: gradient_norm: [{'path': '', 'shape': [], 'dtype': 'torch.float32', 'nan': 0, 'positive_inf': 1, 'negative_inf': 0}]\n",
+  "snapshot_saved": true
+}

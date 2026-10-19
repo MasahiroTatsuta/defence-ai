@@ -1,7 +1,7 @@
-# R0/R1 GPU疎通・再実行3：290 v1を監視中
+# R0/R1 GPU疎通290 v1：GPU検査合格・終了報告で不通過
 
-2026-10-20。289 v1のcancelAcknowledgedと全5原本393,014bytesのSHAを再確認し保存。GPU quotaは26439.796秒使用・予約0、残22.656時間。289停止後は起動前と同じ値に戻っており、待機中の暫定メーター増分を確定課金へ加算しない。
+両群4戦32更新・同一T4 UUID・実固定batchのoriginal対α1完全一致、α0方策valueのみ、両Critic/priority/target/RNG一致のGPU検査は合格。CPU検査はR0終了報告のreplay12件（必須16件）で停止。R1は16件。全体の成功認定はしない。
 
-新規290 v1へ一度だけPOST。保存実4セル/Private/T4/Internet/固定image/Input270 v1＋新版Dataset v1をGET照合。修正済み検査器・全学習コード・重み・seed・各4戦32更新・R0→R1・strict検査を維持、軽量13件合格。
+全原本とPOST lockを保持し外側・内側inventoryを全SHA照合。詳細件数・bytesはfailure_analysis.json。終了報告が最後のfeed_episodesと並行可能な構造を確認し、別retry4で同じmutexと最大20秒のreplay16件drain待機を追加。学習式・seed・重み・相手・4戦32更新・16件・strict条件は維持。旧8完走を次の8戦へ加算しない。
 
-最新はwatch_state.json・live/state.json・job01。30秒GET/SSEで実開始から終了・全回収・独立監査まで継続。GPU合格はまだ未確定。本学習・性能比較・投稿は未開始。
+監視/SSE/5分無応答監視は終了。次は修正版の同条件再実行・CPU検査・全回収。本学習・性能比較・投稿は未開始。

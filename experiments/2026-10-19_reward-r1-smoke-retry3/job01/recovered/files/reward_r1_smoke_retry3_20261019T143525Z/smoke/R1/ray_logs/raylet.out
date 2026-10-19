@@ -1,0 +1,1230 @@
+[2026-10-19 23:01:16,345 I 863 863] (raylet) main.cc:226: Setting cluster ID to: a13efb076055c97e7a4490a04f87ac4eb2e7d543577b839299c434d9
+[2026-10-19 23:01:16,351 I 863 863] (raylet) main.cc:341: Raylet is not set to kill unknown children.
+[2026-10-19 23:01:16,351 I 863 863] (raylet) io_service_pool.cc:36: IOServicePool is running with 1 io_service.
+[2026-10-19 23:01:16,352 I 863 863] (raylet) main.cc:469: Setting node ID node_id=fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[2026-10-19 23:01:16,352 I 863 863] (raylet) store_runner.cc:50: Allowing the Plasma store to use up to 0.536871GB of memory.
+[2026-10-19 23:01:16,352 I 863 863] (raylet) store_runner.cc:66: Starting object store with directory /dev/shm, fallback /tmp/pool_ray_d8bsv28p/session_2026-10-19_23-01-15_105233_780, and huge page support disabled
+[2026-10-19 23:01:16,352 I 863 880] (raylet) dlmalloc.cc:324: Setting dlmalloc config: plasma_directory=/dev/shm, fallback_directory=/tmp/pool_ray_d8bsv28p/session_2026-10-19_23-01-15_105233_780, hugepage_enabled=0, fallback_enabled=1
+[2026-10-19 23:01:16,352 I 863 880] (raylet) dlmalloc.cc:153: create_and_mmap_buffer(536870920, /dev/shm/plasmaXXXXXX)
+[2026-10-19 23:01:16,353 I 863 880] (raylet) store.cc:583: Plasma store debug dump: 
+Current usage: 0 / 0.536871 GB
+- num bytes created total: 0
+0 pending objects of total size 0MB
+- objects spillable: 0
+- bytes spillable: 0
+- objects unsealed: 0
+- bytes unsealed: 0
+- objects in use: 0
+- bytes in use: 0
+- objects evictable: 0
+- bytes evictable: 0
+
+- objects created by worker: 0
+- bytes created by worker: 0
+- objects restored: 0
+- bytes restored: 0
+- objects received: 0
+- bytes received: 0
+- objects errored: 0
+- bytes errored: 0
+
+[2026-10-19 23:01:16,354 I 863 863] (raylet) grpc_server.cc:138: ObjectManager server started, listening on port 39543.
+[2026-10-19 23:01:16,355 I 863 863] (raylet) worker_killing_policy.cc:107: Running GroupByOwner policy.
+[2026-10-19 23:01:16,355 I 863 863] (raylet) memory_monitor.cc:48: MemoryMonitor initialized with usage threshold at 30601641984 bytes (0.95 system memory), total system memory bytes: 32212254720
+[2026-10-19 23:01:16,355 I 863 863] (raylet) node_manager.cc:300: Initializing NodeManager node_id=fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[2026-10-19 23:01:16,356 I 863 863] (raylet) grpc_server.cc:138: NodeManager server started, listening on port 39905.
+[2026-10-19 23:01:16,361 I 863 894] (raylet) agent_manager.cc:81: Monitor agent process with name dashboard_agent
+[2026-10-19 23:01:16,363 I 863 863] (raylet) event.cc:500: Ray Event initialized for RAYLET
+[2026-10-19 23:01:16,363 I 863 863] (raylet) event.cc:331: Set ray event level to warning
+[2026-10-19 23:01:16,363 I 863 896] (raylet) agent_manager.cc:81: Monitor agent process with name runtime_env_agent
+[2026-10-19 23:01:16,364 I 863 863] (raylet) raylet.cc:138: Raylet of id, fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b started. Raylet consists of node_manager and object_manager. node_manager address: 172.19.2.2:39905 object_manager address: 172.19.2.2:39543 hostname: 4646699b39d3
+[2026-10-19 23:01:16,368 I 863 863] (raylet) node_manager.cc:535: [state-dump] NodeManager:
+[state-dump] Node ID: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[state-dump] Node name: 172.19.2.2
+[state-dump] InitialConfigResources: {GPU: 1, accelerator_type:T4: 1, node:172.19.2.2: 1, object_store_memory: 5.36871e+08, CPU: 4, node:__internal_head__: 1, memory: 2.99254e+10}
+[state-dump] ClusterTaskManager:
+[state-dump] ========== Node: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b =================
+[state-dump] Infeasible queue length: 0
+[state-dump] Schedule queue length: 0
+[state-dump] Dispatch queue length: 0
+[state-dump] num_waiting_for_resource: 0
+[state-dump] num_waiting_for_plasma_memory: 0
+[state-dump] num_waiting_for_remote_node_resources: 0
+[state-dump] num_worker_not_started_by_job_config_not_exist: 0
+[state-dump] num_worker_not_started_by_registration_timeout: 0
+[state-dump] num_tasks_waiting_for_workers: 0
+[state-dump] num_cancelled_tasks: 0
+[state-dump] cluster_resource_scheduler state: 
+[state-dump] Local id: -4782249168655471489 Local resources: {"total":{node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "available": {node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",} is_draining: 0 is_idle: 1 Cluster resources (at most 20 nodes are shown): node id: -4782249168655471489{"total":{GPU: 10000, node:172.19.2.2: 10000, accelerator_type:T4: 10000, node:__internal_head__: 10000, object_store_memory: 5368709120000, CPU: 40000, memory: 299254210560000}}, "available": {GPU: 10000, node:172.19.2.2: 10000, accelerator_type:T4: 10000, node:__internal_head__: 10000, object_store_memory: 5368709120000, CPU: 40000, memory: 299254210560000}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",}, "is_draining": 0, "draining_deadline_timestamp_ms": -1} { "placement group locations": [], "node to bundles": []}
+[state-dump] Waiting tasks size: 0
+[state-dump] Number of executing tasks: 0
+[state-dump] Number of pinned task arguments: 0
+[state-dump] Number of total spilled tasks: 0
+[state-dump] Number of spilled waiting tasks: 0
+[state-dump] Number of spilled unschedulable tasks: 0
+[state-dump] Resource usage {
+[state-dump] }
+[state-dump] Backlog Size per scheduling descriptor :{workerId: num backlogs}:
+[state-dump] 
+[state-dump] Running tasks by scheduling class:
+[state-dump] ==================================================
+[state-dump] 
+[state-dump] ClusterResources:
+[state-dump] LocalObjectManager:
+[state-dump] - num pinned objects: 0
+[state-dump] - pinned objects size: 0
+[state-dump] - num objects pending restore: 0
+[state-dump] - num objects pending spill: 0
+[state-dump] - num bytes pending spill: 0
+[state-dump] - num bytes currently spilled: 0
+[state-dump] - cumulative spill requests: 0
+[state-dump] - cumulative restore requests: 0
+[state-dump] - spilled objects pending delete: 0
+[state-dump] 
+[state-dump] ObjectManager:
+[state-dump] - num local objects: 0
+[state-dump] - num unfulfilled push requests: 0
+[state-dump] - num object pull requests: 0
+[state-dump] - num chunks received total: 0
+[state-dump] - num chunks received failed (all): 0
+[state-dump] - num chunks received failed / cancelled: 0
+[state-dump] - num chunks received failed / plasma error: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 0 total (0 active)
+[state-dump] Queueing time: mean = -nan s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] Execution time:  mean = -nan s, total = 0.000 s
+[state-dump] Event stats:
+[state-dump] PushManager:
+[state-dump] - num pushes in flight: 0
+[state-dump] - num chunks in flight: 0
+[state-dump] - num chunks remaining: 0
+[state-dump] - max chunks allowed: 409
+[state-dump] OwnershipBasedObjectDirectory:
+[state-dump] - num listeners: 0
+[state-dump] - cumulative location updates: 136910308694840
+[state-dump] - num location updates per second: 0.000
+[state-dump] - num location lookups per second: 0.000
+[state-dump] - num locations added per second: 0.000
+[state-dump] - num locations removed per second: 0.000
+[state-dump] BufferPool:
+[state-dump] - create buffer state map size: 0
+[state-dump] PullManager:
+[state-dump] - num bytes available for pulled objects: 536870912
+[state-dump] - num bytes being pulled (all): 0
+[state-dump] - num bytes being pulled / pinned: 0
+[state-dump] - get request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - wait request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - task request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - first get request bundle: N/A
+[state-dump] - first wait request bundle: N/A
+[state-dump] - first task request bundle: N/A
+[state-dump] - num objects queued: 0
+[state-dump] - num objects actively pulled (all): 0
+[state-dump] - num objects actively pulled / pinned: 0
+[state-dump] - num bundles being pulled: 0
+[state-dump] - num pull retries: 0
+[state-dump] - max timeout seconds: 0
+[state-dump] - max timeout request is already processed. No entry.
+[state-dump] 
+[state-dump] WorkerPool:
+[state-dump] - registered jobs: 0
+[state-dump] - process_failed_job_config_missing: 0
+[state-dump] - process_failed_rate_limited: 0
+[state-dump] - process_failed_pending_registration: 0
+[state-dump] - process_failed_runtime_env_setup_failed: 0
+[state-dump] - num PYTHON workers: 0
+[state-dump] - num PYTHON drivers: 0
+[state-dump] - num PYTHON pending start requests: 0
+[state-dump] - num PYTHON pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num JAVA workers: 0
+[state-dump] - num JAVA drivers: 0
+[state-dump] - num JAVA pending start requests: 0
+[state-dump] - num JAVA pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num idle workers: 0
+[state-dump] TaskDependencyManager:
+[state-dump] - task deps map size: 0
+[state-dump] - get req map size: 0
+[state-dump] - wait req map size: 0
+[state-dump] - local objects map size: 0
+[state-dump] WaitManager:
+[state-dump] - num active wait requests: 0
+[state-dump] Subscriber:
+[state-dump] Channel WORKER_OBJECT_EVICTION
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_REF_REMOVED_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_OBJECT_LOCATIONS_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] num async plasma notifications: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 29 total (14 active)
+[state-dump] Queueing time: mean = 1.520 ms, max = 8.784 ms, min = 32.064 us, total = 44.088 ms
+[state-dump] Execution time:  mean = 643.948 us, total = 18.674 ms
+[state-dump] Event stats:
+[state-dump] 	PeriodicalRunner.RunFnPeriodically - 12 total (2 active, 1 running), Execution time: mean = 237.993 us, total = 2.856 ms, Queueing time: mean = 3.663 ms, max = 8.784 ms, min = 36.569 us, total = 43.950 ms
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch.OnReplyReceived - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.debug_state_dump - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode.OnReplyReceived - 1 total (0 active), Execution time: mean = 322.906 us, total = 322.906 us, Queueing time: mean = 106.030 us, max = 106.030 us, min = 106.030 us, total = 106.030 us
+[state-dump] 	NodeManager.GCTaskFailureReason - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.flush_free_objects - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode - 1 total (0 active), Execution time: mean = 1.057 ms, total = 1.057 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.record_metrics - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ClusterResourceManager.ResetRemoteNodeView - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig.OnReplyReceived - 1 total (0 active), Execution time: mean = 12.767 ms, total = 12.767 ms, Queueing time: mean = 32.064 us, max = 32.064 us, min = 32.064 us, total = 32.064 us
+[state-dump] 	RayletWorkerPool.deadline_timer.kill_idle_workers - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch - 1 total (0 active), Execution time: mean = 991.939 us, total = 991.939 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.ScheduleAndDispatchTasks - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig - 1 total (0 active), Execution time: mean = 679.364 us, total = 679.364 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.spill_objects_when_over_threshold - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] DebugString() time ms: 0
+[state-dump] 
+[state-dump] 
+[2026-10-19 23:01:16,369 I 863 863] (raylet) accessor.cc:765: Received notification for node, IsAlive = 1 node_id=fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[2026-10-19 23:01:16,398 I 863 863] (raylet) worker_pool.cc:734: [Eagerly] Start install runtime environment for job 01000000.
+[2026-10-19 23:01:16,400 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 913, the token is 0
+[2026-10-19 23:01:16,406 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 914, the token is 1
+[2026-10-19 23:01:16,409 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 915, the token is 2
+[2026-10-19 23:01:16,412 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 916, the token is 3
+[2026-10-19 23:01:16,416 I 863 863] (raylet) runtime_env_agent_client.cc:341: Runtime Env Agent network error: NotFound: on_connect Connection refused, the server may be still starting or is already failed. Scheduling a retry in 1000ms...
+[2026-10-19 23:01:17,238 I 863 880] (raylet) object_store.cc:38: Object store current usage 8e-09 / 0.536871 GB.
+[2026-10-19 23:01:17,418 I 863 863] (raylet) runtime_env_agent_client.cc:341: Runtime Env Agent network error: NotFound: on_connect Connection refused, the server may be still starting or is already failed. Scheduling a retry in 1000ms...
+[2026-10-19 23:01:17,563 I 863 863] (raylet) worker_pool.cc:724: Job 01000000 already started in worker pool.
+[2026-10-19 23:01:17,630 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:17,633 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1093, the token is 4
+[2026-10-19 23:01:17,700 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:17,702 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1094, the token is 5
+[2026-10-19 23:01:18,419 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:18,419 I 863 863] (raylet) worker_pool.cc:745: [Eagerly] Create runtime env successful for job 01000000.
+[2026-10-19 23:01:18,571 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=1039fe58c29209efe250e2c26e34e975a51967d258cd2a63cafd3b64
+[2026-10-19 23:01:18,651 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:01:24,694 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:24,696 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1190, the token is 6
+[2026-10-19 23:01:24,698 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:24,700 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1192, the token is 7
+[2026-10-19 23:01:24,775 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=47669fdec384cd57d915c982647bb298c93ede66addd867f8c4f03b3
+[2026-10-19 23:01:24,783 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:01:29,236 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:29,238 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1266, the token is 8
+[2026-10-19 23:01:29,260 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:29,262 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1267, the token is 9
+[2026-10-19 23:01:29,284 I 863 863] (raylet) runtime_env_agent_client.cc:384: Create runtime env for job 01000000
+[2026-10-19 23:01:29,286 I 863 863] (raylet) worker_pool.cc:527: Started worker process with pid 1268, the token is 10
+[2026-10-19 23:01:29,375 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=b611de4d1f375179c25d0a1f7ad6438c803b9e22b8c5d70cccccbb7c
+[2026-10-19 23:01:29,631 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:02:16,353 I 863 880] (raylet) store.cc:583: Plasma store debug dump: 
+Current usage: 0.00857876 / 0.536871 GB
+- num bytes created total: 12868110
+0 pending objects of total size 0MB
+- objects spillable: 5
+- bytes spillable: 8578760
+- objects unsealed: 0
+- bytes unsealed: 0
+- objects in use: 5
+- bytes in use: 8578760
+- objects evictable: 0
+- bytes evictable: 0
+
+- objects created by worker: 5
+- bytes created by worker: 8578760
+- objects restored: 0
+- bytes restored: 0
+- objects received: 0
+- bytes received: 0
+- objects errored: 0
+- bytes errored: 0
+
+[2026-10-19 23:02:16,370 I 863 863] (raylet) node_manager.cc:535: [state-dump] NodeManager:
+[state-dump] Node ID: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[state-dump] Node name: 172.19.2.2
+[state-dump] InitialConfigResources: {GPU: 1, accelerator_type:T4: 1, node:172.19.2.2: 1, object_store_memory: 5.36871e+08, CPU: 4, node:__internal_head__: 1, memory: 2.99254e+10}
+[state-dump] ClusterTaskManager:
+[state-dump] ========== Node: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b =================
+[state-dump] Infeasible queue length: 0
+[state-dump] Schedule queue length: 0
+[state-dump] Dispatch queue length: 0
+[state-dump] num_waiting_for_resource: 0
+[state-dump] num_waiting_for_plasma_memory: 0
+[state-dump] num_waiting_for_remote_node_resources: 0
+[state-dump] num_worker_not_started_by_job_config_not_exist: 0
+[state-dump] num_worker_not_started_by_registration_timeout: 0
+[state-dump] num_tasks_waiting_for_workers: 0
+[state-dump] num_cancelled_tasks: 0
+[state-dump] cluster_resource_scheduler state: 
+[state-dump] Local id: -4782249168655471489 Local resources: {"total":{node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "available": {node:172.19.2.2: [10000], GPU: [0], node:__internal_head__: [10000], memory: [299254210560000], CPU: [17500], object_store_memory: [5282921520000], accelerator_type:T4: [10000]}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",} is_draining: 0 is_idle: 0 Cluster resources (at most 20 nodes are shown): node id: -4782249168655471489{"total":{accelerator_type:T4: 10000, node:172.19.2.2: 10000, GPU: 10000, CPU: 40000, object_store_memory: 5368709120000, memory: 299254210560000, node:__internal_head__: 10000}}, "available": {node:172.19.2.2: 10000, CPU: 17500, accelerator_type:T4: 10000, node:__internal_head__: 10000, memory: 299254210560000, object_store_memory: 5282921520000}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",}, "is_draining": 0, "draining_deadline_timestamp_ms": -1} { "placement group locations": [], "node to bundles": []}
+[state-dump] Waiting tasks size: 0
+[state-dump] Number of executing tasks: 0
+[state-dump] Number of pinned task arguments: 0
+[state-dump] Number of total spilled tasks: 0
+[state-dump] Number of spilled waiting tasks: 0
+[state-dump] Number of spilled unschedulable tasks: 0
+[state-dump] Resource usage {
+[state-dump]     - (language=PYTHON actor_or_task=BatcherWorker.__init__ pid=1266 worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=PrioritizedReplayBuffer.__init__ pid=1268 worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1190 worker_id=d15c3ed00d0c0e5badc1665053664134a65f9749725fd55a8b7d2fa4): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=_QueueActor.__init__ pid=1267 worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759): {}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1192 worker_id=337e2526d3aafcd3b4e1e92d65d5ba5ed2c20c817c18dcd9410f7e09): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=PoolLearner.__init__ pid=1094 worker_id=4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf): {CPU: 0.5, GPU: 1}
+[state-dump]     - (language=PYTHON actor_or_task=PoolMatchMaker.__init__ pid=1093 worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1): {CPU: 0.25}
+[state-dump] }
+[state-dump] Backlog Size per scheduling descriptor :{workerId: num backlogs}:
+[state-dump] 
+[state-dump] Running tasks by scheduling class:
+[state-dump] ==================================================
+[state-dump] 
+[state-dump] ClusterResources:
+[state-dump] LocalObjectManager:
+[state-dump] - num pinned objects: 5
+[state-dump] - pinned objects size: 8578760
+[state-dump] - num objects pending restore: 0
+[state-dump] - num objects pending spill: 0
+[state-dump] - num bytes pending spill: 0
+[state-dump] - num bytes currently spilled: 0
+[state-dump] - cumulative spill requests: 0
+[state-dump] - cumulative restore requests: 0
+[state-dump] - spilled objects pending delete: 0
+[state-dump] 
+[state-dump] ObjectManager:
+[state-dump] - num local objects: 5
+[state-dump] - num unfulfilled push requests: 0
+[state-dump] - num object pull requests: 0
+[state-dump] - num chunks received total: 0
+[state-dump] - num chunks received failed (all): 0
+[state-dump] - num chunks received failed / cancelled: 0
+[state-dump] - num chunks received failed / plasma error: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 1 total (0 active)
+[state-dump] Queueing time: mean = 435.251 us, max = 435.251 us, min = 435.251 us, total = 435.251 us
+[state-dump] Execution time:  mean = 39.332 us, total = 39.332 us
+[state-dump] Event stats:
+[state-dump] 	ObjectManager.FreeObjects - 1 total (0 active), Execution time: mean = 39.332 us, total = 39.332 us, Queueing time: mean = 435.251 us, max = 435.251 us, min = 435.251 us, total = 435.251 us
+[state-dump] PushManager:
+[state-dump] - num pushes in flight: 0
+[state-dump] - num chunks in flight: 0
+[state-dump] - num chunks remaining: 0
+[state-dump] - max chunks allowed: 409
+[state-dump] OwnershipBasedObjectDirectory:
+[state-dump] - num listeners: 0
+[state-dump] - cumulative location updates: 136910308694848
+[state-dump] - num location updates per second: 0.000
+[state-dump] - num location lookups per second: 0.000
+[state-dump] - num locations added per second: 0.000
+[state-dump] - num locations removed per second: 0.000
+[state-dump] BufferPool:
+[state-dump] - create buffer state map size: 0
+[state-dump] PullManager:
+[state-dump] - num bytes available for pulled objects: 528292152
+[state-dump] - num bytes being pulled (all): 0
+[state-dump] - num bytes being pulled / pinned: 0
+[state-dump] - get request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - wait request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - task request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - first get request bundle: N/A
+[state-dump] - first wait request bundle: N/A
+[state-dump] - first task request bundle: N/A
+[state-dump] - num objects queued: 0
+[state-dump] - num objects actively pulled (all): 0
+[state-dump] - num objects actively pulled / pinned: 0
+[state-dump] - num bundles being pulled: 0
+[state-dump] - num pull retries: 0
+[state-dump] - max timeout seconds: 0
+[state-dump] - max timeout request is already processed. No entry.
+[state-dump] 
+[state-dump] WorkerPool:
+[state-dump] - registered jobs: 1
+[state-dump] - process_failed_job_config_missing: 0
+[state-dump] - process_failed_rate_limited: 0
+[state-dump] - process_failed_pending_registration: 0
+[state-dump] - process_failed_runtime_env_setup_failed: 0
+[state-dump] - num PYTHON workers: 8
+[state-dump] - num PYTHON drivers: 1
+[state-dump] - num PYTHON pending start requests: 0
+[state-dump] - num PYTHON pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num JAVA workers: 0
+[state-dump] - num JAVA drivers: 0
+[state-dump] - num JAVA pending start requests: 0
+[state-dump] - num JAVA pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num idle workers: 1
+[state-dump] TaskDependencyManager:
+[state-dump] - task deps map size: 0
+[state-dump] - get req map size: 0
+[state-dump] - wait req map size: 0
+[state-dump] - local objects map size: 5
+[state-dump] WaitManager:
+[state-dump] - num active wait requests: 0
+[state-dump] Subscriber:
+[state-dump] Channel WORKER_OBJECT_EVICTION
+[state-dump] - cumulative subscribe requests: 6
+[state-dump] - cumulative unsubscribe requests: 1
+[state-dump] - active subscribed publishers: 2
+[state-dump] - cumulative published messages: 1
+[state-dump] - cumulative processed messages: 1
+[state-dump] Channel WORKER_REF_REMOVED_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_OBJECT_LOCATIONS_CHANNEL
+[state-dump] - cumulative subscribe requests: 15
+[state-dump] - cumulative unsubscribe requests: 15
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 8
+[state-dump] - cumulative processed messages: 8
+[state-dump] num async plasma notifications: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 5447 total (26 active)
+[state-dump] Queueing time: mean = 50.586 ms, max = 12.734 s, min = -0.001 s, total = 275.543 s
+[state-dump] Execution time:  mean = 6.204 ms, total = 33.793 s
+[state-dump] Event stats:
+[state-dump] 	ClientConnection.async_read.ProcessMessageHeader - 691 total (9 active), Execution time: mean = 7.191 us, total = 4.969 ms, Queueing time: mean = 398.289 ms, max = 12.734 s, min = 6.368 us, total = 275.218 s
+[state-dump] 	ClientConnection.async_read.ProcessMessage - 682 total (0 active), Execution time: mean = 54.216 us, total = 36.975 ms, Queueing time: mean = 18.847 us, max = 2.981 ms, min = 3.499 us, total = 12.854 ms
+[state-dump] 	NodeManager.CheckGC - 600 total (1 active), Execution time: mean = 2.140 us, total = 1.284 ms, Queueing time: mean = 95.005 us, max = 5.287 ms, min = 16.265 us, total = 57.003 ms
+[state-dump] 	RaySyncer.OnDemandBroadcasting - 600 total (1 active), Execution time: mean = 14.338 us, total = 8.603 ms, Queueing time: mean = 84.097 us, max = 5.286 ms, min = 21.176 us, total = 50.458 ms
+[state-dump] 	ObjectManager.UpdateAvailableMemory - 599 total (0 active), Execution time: mean = 3.336 us, total = 1.999 ms, Queueing time: mean = 27.937 us, max = 1.644 ms, min = 6.508 us, total = 16.734 ms
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog.HandleRequestImpl - 497 total (0 active), Execution time: mean = 49.057 us, total = 24.381 ms, Queueing time: mean = 48.812 us, max = 2.394 ms, min = 11.282 us, total = 24.259 ms
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog - 497 total (0 active), Execution time: mean = 283.010 us, total = 140.656 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	RayletWorkerPool.deadline_timer.kill_idle_workers - 300 total (1 active), Execution time: mean = 17.505 us, total = 5.251 ms, Queueing time: mean = 68.260 us, max = 1.568 ms, min = -0.000 s, total = 20.478 ms
+[state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 240 total (1 active), Execution time: mean = 318.351 us, total = 76.404 ms, Queueing time: mean = 77.567 us, max = 2.075 ms, min = -0.001 s, total = 18.616 ms
+[state-dump] 	NodeManager.ScheduleAndDispatchTasks - 60 total (1 active), Execution time: mean = 11.340 us, total = 680.425 us, Queueing time: mean = 110.549 us, max = 2.403 ms, min = 31.383 us, total = 6.633 ms
+[state-dump] 	NodeManager.deadline_timer.flush_free_objects - 60 total (1 active), Execution time: mean = 7.116 us, total = 426.934 us, Queueing time: mean = 145.159 us, max = 2.125 ms, min = 21.634 us, total = 8.710 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad.HandleRequestImpl - 60 total (0 active), Execution time: mean = 93.068 us, total = 5.584 ms, Queueing time: mean = 132.873 us, max = 2.491 ms, min = 14.669 us, total = 7.972 ms
+[state-dump] 	NodeManager.deadline_timer.spill_objects_when_over_threshold - 60 total (1 active), Execution time: mean = 1.699 us, total = 101.960 us, Queueing time: mean = 149.415 us, max = 2.122 ms, min = 22.089 us, total = 8.965 ms
+[state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 60 total (1 active), Execution time: mean = 21.783 us, total = 1.307 ms, Queueing time: mean = 99.033 us, max = 2.388 ms, min = 22.169 us, total = 5.942 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad - 60 total (0 active), Execution time: mean = 586.841 us, total = 35.210 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch - 37 total (0 active), Execution time: mean = 965.335 us, total = 35.717 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch.OnReplyReceived - 37 total (0 active), Execution time: mean = 55.087 us, total = 2.038 ms, Queueing time: mean = 142.983 us, max = 579.375 us, min = 11.465 us, total = 5.290 ms
+[state-dump] 	ClusterResourceManager.ResetRemoteNodeView - 21 total (1 active), Execution time: mean = 6.114 us, total = 128.387 us, Queueing time: mean = 105.933 us, max = 959.560 us, min = 29.953 us, total = 2.225 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling - 18 total (2 active), Execution time: mean = 665.831 ms, total = 11.985 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ObjectManager.ObjectAdded - 18 total (0 active), Execution time: mean = 249.593 us, total = 4.493 ms, Queueing time: mean = 27.866 us, max = 102.165 us, min = 14.281 us, total = 501.590 us
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling.OnReplyReceived - 16 total (0 active), Execution time: mean = 317.870 us, total = 5.086 ms, Queueing time: mean = 32.473 us, max = 134.400 us, min = 12.471 us, total = 519.570 us
+[state-dump] 	PeriodicalRunner.RunFnPeriodically - 14 total (0 active), Execution time: mean = 283.053 us, total = 3.963 ms, Queueing time: mean = 3.573 ms, max = 8.784 ms, min = 36.569 us, total = 50.022 ms
+[state-dump] 	ObjectManager.ObjectDeleted - 13 total (0 active), Execution time: mean = 24.277 us, total = 315.595 us, Queueing time: mean = 43.836 us, max = 56.489 us, min = 31.219 us, total = 569.873 us
+[state-dump] 	ClientConnection.async_write.DoAsyncWrites - 13 total (0 active), Execution time: mean = 882.154 ns, total = 11.468 us, Queueing time: mean = 21.301 us, max = 32.899 us, min = 13.029 us, total = 276.912 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive - 12 total (0 active), Execution time: mean = 863.988 us, total = 10.368 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.record_metrics - 12 total (1 active), Execution time: mean = 410.823 us, total = 4.930 ms, Queueing time: mean = 307.461 us, max = 1.842 ms, min = 30.529 us, total = 3.690 ms
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig.HandleRequestImpl - 12 total (0 active), Execution time: mean = 28.694 us, total = 344.325 us, Queueing time: mean = 21.359 us, max = 35.083 us, min = 12.376 us, total = 256.312 us
+[state-dump] 	RaySyncer.BroadcastMessage - 12 total (0 active), Execution time: mean = 265.031 us, total = 3.180 ms, Queueing time: mean = 467.667 ns, max = 1.851 us, min = 170.000 ns, total = 5.612 us
+[state-dump] 	 - 12 total (0 active), Execution time: mean = 386.000 ns, total = 4.632 us, Queueing time: mean = 253.963 us, max = 1.828 ms, min = 12.583 us, total = 3.048 ms
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig - 12 total (0 active), Execution time: mean = 347.706 us, total = 4.172 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.GcsCheckAlive - 12 total (1 active), Execution time: mean = 255.574 us, total = 3.067 ms, Queueing time: mean = 394.548 us, max = 1.756 ms, min = 22.097 us, total = 4.735 ms
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive.OnReplyReceived - 12 total (0 active), Execution time: mean = 28.146 us, total = 337.754 us, Queueing time: mean = 60.449 us, max = 270.599 us, min = 16.621 us, total = 725.387 us
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_LOCATIONS_CHANNEL - 8 total (0 active), Execution time: mean = 24.913 us, total = 199.308 us, Queueing time: mean = 202.034 us, max = 301.934 us, min = 91.794 us, total = 1.616 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch - 7 total (0 active), Execution time: mean = 1.732 ms, total = 12.122 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease.HandleRequestImpl - 7 total (0 active), Execution time: mean = 211.359 us, total = 1.480 ms, Queueing time: mean = 64.230 us, max = 288.688 us, min = 17.765 us, total = 449.608 us
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch.OnReplyReceived - 7 total (0 active), Execution time: mean = 17.111 us, total = 119.774 us, Queueing time: mean = 104.139 us, max = 357.067 us, min = 13.207 us, total = 728.972 us
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease - 7 total (0 active), Execution time: mean = 1.186 s, total = 8.302 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.debug_state_dump - 6 total (1 active), Execution time: mean = 1.401 ms, total = 8.408 ms, Queueing time: mean = 43.004 us, max = 59.245 us, min = 35.329 us, total = 258.022 us
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs.HandleRequestImpl - 6 total (0 active), Execution time: mean = 940.818 us, total = 5.645 ms, Queueing time: mean = 338.793 us, max = 1.374 ms, min = 11.582 us, total = 2.033 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs - 6 total (0 active), Execution time: mean = 1.406 ms, total = 8.436 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll - 5 total (1 active), Execution time: mean = 2.602 s, total = 13.010 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll.OnReplyReceived - 4 total (0 active), Execution time: mean = 131.321 us, total = 525.285 us, Queueing time: mean = 538.058 us, max = 1.317 ms, min = 9.327 us, total = 2.152 ms
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure.OnReplyReceived - 3 total (0 active), Execution time: mean = 17.052 us, total = 51.157 us, Queueing time: mean = 759.058 us, max = 1.151 ms, min = 196.255 us, total = 2.277 ms
+[state-dump] 	CoreWorkerService.grpc_client.Exit - 3 total (0 active), Execution time: mean = 2.833 ms, total = 8.498 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.Exit.OnReplyReceived - 3 total (0 active), Execution time: mean = 28.444 us, total = 85.332 us, Queueing time: mean = 388.843 us, max = 1.117 ms, min = 23.349 us, total = 1.167 ms
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure - 3 total (0 active), Execution time: mean = 2.400 ms, total = 7.199 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_WORKER_DELTA_CHANNEL - 3 total (0 active), Execution time: mean = 6.969 us, total = 20.906 us, Queueing time: mean = 167.621 us, max = 200.233 us, min = 105.786 us, total = 502.864 us
+[state-dump] 	RaySyncerRegister - 2 total (0 active), Execution time: mean = 1.762 us, total = 3.523 us, Queueing time: mean = 228.500 ns, max = 334.000 ns, min = 123.000 ns, total = 457.000 ns
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch.OnReplyReceived - 2 total (0 active), Execution time: mean = 203.601 us, total = 407.203 us, Queueing time: mean = 1.527 ms, max = 2.855 ms, min = 199.000 us, total = 3.054 ms
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch - 2 total (0 active), Execution time: mean = 940.385 us, total = 1.881 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob - 1 total (0 active), Execution time: mean = 1.933 ms, total = 1.933 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo - 1 total (0 active), Execution time: mean = 525.555 us, total = 525.555 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_EVICTION - 1 total (0 active), Execution time: mean = 148.090 us, total = 148.090 us, Queueing time: mean = 424.345 us, max = 424.345 us, min = 424.345 us, total = 424.345 us
+[state-dump] 	NodeManager.GCTaskFailureReason - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 81.593 us, total = 81.593 us, Queueing time: mean = 17.877 us, max = 17.877 us, min = 17.877 us, total = 17.877 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode.OnReplyReceived - 1 total (0 active), Execution time: mean = 322.906 us, total = 322.906 us, Queueing time: mean = 106.030 us, max = 106.030 us, min = 106.030 us, total = 106.030 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo - 1 total (0 active), Execution time: mean = 795.835 us, total = 795.835 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_JOB_CHANNEL - 1 total (0 active), Execution time: mean = 35.866 us, total = 35.866 us, Queueing time: mean = 75.617 us, max = 75.617 us, min = 75.617 us, total = 75.617 us
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig - 1 total (0 active), Execution time: mean = 679.364 us, total = 679.364 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.print_event_loop_stats - 1 total (1 active, 1 running), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig.OnReplyReceived - 1 total (0 active), Execution time: mean = 12.767 ms, total = 12.767 ms, Queueing time: mean = 32.064 us, max = 32.064 us, min = 32.064 us, total = 32.064 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode - 1 total (0 active), Execution time: mean = 1.057 ms, total = 1.057 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob.OnReplyReceived - 1 total (0 active), Execution time: mean = 31.186 us, total = 31.186 us, Queueing time: mean = 50.482 us, max = 50.482 us, min = 50.482 us, total = 50.482 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 155.394 us, total = 155.394 us, Queueing time: mean = 13.507 us, max = 13.507 us, min = 13.507 us, total = 13.507 us
+[state-dump] DebugString() time ms: 1
+[state-dump] 
+[state-dump] 
+[2026-10-19 23:03:13,771 I 863 863] (raylet) ownership_object_directory.cc:371: Failed to get the location for object, already released by distributed reference counting protocol object_id=b24c6779535b581b8560ec901e7659b8729eeade0100000001000000
+[2026-10-19 23:03:16,353 I 863 880] (raylet) store.cc:583: Plasma store debug dump: 
+Current usage: 0.0239373 / 0.536871 GB
+- num bytes created total: 105223304
+0 pending objects of total size 0MB
+- objects spillable: 22
+- bytes spillable: 22740943
+- objects unsealed: 0
+- bytes unsealed: 0
+- objects in use: 22
+- bytes in use: 22740943
+- objects evictable: 1
+- bytes evictable: 1196371
+
+- objects created by worker: 23
+- bytes created by worker: 23937314
+- objects restored: 0
+- bytes restored: 0
+- objects received: 0
+- bytes received: 0
+- objects errored: 0
+- bytes errored: 0
+
+[2026-10-19 23:03:16,372 I 863 863] (raylet) node_manager.cc:535: [state-dump] NodeManager:
+[state-dump] Node ID: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[state-dump] Node name: 172.19.2.2
+[state-dump] InitialConfigResources: {GPU: 1, accelerator_type:T4: 1, node:172.19.2.2: 1, object_store_memory: 5.36871e+08, CPU: 4, node:__internal_head__: 1, memory: 2.99254e+10}
+[state-dump] ClusterTaskManager:
+[state-dump] ========== Node: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b =================
+[state-dump] Infeasible queue length: 0
+[state-dump] Schedule queue length: 0
+[state-dump] Dispatch queue length: 0
+[state-dump] num_waiting_for_resource: 0
+[state-dump] num_waiting_for_plasma_memory: 0
+[state-dump] num_waiting_for_remote_node_resources: 0
+[state-dump] num_worker_not_started_by_job_config_not_exist: 0
+[state-dump] num_worker_not_started_by_registration_timeout: 0
+[state-dump] num_tasks_waiting_for_workers: 0
+[state-dump] num_cancelled_tasks: 0
+[state-dump] cluster_resource_scheduler state: 
+[state-dump] Local id: -4782249168655471489 Local resources: {"total":{node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "available": {node:172.19.2.2: [10000], GPU: [0], node:__internal_head__: [10000], memory: [299254210560000], CPU: [17500], object_store_memory: [5277214990000], accelerator_type:T4: [10000]}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",} is_draining: 0 is_idle: 0 Cluster resources (at most 20 nodes are shown): node id: -4782249168655471489{"total":{object_store_memory: 5368709120000, CPU: 40000, memory: 299254210560000, accelerator_type:T4: 10000, node:172.19.2.2: 10000, GPU: 10000, node:__internal_head__: 10000}}, "available": {accelerator_type:T4: 10000, CPU: 17500, memory: 299254210560000, node:__internal_head__: 10000, object_store_memory: 5277214990000, node:172.19.2.2: 10000}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",}, "is_draining": 0, "draining_deadline_timestamp_ms": -1} { "placement group locations": [], "node to bundles": []}
+[state-dump] Waiting tasks size: 0
+[state-dump] Number of executing tasks: 0
+[state-dump] Number of pinned task arguments: 0
+[state-dump] Number of total spilled tasks: 0
+[state-dump] Number of spilled waiting tasks: 0
+[state-dump] Number of spilled unschedulable tasks: 0
+[state-dump] Resource usage {
+[state-dump]     - (language=PYTHON actor_or_task=BatcherWorker.__init__ pid=1266 worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=PrioritizedReplayBuffer.__init__ pid=1268 worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1190 worker_id=d15c3ed00d0c0e5badc1665053664134a65f9749725fd55a8b7d2fa4): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=_QueueActor.__init__ pid=1267 worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759): {}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1192 worker_id=337e2526d3aafcd3b4e1e92d65d5ba5ed2c20c817c18dcd9410f7e09): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=PoolLearner.__init__ pid=1094 worker_id=4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf): {CPU: 0.5, GPU: 1}
+[state-dump]     - (language=PYTHON actor_or_task=PoolMatchMaker.__init__ pid=1093 worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1): {CPU: 0.25}
+[state-dump] }
+[state-dump] Backlog Size per scheduling descriptor :{workerId: num backlogs}:
+[state-dump] 
+[state-dump] Running tasks by scheduling class:
+[state-dump] ==================================================
+[state-dump] 
+[state-dump] ClusterResources:
+[state-dump] LocalObjectManager:
+[state-dump] - num pinned objects: 7
+[state-dump] - pinned objects size: 9149413
+[state-dump] - num objects pending restore: 0
+[state-dump] - num objects pending spill: 0
+[state-dump] - num bytes pending spill: 0
+[state-dump] - num bytes currently spilled: 0
+[state-dump] - cumulative spill requests: 0
+[state-dump] - cumulative restore requests: 0
+[state-dump] - spilled objects pending delete: 0
+[state-dump] 
+[state-dump] ObjectManager:
+[state-dump] - num local objects: 23
+[state-dump] - num unfulfilled push requests: 0
+[state-dump] - num object pull requests: 0
+[state-dump] - num chunks received total: 0
+[state-dump] - num chunks received failed (all): 0
+[state-dump] - num chunks received failed / cancelled: 0
+[state-dump] - num chunks received failed / plasma error: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 23 total (0 active)
+[state-dump] Queueing time: mean = 185.441 us, max = 2.455 ms, min = 12.138 us, total = 4.265 ms
+[state-dump] Execution time:  mean = 8.290 us, total = 190.663 us
+[state-dump] Event stats:
+[state-dump] 	ObjectManager.FreeObjects - 23 total (0 active), Execution time: mean = 8.290 us, total = 190.663 us, Queueing time: mean = 185.441 us, max = 2.455 ms, min = 12.138 us, total = 4.265 ms
+[state-dump] PushManager:
+[state-dump] - num pushes in flight: 0
+[state-dump] - num chunks in flight: 0
+[state-dump] - num chunks remaining: 0
+[state-dump] - max chunks allowed: 409
+[state-dump] OwnershipBasedObjectDirectory:
+[state-dump] - num listeners: 0
+[state-dump] - cumulative location updates: 136910308694906
+[state-dump] - num location updates per second: 3.400
+[state-dump] - num location lookups per second: 0.000
+[state-dump] - num locations added per second: 7.400
+[state-dump] - num locations removed per second: 8.200
+[state-dump] BufferPool:
+[state-dump] - create buffer state map size: 0
+[state-dump] PullManager:
+[state-dump] - num bytes available for pulled objects: 514129969
+[state-dump] - num bytes being pulled (all): 0
+[state-dump] - num bytes being pulled / pinned: 0
+[state-dump] - get request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - wait request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - task request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - first get request bundle: N/A
+[state-dump] - first wait request bundle: N/A
+[state-dump] - first task request bundle: N/A
+[state-dump] - num objects queued: 0
+[state-dump] - num objects actively pulled (all): 0
+[state-dump] - num objects actively pulled / pinned: 0
+[state-dump] - num bundles being pulled: 0
+[state-dump] - num pull retries: 0
+[state-dump] - max timeout seconds: 0
+[state-dump] - max timeout request is already processed. No entry.
+[state-dump] 
+[state-dump] WorkerPool:
+[state-dump] - registered jobs: 1
+[state-dump] - process_failed_job_config_missing: 0
+[state-dump] - process_failed_rate_limited: 0
+[state-dump] - process_failed_pending_registration: 0
+[state-dump] - process_failed_runtime_env_setup_failed: 0
+[state-dump] - num PYTHON workers: 8
+[state-dump] - num PYTHON drivers: 1
+[state-dump] - num PYTHON pending start requests: 0
+[state-dump] - num PYTHON pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num JAVA workers: 0
+[state-dump] - num JAVA drivers: 0
+[state-dump] - num JAVA pending start requests: 0
+[state-dump] - num JAVA pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num idle workers: 1
+[state-dump] TaskDependencyManager:
+[state-dump] - task deps map size: 0
+[state-dump] - get req map size: 0
+[state-dump] - wait req map size: 0
+[state-dump] - local objects map size: 23
+[state-dump] WaitManager:
+[state-dump] - num active wait requests: 0
+[state-dump] Subscriber:
+[state-dump] Channel WORKER_OBJECT_EVICTION
+[state-dump] - cumulative subscribe requests: 191
+[state-dump] - cumulative unsubscribe requests: 184
+[state-dump] - active subscribed publishers: 4
+[state-dump] - cumulative published messages: 184
+[state-dump] - cumulative processed messages: 184
+[state-dump] Channel WORKER_REF_REMOVED_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_OBJECT_LOCATIONS_CHANNEL
+[state-dump] - cumulative subscribe requests: 204
+[state-dump] - cumulative unsubscribe requests: 205
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 68
+[state-dump] - cumulative processed messages: 68
+[state-dump] num async plasma notifications: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 14834 total (29 active)
+[state-dump] Queueing time: mean = 59.800 ms, max = 95.296 s, min = -0.001 s, total = 887.069 s
+[state-dump] Execution time:  mean = 10.339 ms, total = 153.368 s
+[state-dump] Event stats:
+[state-dump] 	ClientConnection.async_read.ProcessMessageHeader - 1763 total (9 active), Execution time: mean = 7.508 us, total = 13.237 ms, Queueing time: mean = 502.396 ms, max = 95.296 s, min = 6.368 us, total = 885.725 s
+[state-dump] 	ClientConnection.async_read.ProcessMessage - 1754 total (0 active), Execution time: mean = 48.216 us, total = 84.571 ms, Queueing time: mean = 19.161 us, max = 2.981 ms, min = 3.499 us, total = 33.609 ms
+[state-dump] 	NodeManager.CheckGC - 1198 total (1 active), Execution time: mean = 2.090 us, total = 2.503 ms, Queueing time: mean = 191.893 us, max = 79.805 ms, min = 16.265 us, total = 229.887 ms
+[state-dump] 	RaySyncer.OnDemandBroadcasting - 1198 total (1 active), Execution time: mean = 13.600 us, total = 16.293 ms, Queueing time: mean = 181.485 us, max = 79.803 ms, min = 18.320 us, total = 217.419 ms
+[state-dump] 	ObjectManager.UpdateAvailableMemory - 1197 total (0 active), Execution time: mean = 3.285 us, total = 3.932 ms, Queueing time: mean = 33.148 us, max = 2.426 ms, min = 4.216 us, total = 39.678 ms
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog - 1037 total (0 active), Execution time: mean = 282.935 us, total = 293.404 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog.HandleRequestImpl - 1037 total (0 active), Execution time: mean = 47.370 us, total = 49.123 ms, Queueing time: mean = 49.997 us, max = 2.394 ms, min = 11.282 us, total = 51.847 ms
+[state-dump] 	RayletWorkerPool.deadline_timer.kill_idle_workers - 599 total (1 active), Execution time: mean = 12.981 us, total = 7.776 ms, Queueing time: mean = 383.466 us, max = 94.526 ms, min = -0.000 s, total = 229.696 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch.OnReplyReceived - 586 total (0 active), Execution time: mean = 66.750 us, total = 39.115 ms, Queueing time: mean = 140.170 us, max = 2.295 ms, min = 4.403 us, total = 82.140 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch - 586 total (0 active), Execution time: mean = 802.305 us, total = 470.151 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 480 total (1 active), Execution time: mean = 310.692 us, total = 149.132 ms, Queueing time: mean = 134.680 us, max = 25.098 ms, min = -0.001 s, total = 64.647 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch.OnReplyReceived - 323 total (0 active), Execution time: mean = 33.180 us, total = 10.717 ms, Queueing time: mean = 169.584 us, max = 4.145 ms, min = 6.729 us, total = 54.776 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch - 323 total (0 active), Execution time: mean = 765.099 us, total = 247.127 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling - 313 total (5 active), Execution time: mean = 415.601 ms, total = 130.083 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling.OnReplyReceived - 308 total (0 active), Execution time: mean = 247.641 us, total = 76.274 ms, Queueing time: mean = 90.080 us, max = 2.494 ms, min = 3.150 us, total = 27.745 ms
+[state-dump] 	ObjectManager.ObjectAdded - 203 total (0 active), Execution time: mean = 212.259 us, total = 43.089 ms, Queueing time: mean = 49.303 us, max = 1.528 ms, min = 13.775 us, total = 10.008 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs.HandleRequestImpl - 191 total (0 active), Execution time: mean = 410.210 us, total = 78.350 ms, Queueing time: mean = 92.247 us, max = 1.708 ms, min = 6.378 us, total = 17.619 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs - 191 total (0 active), Execution time: mean = 697.875 us, total = 133.294 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_EVICTION - 184 total (0 active), Execution time: mean = 114.977 us, total = 21.156 ms, Queueing time: mean = 278.529 us, max = 2.396 ms, min = 55.888 us, total = 51.249 ms
+[state-dump] 	ObjectManager.ObjectDeleted - 180 total (0 active), Execution time: mean = 108.365 us, total = 19.506 ms, Queueing time: mean = 286.598 us, max = 2.524 ms, min = 11.915 us, total = 51.588 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad.HandleRequestImpl - 120 total (0 active), Execution time: mean = 92.516 us, total = 11.102 ms, Queueing time: mean = 102.624 us, max = 2.491 ms, min = 14.669 us, total = 12.315 ms
+[state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 120 total (1 active), Execution time: mean = 22.983 us, total = 2.758 ms, Queueing time: mean = 79.351 us, max = 2.388 ms, min = 18.079 us, total = 9.522 ms
+[state-dump] 	NodeManager.deadline_timer.flush_free_objects - 120 total (1 active), Execution time: mean = 43.466 us, total = 5.216 ms, Queueing time: mean = 155.851 us, max = 2.125 ms, min = 20.614 us, total = 18.702 ms
+[state-dump] 	NodeManager.ScheduleAndDispatchTasks - 120 total (1 active), Execution time: mean = 10.617 us, total = 1.274 ms, Queueing time: mean = 91.811 us, max = 2.403 ms, min = 28.079 us, total = 11.017 ms
+[state-dump] 	NodeManager.deadline_timer.spill_objects_when_over_threshold - 120 total (1 active), Execution time: mean = 1.690 us, total = 202.808 us, Queueing time: mean = 195.776 us, max = 2.122 ms, min = 19.303 us, total = 23.493 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad - 120 total (0 active), Execution time: mean = 489.358 us, total = 58.723 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_LOCATIONS_CHANNEL - 68 total (0 active), Execution time: mean = 19.202 us, total = 1.306 ms, Queueing time: mean = 196.517 us, max = 784.484 us, min = 68.767 us, total = 13.363 ms
+[state-dump] 	ClusterResourceManager.ResetRemoteNodeView - 41 total (1 active), Execution time: mean = 5.736 us, total = 235.170 us, Queueing time: mean = 82.561 us, max = 959.560 us, min = 29.953 us, total = 3.385 ms
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete.OnReplyReceived - 38 total (0 active), Execution time: mean = 14.912 us, total = 566.647 us, Queueing time: mean = 49.999 us, max = 452.502 us, min = 5.780 us, total = 1.900 ms
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete - 38 total (0 active), Execution time: mean = 700.256 us, total = 26.610 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	RaySyncer.BroadcastMessage - 30 total (0 active), Execution time: mean = 185.249 us, total = 5.557 ms, Queueing time: mean = 419.933 ns, max = 1.851 us, min = 170.000 ns, total = 12.598 us
+[state-dump] 	 - 30 total (0 active), Execution time: mean = 413.500 ns, total = 12.405 us, Queueing time: mean = 228.163 us, max = 2.214 ms, min = 3.842 us, total = 6.845 ms
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive - 24 total (0 active), Execution time: mean = 791.620 us, total = 18.999 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive.OnReplyReceived - 24 total (0 active), Execution time: mean = 26.549 us, total = 637.188 us, Queueing time: mean = 52.824 us, max = 270.599 us, min = 13.297 us, total = 1.268 ms
+[state-dump] 	NodeManager.deadline_timer.record_metrics - 24 total (1 active), Execution time: mean = 389.973 us, total = 9.359 ms, Queueing time: mean = 338.116 us, max = 1.842 ms, min = 26.621 us, total = 8.115 ms
+[state-dump] 	NodeManager.GcsCheckAlive - 24 total (1 active), Execution time: mean = 253.334 us, total = 6.080 ms, Queueing time: mean = 439.509 us, max = 1.756 ms, min = 22.022 us, total = 10.548 ms
+[state-dump] 	PeriodicalRunner.RunFnPeriodically - 14 total (0 active), Execution time: mean = 283.053 us, total = 3.963 ms, Queueing time: mean = 3.573 ms, max = 8.784 ms, min = 36.569 us, total = 50.022 ms
+[state-dump] 	ClientConnection.async_write.DoAsyncWrites - 13 total (0 active), Execution time: mean = 882.154 ns, total = 11.468 us, Queueing time: mean = 21.301 us, max = 32.899 us, min = 13.029 us, total = 276.912 us
+[state-dump] 	NodeManager.deadline_timer.debug_state_dump - 12 total (1 active), Execution time: mean = 1.391 ms, total = 16.693 ms, Queueing time: mean = 45.822 us, max = 60.680 us, min = 30.064 us, total = 549.864 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig.HandleRequestImpl - 12 total (0 active), Execution time: mean = 28.694 us, total = 344.325 us, Queueing time: mean = 21.359 us, max = 35.083 us, min = 12.376 us, total = 256.312 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig - 12 total (0 active), Execution time: mean = 347.706 us, total = 4.172 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease - 7 total (0 active), Execution time: mean = 1.186 s, total = 8.302 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease.HandleRequestImpl - 7 total (0 active), Execution time: mean = 211.359 us, total = 1.480 ms, Queueing time: mean = 64.230 us, max = 288.688 us, min = 17.765 us, total = 449.608 us
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll - 5 total (1 active), Execution time: mean = 2.602 s, total = 13.010 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll.OnReplyReceived - 4 total (0 active), Execution time: mean = 131.321 us, total = 525.285 us, Queueing time: mean = 538.058 us, max = 1.317 ms, min = 9.327 us, total = 2.152 ms
+[state-dump] 	CoreWorkerService.grpc_client.Exit - 3 total (0 active), Execution time: mean = 2.833 ms, total = 8.498 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_WORKER_DELTA_CHANNEL - 3 total (0 active), Execution time: mean = 6.969 us, total = 20.906 us, Queueing time: mean = 167.621 us, max = 200.233 us, min = 105.786 us, total = 502.864 us
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure.OnReplyReceived - 3 total (0 active), Execution time: mean = 17.052 us, total = 51.157 us, Queueing time: mean = 759.058 us, max = 1.151 ms, min = 196.255 us, total = 2.277 ms
+[state-dump] 	CoreWorkerService.grpc_client.Exit.OnReplyReceived - 3 total (0 active), Execution time: mean = 28.444 us, total = 85.332 us, Queueing time: mean = 388.843 us, max = 1.117 ms, min = 23.349 us, total = 1.167 ms
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure - 3 total (0 active), Execution time: mean = 2.400 ms, total = 7.199 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	RaySyncerRegister - 2 total (0 active), Execution time: mean = 1.762 us, total = 3.523 us, Queueing time: mean = 228.500 ns, max = 334.000 ns, min = 123.000 ns, total = 457.000 ns
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch.OnReplyReceived - 2 total (0 active), Execution time: mean = 203.601 us, total = 407.203 us, Queueing time: mean = 1.527 ms, max = 2.855 ms, min = 199.000 us, total = 3.054 ms
+[state-dump] 	NodeManager.deadline_timer.print_event_loop_stats - 2 total (1 active, 1 running), Execution time: mean = 1.034 ms, total = 2.068 ms, Queueing time: mean = 19.362 us, max = 38.724 us, min = 38.724 us, total = 38.724 us
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch - 2 total (0 active), Execution time: mean = 940.385 us, total = 1.881 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 81.593 us, total = 81.593 us, Queueing time: mean = 17.877 us, max = 17.877 us, min = 17.877 us, total = 17.877 us
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig - 1 total (0 active), Execution time: mean = 679.364 us, total = 679.364 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig.OnReplyReceived - 1 total (0 active), Execution time: mean = 12.767 ms, total = 12.767 ms, Queueing time: mean = 32.064 us, max = 32.064 us, min = 32.064 us, total = 32.064 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode - 1 total (0 active), Execution time: mean = 1.057 ms, total = 1.057 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob.OnReplyReceived - 1 total (0 active), Execution time: mean = 31.186 us, total = 31.186 us, Queueing time: mean = 50.482 us, max = 50.482 us, min = 50.482 us, total = 50.482 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 155.394 us, total = 155.394 us, Queueing time: mean = 13.507 us, max = 13.507 us, min = 13.507 us, total = 13.507 us
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_JOB_CHANNEL - 1 total (0 active), Execution time: mean = 35.866 us, total = 35.866 us, Queueing time: mean = 75.617 us, max = 75.617 us, min = 75.617 us, total = 75.617 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo - 1 total (0 active), Execution time: mean = 795.835 us, total = 795.835 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode.OnReplyReceived - 1 total (0 active), Execution time: mean = 322.906 us, total = 322.906 us, Queueing time: mean = 106.030 us, max = 106.030 us, min = 106.030 us, total = 106.030 us
+[state-dump] 	NodeManager.GCTaskFailureReason - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandleFailureCallback_WORKER_OBJECT_LOCATIONS_CHANNEL - 1 total (0 active), Execution time: mean = 118.298 us, total = 118.298 us, Queueing time: mean = 776.808 us, max = 776.808 us, min = 776.808 us, total = 776.808 us
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo - 1 total (0 active), Execution time: mean = 525.555 us, total = 525.555 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob - 1 total (0 active), Execution time: mean = 1.933 ms, total = 1.933 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] DebugString() time ms: 1
+[state-dump] 
+[state-dump] 
+[2026-10-19 23:04:16,353 I 863 880] (raylet) store.cc:583: Plasma store debug dump: 
+Current usage: 0.0299599 / 0.536871 GB
+- num bytes created total: 128525326
+0 pending objects of total size 0MB
+- objects spillable: 27
+- bytes spillable: 28770009
+- objects unsealed: 0
+- bytes unsealed: 0
+- objects in use: 28
+- bytes in use: 29959937
+- objects evictable: 0
+- bytes evictable: 0
+
+- objects created by worker: 28
+- bytes created by worker: 29959937
+- objects restored: 0
+- bytes restored: 0
+- objects received: 0
+- bytes received: 0
+- objects errored: 0
+- bytes errored: 0
+
+[2026-10-19 23:04:16,374 I 863 863] (raylet) node_manager.cc:535: [state-dump] NodeManager:
+[state-dump] Node ID: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[state-dump] Node name: 172.19.2.2
+[state-dump] InitialConfigResources: {GPU: 1, accelerator_type:T4: 1, node:172.19.2.2: 1, object_store_memory: 5.36871e+08, CPU: 4, node:__internal_head__: 1, memory: 2.99254e+10}
+[state-dump] ClusterTaskManager:
+[state-dump] ========== Node: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b =================
+[state-dump] Infeasible queue length: 0
+[state-dump] Schedule queue length: 0
+[state-dump] Dispatch queue length: 0
+[state-dump] num_waiting_for_resource: 0
+[state-dump] num_waiting_for_plasma_memory: 0
+[state-dump] num_waiting_for_remote_node_resources: 0
+[state-dump] num_worker_not_started_by_job_config_not_exist: 0
+[state-dump] num_worker_not_started_by_registration_timeout: 0
+[state-dump] num_tasks_waiting_for_workers: 0
+[state-dump] num_cancelled_tasks: 0
+[state-dump] cluster_resource_scheduler state: 
+[state-dump] Local id: -4782249168655471489 Local resources: {"total":{node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "available": {node:172.19.2.2: [10000], GPU: [0], node:__internal_head__: [10000], memory: [299254210560000], CPU: [17500], object_store_memory: [5265315710000], accelerator_type:T4: [10000]}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",} is_draining: 0 is_idle: 0 Cluster resources (at most 20 nodes are shown): node id: -4782249168655471489{"total":{node:172.19.2.2: 10000, GPU: 10000, object_store_memory: 5368709120000, memory: 299254210560000, node:__internal_head__: 10000, CPU: 40000, accelerator_type:T4: 10000}}, "available": {node:__internal_head__: 10000, memory: 299254210560000, node:172.19.2.2: 10000, accelerator_type:T4: 10000, CPU: 17500, object_store_memory: 5265315710000}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",}, "is_draining": 0, "draining_deadline_timestamp_ms": -1} { "placement group locations": [], "node to bundles": []}
+[state-dump] Waiting tasks size: 0
+[state-dump] Number of executing tasks: 0
+[state-dump] Number of pinned task arguments: 0
+[state-dump] Number of total spilled tasks: 0
+[state-dump] Number of spilled waiting tasks: 0
+[state-dump] Number of spilled unschedulable tasks: 0
+[state-dump] Resource usage {
+[state-dump]     - (language=PYTHON actor_or_task=BatcherWorker.__init__ pid=1266 worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=PrioritizedReplayBuffer.__init__ pid=1268 worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1190 worker_id=d15c3ed00d0c0e5badc1665053664134a65f9749725fd55a8b7d2fa4): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=_QueueActor.__init__ pid=1267 worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759): {}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1192 worker_id=337e2526d3aafcd3b4e1e92d65d5ba5ed2c20c817c18dcd9410f7e09): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=PoolLearner.__init__ pid=1094 worker_id=4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf): {CPU: 0.5, GPU: 1}
+[state-dump]     - (language=PYTHON actor_or_task=PoolMatchMaker.__init__ pid=1093 worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1): {CPU: 0.25}
+[state-dump] }
+[state-dump] Backlog Size per scheduling descriptor :{workerId: num backlogs}:
+[state-dump] 
+[state-dump] Running tasks by scheduling class:
+[state-dump] ==================================================
+[state-dump] 
+[state-dump] ClusterResources:
+[state-dump] LocalObjectManager:
+[state-dump] - num pinned objects: 8
+[state-dump] - pinned objects size: 10339341
+[state-dump] - num objects pending restore: 0
+[state-dump] - num objects pending spill: 0
+[state-dump] - num bytes pending spill: 0
+[state-dump] - num bytes currently spilled: 0
+[state-dump] - cumulative spill requests: 0
+[state-dump] - cumulative restore requests: 0
+[state-dump] - spilled objects pending delete: 0
+[state-dump] 
+[state-dump] ObjectManager:
+[state-dump] - num local objects: 28
+[state-dump] - num unfulfilled push requests: 0
+[state-dump] - num object pull requests: 0
+[state-dump] - num chunks received total: 0
+[state-dump] - num chunks received failed (all): 0
+[state-dump] - num chunks received failed / cancelled: 0
+[state-dump] - num chunks received failed / plasma error: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 33 total (0 active)
+[state-dump] Queueing time: mean = 136.097 us, max = 2.455 ms, min = 12.138 us, total = 4.491 ms
+[state-dump] Execution time:  mean = 7.255 us, total = 239.423 us
+[state-dump] Event stats:
+[state-dump] 	ObjectManager.FreeObjects - 33 total (0 active), Execution time: mean = 7.255 us, total = 239.423 us, Queueing time: mean = 136.097 us, max = 2.455 ms, min = 12.138 us, total = 4.491 ms
+[state-dump] PushManager:
+[state-dump] - num pushes in flight: 0
+[state-dump] - num chunks in flight: 0
+[state-dump] - num chunks remaining: 0
+[state-dump] - max chunks allowed: 409
+[state-dump] OwnershipBasedObjectDirectory:
+[state-dump] - num listeners: 0
+[state-dump] - cumulative location updates: 136910308694914
+[state-dump] - num location updates per second: 0.000
+[state-dump] - num location lookups per second: 0.000
+[state-dump] - num locations added per second: 0.000
+[state-dump] - num locations removed per second: 0.000
+[state-dump] BufferPool:
+[state-dump] - create buffer state map size: 0
+[state-dump] PullManager:
+[state-dump] - num bytes available for pulled objects: 506910975
+[state-dump] - num bytes being pulled (all): 0
+[state-dump] - num bytes being pulled / pinned: 0
+[state-dump] - get request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - wait request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - task request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - first get request bundle: N/A
+[state-dump] - first wait request bundle: N/A
+[state-dump] - first task request bundle: N/A
+[state-dump] - num objects queued: 0
+[state-dump] - num objects actively pulled (all): 0
+[state-dump] - num objects actively pulled / pinned: 0
+[state-dump] - num bundles being pulled: 0
+[state-dump] - num pull retries: 0
+[state-dump] - max timeout seconds: 0
+[state-dump] - max timeout request is already processed. No entry.
+[state-dump] 
+[state-dump] WorkerPool:
+[state-dump] - registered jobs: 1
+[state-dump] - process_failed_job_config_missing: 0
+[state-dump] - process_failed_rate_limited: 0
+[state-dump] - process_failed_pending_registration: 0
+[state-dump] - process_failed_runtime_env_setup_failed: 0
+[state-dump] - num PYTHON workers: 8
+[state-dump] - num PYTHON drivers: 1
+[state-dump] - num PYTHON pending start requests: 0
+[state-dump] - num PYTHON pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num JAVA workers: 0
+[state-dump] - num JAVA drivers: 0
+[state-dump] - num JAVA pending start requests: 0
+[state-dump] - num JAVA pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num idle workers: 1
+[state-dump] TaskDependencyManager:
+[state-dump] - task deps map size: 0
+[state-dump] - get req map size: 0
+[state-dump] - wait req map size: 0
+[state-dump] - local objects map size: 28
+[state-dump] WaitManager:
+[state-dump] - num active wait requests: 0
+[state-dump] Subscriber:
+[state-dump] Channel WORKER_OBJECT_EVICTION
+[state-dump] - cumulative subscribe requests: 239
+[state-dump] - cumulative unsubscribe requests: 231
+[state-dump] - active subscribed publishers: 5
+[state-dump] - cumulative published messages: 231
+[state-dump] - cumulative processed messages: 231
+[state-dump] Channel WORKER_REF_REMOVED_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_OBJECT_LOCATIONS_CHANNEL
+[state-dump] - cumulative subscribe requests: 252
+[state-dump] - cumulative unsubscribe requests: 253
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 76
+[state-dump] - cumulative processed messages: 76
+[state-dump] num async plasma notifications: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 20034 total (29 active)
+[state-dump] Queueing time: mean = 51.575 ms, max = 95.296 s, min = -0.001 s, total = 1033.247 s
+[state-dump] Execution time:  mean = 8.310 ms, total = 166.483 s
+[state-dump] Event stats:
+[state-dump] 	ClientConnection.async_read.ProcessMessageHeader - 2014 total (9 active), Execution time: mean = 7.434 us, total = 14.972 ms, Queueing time: mean = 512.216 ms, max = 95.296 s, min = 6.368 us, total = 1031.603 s
+[state-dump] 	ClientConnection.async_read.ProcessMessage - 2005 total (0 active), Execution time: mean = 47.364 us, total = 94.966 ms, Queueing time: mean = 18.525 us, max = 2.981 ms, min = 3.499 us, total = 37.142 ms
+[state-dump] 	RaySyncer.OnDemandBroadcasting - 1798 total (1 active), Execution time: mean = 12.081 us, total = 21.721 ms, Queueing time: mean = 154.261 us, max = 79.803 ms, min = 17.515 us, total = 277.362 ms
+[state-dump] 	NodeManager.CheckGC - 1798 total (1 active), Execution time: mean = 2.109 us, total = 3.791 ms, Queueing time: mean = 163.325 us, max = 79.805 ms, min = 14.447 us, total = 293.658 ms
+[state-dump] 	ObjectManager.UpdateAvailableMemory - 1797 total (0 active), Execution time: mean = 3.236 us, total = 5.815 ms, Queueing time: mean = 32.291 us, max = 2.426 ms, min = 3.189 us, total = 58.026 ms
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog - 1577 total (0 active), Execution time: mean = 290.598 us, total = 458.273 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog.HandleRequestImpl - 1577 total (0 active), Execution time: mean = 46.644 us, total = 73.558 ms, Queueing time: mean = 53.136 us, max = 3.981 ms, min = 9.234 us, total = 83.796 ms
+[state-dump] 	RayletWorkerPool.deadline_timer.kill_idle_workers - 899 total (1 active), Execution time: mean = 11.667 us, total = 10.489 ms, Queueing time: mean = 281.067 us, max = 94.526 ms, min = -0.000 s, total = 252.680 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch.OnReplyReceived - 723 total (0 active), Execution time: mean = 64.308 us, total = 46.495 ms, Queueing time: mean = 134.723 us, max = 2.295 ms, min = 4.403 us, total = 97.405 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch - 723 total (0 active), Execution time: mean = 788.016 us, total = 569.735 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 719 total (1 active), Execution time: mean = 308.566 us, total = 221.859 ms, Queueing time: mean = 110.005 us, max = 25.098 ms, min = -0.001 s, total = 79.094 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch.OnReplyReceived - 403 total (0 active), Execution time: mean = 32.324 us, total = 13.026 ms, Queueing time: mean = 151.492 us, max = 4.145 ms, min = 6.729 us, total = 61.051 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch - 403 total (0 active), Execution time: mean = 760.864 us, total = 306.628 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling - 381 total (5 active), Execution time: mean = 374.252 ms, total = 142.590 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling.OnReplyReceived - 376 total (0 active), Execution time: mean = 246.522 us, total = 92.692 ms, Queueing time: mean = 89.077 us, max = 2.494 ms, min = 3.150 us, total = 33.493 ms
+[state-dump] 	ObjectManager.ObjectAdded - 251 total (0 active), Execution time: mean = 212.147 us, total = 53.249 ms, Queueing time: mean = 44.444 us, max = 1.528 ms, min = 11.946 us, total = 11.155 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs.HandleRequestImpl - 239 total (0 active), Execution time: mean = 408.030 us, total = 97.519 ms, Queueing time: mean = 83.921 us, max = 1.708 ms, min = 5.780 us, total = 20.057 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs - 239 total (0 active), Execution time: mean = 687.463 us, total = 164.304 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_EVICTION - 231 total (0 active), Execution time: mean = 111.801 us, total = 25.826 ms, Queueing time: mean = 267.002 us, max = 2.396 ms, min = 55.888 us, total = 61.677 ms
+[state-dump] 	ObjectManager.ObjectDeleted - 223 total (0 active), Execution time: mean = 113.599 us, total = 25.333 ms, Queueing time: mean = 268.374 us, max = 2.524 ms, min = 11.915 us, total = 59.847 ms
+[state-dump] 	NodeManager.deadline_timer.flush_free_objects - 180 total (1 active), Execution time: mean = 55.099 us, total = 9.918 ms, Queueing time: mean = 129.855 us, max = 2.125 ms, min = 20.614 us, total = 23.374 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad - 180 total (0 active), Execution time: mean = 448.793 us, total = 80.783 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.spill_objects_when_over_threshold - 180 total (1 active), Execution time: mean = 1.808 us, total = 325.530 us, Queueing time: mean = 181.509 us, max = 2.147 ms, min = 19.303 us, total = 32.672 ms
+[state-dump] 	NodeManager.ScheduleAndDispatchTasks - 180 total (1 active), Execution time: mean = 10.714 us, total = 1.928 ms, Queueing time: mean = 86.152 us, max = 2.403 ms, min = 23.517 us, total = 15.507 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad.HandleRequestImpl - 180 total (0 active), Execution time: mean = 91.340 us, total = 16.441 ms, Queueing time: mean = 79.061 us, max = 2.491 ms, min = 14.669 us, total = 14.231 ms
+[state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 180 total (1 active), Execution time: mean = 22.756 us, total = 4.096 ms, Queueing time: mean = 73.027 us, max = 2.388 ms, min = 15.856 us, total = 13.145 ms
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_LOCATIONS_CHANNEL - 76 total (0 active), Execution time: mean = 19.146 us, total = 1.455 ms, Queueing time: mean = 191.065 us, max = 784.484 us, min = 68.767 us, total = 14.521 ms
+[state-dump] 	ClusterResourceManager.ResetRemoteNodeView - 61 total (1 active), Execution time: mean = 5.641 us, total = 344.072 us, Queueing time: mean = 73.375 us, max = 959.560 us, min = 29.953 us, total = 4.476 ms
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete - 49 total (0 active), Execution time: mean = 669.399 us, total = 32.801 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete.OnReplyReceived - 49 total (0 active), Execution time: mean = 14.523 us, total = 711.625 us, Queueing time: mean = 50.342 us, max = 452.502 us, min = 5.780 us, total = 2.467 ms
+[state-dump] 	NodeManager.deadline_timer.record_metrics - 36 total (1 active), Execution time: mean = 384.677 us, total = 13.848 ms, Queueing time: mean = 290.539 us, max = 1.842 ms, min = 26.621 us, total = 10.459 ms
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive - 36 total (0 active), Execution time: mean = 750.593 us, total = 27.021 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive.OnReplyReceived - 36 total (0 active), Execution time: mean = 27.670 us, total = 996.122 us, Queueing time: mean = 52.062 us, max = 270.599 us, min = 13.297 us, total = 1.874 ms
+[state-dump] 	NodeManager.GcsCheckAlive - 36 total (1 active), Execution time: mean = 231.591 us, total = 8.337 ms, Queueing time: mean = 419.213 us, max = 1.756 ms, min = 22.022 us, total = 15.092 ms
+[state-dump] 	RaySyncer.BroadcastMessage - 35 total (0 active), Execution time: mean = 195.531 us, total = 6.844 ms, Queueing time: mean = 412.886 ns, max = 1.851 us, min = 170.000 ns, total = 14.451 us
+[state-dump] 	 - 35 total (0 active), Execution time: mean = 401.971 ns, total = 14.069 us, Queueing time: mean = 204.125 us, max = 2.214 ms, min = 3.842 us, total = 7.144 ms
+[state-dump] 	NodeManager.deadline_timer.debug_state_dump - 18 total (1 active), Execution time: mean = 1.322 ms, total = 23.794 ms, Queueing time: mean = 45.629 us, max = 60.680 us, min = 14.706 us, total = 821.329 us
+[state-dump] 	PeriodicalRunner.RunFnPeriodically - 14 total (0 active), Execution time: mean = 283.053 us, total = 3.963 ms, Queueing time: mean = 3.573 ms, max = 8.784 ms, min = 36.569 us, total = 50.022 ms
+[state-dump] 	ClientConnection.async_write.DoAsyncWrites - 13 total (0 active), Execution time: mean = 882.154 ns, total = 11.468 us, Queueing time: mean = 21.301 us, max = 32.899 us, min = 13.029 us, total = 276.912 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig.HandleRequestImpl - 12 total (0 active), Execution time: mean = 28.694 us, total = 344.325 us, Queueing time: mean = 21.359 us, max = 35.083 us, min = 12.376 us, total = 256.312 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig - 12 total (0 active), Execution time: mean = 347.706 us, total = 4.172 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease - 7 total (0 active), Execution time: mean = 1.186 s, total = 8.302 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease.HandleRequestImpl - 7 total (0 active), Execution time: mean = 211.359 us, total = 1.480 ms, Queueing time: mean = 64.230 us, max = 288.688 us, min = 17.765 us, total = 449.608 us
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll - 5 total (1 active), Execution time: mean = 2.602 s, total = 13.010 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll.OnReplyReceived - 4 total (0 active), Execution time: mean = 131.321 us, total = 525.285 us, Queueing time: mean = 538.058 us, max = 1.317 ms, min = 9.327 us, total = 2.152 ms
+[state-dump] 	CoreWorkerService.grpc_client.Exit - 3 total (0 active), Execution time: mean = 2.833 ms, total = 8.498 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure.OnReplyReceived - 3 total (0 active), Execution time: mean = 17.052 us, total = 51.157 us, Queueing time: mean = 759.058 us, max = 1.151 ms, min = 196.255 us, total = 2.277 ms
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure - 3 total (0 active), Execution time: mean = 2.400 ms, total = 7.199 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.Exit.OnReplyReceived - 3 total (0 active), Execution time: mean = 28.444 us, total = 85.332 us, Queueing time: mean = 388.843 us, max = 1.117 ms, min = 23.349 us, total = 1.167 ms
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_WORKER_DELTA_CHANNEL - 3 total (0 active), Execution time: mean = 6.969 us, total = 20.906 us, Queueing time: mean = 167.621 us, max = 200.233 us, min = 105.786 us, total = 502.864 us
+[state-dump] 	NodeManager.deadline_timer.print_event_loop_stats - 3 total (1 active, 1 running), Execution time: mean = 1.318 ms, total = 3.955 ms, Queueing time: mean = 23.308 us, max = 38.724 us, min = 31.201 us, total = 69.925 us
+[state-dump] 	RaySyncerRegister - 2 total (0 active), Execution time: mean = 1.762 us, total = 3.523 us, Queueing time: mean = 228.500 ns, max = 334.000 ns, min = 123.000 ns, total = 457.000 ns
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch.OnReplyReceived - 2 total (0 active), Execution time: mean = 203.601 us, total = 407.203 us, Queueing time: mean = 1.527 ms, max = 2.855 ms, min = 199.000 us, total = 3.054 ms
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch - 2 total (0 active), Execution time: mean = 940.385 us, total = 1.881 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 81.593 us, total = 81.593 us, Queueing time: mean = 17.877 us, max = 17.877 us, min = 17.877 us, total = 17.877 us
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig - 1 total (0 active), Execution time: mean = 679.364 us, total = 679.364 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig.OnReplyReceived - 1 total (0 active), Execution time: mean = 12.767 ms, total = 12.767 ms, Queueing time: mean = 32.064 us, max = 32.064 us, min = 32.064 us, total = 32.064 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode - 1 total (0 active), Execution time: mean = 1.057 ms, total = 1.057 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob.OnReplyReceived - 1 total (0 active), Execution time: mean = 31.186 us, total = 31.186 us, Queueing time: mean = 50.482 us, max = 50.482 us, min = 50.482 us, total = 50.482 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 155.394 us, total = 155.394 us, Queueing time: mean = 13.507 us, max = 13.507 us, min = 13.507 us, total = 13.507 us
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_JOB_CHANNEL - 1 total (0 active), Execution time: mean = 35.866 us, total = 35.866 us, Queueing time: mean = 75.617 us, max = 75.617 us, min = 75.617 us, total = 75.617 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo - 1 total (0 active), Execution time: mean = 795.835 us, total = 795.835 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode.OnReplyReceived - 1 total (0 active), Execution time: mean = 322.906 us, total = 322.906 us, Queueing time: mean = 106.030 us, max = 106.030 us, min = 106.030 us, total = 106.030 us
+[state-dump] 	NodeManager.GCTaskFailureReason - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandleFailureCallback_WORKER_OBJECT_LOCATIONS_CHANNEL - 1 total (0 active), Execution time: mean = 118.298 us, total = 118.298 us, Queueing time: mean = 776.808 us, max = 776.808 us, min = 776.808 us, total = 776.808 us
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo - 1 total (0 active), Execution time: mean = 525.555 us, total = 525.555 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob - 1 total (0 active), Execution time: mean = 1.933 ms, total = 1.933 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] DebugString() time ms: 1
+[state-dump] 
+[state-dump] 
+[2026-10-19 23:05:16,353 I 863 880] (raylet) store.cc:583: Plasma store debug dump: 
+Current usage: 0.0299599 / 0.536871 GB
+- num bytes created total: 128525326
+0 pending objects of total size 0MB
+- objects spillable: 27
+- bytes spillable: 28770009
+- objects unsealed: 0
+- bytes unsealed: 0
+- objects in use: 28
+- bytes in use: 29959937
+- objects evictable: 0
+- bytes evictable: 0
+
+- objects created by worker: 28
+- bytes created by worker: 29959937
+- objects restored: 0
+- bytes restored: 0
+- objects received: 0
+- bytes received: 0
+- objects errored: 0
+- bytes errored: 0
+
+[2026-10-19 23:05:16,376 I 863 863] (raylet) node_manager.cc:535: [state-dump] NodeManager:
+[state-dump] Node ID: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[state-dump] Node name: 172.19.2.2
+[state-dump] InitialConfigResources: {GPU: 1, accelerator_type:T4: 1, node:172.19.2.2: 1, object_store_memory: 5.36871e+08, CPU: 4, node:__internal_head__: 1, memory: 2.99254e+10}
+[state-dump] ClusterTaskManager:
+[state-dump] ========== Node: fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b =================
+[state-dump] Infeasible queue length: 0
+[state-dump] Schedule queue length: 0
+[state-dump] Dispatch queue length: 0
+[state-dump] num_waiting_for_resource: 0
+[state-dump] num_waiting_for_plasma_memory: 0
+[state-dump] num_waiting_for_remote_node_resources: 0
+[state-dump] num_worker_not_started_by_job_config_not_exist: 0
+[state-dump] num_worker_not_started_by_registration_timeout: 0
+[state-dump] num_tasks_waiting_for_workers: 0
+[state-dump] num_cancelled_tasks: 0
+[state-dump] cluster_resource_scheduler state: 
+[state-dump] Local id: -4782249168655471489 Local resources: {"total":{node:172.19.2.2: [10000], GPU: [10000], node:__internal_head__: [10000], memory: [299254210560000], CPU: [40000], object_store_memory: [5368709120000], accelerator_type:T4: [10000]}}, "available": {node:172.19.2.2: [10000], GPU: [0], node:__internal_head__: [10000], memory: [299254210560000], CPU: [17500], object_store_memory: [5265315710000], accelerator_type:T4: [10000]}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",} is_draining: 0 is_idle: 0 Cluster resources (at most 20 nodes are shown): node id: -4782249168655471489{"total":{node:172.19.2.2: 10000, GPU: 10000, object_store_memory: 5368709120000, memory: 299254210560000, node:__internal_head__: 10000, CPU: 40000, accelerator_type:T4: 10000}}, "available": {node:__internal_head__: 10000, memory: 299254210560000, node:172.19.2.2: 10000, accelerator_type:T4: 10000, CPU: 17500, object_store_memory: 5265315710000}}, "labels":{"ray.io/node_id":"fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b",}, "is_draining": 0, "draining_deadline_timestamp_ms": -1} { "placement group locations": [], "node to bundles": []}
+[state-dump] Waiting tasks size: 0
+[state-dump] Number of executing tasks: 0
+[state-dump] Number of pinned task arguments: 0
+[state-dump] Number of total spilled tasks: 0
+[state-dump] Number of spilled waiting tasks: 0
+[state-dump] Number of spilled unschedulable tasks: 0
+[state-dump] Resource usage {
+[state-dump]     - (language=PYTHON actor_or_task=BatcherWorker.__init__ pid=1266 worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=PrioritizedReplayBuffer.__init__ pid=1268 worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b): {CPU: 0.25}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1190 worker_id=d15c3ed00d0c0e5badc1665053664134a65f9749725fd55a8b7d2fa4): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=_QueueActor.__init__ pid=1267 worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759): {}
+[state-dump]     - (language=PYTHON actor_or_task=Worker.__init__ pid=1192 worker_id=337e2526d3aafcd3b4e1e92d65d5ba5ed2c20c817c18dcd9410f7e09): {CPU: 0.5}
+[state-dump]     - (language=PYTHON actor_or_task=PoolLearner.__init__ pid=1094 worker_id=4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf): {CPU: 0.5, GPU: 1}
+[state-dump]     - (language=PYTHON actor_or_task=PoolMatchMaker.__init__ pid=1093 worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1): {CPU: 0.25}
+[state-dump] }
+[state-dump] Backlog Size per scheduling descriptor :{workerId: num backlogs}:
+[state-dump] 
+[state-dump] Running tasks by scheduling class:
+[state-dump] ==================================================
+[state-dump] 
+[state-dump] ClusterResources:
+[state-dump] LocalObjectManager:
+[state-dump] - num pinned objects: 8
+[state-dump] - pinned objects size: 10339341
+[state-dump] - num objects pending restore: 0
+[state-dump] - num objects pending spill: 0
+[state-dump] - num bytes pending spill: 0
+[state-dump] - num bytes currently spilled: 0
+[state-dump] - cumulative spill requests: 0
+[state-dump] - cumulative restore requests: 0
+[state-dump] - spilled objects pending delete: 0
+[state-dump] 
+[state-dump] ObjectManager:
+[state-dump] - num local objects: 28
+[state-dump] - num unfulfilled push requests: 0
+[state-dump] - num object pull requests: 0
+[state-dump] - num chunks received total: 0
+[state-dump] - num chunks received failed (all): 0
+[state-dump] - num chunks received failed / cancelled: 0
+[state-dump] - num chunks received failed / plasma error: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 33 total (0 active)
+[state-dump] Queueing time: mean = 136.097 us, max = 2.455 ms, min = 12.138 us, total = 4.491 ms
+[state-dump] Execution time:  mean = 7.255 us, total = 239.423 us
+[state-dump] Event stats:
+[state-dump] 	ObjectManager.FreeObjects - 33 total (0 active), Execution time: mean = 7.255 us, total = 239.423 us, Queueing time: mean = 136.097 us, max = 2.455 ms, min = 12.138 us, total = 4.491 ms
+[state-dump] PushManager:
+[state-dump] - num pushes in flight: 0
+[state-dump] - num chunks in flight: 0
+[state-dump] - num chunks remaining: 0
+[state-dump] - max chunks allowed: 409
+[state-dump] OwnershipBasedObjectDirectory:
+[state-dump] - num listeners: 0
+[state-dump] - cumulative location updates: 136910308694914
+[state-dump] - num location updates per second: 0.000
+[state-dump] - num location lookups per second: 0.000
+[state-dump] - num locations added per second: 0.000
+[state-dump] - num locations removed per second: 0.000
+[state-dump] BufferPool:
+[state-dump] - create buffer state map size: 0
+[state-dump] PullManager:
+[state-dump] - num bytes available for pulled objects: 506910975
+[state-dump] - num bytes being pulled (all): 0
+[state-dump] - num bytes being pulled / pinned: 0
+[state-dump] - get request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - wait request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - task request bundles: BundlePullRequestQueue{0 total, 0 active, 0 inactive, 0 unpullable}
+[state-dump] - first get request bundle: N/A
+[state-dump] - first wait request bundle: N/A
+[state-dump] - first task request bundle: N/A
+[state-dump] - num objects queued: 0
+[state-dump] - num objects actively pulled (all): 0
+[state-dump] - num objects actively pulled / pinned: 0
+[state-dump] - num bundles being pulled: 0
+[state-dump] - num pull retries: 0
+[state-dump] - max timeout seconds: 0
+[state-dump] - max timeout request is already processed. No entry.
+[state-dump] 
+[state-dump] WorkerPool:
+[state-dump] - registered jobs: 1
+[state-dump] - process_failed_job_config_missing: 0
+[state-dump] - process_failed_rate_limited: 0
+[state-dump] - process_failed_pending_registration: 0
+[state-dump] - process_failed_runtime_env_setup_failed: 0
+[state-dump] - num PYTHON workers: 8
+[state-dump] - num PYTHON drivers: 1
+[state-dump] - num PYTHON pending start requests: 0
+[state-dump] - num PYTHON pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num JAVA workers: 0
+[state-dump] - num JAVA drivers: 0
+[state-dump] - num JAVA pending start requests: 0
+[state-dump] - num JAVA pending registration requests: 0
+[state-dump] - num object spill callbacks queued: 0
+[state-dump] - num object restore queued: 0
+[state-dump] - num util functions queued: 0
+[state-dump] - num idle workers: 1
+[state-dump] TaskDependencyManager:
+[state-dump] - task deps map size: 0
+[state-dump] - get req map size: 0
+[state-dump] - wait req map size: 0
+[state-dump] - local objects map size: 28
+[state-dump] WaitManager:
+[state-dump] - num active wait requests: 0
+[state-dump] Subscriber:
+[state-dump] Channel WORKER_OBJECT_EVICTION
+[state-dump] - cumulative subscribe requests: 239
+[state-dump] - cumulative unsubscribe requests: 231
+[state-dump] - active subscribed publishers: 5
+[state-dump] - cumulative published messages: 231
+[state-dump] - cumulative processed messages: 231
+[state-dump] Channel WORKER_REF_REMOVED_CHANNEL
+[state-dump] - cumulative subscribe requests: 0
+[state-dump] - cumulative unsubscribe requests: 0
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 0
+[state-dump] - cumulative processed messages: 0
+[state-dump] Channel WORKER_OBJECT_LOCATIONS_CHANNEL
+[state-dump] - cumulative subscribe requests: 252
+[state-dump] - cumulative unsubscribe requests: 253
+[state-dump] - active subscribed publishers: 0
+[state-dump] - cumulative published messages: 76
+[state-dump] - cumulative processed messages: 76
+[state-dump] num async plasma notifications: 0
+[state-dump] Event stats:
+[state-dump] Global stats: 24122 total (29 active)
+[state-dump] Queueing time: mean = 47.823 ms, max = 95.296 s, min = -0.001 s, total = 1153.591 s
+[state-dump] Execution time:  mean = 6.915 ms, total = 166.792 s
+[state-dump] Event stats:
+[state-dump] 	NodeManager.CheckGC - 2397 total (1 active), Execution time: mean = 2.105 us, total = 5.046 ms, Queueing time: mean = 146.692 us, max = 79.805 ms, min = 14.447 us, total = 351.620 ms
+[state-dump] 	RaySyncer.OnDemandBroadcasting - 2397 total (1 active), Execution time: mean = 10.624 us, total = 25.465 ms, Queueing time: mean = 138.976 us, max = 79.803 ms, min = 17.515 us, total = 333.125 ms
+[state-dump] 	ObjectManager.UpdateAvailableMemory - 2396 total (0 active), Execution time: mean = 3.269 us, total = 7.833 ms, Queueing time: mean = 31.638 us, max = 2.426 ms, min = 3.189 us, total = 75.805 ms
+[state-dump] 	ClientConnection.async_read.ProcessMessageHeader - 2132 total (9 active), Execution time: mean = 7.489 us, total = 15.967 ms, Queueing time: mean = 540.201 ms, max = 95.296 s, min = 6.368 us, total = 1151.710 s
+[state-dump] 	ClientConnection.async_read.ProcessMessage - 2123 total (0 active), Execution time: mean = 45.475 us, total = 96.544 ms, Queueing time: mean = 18.175 us, max = 2.981 ms, min = 3.499 us, total = 38.585 ms
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog - 2117 total (0 active), Execution time: mean = 284.207 us, total = 601.667 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.ReportWorkerBacklog.HandleRequestImpl - 2117 total (0 active), Execution time: mean = 44.728 us, total = 94.688 ms, Queueing time: mean = 49.774 us, max = 3.981 ms, min = 9.234 us, total = 105.372 ms
+[state-dump] 	RayletWorkerPool.deadline_timer.kill_idle_workers - 1199 total (1 active), Execution time: mean = 10.785 us, total = 12.932 ms, Queueing time: mean = 226.279 us, max = 94.526 ms, min = -0.000 s, total = 271.309 ms
+[state-dump] 	MemoryMonitor.CheckIsMemoryUsageAboveThreshold - 959 total (1 active), Execution time: mean = 305.923 us, total = 293.380 ms, Queueing time: mean = 104.871 us, max = 25.098 ms, min = -0.001 s, total = 100.571 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch.OnReplyReceived - 723 total (0 active), Execution time: mean = 64.308 us, total = 46.495 ms, Queueing time: mean = 134.723 us, max = 2.295 ms, min = 4.403 us, total = 97.405 ms
+[state-dump] 	CoreWorkerService.grpc_client.PubsubCommandBatch - 723 total (0 active), Execution time: mean = 788.016 us, total = 569.735 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch.OnReplyReceived - 403 total (0 active), Execution time: mean = 32.324 us, total = 13.026 ms, Queueing time: mean = 151.492 us, max = 4.145 ms, min = 6.729 us, total = 61.051 ms
+[state-dump] 	CoreWorkerService.grpc_client.UpdateObjectLocationBatch - 403 total (0 active), Execution time: mean = 760.864 us, total = 306.628 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling - 381 total (5 active), Execution time: mean = 374.252 ms, total = 142.590 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.PubsubLongPolling.OnReplyReceived - 376 total (0 active), Execution time: mean = 246.522 us, total = 92.692 ms, Queueing time: mean = 89.077 us, max = 2.494 ms, min = 3.150 us, total = 33.493 ms
+[state-dump] 	ObjectManager.ObjectAdded - 251 total (0 active), Execution time: mean = 212.147 us, total = 53.249 ms, Queueing time: mean = 44.444 us, max = 1.528 ms, min = 11.946 us, total = 11.155 ms
+[state-dump] 	NodeManager.deadline_timer.spill_objects_when_over_threshold - 240 total (1 active), Execution time: mean = 1.819 us, total = 436.599 us, Queueing time: mean = 160.373 us, max = 2.147 ms, min = 19.303 us, total = 38.490 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad - 240 total (0 active), Execution time: mean = 424.518 us, total = 101.884 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.ScheduleAndDispatchTasks - 240 total (1 active), Execution time: mean = 10.865 us, total = 2.608 ms, Queueing time: mean = 80.496 us, max = 2.403 ms, min = 23.517 us, total = 19.319 ms
+[state-dump] 	NodeManager.deadline_timer.flush_free_objects - 240 total (1 active), Execution time: mean = 42.739 us, total = 10.257 ms, Queueing time: mean = 121.055 us, max = 2.125 ms, min = 20.614 us, total = 29.053 ms
+[state-dump] 	NodeManagerService.grpc_server.GetResourceLoad.HandleRequestImpl - 240 total (0 active), Execution time: mean = 92.721 us, total = 22.253 ms, Queueing time: mean = 74.602 us, max = 2.491 ms, min = 14.368 us, total = 17.904 ms
+[state-dump] 	NodeManager.CheckForUnexpectedWorkerDisconnects - 240 total (1 active), Execution time: mean = 23.004 us, total = 5.521 ms, Queueing time: mean = 67.136 us, max = 2.388 ms, min = -0.000 s, total = 16.113 ms
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs - 239 total (0 active), Execution time: mean = 687.463 us, total = 164.304 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.PinObjectIDs.HandleRequestImpl - 239 total (0 active), Execution time: mean = 408.030 us, total = 97.519 ms, Queueing time: mean = 83.921 us, max = 1.708 ms, min = 5.780 us, total = 20.057 ms
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_EVICTION - 231 total (0 active), Execution time: mean = 111.801 us, total = 25.826 ms, Queueing time: mean = 267.002 us, max = 2.396 ms, min = 55.888 us, total = 61.677 ms
+[state-dump] 	ObjectManager.ObjectDeleted - 223 total (0 active), Execution time: mean = 113.599 us, total = 25.333 ms, Queueing time: mean = 268.374 us, max = 2.524 ms, min = 11.915 us, total = 59.847 ms
+[state-dump] 	ClusterResourceManager.ResetRemoteNodeView - 81 total (1 active), Execution time: mean = 5.758 us, total = 466.432 us, Queueing time: mean = 69.612 us, max = 959.560 us, min = 29.953 us, total = 5.639 ms
+[state-dump] 	Subscriber.HandlePublishedMessage_WORKER_OBJECT_LOCATIONS_CHANNEL - 76 total (0 active), Execution time: mean = 19.146 us, total = 1.455 ms, Queueing time: mean = 191.065 us, max = 784.484 us, min = 68.767 us, total = 14.521 ms
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete - 49 total (0 active), Execution time: mean = 669.399 us, total = 32.801 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.DirectActorCallArgWaitComplete.OnReplyReceived - 49 total (0 active), Execution time: mean = 14.523 us, total = 711.625 us, Queueing time: mean = 50.342 us, max = 452.502 us, min = 5.780 us, total = 2.467 ms
+[state-dump] 	NodeManager.deadline_timer.record_metrics - 48 total (1 active), Execution time: mean = 385.887 us, total = 18.523 ms, Queueing time: mean = 394.819 us, max = 5.637 ms, min = 26.621 us, total = 18.951 ms
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive - 48 total (0 active), Execution time: mean = 747.881 us, total = 35.898 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.CheckAlive.OnReplyReceived - 48 total (0 active), Execution time: mean = 27.508 us, total = 1.320 ms, Queueing time: mean = 55.026 us, max = 270.599 us, min = 13.297 us, total = 2.641 ms
+[state-dump] 	NodeManager.GcsCheckAlive - 48 total (1 active), Execution time: mean = 228.169 us, total = 10.952 ms, Queueing time: mean = 534.503 us, max = 5.649 ms, min = 22.022 us, total = 25.656 ms
+[state-dump] 	RaySyncer.BroadcastMessage - 35 total (0 active), Execution time: mean = 195.531 us, total = 6.844 ms, Queueing time: mean = 412.886 ns, max = 1.851 us, min = 170.000 ns, total = 14.451 us
+[state-dump] 	 - 35 total (0 active), Execution time: mean = 401.971 ns, total = 14.069 us, Queueing time: mean = 204.125 us, max = 2.214 ms, min = 3.842 us, total = 7.144 ms
+[state-dump] 	NodeManager.deadline_timer.debug_state_dump - 24 total (1 active), Execution time: mean = 1.516 ms, total = 36.392 ms, Queueing time: mean = 48.067 us, max = 76.403 us, min = 14.706 us, total = 1.154 ms
+[state-dump] 	PeriodicalRunner.RunFnPeriodically - 14 total (0 active), Execution time: mean = 283.053 us, total = 3.963 ms, Queueing time: mean = 3.573 ms, max = 8.784 ms, min = 36.569 us, total = 50.022 ms
+[state-dump] 	ClientConnection.async_write.DoAsyncWrites - 13 total (0 active), Execution time: mean = 882.154 ns, total = 11.468 us, Queueing time: mean = 21.301 us, max = 32.899 us, min = 13.029 us, total = 276.912 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig.HandleRequestImpl - 12 total (0 active), Execution time: mean = 28.694 us, total = 344.325 us, Queueing time: mean = 21.359 us, max = 35.083 us, min = 12.376 us, total = 256.312 us
+[state-dump] 	NodeManagerService.grpc_server.GetSystemConfig - 12 total (0 active), Execution time: mean = 347.706 us, total = 4.172 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease - 7 total (0 active), Execution time: mean = 1.186 s, total = 8.302 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManagerService.grpc_server.RequestWorkerLease.HandleRequestImpl - 7 total (0 active), Execution time: mean = 211.359 us, total = 1.480 ms, Queueing time: mean = 64.230 us, max = 288.688 us, min = 17.765 us, total = 449.608 us
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll - 5 total (1 active), Execution time: mean = 2.602 s, total = 13.010 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	NodeManager.deadline_timer.print_event_loop_stats - 4 total (1 active, 1 running), Execution time: mean = 1.524 ms, total = 6.096 ms, Queueing time: mean = 34.503 us, max = 68.086 us, min = 31.201 us, total = 138.011 us
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberPoll.OnReplyReceived - 4 total (0 active), Execution time: mean = 131.321 us, total = 525.285 us, Queueing time: mean = 538.058 us, max = 1.317 ms, min = 9.327 us, total = 2.152 ms
+[state-dump] 	CoreWorkerService.grpc_client.Exit - 3 total (0 active), Execution time: mean = 2.833 ms, total = 8.498 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure.OnReplyReceived - 3 total (0 active), Execution time: mean = 17.052 us, total = 51.157 us, Queueing time: mean = 759.058 us, max = 1.151 ms, min = 196.255 us, total = 2.277 ms
+[state-dump] 	ray::rpc::WorkerInfoGcsService.grpc_client.ReportWorkerFailure - 3 total (0 active), Execution time: mean = 2.400 ms, total = 7.199 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	CoreWorkerService.grpc_client.Exit.OnReplyReceived - 3 total (0 active), Execution time: mean = 28.444 us, total = 85.332 us, Queueing time: mean = 388.843 us, max = 1.117 ms, min = 23.349 us, total = 1.167 ms
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_WORKER_DELTA_CHANNEL - 3 total (0 active), Execution time: mean = 6.969 us, total = 20.906 us, Queueing time: mean = 167.621 us, max = 200.233 us, min = 105.786 us, total = 502.864 us
+[state-dump] 	RaySyncerRegister - 2 total (0 active), Execution time: mean = 1.762 us, total = 3.523 us, Queueing time: mean = 228.500 ns, max = 334.000 ns, min = 123.000 ns, total = 457.000 ns
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch.OnReplyReceived - 2 total (0 active), Execution time: mean = 203.601 us, total = 407.203 us, Queueing time: mean = 1.527 ms, max = 2.855 ms, min = 199.000 us, total = 3.054 ms
+[state-dump] 	ray::rpc::InternalPubSubGcsService.grpc_client.GcsSubscriberCommandBatch - 2 total (0 active), Execution time: mean = 940.385 us, total = 1.881 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 81.593 us, total = 81.593 us, Queueing time: mean = 17.877 us, max = 17.877 us, min = 17.877 us, total = 17.877 us
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig - 1 total (0 active), Execution time: mean = 679.364 us, total = 679.364 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::InternalKVGcsService.grpc_client.GetInternalConfig.OnReplyReceived - 1 total (0 active), Execution time: mean = 12.767 ms, total = 12.767 ms, Queueing time: mean = 32.064 us, max = 32.064 us, min = 32.064 us, total = 32.064 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode - 1 total (0 active), Execution time: mean = 1.057 ms, total = 1.057 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob.OnReplyReceived - 1 total (0 active), Execution time: mean = 31.186 us, total = 31.186 us, Queueing time: mean = 50.482 us, max = 50.482 us, min = 50.482 us, total = 50.482 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo.OnReplyReceived - 1 total (0 active), Execution time: mean = 155.394 us, total = 155.394 us, Queueing time: mean = 13.507 us, max = 13.507 us, min = 13.507 us, total = 13.507 us
+[state-dump] 	Subscriber.HandlePublishedMessage_GCS_JOB_CHANNEL - 1 total (0 active), Execution time: mean = 35.866 us, total = 35.866 us, Queueing time: mean = 75.617 us, max = 75.617 us, min = 75.617 us, total = 75.617 us
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.GetAllNodeInfo - 1 total (0 active), Execution time: mean = 795.835 us, total = 795.835 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::NodeInfoGcsService.grpc_client.RegisterNode.OnReplyReceived - 1 total (0 active), Execution time: mean = 322.906 us, total = 322.906 us, Queueing time: mean = 106.030 us, max = 106.030 us, min = 106.030 us, total = 106.030 us
+[state-dump] 	NodeManager.GCTaskFailureReason - 1 total (1 active), Execution time: mean = 0.000 s, total = 0.000 s, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	Subscriber.HandleFailureCallback_WORKER_OBJECT_LOCATIONS_CHANNEL - 1 total (0 active), Execution time: mean = 118.298 us, total = 118.298 us, Queueing time: mean = 776.808 us, max = 776.808 us, min = 776.808 us, total = 776.808 us
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.GetAllJobInfo - 1 total (0 active), Execution time: mean = 525.555 us, total = 525.555 us, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] 	ray::rpc::JobInfoGcsService.grpc_client.AddJob - 1 total (0 active), Execution time: mean = 1.933 ms, total = 1.933 ms, Queueing time: mean = 0.000 s, max = -0.000 s, min = 9223372036.855 s, total = 0.000 s
+[state-dump] DebugString() time ms: 1
+[state-dump] 
+[state-dump] 
+[2026-10-19 23:05:47,743 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=d15c3ed00d0c0e5badc1665053664134a65f9749725fd55a8b7d2fa4
+[2026-10-19 23:05:47,811 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:05:49,823 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=337e2526d3aafcd3b4e1e92d65d5ba5ed2c20c817c18dcd9410f7e09
+[2026-10-19 23:05:49,911 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:05:51,766 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=3, has_creation_task_exception=false worker_id=01000000ffffffffffffffffffffffffffffffffffffffffffffffff
+[2026-10-19 23:05:51,766 I 863 863] (raylet) node_manager.cc:1708: Driver (pid=780) is disconnected. worker_id=01000000ffffffffffffffffffffffffffffffffffffffffffffffff job_id=01000000
+[2026-10-19 23:05:51,769 I 863 863] (raylet) node_manager.cc:1111: The leased worker df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1 is killed because the owner process 01000000ffffffffffffffffffffffffffffffffffffffffffffffff died.
+[2026-10-19 23:05:51,770 I 863 863] (raylet) node_manager.cc:1111: The leased worker 4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf is killed because the owner process 01000000ffffffffffffffffffffffffffffffffffffffffffffffff died.
+[2026-10-19 23:05:51,771 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf
+[2026-10-19 23:05:51,772 I 863 863] (raylet) worker_pool.cc:724: Job 01000000 already started in worker pool.
+[2026-10-19 23:05:51,772 I 863 863] (raylet) node_manager.cc:644: The leased worker  is killed because the job 01000000 finished. worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1
+[2026-10-19 23:05:51,772 I 863 863] (raylet) node_manager.cc:644: The leased worker  is killed because the job 01000000 finished. worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b
+[2026-10-19 23:05:51,772 I 863 863] (raylet) node_manager.cc:644: The leased worker  is killed because the job 01000000 finished. worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0
+[2026-10-19 23:05:51,772 I 863 863] (raylet) node_manager.cc:644: The leased worker  is killed because the job 01000000 finished. worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759
+[2026-10-19 23:05:51,773 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=df50b4dcee22d13899297d7f6907a5efc2d6d1c7b67a99bae174c8e1
+[2026-10-19 23:05:51,777 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=d3b691ab40740e4c5705357e94a264798ef5a53f8a9984e3184a71d0
+[2026-10-19 23:05:51,777 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759
+[2026-10-19 23:05:51,778 I 863 863] (raylet) node_manager.cc:1111: The leased worker 510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b is killed because the owner process 4865380079697e0e9aca42f3c67d08ac6b6d21e47bae8b9d558f02bf died.
+[2026-10-19 23:05:51,779 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:05:51,781 I 863 863] (raylet) node_manager.cc:1616: Disconnecting client, graceful=true, disconnect_type=1, has_creation_task_exception=false worker_id=510077aff80d8b117ad6003ae3ecb27ccace4f569ff3fb661ac96b9b
+[2026-10-19 23:05:51,793 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:05:51,795 W 863 863] (raylet) node_manager.cc:652: Failed to send exit request to worker : RpcError: RPC Error message: Socket closed; RPC Error details:  rpc_code: 14. Killing it using SIGKILL instead. worker_id=4074a8f31b20f8a4212e75c062cffe1de86d0fd708f0b9151656b759
+[2026-10-19 23:05:51,816 I 863 863] (raylet) main.cc:504: received SIGTERM. Existing local drain request = None
+[2026-10-19 23:05:51,816 I 863 863] (raylet) main.cc:307: Raylet graceful shutdown triggered, reason = EXPECTED_TERMINATION, reason message = received SIGTERM
+[2026-10-19 23:05:51,816 I 863 863] (raylet) main.cc:310: Shutting down...
+[2026-10-19 23:05:51,816 I 863 863] (raylet) accessor.cc:515: Unregistering node node_id=fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[2026-10-19 23:05:51,818 I 863 863] (raylet) accessor.cc:528: Finished unregistering node info, status = OK node_id=fb46c76bd7d2fdfd91ef03dc89288deaf000851c846b54afdf365b9b
+[2026-10-19 23:05:51,820 W 863 880] (raylet) store.cc:368: Disconnecting client due to connection error with code 2: End of file
+[2026-10-19 23:05:51,823 I 863 863] (raylet) agent_manager.cc:116: Killing agent dashboard_agent, pid 893.
+[2026-10-19 23:05:51,851 I 863 894] (raylet) agent_manager.cc:83: Agent process with name dashboard_agent exited, exit code 0.
+[2026-10-19 23:05:51,852 I 863 863] (raylet) agent_manager.cc:116: Killing agent runtime_env_agent, pid 895.
+[2026-10-19 23:05:51,866 I 863 896] (raylet) agent_manager.cc:83: Agent process with name runtime_env_agent exited, exit code 0.
+[2026-10-19 23:05:51,867 I 863 863] (raylet) io_service_pool.cc:48: IOServicePool is stopped.
+[2026-10-19 23:05:51,995 I 863 863] (raylet) stats.h:120: Stats module has shutdown.

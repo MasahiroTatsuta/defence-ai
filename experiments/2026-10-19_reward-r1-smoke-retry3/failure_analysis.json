@@ -1,5 +1,5 @@
 {
-  "status": "raw_recovery_in_progress",
+  "status": "failed_all_raw_recovered_sha_verified",
   "gpu_smoke_matches": 8,
   "updates": {
     "R0": 32,
@@ -14,5 +14,11 @@
   "required_replay_records_per_arm": 16,
   "cause": "PoolLearner.report may run concurrently with final feed_episodes under max_concurrency=2; report does not acquire pool_mutex. Worker feeds asynchronously and can shut down while feed is in progress.",
   "correction": "serialize final report with feed mutex and require replay drain to 16 before returning; retain strict gate and all learning conditions",
-  "all_success_gate": "closed"
+  "all_success_gate": "closed",
+  "raw_files": 442,
+  "raw_bytes": 62547402,
+  "api_list_rows": 437,
+  "native_unique_files": 437,
+  "archive_inventory_sha256": "f69d7260ca320d648d4fa9c288cd8805ac32c476542e1e4f00bb49b9d0236649",
+  "inner_inventory_verified": true
 }

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "native": true,
+  "batch_sha256": "d269f561a18736dd9b1b52ffd43b7814220a803a28a7c2c689412c03f6f85dff",
+  "source_sha256": {
+    "original": "0c53eecf89d52f19fc62b350b34ff1daa19be6fbda4f9533e4a0f827a3ba2a02",
+    "candidate": "3fc7394b3ae1ff50122e6c9ac5c2d2031ec8de9c4fe49bcfef7855a687244de9"
+  },
+  "exact_original_alpha1": true,
+  "exact_critic_losses_and_gradients": true,
+  "exact_priority_and_targets": true,
+  "exact_rng_after": true,
+  "alpha0_policy_value_only": true,
+  "nonfinite_injections_rejected": 2,
+  "metrics": {
+    "value_gradient_norm": 15.221536232460036,
+    "return_gradient_norm": 18.722139230875943,
+    "gradient_dot": 265.91138462254565,
+    "gradient_cosine": 0.9330887966842976,
+    "valid_advantage_elements": 256,
+    "opposite_advantage_signs": 49,
+    "value_advantage_rms": 0.14141853238203214,
+    "return_advantage_rms": 0.19607314061853506
+  },
+  "constructor_model_config_sha256": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c",
+  "torch": "2.7.0+cu126",
+  "gpu_uuid": "d54de0cb-8cae-9b13-2ff8-f0fb65a6df8a",
+  "limitation": "1つの固定batchの因果切分け。学習全体の改善/全batchの勾配対立を保証しない。"
+}
