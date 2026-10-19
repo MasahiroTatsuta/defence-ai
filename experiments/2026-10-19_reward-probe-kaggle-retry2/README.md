@@ -1,3 +1,5 @@
+**追記：残6戦も完了し、全8戦・4対を検証済み。[最新の全体結果](../2026-10-19_reward-probe-remaining/result.md)。以下は最初2戦完了時点の記録。**
+
 # D0 最初2戦の実測・全回収完了
 
 [結果と検査範囲](result.md) / [全体完了票](overall_completion.json) / [項目別報酬CSV](term_summary/terms.csv)
