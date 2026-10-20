@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 119,
+  "stage": "batch",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "batch: [{'path': '/x', 'shape': [2, 3], 'dtype': 'torch.float32', 'nan': 1, 'positive_inf': 0, 'negative_inf': 0}]",
+  "traceback": "Traceback (most recent call last):\n  File \"/kaggle/working/reward_r1_main_retry1_20261020T033324Z/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/kaggle/working/reward_r1_main_retry1_20261020T033324Z/repo/handyrl/train.py\", line 281, in train\n    self.diagnostic.begin(batch, hidden)\n  File \"/kaggle/working/reward_r1_main_retry1_20261020T033324Z/helpers/numeric_diagnostics.py\", line 117, in begin\n    self.check('batch',batch);self.check('hidden',hidden)\n  File \"/kaggle/working/reward_r1_main_retry1_20261020T033324Z/helpers/numeric_diagnostics.py\", line 105, in check\n    raise NumericFailure(stage+': '+str(bad[:3]))\nnumeric_diagnostics.NumericFailure: batch: [{'path': '/x', 'shape': [2, 3], 'dtype': 'torch.float32', 'nan': 1, 'positive_inf': 0, 'negative_inf': 0}]\n",
+  "snapshot_saved": true
+}

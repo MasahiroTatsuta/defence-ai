@@ -1,0 +1,12 @@
+:job_id:01000000
+/tmp/r1_gpu_reward_r1_main_retry1_20261020T033324Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+:actor_name:PoolLearner
+/tmp/r1_gpu_reward_r1_main_retry1_20261020T033324Z/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+Unhandled error (suppress with 'RAY_IGNORE_UNHANDLED_ERRORS=1'): [36mray::PrioritizedReplayBuffer.add_episodes()[39m (pid=611, ip=172.19.2.2, actor_id=ae8dc5ca9dafbc62e17177ee01000000, repr=<handyrl.ReplayBuffer.PrioritizedReplayBuffer object at 0x7aa331f4c460>)
+  File "/kaggle/working/reward_r1_main_retry1_20261020T033324Z/repo/handyrl/ReplayBuffer.py", line 50, in add_episodes
+    moments_all = sum([cloudpickle.loads(bz2.decompress(ms)) for ms in ray.get(ep['moment'])], [])
+ray.exceptions.OwnerDiedError: Failed to retrieve object 00168d6b6bf23526ba4adc03678d4a963bcf26130100000003e1f505. To see information about where this ObjectRef was created in Python, set the environment variable RAY_record_ref_creation_sites=1 during `ray start` and `ray.init()`.
+
+The object's owner has exited. This is the Python worker that first created the ObjectRef via `.remote()` or `ray.put()`. Check cluster logs (`/tmp/ray/session_latest/logs/*16a810a3371130a2cbebfc8d02e0035a2948b9586ff080c6e25c4d28*` at IP address 172.19.2.2) for more information about the Python worker failure.
