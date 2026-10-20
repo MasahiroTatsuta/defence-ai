@@ -87,20 +87,23 @@ def input_status(spec,ref,credential,snap):
     slug=ref.split('/')[-1]
     try:result=get(API+'/kernels/status?'+query(slug),credential)
     except HTTPError as exc:
-        if exc.code!=404 or ref!=spec['kernel_inputs'][0]:raise
-        # Saved Input226 is pullable as v1 while its live-session status returns 404.
-        # Check the current saved output manifest against the original exact hash instead.
+        if exc.code!=404 or ref not in spec['archived_input_proofs']:raise
+        # Saved v1 Inputs can remain available while live-session status returns 404.
+        # Check current saved output manifests against exact retained-original hashes.
         files,_=fetch_files(OWNER,slug,credential)
-        candidates=[r for r in files if (r.get('fileName') or r.get('fileNameNullable','')).endswith('/bundle_manifest.json')]
-        if len(candidates)!=1:raise ValueError('archived bundle output manifest missing/ambiguous')
-        entry,=candidates
-        with urllib.request.urlopen(entry.get('url') or entry['urlNullable'],timeout=60) as response:data=response.read(4*1024**2+1)
-        if len(data)>4*1024**2 or hashlib.sha256(data).hexdigest()!=spec['bundle_manifest_sha256']:
-            raise ValueError('archived saved Input manifest SHA differs')
-        (snap/'input226_bundle_manifest.json').write_bytes(data)
-        save(snap/'input226_output-list.json',[{k:v for k,v in r.items() if 'url' not in k.lower()} for r in files])
+        checked=[]
+        for pin in spec['archived_input_proofs'][ref]:
+            candidates=[r for r in files if ((r.get('fileName') or r.get('fileNameNullable',''))==pin['file_name'] if 'file_name' in pin else (r.get('fileName') or r.get('fileNameNullable','')).endswith(pin['suffix']))]
+            if len(candidates)!=1:raise ValueError('archived saved output manifest missing/ambiguous')
+            entry,=candidates
+            with urllib.request.urlopen(entry.get('url') or entry['urlNullable'],timeout=60) as response:data=response.read(4*1024**2+1)
+            if len(data)>4*1024**2 or hashlib.sha256(data).hexdigest()!=pin['sha256'] or ('bytes' in pin and len(data)!=pin['bytes']):
+                raise ValueError('archived saved Input manifest SHA differs')
+            name=entry.get('fileName') or entry['fileNameNullable'];(snap/(slug+'_'+Path(name).name)).write_bytes(data)
+            checked.append(dict(file_name=name,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data)))
+        save(snap/(slug+'_output-list.json'),[{k:v for k,v in r.items() if 'url' not in k.lower()} for r in files])
         result=dict(status='archived_saved_output_verified',live_status_http_code=404,version=1,
-            bundle_manifest_sha256=hashlib.sha256(data).hexdigest(),live_session_not_found=True,
+            verified_files=checked,live_session_not_found=True,
             meaning='saved output proof, not an API complete status; full bundle SHA verified again on Kaggle')
     save(snap/(slug+'-status.json'),result)
     if result['status'] not in ('complete','archived_saved_output_verified'):raise ValueError('Input not terminal/verified saved output')

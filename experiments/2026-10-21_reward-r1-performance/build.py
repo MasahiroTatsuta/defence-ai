@@ -42,6 +42,18 @@ def build():
         retry_evidence_reserve_bytes=review['retry_evidence_reserve_bytes'],
         time_caps_seconds=dict(exploration=86400,confirmation=172800),free_disk_bytes=10*1024**3,
         original_forecast_bytes=review['scenarios'][1]['total_retained_bytes'],api_reserve_per_attempt_bytes=1024**2)
+    spec['archived_input_proofs']={spec['kernel_inputs'][0]:[dict(suffix='/bundle_manifest.json',sha256=spec['bundle_manifest_sha256'])]}
+    for ref,directory in (
+        (spec['kernel_inputs'][1],'2026-10-17_gpu-pool-main'),
+        (spec['kernel_inputs'][2],'2026-10-20_reward-r1-main-retry2'),
+        (spec['kernel_inputs'][3],'2026-10-20_reward-r1-cpu-first')):
+        archive=ROOT/'experiments'/directory/'job01/recovered';native,=(archive/'files').iterdir();entries=read(archive/'inventory.json')
+        pins=[]
+        for name in ('completion.json','evidence_inventory.json'):
+            source=native/name;relative=str(source.relative_to(archive))
+            assert sha(source)==entries[relative]['sha256']
+            pins.append(dict(file_name=str(source.relative_to(archive/'files')),sha256=sha(source),bytes=source.stat().st_size))
+        spec['archived_input_proofs'][ref]=pins
     save(HERE/'campaign.json',spec)
     save(HERE/'build_manifest.json',dict(campaign_sha256=sha(HERE/'campaign.json'),
         sources_sha256={p.name:sha(p) for p in HERE.glob('*.py')},
