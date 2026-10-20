@@ -1,0 +1,33 @@
+{
+  "status": "preregistered_before_native",
+  "diagnostic_matches": 12,
+  "benchmark_matches": 6,
+  "seed": 26110102,
+  "exact_performance_cards": 1770,
+  "performance_started": false,
+  "performance_auto_release": false,
+  "native_pass_requires": [
+    "12 complete matches, zero errors/missing/duplicates",
+    "4 native triples with same CPU/initial physics/public RNG",
+    "C0 Input295 hash/CRC/all13 members match; no ZIP created in output",
+    "all official actions and factory+first<3s; RSS<7.5GiB; CPU4; no warmup",
+    "actual4cells/offline/Input/helper/package SHA/full API raw coverage",
+    "native output<=128MiB"
+  ],
+  "resource_review": {
+    "primary_sensitivity_multiplier": 1.25,
+    "stress_multiplier": 1.5,
+    "stress_is_not_acceptance_criterion": true,
+    "time_caps_hours": {
+      "exploration": 24,
+      "confirmation": 48
+    },
+    "output_cap_bytes": 5368709120,
+    "max_parallel": 5,
+    "use_max_per_observed_variant_opponent_color": true,
+    "include_all_retained_r1_success_and_failure_raw": true,
+    "future_zip_evidence_reserve_bytes": 134217728,
+    "retry_evidence_reserve_bytes": 134217728,
+    "scope": "point and x1.25 must fit; x1.5 reported; unmeasured assumptions remain explicit; no guarantee from one diagnostic seed"
+  }
+}
