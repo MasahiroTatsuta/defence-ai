@@ -1,3 +1,9 @@
+**294 v1が新8疎通/CPU検査を通過し本学習driver開始（2026-10-20、連続監視中）**: SSE OUT1195.444でsmoke_pair終了、1205.462でsmoke CPU検査終了、1205.974でmain_pair開始を確認（約04:14 UTC）。新疎通上限1423.9秒内で全8戦/各32更新/GPU固定batch/CPU strict/replayゲートを通過した段階。R0→R1 fresh C0/各10800秒/同単一T4、固定seed/相手/1000保存更新・epoch3/スコアを使わない選択/累計8hは維持。群別完走・更新・候補/全SHAの確定は全回収後。main-retry2/watch_state.jsonとlive/events.jsonlが最新、30秒GET/SSE/5分無応答検出/caffeinateとCodexで終了・全回収・独立監査まで継続。性能/投稿0。
+[最新実行と開始証拠](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
+
+**R0/R1本学習の所有者寿命修正版294 v1を起動（2026-10-20、監視中）**: 失敗292/293の全405原本を保持し、retry2のworker handle保持/疎通残余timeout・軽量26件・runtime差分照合後、03:53 UTCにdefence-ai294 v1へPOST一度。実4セル/Private/T4/Internet/image/Input一致をGET確認。学習コード/重み/seed/固定相手/各3h/保存1000更新・epoch3/累計8hは維持、新8疎通を最初から実施し全GPU・CPU検査後だけmainへ。既消費3172.483秒、Notebook25627秒、両main/ready/drain/最終CPU23700秒を予約。30秒GET/SSE/5分無応答検出/caffeinateとCodexで終了・全回収まで継続。正本はmain-retry2/watch_state.json・live/state.json・response_watch/state.json・job01回収票。性能/投稿0。
+[最新実行・修正・条件](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
+
 **R0/R1のreplay所有者競合を修正しretry2を準備（2026-10-20）**: 293はR0疎通4完走/32更新後、元notifyWorkerShutdownのhandle popによりreplay ObjectRef所有者が終了してOwnerDiedError、reportもtimeout。全282出力＋API5＝287原本/34,312,236 bytesを独立照合し373d44d5で保存、全監視終了、疎通合格/本学習開始0。retry2はworker handleをLearner/Ray終了までtuple保持し、feed順序・train.py/ReplayBuffer.py・固定比較条件は不変。GPU実累計3172.483秒/Notebook25627秒。両3h/ready/drain/CPU検査23700秒と最後60秒を維持し、fresh8疎通の上限を既存min(1800,残時間−PAIR)へ合わせる。常に1800秒全枠を残す旧保守ゲートのみ見直し、8完走/各32更新/全GPU・CPU検査を残余期限までに要求。軽量26件合格、旧寿命競合/修正・1500秒時もfull pair予約維持を回帰。次は新規preflight/POST→連続監視/全回収。性能/投稿0。
 [修正・境界・変更照合](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
 

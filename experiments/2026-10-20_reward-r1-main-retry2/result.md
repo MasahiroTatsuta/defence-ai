@@ -4,6 +4,10 @@
 
 GPU実累計3172.483秒を含め、Notebook上限25627秒。両3h/ready/drain/最終CPU検査用23700秒と最後60秒を確保し、準備後に残る疎通時間内ですべての疎通ゲートを通らなければ本学習を始めない。元の「常に1800秒全枠を事前確保する」保守ゲートは変更したが、既存min計算の実timeoutは厳しくなる。時間/合格条件の短縮や失敗試合の流用はしない。
 
-旧[292失敗全118原本](../2026-10-20_reward-r1-main/failure_audit.json)・[293失敗全287原本](../2026-10-20_reward-r1-main-retry1/failure_audit.json)・元の[比較条件](../2026-10-20_reward-r1-main/result.md)を参照。CPU性能評価・投稿は範囲外。新保存版は未起動。
+旧[292失敗全118原本](../2026-10-20_reward-r1-main/failure_audit.json)・[293失敗全287原本](../2026-10-20_reward-r1-main-retry1/failure_audit.json)・元の[比較条件](../2026-10-20_reward-r1-main/result.md)を参照。CPU性能評価・投稿は範囲外。新defence-ai294 v1（kernel139735475）を03:53 UTCにPOST一度。実4セル/Private/T4/Internet/image/InputをGET照合、30秒GET/SSE/300秒無応答検出/caffeinateで終端・全回収まで監視中。実開始・疎通/本学習成功は未確定。
 
 軽量26件合格。実release/元notifyWorkerShutdownのASTで旧所有者消滅と修正後保持を再現し、疎通1500秒枠でもmain/最終検査23700秒を確保することを確認した。ローカルnative/Ray/model起動0。[変更照合](retry_change_audit.json)ではruntime差分をhook・GPU消費票・出力先のみと確認し、train.py/ReplayBuffer.py・4群configの出力先以外はbyte一致。
+
+## 本学習開始のSSE確認（04:14 UTC）
+
+SSE OUT1195.444でfresh8疎通終了、OUT1205.462でCPU検査終了、OUT1205.974でmain_pair.log開始を確認した（[開始観測票](main_start_observation.json)）。新8疎通の実上限1423.9秒に対し、GPU pairは約741.9秒・CPU検査約10.0秒で完了し、本学習2群と最終検査用23700秒の予約を維持して進んだ。R0→R1各10800秒のdriverが実行中。群別更新数/完走数/候補重みの合格認定は全出力回収後に行う。

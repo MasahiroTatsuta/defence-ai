@@ -1,3 +1,7 @@
+## 2026-10-20 294 v1のfresh8疎通・CPU検査を通過し本学習開始
+
+ソースa59fd05e/実行固定4b25f94eでdefence-ai294 v1（kernel139735475）へ03:53 UTCにPOST一度、保存実4セル/Private/T4/Internet/image/Input照合。準備約453秒後、疎通上限1423.9秒・main/最終検査予約23700秒を表示。fresh8 GPU pair約741.9秒とCPU strict/replay検査約10.0秒を通過し、SSE OUT1205.974でmain_pair開始（約04:14 UTC）。R0→R1各3h・同T4・fresh C0・固定条件を維持。開始の観測であり、群別完走/更新/候補/全SHAの合格認定は全出力回収後に行う。連続監視/全回収を継続し、性能評価/投稿へ進めない。[実行とSSE証拠](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。
+
 ## 2026-10-20 replay ObjectRef所有者を保持し、疎通上限の予約計算を整合
 
 293失敗全287原本を373d44d5へ保存。生成worker終了時にLearner.workers.popが最後のactor handleを失い、async replay addのray.getより先にownerが消えた。report mutex/drainは欠損を検出するが所有者寿命を守れない。retry2はrelease時にtupleでactor handleを保持し、元feed/worker/ReplayBuffer/trainの順序・byteを変更しない。実AST/weakref回帰で旧handle pop後消滅と修正版生存、Learner破棄時解放を確認。
