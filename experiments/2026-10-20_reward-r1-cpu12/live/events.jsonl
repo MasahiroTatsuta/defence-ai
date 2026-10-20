@@ -1,0 +1,55 @@
+{"stream_name": "stderr", "time": 12.047602412, "data": "0.01s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name": "stderr", "time": 12.047667323, "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name": "stderr", "time": 12.047673131, "data": "0.00s - to python to disable frozen modules.\n"}
+{"stream_name": "stderr", "time": 12.047677112, "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name": "stderr", "time": 13.162091073, "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name": "stderr", "time": 13.162137493, "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name": "stderr", "time": 13.162142648, "data": "0.00s - to python to disable frozen modules.\n"}
+{"stream_name": "stderr", "time": 13.162145582, "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name": "stdout", "time": 42.482592379, "data": "R0/R1 CPU12 resource保存先: /kaggle/working/r1_cpu12_resource_20261020T134435Z_f51b22 今回 12 カード。C0/R0/R1 cold診断。性能加算0。\n"}
+{"stream_name": "stdout", "time": 42.565621628, "data": "開始: restore_runtime.log\n"}
+{"stream_name": "stdout", "time": 72.611401756, "data": "restore_runtime.log 実行中 / 経過 0.5 分\n"}
+{"stream_name": "stdout", "time": 102.627948143, "data": "restore_runtime.log 実行中 / 経過 1.0 分\n"}
+{"stream_name": "stdout", "time": 132.651041832, "data": "restore_runtime.log 実行中 / 経過 1.5 分\n"}
+{"stream_name": "stdout", "time": 162.673067238, "data": "restore_runtime.log 実行中 / 経過 2.0 分\n"}
+{"stream_name": "stdout", "time": 192.703868935, "data": "restore_runtime.log 実行中 / 経過 2.5 分\n"}
+{"stream_name": "stdout", "time": 222.738929421, "data": "restore_runtime.log 実行中 / 経過 3.0 分\n"}
+{"stream_name": "stdout", "time": 252.734459005, "data": "restore_runtime.log 実行中 / 経過 3.5 分\n"}
+{"stream_name": "stdout", "time": 261.762494809, "data": "完了: restore_runtime.log\n"}
+{"stream_name": "stdout", "time": 261.764577582, "data": "開始: environment.log\n"}
+{"stream_name": "stdout", "time": 291.798175836, "data": "environment.log 実行中 / 経過 0.5 分\n"}
+{"stream_name": "stderr", "time": 295.393945093, "data": "Traceback (most recent call last):\n"}
+{"stream_name": "stderr", "time": 295.393996598, "data": "  File \"<string>\", line 1, in <module>\n"}
+{"stream_name": "stderr", "time": 295.39400476, "data": "  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+{"stream_name": "stderr", "time": 295.395483443, "data": "    raise_for_execution_errors(nb, output_path)\n"}
+{"stream_name": "stderr", "time": 295.395548585, "data": "  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+{"stream_name": "stderr", "time": 295.395722075, "data": "    raise error\n"}
+{"stream_name": "stderr", "time": 295.396125132, "data": "papermill.exceptions.PapermillExecutionError: \n"}
+{"stream_name": "stderr", "time": 295.396152329, "data": "---------------------------------------------------------------------------\n"}
+{"stream_name": "stderr", "time": 295.396158819, "data": "Exception encountered at \"In [2]\":\n"}
+{"stream_name": "stderr", "time": 295.396163483, "data": "---------------------------------------------------------------------------\n"}
+{"stream_name": "stderr", "time": 295.396168405, "data": "RuntimeError                              Traceback (most recent call last)\n"}
+{"stream_name": "stderr", "time": 295.396173643, "data": "/tmp/ipykernel_15/3132662817.py in <cell line: 0>()\n"}
+{"stream_name": "stderr", "time": 295.396209963, "data": "      8         PIP_NO_INDEX='1',PIP_DISABLE_PIP_VERSION_CHECK='1',LOSS_DIAGNOSTICS_SESSION=OUT.name)\n"}
+{"stream_name": "stderr", "time": 295.396214563, "data": "      9     env.pop('PIP_CONSTRAINT',None); env.pop('PIP_REQUIREMENT',None)\n"}
+{"stream_name": "stderr", "time": 295.396218818, "data": "---> 10     run([PY,str(HELPERS/'check_runtime.py'),str(OUT/'environment.json'),str(OUT/'distribution_manifest.json'),str(DIST)],\n"}
+{"stream_name": "stderr", "time": 295.396222794, "data": "     11         OUT/'environment.log',timeout=300,deadline=DEADLINE,cwd=REPO,env=env)\n"}
+{"stream_name": "stderr", "time": 295.39622695, "data": "     12     assert read(OUT/'environment.json')==SPEC['bundle_environment']\n"}
+{"stream_name": "stderr", "time": 295.396230677, "data": "\n"}
+{"stream_name": "stderr", "time": 295.39623458, "data": "/kaggle/working/r1_cpu12_resource_20261020T134435Z_f51b22/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+{"stream_name": "stderr", "time": 295.396238399, "data": "     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+{"stream_name": "stderr", "time": 295.396242177, "data": "     52             if proc.returncode != 0:\n"}
+{"stream_name": "stderr", "time": 295.396245603, "data": "---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+{"stream_name": "stderr", "time": 295.396249739, "data": "     54         finally:\n"}
+{"stream_name": "stderr", "time": 295.396253288, "data": "     55             if proc is not None:\n"}
+{"stream_name": "stderr", "time": 295.396256611, "data": "\n"}
+{"stream_name": "stderr", "time": 295.396259953, "data": "RuntimeError: 終了コード1: /kaggle/working/r1_cpu12_resource_20261020T134435Z_f51b22/environment.log\n"}
+{"stream_name": "stderr", "time": 295.396263833, "data": "\n"}
+{"stream_name": "stderr", "time": 298.853248123, "data": "/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+{"stream_name": "stderr", "time": 298.853306868, "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+{"stream_name": "stderr", "time": 299.132635574, "data": "/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+{"stream_name": "stderr", "time": 299.132684809, "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+{"stream_name": "stderr", "time": 300.03777896, "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+{"stream_name": "stderr", "time": 300.506405616, "data": "[NbConvertApp] Writing 895199 bytes to __notebook__.ipynb\n"}
+{"stream_name": "stderr", "time": 304.368244523, "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+{"stream_name": "stderr", "time": 308.622277385, "data": "[NbConvertApp] Writing 4252823 bytes to __results__.html\n"}
