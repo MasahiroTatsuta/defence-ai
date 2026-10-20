@@ -1,3 +1,9 @@
+## 2026-10-20 replay ObjectRef所有者を保持し、疎通上限の予約計算を整合
+
+293失敗全287原本を373d44d5へ保存。生成worker終了時にLearner.workers.popが最後のactor handleを失い、async replay addのray.getより先にownerが消えた。report mutex/drainは欠損を検出するが所有者寿命を守れない。retry2はrelease時にtupleでactor handleを保持し、元feed/worker/ReplayBuffer/trainの順序・byteを変更しない。実AST/weakref回帰で旧handle pop後消滅と修正版生存、Learner破棄時解放を確認。
+
+失敗実消費を含めGPU3172.483秒、残25627秒。従来の「準備後もfresh smoke最大1800秒を全枠確保」では準備67秒しか許されないが、smokeは固定8戦/各32更新と全検査を完了するゲートであり1800秒学習の要求ではない。両main/ready/drain/最終検査23700秒と最後60秒を先に確保し、既存のsmoke_deadline=min(DEADLINE−PAIR,now+1800)を実timeoutとして使う。1800秒を超えず、残枠が短い場合はより厳しい期限内に同じ全疎通条件を要求する。部分疎通の流用/各3h短縮/8h拡張/最低保存境界の変更はしない。回帰26件合格、runtime差分はhook/GPU消費票/出力先だけ。[結果・照合](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。
+
 ## 2026-10-20 本学習292の参照失敗を全回収し隔離回帰を追加
 
 292 v1はセル1でprior_inputをimportできず停止。OUT/helpersだけが検索対象で、ローカル4セル検査には親HEREが残った。全118原本/5,929,706 bytes・内側111・準備107ソース・保存実コード/metadataを独立照合し、失敗/lock保持、完走/更新0。旧全監視終了。修正前d9204965を保存し、新main-retry1へソースのみ複製、OUT検索追加1行と-I別Python回帰を追加して24件合格。旧失敗のModuleNotFoundErrorを実再現し、修正後に実prior_inputで291全ファイルSHAを確認した。学習実装・各3h・seed・保存境界・8h上限は保持し、失敗24秒控除後26288秒で再起動を準備。[失敗](../experiments/2026-10-20_reward-r1-main/failure_audit.json) / [修正](../experiments/2026-10-20_reward-r1-main-retry1/result.md)。

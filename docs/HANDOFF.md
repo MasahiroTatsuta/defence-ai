@@ -1,3 +1,6 @@
+**R0/R1のreplay所有者競合を修正しretry2を準備（2026-10-20）**: 293はR0疎通4完走/32更新後、元notifyWorkerShutdownのhandle popによりreplay ObjectRef所有者が終了してOwnerDiedError、reportもtimeout。全282出力＋API5＝287原本/34,312,236 bytesを独立照合し373d44d5で保存、全監視終了、疎通合格/本学習開始0。retry2はworker handleをLearner/Ray終了までtuple保持し、feed順序・train.py/ReplayBuffer.py・固定比較条件は不変。GPU実累計3172.483秒/Notebook25627秒。両3h/ready/drain/CPU検査23700秒と最後60秒を維持し、fresh8疎通の上限を既存min(1800,残時間−PAIR)へ合わせる。常に1800秒全枠を残す旧保守ゲートのみ見直し、8完走/各32更新/全GPU・CPU検査を残余期限までに要求。軽量26件合格、旧寿命競合/修正・1500秒時もfull pair予約維持を回帰。次は新規preflight/POST→連続監視/全回収。性能/投稿0。
+[修正・境界・変更照合](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
+
 **R0/R1本学習の修正版293 v1を起動（2026-10-20、監視中）**: 292起動失敗全原票を保存した9358d238後、abec0bbfで新実行固定し03:34 UTCにdefence-ai293 v1へPOST一度。実4セル/Private/T4/Internet/image/Input照合。セル1のOUT参照を修正・隔離回帰を含む軽量24件合格、学習式/各3h/fresh C0/同UUID/seed/最低保存1000更新・epoch3/累計8hを維持。旧292の24秒も控除しNotebook26288秒。30秒GET/SSE/5分無応答検出/caffeinateとCodexで終端・全回収・監査まで継続。最新正本はmain-retry1/watch_state.json・live/state.json・response_watch/state.json・job01回収票。性能/投稿0。
 [最新実行](../experiments/2026-10-20_reward-r1-main-retry1/result.md)。以下は履歴。
 
