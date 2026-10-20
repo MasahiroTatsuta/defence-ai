@@ -168,6 +168,16 @@ class Performance(unittest.TestCase):
             bad=copy.deepcopy(spec);bad['archived_input_proofs'][spec['kernel_inputs'][0]][0]['sha256']='0'*64
             with self.assertRaises(ValueError):launch.input_status(bad,bad['kernel_inputs'][0],'placeholder',out)
             with self.assertRaises(HTTPError):launch.input_status(spec,spec['kernel_inputs'][1],'placeholder',out)
+    def test_post_guard_pins_four_inputs_and_never_posts_twice(self):
+        import io,json,launch
+        with tempfile.TemporaryDirectory() as tmp,patch.object(launch,'ROOT',Path(tmp)),patch.object(launch,'frozen'),patch.object(launch,'token',return_value='placeholder'),patch.object(launch,'current',return_value={'status':'running'}),patch.object(launch.subprocess,'run') as git,patch.object(launch.urllib.request,'urlopen',side_effect=lambda *a,**k:io.BytesIO(b'{"versionNumber":1,"kernelId":1}')) as post:
+            a=Path(tmp)/'attempt';save(a/'spec.json',self.spec);save(a/'release.json',self.release);save(a/'notebook.ipynb',{'cells':[]})
+            save(a/'job01/execution.json',dict(slug='fixture',notebook_sha256=sha(a/'notebook.ipynb'),spec_sha256=sha(a/'spec.json'),release_sha256=sha(a/'release.json')))
+            launch.push(a)
+            args=git.call_args.args[0]
+            self.assertEqual(args[5:],['attempt/notebook.ipynb','attempt/spec.json','attempt/release.json','attempt/job01/execution.json'])
+            with self.assertRaises(FileExistsError):launch.push(a)
+            self.assertEqual(post.call_count,1)
 
 
 if __name__=='__main__':

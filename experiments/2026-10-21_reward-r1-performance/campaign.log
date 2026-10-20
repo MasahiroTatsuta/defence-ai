@@ -23,3 +23,20 @@ Traceback (most recent call last):
   File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/launch.py", line 32, in frozen
     for name,pin in manifest['sources_sha256'].items():assert sha(HERE/name)==pin,'source changed: '+name
 AssertionError: source changed: build.py
+  ... 127 件
+  ... 500 件
+  ... 1000 件
+  ... 1500 件
+  ... 1756 件
+  ... 500 件
+  ... 1000 件
+  ... 1500 件
+  ... 1521 件
+  ... 113 件
+2026-10-20T15:39:43.898000+00:00 preflight_or_resource_limit: CalledProcessError: Command '['git', 'diff', '--exit-code', 'HEAD', '--', 'experiments/2026-10-21_reward-r1-performance/runs/001_exploration_primary_001_a01']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/campaign.py", line 167, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/campaign.py", line 116, in main
+    save(path,state);time.sleep(30);continue
+KeyboardInterrupt

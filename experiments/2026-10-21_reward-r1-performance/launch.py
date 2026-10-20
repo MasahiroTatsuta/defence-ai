@@ -161,7 +161,7 @@ def preflight(job,states,stage_deadline,attempt):
 def commit_attempt(attempt):
     paths=[attempt/n for n in ('notebook.ipynb','spec.json','release.json','job01/execution.json')]
     subprocess.run(['git','add','--',*[str(p.relative_to(ROOT)) for p in paths]],cwd=ROOT,check=True)
-    subprocess.run(['git','commit','--quiet','-m','Freeze R1 performance attempt '+attempt.name],cwd=ROOT,check=True)
+    subprocess.run(['git','commit','--quiet','-m','Freeze R1 performance attempt '+attempt.name,'--',*[str(p.relative_to(ROOT)) for p in paths]],cwd=ROOT,check=True)
 
 
 def current(attempt):
@@ -177,7 +177,8 @@ def current(attempt):
 def push(attempt):
     frozen();attempt=Path(attempt);dest=attempt/'job01';execution=read(dest/'execution.json');spec=read(attempt/'spec.json')
     for name,pin in [('notebook.ipynb','notebook_sha256'),('spec.json','spec_sha256'),('release.json','release_sha256')]:assert sha(attempt/name)==execution[pin]
-    subprocess.run(['git','diff','--exit-code','HEAD','--',str(attempt.relative_to(ROOT))],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
+    fixed=[attempt/n for n in ('notebook.ipynb','spec.json','release.json','job01/execution.json')]
+    subprocess.run(['git','diff','--exit-code','HEAD','--',*[str(p.relative_to(ROOT)) for p in fixed]],cwd=ROOT,check=True,stdout=subprocess.DEVNULL)
     request=dict(id=0,slug=OWNER+'/'+execution['slug'],newTitle=execution['slug'],text=json.dumps(read(attempt/'notebook.ipynb'),ensure_ascii=False),
         language='python',kernelType='notebook',isPrivate=True,enableGpu=False,enableTpu=False,enableInternet=False,
         datasetDataSources=[spec['dataset_input']],kernelDataSources=spec['kernel_inputs'],competitionDataSources=[],modelDataSources=[],
