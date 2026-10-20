@@ -15,3 +15,7 @@ SSE OUT1195.444でfresh8疎通終了、OUT1205.462でCPU検査終了、OUT1205.9
 ## ユーザー指定の最小AI使用モード
 
 「最低限でお願い（2時間であと10%くらいしか使えない）」によりAIの定期poll/報告を終了し、既存watch/SSE/無応答検出/caffeinateによるスクリプト監視・終端の全出力回収/独立監査は継続する。補助event gateのみ終了。Codex自身の連続原因調査・修正・再POSTは稼働していない。成功/失敗の回収結果はjob01/recovery_report.jsonまたはfailure_recovery.json、監視実態はwatch_state.jsonを確認する。失敗時は原票/lockを保持し、次の対話で原因確認する。比較条件/各3h/累計8hは変更しない。状態確認は[minimal_mode.json](minimal_mode.json)。
+
+## 全回収・監査完了（10:34 UTC）
+
+本学習はR0 127戦/R1 95戦、各10800秒で完了。全1526原本/140,925,352 bytesを回収し独立監査合格。元smoke時計のfloat厳密等値判定だけを別checkerでULP補正し、原本・学習条件・凍結ソースは不変。GPU累計26325.827秒で8h以内、全監視終了。正本は[job01/recovery_report.json](job01/recovery_report.json)と[補正根拠・完了記録](../2026-10-20_reward-r1-main-finalcheck/result.md)。watch_state.failedは補正前の履歴を保持。性能優劣は未評価。

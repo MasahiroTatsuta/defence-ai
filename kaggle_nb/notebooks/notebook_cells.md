@@ -1,3 +1,6 @@
+**R0/R1本学習294の全回収・監査完了（2026-10-20 10:34 UTC）**: 各10800秒、R0 127戦/総13917更新/候補13855・epoch30、R1 95戦/総14174更新/候補13936・epoch22。新8疎通込み230戦、全1526原本/140,925,352 bytesの全SHA・実コード/Input/同GPU/時計/seed/候補/CPU strict/replay/初期物理95対を照合。自動監査のsmoke float厳密等値停止を別finalcheck/verify.pyでULPだけ補正し全監査合格、原本/凍結ソース/各3h/採否/8hは不変。GPU累計26325.827秒/予約0、全監視終了。元watch_state.failedは補正前履歴、正本はmain-finalcheck/completion.jsonとmain-retry2/job01/recovery_report.json。性能比較/投稿0。
+[完了票と補正根拠](../../experiments/2026-10-20_reward-r1-main-finalcheck/result.md)。以下は履歴。
+
 **R0/R1本学習294 v1を実行中（2026-10-20）**: [reward_r1_main_retry2.ipynb](reward_r1_main_retry2.ipynb)をソースa59fd05e/実行4b25f94eで起動。旧292はimport、293はreplay所有者競合で失敗し全405原本を回収・保存。OUT検索とworker actor handle寿命を修正、軽量26件/設定・学習byte差分照合合格。新8疎通とCPU検査を通過してSSE OUT1205.974（約04:14 UTC）にmain_pair開始。fresh C0からR0→R1各10800秒・同T4/固定seed・相手/各16完走・保存1000更新・epoch3/スコアなし選択/全回収を維持。既消費3172.483秒を含む8h上限、Notebook25627秒、両mainと検査23700秒を予約し、新疎通上限は残余内1423.9秒・実約752秒で終了。最新はmain-retry2/watch_state.json・live/events.jsonl・job01回収票。30秒GET/SSE/300秒無応答検出/caffeinateとCodexで終了・全回収・監査まで継続。群別更新/候補の確定は回収後、性能/投稿0。
 [実行・修正・固定条件](../../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
 

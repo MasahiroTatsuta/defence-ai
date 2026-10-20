@@ -1,3 +1,6 @@
+**R0/R1本学習294の全回収・監査完了（2026-10-20 10:34 UTC）**: 各10800秒、R0 127戦/総13917更新/候補13855・epoch30、R1 95戦/総14174更新/候補13936・epoch22。新8疎通込み230戦、全1526原本/140,925,352 bytesの全SHA・実コード/Input/同GPU/時計/seed/候補/CPU strict/replay/初期物理95対を照合。自動監査のsmoke float厳密等値停止を別finalcheck/verify.pyでULPだけ補正し全監査合格、原本/凍結ソース/各3h/採否/8hは不変。GPU累計26325.827秒/予約0、全監視終了。元watch_state.failedは補正前履歴、正本はmain-finalcheck/completion.jsonとmain-retry2/job01/recovery_report.json。性能比較/投稿0。
+[完了票と補正根拠](../experiments/2026-10-20_reward-r1-main-finalcheck/result.md)。以下は履歴。
+
 **294本学習はスクリプト監視へ移行（2026-10-20、ユーザーのAI使用量節約指示）**: 「最低限でお願い（2時間であと10%くらいしか使えない）」によりCodexの定期poll/報告を終了。main-retry2のwatch/SSE/無応答検出/caffeinateは生存確認し、終端の全回収・独立監査は既存watch.pyが自動実行する。補助event gateのみ終了。AI自身の自動原因調査/修正/再POSTは稼働していない。GPU各3h/累計8h/固定比較条件は維持。実態と再開先はwatch_state.json・minimal_mode.json・job01/recovery_report.json（成功）/failure_recovery.json（失敗原票回収）、回収中や監査失敗はwatch_state.status/recovery_exitと原本を確認。Macのスリープ防止はwatch終了まで必要。
 [最小モードと再開先](../experiments/2026-10-20_reward-r1-main-retry2/minimal_mode.json)。以下は履歴。
 
