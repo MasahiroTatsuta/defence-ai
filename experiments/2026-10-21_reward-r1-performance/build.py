@@ -47,9 +47,14 @@ def build():
         (spec['kernel_inputs'][1],'2026-10-17_gpu-pool-main'),
         (spec['kernel_inputs'][2],'2026-10-20_reward-r1-main-retry2'),
         (spec['kernel_inputs'][3],'2026-10-20_reward-r1-cpu-first')):
-        archive=ROOT/'experiments'/directory/'job01/recovered';native,=(archive/'files').iterdir();entries=read(archive/'inventory.json')
+        archive=ROOT/'experiments'/directory/'job01/recovered';native,=(archive/'files').iterdir()
+        archived=archive/('archive_inventory.json' if ref==spec['kernel_inputs'][1] else 'inventory.json')
+        entries=read(archived)
+        if ref==spec['kernel_inputs'][1]:
+            gpu_proof=read(ROOT/'experiments/2026-10-17_gpu-main-recovery/completion.json')
+            assert gpu_proof['status']=='complete' and sha(archived)==gpu_proof['archive_inventory_sha256']
         pins=[]
-        for name in ('completion.json','evidence_inventory.json'):
+        for name in (('inventory.json',) if ref==spec['kernel_inputs'][1] else ('completion.json','evidence_inventory.json')):
             source=native/name;relative=str(source.relative_to(archive))
             assert sha(source)==entries[relative]['sha256']
             pins.append(dict(file_name=str(source.relative_to(archive/'files')),sha256=sha(source),bytes=source.stat().st_size))

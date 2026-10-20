@@ -15,3 +15,11 @@ Traceback (most recent call last):
   File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/campaign.py", line 162, in main
     save(path,state);time.sleep(30)
 KeyboardInterrupt
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/campaign.py", line 167, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/campaign.py", line 99, in main
+    spec=launch.frozen();path=HERE/'state.json';state=read(path) if path.exists() else initial(spec)
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-21_reward-r1-performance/launch.py", line 32, in frozen
+    for name,pin in manifest['sources_sha256'].items():assert sha(HERE/name)==pin,'source changed: '+name
+AssertionError: source changed: build.py

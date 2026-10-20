@@ -171,6 +171,10 @@ class Performance(unittest.TestCase):
 
 
 if __name__=='__main__':
+    manifest=read(HERE/'build_manifest.json')
+    assert manifest['campaign_sha256']==sha(HERE/'campaign.json')
+    for name,pin in manifest['sources_sha256'].items():assert sha(HERE/name)==pin,'rebuild required before testing: '+name
+    for name,pin in manifest['helpers_sha256'].items():assert sha(HERE/'runtime'/name)==pin
     result=unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromTestCase(Performance))
     if not result.wasSuccessful():sys.exit(1)
     save(HERE/'verification.json',dict(status='passed',tests=result.testsRun,build_manifest_sha256=sha(HERE/'build_manifest.json'),native_runs=0,api_posts=0,local_model_ray_runs=0))
