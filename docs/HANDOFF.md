@@ -1,3 +1,6 @@
+**294本学習はスクリプト監視へ移行（2026-10-20、ユーザーのAI使用量節約指示）**: 「最低限でお願い（2時間であと10%くらいしか使えない）」によりCodexの定期poll/報告を終了。main-retry2のwatch/SSE/無応答検出/caffeinateは生存確認し、終端の全回収・独立監査は既存watch.pyが自動実行する。補助event gateのみ終了。AI自身の自動原因調査/修正/再POSTは稼働していない。GPU各3h/累計8h/固定比較条件は維持。実態と再開先はwatch_state.json・minimal_mode.json・job01/recovery_report.json（成功）/failure_recovery.json（失敗原票回収）、回収中や監査失敗はwatch_state.status/recovery_exitと原本を確認。Macのスリープ防止はwatch終了まで必要。
+[最小モードと再開先](../experiments/2026-10-20_reward-r1-main-retry2/minimal_mode.json)。以下は履歴。
+
 **294 v1が新8疎通/CPU検査を通過し本学習driver開始（2026-10-20、連続監視中）**: SSE OUT1195.444でsmoke_pair終了、1205.462でsmoke CPU検査終了、1205.974でmain_pair開始を確認（約04:14 UTC）。新疎通上限1423.9秒内で全8戦/各32更新/GPU固定batch/CPU strict/replayゲートを通過した段階。R0→R1 fresh C0/各10800秒/同単一T4、固定seed/相手/1000保存更新・epoch3/スコアを使わない選択/累計8hは維持。群別完走・更新・候補/全SHAの確定は全回収後。main-retry2/watch_state.jsonとlive/events.jsonlが最新、30秒GET/SSE/5分無応答検出/caffeinateとCodexで終了・全回収・独立監査まで継続。性能/投稿0。
 [最新実行と開始証拠](../experiments/2026-10-20_reward-r1-main-retry2/result.md)。以下は履歴。
 

@@ -11,3 +11,7 @@ GPU実累計3172.483秒を含め、Notebook上限25627秒。両3h/ready/drain/�
 ## 本学習開始のSSE確認（04:14 UTC）
 
 SSE OUT1195.444でfresh8疎通終了、OUT1205.462でCPU検査終了、OUT1205.974でmain_pair.log開始を確認した（[開始観測票](main_start_observation.json)）。新8疎通の実上限1423.9秒に対し、GPU pairは約741.9秒・CPU検査約10.0秒で完了し、本学習2群と最終検査用23700秒の予約を維持して進んだ。R0→R1各10800秒のdriverが実行中。群別更新数/完走数/候補重みの合格認定は全出力回収後に行う。
+
+## ユーザー指定の最小AI使用モード
+
+「最低限でお願い（2時間であと10%くらいしか使えない）」によりAIの定期poll/報告を終了し、既存watch/SSE/無応答検出/caffeinateによるスクリプト監視・終端の全出力回収/独立監査は継続する。補助event gateのみ終了。Codex自身の連続原因調査・修正・再POSTは稼働していない。成功/失敗の回収結果はjob01/recovery_report.jsonまたはfailure_recovery.json、監視実態はwatch_state.jsonを確認する。失敗時は原票/lockを保持し、次の対話で原因確認する。比較条件/各3h/累計8hは変更しない。状態確認は[minimal_mode.json](minimal_mode.json)。
