@@ -137,6 +137,10 @@ def main():
                     try:
                         if start(spec,state,job,True):break
                     except BlockingIOError:pass
+                    except OSError as exc:
+                        note=type(exc).__name__+': '+str(exc)
+                        if state.get('connection_note')!=note:print(stamp(),'preflight_connection_wait',note,flush=True)
+                        state['connection_note']=note
                     except Exception as exc:
                         state['stop_reason']='retry_resource_or_preflight_limit: '+type(exc).__name__+': '+str(exc)
                         print(stamp(),state['stop_reason'],flush=True)
@@ -148,6 +152,10 @@ def main():
                     job=next((j for j in allowed if not state['jobs'][j['id']]['attempts']),None)
                     if job:
                         try:start(spec,state,job)
+                        except OSError as exc:
+                            note=type(exc).__name__+': '+str(exc)
+                            if state.get('connection_note')!=note:print(stamp(),'preflight_connection_wait',note,flush=True)
+                            state['connection_note']=note
                         except Exception as exc:
                             state['stop_reason']='preflight_or_resource_limit: '+type(exc).__name__+': '+str(exc)
                             print(stamp(),state['stop_reason'],flush=True)

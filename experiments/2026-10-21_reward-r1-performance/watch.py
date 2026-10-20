@@ -20,6 +20,8 @@ def main(attempt):
     previous=None
     try:
         while True:
+            if (attempt/'response_watch/retry_request.json').exists() and state.get('remote_status') not in launch.TERMINAL:
+                state['retry_required']=True;save(attempt/'watch_state.json',state)
             try:
                 status=launch.get(launch.API+'/kernels/status?'+launch.query(execution['slug']),launch.token())['status']
                 state.update(remote_status=status,checked_utc=stamp())
