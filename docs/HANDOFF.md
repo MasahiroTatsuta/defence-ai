@@ -1,3 +1,6 @@
+**R0/R1本学習を292 v1へ起動（2026-10-20、監視中）**: live再確認・軽量23件合格、ソースef4a084b/実行固定a90f6d2f後、03:24 UTCにdefence-ai292 v1/kernel139730700へPOST一度。実4セル/Private/T4/Internet/image/Input一致をGET確認。新8疎通とCPU検査後のみfresh C0からR0→R1各10800秒、同単一T4/固定seed/最低保存更新1000・epoch3/累計8hの条件を維持。30秒GET・保存版SSE・300秒無応答検出・caffeinateとCodexで終了/全出力回収/独立監査まで継続。runningだけでは実開始・成功と認定しない。正本はmain/watch_state.json・live/state.json・response_watch/state.json・job01回収票。性能評価/投稿0。
+[現在の実行・条件](../experiments/2026-10-20_reward-r1-main/result.md)。以下は履歴。
+
 **R0/R1本学習の接続・実行条件確認を完了（2026-10-20、未起動）**: 変更前62c972f3、範囲保存d98b156c。291の全回収449原本と検証済みGPU損失/モデル再構築/終了同期を継承し、本学習4セル/driver/native CPU検査/候補2本bind/独立API全回収監査を接続。新8疎通→CPU検査後のみfresh C0/optimizer/replayからR0→R1各10800秒・同単一T4 UUID、内部B/固定H4・C0赤青、main seed26120000〜22047/replay26124001、各16完走/期限内1000保存更新/3epoch以上、スコアを見ず期限内最大更新を維持。mainも最後のfeed同期と4×完走数replay drainを要求。旧R1全5実行terminalをlive確認、GPU予約0/残22.134h、既使用2487.720秒を累計8hから控除しNotebook26312秒。752秒以内の環境準備、新疎通1800秒と両3h/drain/CPU検査時間が確保できなければ短縮せず停止。旧版未停止時の本学習二重予算を拒否し、終端で実GPU消費も8h検査。5分無応答検出/30秒GET/SSE/Macスリープ防止を接続。軽量23件合格（実4セルは外部境界stub、main台帳は合成、native/model/Ray起動0）。Notebook/Kaggle保存版割当/POST/新GPU/本学習/CPU性能/投稿0。次は起動指示時にlive再確認→build/検査/commit→preflight/実行固定→POST一度→終了・全回収。同Notebookのnative本学習はまだ未実測。
 [結果・条件・限界](../experiments/2026-10-20_reward-r1-main/result.md) / [準備完了票](../experiments/2026-10-20_reward-r1-main/readiness_report.json)。以下は履歴。
 

@@ -1,6 +1,6 @@
 # R0/R1本学習用の実行接続
 
-今回の作業は接続・条件確認まで。以下は本学習の起動を依頼された次の工程で使う。
+接続・条件確認後、ユーザーの起動・全回収指示を受けdefence-ai292 v1を起動した。最新は[result.md](result.md)とwatch_state.json。以下は実施した起動手順であり、同じjob01へ再POSTしない。
 
 リポジトリrootで、まずread-only確認・生成・軽量検査・コミットを行う。check_liveはGPU quota/refresh・固定Inputとimage・旧R1実行の終端・ローカル空きを再確認する。予算が変わったら古いNotebookを使わない。
 

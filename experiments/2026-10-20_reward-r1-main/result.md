@@ -1,5 +1,13 @@
 # R0/R1本学習の接続・実行条件確認
 
+## 起動後の状態（2026-10-20、監視中）
+
+ユーザーの「R0/R1本学習の起動・全回収」によりlive再確認・再build・軽量23件合格後、ef4a084bでソースを保存し、a90f6d2fで実行を固定した。2026-10-20 03:24 UTCにdefence-ai292 v1（kernel139730700）を一度だけPOSTし、保存実4セル/Private/T4/Internet/image/Input一致を確認した。30秒GET・保存版SSE・300秒無応答検出・Macスリープ防止で終端/全回収まで継続する。最新は[監視状態](watch_state.json)・[SSE状態](live/state.json)・[無応答検出](response_watch/state.json)。APIのrunningのみで実開始・疎通成功・本学習成功とは認定しない。性能評価/投稿は範囲外。
+
+03:29 UTCに新ログ0のまま300秒無応答を検出し、[再アップロード要求](response_watch/retry_request.json)と検出時snapshotを保存した。live照合で292がrunningのまま未確定GPU予算を保持しているため、既定の本学習二重起動防止により再POSTを保留した（[判定原票](response_watch/retry_gate/decision.json)）。既存292の監視・終端回収を続け、終端後に残予算から同条件再実行の可否を確認する。各3hや累計8hを緩めず、手動停止の再指示待ちへ切り替えない。
+
+以下は起動前の接続・条件確認の記録。
+
 2026-10-20。起動前の接続を実装し、Kaggleの読み取り確認を完了した。本学習・新GPU疎通・CPU性能評価・投稿は未開始、POST0、実行版未割当。新Notebookでの本学習native検証は未実施であり、軽量検査の合格を本学習の完走保証とはしない。
 
 | 条件 | R0 | R1 |
