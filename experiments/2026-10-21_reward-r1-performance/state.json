@@ -1,7 +1,7 @@
 {
   "status": "running",
   "started_utc": "2026-10-20T15:30:18.571712+00:00",
-  "pid": 20789,
+  "pid": 20860,
   "phase": "exploration_primary",
   "phase_index": 0,
   "source_commit": "0ad812134f29550fdc4dac0e26f627142159fb4e",
@@ -12,16 +12,26 @@
     "exploration_primary_001": {
       "attempts": [
         "runs/001_exploration_primary_001_a01"
-      ]
+      ],
+      "accepted_attempt": "runs/001_exploration_primary_001_a01",
+      "accepted_raw_bytes": 4061634,
+      "verified_matches": 3,
+      "accepted_report_sha256": "a8b35986e4fbede2fd34ba868733df03065a2a8e1a71115c9f4ca01dd60b3130"
     },
     "exploration_primary_002": {
-      "attempts": []
+      "attempts": [
+        "runs/002_exploration_primary_002_a01"
+      ]
     },
     "exploration_primary_003": {
-      "attempts": []
+      "attempts": [
+        "runs/003_exploration_primary_003_a01"
+      ]
     },
     "exploration_primary_004": {
-      "attempts": []
+      "attempts": [
+        "runs/004_exploration_primary_004_a01"
+      ]
     },
     "exploration_primary_005": {
       "attempts": []
@@ -469,18 +479,19 @@
     }
   },
   "active_attempts": [
-    "runs/001_exploration_primary_001_a01"
+    "runs/002_exploration_primary_002_a01",
+    "runs/003_exploration_primary_003_a01"
   ],
-  "verified_matches": 0,
+  "verified_matches": 3,
   "performance_target": 1770,
   "canonical_selection": "earliest POST fully verified success; wait for earlier attempts",
   "monitoring": "30s scripts; model reads only first-triple, phase gate, completion, new errors or required retry",
-  "caffeinate_pid": 20806,
+  "caffeinate_pid": 20877,
   "errors": [],
   "resource_reservation": {
-    "total_reserved_bytes": 5205720837,
+    "total_reserved_bytes": 5201684317,
     "cap_bytes": 5368709120,
-    "normal_reserved_or_retained_bytes": 4439717320,
+    "normal_reserved_or_retained_bytes": 4435680800,
     "retry_reserved_or_retained_bytes": 134217728,
     "fits": true
   }

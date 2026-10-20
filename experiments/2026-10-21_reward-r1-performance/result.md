@@ -1,3 +1,5 @@
+**初回3戦を全回収・監査合格（2026-10-21 00:59 JST）**: 302 v1で3完走/error0、121原本4,036,225bytes（inventory自身込み4,061,634bytes、lease8,098,154bytes内）。公式最大0.873000秒、生成＋初回0.904767秒、RSS0.845627GiB。同CPU/初期物理・公開RNG一致、C0参照/no ZIP重複/実保存版全4セル/環境/重み/全SHAを照合。C++内部RNGは未取得。採否は主240戦完備後、3戦の得点で候補選別しない。303 v1で次12戦を開始、最大5並列へ段階進行中。[初回完了票](first_triple_completion.json)。単体native/監査票のperformance_samples_added=0は重複排除前の値であり、性能原票の採用件数はstate.jsonのverified_matchesとgatesの完全行列で管理する。
+
 **2026-10-21 JST実行中**: 初回性能3戦をdefence-ai302 v1/kernel139844903へ1回POSTして受理、保存実4セル/CPU/Private/offline/image/Inputを照合。OUT時刻2026-10-20 15:42:16 UTCから実処理開始、復元・環境確認を経て対戦へ。段階期限は最初の準備開始15:30 UTCからの探索24hを維持。初回全回収合格前に後続は起動しない。
 
 実行中Notebook/重み/seed/42helperは変えず、ローカル状態照会をSDKのuserName/kernelSlugへ修正。旧snake_caseでは302のstatusが404、SDK形式ではrunningを実測。旧SSE/300秒検出プロセスと原ログを保持し新しい状態監視へ引き継ぎ、対戦の再起動0。Input226はSDK形式でもstatus404のためpull v1/image＋現行保存Outputの元bundle_manifest SHA一致で確認、Kaggle側全bundle SHA検査も保持。270はSDK形式でcompleteを確認。404をcompleteへ変換しない。POST前のgit凍結判定は不変4ファイルを対象とし、変動するpreflight原票を含めて停止した誤判定を補正。16回帰合格、ローカルML/Ray0。Downloads A25/B26は直前回収SHAと一致。
