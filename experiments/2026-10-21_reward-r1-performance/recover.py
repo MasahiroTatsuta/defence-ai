@@ -22,7 +22,7 @@ def fetch(slug, archive):
     sys.path.insert(0, str(ROOT/'kaggle_nb'))
     from fetch_kernel import API, get, token, fetch_files
     credential = token()
-    query = urllib.parse.urlencode(dict(user_name=OWNER,kernel_slug=slug))
+    query = urllib.parse.urlencode(dict(userName=OWNER,kernelSlug=slug))
     pulled, status = get(API+'/kernels/pull?'+query,credential), get(API+'/kernels/status?'+query,credential)
     if status['status'] not in ('complete','error','cancelAcknowledged'):
         raise ValueError('kernel still running')

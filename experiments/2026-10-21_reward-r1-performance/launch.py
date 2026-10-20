@@ -22,7 +22,7 @@ from fetch_kernel import API,get,token,fetch_files
 TERMINAL={'complete','error','cancelAcknowledged'}
 
 
-def query(slug):return urllib.parse.urlencode(dict(user_name=OWNER,kernel_slug=slug))
+def query(slug):return urllib.parse.urlencode(dict(userName=OWNER,kernelSlug=slug))
 
 
 def frozen():

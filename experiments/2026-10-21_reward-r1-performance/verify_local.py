@@ -136,7 +136,7 @@ class Performance(unittest.TestCase):
         rows=[dict(ref='masahirotatsuta/defence-ai301',slug='',currentVersionNumber=1,lastRunTime='fixture',enableGpu=False)]
         with tempfile.TemporaryDirectory() as tmp,patch.object(launch,'HERE',Path(tmp)),patch.object(launch,'listing',return_value=rows),patch.object(launch,'get',return_value={'status':'complete'}) as get:
             owned,active=launch.live_slots('placeholder',Path(tmp));self.assertEqual(active,[])
-            self.assertIn('kernel_slug=defence-ai301',get.call_args.args[0])
+            self.assertIn('kernelSlug=defence-ai301',get.call_args.args[0])
     def test_live_missing_session_is_not_a_success_and_other_errors_block(self):
         import launch
         from urllib.error import HTTPError
@@ -178,6 +178,14 @@ class Performance(unittest.TestCase):
             self.assertEqual(args[5:],['attempt/notebook.ipynb','attempt/spec.json','attempt/release.json','attempt/job01/execution.json'])
             with self.assertRaises(FileExistsError):launch.push(a)
             self.assertEqual(post.call_count,1)
+    def test_watch_reuses_live_loggers_and_uses_sdk_status_query_fields(self):
+        import urllib.parse,watch,launch
+        self.assertEqual(urllib.parse.parse_qs(launch.query('fixture')),dict(userName=['masahirotatsuta'],kernelSlug=['fixture']))
+        with tempfile.TemporaryDirectory() as tmp,patch.object(watch,'alive',return_value=True),patch.object(watch.launch,'get',return_value={'status':'complete'}),patch.object(watch.launch,'token',return_value='placeholder'),patch.object(watch.launch,'recover',return_value=({'verified_matches':3},100)),patch.object(watch.subprocess,'Popen',side_effect=AssertionError('duplicate logger forbidden')):
+            a=Path(tmp);save(a/'job01/execution.json',dict(slug='fixture'))
+            save(a/'watch_state.json',dict(sse_pid=123,response_watch_pid=124))
+            watch.main(a);state=read(a/'watch_state.json')
+            self.assertEqual(state['status'],'complete');self.assertTrue(state['sse_adopted']);self.assertTrue(state['response_watch_adopted'])
 
 
 if __name__=='__main__':

@@ -9,14 +9,34 @@ from common import ROOT,OWNER,read,save,stamp
 import launch
 
 
+def alive(pid):
+    if not pid:return False
+    try:os.kill(pid,0);return True
+    except ProcessLookupError:return False
+
+
 def main(attempt):
     attempt=Path(attempt).resolve();execution=read(attempt/'job01/execution.json')
+    prior=read(attempt/'watch_state.json') if (attempt/'watch_state.json').exists() else {}
     state=dict(status='watching',pid=os.getpid(),active_session=True,slug=execution['slug'],started_utc=stamp(),interval_seconds=30)
     save(attempt/'watch_state.json',state)
-    live=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/follow_logs.py'),'--kernel',OWNER+'/'+execution['slug'],
-        '--version','1','--out',str(attempt/'live'),'--terminal-state',str(attempt/'watch_state.json')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    response=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/response_watch.py'),'--experiment',str(attempt),'--watch'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    state.update(sse_pid=live.pid,response_watch_pid=response.pid);save(attempt/'watch_state.json',state)
+    owned=[]
+    if alive(prior.get('sse_pid')):
+        state.update(sse_pid=prior['sse_pid'],sse_adopted=True)
+    else:
+        # A dead logger's immutable files must never be overwritten on restart.
+        live_path=attempt/'live'
+        if live_path.exists():
+            saved=attempt/('live_previous_'+str(time.time_ns()));live_path.rename(saved)
+        live=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/follow_logs.py'),'--kernel',OWNER+'/'+execution['slug'],
+            '--version','1','--out',str(live_path),'--terminal-state',str(attempt/'watch_state.json')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        owned.append(live);state['sse_pid']=live.pid
+    if alive(prior.get('response_watch_pid')):
+        state.update(response_watch_pid=prior['response_watch_pid'],response_watch_adopted=True)
+    else:
+        response=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/response_watch.py'),'--experiment',str(attempt),'--watch'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        owned.append(response);state['response_watch_pid']=response.pid
+    save(attempt/'watch_state.json',state)
     previous=None
     try:
         while True:
@@ -43,12 +63,13 @@ def main(attempt):
                 state['connection_note']=note;save(attempt/'watch_state.json',state)
             time.sleep(30)
     finally:
-        for process in (live,response):
+        for process in owned:
             if process.poll() is None:
                 process.terminate()
                 try:process.wait(timeout=15)
                 except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
-        state.update(sse_exit=live.returncode,response_watch_exit=response.returncode)
+        state.update(owned_monitor_exits={str(p.pid):p.returncode for p in owned},
+            adopted_monitors_exit_on_terminal_state=True)
         save(attempt/'watch_state.json',state)
 
 
