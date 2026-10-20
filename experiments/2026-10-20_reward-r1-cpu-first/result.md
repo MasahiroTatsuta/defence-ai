@@ -1,9 +1,23 @@
-# R0/R1 CPU初回3戦の接続と全回収
+# R0/R1 CPU初回3戦：全回収・監査完了
 
-2026-10-20、defence-ai295 v1へ一度POSTし、保存実4セル/Private/CPU/Internet Off/固定image/Input226・270・294 v1をGET照合した。ソースd82ffdaf、実行固定661c7062。現在はwatch_state.jsonとlive/state.jsonを参照する。
+defence-ai295 v1（Private/CPU/Internet Off/固定image/Input226・270・294 v1）で、H4赤/seed26110101のC0→R0→R1を3戦完走。処理エラー0、実4セル/metadata/全出力SHA/環境/重み投影/公式得点/NN・hidden・計時を独立監査し合格。ソースd82ffdaf、実行固定661c7062。
 
-対象はH4赤/seed26110101のC0→R0→R1の3戦のみ。同CPU/fresh process、3秒・7.5GiB、Policy生成＋初回応答の新事前ゲート、全初期状態/RNG/NN/hidden/物理/公式得点の監査を維持。残21疎通、性能1770、投稿は未起動で自動解放しない。
+|候補|診断用スコア|対戦処理秒|公式応答最大秒|生成＋初回最大秒|最大RSS GiB|
+|---|---:|---:|---:|---:|---:|
+|C0|0.800000|214.71|0.724076|0.743809|0.856724|
+|R0|0.257333|252.20|0.822380|0.853374|0.854614|
+|R1|0.286905|306.43|0.764424|0.784056|0.854034|
 
-既存stdlib/AST13件と接続境界mock3件合格。ローカルML/Ray起動なし。30秒GET/SSE/300秒無応答検出/caffeinateを稼働させ、Codexも同セッションで全回収と原因修正まで対応。接続timeoutと対戦timeoutを区別する。無応答なら旧監視/原本を保持し同条件新規アップロードする。
+各公式応答とPolicy生成＋初回応答が3秒未満、RSS7.5GiB未満、CPU affinity4・warmupなしを確認。同CPU/fresh process、初期物理/configと取得可能なPython/NumPy/Torch RNGが一致。C++ RNG内部状態は取得していない。異なる重みの3戦なので行動全体の一致や計測中立性の新たな対照試験ではなく、今回の得点から性能採用・優劣は判定しない。
 
-監視開始後にDownloads新2原本を回収・比較済み。[Public結果](../2026-10-20_public-batch-recovery/result.md)。
+NotebookログはOUT約30秒から実保存先、235秒に対戦開始、1013秒に3戦終了（起動処理込み約17分）。各対戦の合計773.34秒。API終端は11:32:40 UTC、全回収・監査は11:33:50 UTC。30秒GET/SSE/300秒無応答検出/caffeinateを使用し、無応答再POST0。起動報告後も同セッションで完了まで継続。
+
+API全113出力＋metadata等5本＝118原本10,785,493 bytesを保存。原本一覧SHAはa176d00018afd89244110d6460070c8e48abce45c703e9db9de9aace7867c4df。外側inventory.json自身は原本件数に含めない。native原本のsummaryはpending_api_recoveryのまま保持し、ローカル完了票で全回収合格を確定する。
+
+残21疎通/性能1770/投稿は未起動、性能加算0。監視/SSE/無応答検出/caffeinateの全PID終了を確認、実行中/回収待ち0。次は残21戦の接続・全回収、その後に固定件数が時間/容量の事前予算へ収まるかを確認する。
+
+軽量13件＋接続mock3件合格。ローカルML/モデル/Ray起動0。
+
+監視中にDownloads最新A25/B26の原本2本5,382bytes/全20明細もSHA一致回収・前回比較。Public A1562.321720191183（+21.672513356936）/B1537.5682939078404（+0.2228252275261）、error0。旧A/Bと今回R0/R1は別候補。未知相手/seed/原票実行日時のため性能標本へ加算しない。
+
+[全体完了票](completion.json) / [独立監査](job01/recovery_report.json) / [全原本](job01/recovered/inventory.json) / [Downloads比較](../2026-10-20_public-batch-recovery/result.md)。
