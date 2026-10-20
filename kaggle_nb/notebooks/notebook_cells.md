@@ -1,3 +1,6 @@
+**R0/R1 CPU公平比較の初回準備完了（2026-10-20、未起動）**: GPU294の確定R0 epoch30/13855保存更新・R1 epoch22/13936を原本/証明書SHAへbindし、作業重み2本をcheckpointsへ照合コピー。C0の13ファイルから重み/metadataだけ交換、固定相手C0/A25/B26も各元ZIP/証明書に固定。新24疎通＋元1770カード/20・50 seed/採否不変。初回は26110101/H4赤/C0→R0→R1の3戦、同CPU/fresh process/物理・RNG/NN/cold/全原票監査用4セルNotebookを生成。新ゲートは各公式応答とPolicy生成＋初回公式応答<3秒、RSS<7.5GiB/CPU4/warmupなし。旧重複上限は診断として保持し274を追認しない。軽量13件合格、native/ローカルML/Ray/API/POST0。初回API全回収前に残21・性能へ進めず、現runnerは初回3戦だけ接続。残21/性能1770は計画のみ、24疎通後に時間/5GiBの予算成立を確認し接続する。監視開始時にDownloads最新パッチ結果も確認するユーザー指示をpending票/手順へ保存（今回未確認）。省エネ運用を維持。
+[初回Notebook](reward_r1_cpu_first.ipynb) / [実行手順と境界](../../experiments/2026-10-20_reward-r1-cpu-prepare/README.md)。以下は履歴。
+
 **R0/R1本学習294の全回収・監査完了（2026-10-20 10:34 UTC）**: 各10800秒、R0 127戦/総13917更新/候補13855・epoch30、R1 95戦/総14174更新/候補13936・epoch22。新8疎通込み230戦、全1526原本/140,925,352 bytesの全SHA・実コード/Input/同GPU/時計/seed/候補/CPU strict/replay/初期物理95対を照合。自動監査のsmoke float厳密等値停止を別finalcheck/verify.pyでULPだけ補正し全監査合格、原本/凍結ソース/各3h/採否/8hは不変。GPU累計26325.827秒/予約0、全監視終了。元watch_state.failedは補正前履歴、正本はmain-finalcheck/completion.jsonとmain-retry2/job01/recovery_report.json。性能比較/投稿0。
 [完了票と補正根拠](../../experiments/2026-10-20_reward-r1-main-finalcheck/result.md)。以下は履歴。
 
