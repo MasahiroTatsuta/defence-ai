@@ -1,6 +1,7 @@
 """固定版のCPU起動/実4セル確認/全出力回収。POST lockは各試行1回。"""
 from datetime import datetime,timezone
 import json
+import hashlib
 from pathlib import Path
 import re
 import shutil
@@ -16,7 +17,7 @@ from recover import codes,fetch
 from build import notebook
 from gates import prerequisites,resource_reservation
 sys.path.insert(0,str(ROOT/'kaggle_nb'))
-from fetch_kernel import API,get,token
+from fetch_kernel import API,get,token,fetch_files
 
 TERMINAL={'complete','error','cancelAcknowledged'}
 
@@ -82,6 +83,30 @@ def metadata_matches(meta,spec):
     assert meta['datasetDataSources']==[spec['dataset_input']]
 
 
+def input_status(spec,ref,credential,snap):
+    slug=ref.split('/')[-1]
+    try:result=get(API+'/kernels/status?'+query(slug),credential)
+    except HTTPError as exc:
+        if exc.code!=404 or ref!=spec['kernel_inputs'][0]:raise
+        # Saved Input226 is pullable as v1 while its live-session status returns 404.
+        # Check the current saved output manifest against the original exact hash instead.
+        files,_=fetch_files(OWNER,slug,credential)
+        candidates=[r for r in files if (r.get('fileName') or r.get('fileNameNullable','')).endswith('/bundle_manifest.json')]
+        if len(candidates)!=1:raise ValueError('archived bundle output manifest missing/ambiguous')
+        entry,=candidates
+        with urllib.request.urlopen(entry.get('url') or entry['urlNullable'],timeout=60) as response:data=response.read(4*1024**2+1)
+        if len(data)>4*1024**2 or hashlib.sha256(data).hexdigest()!=spec['bundle_manifest_sha256']:
+            raise ValueError('archived saved Input manifest SHA differs')
+        (snap/'input226_bundle_manifest.json').write_bytes(data)
+        save(snap/'input226_output-list.json',[{k:v for k,v in r.items() if 'url' not in k.lower()} for r in files])
+        result=dict(status='archived_saved_output_verified',live_status_http_code=404,version=1,
+            bundle_manifest_sha256=hashlib.sha256(data).hexdigest(),live_session_not_found=True,
+            meaning='saved output proof, not an API complete status; full bundle SHA verified again on Kaggle')
+    save(snap/(slug+'-status.json'),result)
+    if result['status'] not in ('complete','archived_saved_output_verified'):raise ValueError('Input not terminal/verified saved output')
+    return result
+
+
 def preflight(job,states,stage_deadline,attempt):
     spec=frozen();first=prerequisites(spec,states,job['phase'])
     if job['id']!=first and not states[first].get('accepted_attempt'):raise ValueError('phase first triple not recovered')
@@ -96,10 +121,10 @@ def preflight(job,states,stage_deadline,attempt):
     if len(active)>=5:raise BlockingIOError('five Notebook slots occupied')
     for ref in spec['kernel_inputs']:
         data=get(API+'/kernels/pull?'+query(ref.split('/')[1]),credential)
-        status=get(API+'/kernels/status?'+query(ref.split('/')[1]),credential)
         save(snap/(ref.split('/')[1]+'.json'),data['metadata'])
-        assert data['metadata']['currentVersionNumber']==1 and status['status']=='complete'
+        assert data['metadata']['currentVersionNumber']==1
         if ref==spec['kernel_inputs'][0]:assert data['metadata']['dockerImage']==spec['docker_image']
+        input_status(spec,ref,credential,snap)
     datasets=listing('datasets',credential,snap);target,=[r for r in datasets if r['ref']==spec['dataset_input']]
     assert target['currentVersionNumber']==1 and target['isPrivate']
     ready=get(API+'/datasets/status/'+spec['dataset_input'],credential);save(snap/'dataset-status.json',ready)

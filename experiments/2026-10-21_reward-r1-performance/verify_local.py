@@ -155,6 +155,18 @@ class Performance(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp,patch.object(launch,'HERE',Path(tmp)),patch.object(launch,'listing',return_value=rows),patch.object(launch.time,'sleep'),patch.object(launch,'get',side_effect=[{'status':'complete'},HTTPError('fixture',429,'fixture',{},None)]) as get:
             with self.assertRaises(ConnectionError):launch.live_slots('placeholder',Path(tmp))
             self.assertEqual(get.call_count,2);self.assertEqual(len(read(Path(tmp)/'terminal_cache.json')),1)
+    def test_archived_input404_requires_exact_saved_manifest_not_fake_complete(self):
+        import io,launch
+        from urllib.error import HTTPError
+        spec=copy.deepcopy(self.spec);data=b'{"fixture":true}';spec['bundle_manifest_sha256']=hashlib.sha256(data).hexdigest()
+        files=[dict(fileName='bundle/bundle_manifest.json',url='placeholder')]
+        with tempfile.TemporaryDirectory() as tmp,patch.object(launch,'get',side_effect=HTTPError('fixture',404,'fixture',{},None)),patch.object(launch,'fetch_files',return_value=(files,None)),patch.object(launch.urllib.request,'urlopen',side_effect=lambda *a,**k:io.BytesIO(data)):
+            out=Path(tmp);result=launch.input_status(spec,spec['kernel_inputs'][0],'placeholder',out)
+            self.assertEqual(result['status'],'archived_saved_output_verified');self.assertNotEqual(result['status'],'complete')
+            self.assertNotIn('url',read(out/'input226_output-list.json')[0])
+            bad=copy.deepcopy(spec);bad['bundle_manifest_sha256']='0'*64
+            with self.assertRaises(ValueError):launch.input_status(bad,bad['kernel_inputs'][0],'placeholder',out)
+            with self.assertRaises(HTTPError):launch.input_status(spec,spec['kernel_inputs'][1],'placeholder',out)
 
 
 if __name__=='__main__':
