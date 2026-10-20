@@ -1,3 +1,6 @@
+**R0/R1本学習292は起動参照で失敗・全回収、修正版を準備（2026-10-20）**: セル1のprior_input import前にOUTがsys.pathへなく、軽量検査の親HEREが不足を隠した。全113出力＋API5＝118原本/5,929,706 bytesの全SHA・内側111/準備107ソース・実保存コード/metadata/失敗理由を独立照合し、原本とlockを保持。疎通/学習開始・完走・更新0、旧監視/SSE/caffeinate/無応答検出器全終了。5分無応答検出のsnapshotと、running中の二重6h予算拒否原票も保存。main-retry1でOUT追加1行と-I別Pythonで旧失敗/修正を再現する回帰を追加、軽量24件合格。学習実装/各3h/固定C0/seed/相手/保存境界/8h条件を保持し、失敗24秒控除後Notebook26288秒。次は修正版へpreflight/新規POST一度→連続監視・全回収。性能/投稿0。
+[失敗原票](../experiments/2026-10-20_reward-r1-main/failure_audit.json) / [修正版](../experiments/2026-10-20_reward-r1-main-retry1/result.md)。以下は履歴。
+
 **R0/R1本学習を292 v1へ起動（2026-10-20、監視中）**: live再確認・軽量23件合格、ソースef4a084b/実行固定a90f6d2f後、03:24 UTCにdefence-ai292 v1/kernel139730700へPOST一度。実4セル/Private/T4/Internet/image/Input一致をGET確認。新8疎通とCPU検査後のみfresh C0からR0→R1各10800秒、同単一T4/固定seed/最低保存更新1000・epoch3/累計8hの条件を維持。30秒GET・保存版SSE・300秒無応答検出・caffeinateとCodexで終了/全出力回収/独立監査まで継続。runningだけでは実開始・成功と認定しない。正本はmain/watch_state.json・live/state.json・response_watch/state.json・job01回収票。性能評価/投稿0。
 [現在の実行・条件](../experiments/2026-10-20_reward-r1-main/result.md)。以下は履歴。
 

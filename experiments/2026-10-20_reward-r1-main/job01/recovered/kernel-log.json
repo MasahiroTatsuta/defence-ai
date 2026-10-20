@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":8.776643844,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.776713958,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.776721067,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.776724989,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.460523646,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.460561189,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.460597789,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.460603071,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":15.994947212,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":15.994977026,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":15.994983193,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":15.995094282,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":15.995182465,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":15.995340236,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":15.995609194,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":15.995629044,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.995634151,"data":"Exception encountered at \"In [1]\":\n"}
+,{"stream_name":"stderr","time":15.995638278,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":15.995642948,"data":"ModuleNotFoundError                       Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":15.995646923,"data":"/tmp/ipykernel_23/340341127.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":15.995650824,"data":"     39     prior=[p for p in find_inputs('/kaggle/input','evidence_inventory.json') if digest(p)==gate['native_inventory_sha256']]\n"}
+,{"stream_name":"stderr","time":15.995654841,"data":"     40     assert len(prior)==1, 'verified 291 Input missing/ambiguous'\n"}
+,{"stream_name":"stderr","time":15.995659228,"data":"---\u003e 41     from prior_input import verify as verify_prior\n"}
+,{"stream_name":"stderr","time":15.995663924,"data":"     42     write(OUT/'prior_input_check.json',verify_prior(prior[0].parent,gate))\n"}
+,{"stream_name":"stderr","time":15.995668334,"data":"     43     DIST=select_distribution('/kaggle/input',json.loads((OUT/'distribution.json').read_text()))\n"}
+,{"stream_name":"stderr","time":15.995672412,"data":"\n"}
+,{"stream_name":"stderr","time":15.995676949,"data":"ModuleNotFoundError: No module named 'prior_input'\n"}
+,{"stream_name":"stderr","time":15.995680648,"data":"\n"}
+,{"stream_name":"stderr","time":18.219430118,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18.219470318,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18.386503399,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18.386562922,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19.02379357,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":19.335823219,"data":"[NbConvertApp] Writing 418708 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":21.82944658,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":22.707063027,"data":"[NbConvertApp] Writing 739346 bytes to __results__.html\n"}
+]

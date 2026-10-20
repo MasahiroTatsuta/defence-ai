@@ -1,3 +1,7 @@
+## 2026-10-20 本学習292の参照失敗を全回収し隔離回帰を追加
+
+292 v1はセル1でprior_inputをimportできず停止。OUT/helpersだけが検索対象で、ローカル4セル検査には親HEREが残った。全118原本/5,929,706 bytes・内側111・準備107ソース・保存実コード/metadataを独立照合し、失敗/lock保持、完走/更新0。旧全監視終了。修正前d9204965を保存し、新main-retry1へソースのみ複製、OUT検索追加1行と-I別Python回帰を追加して24件合格。旧失敗のModuleNotFoundErrorを実再現し、修正後に実prior_inputで291全ファイルSHAを確認した。学習実装・各3h・seed・保存境界・8h上限は保持し、失敗24秒控除後26288秒で再起動を準備。[失敗](../experiments/2026-10-20_reward-r1-main/failure_audit.json) / [修正](../experiments/2026-10-20_reward-r1-main-retry1/result.md)。
+
 ## 2026-10-20 R0/R1本学習を起動・全回収の範囲で実行
 
 ユーザー指示によりlive再確認→build→stdlib/stub/AST23件合格→ef4a084b保存→preflight→a90f6d2f実行固定を行い、defence-ai292 v1（kernel139730700）へ03:24 UTCに一度だけPOST。実4セル/T4/Private/Internet/image/固定Inputを照合。各3h、fresh C0、係数のみの比較、固定seed/相手/採否境界、累計8hを保持。30秒GET/SSE/300秒無応答検出/Macスリープ防止を併用し、終了・失敗含む全回収まで継続する。実開始はSSEのOUT行で確認し、runningだけで成功と扱わない。現在の正本は[main/result.md](../experiments/2026-10-20_reward-r1-main/result.md)。CPU性能評価/投稿は範囲外。

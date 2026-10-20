@@ -1,6 +1,8 @@
 # R0/R1本学習の接続・実行条件確認
 
-## 起動後の状態（2026-10-20、監視中）
+## 起動後の状態（2026-10-20、失敗・全回収済み）
+
+292 v1はセル1の`prior_input` importで失敗した。全113出力＋API5＝118原本/5,929,706 bytesを回収し、全SHA・内側111件・準備107ソース・保存実コード/metadata・失敗理由を独立照合した（[失敗監査票](failure_audit.json)）。本学習/疎通開始/完走/更新はいずれも0。原本/POST lockを保持し、旧監視/SSE/無応答検出/caffeinateは全終了。親テストのsys.pathに隠れた参照不足を、新dirの[修正版](../2026-10-20_reward-r1-main-retry1/result.md)でOUT追加と隔離Python回帰により修正する。学習式/固定条件を変えず、GPU失敗消費24秒も累計へ含める。
 
 ユーザーの「R0/R1本学習の起動・全回収」によりlive再確認・再build・軽量23件合格後、ef4a084bでソースを保存し、a90f6d2fで実行を固定した。2026-10-20 03:24 UTCにdefence-ai292 v1（kernel139730700）を一度だけPOSTし、保存実4セル/Private/T4/Internet/image/Input一致を確認した。30秒GET・保存版SSE・300秒無応答検出・Macスリープ防止で終端/全回収まで継続する。最新は[監視状態](watch_state.json)・[SSE状態](live/state.json)・[無応答検出](response_watch/state.json)。APIのrunningのみで実開始・疎通成功・本学習成功とは認定しない。性能評価/投稿は範囲外。
 
