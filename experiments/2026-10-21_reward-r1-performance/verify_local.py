@@ -148,6 +148,13 @@ class Performance(unittest.TestCase):
                 else:
                     owned,active=launch.live_slots('placeholder',Path(tmp));self.assertEqual(active,[])
                     self.assertEqual(read(Path(tmp)/'live_status_observations.json')[0]['status']['status'],'not_found')
+    def test_live_rate_limit_stops_remaining_queries_and_keeps_partial_cache(self):
+        import launch
+        from urllib.error import HTTPError
+        rows=[dict(ref='masahirotatsuta/fixture'+str(i),slug='',currentVersionNumber=1,lastRunTime='',enableGpu=False) for i in range(3)]
+        with tempfile.TemporaryDirectory() as tmp,patch.object(launch,'HERE',Path(tmp)),patch.object(launch,'listing',return_value=rows),patch.object(launch.time,'sleep'),patch.object(launch,'get',side_effect=[{'status':'complete'},HTTPError('fixture',429,'fixture',{},None)]) as get:
+            with self.assertRaises(ConnectionError):launch.live_slots('placeholder',Path(tmp))
+            self.assertEqual(get.call_count,2);self.assertEqual(len(read(Path(tmp)/'terminal_cache.json')),1)
 
 
 if __name__=='__main__':

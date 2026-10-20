@@ -1,5 +1,4 @@
 """固定版のCPU起動/実4セル確認/全出力回収。POST lockは各試行1回。"""
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 import json
 from pathlib import Path
@@ -8,6 +7,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 from urllib.error import HTTPError
@@ -61,12 +61,14 @@ def live_slots(credential,dest):
             status=dict(status='not_found' if exc.code==404 else 'connection_error',http_code=exc.code)
         except OSError as exc:status=dict(status='connection_error',reason=type(exc).__name__+': '+str(exc))
         return key,row,status
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for key,row,status in pool.map(check,pending):
-            observations.append(dict(ref=row['ref'],status=status))
-            if status['status'] in TERMINAL or status['status']=='not_found':cache[key]=status['status']
-            elif status['status']=='connection_error':errors.append(dict(ref=row['ref'],status=status))
-            else:active.append(dict(ref=row['ref'],status=status['status'],enableGpu=row['enableGpu']))
+    for pair in pending:
+        time.sleep(1.1)
+        key,row,status=check(pair)
+        observations.append(dict(ref=row['ref'],status=status))
+        if status['status'] in TERMINAL or status['status']=='not_found':cache[key]=status['status']
+        elif status['status']=='connection_error':
+            errors.append(dict(ref=row['ref'],status=status));break
+        else:active.append(dict(ref=row['ref'],status=status['status'],enableGpu=row['enableGpu']))
     save(cachepath,cache);save(dest/'live_status_observations.json',observations);save(dest/'active_sessions.json',active)
     if errors:raise ConnectionError('live session verification failed: '+str(errors))
     return rows,active
