@@ -1,3 +1,6 @@
+**R0/R1 CPU初回3戦を295 v1へ接続（2026-10-20、監視中）**: 凍結済みC0/R0/R1のH4赤/seed26110101だけをCPU/offline/Private/固定image/Input226・270・294 v1で起動。接続回帰3件＋既存軽量13件合格、ソースd82ffdaf/実行661c7062、実4セルとmetadata照合済み。30秒GET/SSE/300秒無応答検出/caffeinateとCodexで終了・全回収・独立監査まで継続。API runningだけでは実開始未確認。残21疎通/性能1770/投稿へ進めない。監視中にDownloads最新A25/B26原本2本5382bytes/20明細を回収・比較、error0、Public A1562.321720191183（+21.672513356936）/B1537.5682939078404（+0.2228252275261）。旧A/Bと新R0/R1を混同せず性能加算0。最新はcpu-first/watch_state.json・job01回収票。
+[初回CPU実行](../experiments/2026-10-20_reward-r1-cpu-first/result.md) / [Downloads比較](../experiments/2026-10-20_public-batch-recovery/result.md)。
+
 **R0/R1 CPU公平比較の初回準備完了（2026-10-20、未起動）**: GPU294の確定R0 epoch30/13855保存更新・R1 epoch22/13936を原本/証明書SHAへbindし、作業重み2本をcheckpointsへ照合コピー。C0の13ファイルから重み/metadataだけ交換、固定相手C0/A25/B26も各元ZIP/証明書に固定。新24疎通＋元1770カード/20・50 seed/採否不変。初回は26110101/H4赤/C0→R0→R1の3戦、同CPU/fresh process/物理・RNG/NN/cold/全原票監査用4セルNotebookを生成。新ゲートは各公式応答とPolicy生成＋初回公式応答<3秒、RSS<7.5GiB/CPU4/warmupなし。旧重複上限は診断として保持し274を追認しない。軽量13件合格、native/ローカルML/Ray/API/POST0。初回API全回収前に残21・性能へ進めず、現runnerは初回3戦だけ接続。残21/性能1770は計画のみ、24疎通後に時間/5GiBの予算成立を確認し接続する。監視開始時にDownloads最新パッチ結果も確認するユーザー指示をpending票/手順へ保存（今回未確認）。省エネ運用を維持。
 [準備結果・未確認事項](../experiments/2026-10-20_reward-r1-cpu-prepare/result.md)。以下は履歴。
 
