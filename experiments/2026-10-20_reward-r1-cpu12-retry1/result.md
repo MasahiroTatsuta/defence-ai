@@ -1,3 +1,5 @@
+**2026-10-21 JST確定**: 301 v1で12戦/BM6戦・エラー0、285原本29,151,521bytesを全回収・監査合格。監視全終了、性能1770は未起動。資源中心＋1.25倍は範囲内、1.5倍は容量超過。[確定結果](../2026-10-20_reward-r1-cpu12-review/result.md)。以下は実行前の記録。
+
 # CPU12資源診断のSubmissionAgent復元修正版
 
 300 v1はC0参照化で環境検査が必要とするSubmissionAgent展開を省き、ModuleNotFoundErrorで対戦開始前に停止。旧61原本1,770,793bytes/POST lock/失敗はcpu12へ保存・全SHA/保存実コード/metadata/helperを検査。C0参照は成功、対戦開始/成功加算0、旧監視は全終了。
