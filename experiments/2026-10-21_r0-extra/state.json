@@ -1,8 +1,8 @@
 {
-  "status": "attention_required",
+  "status": "initial_extra_pair_verified_remaining_held",
   "resumed_utc": "2026-10-21T11:31:51.773655+00:00",
   "started_utc": "2026-10-21T00:11:26.844659+00:00",
-  "pid": 30534,
+  "pid": 30772,
   "phase": "extra",
   "phase_index": 1,
   "source_commit": "084dcdc70e82c867e33fd7f48299f6565b535503",
@@ -327,8 +327,17 @@
     },
     "extra_001": {
       "attempts": [
+        "runs/036_extra_001_a01",
+        "runs/036_extra_001_a02"
+      ],
+      "resolved_failed_attempts": [
         "runs/036_extra_001_a01"
-      ]
+      ],
+      "repair_audit_sha256": "fbd10f594abe1435c6ee44ea6dd237777442b67f7fe687e229d8395d20bd66c4",
+      "accepted_attempt": "runs/036_extra_001_a02",
+      "accepted_raw_bytes": 4514186,
+      "verified_matches": 2,
+      "accepted_report_sha256": "08df91289e34a4bcc67cbdbdcaa5174b9e3c57d4606e467b8106c7d8b8109544"
     },
     "extra_002": {
       "attempts": []
@@ -443,26 +452,27 @@
     }
   },
   "active_attempts": [],
-  "verified_matches": 400,
+  "verified_matches": 402,
   "inherited_verified_matches": 400,
   "new_native_target": 2,
   "performance_target": 840,
   "authorized_matches": 2,
   "canonical_selection": "earliest POST fully verified success; wait for earlier attempts",
   "monitoring": "30s controller, 60s GET, 45s SSE plus shared 429 Retry-After; model only meaningful changes",
-  "caffeinate_pid": 30567,
-  "errors": [
-    {
-      "attempt": "runs/036_extra_001_a01",
-      "reason": "ValueError: failed Notebook raw retained"
-    }
-  ],
+  "caffeinate_pid": 30858,
+  "errors": [],
   "resource_reservation": {
-    "total_reserved_bytes": 2835207276,
+    "total_reserved_bytes": 2832778718,
     "cap_bytes": 5368709120,
-    "normal_reserved_or_retained_bytes": 1639436053,
+    "normal_reserved_or_retained_bytes": 1637007495,
     "retry_reserved_or_retained_bytes": 134217728,
     "fits": true
   },
-  "attention_printed": true
+  "finished_utc": "2026-10-21T12:12:39.019777+00:00",
+  "unstarted_matches": 438,
+  "new_verified_matches": 2,
+  "performance_gate_evaluated": false,
+  "extra_performance_gate_evaluated": false,
+  "inherited_primary_gate_status": "passed",
+  "active_output_reservations": 0
 }
