@@ -59,6 +59,16 @@ def save(path,value):
     temporary=path.with_suffix('.saving')
     temporary.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,indent=2)+'\n');temporary.replace(path)
 
+def initial_progress(out,state):
+    continuity=Path(out)/'progress_continuity.json'
+    if continuity.exists():
+        previous=json.loads(continuity.read_text())
+        if previous.get('event_count',0)>0 and previous.get('last_event_utc'):
+            state.update(event_count=previous['event_count'],last_event_utc=previous['last_event_utc'],
+                inherited_progress=previous,current_log_event_count=0)
+    return state
+
+
 def follow(kernel,version,out,terminal_state=None):
     owner,slug=kernel.split('/')
     if not all(x and all(c.isalnum() or c in '-_' for c in x) for x in (owner,slug)):raise ValueError('invalid kernel reference')
@@ -67,6 +77,7 @@ def follow(kernel,version,out,terminal_state=None):
     if log.exists() or state_path.exists():raise ValueError('refuse overwrite; use a fresh log directory')
     state=dict(status='following',pid=os.getpid(),kernel=kernel,version_label=label,started_utc=stamp(),
         upstream=UPSTREAM,event_count=0,recent=[],errors=[])
+    initial_progress(out,state);inherited_count=state['event_count']
     seen=0;recent=deque(maxlen=8);size=0
     def interrupted(signum,frame):raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,interrupted)
@@ -89,7 +100,7 @@ def follow(kernel,version,out,terminal_state=None):
                         seen=index;size+=len(data);text=str(event.get('data',''));recent.append(text)
                         if any(x in text for x in ('Traceback (most recent call last)','PapermillExecutionError','RuntimeError:','TimeOut','MemoryLimitExceed')):
                             state['errors'].append(dict(event=seen,data=text))
-                        state.update(event_count=seen,recent=list(recent),last_event_utc=stamp(),bytes=size);save(state_path,state)
+                        state.update(event_count=inherited_count+seen,current_log_event_count=seen,recent=list(recent),last_event_utc=stamp(),bytes=size);save(state_path,state)
             except urllib.error.HTTPError as exc:
                 state['last_connection_note']='HTTP '+str(exc.code)
                 if exc.code in (401,403):raise

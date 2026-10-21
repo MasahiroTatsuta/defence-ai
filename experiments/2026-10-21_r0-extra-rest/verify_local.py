@@ -335,6 +335,41 @@ class Performance(unittest.TestCase):
             self.assertEqual(start.call_args.args[2]['id'],'extra_002')
         inherited=self.spec['inherited_jobs']['extra_001'];self.assertIn(inherited['attempts'][0],inherited['resolved_failed_attempts'])
 
+    def test_resume_retains_actual_progress_without_resetting_300s_clock(self):
+        import watch,follow,importlib.util
+        from datetime import datetime,timezone
+        loader=importlib.util.spec_from_file_location('timer_resume',ROOT/'kaggle_nb/response_watch.py');timer=importlib.util.module_from_spec(loader);loader.loader.exec_module(timer)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp);old=dict(event_count=20,last_event_utc='2026-10-21T14:00:00+00:00',status='following')
+            save(folder/'live/state.json',old);(folder/'live/events.jsonl').write_text('immutable\n')
+            live=watch.prepare_live(folder);seed=follow.initial_progress(live,dict(event_count=0))
+            self.assertEqual(seed['last_event_utc'],old['last_event_utc']);self.assertEqual(seed['event_count'],20)
+            preserved,=folder.glob('live_previous_*');self.assertEqual(read(preserved/'state.json'),old)
+            self.assertEqual((preserved/'events.jsonl').read_text(),'immutable\n')
+            self.assertEqual(timer.assess('2026-10-21T13:00:00+00:00',seed,'running',datetime(2026,10,21,14,0,30,tzinfo=timezone.utc))['status'],'responsive')
+            self.assertEqual(timer.assess('2026-10-21T13:00:00+00:00',seed,'running',datetime(2026,10,21,14,5,1,tzinfo=timezone.utc))['status'],'retry_required')
+
+    def test_reviewed_failure_repair_requires_pinned_all_raw_and_never_adds_partial_scores(self):
+        import campaign,audit
+        with tempfile.TemporaryDirectory() as tmp,patch.object(campaign,'HERE',Path(tmp)),patch.object(campaign,'live_watch',return_value={'status':'failed'}),patch.object(audit,'inventory') as inv:
+            p=Path(tmp);name='runs/failed';save(p/name/'job01/recovered/inventory.json',{})
+            report=dict(status='failure_originals_verified_not_performance_samples',attempt=name,partial_success_samples_added=0,inventory_sha256=sha(p/name/'job01/recovered/inventory.json'))
+            save(p/'proof.json',report);approval=dict(job_id=self.job['id'],attempt=name,audit_path='proof.json',audit_sha256=sha(p/'proof.json'));save(p/'repair_approvals.json',[approval])
+            state=dict(verified_matches=450,jobs={self.job['id']:dict(attempts=[name])})
+            campaign.apply_repairs(self.spec,state);campaign.apply_repairs(self.spec,state)
+            self.assertEqual(state['verified_matches'],450);self.assertEqual(state['jobs'][self.job['id']]['resolved_failed_attempts'],[name]);self.assertTrue(state['jobs'][self.job['id']]['repair_retry_pending']);inv.assert_called_once()
+            bad=dict(verified_matches=450,jobs={self.job['id']:dict(attempts=[name])});approval['audit_sha256']='0'*64;save(p/'repair_approvals.json',[approval])
+            with self.assertRaises(AssertionError):campaign.apply_repairs(self.spec,bad)
+
+    def test_failure_repair_cannot_acknowledge_live_or_accepted_attempt(self):
+        import campaign
+        with tempfile.TemporaryDirectory() as tmp,patch.object(campaign,'HERE',Path(tmp)),patch.object(campaign,'live_watch',return_value={'status':'watching'}):
+            p=Path(tmp);name='runs/live';save(p/'repair_approvals.json',[dict(job_id=self.job['id'],attempt=name)])
+            state=dict(jobs={self.job['id']:dict(attempts=[name])})
+            with self.assertRaises(AssertionError):campaign.apply_repairs(self.spec,state)
+            state['jobs'][self.job['id']]['accepted_attempt']=name
+            with self.assertRaises(AssertionError):campaign.apply_repairs(self.spec,state)
+
 
 if __name__=='__main__':
     manifest=read(HERE/'build_manifest.json')

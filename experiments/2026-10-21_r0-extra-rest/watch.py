@@ -15,22 +15,38 @@ def alive(pid):
     except ProcessLookupError:return False
 
 
+def prepare_live(attempt):
+    live_path=attempt/'live';previous={}
+    if live_path.exists():
+        if (live_path/'state.json').exists():previous=read(live_path/'state.json')
+        saved=attempt/('live_previous_'+str(time.time_ns()));live_path.rename(saved)
+        previous['preserved_source']=str(saved/'state.json')
+    live_path.mkdir(parents=True)
+    if previous:save(live_path/'progress_continuity.json',previous)
+    return live_path
+
+
 def main(attempt):
     attempt=Path(attempt).resolve();execution=read(attempt/'job01/execution.json')
     prior=read(attempt/'watch_state.json') if (attempt/'watch_state.json').exists() else {}
-    state=dict(status='watching',pid=os.getpid(),active_session=True,slug=execution['slug'],started_utc=stamp(),interval_seconds=60)
+    state=dict(status='watching',pid=os.getpid(),active_session=True,slug=execution['slug'],started_utc=prior.get('started_utc',stamp()),interval_seconds=60)
+    if prior.get('remote_status'):state['remote_status']=prior['remote_status']
     save(attempt/'watch_state.json',state)
     owned=[]
     if alive(prior.get('sse_pid')):
         state.update(sse_pid=prior['sse_pid'],sse_adopted=True)
     else:
         # A dead logger's immutable files must never be overwritten on restart.
-        live_path=attempt/'live'
-        if live_path.exists():
-            saved=attempt/('live_previous_'+str(time.time_ns()));live_path.rename(saved)
+        live_path=prepare_live(attempt)
         live=subprocess.Popen([sys.executable,'-B',str(HERE/'follow.py'),'--kernel',OWNER+'/'+execution['slug'],
             '--version','1','--out',str(live_path),'--terminal-state',str(attempt/'watch_state.json')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         owned.append(live);state['sse_pid']=live.pid
+        # The response timer must see preserved actual progress before it starts.
+        ready_until=time.monotonic()+10
+        while not (live_path/'state.json').exists():
+            if live.poll() is not None or time.monotonic()>=ready_until:
+                raise RuntimeError('SSE progress state unavailable on resume')
+            time.sleep(.05)
     if alive(prior.get('response_watch_pid')):
         state.update(response_watch_pid=prior['response_watch_pid'],response_watch_adopted=True)
     else:

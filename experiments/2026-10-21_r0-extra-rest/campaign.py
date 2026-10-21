@@ -13,6 +13,29 @@ import launch
 PROCESSES={}
 
 
+def apply_repairs(spec,state):
+    path=HERE/'repair_approvals.json'
+    if not path.exists():return
+    from audit import inventory
+    for approval in read(path):
+        job_id=approval['job_id'];name=approval['attempt']
+        assert job_id in spec['authorized_job_ids']
+        item=state['jobs'][job_id]
+        if name in item.get('resolved_failed_attempts',[]):continue
+        assert name in item['attempts'] and not item.get('accepted_attempt')
+        assert live_watch(name).get('status')=='failed'
+        proof=HERE/approval['audit_path'];assert sha(proof)==approval['audit_sha256']
+        report=read(proof);archive=HERE/name/'job01/recovered'
+        assert report['attempt']==name and report['partial_success_samples_added']==0
+        assert report['status']=='failure_originals_verified_not_performance_samples'
+        assert report['inventory_sha256']==sha(archive/'inventory.json')
+        inventory(archive,'inventory.json',{'inventory.json'})
+        item.setdefault('resolved_failed_attempts',[]).append(name)
+        item.setdefault('repair_audits',{})[name]=approval['audit_sha256']
+        item['repair_retry_pending']=True
+        print(stamp(),'repair_approved',job_id,name,flush=True)
+
+
 def live_watch(attempt):
     path=HERE/attempt/'watch_state.json'
     return read(path) if path.exists() else {}
@@ -119,6 +142,7 @@ def main():
     if awake:state['caffeinate_pid']=awake.pid
     try:
         while True:
+            apply_repairs(spec,state)
             active,errors=collect(spec,state)
             if errors:
                 state['status']='attention_required';save(path,state)
@@ -153,6 +177,19 @@ def main():
                 item=state['jobs'][job['id']]
                 if item.get('accepted_attempt') or not item['attempts']:continue
                 latest=item['attempts'][-1];w=live_watch(latest)
+                if item.get('repair_retry_pending') and w.get('status')=='failed' and len(active)<5:
+                    assert latest in item['resolved_failed_attempts']
+                    try:
+                        if start(spec,state,job,True):item.pop('repair_retry_pending',None)
+                    except BlockingIOError:pass
+                    except OSError as exc:
+                        note=type(exc).__name__+': '+str(exc)
+                        if state.get('connection_note')!=note:print(stamp(),'repair_preflight_connection_wait',note,flush=True)
+                        state['connection_note']=note
+                    except Exception as exc:
+                        state['stop_reason']='repair_resource_or_preflight_limit: '+type(exc).__name__+': '+str(exc)
+                        print(stamp(),state['stop_reason'],flush=True)
+                    break
                 if w.get('retry_required') and w.get('status') not in ('complete','failed','recovering') and len(active)<5:
                     try:
                         execution=read(HERE/latest/'job01/execution.json')
