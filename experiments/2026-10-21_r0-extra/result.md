@@ -1,5 +1,13 @@
 # 固定R0：追加440戦の接続と初回2戦（2026-10-21）
 
+## 358 v1失敗原票の回収（修正再実行前）
+
+358はC0だけ完走後、R0の記録途中で`compressed match output lease exhausted`。全98原本4,194,502 bytesを回収し、保存実4セル・CPU/offline/image/Input・42helper・環境・全SHAを再照合した。完了ペア0・受理性能標本0とし、部分C0は再利用しない。1seedを元にしたログ容量予約と安全余白の割当が小さく、Agentの行動timeout/メモリ超過ではない。失敗原本とPOST lockは保持し、全体5GiB内で初回ログ予約を増やして2戦とも同条件再実行する。[失敗監査](failure_audit.json)。ローカルのattention待機だけを停止し、358は既に終端・全回収済み、旧監視/SSE/無応答検出も終了した。
+
+## 初回起動時の履歴
+
+`defence-ai358 v1`（kernel140012292）へ初回2戦を1回POST受理。保存実4セル・CPU/Private/offline・固定image/InputをGET照合した。OUTのrun名は`r0_extra_extra_001_20261021T113348Z_c503b3`で、11:33:48 UTCのNotebook処理開始と環境復元の進捗を保存版SSEで確認した。対戦開始・完走・全回収はまだ認定せず、同セッションで監視を継続する。SSE read timeoutは接続再試行の状態で対戦timeoutではない。DownloadsのR0/R1原票2件は前回SHA不変、固定標本への加算0。
+
 [主400戦の独立完了票](../2026-10-21_r0-primary/completion.json)と全35受理原票・主ゲートを固定SHAで継承し、追加440戦の計画を別ディレクトリへ接続する。今回の起動範囲は**extra_001の初回2戦だけ**。A25赤seed26110140、C0→R0の同CPU・別fresh processの1ペア。残438戦は起動せず、2戦の全回収・独立監査後に停止する。主400戦の再実行・二重加算、追加未完備での採否判定、GPU・最終ZIP検査・投稿は行わない。
 
 変更前の記録は`b90c729d`。事前840カード/73job、重み・NN・行動・報酬、順序、seed、固定2SE・相手/陣営保護、42個のnative helperは主比較から変更していない。主400戦の受理原票は絶対参照で保持し、起動前に全原票を再監査する。`campaign.json`のホスト/nativeの起動許可はextra_001の2戦だけで、primaryおよびextra_002～038を拒否する。

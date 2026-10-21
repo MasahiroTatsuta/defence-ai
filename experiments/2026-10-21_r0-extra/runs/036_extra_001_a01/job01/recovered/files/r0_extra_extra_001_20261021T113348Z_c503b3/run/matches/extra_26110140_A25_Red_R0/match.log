@@ -1,0 +1,81 @@
+/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+=====Agent classes=====
+Agent_1  =  <class 'PoolOpponent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+Agent_0  =  <class 'PoolFocal.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+=====Policies=====
+Policy_1  =  <class 'PoolOpponent.CpuPolicy'>
+Policy_0  =  <class 'PoolFocal.CpuPolicy'>
+=====Policy Map (at reset)=====
+Blue_1_1:Agent_1:Policy_1  ->  Policy_1
+Blue_1_2:Agent_1:Policy_1  ->  Policy_1
+Blue_1_3:Agent_1:Policy_1  ->  Policy_1
+Blue_1_4:Agent_1:Policy_1  ->  Policy_1
+Red_0_1:Agent_0:Policy_0  ->  Policy_0
+Red_0_2:Agent_0:Policy_0  ->  Policy_0
+Red_0_3:Agent_0:Policy_0  ->  Policy_0
+Red_0_4:Agent_0:Policy_0  ->  Policy_0
+=====Agent to Asset map=====
+BlueE_Agent:BlueEscorted1:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_1_1:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_1_2:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_1_3:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_1_4:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:RedEscorted1:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_0_1:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF1
+}
+Red_0_2:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF2
+}
+Red_0_3:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF3
+}
+Red_0_4:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF4
+}
+Traceback (most recent call last):
+  File "/kaggle/working/r0_extra_extra_001_20261021T113348Z_c503b3/helpers/pool_worker.py", line 135, in <module>
+    if __name__=='__main__': main()
+  File "/kaggle/working/r0_extra_extra_001_20261021T113348Z_c503b3/helpers/pool_worker.py", line 111, in main
+    runpy.run_path('validate.py',run_name='__main__');completed=True
+  File "/usr/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/usr/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "validate.py", line 54, in <module>
+    main()
+  File "validate.py", line 39, in main
+    validator.validate(result_dir=args.result_dir,
+  File "/tmp/r0_confirm_pwudtp9n/src/validator.py", line 76, in validate
+    results = self._fight(results_dir, replay, time_out, num_validation, memory_limit, random_test, control_init, make_log, visualize, color)
+  File "/tmp/r0_confirm_pwudtp9n/src/validator.py", line 143, in _fight
+    winner, detail = fighting.run(random_test)
+  File "/tmp/r0_confirm_pwudtp9n/src/fight.py", line 412, in run
+    obs, rewards, terminateds, truncateds, infos = self.env.step(actions)
+  File "/kaggle/working/r0_extra_extra_001_20261021T113348Z_c503b3/helpers/pool_worker.py", line 96, in observed_step
+    raise RuntimeError('compressed match output lease exhausted')
+RuntimeError: compressed match output lease exhausted

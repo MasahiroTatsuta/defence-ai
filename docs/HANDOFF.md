@@ -1,3 +1,6 @@
+**追加初回2戦358 v1を起動・保存版ログで準備開始確認（2026-10-21、全回収待ち）**: extra_001のA25赤seed26110140 C0→R0のみを1回POST受理/kernel140012292。保存実4セル/CPU/Private/offline/image/Input一致、OUT11:33:48 UTCのrun名とrestore_runtime進捗を確認。主400戦受理原票/主ゲートを固定継承、残438は許可guardで保持し、全回収・独立監査後に停止する。42native helper/重み/seed/採否/48hUTC/5GiB/3秒7.5GiB不変、24軽量＋5監視確認合格、共有API間隔/Retry-After・60秒GET/45秒SSE/30秒controller/300秒実ログ無応答・caffeinate/Codexで継続。SSE read timeoutは接続状態、対戦timeoutと区別。Downloads R0/R1原票は前回SHA不変。正本r0-extra/state.json・runsのwatch_state/回収票、完了はcompletion.jsonで認定。残438/GPU/最終ZIP/投稿0。
+[起動と回収の範囲](../experiments/2026-10-21_r0-extra/result.md)。以下は履歴。
+
 **追加440戦の実行器を接続・初回2戦だけ起動準備（2026-10-21）**: 主400戦の独立完了票/主ゲート/35受理原票SHAを継承して別r0-extraへ接続。840カード/順序/重み/NN/報酬/2SE/42native helper不変。許可はextra_001のA25赤seed26110140 C0→R0の2戦だけ、主再実行・残438のPOSTをhost/nativeで拒否し初回全回収・独立監査で停止する。初回準備から48h期限2026-10-23 00:11:26 UTC、全未開始lease/原本/ZIP/将来ZIP・再試行込み2.6405GiB/5GiB、空き10GiB＋回収2GiB・CPU4/offline・cold/公式3秒・7.5GiBを保持。GET/SSE/POSTへ共有1.2秒間隔・Retry-Afterを追加、60秒GET/45秒SSE/30秒controller/300秒実ログ無応答を接続、終端優先・旧版全回収・最大5枠を維持。軽量24件＋監視5件合格、Mac ML/Ray0。完了正本はr0-extra/completion.json、途中はstate.json/runsのwatch_stateと回収票。残438/GPU/最終ZIP/投稿には進まない。
 [接続・実行範囲](../experiments/2026-10-21_r0-extra/result.md)。以下は履歴。
 
