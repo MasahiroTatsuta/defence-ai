@@ -31,3 +31,9 @@ stdlib/AST/mockの軽量26件に合格。固定840カード/42helper、402継承
 正本は`campaign.json`、`state.json`、各`runs/*/watch_state.json`・`job01/recovery_report.json`。追加完備後の`gates/extra.json`が段階判定、`finish.py`が全840カード・全試行原票SHA・保存実4セル/環境/重み/全stream・全保存版の最終GET・独立seed再集計・全監視終了を照合して`completion.json`を作る。過去の完了ディレクトリを最終GETで書き換えず、今回の`final_status/`へ保存する。C++内部RNGは未取得。ローカルML/Rayは起動しない。
 
 [予算の確認票](budget_review.json) / [軽量26件](verification.json)。完了票がない段階では全回収・性能を認定しない。
+
+## 363 v1の失敗原本確保と記録容量の再配分（23:01 JST）
+
+extra_005の12カード中、最後のR0/A25赤seed26110144で`compressed match output lease exhausted`となった。初回のjob/worker安全余白2MiBは反映済みだったが、別seedで先行カード群のログ量が見積もりを超え、最後のworkerの残割当1,675,364 bytesに対し途中実量651,399＋安全余白1,048,576が上回った。これは記録上限による中断で、公式行動timeout・RSS超過とは区別する。失敗283原本31,874,495 bytes/全SHAとPOST lockを確保し、11途中完走を含め成功サンプル加算は0。変更前・失敗原本をコミット後、controllerだけ止め、他4本のKaggle処理/監視は継続した。
+
+未受理33jobだけ、出力割当を最低64MiB＋API1MiBへ再配分した。受理済み450戦・既POSTのspec/原本・840カード/seed/相手/順序/重み/NN/報酬・42native helper・採否・全体5GiB・元UTC期限・公式3秒/7.5GiB等は不変。全予約は4,230,160,394 bytes（3.9396GiB）で、旧358と今回363の失敗原本も再試行予約内に保持。失敗再現となる残割当不足・既受理/既POST保持・記録割当だけの差分・全件予約を追加検査し軽量28件合格。旧事前840カードを再生成せず、差分修正票[logging_reallocation.json](logging_reallocation.json)と[失敗監査](incidents/363-log-lease/failure_audit.json)を保存。同条件12戦を新保存版へ再実行する。

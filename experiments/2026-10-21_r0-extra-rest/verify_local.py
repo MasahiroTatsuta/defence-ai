@@ -46,7 +46,12 @@ class Performance(unittest.TestCase):
             with self.assertRaises(ValueError):run_cpu.authorize(bad,job)
     def test_complete_reservations_and_bad_caps(self):
         states={j['id']:dict(attempts=[]) for j in self.spec['jobs']};states.update(copy.deepcopy(self.spec['inherited_jobs']))
-        report=gates.resource_reservation(self.spec,states);self.assertEqual(report['total_reserved_bytes'],self.spec['resource']['original_forecast_bytes']);self.assertTrue(report['fits'])
+        report=gates.resource_reservation(self.spec,states);self.assertTrue(report['fits'])
+        if self.spec.get('logging_reallocation'):
+            previous=read(HERE/'incidents/363-log-lease/campaign.json')
+            self.assertEqual(gates.resource_reservation(previous,states)['total_reserved_bytes'],self.spec['resource']['original_forecast_bytes'])
+            self.assertGreater(report['total_reserved_bytes'],self.spec['resource']['original_forecast_bytes'])
+        else:self.assertEqual(report['total_reserved_bytes'],self.spec['resource']['original_forecast_bytes'])
         bad=copy.deepcopy(self.spec);bad['resource']['cap_bytes']=1;self.assertFalse(gates.resource_reservation(bad,states)['fits'])
         with tempfile.TemporaryDirectory() as tmp,patch.object(gates,'HERE',Path(tmp)):
             states[self.job['id']]['attempts']=['earlier','later'];save(Path(tmp)/'earlier/job01/post_once.lock',{})
@@ -285,7 +290,40 @@ class Performance(unittest.TestCase):
         for key in ('action_seconds','memory_gib','bundle_environment','cpu_binding','helpers_sha256','fixed_stage_deadlines'):self.assertEqual(self.spec[key],base[key])
         report=read(HERE/'budget_review.json');self.assertTrue(report['reservation']['fits']);self.assertEqual(report['total_explicit_safety_bytes'],37*2*1024**2)
         states={j['id']:dict(attempts=[]) for j in self.spec['jobs']};states.update(copy.deepcopy(self.spec['inherited_jobs']));reserve=gates.resource_reservation(self.spec,states)
-        self.assertEqual(reserve,report['reservation']);self.assertEqual(len(states['extra_001']['attempts']),2)
+        if self.spec.get('logging_reallocation'):
+            self.assertTrue(reserve['fits'])
+            self.assertEqual(report['logging_reallocation_sha256'],sha(HERE/'logging_reallocation.json'))
+        else:self.assertEqual(reserve,report['reservation'])
+        self.assertEqual(len(states['extra_001']['attempts']),2)
+
+    def test_363_aggregate_growth_exhausted_last_worker_and_new_floor_covers_it(self):
+        import reallocate_logging as repair
+        evidence=read(repair.INCIDENT/'failure_audit.json')
+        self.assertGreater(evidence['partial_match_file_bytes']+evidence['worker_safety_bytes'],evidence['worker_output_cap_bytes'])
+        self.assertEqual(evidence['partial_success_samples_added'],0)
+        before=read(repair.INCIDENT/'campaign.json');state=read(repair.INCIDENT/'state.json')
+        after,changes,reserve=repair.revised(before,state)
+        self.assertTrue(reserve['fits']);self.assertTrue(changes)
+        for old,new in zip(before['jobs'],after['jobs']):
+            if state['jobs'][old['id']].get('accepted_attempt'):self.assertEqual(old,new)
+            else:
+                self.assertGreaterEqual(new['output_lease_bytes'],repair.OUTPUT_FLOOR)
+                copy_new=copy.deepcopy(new)
+                for key in ('output_lease_bytes','all_raw_lease_bytes'):copy_new[key]=old[key]
+                self.assertEqual(copy_new,old)
+        after.pop('logging_reallocation');self.assertEqual({k:v for k,v in before.items() if k!='jobs'},{k:v for k,v in after.items() if k!='jobs'})
+
+    def test_363_reallocation_keeps_all_prior_posted_specs_and_raw_inventory(self):
+        import reallocate_logging as repair
+        state=read(repair.INCIDENT/'state.json');original=read(repair.INCIDENT/'campaign.json')
+        after,_,_=repair.revised(original,state)
+        for name,pin in read(HERE/'build_manifest.json')['helpers_sha256'].items():self.assertEqual(sha(HERE/'runtime'/name),pin)
+        failed=HERE/'runs/040_extra_005_a01';saved=read(failed/'spec.json')
+        prior_job=next(j for j in original['jobs'] if j['id']=='extra_005')
+        self.assertEqual({k:saved['jobs'][0][k] for k in prior_job},prior_job)
+        self.assertGreater(next(j for j in after['jobs'] if j['id']=='extra_005')['output_lease_bytes'],saved['jobs'][0]['output_lease_bytes'])
+        self.assertEqual(sha(failed/'job01/recovered/inventory.json'),read(repair.INCIDENT/'failure_audit.json')['inventory_sha256'])
+        self.assertTrue((failed/'job01/post_once.lock').exists())
 
     def test_inherited_first_pair_opens_remaining_jobs_and_failure_ack_survives(self):
         import campaign
