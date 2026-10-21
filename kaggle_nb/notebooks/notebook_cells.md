@@ -1,3 +1,9 @@
+**固定R0の初回2戦323 v1を全回収・独立監査合格（2026-10-21 09:24 JST）**: H4赤seed26110140 C0→R0を2完走/error0、全103原本2,898,702bytes/全SHA/保存実4セル・CPU/Private/offline/image/Input/固定重み/NN/hidden/全stream/得点を再照合。同CPU・初期物理・公開RNG一致、C++内部RNG未取得。公式最大0.814833秒/生成＋初回0.840866秒/RSS0.851482GiB、準備→全回収13分9秒。inventory込み2,918,872/予約7,659,646bytes、C0参照・Output ZIP重複0、再アップロード0。全監視/SSE/無応答検出/caffeinate終了・実行中/回収待ち/稼働予約0、16軽量回帰合格・Mac ML/Ray/新GPU/投稿0。2者実行器は別ディレクトリ、41helper不変、起動許可をprimary_001の2戦に限定して停止した。C0得点0.94/R0 0.88だが各1戦でSE/採否は判断しない。初回は固定840の確認済み2カード、後続838は未起動、主400完備/汎化/BM/実ZIPoffline/別学習seed再現は残る。seed26110140消費済みのため旧事前登録を再生成せず、この受理2カードを次へ継承。48h期限は初回準備から2026-10-23 00:11:26 UTCで保持。次は残398戦主比較の許可・実行接続・全回収。旧R1不通過/残1530停止を維持。Downloads A25/B26 SHA不変。
+[実測・検査範囲](../../experiments/2026-10-21_r0-confirmation/result.md) / [独立完了票](../../experiments/2026-10-21_r0-confirmation/completion.json)。以下の実行中記述は履歴。
+
+**固定R0の初回2戦323 v1を起動・対戦開始確認（2026-10-21 JST、全回収待ち）**: 1回POST受理/kernel139916588、実4セル・CPU/Private/offline・固定image/Input226/270/294/295 v1をGET照合。OUT00:12:17 UTCでnative実開始、環境復元・指定バージョン検査を経てcompare開始。H4赤seed26110140 C0→R0の2戦のみ、後続838は許可ガードで保持。全未開始予約3.479GiB/5GiB、準備開始00:11:26 UTCから48h固定。30秒GET/SSE/300秒検出/caffeinateとCodexで全回収まで継続。Downloads A25/B26は前回SHA不変。完了はr0-confirmation/completion.jsonの独立監査後に認定する。
+[接続・起動・回収](../../experiments/2026-10-21_r0-confirmation/result.md)。以下の起動準備記述は履歴。
+
 **固定R0の2者実行器を接続・初回2戦だけ起動準備（2026-10-21 JST）**: 事前840戦/73jobのカード・順序・seed/重み/採否を保持し、別r0-confirmation実行器へ接続。起動許可はprimary_001のH4赤seed26110140 C0→R0の2戦だけで、launcher/nativeで他jobを拒否。初回全API回収・独立監査後に停止し、後続838/GPU/投稿は起動しない。41helper/NN/計測不変、runnerをC0/R0ペアへ変更。主400未完備の採否拒否、全未開始lease/48hUTC/5GiB/空き10GiB/3秒/7.5GiB/4CPU/offlineを接続。16軽量回帰合格、実nativeはまだ未確認。30秒GET/SSE/300秒無応答同条件再アップロード＋旧版全回収、モデルは必要変化だけ確認。正本はr0-confirmation/state.json、runs/*/watch_state.json・job01/recovery_report.json。完了はcompletion.jsonの独立再照合後に認定。
 [接続と実行範囲](../../experiments/2026-10-21_r0-confirmation/result.md)。以下の未起動・過去実行記述は履歴。
 
