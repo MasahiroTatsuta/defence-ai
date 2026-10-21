@@ -38,6 +38,6 @@ def main():
   summary['R0_minus_R1_descriptive_mean']=str(Decimal(summary['agents']['R0']['mean_own_score'])-Decimal(summary['agents']['R1']['mean_own_score']))
  (HERE/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
  with (HERE/'matches.csv').open('w',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+  w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  print(json.dumps(summary,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
