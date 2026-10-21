@@ -1,0 +1,40 @@
+{
+  "job_id": "extra_030",
+  "stage_gate_passed": true,
+  "first_pair_gate_passed": true,
+  "resource_reserved": true,
+  "recovery_gates": {
+    "cpu_smoke_001": {
+      "kernel_ref": "masahirotatsuta/defence-ai295",
+      "version": 1,
+      "recovery_report_sha256": "c32c402cec5c7b245c7dc72b12e86e6a695dfbd5c27c63bf3deb8f3139a0e6e6",
+      "api_inventory_sha256": "a176d00018afd89244110d6460070c8e48abce45c703e9db9de9aace7867c4df",
+      "evidence_inventory_sha256": "16837c3cc61594e86af2c9bace8586646d5e5caa8789fae020fb81d64284598d",
+      "completion_sha256": "274cb600b2e09d4ac19670de0e6f671f99aa67a83d07ac0f9d6881555b7169ea",
+      "verified_matches": 3
+    },
+    "extra_001": {
+      "recovery_report_sha256": "08df91289e34a4bcc67cbdbdcaa5174b9e3c57d4606e467b8106c7d8b8109544",
+      "archive_inventory_sha256": "068b43fc969f0613ee3b3bd9aab509c44da4256cb46b1902dc131e00c05b942e"
+    },
+    "stage_gate": {
+      "phase": "primary",
+      "sha256": "741276f0414700a2adc94f54750395ba9dc90301c82ba291b823efa9004fd57f"
+    },
+    "resource_diagnostic": {
+      "completion_sha256": "6be841836ae22f892287d18358016e78ee9555fb86161dbc7f97d3d3fa68a377",
+      "review_sha256": "e193d2cedcb9addd5098feac6c8e5f4bdb789c8f3bd1731ff9e18849ec601b3e"
+    }
+  },
+  "stage_deadline_utc": "2026-10-23T00:11:26.844659+00:00",
+  "all_raw_lease_bytes": 68157440,
+  "campaign_sha256": "70b2c2dc2e830019f1c55bdf1d4c959cf74d297b1e8086812fdb5e7085c032e0",
+  "resource_reservation": {
+    "total_reserved_bytes": 3340548973,
+    "cap_bytes": 5368709120,
+    "normal_reserved_or_retained_bytes": 2144777750,
+    "retry_reserved_or_retained_bytes": 134217728,
+    "fits": true
+  },
+  "meaning": "first job needs the verified diagnostic; later jobs also need their phase first pair"
+}
