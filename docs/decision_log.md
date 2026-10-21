@@ -1,3 +1,9 @@
+**R0/R1公開バッチを回収（2026-10-21 16:50 JST更新原票）**: R0 e30レーティング1548.717917、R1 e22は1447.043147。先頭recordはR0が3勝5敗/R1が0勝7敗1分（各8件）、明細はR0が1勝9敗/R1が0勝8敗2分（各10件）で集約母集団不明。明細平均±記述SEは0.258342±0.057746/0.288782±0.036048、全20明細error=false・青各5全敗。原本2件5355bytes/SHA/Decimalとfloat再集計/CSV20行を照合。未知相手・seed・提出ID/ZIP SHAのため対応比較・性能採否・固定主400戦への加算はしない。Kaggle主比較は別途監視・回収を継続中、接続429はRetry-Afterを尊重して直列回収へ移行、native停止なし。追加440/GPU/投稿未起動。
+[公開原票と集計](../experiments/2026-10-21_public-r0-r1-recovery/result.md)。以下は履歴。
+
+**固定R0主比較の残398戦を起動（2026-10-21 JST、全回収待ち）**: 受理済み初回2カードを原本再監査して継承、primary_002〜006を324〜328各v1へ起動し最大5枠。保存実4セル・CPU/Private/offline・固定image/InputをPOST後GET照合、324はOUT00:55:27 UTCで実開始、先行4本は保存版ログの準備段階を確認、328は起動直後。主400完備/全起動分回収後の固定seed50の主ゲートで停止し、追加440/GPU/投稿へ進まない。native42helper/840カード/順序/重み/2SE不変、18回帰合格。48h期限2026-10-23 00:11:26 UTC・5GiB全件予約3.474GiBを保持。監視は30秒GET/SSE/300秒無応答同条件再アップロード＋旧版全回収、モデルは初回/新エラー/必要変化/完了中心。Downloads A25/B26は前回SHA不変。正本r0-primary/state.json、runs/*/watch_state.json・job01/recovery_report.json、完了はcompletion.jsonで独立認定。
+[起動・回収の範囲](../experiments/2026-10-21_r0-primary/result.md)。以下の起動準備記述は履歴。
+
 **固定R0の残398戦主比較を接続（2026-10-21 JST、起動準備）**: 初回323の受理2カードを原本/SHA照合して参照継承し、残398/34jobを別r0-primaryへ接続。固定840カード/73job・seed50・順序・重み・採否・native42helper不変。最大12戦/5並列、主400完備と全起動分回収後にseed単位ゲート判定して停止し、追加440/GPU/実ZIP/投稿は未許可・起動しない。初回準備からの48h期限2026-10-23 00:11:26 UTC、全未開始追加440を含む予約3,730,641,184bytes/5GiB、空き10GiB＋回収2GiB、公式/cold3秒・7.5GiB・4CPU/offlineを保持。18軽量回帰合格、初回再実行/二重加算なし、POSTはライブ枠/Input/環境/予算を照合後。30秒GET/SSE/300秒無応答同条件再アップロード＋旧版全回収、モデルは必要変化だけ確認。正本r0-primary/state.json、runs/*/watch_state.json・job01/recovery_report.json、主完備後gates/primary.json、独立完了はcompletion.json。
 [接続と実行範囲](../experiments/2026-10-21_r0-primary/result.md)。以下の初回2戦完了記述は履歴。
 
