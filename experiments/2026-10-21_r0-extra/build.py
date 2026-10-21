@@ -39,6 +39,17 @@ def build():
     for name,pin in spec['helpers_sha256'].items():assert sha(HERE/'runtime'/name)==pin
     first=next(j for j in spec['jobs'] if j['phase']=='extra')
     assert first['id']=='extra_001' and sum(map(len,first['blocks']))==2
+    failure=read(HERE/'failure_audit.json')
+    assert failure['status']=='failed_originals_all_sha_and_saved_version_verified' and failure['accepted_performance_samples']==0
+    assert failure['cards']==first['blocks'][0]
+    assert failure['inventory_sha256']==sha(HERE/failure['attempt']/'job01/recovered/inventory.json')
+    old_output=first['output_lease_bytes'];old_all_raw=first['all_raw_lease_bytes']
+    # 計測出力の割当だけ増やす。全体5GiB/公式3秒/7.5GiB/1800秒は不変。
+    first['output_lease_bytes']=128*1024**2
+    first['all_raw_lease_bytes']=first['output_lease_bytes']+spec['resource']['api_reserve_per_attempt_bytes']
+    spec['logging_reservation_repair']=dict(failure_audit_sha256=sha(HERE/'failure_audit.json'),failure_attempt=failure['attempt'],
+        old_output_lease_bytes=old_output,old_all_raw_lease_bytes=old_all_raw,new_output_lease_bytes=first['output_lease_bytes'],
+        new_all_raw_lease_bytes=first['all_raw_lease_bytes'],scope='first pair logging allocation only; global cap/native helpers/cards/weights/evaluation limits unchanged')
     spec.pop('inherited_first_job',None)
     spec.update(campaign_id='r0_extra_first_20261021',authorized_job_ids=[first['id']],authorized_matches=2,
         new_native_matches=2,extra_plan_matches=440,performance_released=True,stop_after_phase='extra_first_pair',

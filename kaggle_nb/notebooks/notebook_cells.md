@@ -1,3 +1,6 @@
+**追加初回358の失敗原本を全回収・ログ予約のみ修正（2026-10-21、再実行準備）**: C0完走後R0の計測ログ出力lease不足で中断、Agent timeout/メモリ超過ではない。全98原本4194502bytes/保存実4セル・環境・42helper・全SHAを照合しd5423bb0へ保持、完了ペア0/受理追加0でC0部分結果は再利用しない。元Notebook出力約5.9MBから初回だけ128MiB＋API1MiBへログ予約を再配分、全体5GiB/公式cold3秒/7.5GiB/1800秒/8h/元48hUTC/全カード・seed・重み・順序・native42不変。失敗原本＋残438を含む全未開始予約2.7600GiB/5GiB、軽量25件合格。旧358終端・全回収・監視/SSE/検出/caffeinate終了を確認し、同条件2戦とも新規保存版へ再実行する。438は保持、完走後の容量見積り再照合が残る。
+[失敗監査](../../experiments/2026-10-21_r0-extra/failure_audit.json) / [修正・実行範囲](../../experiments/2026-10-21_r0-extra/result.md)。以下は履歴。
+
 **追加初回2戦358 v1を起動・保存版ログで準備開始確認（2026-10-21、全回収待ち）**: extra_001のA25赤seed26110140 C0→R0のみを1回POST受理/kernel140012292。保存実4セル/CPU/Private/offline/image/Input一致、OUT11:33:48 UTCのrun名とrestore_runtime進捗を確認。主400戦受理原票/主ゲートを固定継承、残438は許可guardで保持し、全回収・独立監査後に停止する。42native helper/重み/seed/採否/48hUTC/5GiB/3秒7.5GiB不変、24軽量＋5監視確認合格、共有API間隔/Retry-After・60秒GET/45秒SSE/30秒controller/300秒実ログ無応答・caffeinate/Codexで継続。SSE read timeoutは接続状態、対戦timeoutと区別。Downloads R0/R1原票は前回SHA不変。正本r0-extra/state.json・runsのwatch_state/回収票、完了はcompletion.jsonで認定。残438/GPU/最終ZIP/投稿0。
 [起動と回収の範囲](../../experiments/2026-10-21_r0-extra/result.md)。以下は履歴。
 

@@ -270,6 +270,19 @@ class Performance(unittest.TestCase):
             with self.assertRaises(AssertionError):campaign.main()
 
 
+    def test_logging_reallocation_only_and_failed_originals_reserved(self):
+        base=read(build.BASE/'campaign.json');current=copy.deepcopy(self.spec['jobs']);previous=copy.deepcopy(base['jobs'])
+        for key in ('output_lease_bytes','all_raw_lease_bytes'):current[35][key]=previous[35][key]
+        self.assertEqual(current,previous);self.assertEqual(self.spec['resource']['cap_bytes'],5*1024**3)
+        self.assertEqual(self.job['output_lease_bytes'],128*1024**2)
+        self.assertEqual(self.job['all_raw_lease_bytes'],129*1024**2)
+        for key in ('action_seconds','memory_gib','bundle_environment','cpu_binding','helpers_sha256','fixed_stage_deadlines'):
+            self.assertEqual(self.spec[key],base[key])
+        states={j['id']:dict(attempts=[]) for j in self.spec['jobs']};states.update(copy.deepcopy(self.spec['inherited_primary_jobs']))
+        states['extra_001']['attempts']=[self.spec['logging_reservation_repair']['failure_attempt']]
+        reserve=gates.resource_reservation(self.spec,states);self.assertTrue(reserve['fits']);self.assertGreaterEqual(reserve['retry_reserved_or_retained_bytes'],read(HERE/'failure_audit.json')['retained_bytes'])
+
+
 if __name__=='__main__':
     manifest=read(HERE/'build_manifest.json')
     assert manifest['campaign_sha256']==sha(HERE/'campaign.json')
