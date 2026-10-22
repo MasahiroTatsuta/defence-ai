@@ -21,7 +21,7 @@ from native_hooks import deploy_tree
 from mission_hooks import MissionHooks
 import mission_hooks
 from nn_tree import digest
-from verify_neutrality import check_decision, verify_pair
+from verify_neutrality import check_decision, verify_pair, match_shot_commands, pilot_delays
 
 
 class Memory:
@@ -122,7 +122,13 @@ def fixture(root):
                        observation_sha256=digest(observation), view=d['view']),
                   dict(kind='nn_detail', agent=d['agent'], time=0.0, inputs=tree, output=tree, rng_before='rng', rng_after='rng'), d]
         streams = [write_stream(p / 'common.jsonl.gz', common), write_stream(p / 'decisions.jsonl.gz', detail if card['measurement'] == 'detail' else [])]
-        config = dict(manager={}, factory={}); save(p / 'initial_config.json', config)
+        config = dict(manager=dict(Assets={team: dict(elements=[]) for team in ('Red', 'Blue')},
+            AssetConfigDispatcher={'RedFighters': dict(order='fixed', elements=[dict(model='fixture')])}),
+            factory=dict(PhysicalAsset={'fixture': dict(config=dict(pilot=dict(model='pilot')))},
+                         Controller={'pilot': dict(class_='unused')}))
+        config['manager']['Assets']['Red']['elements'] = [dict(type='group', order='fixed', names=['RedF1'], elements=[dict(alias='RedFighters', index=0)])]
+        config['factory']['Controller']['pilot'] = {'class': 'HumanIntervention', 'config': {'delay': 1}}
+        save(p / 'initial_config.json', config)
         initial = dict(time=0.0)
         physical = [dict(kind='reset', state=initial), dict(kind='step', index=1, action_time=0.0, state=dict(time=3.0))]
         trace = write_stream(p / 'trace.jsonl.gz', physical)
@@ -158,6 +164,22 @@ def fixture(root):
 
 
 class Regression(unittest.TestCase):
+    def test_delayed_shot_command_join_is_unique_exact_and_not_same_step(self):
+        command = dict(time=246.0, asset='Red/RedF3', native_fire_flag=True, native_target_id='target')
+        current = dict(command, time=249.0, native_fire_flag=False, native_target_id='none')
+        decisions = {(r['time'], r['asset']): r for r in (command, current)}
+        shot = dict(team='Red', shooter='Red/RedF3', target='target', time=250.0, action_time=249.0, missile='m1')
+        joined, used = match_shot_commands(decisions, [shot], {'Red/RedF3': 4}, 'Red')
+        self.assertEqual(joined[0]['command_time'], 246.0)
+        self.assertEqual(len(used), 1)
+        for bad in [dict(shot, time=249.0), dict(shot, target='other'), dict(shot, action_time=245.0)]:
+            with self.assertRaises(ValueError): match_shot_commands(decisions, [bad], {'Red/RedF3': 4}, 'Red')
+        with self.assertRaises(ValueError): match_shot_commands(decisions, [shot, shot], {'Red/RedF3': 4}, 'Red')
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = fixture(Path(tmp)); config = read(paths[0] / 'initial_config.json')
+            self.assertEqual(pilot_delays(config, {'Red/RedF1'}), {'Red/RedF1': 1})
+            with self.assertRaises(ValueError): pilot_delays(config, {'Red/RedF2'})
+
     def test_fixed_plan_and_build(self):
         plan = verify_build()
         self.assertEqual(len(plan['cards']), 8)

@@ -186,6 +186,65 @@ def verify_pair(left, right, root=HERE):
                 performance_samples_added=0, raw_result_hashes=[sha(p / '0/validation_results.json') for p in destinations])
 
 
+def pilot_delays(config, assets):
+    """実際のAssets→機体model→pilot modelを辿る。未知の設定は推測しない。"""
+    def merge(left, right):
+        out = copy.deepcopy(left)
+        for key, value in right.items():
+            out[key] = merge(out[key], value) if isinstance(value, dict) and isinstance(out.get(key), dict) else copy.deepcopy(value)
+        return out
+    def resolve(category, name, visited=()):
+        if name in visited:
+            raise ValueError('cyclic factory model')
+        value = config['factory'][category][name]
+        base = resolve(category, value['model'], visited + (name,)) if 'model' in value else {}
+        return merge(base, {k: v for k, v in value.items() if k != 'model'})
+    found = {}
+    for team in ('Red', 'Blue'):
+        for group in config['manager']['Assets'][team]['elements']:
+            if group.get('type') != 'group' or 'names' not in group:
+                continue
+            for name, element in zip(group['names'], group['elements']):
+                asset = team + '/' + name
+                if asset not in assets:
+                    continue
+                dispatch = config['manager']['AssetConfigDispatcher'][element['alias']]
+                if group.get('order') != 'fixed' or dispatch.get('order') != 'fixed':
+                    raise ValueError('non-fixed asset dispatch unsupported')
+                selected = dispatch['elements'][element['index']]
+                fighter = resolve('PhysicalAsset', selected['model'])
+                pilot = resolve('Controller', fighter['config']['pilot']['model'])
+                delay = pilot['config']['delay']
+                if pilot['class'] != 'HumanIntervention' or type(delay) not in (float, int) or not math.isfinite(delay) or delay < 0:
+                    raise ValueError('unsupported native pilot delay')
+                if asset in found:
+                    raise ValueError('duplicate native asset binding')
+                found[asset] = delay
+    if set(found) != set(assets):
+        raise ValueError('missing native pilot delay binding')
+    return found
+
+
+def match_shot_commands(decisions, links, delays, own):
+    """HumanInterventionの保存済み遅延と厳密一致する指令を一意に結ぶ。"""
+    joined, used = [], set()
+    for link in links:
+        if link['team'] != own:
+            continue
+        candidates = [(key, d) for key, d in decisions.items()
+                      if d['asset'] == link['shooter'] and d['native_fire_flag'] is True
+                      and d['native_target_id'] == link['target'] and d['time'] <= link['action_time']
+                      and d['time'] + delays[d['asset']] == link['time']]
+        if len(candidates) != 1 or candidates[0][0] in used:
+            raise ValueError('actual Shot has no unique delay-bound accepted command')
+        key, decision = candidates[0]
+        used.add(key)
+        joined.append(dict(missile=link['missile'], shooter=link['shooter'], target=link['target'],
+            command_time=decision['time'], event_step_action_time=link['action_time'],
+            shot_time=link['time'], native_pilot_delay=delays[link['shooter']]))
+    return joined, used
+
+
 def check_detail(path, card, common, rows, digest, arrays):
     calls = {(r['time'], r['agent']): r for r in common if r['kind'] == 'policy' and r['policy_kind'] == 'L50'
              and r['agent'].startswith(card['color']) and not r['done'] and not r['action_is_none']}
@@ -232,16 +291,9 @@ def check_detail(path, card, common, rows, digest, arrays):
     if [{k: v for k, v in link.items() if k != 'action_time'} for link in links] != shots:
         raise ValueError('Shot/context event coverage differs')
     by_step = {(r['time'], r['asset']): r for r in decisions.values()}
-    launched, used_commands = 0, set()
-    for link in links:
-        if link['team'] != own:
-            continue
-        key = (link['action_time'], link['shooter'])
-        decision = by_step.get(key)
-        if decision is None or decision['native_fire_flag'] is not True or decision['native_target_id'] != link['target']:
-            raise ValueError('actual Shot has no matching accepted command')
-        launched += 1
-        used_commands.add(key)
+    delays = pilot_delays(read(path / 'initial_config.json'), {r['asset'] for r in decisions.values()})
+    shot_commands, used_commands = match_shot_commands(by_step, links, delays, own)
+    launched = len(shot_commands)
     first_seen, first_nn, first_selected, first_accepted = {}, {}, {}, {}
     failures = Counter()
     for r in decisions.values():
@@ -267,6 +319,9 @@ def check_detail(path, card, common, rows, digest, arrays):
     first_escort_shot = min((r['time'] for r in shots if r['team'] == own and ids.get(r['target'], r['target']) == enemy_escort), default=None)
     return dict(focal_decisions=len(decisions), full_forwards=len(forwards), observation_records=len(observations),
                 actual_focal_shots=launched, command_records_with_actual_shot=len(used_commands), gate_counts=dict(failures),
+                shot_command_links=shot_commands, native_pilot_delays=delays,
+                accepted_commands_without_observed_shot=sum(r['native_fire_flag'] for r in decisions.values()) - len(used_commands),
+                delayed_command_join='unique exact command_time + configured native delay == Shot time; no tolerance',
                 enemy_escort=dict(first_shared_track=first_seen.get(enemy_escort), first_nn_slot=first_nn.get(enemy_escort),
                     first_selected=first_selected.get(enemy_escort), first_accepted_command=first_accepted.get(enemy_escort),
                     first_actual_shot=first_escort_shot),
