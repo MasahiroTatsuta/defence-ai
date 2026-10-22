@@ -34,16 +34,18 @@ from common import read,save
 attempt=Path(sys.argv[2]);report=verify(attempt)
 assert report==read(attempt/'job01/recovery_report.json')
 assert not any(m.split('.')[0] in ('numpy','torch','ray','ASRCAISim1') for m in sys.modules)
-save(sys.argv[3],report)
+target=Path(sys.argv[3])
+if target.exists():assert read(target)==report
+else:save(target,report)
 """
     for item in previous['canonical']:
         attempt=old/item['attempt'];report=attempt/'job01/recovery_report.json'
         assert sha(report)==item['report_sha256']
         target=audit_dir/(item['job_id']+'.json')
-        if not target.exists():
-            done=subprocess.run([sys.executable,'-B','-c',program,str(old),str(attempt),str(target)],capture_output=True,text=True,cwd=ROOT)
-            save(target.with_suffix('.process.json'),dict(returncode=done.returncode,stdout=done.stdout,stderr=done.stderr))
-            assert done.returncode==0,done.stderr
+        done=subprocess.run([sys.executable,'-B','-c',program,str(old),str(attempt),str(target)],capture_output=True,text=True,cwd=ROOT)
+        process=target.with_name(target.stem+'_recheck_'+datetime.now().strftime('%Y%m%dT%H%M%S%f')+'.process.json')
+        save(process,dict(returncode=done.returncode,stdout=done.stdout,stderr=done.stderr))
+        assert done.returncode==0,done.stderr
         assert read(target)==read(report)
         prior_audits.append(dict(job_id=item['job_id'],verified_matches=item['verified_matches'],file=str(target.relative_to(ROOT)),sha256=sha(target)))
     assert sum(item['verified_matches'] for item in prior_audits)==7
