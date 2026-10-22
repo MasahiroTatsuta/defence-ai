@@ -38,10 +38,18 @@ def main():
         tree=ast.parse(nb['cells'][0]['source']);bindings={n.targets[0].id:ast.literal_eval(n.value) for n in tree.body[:5]}
         assert {n:hashlib.sha256(v.encode()).hexdigest() for n,v in bindings['IMPLEMENTATION_FILES'].items()}==spec['implementation_files']
         assert {n:hashlib.sha256(v.encode()).hexdigest() for n,v in bindings['HELPER_FILES'].items()}==spec['helpers_sha256']
+        import campaign
+        previous=campaign.HERE
+        try:
+            campaign.HERE=d
+            (d/'runs/001_first_pair_a01').mkdir(parents=True)
+            assert campaign.next_attempt_name(spec['jobs'][0],dict(attempts=[]))=='runs/001_first_pair_a02'
+            assert (d/'runs/001_first_pair_a01').is_dir()
+        finally:campaign.HERE=previous
     import sys
     assert not any(m.split('.')[0] in ('torch','numpy','ray','ASRCAISim1') for m in sys.modules)
-    save(HERE/'verification.json',dict(status='passed',checks=8,build_manifest_sha256=sha(HERE/'build_manifest.json'),first_matches=2,remaining_matches_authorized=False,native_matches=0,local_ml_imports=0,api_posts=0,reservation=r))
-    print('8 connection checks passed; first pair only; no local ML/native/POST')
+    save(HERE/'verification.json',dict(status='passed',checks=9,build_manifest_sha256=sha(HERE/'build_manifest.json'),first_matches=2,remaining_matches_authorized=False,native_matches=0,local_ml_imports=0,api_posts=0,reservation=r))
+    print('9 connection checks passed; first pair only; no local ML/native/POST')
 
 
 if __name__=='__main__':main()

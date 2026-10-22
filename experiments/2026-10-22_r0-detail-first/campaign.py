@@ -42,8 +42,16 @@ def collect(spec,state):
     return active,errors
 
 
+def next_attempt_name(job,item):
+    number=len(item['attempts'])+1
+    while True:
+        name=f"runs/{job['job']:03d}_{job['id']}_a{number:02d}"
+        if not (HERE/name).exists():return name
+        number+=1
+
+
 def start(spec,state,job,retry=False):
-    item=state['jobs'][job['id']];name=f"runs/{job['job']:03d}_{job['id']}_a{len(item['attempts'])+1:02d}";folder=HERE/name
+    item=state['jobs'][job['id']];name=next_attempt_name(job,item);folder=HERE/name
     item['attempts'].append(name);save(HERE/'state.json',state)
     try:launch.preflight(job,state,folder)
     except BaseException:
