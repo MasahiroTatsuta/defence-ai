@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 from contract import HERE, read, save, sha
 
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2] if HERE.name == 'implementation' else HERE.parents[1]
 PREVIOUS = ROOT / 'experiments/2026-10-21_r0-extra-rest'
 DIAG = ROOT / 'experiments/2026-10-22_public-loss-diagnosis'
 IMPLEMENTATION = ['contract.py', 'mission_hooks.py', 'mission_truth.py', 'verify_neutrality.py', 'run.py']

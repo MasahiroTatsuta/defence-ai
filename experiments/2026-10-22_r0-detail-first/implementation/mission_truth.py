@@ -1,5 +1,5 @@
 """対戦側のShot→環境step対応。判断側へ参照を渡さない。"""
-from evidence import Stream, save
+from evidence import Stream, save, read
 from truth import Truth
 
 
@@ -33,7 +33,9 @@ class MissionTruth(Truth):
         self.action_time = action_time
 
     def close(self, completed):
-        report = super().close(completed)
+        # 基底Truth.closeはmanifestへ保存し、戻り値を返さない。
+        super().close(completed)
+        report = read(self.dest / 'truth_manifest.json')
         report['shot_links'] = self.links.close()
         save(self.dest / 'truth_manifest.json', report)
         return report

@@ -251,9 +251,9 @@ class Regression(unittest.TestCase):
         def init(owner, dest, budget):
             owner.dest = dest
             owner.events = Stream(dest / 'events.jsonl.gz', budget)
-        def close(owner, completed):
-            return dict(completed=completed, events=owner.events.close())
-        with tempfile.TemporaryDirectory() as tmp, patch.object(truth.Truth, '__init__', init), patch.object(truth.Truth, 'close', close):
+            owner.recorder = NS(ids={}, close=lambda completed: dict(completed=completed))
+        # closeはstubへ置き換えず、戻り値Noneの実際の基底処理を通す。
+        with tempfile.TemporaryDirectory() as tmp, patch.object(truth.Truth, '__init__', init):
             p = Path(tmp); instance = MissionTruth(p, Budget(p, reserve=0))
             instance.begin_step(3.0)
             shot = dict(kind='Shot', time=4.0, shooter='Blue/F1', missile='m1', target='track', team='Blue')
