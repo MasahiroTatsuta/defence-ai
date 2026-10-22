@@ -11,3 +11,5 @@ KaggleCPU4/private/InternetOff・指定イメージ/配布v1.1.0・Python3.10/�
 実ZIPの再現/展開、4セル・helper/固定7カード、初回回収ゲート、POST前CPU/offline/Input/資源検査、容量・失敗途中加算拒否・POST順固定、公式時計factory加算、NN/3秒/RSS検査をstdlib/AST/mock8件で確認した。ローカルでモデル/Ray/nativeは起動していない。これらの軽量成功を実環境の完走とは扱わない。
 
 監視はcontroller30秒・GET60秒・保存SSE再接続45秒、共有API間隔1.2秒/Retry-After、300秒実ログ無応答検出。API runningで進捗時刻を戻さず、監視再開は旧last_eventを引き継ぐ。最新状態は[state.json](state.json)と各runs/watch_state.json・job01/recovery_report.json。全回収後にfinish.pyで全原本/保存版/実ZIP・Desktop/各制限/監視終了を再検算してcompletion.jsonを作る。完了票までは最終ZIP確認済みとしない。
+
+**実行中（2026-10-22 10:36 JST）**: 401 v1へ先行H4赤1戦をPOST。実4セル/CPU/private/InternetOff/固定image/Input226・294v1をGET照合し、OUT01:35:56 UTCで実ZIP再現・展開後の環境復元開始を確認。controller/60秒GET/SSE/300秒検出/caffeinateが継続、回収0/7。残6は先行全API回収ゲート後だけ解放する。
