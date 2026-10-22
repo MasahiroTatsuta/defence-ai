@@ -1,3 +1,6 @@
+**最新候補名の公開結果を回収（2026-10-22 22:56 JST更新原票）**: Downloadsのlearnerr0_e30_20261022_candida.txtを無変更保存、2,708bytes/SHA98c11b75…/Decimal・float独立集計/CSV10行/前回保存SHAを照合合格。レーティング1527.456435、先頭recordは3勝4敗1分（8件）、掲載明細は1勝9敗（10件）、赤1勝4敗/青5敗、平均0.283306±記述SE0.070822、全error=false。旧名R0原票1572.651326との差−45.194891は参照値のみで、提出ID/ZIP SHA/相手/seed不明につき同一提出の悪化・公平比較・新規独立数を認定しない。先頭/明細は合算せず、主400＋追加440/実ZIP7/詳細診断へ加算0。全ELIMINATION・logs空、原因は未確定。Agent/重み/採否/公開選択変更0。Kaggle初回2戦の失敗原本回収・原因調査は別途継続中。
+[原票・集計・比較](../experiments/2026-10-22_public-r0-candidate-recovery/result.md)。以下は履歴。
+
 **固定R0詳細計測の初回2戦をKaggleへ接続（2026-10-22 22:30 JST、全回収待ち）**: 変更前53153809。実装snapshotを別r0-detail-firstへ保存、H4赤26110146の通常→詳細2戦だけをdefence-ai403 v1へPOST。CPU/private/offline/固定image/Input226・294・295 v1/現配布Dataset v1/保存4セルをGET照合、保存OUT13:30:59 UTCで実開始と環境復元を確認。残6戦は実行器に存在せず未起動。既保持＋初回257MiB＋後続容量769MiB＋再試行257MiBは3,936,959,986bytes/5GiB、固定UTC期限2026-10-22T17:27:17.380799+00:00、3秒/7.5GiB/cold/CPU4/offline維持。Mac標準PythonのCA不足は既存certifi付きvenvへ切替（POST前）、未POST準備フォルダ衝突は旧原本保持・新規名選出の回帰を追加し38808a3fへ保存、接続9件合格。30秒controller/60秒GET/45秒SSE/300秒無応答検出とCodexで終端・全回収・独立中立性検査まで継続。Downloads公開2原本SHA不変。完了は新completion.jsonまで未認定、性能/学習/新GPU/投稿/重み・採否変更0。
 [実行・回収先](../experiments/2026-10-22_r0-detail-first/result.md)。以下は履歴。
 
