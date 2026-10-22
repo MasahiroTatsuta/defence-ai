@@ -1,3 +1,31 @@
+# 固定R0の最終提出ZIP CPU・オフライン検証完了（2026-10-22）
+
+**最終ZIP7戦の全回収・独立監査に合格した。** 状態は`submission_zip_offline_verified`。[完了票](completion.json) / [最終候補ZIP](../../submissions/learnerr0_e30_20261022_candidate.zip)。Desktopにも同名・同一bytesがある。今回、新規投稿・正式採用/公開の評価対象変更・学習は行っていない。
+
+| 項目 | 結果 |
+|---|---|
+| 実ZIP | learnerr0_e30_20261022_candidate.zip、13flat、4,538,975 bytes（64,000,000 bytes未満） |
+| 完走 | 7戦/エラー0、H4・固定C0・BM各赤青＋同型1戦、seed26110190 |
+| 初回モデル読込み・factory込み最大応答 | 0.660570545秒（3秒未満） |
+| 最大RSS | 0.854866028GiB（7.5GiB未満） |
+| coldモデルロード / NN forward | 10回 / 10,445回 |
+| 回収 | 401/402各v1、全142原本/19,274,421 bytes、全SHA・保存実4セル・CPU/private/InternetOff/image/Inputを照合 |
+| 時間 | 31分22秒（起動準備～全回収） |
+| 再POST / 失敗試行 | 0 / 0、HTTP429も0 |
+| 既保持原本・ZIPを含む全保持容量 | 2,591,636,978 bytes（2.4137GiB）/上限5GiB |
+
+ZIP SHA256は`62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。旧実験R0 ZIP・新最終候補・Desktopコピー・Kaggle上の再現ZIPと展開前後の13内部SHAがすべて一致し、Agent/重み/NN/設定の変更は0。最初のH4赤1戦を全API回収・検査した後だけ残6戦を解放し、7戦とも別fresh process・warmupなしで実行した。
+
+実際の必須4関数、CpuPolicy由来/reset/cold、315有限CPU tensor、hidden512・active logits37、static mask復元とfallback0、公式応答境界・factory費用、Python3.10・指定主要依存版・CPU4/1threadを全原票へ照合した。指定Input226/294v1と後続Input401v1、配布v1.1.0、InternetOff metadata/接続プローブ、外側1800秒/Notebook4h、元UTC期限を保持した。
+
+環境票には既知の依存メタデータ不整合2件（tensorflow2.13の宣言に対するnumpy1.26.4とtyping-extensions4.15.0）を継承・記録している。主要指定バージョン一致と実ZIPの7戦完走を確認した範囲であり、依存宣言の完全解消や公式投稿サーバー上の動作確認とは区別する。別学習seedでの再現、未知Public相手への汎化も未確認。性能の根拠は既存主400＋追加440の通過で、この互換性7戦を840へ加算していない。
+
+全controller/GET/SSE/300秒検出/caffeinateの終了を確認し、実行中・回収待ち・稼働予約は0。軽量8件合格、ローカルモデル/Ray/nativeと新GPU実行0。ZIP/重みはGitへ入れず、回収ZIP原本はローカルで保持し全SHAをGit管理する。次は投稿する候補と評価対象を確認して手動投稿へ進む段階であり、今回は投稿操作0。
+
+[監視終了票](monitor_context.json) / [8軽量検査](verification.json) / [ZIP13内部SHA](package.json) / [性能840戦の確定結果](../2026-10-21_r0-extra-rest/result.md)。以下は実行当時の準備・監視履歴。
+
+---
+
 # 固定R0の最終提出ZIP CPU・オフライン検証（2026-10-22）
 
 固定R0 e30/update13855は主400＋追加440の性能基準を通過済み。今回は実際の最終ZIPを対象とする互換性7戦で、性能試合への加算・学習・正式採用/公開選択変更・投稿は行わない。変更前コミット6bea785a。最終候補は`submissions/learnerr0_e30_20261022_candidate.zip`、Desktopにも同名・同一bytesをコピーした。13flat/4,538,975 bytes、ZIP SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。旧実験ZIPと同じSHA、Agent/重み/設定は変更していない。
