@@ -1,3 +1,5 @@
+**2026-10-22 固定R0最終ZIP検査準備**：主400＋追加440の事前基準通過を受け、`learnerr0_e30_20261022_candidate.zip`を作成・Desktopコピー。旧実験ZIPと同一13flat/4538975bytes/SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`、変更なし。静的8件合格・実ZIP offlineは検査開始前・未提出。[実行/回収記録](../experiments/2026-10-22_r0-final-zip/result.md)。以下は履歴。
+
 **2026-10-21 R0/R1性能主比較を確定**：各80戦・全240戦/error0。平均C0 0.53853、R0 0.69333、R1 0.33995。R1−R0は−10.31SE、R1−C0は−8.29SEでR1不採用、残1530戦は段階ゲートどおり未起動。R0はC0比+4.57SEの探索結果だが、未学習相手・独立seedの追試前で採用確定ではない。下記ZIP2本のbytes/SHAとDesktopコピーは変更せず、最終ZIP自体の展開offline検査は未実施・新規投稿なし。[確定結果](../experiments/2026-10-21_reward-r1-performance-review/result.md)。以下の「性能未評価/未確定」は記録時点の履歴。
 
 **2026-10-20 R0/R1 ZIP生成**：以下2本は静的検査合格・CPU投影各8戦との内部SHA一致。最終ZIP展開native検査は未実施、性能未確定・未提出。Desktopへ同名コピー済み。[生成・予算確認](../experiments/2026-10-20_reward-r1-budget-and-zips/result.md)。
