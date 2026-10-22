@@ -42,12 +42,19 @@ def main():
     cold=max(team['cold_first_seconds'] for gate in neutral['cold_timing'] for team in gate['teams'].values())
     rss=max(m['peak_rss_bytes'] for m in metrics)/1024**3
     assert official<3 and cold<3 and rss<7.5
-    total=spec['budget']['baseline_retained_bytes']+retained
+    # 実行中に別途回収した公開原票も保持容量へ含める。
+    public=ROOT/'experiments/2026-10-22_public-r0-candidate-recovery'
+    public_sources=read(public/'summary.json')['sources']
+    for source in public_sources:
+        assert sha(public/source['saved'])==source['sha256']
+    new_public_bytes=sum((public/source['saved']).stat().st_size for source in public_sources)
+    total=spec['budget']['baseline_retained_bytes']+retained+new_public_bytes
     assert total<=spec['budget']['cap_bytes']
     completion=dict(status='first_pair_api_all_raw_and_exact_neutrality_verified',completed_utc=stamp(),
         canonical_kernel_ref=report['kernel_ref'],version=1,verified_matches=2,verified_pairs=1,
         verified_of_planned_eight=2,remaining_six_started=False,seed=26110146,opponent='H4',color='Red',
         raw_files=raw_files,raw_bytes=raw_bytes,retained_with_inventories_bytes=retained,
+        concurrently_recovered_public_raw_bytes=new_public_bytes,
         all_retained_plus_existing_zips_bytes=total,output_cap_bytes=spec['budget']['cap_bytes'],
         failed_recording_attempts=sum(a['terminal_status']!='complete' for a in attempts),
         failed_attempt_validation_completions_not_reused=failed_full,reuploads=len(attempts)-1,

@@ -1,33 +1,34 @@
 {
-  "status": "attention_required",
+  "status": "complete",
   "started_utc": "2026-10-22T13:27:41.668598+00:00",
   "jobs": {
     "first_pair": {
       "attempts": [
         "runs/001_first_pair_a02",
-        "runs/001_first_pair_a03"
+        "runs/001_first_pair_a03",
+        "runs/001_first_pair_a04"
       ],
       "resolved_failed_attempts": [
-        "runs/001_first_pair_a02"
-      ]
+        "runs/001_first_pair_a02",
+        "runs/001_first_pair_a03"
+      ],
+      "accepted_attempt": "runs/001_first_pair_a04",
+      "accepted_raw_bytes": 13439331,
+      "verified_matches": 2,
+      "accepted_report_sha256": "66721c9676a1222c83669887100a54b825847a50c26371a07b51ec26d546fa1a"
     }
   },
   "active_attempts": [],
-  "errors": [
-    {
-      "attempt": "runs/001_first_pair_a03",
-      "reason": "ValueError: failed Notebook raw retained"
-    }
-  ],
-  "verified_matches": 0,
+  "errors": [],
+  "verified_matches": 2,
   "stage_deadline_utc": "2026-10-22T17:27:17.380799+00:00",
-  "pid": 42478,
-  "caffeinate_pid": 42480,
+  "pid": 42696,
+  "caffeinate_pid": 42698,
   "resource_reservation": {
-    "total_reserved_bytes": 3936959986,
+    "total_reserved_bytes": 3680915285,
     "cap_bytes": 5368709120,
     "fits": true,
-    "extra_retained_or_reserved_bytes": 3408065
+    "extra_retained_or_reserved_bytes": 16803459
   },
   "connection_note": "FileExistsError: [Errno 17] File exists: '/Users/masahiro/dev/defence-ai/experiments/2026-10-22_r0-detail-first/runs/001_first_pair_a01/job01/preflight'",
   "last_errors": [
@@ -35,5 +36,8 @@
       "attempt": "runs/001_first_pair_a03",
       "reason": "ValueError: failed Notebook raw retained"
     }
-  ]
+  ],
+  "finished_utc": "2026-10-22T14:24:30.455627+00:00",
+  "active_output_reservations": 0,
+  "performance_samples_added": 0
 }
