@@ -1,3 +1,5 @@
+> 2026-10-23 00:23 JST確定: 406 v1の残6戦を全回収・各対0許容中立性合格、405継承込み4対8戦/error0。新237原本25,755,734bytes、初回失敗込み705原本55,907,791bytes。全保存4セル/Input/CPU4/offline/環境/全SHA確認、今回再POST0、全監視終了。ready ZIP `learnerr0_e30_20261023_ready.zip` は元の固定R0と同一SHA62b9283d…で、既存実ZIP CPU/offline7戦の全原票を再監査してsubmissions/Desktopへ保存（新7戦を走らせたとは扱わない）。正本 `experiments/2026-10-22_r0-detail-rest/completion.json` と `zip_readiness.json`。Agent/重み/性能標本/新GPU/学習/公式投稿は変更・追加0。以下の実行中・未回収記述は履歴。
+
 > 2026-10-22 23:44 JST: ユーザーの就寝中指示で残6診断→ZIP準備を実施。406 v1、Input226/270/294/295/405v1、C0青26110140/A25赤26110141/B26青26110140×通常/詳細。405の実装と8カードplanは同一SHA、初回API全回収ゲートをInput405で再検査。別ステージ固定4h/UTC18:42:55.418625、全予約4.069GiB/5GiB。30/60秒監視・保存SSE・300秒実進捗なし再POST＋旧版全回収、全6独立中立性後にZIP準備票を作る。正本 `experiments/2026-10-22_r0-detail-rest/`。完了票前は未認定、公式投稿なし。以下は履歴。
 
 > 2026-10-22 23:25 JST確定: 固定R0通常/詳細初回2戦は405 v1で2完走/error0、全出力/保存4セル/CPU4・offline/環境/全SHAを回収検査し、独立中立性0許容一致。失敗403/404も含む468原本30,152,057bytesを保持。全監視終了、残6戦未起動、性能加算0。完了票は `experiments/2026-10-22_r0-detail-first/completion.json`。次の正本は同ディレクトリの修正済み `implementation/`（終了manifest契約・機体別承認遅延の事後照合を修正）と405の `job01/recovery_report.json`。旧8戦実装dirをそのまま使わない。以下の未回収・実行中記述は履歴。
