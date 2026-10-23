@@ -20,6 +20,8 @@ def main():
         shutil.copy2(FIRST/name,HERE/name)
     shutil.copytree(FIRST/'implementation',HERE/'implementation',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copy2(FIRST/'package.json',HERE/'package.json')
+    if not (HERE/'terminal_cache.json').exists():
+        shutil.copy2(FIRST/'terminal_cache.json',HERE/'terminal_cache.json')
     imp=HERE/'implementation'
     text=(imp/'contract.py').read_text()
     text=replace(text,"card['seed']!=26400000 or card['color']!='Red'","card['seed'] not in (26400000,26400001,26400002) or card['color'] not in ('Red','Blue') or (card['seed'],card['color'])==(26400000,'Red')")
