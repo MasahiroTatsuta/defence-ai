@@ -40,6 +40,18 @@ def metadata_matches(meta,spec,release):
     assert meta['language']=='python' and meta['kernelType']=='notebook'
 
 
+def dependency_proofs(job,state):
+    proofs={}
+    for identity in job['requires']:
+        prior=state['jobs'][identity];assert prior.get('accepted_attempt')
+        a=HERE/prior['accepted_attempt'];path=a/'job01/recovery_report.json';report=read(path)
+        assert sha(path)==prior['accepted_report_sha256'] and report['status']=='api_and_all_files_verified'
+        assert sha(a/'job01/recovered/inventory.json')==report['archive_inventory_sha256']
+        assert sha(report['verified_rows_file'])==report['verified_rows_sha256']
+        proofs[identity]=sha(path)
+    return proofs
+
+
 def preflight(job,state,attempt):
     spec=frozen();dest=attempt/'job01';snap=dest/'preflight';snap.mkdir(parents=True)
     assert datetime.now(timezone.utc)<datetime.fromisoformat(spec['stage_deadline_utc'])
@@ -47,13 +59,7 @@ def preflight(job,state,attempt):
     reserve=resource(spec,state);assert reserve['fits']
     if job['kind']!='pilot':assert read(HERE/'pilot_resource_gate.json')['status']=='passed'
     gates=spec['inherited_input_gates'].copy()
-    for number in job['requires']:
-        prior=state['jobs'][spec['jobs'][number-1]['id']];assert prior.get('accepted_attempt')
-        a=HERE/prior['accepted_attempt'];report=read(a/'job01/recovery_report.json')
-        assert sha(a/'job01/recovery_report.json')==prior['accepted_report_sha256']
-        from audit import verify
-        assert verify(a)==report
-        gates[str(number)]=dict(status=report['status'],kernel_ref=report['kernel_ref'],receipt_sha256=report['receipt_sha256'],report_sha256=sha(a/'job01/recovery_report.json'),candidate_zip_sha256=report['candidate_zip_sha256'])
+    prerequisites=dependency_proofs(job,state)
     credential=token();owned,active=live_slots(credential,snap)
     if len(active)>=5:raise BlockingIOError('five live Kaggle slots occupied')
     for ref in spec['kernel_inputs']:
@@ -72,7 +78,7 @@ def preflight(job,state,attempt):
     assert (ready if isinstance(ready,str) else ready.get('status'))=='ready'
     numbers=[int(m.group(1)) for r in owned if (m:=re.fullmatch(OWNER+r'/defence-ai(\d+)',r['ref']))]
     numbers += [int(read(f)['slug'].removeprefix('defence-ai')) for f in (HERE/'runs').glob('*/job01/execution.json')]
-    release=dict(gates=gates,resource_reservation=reserve,allocation=dict(status='reserved',plan_sha256=spec['plan_sha256'],build_manifest_sha256=spec['implementation_build_sha256'],total_reserved_bytes=reserve['total_reserved_bytes'],components=reserve['components'],deadline_utc=spec['stage_deadline_utc']));notebook(spec,job,release,attempt)
+    release=dict(gates=gates,host_prerequisite_reports=prerequisites,resource_reservation=reserve,allocation=dict(status='reserved',plan_sha256=spec['plan_sha256'],build_manifest_sha256=spec['implementation_build_sha256'],total_reserved_bytes=reserve['total_reserved_bytes'],components=reserve['components'],deadline_utc=spec['stage_deadline_utc']));notebook(spec,job,release,attempt)
     save(dest/'execution.json',dict(status='preflight_passed',slug='defence-ai'+str(max(numbers)+1),version=1,job=job['job'],job_id=job['id'],checked_at=stamp(),notebook_sha256=sha(attempt/'notebook.ipynb'),spec_sha256=sha(attempt/'spec.json'),release_sha256=sha(attempt/'release.json'),source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()))
     save(snap/'resource_reservation.json',reserve)
 

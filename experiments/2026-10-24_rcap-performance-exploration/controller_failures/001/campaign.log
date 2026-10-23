@@ -1,0 +1,9 @@
+2026-10-23T17:13:53.748312+00:00 posted pilot_01 defence-ai414 
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 164, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 150, in main
+    elif len(active)<(spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']) and all(state['jobs'][spec['jobs'][n-1]['id']].get('accepted_attempt') for n in job['requires']):selected=job;break
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 150, in <genexpr>
+    elif len(active)<(spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']) and all(state['jobs'][spec['jobs'][n-1]['id']].get('accepted_attempt') for n in job['requires']):selected=job;break
+TypeError: unsupported operand type(s) for -: 'str' and 'int'

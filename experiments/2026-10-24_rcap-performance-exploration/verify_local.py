@@ -101,6 +101,23 @@ class Tests(unittest.TestCase):
         for k,v in m['implementation_files'].items():self.assertEqual(sha(HERE/'implementation'/k),v)
         for p in HERE.rglob('*.py'):ast.parse(p.read_text(),feature_version=(3,10))
 
+    def test_string_dependency_gate_and_receipts(self):
+        s=read(HERE/'campaign.json');state=dict(jobs={j['id']:dict(attempts=[]) for j in s['jobs']});job=s['jobs'][1]
+        self.assertFalse(campaign.eligible(job,s,state,[]))
+        for j in s['jobs']:self.assertTrue(set(j['requires'])<=set(state['jobs']))
+        old=launch.HERE
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);a=root/'runs/prior';save(a/'job01/recovered/inventory.json',{});save(a/'verified_rows.json',[dict(verified=True)])
+            report=dict(status='api_and_all_files_verified',archive_inventory_sha256=sha(a/'job01/recovered/inventory.json'),verified_rows_file=str(a/'verified_rows.json'),verified_rows_sha256=sha(a/'verified_rows.json'))
+            save(a/'job01/recovery_report.json',report)
+            state['jobs']['pilot_01'].update(accepted_attempt='runs/prior',accepted_report_sha256=sha(a/'job01/recovery_report.json'))
+            self.assertTrue(campaign.eligible(job,s,state,[]));self.assertFalse(campaign.eligible(job,s,state,['a','b']))
+            try:
+                launch.HERE=root;self.assertEqual(set(launch.dependency_proofs(job,state)),{'pilot_01'})
+                save(a/'verified_rows.json',[])
+                with self.assertRaises(AssertionError):launch.dependency_proofs(job,state)
+            finally:launch.HERE=old
+
 
 if __name__=='__main__':
     r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))

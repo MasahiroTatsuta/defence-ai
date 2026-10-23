@@ -110,6 +110,11 @@ def stage_gate(spec,state):
     return 'passed' if read(guard_path)['status']=='passed' else 'fixed_guard_gate_not_passed'
 
 
+def eligible(job,spec,state,active):
+    limit=spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']
+    return len(active)<limit and all(state['jobs'][identity].get('accepted_attempt') for identity in job['requires'])
+
+
 def main():
     lock=(HERE/'campaign.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     spec=launch.frozen();path=HERE/'state.json'
@@ -147,7 +152,7 @@ def main():
                         e=read(HERE/last/'job01/execution.json');fresh=launch.get(launch.API+'/kernels/status?'+launch.query(e['slug']),launch.token())
                         save(HERE/last/'retry_terminal_check.json',fresh)
                         if fresh['status'] not in launch.TERMINAL or item.get('repair_retry_pending'):selected=job;retry=True;break
-                elif len(active)<(spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']) and all(state['jobs'][spec['jobs'][n-1]['id']].get('accepted_attempt') for n in job['requires']):selected=job;break
+                elif eligible(job,spec,state,active):selected=job;break
             if selected:
                 try:
                     start(spec,state,selected,retry);state['jobs'][selected['id']].pop('repair_retry_pending',None)
