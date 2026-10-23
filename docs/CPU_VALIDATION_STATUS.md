@@ -1,3 +1,6 @@
+**2026-10-23 Rcap候補の初回CPU4診断完了（未採用）**: 実験候補SHA62d55f46…は射撃table末尾0.5→1.0だけを変更、407/408 v1でB26赤/seed26400000のF→Rcap・Rcap通常→詳細を全回収/error0。同方策のNN/行動/報酬/物理/終局は0許容一致、拡張帯の実Shot15発。新記録gzip9は解凍後全byte/行/SHA一致、全350原本・実4セル/CPU4/offline/実ZIP/全SHAを検査。cold最大0.831064秒/RSS0.865669GiB、全監視終了。4/14診断であり、残10/性能520/Rcap最終実ZIP7は未完了。元ready SHA62b9283d…の既存最終7戦の保証を、新設定候補へ移さない。既知環境metadata2不整合/Public等の未確認事項は保持。
+[初回検証・資源・再開条件](../experiments/2026-10-23_rcap-first-cpu/result.md)。以下は履歴。
+
 **2026-10-23 固定R0のready ZIPを準備済み**: 主400＋追加440の両性能ゲート通過、同一SHAの実ZIP CPU/offline7戦全原票の再監査合格。追加通常/詳細の4条件8戦も全回収・error0・各対0許容中立性合格。ready名 `learnerr0_e30_20261023_ready.zip`、13flat/4,538,975bytes/SHA62b9283d…、submissions/Desktop一致。Agent/重み不変・新7戦を走らせたとは扱わない。公式投稿/正式採用・公開選択変更なし。既知環境metadata2不整合、サーバー同一ZIP/実環境、Public汎化/別training seed/C++内部RNGは未確認。全監視終了・実行中/回収待ち0。
 [結果と診断](../experiments/2026-10-22_r0-detail-rest/result.md) / [ZIP準備票](../experiments/2026-10-22_r0-detail-rest/zip_readiness.json)。以下は履歴。
 
