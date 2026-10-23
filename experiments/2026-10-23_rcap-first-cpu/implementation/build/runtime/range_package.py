@@ -1,0 +1,81 @@
+"""固定13 memberとZIPヘッダからR0/Rcap実ZIPをbyte単位で再現。ML不要。"""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import zipfile
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def changed_config(raw):
+    value=json.loads(raw);assert value['shotThresholdTable']==[0.,.1,.2,.3,.4,.5]
+    value['shotThresholdTable'][-1]=1.
+    return (json.dumps(value,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+
+
+def template(path):
+    with zipfile.ZipFile(path) as archive:
+        result=[]
+        for item in archive.infolist():
+            assert item.compress_type==zipfile.ZIP_STORED
+            result.append(dict(name=item.filename,date=list(item.date_time),create_system=item.create_system,
+                create_version=item.create_version,extract_version=item.extract_version,internal_attr=item.internal_attr,
+                external_attr=item.external_attr,extra=base64.b64encode(item.extra).decode(),comment=base64.b64encode(item.comment).decode()))
+        return dict(entries=result,comment=base64.b64encode(archive.comment).decode())
+
+
+def write_zip(path,members,header):
+    path=Path(path)
+    if path.exists():raise ValueError('refuse existing ZIP overwrite')
+    assert set(members)=={row['name'] for row in header['entries']} and len(members)==13
+    with zipfile.ZipFile(path,'x',compression=zipfile.ZIP_STORED) as archive:
+        archive.comment=base64.b64decode(header['comment'])
+        for row in header['entries']:
+            assert Path(row['name']).name==row['name'] and '/' not in row['name']
+            item=zipfile.ZipInfo(row['name'],tuple(row['date']));item.compress_type=zipfile.ZIP_STORED
+            for key in ('create_system','create_version','extract_version','internal_attr','external_attr'):setattr(item,key,row[key])
+            item.extra=base64.b64decode(row['extra']);item.comment=base64.b64decode(row['comment'])
+            archive.writestr(item,members[row['name']])
+
+
+def inspect_zip(path,expected):
+    with zipfile.ZipFile(path) as archive:
+        assert archive.testzip() is None and len(archive.namelist())==len(set(archive.namelist()))==13
+        assert {name:hashlib.sha256(archive.read(name)).hexdigest() for name in archive.namelist()}==expected
+    return dict(zip_sha256=sha(path),zip_bytes=Path(path).stat().st_size,members_sha256=expected)
+
+
+def prepare(base,output,plan,binding):
+    """KaggleでC0参照と固定R0重みから再現し、比較は必ず実ZIP展開を使う。"""
+    from projection import package
+    source=Path(base)/'R0_source';package(Path(base)/'FinalL50',source,'R0',binding)
+    members={p.name:p.read_bytes() for p in source.iterdir() if p.is_file()}
+    assert {name:hashlib.sha256(raw).hexdigest() for name,raw in members.items()}==plan['variants']['F']
+    source_zip=Path(base)/'F.zip';write_zip(source_zip,members,plan['zip_template'])
+    assert sha(source_zip)==plan['source_zip_sha256']
+    for name in ('agent_config.json','config.json'):members[name]=changed_config(members[name])
+    candidate=Path(output)/'Rcap.zip';write_zip(candidate,members,plan['zip_template'])
+    assert sha(candidate)==plan['candidate_zip_sha256']
+    return dict(F=inspect_zip(source_zip,plan['variants']['F']),Rcap=inspect_zip(candidate,plan['variants']['Rcap']))
+
+
+def extract(path,target,expected):
+    inspect_zip(path,expected);target=Path(target)
+    if target.exists():raise ValueError('fresh package directory required')
+    target.mkdir()
+    with zipfile.ZipFile(path) as archive:
+        for name in expected:(target/name).write_bytes(archive.read(name))
+
+
+def materialize(base,work,card,binding,plan,candidate_zip):
+    from projection import package
+    base,work=Path(base),Path(work)
+    focal=base/'F.zip' if card['variant']=='F' else Path(candidate_zip)
+    extract(focal,work/'PoolFocal',plan['variants'][card['variant']])
+    opponent=package(base/'FinalL50',work/'PoolOpponent','B26',binding)
+    for name in ('src','Agents','H4','validate.py','common'):
+        (work/name).symlink_to((base/name).resolve(),target_is_directory=(base/name).is_dir())
+    return dict(PoolFocal=plan['variants'][card['variant']],PoolOpponent=opponent)
