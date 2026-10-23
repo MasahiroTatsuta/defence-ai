@@ -1,0 +1,124 @@
+{
+  "job_id": "pilot_07",
+  "pairs": [
+    {
+      "checked": [
+        {
+          "card": {
+            "block_id": "R_exploration_guard_26400100_BenchMark_Red",
+            "card_id": "R_exploration_guard_26400100_BenchMark_Red_F",
+            "color": "Red",
+            "job_id": "pilot_07",
+            "measurement": "baseline",
+            "opponent": "BenchMark",
+            "pair_id": "R_exploration_guard_26400100_BenchMark_Red",
+            "phase": "exploration",
+            "position": 2,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "guard",
+            "variant": "F"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.0001401399999849673,
+                "factory_seconds": 4.859000000578817e-06,
+                "official_max_seconds": 0.0002810989999488811
+              },
+              "Red": {
+                "cold_first_seconds": 0.8162237990001131,
+                "factory_seconds": 0.030240625000033106,
+                "official_max_seconds": 0.78598317400008
+              }
+            }
+          },
+          "nn_calls": 456,
+          "raw_result_sha256": "13016208182ddd8ba3608c950f583c9717f15232e596cea9edf14f7f2048aa38"
+        },
+        {
+          "card": {
+            "block_id": "R_exploration_guard_26400100_BenchMark_Red",
+            "card_id": "R_exploration_guard_26400100_BenchMark_Red_Rcap",
+            "color": "Red",
+            "job_id": "pilot_07",
+            "measurement": "baseline",
+            "opponent": "BenchMark",
+            "pair_id": "R_exploration_guard_26400100_BenchMark_Red",
+            "phase": "exploration",
+            "position": 1,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "guard",
+            "variant": "Rcap"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.0001345130000345307,
+                "factory_seconds": 4.328000045461522e-06,
+                "official_max_seconds": 0.00052470799994353
+              },
+              "Red": {
+                "cold_first_seconds": 0.7390682230000039,
+                "factory_seconds": 0.018924382000022888,
+                "official_max_seconds": 0.720143840999981
+              }
+            }
+          },
+          "nn_calls": 456,
+          "raw_result_sha256": "481b9910026f21b4e714fb1981df454e0e72b422b7db0a8ee3da5808294d7c9b"
+        }
+      ],
+      "config_differences": [
+        {
+          "new": 1.0,
+          "old": 0.5,
+          "path": [
+            "factory",
+            "Agent",
+            "Agent_0",
+            "config",
+            "shotThresholdTable",
+            5
+          ]
+        }
+      ],
+      "cpp_rng_internal_state_captured": false,
+      "equal_common_prefix_rows": 2360,
+      "first_common_difference": {
+        "left_kind": "control",
+        "left_time": 213.0,
+        "right_kind": "control",
+        "right_time": 213.0,
+        "row": 2360
+      },
+      "focal_color": "Red",
+      "focal_scores": {
+        "F": 0.22941176470588243,
+        "Rcap": 0.22941176470588243
+      },
+      "initial_physical_exact": true,
+      "initial_public_rng_exact": true,
+      "kind": "same_cpu_F_Rcap_comparison",
+      "performance_samples_added": 0,
+      "score_difference_diagnostic_only": 0.0,
+      "source_policy_factor_only": true,
+      "status": "passed"
+    }
+  ],
+  "performance_samples_added": 0,
+  "status": "passed",
+  "verified_matches": 2,
+  "verified_pairs": 1
+}

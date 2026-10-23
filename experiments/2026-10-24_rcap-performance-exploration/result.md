@@ -1,17 +1,68 @@
-# 固定Rcap探索の段階実行と選択ZIPまでの継続
+# Rcap探索の全回収・不採用判定と固定R0 ZIP出力
 
-ユーザーの就寝中ZIPまで継続指示により実装。変更前eb65bdf1、全14診断は受理済み。候補ZIP/元R0重み・NN・観測・報酬・操舵を固定する。追加学習を射程の単一因子比較へ混ぜない。
+**主比較80戦で射程拡張案が改善基準を満たさず、現行の固定R0を維持。選択ZIPの出力・Desktopコピー・検査まで完了。**
 
-事前登録の探索160カードを同一ID/seed/陣営/相手/実行順のまま接続。保護H4/C0/A25/BM×赤青8条件の先頭seed16カードを資源pilotとして分離し、初回1組全回収後に残7組を最大2本で実行する。pilotは追加試合ではなく、後で保護80へ含める固定カード。相手ごとの元job順序を保つため探索23job＋独立追試33job＝全56job（元49から+7）。準備時のjob数assertで22→23を訂正し、カード変更やPOSTはその時点で行っていない。
+選択ZIPは `learnerr0_e30_20261024_ready.zip`、13flat/4,538,975bytes、SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。
+submissions/Desktopが同一bytesで、元ready ZIPと同じ方策・重み・設定である。
+日付名の変更による性能改善を主張しない。公式投稿は実施していない。
 
-pilot原票/全資源ゲート後にB26主80（初回2全回収後に残78）。元specのfixed-N main pass then guard passに従い、主80不通過は未開始の保護64/追試360を停止する。主通過時だけ保護残64を実行し、固定80完備時に保護ゲート。両方通過時だけ別48hステージで独立360へ進む。候補通過後も実ZIP CPU/offline7戦が必要。不採用なら実証済み固定R0のZIPを出力し、未確認候補へ旧保証を移さない。
+## 主比較と停止理由
 
-相手別のconfig/module/NN健全性契約を実装。H4/BMは配布source SHAを確認し元の設定関数を使い、実ZIPのfocalとFrozen相手のみgetUserAgentModelConfig probe/37logits/512hiddenを要求する。Policy/NNに追加forwardはない。親wallは各試合終了後だけ保存し、全試合終了後だけ新記録をgzip9へ無損失変換する。
+主B26、未使用の固定20 seed×赤青×F/Rcap＝80戦（各40戦）を全API回収・独立検査。
+各pairは同じCPUのfresh process/cold、初期物理/公開RNG一致。候補の実ZIPを展開し、
+実manager/factory設定の差分はshotThresholdTable[5]の0.5→1.0だけ。
+重み・NN・観測・報酬・操舵コードは固定した。
 
-Notebook埋込sourceもJSON+gzip9+base64で可逆保持し、展開後全コードSHAを検査。native側では読みやすい原文コード/設定と全API原本を回収する。保存Notebook・POST/SSE/preflight等の付帯記録も容量へ含め、失敗前のgzip1原本も回収できるaggregate圧縮出力capと動的再試行予約を使う。source/設定/外部セル元もSHA固定。
+|方策|平均スコア|seed単位SE|
+|---|---:|---:|
+|F（固定R0）|0.484926|0.046452|
+|Rcap（末尾1.0）|0.393799|0.036428|
 
-全既保持・全探索未開始・360追試・最終ZIP128MiB・再試行128MiB・新固定票余白込み5,212,797,688bytes＝4.85480GiB/5GiB。通常本比較最大5本・pilot2本、global5枠。新探索期限は2026-10-24T17:08:06.493388+00:00、24hを修正/再試行で延長しない。3秒/7.5GiB/CPU4/offline/cold/warmupなし・外側1800秒、Kaggle8h上限を保持する。
+赤青平均をseedごとに対応させたRcap−Fは **-0.091126 ± 0.054281 SE**
+（-1.679 SE、片側対応t p=0.945217）。
+事前固定の正の2SE・片側p<=.025・相手非負の主ゲートを満たさず、不採用。
+この結果からRcapの有意な悪化まで確定したとは扱わず、改善の証拠不足として現行R0を維持する。
 
-相手別synthetic/固定160一致/部分guard拒否/0SE採用拒否/可逆source/全未来・失敗cap/改ざん拒否など10軽量検査合格。native実測の保証ではなく、完了は全原票と新completion.jsonで確定する。30/60秒監視/SSE/300秒新応答なし同条件再POST・全旧版終端回収を同セッションで継続し、モデルへ渡す内容は完了/新エラー/対応状態に限定する。
+元specの「fixed-N main pass then guard pass; failure stops unstarted stages」に従い、
+未開始guard64戦と独立追試360戦を停止。既定カードの保護pilot16戦は資源確認として全回収し、
+部分guardのスコアから採否を計算していない。追加学習を固定重みの単一因子比較へ混ぜていない。
 
-[固定カード・条件](implementation/plan.json) / [全資源予約](initial_resource_data.json) / [軽量検査](verification.json) / [実行計画](PLAN.md)。Kaggle POSTと実開始・採否・選択ZIPは未確定。
+## 実測・全回収
+
+初回14診断を継承して新しい相手別契約を実装し、保護H4/C0/A25/BM×赤青のpilot16を414〜421v1で検証。
+元B26診断と合わせ全10相手/陣営の資源を確認、全将来/ZIP/再試行込み4.76835GiB/5GiBで通過後、
+主80を422〜429v1で実行した。429が300秒新応答なしとなり同条件で430v1へ再アップロード。
+429/430とも全6戦・全原票を回収し、事前のPOST順で429をcanonical、430の6戦は性能標本へ加算0。
+
+正式集計は主80＋資源pilot16＝96戦。重複6を含む実完走102戦、nativeエラー0・失敗保存版0。
+全17保存版・4,378原本/147,903,244bytesを実4セル/CPU4/private/InternetOff/固定image/Input/
+配布v1.1.0/実ZIP/全SHAと保存ソースによる独立検査で照合した。失敗/欠損/途中試合の成功加算0。
+先行のローカルcontrollerでは依存IDの数値扱いを文字列ID/受理票SHA検査へ修正し、原本を保存・回帰11群合格。
+候補/対戦条件/旧原本/探索24h期限は変更していない。
+
+全試合終了後だけ正式96戦の480streamをgzip9へ変換し、
+176,385,818→105,484,824bytes（40.20%減）。
+解凍後全byte/行/SHA、変換前後の検査結果、API回収後の独立検査が一致。過去原本の再圧縮/削除0。
+Notebook埋込sourceもJSON+gzip9+base64で可逆保存し、展開後全source SHAを検査した。
+
+最大公式応答1.392701秒、factory＋初回0.990212秒、
+RSS0.876244GiB。3秒/7.5GiB、CPU4、warmupなしを維持。
+controller開始から全回収まで250.186分。
+全controller/watch/SSE/無応答検出/caffeinate/attention monitorは終了、実行中/回収待ち/稼働予約0。
+
+## 選択ZIPの確認
+
+固定R0 ZIPのCRC・flat13・全内部SHA・必須4関数・Python3.10構文・64MB以内・両コピーを確認。
+同一bytesの実ZIP CPU/offline7戦の142原票を保存4セル/metadata/全SHAで再監査した。
+既存の実機4関数/Policy/reset/315有限CPU tensor/cold制限の証拠を継承し、新しい7戦を実行したとは扱わない。
+検査済みbytesが同じため再利用し、Rcapへ旧R0の保証を移していない。
+
+API原本/inventory/ZIPの既定集計に今回・初回のPOST/SSE/preflight等付帯記録と最終票余白を含め、
+新ZIP2コピー込み2,904,521,676bytes＝2.70505GiB/5GiB。
+作業用source/Gitはこの保持予算の対象外。未開始段階の予約は解放し、原本は全保持した。
+新GPU/追加学習/Mac ML・Ray/公式投稿0。既知の環境metadata依存不整合2件、C++内部RNG直接取得、
+別CPUの全float再現、別training seed/Public汎化、公式サーバーの同一ZIP確認は未解消/未確認。
+
+[完了票](completion.json) / [主ゲート](main_gate.json) / [全正式96行](verified_rows_all.json) /
+[ZIP準備票・既存実ZIP7戦の再監査](zip_readiness.json) / [最終集計](final_summary.json) /
+[pilot資源ゲート](pilot_resource_gate.json) / [実行計画](PLAN.md) / [軽量回帰](verification.json)

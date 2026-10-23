@@ -1,3 +1,6 @@
+**2026-10-24 Rcap不採用・固定R0の選択ZIP出力完了**: 資源pilot16/主80/error0、重複6も別枠全回収。主20seed対応差−0.091126±0.054281SE/片側t p0.945217で事前改善基準不通過、未開始guard64/独立360を停止。新17保存版/4,378原本147,903,244bytes・実4セル/CPU4/offline/実設定/全SHAを独立検査、cold最大0.990212秒/RSS0.876244GiB。全監視終了。固定R0 e30のlearnerr0_e30_20261024_ready.zip（13flat/4,538,975bytes/SHA62b9283d…）をsubmissions/Desktopへ保存し、CRC/全SHA/4関数/64MB以内/両コピー確認。既存同一実ZIP CPU/offline7戦142原票を再監査し継承、新7戦とは扱わない。Rcapへ保証転用0。全保持と新ZIP込み2.70505GiB/5GiB、native失敗/新学習/GPU/投稿0。既知metadata2不整合・Public等の未確認事項は保持。
+[結果とZIP準備票](../experiments/2026-10-24_rcap-performance-exploration/result.md)。以下は履歴。
+
 **2026-10-24 Rcap全14診断を検証済み（性能未認定）**: 初回407/408と残409〜413v1、全14/error0/新再POST0、全1,235原本42,338,418bytesを保存4セル/CPU4/offline/実ZIP/全SHAで独立検査。全14最大cold1.042101秒/RSS0.869881GiB、初回中立性0許容を継承、6比較の設定差分は末尾0.5→1.0のみ。全監視終了。性能520・Rcap最終実ZIP7はこれから。ユーザーがZIP出力まで継続許可、固定探索160→通過時独立360→実ZIP7の段階ゲートを守る。容量/時間予測は付帯記録込み4.78580GiB/5GiB・15.3175h/24・27.0396h/48で通過、他保護相手8条件の候補資源は未測定。元R0 readyの最終7戦保証をRcapへ移さず、既知metadata2件/未確認事項を保持。
 [全14結果・資源ゲート](../experiments/2026-10-24_rcap-rest-cpu/result.md)。以下は履歴。
 

@@ -1,0 +1,124 @@
+{
+  "job_id": "pilot_04",
+  "pairs": [
+    {
+      "checked": [
+        {
+          "card": {
+            "block_id": "R_exploration_guard_26400100_C0_Blue",
+            "card_id": "R_exploration_guard_26400100_C0_Blue_F",
+            "color": "Blue",
+            "job_id": "pilot_04",
+            "measurement": "baseline",
+            "opponent": "C0",
+            "pair_id": "R_exploration_guard_26400100_C0_Blue",
+            "phase": "exploration",
+            "position": 1,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "guard",
+            "variant": "F"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.5658374109999613,
+                "factory_seconds": 0.03443440700004885,
+                "official_max_seconds": 0.5314030039999125
+              },
+              "Red": {
+                "cold_first_seconds": 0.7920250050000277,
+                "factory_seconds": 0.021778315999995357,
+                "official_max_seconds": 0.7702466890000323
+              }
+            }
+          },
+          "nn_calls": 2088,
+          "raw_result_sha256": "79757eb201a64cbe8c46104e785fcb2dfa19d74563d860e2ed3978f81160757a"
+        },
+        {
+          "card": {
+            "block_id": "R_exploration_guard_26400100_C0_Blue",
+            "card_id": "R_exploration_guard_26400100_C0_Blue_Rcap",
+            "color": "Blue",
+            "job_id": "pilot_04",
+            "measurement": "baseline",
+            "opponent": "C0",
+            "pair_id": "R_exploration_guard_26400100_C0_Blue",
+            "phase": "exploration",
+            "position": 2,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "guard",
+            "variant": "Rcap"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.5609229770000184,
+                "factory_seconds": 0.019849171000032584,
+                "official_max_seconds": 0.681367069000089
+              },
+              "Red": {
+                "cold_first_seconds": 0.7981754359998376,
+                "factory_seconds": 0.018659210999885545,
+                "official_max_seconds": 0.8069254819999969
+              }
+            }
+          },
+          "nn_calls": 2392,
+          "raw_result_sha256": "44fdc04807c9f78c5d2917d2df9965f7b0ef75b66339c08fa465e86b4a59b6ce"
+        }
+      ],
+      "config_differences": [
+        {
+          "new": 1.0,
+          "old": 0.5,
+          "path": [
+            "factory",
+            "Agent",
+            "Agent_0",
+            "config",
+            "shotThresholdTable",
+            5
+          ]
+        }
+      ],
+      "cpp_rng_internal_state_captured": false,
+      "equal_common_prefix_rows": 6102,
+      "first_common_difference": {
+        "left_kind": "control",
+        "left_time": 357.0,
+        "right_kind": "control",
+        "right_time": 357.0,
+        "row": 6102
+      },
+      "focal_color": "Blue",
+      "focal_scores": {
+        "F": 0.75,
+        "Rcap": 0.7408205128205128
+      },
+      "initial_physical_exact": true,
+      "initial_public_rng_exact": true,
+      "kind": "same_cpu_F_Rcap_comparison",
+      "performance_samples_added": 0,
+      "score_difference_diagnostic_only": -0.009179487179487245,
+      "source_policy_factor_only": true,
+      "status": "passed"
+    }
+  ],
+  "performance_samples_added": 0,
+  "status": "passed",
+  "verified_matches": 2,
+  "verified_pairs": 1
+}

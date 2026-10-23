@@ -1,0 +1,124 @@
+{
+  "job_id": "R_exploration_main_001",
+  "pairs": [
+    {
+      "checked": [
+        {
+          "card": {
+            "block_id": "R_exploration_main_26400100_B26_Red",
+            "card_id": "R_exploration_main_26400100_B26_Red_F",
+            "color": "Red",
+            "job_id": "R_exploration_main_001",
+            "measurement": "baseline",
+            "opponent": "B26",
+            "pair_id": "R_exploration_main_26400100_B26_Red",
+            "phase": "exploration",
+            "position": 1,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "main",
+            "variant": "F"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.5436297400000285,
+                "factory_seconds": 0.020233737000012297,
+                "official_max_seconds": 0.5233960030000162
+              },
+              "Red": {
+                "cold_first_seconds": 0.7805674919999319,
+                "factory_seconds": 0.019966492999969887,
+                "official_max_seconds": 0.760600998999962
+              }
+            }
+          },
+          "nn_calls": 2452,
+          "raw_result_sha256": "333769b8bcff38b8fd7fb46f7f4689705fdf26867f8276b6fb214d3b948c259e"
+        },
+        {
+          "card": {
+            "block_id": "R_exploration_main_26400100_B26_Red",
+            "card_id": "R_exploration_main_26400100_B26_Red_Rcap",
+            "color": "Red",
+            "job_id": "R_exploration_main_001",
+            "measurement": "baseline",
+            "opponent": "B26",
+            "pair_id": "R_exploration_main_26400100_B26_Red",
+            "phase": "exploration",
+            "position": 2,
+            "route": "R",
+            "seed": 26400100,
+            "stage": "main",
+            "variant": "Rcap"
+          },
+          "cold": {
+            "action_limit_seconds": 3.0,
+            "legacy_upper_used_for_acceptance": false,
+            "memory_limit_gib": 7.5,
+            "policy_factory_included": true,
+            "status": "passed",
+            "teams": {
+              "Blue": {
+                "cold_first_seconds": 0.5486206489999859,
+                "factory_seconds": 0.028866743000094175,
+                "official_max_seconds": 0.5197539059998917
+              },
+              "Red": {
+                "cold_first_seconds": 0.8131958889998714,
+                "factory_seconds": 0.01924684299990531,
+                "official_max_seconds": 0.7939490459999661
+              }
+            }
+          },
+          "nn_calls": 2606,
+          "raw_result_sha256": "82b99a7094476df8658721394c715274928321f9318099a6212bc66b7b1dcf8d"
+        }
+      ],
+      "config_differences": [
+        {
+          "new": 1.0,
+          "old": 0.5,
+          "path": [
+            "factory",
+            "Agent",
+            "Agent_0",
+            "config",
+            "shotThresholdTable",
+            5
+          ]
+        }
+      ],
+      "cpp_rng_internal_state_captured": false,
+      "equal_common_prefix_rows": 5025,
+      "first_common_difference": {
+        "left_kind": "control",
+        "left_time": 294.0,
+        "right_kind": "control",
+        "right_time": 294.0,
+        "row": 5025
+      },
+      "focal_color": "Red",
+      "focal_scores": {
+        "F": 0.1236666666666667,
+        "Rcap": 0.7876666666666666
+      },
+      "initial_physical_exact": true,
+      "initial_public_rng_exact": true,
+      "kind": "same_cpu_F_Rcap_comparison",
+      "performance_samples_added": 0,
+      "score_difference_diagnostic_only": 0.6639999999999999,
+      "source_policy_factor_only": true,
+      "status": "passed"
+    }
+  ],
+  "performance_samples_added": 0,
+  "status": "passed",
+  "verified_matches": 2,
+  "verified_pairs": 1
+}

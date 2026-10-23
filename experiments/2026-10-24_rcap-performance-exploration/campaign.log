@@ -1,0 +1,42 @@
+2026-10-23T17:13:53.748312+00:00 posted pilot_01 defence-ai414 
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 164, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 150, in main
+    elif len(active)<(spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']) and all(state['jobs'][spec['jobs'][n-1]['id']].get('accepted_attempt') for n in job['requires']):selected=job;break
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-24_rcap-performance-exploration/campaign.py", line 150, in <genexpr>
+    elif len(active)<(spec['pilot_parallel'] if job['kind']=='pilot' else spec['normal_parallel']) and all(state['jobs'][spec['jobs'][n-1]['id']].get('accepted_attempt') for n in job['requires']):selected=job;break
+TypeError: unsupported operand type(s) for -: 'str' and 'int'
+2026-10-23T17:18:56.474990+00:00 controller resumed after string dependency fix; native/candidate/clock unchanged
+2026-10-23T17:34:04.677283+00:00 recovered pilot_01 2
+2026-10-23T17:34:38.072601+00:00 posted pilot_02 defence-ai415 
+2026-10-23T17:35:43.012606+00:00 posted pilot_03 defence-ai416 
+2026-10-23T17:52:13.993334+00:00 recovered pilot_02 2
+2026-10-23T17:52:49.718900+00:00 posted pilot_04 defence-ai417 
+2026-10-23T17:58:20.142482+00:00 recovered pilot_03 2
+2026-10-23T17:58:57.426572+00:00 posted pilot_05 defence-ai418 
+2026-10-23T18:12:58.707451+00:00 recovered pilot_04 2
+2026-10-23T18:13:33.751782+00:00 posted pilot_06 defence-ai419 
+2026-10-23T18:27:05.085852+00:00 recovered pilot_05 2
+2026-10-23T18:27:44.771834+00:00 posted pilot_07 defence-ai420 
+2026-10-23T18:34:45.593625+00:00 recovered pilot_06 2
+2026-10-23T18:35:20.929353+00:00 posted pilot_08 defence-ai421 
+2026-10-23T18:39:21.436279+00:00 recovered pilot_07 2
+2026-10-23T18:51:23.191943+00:00 recovered pilot_08 2
+2026-10-23T18:51:58.116405+00:00 posted R_exploration_main_001 defence-ai422 
+2026-10-23T19:14:01.669389+00:00 recovered R_exploration_main_001 2
+2026-10-23T19:14:35.463363+00:00 posted R_exploration_main_002 defence-ai423 
+2026-10-23T19:15:41.119598+00:00 posted R_exploration_main_003 defence-ai424 
+2026-10-23T19:16:48.608750+00:00 posted R_exploration_main_004 defence-ai425 
+2026-10-23T19:18:01.488720+00:00 posted R_exploration_main_005 defence-ai426 
+2026-10-23T19:19:17.501445+00:00 posted R_exploration_main_006 defence-ai427 
+2026-10-23T19:59:54.685095+00:00 recovered R_exploration_main_005 12
+2026-10-23T20:00:39.474349+00:00 posted R_exploration_main_007 defence-ai428 
+2026-10-23T20:23:44.175800+00:00 recovered R_exploration_main_003 12
+2026-10-23T20:24:27.463350+00:00 posted R_exploration_main_008 defence-ai429 
+2026-10-23T20:29:58.627517+00:00 recovered R_exploration_main_006 12
+2026-10-23T20:30:43.251436+00:00 posted R_exploration_main_008 defence-ai430 retry
+2026-10-23T20:39:15.398892+00:00 recovered R_exploration_main_002 12
+2026-10-23T20:44:46.961593+00:00 recovered R_exploration_main_004 12
+2026-10-23T20:50:48.915525+00:00 recovered R_exploration_main_007 12
+2026-10-23T21:21:29.517625+00:00 recovered R_exploration_main_008 6
