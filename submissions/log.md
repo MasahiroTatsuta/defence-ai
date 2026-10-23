@@ -1,3 +1,5 @@
+**2026-10-23 最新公開結果の回収（新規投稿操作なし）**：ready名レーティング1538.768088、先頭2勝5敗1分/明細4勝6敗。candidate名1508.074676、先頭3勝13敗2分/明細1勝9敗。全20明細error=false。手元candidate/readyは同一bytes/SHA62b9283d…なので、公開差+30.693412をコード改善効果とは扱わない。先頭/明細は合算せず、提出ID/サーバーZIP SHA/相手/seed不明で公平比較へ加算0。ZIP/採否/公開選択の変更・公式投稿なし。[原票と比較](../experiments/2026-10-23_public-r0-ready-recovery/result.md)。以下は履歴。
+
 **2026-10-23 R0 ready ZIP準備完了（公式投稿なし）**：`learnerr0_e30_20261023_ready.zip`、固定R0 e30/update13855、13flat/4,538,975bytes、SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。既存candidateと同一bytesでsubmissions/Desktop一致。既存実ZIP CPU/offline7戦の全原票を再監査、追加4条件8診断も全回収/error0・各対0許容中立性合格。主400＋追加440の性能基準は維持、Agent/重みの変更や新しい性能向上の主張はなし。新7戦実行/新GPU/学習/正式採用・公開選択変更・投稿0。既知環境metadata2不整合とPublic/別training seed等の未確認事項は保持。[ZIP準備票・診断](../experiments/2026-10-22_r0-detail-rest/result.md)。以下は履歴。
 
 **2026-10-22 新公開結果回収（新規投稿操作なし）**：ファイル名R0 e30/R1 e22のレーティングは1572.651326（前回比+23.933409）/1441.112931（−5.930215）。先頭各13件と明細各10件は別集計、明細は3勝7敗/1勝8敗1分、全20件error=false。提出ID/ZIP SHA/バッチ実行日時不明で、20261022最終候補の投稿・実サーバー確認と結び付けない。[回収・前回比較](../experiments/2026-10-22_public-r0-r1-recovery/result.md)。以下は履歴。

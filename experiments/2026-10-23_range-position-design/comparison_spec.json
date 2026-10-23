@@ -1,0 +1,134 @@
+{
+  "status": "design_only_not_implemented_or_launched",
+  "source_commit": "ab297184",
+  "evidence": {
+    "diagnostic_sha256": "dfb272b3a00db54259a5d9aab895d828e36120404f90cc9276a37c7050377499",
+    "public_summary_sha256": "4205120d8ae2df38d008377122702f07575bd4d08e67d29be9b8943112b408a8"
+  },
+  "routes": {
+    "R": {
+      "variants": [
+        "F",
+        "Rcap"
+      ],
+      "performance_matches": 520,
+      "diagnostic_matches": 14,
+      "final_zip_matches_if_pass": 7,
+      "primary_contrasts": [
+        [
+          "Rcap",
+          "F"
+        ]
+      ],
+      "gpu_hours": 0
+    },
+    "P": {
+      "variants": [
+        "F",
+        "Ctrain",
+        "Pmix"
+      ],
+      "performance_matches": 780,
+      "diagnostic_matches": 20,
+      "final_zip_matches_if_pass": 7,
+      "primary_contrasts": [
+        [
+          "Pmix",
+          "Ctrain"
+        ],
+        [
+          "Pmix",
+          "F"
+        ]
+      ],
+      "gpu_hours": 6
+    }
+  },
+  "primary_opponents": [
+    "B26"
+  ],
+  "guard_opponents": [
+    "H4",
+    "C0",
+    "A25",
+    "BenchMark"
+  ],
+  "known_opponents_not_unseen_population": true,
+  "sample_sizes": {
+    "exploration_primary_seeds": 20,
+    "confirmation_primary_seeds": 50,
+    "exploration_guard_seeds": 5,
+    "confirmation_guard_seeds": 10
+  },
+  "previous_300_680_template_never_launched": true,
+  "new_counts_fixed_before_new_scores": true,
+  "statistic": {
+    "unit": "seed; average Red/Blue within each opponent, and equal weight across four guards",
+    "minimum_positive_se": true,
+    "primary": "mean>0 and mean>=2SE and one-sided paired Student-t p<=0.025",
+    "multiplicity": "two planned candidate claims; Bonferroni 0.025 one-sided each at independent confirmation; P claim requires both Ctrain and F contrasts (intersection-union)",
+    "assumptions": "Student-t calibration assumes independent approximately normal paired seed differences; no distribution-free or C++ RNG independence guarantee",
+    "exploratory_results_not_pooled_with_confirmation": true,
+    "guard": "equal-mixture and each opponent mean>=0; no opponent/color negative 2SE",
+    "guard_not_noninferiority_proof": true
+  },
+  "gates": [
+    "freeze actual candidate bytes before performance scores",
+    "first R0/Rcap pair or F/Ctrain/Pmix triple API all-raw audit before subsequent jobs",
+    "same-arm normal/detail exact-neutrality for new Rcap/Pmix and encoding verification; not across different policies",
+    "fixed-N exploration main pass then guard pass; failure stops unstarted stages",
+    "only exploration all-pass unlocks disjoint confirmation main then guard",
+    "all raw/error/resource/weight/initial physical/RNG/cold/reset audits; no missing or failed trial counted",
+    "performance passes yield candidate only; actual final ZIP offline 7 and Desktop identity before ZIP readiness"
+  ],
+  "same_cpu_fresh_process": true,
+  "compare_initial_physical_state_and_public_rng": true,
+  "full_configs_expected_to_differ_only_at_allowlisted_policy_settings": true,
+  "arm_order": "R alternating with color inversion; P six prespecified permutations; per-position imbalance <=1",
+  "diagnostic_plan": {
+    "R": "three fresh seeds B26 both colors F/Rcap (12) plus same-arm Rcap normal/detail pair (2); first pair included in 12",
+    "P": "three fresh seeds B26 both colors F/Ctrain/Pmix (18) plus same-arm Pmix normal/detail pair (2); first triple included in 18",
+    "performance_samples_added": 0,
+    "activation_evidence": {
+      "R": "actual configured final index and sampled eligible RNorm/command changes; not diagnostic score",
+      "P": "actual common/changed training schedule, A25 experience in both colors, and frozen opponent no-gradient proof"
+    },
+    "no_diagnostic_score_gate": true
+  },
+  "resource_limits": {
+    "cpu": 4,
+    "action_seconds": 3,
+    "memory_gib": 7.5,
+    "internet": false,
+    "warmup": false,
+    "max_parallel": 5,
+    "match_outer_seconds": 1800,
+    "max_matches_per_job": 12,
+    "notebook_hours": 8,
+    "exploration_stage_hours": 24,
+    "confirmation_stage_hours": 48,
+    "total_output_bytes": 5368709120,
+    "minimum_free_bytes": 12884901888
+  },
+  "release_status": {
+    "R": "gzip9 resource forecast may fit; archive/reader implementation and native neutral/resource gate still required",
+    "P": "resource gate not released; no GPU until all downstream retained-output budget fits",
+    "combined_routes": "not reserved together; recompute from increased retained baseline before any later route"
+  },
+  "monitoring": {
+    "script_poll_seconds": 30,
+    "status_get_seconds": 60,
+    "unresponsive_seconds": 300,
+    "api_running_is_progress": false,
+    "preserve_and_recover_all_attempts": true,
+    "model_reads": "changes/errors/completion"
+  },
+  "combined_Rcap_Pmix_policy_not_tested_or_authorized_for_adoption": true,
+  "selection": "fixed priority R if both candidates qualify; no highest-score selection or claim R beats P; switching a later incumbent requires a new head-to-head design",
+  "api_posts": 0,
+  "new_training_runs": 0,
+  "new_native_matches": 0,
+  "local_ml_ray_runs": 0,
+  "agent_changed": false,
+  "ready_zip_changed": false
+}
