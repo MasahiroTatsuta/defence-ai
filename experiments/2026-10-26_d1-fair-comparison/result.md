@@ -28,3 +28,22 @@ CPU4/private/InternetOff/固定image/Input/実4セルは保存版で照合。3�
 両pairの初期物理/公開RNG一致、manager/factory設定差分0、実PolicyのF=false/D1=trueを確認。
 最大factory＋初回1.101847秒。うちH4赤2は元guard先頭、B26青2は追加診断で性能へ加算しない。
 残H4青/C0赤青/A25赤青/BM赤青14戦を435v1へPOST。全18と資源ゲートの完了待ち。
+
+## 18資源戦・主先行2戦の受理と監視再開（14:51 UTC）
+
+435v1の残14戦を全回収・独立検査し、資源18戦/全10相手陣営条件のゲートに合格。
+全将来・再試行込み予約5,263,693,336bytes/5GiB、探索残予測11.69h・追試26.17h。
+固定B26主80の先行2戦436v1も完走し、全回収・独立検査に合格した。受理累計20戦、
+性能標本は主2/80＋部分guard16/80、追加資源診断2戦は性能へ加算しない。採否は未判定。
+
+再開時に旧ローカル監視PIDは不在で、436の保存状態はcompleteの回収中/DNSエラーだった。
+DNS復旧後の同保存版再回収ではAPI metadataのlastRunTimeだけが変わり、原本上書き防止で停止。
+中断時の全50ファイル・失敗watch状態・SHA台帳をrecovery_historyへ保存してから取り直した。
+50ファイルの元bytes/SHA保持と再取得分の一致を検査し、metadataはlastRunTime以外の全項目一致、
+それ以外の49ファイルは全bytes/SHA一致。全出力独立監査も通過し、対戦再POST/再実行は0。
+正本はruns/003_D1_exploration_main_001_a01/recovery_history/*/resume_verification.json。
+
+再起動時にDesktopの候補ZIPが不在だったため、submissionsの固定SHA一致ZIPを同じ場所へ復元。
+候補bytes/重み/seed/採否/期限は変更していない。controller session5803/PID2086で残78戦へ進む。
+低負荷attentionはsession37622、全起動版の監視・全回収・独立検査まで継続する。
+DownloadsのR0原票2件も前回SHAと一致し、10/24提出の新しいサーバー結果は今回も未取得。
