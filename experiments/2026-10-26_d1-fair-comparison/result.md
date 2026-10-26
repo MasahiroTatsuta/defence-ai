@@ -69,3 +69,21 @@ POST順のcanonical選択を維持し、442の終端・全回収待ち。重複8
 公式リポジトリの[Issue 1169](https://github.com/Kaggle/kaggle-cli/issues/1169)にも公開statusからのID取得不可の報告がある。
 版番号/Kernel IDをsession IDと推測して停止せず、旧版の低負荷監視を継続する。
 ユーザーの「ZIP出力まで継続」を記録し、基準不通過時の同一bytes R0出力器を準備済み。
+
+## 旧版待機中の検証済みR0 ZIP出力（10/27 JST）
+
+旧442は公開API running/保存SSEイベント0の状態が継続。公開APIのstatus/pull全キーにsession IDが
+ないことを再確認し、公式サイトの読取りAPIによる照会も403で、停止操作は行っていない。
+ユーザーへ画面で442を停止できる場合の任意連絡を依頼したが、回答を監視継続の必須条件にしない。
+
+D1主採否を保留したまま、現行採用済みR0を同一bytesで出力した。
+`submissions/learnerr0_e30_20261027_ready.zip` とDesktopの同名ファイルはともに4,538,975bytes、
+SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。
+10/24 ready版と全bytes一致。元最終実ZIPのCPU/offline7戦・全原票を再監査し、
+CRC/13flat/全member SHA/提出4関数/Python3.10構文/64MB以内/両コピー一致も確認した。
+新しい7戦や性能改善を測定したとは扱わない。公開点1668.4796はユーザー報告の10/24名に対応する。
+
+新ZIP2コピーと付帯票余白11,175,102bytesを既存の動的予約へ追加し、全将来分も維持して5GiB内。
+[出力器](export_pending_baseline_zip.py) / [ZIP検査・元7戦証拠](zip_readiness_pending.json)。
+これはD1の不採用判定・探索完了票ではない。90受理/主72のままで、443の8完走は先行442の終端待ち。
+controller5803/PID2086・watch2708/SSE2709/response2710・attention37622による監視を継続する。
