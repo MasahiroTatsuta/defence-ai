@@ -21,3 +21,10 @@ CPU4/private/InternetOff/固定image/Input/実4セルは保存版で照合。3�
 現在controller session93950、低負荷attention62063。正本はstate/runs/watch_state/live/response_watch。
 30/60秒・状態変化だけ読む。新保存応答300秒なし同条件再POST、旧版も全終端・全回収・検査まで継続。
 現時点は資源試験実行中で、性能優位/採用/最終ZIP準備完了は未認定。新GPU/学習/SIGNATE投稿0、旧ready不変。
+
+## 先行4戦の回収（11:52 UTC）
+
+434v1のH4赤/B26青4戦を全回収・独立検査、error0。全222原本/4,721,646bytesを照合。
+両pairの初期物理/公開RNG一致、manager/factory設定差分0、実PolicyのF=false/D1=trueを確認。
+最大factory＋初回1.101847秒。うちH4赤2は元guard先頭、B26青2は追加診断で性能へ加算しない。
+残H4青/C0赤青/A25赤青/BM赤青14戦を435v1へPOST。全18と資源ゲートの完了待ち。
