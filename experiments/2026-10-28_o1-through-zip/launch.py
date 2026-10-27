@@ -19,6 +19,8 @@ TERMINAL = {"complete", "error", "cancelAcknowledged"}
 
 
 def prepare(kind):
+    if (HERE / "STOP_NEW_POSTS.json").exists():
+        raise RuntimeError("安全停止中。投入済み版の全回収のみ実施し、新POSTしない")
     assert kind in ("sources", "smoke", "main")
     verified_tls()
     check = read(HERE / "checks.json")
@@ -103,6 +105,8 @@ def prepare(kind):
 
 
 def push(attempt):
+    if (HERE / "STOP_NEW_POSTS.json").exists():
+        raise RuntimeError("安全停止中。POSTを拒否")
     dest = attempt / "job01"
     execution, spec = read(dest / "execution.json"), read(attempt / "spec.json")
     assert sha(attempt / "notebook.ipynb") == execution["notebook_sha256"]
