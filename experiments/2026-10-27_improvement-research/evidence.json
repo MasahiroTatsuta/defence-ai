@@ -1,0 +1,240 @@
+{
+  "status": "existing_evidence_analysis_complete",
+  "analyzed_utc": "2026-10-27T08:37:11.702426+00:00",
+  "independent_experiments_kept_separate": {
+    "2026-10-26_d1-fair-comparison": {
+      "groups": {
+        "D1": {
+          "matches": 40,
+          "mean_score": 0.4728273226773227,
+          "wins": 16,
+          "draws": 2,
+          "losses": 22,
+          "winning_score_range": [
+            0.73,
+            0.8999999999999999
+          ],
+          "losing_score_range": [
+            0.10000000000000009,
+            0.2851212121212121
+          ],
+          "official_terminal_utility_range": [
+            -0.7999999999999998,
+            0.7999999999999998
+          ]
+        },
+        "F": {
+          "matches": 40,
+          "mean_score": 0.5678709963282331,
+          "wins": 25,
+          "draws": 0,
+          "losses": 15,
+          "winning_score_range": [
+            0.7020000000000001,
+            0.8999999999999999
+          ],
+          "losing_score_range": [
+            0.17142857142857149,
+            0.3543333333333334
+          ],
+          "official_terminal_utility_range": [
+            -0.657142857142857,
+            0.7999999999999998
+          ]
+        }
+      },
+      "gate": {
+        "status": "not_passed",
+        "route": "R",
+        "phase": "exploration",
+        "stage": "main",
+        "rows": 80,
+        "estimates": {
+          "D1-F/mixture": {
+            "n": 20,
+            "mean": -0.09504367365091047,
+            "se": 0.04201195807950679,
+            "p_one_sided_student": 0.9822044160049872
+          },
+          "D1-F/B26": {
+            "n": 20,
+            "mean": -0.09504367365091047,
+            "se": 0.04201195807950679,
+            "p_one_sided_student": 0.9822044160049872
+          },
+          "D1-F/B26/Red": {
+            "n": 20,
+            "mean": -0.16195363101810467,
+            "se": 0.07665569828628273,
+            "p_one_sided_student": 0.9759579221572356
+          },
+          "D1-F/B26/Blue": {
+            "n": 20,
+            "mean": -0.028133716283716283,
+            "se": 0.06392703382371487,
+            "p_one_sided_student": 0.6675816327743221
+          }
+        },
+        "checks": {
+          "D1-F/primary_2SE_and_one_sided_p025": false,
+          "D1-F/B26/nonnegative": false,
+          "D1-F/B26/Red/no_negative_2SE": false,
+          "D1-F/B26/Blue/no_negative_2SE": true
+        },
+        "failed_checks": [
+          "D1-F/primary_2SE_and_one_sided_p025",
+          "D1-F/B26/nonnegative",
+          "D1-F/B26/Red/no_negative_2SE"
+        ],
+        "statistic_only_not_native_audit": true,
+        "student_t_assumptions_required": true
+      },
+      "performance_samples_added": 0
+    },
+    "2026-10-24_rcap-performance-exploration": {
+      "groups": {
+        "F": {
+          "matches": 40,
+          "mean_score": 0.48492582123758593,
+          "wins": 19,
+          "draws": 0,
+          "losses": 21,
+          "winning_score_range": [
+            0.7147435897435898,
+            0.88
+          ],
+          "losing_score_range": [
+            0.1236666666666667,
+            0.3195
+          ],
+          "official_terminal_utility_range": [
+            -0.7526666666666666,
+            0.76
+          ]
+        },
+        "Rcap": {
+          "matches": 40,
+          "mean_score": 0.3937994526758072,
+          "wins": 11,
+          "draws": 3,
+          "losses": 26,
+          "winning_score_range": [
+            0.7032380952380952,
+            0.7876666666666666
+          ],
+          "losing_score_range": [
+            0.13523809523809527,
+            0.34416666666666673
+          ],
+          "official_terminal_utility_range": [
+            -0.7295238095238095,
+            0.5753333333333333
+          ]
+        }
+      },
+      "gate": {
+        "status": "not_passed",
+        "route": "R",
+        "phase": "exploration",
+        "stage": "main",
+        "rows": 80,
+        "estimates": {
+          "Rcap-F/mixture": {
+            "n": 20,
+            "mean": -0.09112636856177876,
+            "se": 0.05428136200872814,
+            "p_one_sided_student": 0.9452167234250263
+          },
+          "Rcap-F/B26": {
+            "n": 20,
+            "mean": -0.09112636856177876,
+            "se": 0.05428136200872814,
+            "p_one_sided_student": 0.9452167234250263
+          },
+          "Rcap-F/B26/Red": {
+            "n": 20,
+            "mean": -0.08803669467787112,
+            "se": 0.08154022726020761,
+            "p_one_sided_student": 0.8530980634069493
+          },
+          "Rcap-F/B26/Blue": {
+            "n": 20,
+            "mean": -0.0942160424456864,
+            "se": 0.05288065748313412,
+            "p_one_sided_student": 0.9546030553440231
+          }
+        },
+        "checks": {
+          "Rcap-F/primary_2SE_and_one_sided_p025": false,
+          "Rcap-F/B26/nonnegative": false,
+          "Rcap-F/B26/Red/no_negative_2SE": true,
+          "Rcap-F/B26/Blue/no_negative_2SE": true
+        },
+        "failed_checks": [
+          "Rcap-F/primary_2SE_and_one_sided_p025",
+          "Rcap-F/B26/nonnegative"
+        ],
+        "statistic_only_not_native_audit": true,
+        "student_t_assumptions_required": true
+      },
+      "performance_samples_added": 0
+    }
+  },
+  "archived_training_episodes": {
+    "R0": {
+      "completed_episodes": 127,
+      "recorded_outcome_values": [
+        -1,
+        0,
+        1
+      ],
+      "recorded_manager_score_values": [
+        0.0,
+        1.0
+      ],
+      "episodes_where_2manager_score_minus1_matches_outcome": 124,
+      "official_hit_rate_time_score_not_reconstructable_from_these_fields_alone": true
+    },
+    "R1": {
+      "completed_episodes": 95,
+      "recorded_outcome_values": [
+        -1,
+        0,
+        1
+      ],
+      "recorded_manager_score_values": [
+        0.0,
+        1.0
+      ],
+      "episodes_where_2manager_score_minus1_matches_outcome": 77,
+      "official_hit_rate_time_score_not_reconstructable_from_these_fields_alone": true
+    }
+  },
+  "source_findings": {
+    "binary_outcome": true,
+    "value_target_gamma": 1,
+    "value_loss": "MSE",
+    "stored_hidden_and_burn_in_already_implemented": true
+  },
+  "latest_public_ratings": {
+    "R0_ready": "1614.7791104406463",
+    "Rcap": "1569.9921073593393"
+  },
+  "budget_proxy": {
+    "status": "no_go_proxy_only_not_new_campaign",
+    "baseline_retained_bytes_lower_bound": 3091651816,
+    "exploration_162_proxy_bytes": 659582410,
+    "independent_confirmation_and_final_zip_proxy_bytes": 1582580675,
+    "retry_reserved_bytes": 134217728,
+    "total_proxy_bytes": 5468032629,
+    "total_proxy_gib": 5.092502226121724,
+    "cap_bytes": 5368709120,
+    "excess_bytes": 99323509,
+    "additional_new_diagnostics_candidate_zips_training_and_recent_public_archives_included": false,
+    "meaning": "Existing 520-card D1 template with current retained baseline, preserving old bounds; not a reserved NR1/O1 plan"
+  },
+  "local_ml_ray_or_native_runs": 0,
+  "new_matches_or_training": 0,
+  "candidate_or_zip_changed": false,
+  "new_seeds_reserved": false
+}
