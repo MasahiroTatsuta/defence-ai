@@ -29,12 +29,17 @@ def frozen():
     assert sha(HERE / "protocol.json") == manifest["protocol_sha256"] == spec["protocol_sha256"]
     for name, expected in manifest["source_files"].items():
         assert sha(ROOT / name) == expected, name
-    verify_bundle(HERE / "bundles/shared_generator_sources.zip", read(HERE / "source_input_reference.json"))
+    verify_bundle(Path(spec.get("source_archive_path", HERE / "bundles/shared_generator_sources.zip")), read(HERE / "source_input_reference.json"))
     proof = read(HERE / "checks.json")
     assert proof["status"] == "passed"
     assert proof["build_manifest_sha256"] == sha(HERE / "build_manifest.json")
     assert spec["budget"]["current_cap_bytes"] == 10*1024**3 and not spec["new_training_runs"]
     assert initial_gate() == spec["inherited_first_pair"]
+    for gate in spec.get("inherited_condition_gates", {}).values():
+        path = HERE / "runs" / gate["attempt"] / "job01"
+        assert sha(path / "recovery_report.json") == gate["report_sha256"]
+        assert read(path / "recovery_report.json")["status"] == "passed_native"
+        assert sha(path / "recovered/inventory.json") == gate["inventory_sha256"]
     return spec
 
 
@@ -125,7 +130,7 @@ def prepare(kind, *, source_input=None):
          created_utc=stamp(), attempt_spec_path=str(attempt / "spec.json"),
          kernel_inputs=spec["kernel_inputs"]+([source_input] if source_input else []),
          source_input=source_input, cell_sha256=hashes, all_raw_cap_bytes=cap,
-         notebook_sha256=sha(attempt / "notebook.ipynb"), source_archive_path=str(HERE / "bundles/shared_generator_sources.zip"),
+         notebook_sha256=sha(attempt / "notebook.ipynb"), source_archive_path=str(spec.get("source_archive_path", HERE / "bundles/shared_generator_sources.zip")),
          attempt_spec_sha256=sha(attempt / "spec.json"), reference_sha256=sha(attempt / "source_input_reference.json"),
          source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
     save(snapshot / "reservation.json", reserve)

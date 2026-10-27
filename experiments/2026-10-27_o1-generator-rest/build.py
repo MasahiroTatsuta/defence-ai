@@ -160,7 +160,8 @@ def notebook(kind, dest, *, deadline_utc, source_input=None):
     ref = read(HERE / "source_input_reference.json")
     bootstrap = (ROOT / "kaggle_nb/shared_source.py").read_text()
     if kind == "sources":
-        header = f"PAYLOAD={base64.b64encode((HERE/'bundles/shared_generator_sources.zip').read_bytes()).decode()!r}\nREFERENCE={ref!r}\nBOOTSTRAP={bootstrap!r}\n"
+        archive = Path(read(HERE / "campaign.json").get("source_archive_path", HERE/'bundles/shared_generator_sources.zip'))
+        header = f"PAYLOAD={base64.b64encode(archive.read_bytes()).decode()!r}\nREFERENCE={ref!r}\nBOOTSTRAP={bootstrap!r}\n"
         cells = [header+PUB_CELLS[0]]+PUB_CELLS[1:]
     else:
         assert source_input

@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from test_generator_score_recorder import Env, Model, Stream, digest, generator_class
 from terminal_probe_fixture import Fighter
 from kaggle_nb.generator_score_rest_recorder import RestGenerationRecorder
+from kaggle_nb.generator_score_rest_runner import fresh_episode_class
 from src.terminal_score_probe import probed_environment_class, execute_with_probe
 
 HELPERS = ROOT / ("experiments/2026-10-20_reward-r1-main-retry2/job01/recovered/files/"
@@ -30,6 +31,10 @@ class FrozenEnv(Env):
         self.player_list = [(f"Actor{p}", 0) for p in range(8)]
         self.policy_map = ["Learner"]*4 + ["FrozenL50"]*4
         self.dones = dict.fromkeys(range(8), False)
+        if getattr(self,"missing_initial_reward",False):
+            del self.rewards
+        elif getattr(self,"initial_fixed_reward",0):
+            self.rewards={p:self.initial_fixed_reward for p in self.players()}
         return result
 
     def observation_space(self, player):
@@ -44,14 +49,17 @@ class FrozenEnv(Env):
         return result
 
 
-def run(record, measured=False):
+def run(record, measured=False, missing_initial_reward=False, compatibility=True, initial_reward=0):
     cls = probed_environment_class(FrozenEnv, fighter_type=Fighter, weapon_from_json=lambda x:x) if measured else FrozenEnv
     env = cls(dict(terminal_score_probe=measured))
+    env.missing_initial_reward=missing_initial_reward
+    env.initial_fixed_reward=initial_reward
     instances = []
 
     class Policy:
         def __init__(self, args):
             self.model, self.hidden, self.resets = None, {}, 0
+            self.received_rewards=[]
             instances.append(self)
 
         def reset(self):
@@ -59,6 +67,7 @@ def run(record, measured=False):
             self.resets += 1
 
         def step(self, observation, reward, done, info, name, obs_space, ac_space):
+            self.received_rewards.append(reward)
             if self.model is None:
                 self.model = Model()
             hidden = self.hidden.get(name, self.model.init_hidden())
@@ -115,7 +124,8 @@ def run(record, measured=False):
                 exploration=dict(Learner=.4,FrozenL50=None))
     fake_torch = SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:False), get_num_threads=lambda:1)
     random.seed(91)
-    with patch.dict(sys.modules, torch=fake_torch), patch.object(adapter,"make_frozen",
+    fixed_cls=fresh_episode_class(adapter.FrozenEpisode) if compatibility else adapter.FrozenEpisode
+    with patch.dict(sys.modules, torch=fake_torch), patch.object(adapter,"FrozenEpisode",fixed_cls), patch.object(adapter,"make_frozen",
             side_effect=lambda package,members,allowed_names:FrozenL50Policy(factory,allowed_names=allowed_names)):
         with tempfile.TemporaryDirectory() as directory:
             result = execute_with_probe(gen,dict(Learner=wrapped,FrozenL50=marker),args,
@@ -125,6 +135,23 @@ def run(record, measured=False):
 
 
 class RestRecorderTests(unittest.TestCase):
+    def test_missing_first_reward_reproduces_native_failure_and_zero_default_preserves_episode(self):
+        with self.assertRaises(AttributeError):
+            run(False,missing_initial_reward=True,compatibility=False)
+        baseline=run(False)
+        normal=run(True,missing_initial_reward=True)
+        measured=run(True,True,missing_initial_reward=True)
+        self.assertEqual(baseline[0],normal[0])
+        self.assertEqual(normal[0],measured[0])
+        self.assertEqual(normal[1],measured[1])
+        self.assertEqual(baseline[-1],normal[-1])
+        self.assertEqual(normal[-1],measured[-1])
+        self.assertEqual(normal[4][0].received_rewards,[0.0]*4+[.1]*4)
+
+    def test_existing_initial_and_step_rewards_are_not_zeroed(self):
+        result=run(True,initial_reward=7.)
+        self.assertEqual(result[4][0].received_rewards,[7.]*4+[.1]*4)
+
     def test_h4_path_preserves_first_stage_recorder_stream_and_episode(self):
         import test_generator_score_recorder as first
         from functools import partial

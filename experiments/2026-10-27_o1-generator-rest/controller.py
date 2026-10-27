@@ -85,7 +85,9 @@ def main(retry_failed=False):
             phase = sources
             if good_sources:
                 for job in spec["jobs"]:
-                    items = [r for r in matching if r["execution"]["kind"] == job["id"]]
+                    inherited = spec.get("inherited_condition_gates", {}).get(job["id"])
+                    items = ([r for r in records if r["path"].name == inherited["attempt"]] if inherited else
+                             [r for r in matching if r["execution"]["kind"] == job["id"]])
                     pending = [r for r in items if r["watch"].get("status") not in ("complete", "failed")]
                     passed = [r for r in items if r.get("report", {}).get("status") == "passed_native"]
                     if passed and not pending:

@@ -23,7 +23,7 @@ def main():
     for name, pin in manifest["source_files"].items():
         assert sha(ROOT / name) == pin, name
     reference = read(HERE / "source_input_reference.json")
-    archive = HERE / "bundles/shared_generator_sources.zip"
+    archive = Path(read(HERE / "campaign.json").get("source_archive_path", HERE / "bundles/shared_generator_sources.zip"))
     verify_bundle(archive, reference)
     # Source-only Notebookの実4セルを実行。/kaggle/workingだけを一時パスへ置換する。
     with tempfile.TemporaryDirectory() as temporary:

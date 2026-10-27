@@ -11,6 +11,23 @@ import tempfile
 import time
 
 
+def fresh_episode_class(base_class):
+    """未定義の初回報酬だけ0とする。Environment本体や保存済み報酬は書き換えない。"""
+    class FreshEpisode(base_class):
+        def action(self, player):
+            if hasattr(self.env, "rewards"):
+                return super().action(player)
+            if not self.handles(player) or not self.session:
+                raise ValueError("not a frozen player")
+            name, _ = self.env.player_list[player]
+            answer = self.session.step(self.env.observation(player), 0.0,
+                bool(self.env.dones[player]), None, name, self.env.observation_space(player), self.env.action_space(player))
+            self.calls += 1
+            return answer
+
+    return FreshEpisode
+
+
 def main(options):
     if sys.platform != "linux" or sys.version_info[:2] != (3, 10) or not Path("/kaggle/input").is_dir():
         raise RuntimeError("実Generatorの実行はKaggle Linux Python3.10のみ")
@@ -209,6 +226,7 @@ def main(options):
     if opponent == "B26":
         from native_hooks_profile import NativeHooks
         import training_adapter
+        training_adapter.FrozenEpisode = fresh_episode_class(training_adapter.FrozenEpisode)
         original_make_frozen = training_adapter.make_frozen
 
         def loaded_state(model):
