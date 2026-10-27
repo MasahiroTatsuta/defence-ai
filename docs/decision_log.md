@@ -4398,3 +4398,12 @@ C0対H4赤/seed26110100の通常/詳細2戦をdefence-ai285 v1で完走。全155
 成功2保存版は392原票26,803,273 bytes。旧283/284の初期化失敗/各通常1完走/lockも保持し、全4回688原票41,533,809 bytesが不変。旧通常2完走を新対へ流用せず、計10完走と検証8戦を区別する。同一seed4条件の中立性であり、性能改善・別seed/係数/未発生イベントへの一般化・C++内部RNG直接比較は未確認。全監視/SSE/caffeinate終了、実行中/未開始/回収待ち0。学習/性能比較/提出は未開始・性能加算0。次は項目別報酬の分析とR0/R1比較の実装/公平条件確認。
 
 [全8戦の結果・原票・CSV](../experiments/2026-10-19_reward-probe-remaining/result.md)。
+
+
+## 2026-10-28 — O1教師値の単独接続とZIPまでの継続
+
+ユーザーが就寝中のZIP出力までと公開パッチ回収を許可。12544127を変更前チェックポイントとし、元294の学習/ReplayBuffer/Generator/Environmentを変更せず専用overlayとGenerator完走後のoutcome差替えを実装。Ctrain/O1両群ともdense actor係数1、gamma.997、hidden保存false、固定相手・モデル/optimizerは維持。全10Fighter・初期/残弾・発射・Hitから公式S/Uを再計算し、元episode不変を要求する。元episode/計測票/教師値票を分離保存しreplay入口でも照合。固定batchは元実Trainer batchのepisode/player対応と、各4実episodeの終局windowを両教師値で同条件再構成し、元control損失/勾配/Adamの厳密一致とO1の密報酬系不変をGPUで要求する。実効果未確認で改善を仮定しない。
+
+99ソース/12セル・同一群設定と軽量5テスト（終局分岐/失敗拒否/元参照不変）合格。GPU残枠30h/予約0のGET原本を保存。全試行8h（疎通最大1h/本学習7h枠で各3hと準備・drain・検査を含む）、全10GiB・既CPU再試行80/128MiBを維持。新GPU普通出力1GiBを共通Input16MiB/疎通240MiB/本学習768MiBに内配分し、既CPU失敗原本を破棄しない。全API疎通回収合格前の本学習、採否ゲート前のO1提出を拒否。監視は30秒制御/60秒GET/SSE/300秒無応答同条件再POST、枠や予算不成立時は理由と旧版回収を保持。
+
+公開パッチはready1552.8153172157859/Rcap1551.2538335946458（ほぼ同点）、明細0勝10敗/2勝7敗1分、error0。前回原票は保持、新2件5,369bytesを独立検査。対戦条件不明でRcapの固定比較不採用やO1実装因子は変更しない。詳細はexperiments/2026-10-28_public-r0-rcap/result.md。
