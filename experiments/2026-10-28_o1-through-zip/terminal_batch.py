@@ -13,6 +13,8 @@ def build_terminal_batch(captured_path, args):
     import numpy as np
     import torch
     from handyrl.batcher import make_batch
+    from handyrl.model import to_torch
+    from handyrl.util import map_r
     from src.terminal_teacher import validate_probe
     from io_utils import read, sha
     arm = Path(captured_path).parent
@@ -64,10 +66,10 @@ def build_terminal_batch(captured_path, args):
         raise ValueError("4実episode・固定batch4・元hidden設定が必要")
     # 同じspaces.sample乱数を再生し、結果の全tensor差分を独立に制限する。
     np_state = np.random.get_state()
-    control = make_batch(windows, args)
+    control = map_r(make_batch(windows, args), lambda v: to_torch(v) if isinstance(v, np.ndarray) else v)
     np.random.set_state(np_state)
     other = [dict(window, outcome=r["utility"]) for window, r in zip(windows, receipts)]
-    candidate = make_batch(other, args)
+    candidate = map_r(make_batch(other, args), lambda v: to_torch(v) if isinstance(v, np.ndarray) else v)
     def equal(a, b):
         if isinstance(a, torch.Tensor): return a.dtype == b.dtype and torch.equal(a, b)
         if isinstance(a, dict): return a.keys() == b.keys() and all(equal(a[k], b[k]) for k in a)

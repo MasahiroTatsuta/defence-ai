@@ -27,6 +27,15 @@ def check():
             assert sha(source / "project" / name) == sha(ROOT / name)
         for name in ("gpu_verify.py", "terminal_batch.py", "run_native.py", "native_verify.py"):
             assert sha(source / name) == sha(HERE / name)
+        # 元Trainerと同じNumPy→torch境界を両方の固定batchへ適用する。
+        tree = ast.parse((source / "terminal_batch.py").read_text())
+        converted = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+                     and isinstance(n.func, ast.Name) and n.func.id == "map_r"
+                     and n.args and isinstance(n.args[0], ast.Call)
+                     and isinstance(n.args[0].func, ast.Name) and n.args[0].func.id == "make_batch"]
+        assert len(converted) == 2
+        expected = ast.parse("lambda v: to_torch(v) if isinstance(v, np.ndarray) else v", mode="eval").body
+        assert all(ast.dump(n.args[1]) == ast.dump(expected) for n in converted)
         for mode in ("smoke", "main"):
             left, right = [read(source / mode / arm / "config.json") for arm in ("Ctrain", "O1")]
             assert left["save_dir"] != right["save_dir"]
