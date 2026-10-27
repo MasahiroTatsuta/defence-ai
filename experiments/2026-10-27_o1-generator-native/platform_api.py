@@ -1,0 +1,70 @@
+import hashlib,json,re,time,urllib.parse,urllib.request
+from pathlib import Path
+from urllib.error import HTTPError
+from common import HERE,ROOT,OWNER,read,save,stamp
+from transport import API,get,token,fetch_files
+TERMINAL={"complete","error","cancelAcknowledged"}
+
+def query(slug):return urllib.parse.urlencode(dict(userName=OWNER,kernelSlug=slug))
+
+def listing(kind,credential,dest):
+    rows=[]
+    for page in range(1,21):
+        opts=dict(group='profile',user=OWNER,page=page,pageSize=100) if kind=='kernels' else dict(group='my',page=page)
+        chunk=get(API+'/'+kind+'/list?'+urllib.parse.urlencode(opts),credential)
+        if not isinstance(chunk,list):raise ValueError('owner pagination invalid')
+        save(dest/f'{kind}-page{page}.json',chunk)
+        if not chunk:return rows
+        rows.extend(chunk)
+    raise ValueError('owner listing incomplete')
+
+def live_slots(credential,dest):
+    rows=listing('kernels',credential,dest);cachepath=HERE/'terminal_cache.json'
+    cache=read(cachepath) if cachepath.exists() else {};active=[];pending=[];observations=[];errors=[]
+    for row in rows:
+        key=row['ref']+'|'+str(row['currentVersionNumber'])+'|'+str(row.get('lastRunTime'))
+        if key not in cache:pending.append((key,row))
+    def check(pair):
+        key,row=pair
+        try:status=get(API+'/kernels/status?'+query(row['ref'].split('/')[-1]),credential)
+        except HTTPError as exc:
+            status=dict(status='not_found' if exc.code==404 else 'connection_error',http_code=exc.code)
+        except OSError as exc:status=dict(status='connection_error',reason=type(exc).__name__+': '+str(exc))
+        return key,row,status
+    for pair in pending:
+        time.sleep(1.1)
+        key,row,status=check(pair)
+        observations.append(dict(ref=row['ref'],status=status))
+        if status['status'] in TERMINAL or status['status']=='not_found':cache[key]=status['status']
+        elif status['status']=='connection_error':
+            errors.append(dict(ref=row['ref'],status=status));break
+        else:active.append(dict(ref=row['ref'],status=status['status'],enableGpu=row['enableGpu']))
+    save(cachepath,cache);save(dest/'live_status_observations.json',observations);save(dest/'active_sessions.json',active)
+    if errors:raise ConnectionError('live session verification failed: '+str(errors))
+    return rows,active
+
+def input_status(spec,ref,credential,snap):
+    slug=ref.split('/')[-1]
+    try:result=get(API+'/kernels/status?'+query(slug),credential)
+    except HTTPError as exc:
+        if exc.code!=404 or ref not in spec['archived_input_proofs']:raise
+        # Saved v1 Inputs can remain available while live-session status returns 404.
+        # Check current saved output manifests against exact retained-original hashes.
+        files,_=fetch_files(OWNER,slug,credential)
+        checked=[]
+        for pin in spec['archived_input_proofs'][ref]:
+            candidates=[r for r in files if ((r.get('fileName') or r.get('fileNameNullable',''))==pin['file_name'] if 'file_name' in pin else (r.get('fileName') or r.get('fileNameNullable','')).endswith(pin['suffix']))]
+            if len(candidates)!=1:raise ValueError('archived saved output manifest missing/ambiguous')
+            entry,=candidates
+            with urllib.request.urlopen(entry.get('url') or entry['urlNullable'],timeout=60) as response:data=response.read(4*1024**2+1)
+            if len(data)>4*1024**2 or hashlib.sha256(data).hexdigest()!=pin['sha256'] or ('bytes' in pin and len(data)!=pin['bytes']):
+                raise ValueError('archived saved Input manifest SHA differs')
+            name=entry.get('fileName') or entry['fileNameNullable'];(snap/(slug+'_'+Path(name).name)).write_bytes(data)
+            checked.append(dict(file_name=name,sha256=hashlib.sha256(data).hexdigest(),bytes=len(data)))
+        save(snap/(slug+'_output-list.json'),[{k:v for k,v in r.items() if 'url' not in k.lower()} for r in files])
+        result=dict(status='archived_saved_output_verified',live_status_http_code=404,version=1,
+            verified_files=checked,live_session_not_found=True,
+            meaning='saved output proof, not an API complete status; full bundle SHA verified again on Kaggle')
+    save(snap/(slug+'-status.json'),result)
+    if result['status'] not in ('complete','archived_saved_output_verified'):raise ValueError('Input not terminal/verified saved output')
+    return result
