@@ -4414,3 +4414,10 @@ C0対H4赤/seed26110100の通常/詳細2戦をdefence-ai285 v1で完走。全155
 共通Input453と修正版455を全回収。454キュー中にNumPy→torch変換欠落を静的発見し修正、元Trainerと同じmap_r/to_torchを両batchへ追加するAST回帰を通した。利用可能な公開Kaggle SDKにキャンセル機能は見つからず、旧版を監視継続した。300秒無応答で456へ同作業再POSTした事前票では、所有一覧が454をversion0/enableGpu=falseと表示し、quotaもtimeReserved=0。実POST原本はenableGpu=true/NvidiaTeslaT4であり、一覧/予約0をGPU枠の根拠にした検査が旧キュー版を数え損ねた。budget_guard_incident.jsonに全根拠SHAを保存。旧2版の最大7200秒と将来本学習25200秒の合計32400秒は全試行8hを超える予約となる。実使用8h超過を観測したわけではなく、投入済み2版だけなら最大2hだが、全未開始工程の先予約という規則に反するためRULESの停止指示を適用した。
 
 STOP_NEW_POSTS.jsonによりprepareとpushを両方拒否し、制御をrecovery_only.pyへ切替。今後の起動/本学習/CPU性能/採用は停止、投入済み版は30秒制御/60秒GET/SSE/無応答原本を保持して全終端・全出力回収まで続ける。GPU上限8hを拡大せず、新しい指示を待たずに既開始版の回収を完遂する。再開にはローカルPOST台帳の未終端GPU lease、pull metadata、API quotaの重複を整理した保守的集計と、キュー一覧false/予約0でも拒否する回帰が必要。ユーザーへ問題と追加起動停止を説明済み。今回のZIPは既選択R0の全bytesを維持し、既実ZIP offline7戦を再監査して出力する。O1疎通重みを性能確認なしに採用しない。
+
+
+## 2026-10-28 — 投入4版を全回収し既選択R0のZIPを出力
+
+453/455共通Inputは成功、454/456はenvironment_check.pyが/tmpへ移したdistribution/bindingを旧OUTで読む参照不整合で失敗。両版episode/optimizer原票なし、対戦0・更新0・固定batch未到達でGPU疎通成功とは扱わない。追加起動停止を保持して全4版46原票1,437,867bytes/保存4セル・metadata・Input・全SHA・API出力coverageを独立監査合格。GPU申告使用791.355秒/8h、付帯記録36,727,830bytes/64MiB（最終追記前）、全工程予約9.047465GiB/承認10GiB、旧CPU再試行80/128MiB維持。全監視/caffeinate終了・実行中/回収待ち0。
+
+既実ZIP CPU/offline7戦の全原票・保存版・SHAを再監査し、learnerr0_e30_20261028_ready.zipをsubmissions/Desktopへ出力。4,538,975bytes/flat13/CRC/全member SHA/必須4関数/全bytes一致、ZIP SHA62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。10月24日・27日ready同内容、O1改善・採用ではない。新規最終ZIP検査試合0は完全同一bytesによる継承。新本学習0・新性能0・競技投稿0。O1学習接続コードをnative検証完了と混同しない。次はGPUキュー予約の台帳集計と環境検査パスの修正/回帰から。STOPは維持、自動再開なし。
