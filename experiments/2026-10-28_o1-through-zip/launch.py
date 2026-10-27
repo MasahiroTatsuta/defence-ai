@@ -32,7 +32,7 @@ def prepare(kind):
     retry_reserved = sum(max(0, sum(read(p)["kind"] == k for p in attempts)-1)*cap for k,cap in stage_caps.items())
     if any(read(p)["kind"] == kind for p in attempts): retry_reserved += stage_caps[kind]
     assert retry_reserved <= 1024**3, "GPU/source再試行保持枠1GiB超過"
-    ordinal = len(attempts)+1
+    ordinal = len(list((HERE / "runs").iterdir()))+1 if (HERE / "runs").exists() else 1
     attempt = HERE / "runs" / f"{ordinal:03d}_{kind}"
     snap = attempt / "job01/preflight"
     snap.mkdir(parents=True, exist_ok=False)

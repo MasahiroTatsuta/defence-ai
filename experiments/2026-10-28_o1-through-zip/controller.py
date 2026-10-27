@@ -60,6 +60,8 @@ def main():
                     save(attempt / "retry_action.json", dict(status="same_workload_reposted", at=stamp()))
                 except (AssertionError, BlockingIOError) as exc:
                     save(attempt / "retry_action.json", dict(status="budget_or_slot_prevents_retry", reason=str(exc), at=stamp()))
+                    retry_done.add(str(attempt))
+                    print(stamp(), "retry blocked by fixed budget/slot", attempt.name, str(exc), flush=True)
                     # 生きている旧版は回収まで継続。GPU枠/8hを緩めない。
         active = [r for r in rows if r["watch"].get("status") not in ("complete", "failed")]
         state.update(attempts=rows, updated_utc=stamp(), active_attempts=len(active))
