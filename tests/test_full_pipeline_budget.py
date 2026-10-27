@@ -50,6 +50,38 @@ class BudgetTests(unittest.TestCase):
         low = full_budget(3*GIB, jobs, free_bytes=10*GIB)
         self.assertFalse(low["local_free_and_recovery_space_fit"])
 
+    def test_approved_cap_changes_only_scoped_budget_not_workload_or_launch_gate(self):
+        jobs = plan_three_arm_jobs(self.old_jobs, self.bounds, self.fixed)
+        approval = dict(schema="o1-retention-cap-approval-v1", scope="2026-10-27_o1-study",
+                        approved=True, cap_bytes=10*GIB)
+        old = full_budget(3241158936, jobs, free_bytes=28*GIB)
+        new = full_budget(3241158936, jobs, free_bytes=28*GIB,
+                          retention_cap_bytes=10*GIB, cap_approval=approval)
+        self.assertEqual(new["components"], old["components"])
+        self.assertEqual(new["total_reserved_bytes"], 9714641674)
+        self.assertEqual(new["current_cap_excess_bytes"], 0)
+        self.assertEqual(new["status"], "full_plan_fits_current_cap")
+        self.assertTrue(new["proposed_cap_is_approved"])
+        self.assertFalse(new["launch_ready"])
+        self.assertEqual(old["current_cap_bytes"], 5*GIB)
+        self.assertEqual(approval["cap_bytes"], 10*GIB)
+        low = full_budget(3241158936, jobs, free_bytes=10*GIB,
+                          retention_cap_bytes=10*GIB, cap_approval=approval)
+        self.assertFalse(low["local_free_and_recovery_space_fit"])
+
+    def test_missing_or_wrong_scope_approval_cannot_raise_cap(self):
+        valid = dict(schema="o1-retention-cap-approval-v1", scope="2026-10-27_o1-study",
+                     approved=True, cap_bytes=10*GIB)
+        invalid = [None, {}, dict(valid, scope="old-d1-study"), dict(valid, approved=False),
+                   dict(valid, approved=1), dict(valid, cap_bytes=11*GIB)]
+        for approval in invalid:
+            with self.subTest(approval=approval), self.assertRaises(ValueError):
+                full_budget(3*GIB, [], free_bytes=28*GIB,
+                            retention_cap_bytes=10*GIB, cap_approval=approval)
+        for cap in (True, 0, -1, 10.0*GIB):
+            with self.subTest(cap=cap), self.assertRaises(ValueError):
+                full_budget(3*GIB, [], free_bytes=28*GIB, retention_cap_bytes=cap)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -42,10 +42,24 @@ def plan_three_arm_jobs(old_jobs, bounds, fixed_bytes):
     return jobs
 
 
-def full_budget(baseline_bytes, jobs, *, free_bytes, own_metadata_cap=64*MIB):
+def full_budget(baseline_bytes, jobs, *, free_bytes, own_metadata_cap=64*MIB,
+                retention_cap_bytes=5*GIB, cap_approval=None):
     """COWの物理削減や未実測Input参照の削減分を差し引かない保守計算。"""
     if type(baseline_bytes) is not int or baseline_bytes < 0:
         raise ValueError("現存論理bytesが必要")
+    if type(retention_cap_bytes) is not int or retention_cap_bytes <= 0:
+        raise ValueError("保持上限は正の整数bytesが必要")
+    cap_increase_approved = False
+    if retention_cap_bytes > 5*GIB:
+        if not isinstance(cap_approval, dict) or not (
+            cap_approval.get("schema") == "o1-retention-cap-approval-v1"
+            and cap_approval.get("scope") == "2026-10-27_o1-study"
+            and cap_approval.get("approved") is True
+            and type(cap_approval.get("cap_bytes")) is int
+            and cap_approval["cap_bytes"] == retention_cap_bytes
+        ):
+            raise ValueError("5GiBを超える上限には対象O1研究の承認記録が必要")
+        cap_increase_approved = True
     components = dict(
         existing_study_and_submission_logical_bytes=baseline_bytes,
         new_inventory_and_protocol_metadata=own_metadata_cap,
@@ -66,11 +80,12 @@ def full_budget(baseline_bytes, jobs, *, free_bytes, own_metadata_cap=64*MIB):
     new_bytes = total-baseline_bytes
     free_after = free_bytes-new_bytes
     return dict(
-        status="full_plan_fits_current_cap" if total <= 5*GIB else "full_plan_exceeds_current_cap",
-        current_cap_bytes=5*GIB, total_reserved_bytes=total, total_reserved_gib=total/GIB,
-        current_cap_excess_bytes=max(0, total-5*GIB), components=components,
+        status="full_plan_fits_current_cap" if total <= retention_cap_bytes else "full_plan_exceeds_current_cap",
+        current_cap_bytes=retention_cap_bytes, total_reserved_bytes=total, total_reserved_gib=total/GIB,
+        current_cap_excess_bytes=max(0, total-retention_cap_bytes), components=components,
         proposed_cap_bytes=proposed, proposed_cap_gib=proposed/GIB,
-        proposed_cap_is_approved=False, proposed_margin_bytes=proposed-total,
+        proposed_cap_is_approved=cap_increase_approved and proposed <= retention_cap_bytes,
+        proposed_margin_bytes=proposed-total,
         retained_logical_bytes_used=True, cow_saving_deducted=False, shared_input_saving_deducted=False,
         stages=phases, exploration_cap_hours=24, confirmation_cap_hours=48,
         stage_forecasts_fit=phases["exploration"] <= 24 and phases["confirmation"] <= 48,

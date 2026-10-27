@@ -1,0 +1,68 @@
+{
+  "all_gpu_attempts_seconds_cap": 28800,
+  "all_performance_cases": 780,
+  "all_seed_slots_require_unused_seed_ledger_audit_before_binding": true,
+  "approval_record": {
+    "bytes": 1062,
+    "sha256": "4cb3d211d241db9b218514806fbeebb24b8877bc2178da442d2e9bd7772a6843"
+  },
+  "confirmation_seed_counts": {
+    "guard": 10,
+    "main": 50
+  },
+  "confirmation_stage_cap_hours": 48,
+  "cpu_evaluation_arms": [
+    "R0",
+    "Ctrain",
+    "O1"
+  ],
+  "cpu_max_matches_per_notebook": 12,
+  "cpu_max_parallel_notebooks": 5,
+  "current_gpu_quota_and_execution_slots_live_verified": false,
+  "current_retention_cap_gib": 10,
+  "exploration_performance_cases": 240,
+  "exploration_seed_counts": {
+    "guard": 5,
+    "main": 20
+  },
+  "exploration_stage_cap_hours": 24,
+  "failed_incomplete_or_duplicate_matches_in_success_count": 0,
+  "final_selected_actual_zip_cpu_offline_cases": 7,
+  "first_three_arm_block_before_remaining_each_stage": true,
+  "gpu_retry_rule": "Same complete workload only if all old-version usage/reservations plus retry fit 8h; otherwise retain failure originals and stop without shortening training",
+  "gpu_smoke": "Both arms each 4 completed episodes and 32 real updates before main; exact binding and fixed-batch checks required",
+  "improvement_one_sided_p_max": 0.025,
+  "independent_confirmation_performance_cases": 540,
+  "launch_ready": false,
+  "main_training_seconds_per_arm": 10800,
+  "mean_difference_min_seed_se": 2,
+  "measurement_design": "R0 x H4/B26 x Red/Blue x normal/measured; first complete pair recovered before remaining cases",
+  "memory_gib": 7.5,
+  "model_targets_optimizer_reward_and_opponents_changed_now": false,
+  "model_warmup": false,
+  "native_measurement_cases": 8,
+  "new_candidate_resource_bounds_native_verified": false,
+  "new_kaggle_posts_or_training": 0,
+  "new_storage_protocol_native_verified": false,
+  "official_action_seconds": 3.0,
+  "opponent_and_color_guards_required": true,
+  "other_hypotheses_pmix_nr1_or_model_size_changes_included": false,
+  "post_training_resource_cases": 30,
+  "post_training_resource_design": "3 arms x H4/C0/A25/B26/BenchMark x Red/Blue; resource diagnostics excluded from performance",
+  "proposed_cap_approved": true,
+  "proposed_retention_cap_gib": 10,
+  "required_contrasts": [
+    "O1-Ctrain",
+    "O1-R0"
+  ],
+  "schema": "o1-full-pipeline-resource-contract-v1",
+  "scope": "One O1 training comparison from frozen R0 through selected submission ZIP; all existing R0/R1 study originals retained",
+  "seed_values_assigned": false,
+  "separate_training_seed_replication_included": false,
+  "state": "retention_cap_approved_native_preparation_only",
+  "submission_zip_max_bytes": 64000000,
+  "training_arms": [
+    "Ctrain",
+    "O1"
+  ]
+}
