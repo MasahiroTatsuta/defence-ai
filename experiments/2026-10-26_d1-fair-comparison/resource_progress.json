@@ -1,65 +1,41 @@
 {
-  "checked_utc": "2026-10-26T23:36:22.245377+00:00",
-  "status": "verified_R0_zip_exported_D1_waiting_earlier_duplicate",
-  "verified_matches": 90,
-  "verified_main_matches": 72,
-  "verified_guard_subset": 16,
-  "extra_resource_diagnostics": 2,
-  "canonical_raw_files": 3068,
-  "canonical_raw_bytes": 105208450,
-  "accepted": [
-    {
-      "attempt": "runs/001_pilot_01_a02",
-      "verified_matches": 4,
-      "report_sha256": "7d2b9884972426f39687ff9554b1094240f5a9aa7c7dd89b378c4ad570cd3ba3"
-    },
-    {
-      "attempt": "runs/002_pilot_02_a01",
-      "verified_matches": 14,
-      "report_sha256": "62acf13f9f487b9b625d49c51f2d4d1e72e940446c1f4887642fe903de57508d"
-    },
-    {
-      "attempt": "runs/003_D1_exploration_main_001_a01",
-      "verified_matches": 2,
-      "report_sha256": "591c103ea8864f03af78168023200908652878de2afbe1e1fee6ff45fc8fb2d0"
-    },
-    {
-      "attempt": "runs/004_D1_exploration_main_002_a01",
-      "verified_matches": 14,
-      "report_sha256": "15d5a6d12767e0ec3b35c4fb12ecefa26f067b0f39358cc73dfaa516d6a07d98"
-    },
-    {
-      "attempt": "runs/005_D1_exploration_main_003_a01",
-      "verified_matches": 14,
-      "report_sha256": "7b597405470db90718275d2fbbc407684c64632c9743bcce2fd37802e5dd6511"
-    },
-    {
-      "attempt": "runs/006_D1_exploration_main_004_a01",
-      "verified_matches": 14,
-      "report_sha256": "52495a86d2e77c9ca1f066eb85b9f4a945c568fdf8d2aa6f8947309cfea657ff"
-    },
-    {
-      "attempt": "runs/007_D1_exploration_main_005_a01",
-      "verified_matches": 14,
-      "report_sha256": "a446c7c837afc7864a39bbd55bb8df23f8be0ef87d2da2704f0d25835077a52d"
-    },
-    {
-      "attempt": "runs/008_D1_exploration_main_006_a01",
-      "verified_matches": 14,
-      "report_sha256": "b4ddb16b5a00fb4751c214d790c0db0552d319a88768d24dbfedd0e7001d01bb"
+  "status": "complete_D1_not_adopted_verified_R0_zip_exported",
+  "completion_file": "completion.json",
+  "independent_review": "final_review.json",
+  "zip_readiness": "zip_readiness.json",
+  "verified_canonical_matches": 98,
+  "actual_completed_including_duplicate": 106,
+  "duplicate_matches_excluded": 8,
+  "main_matches": 80,
+  "guard_subset_matches": 16,
+  "resource_diagnostics_excluded": 2,
+  "unstarted_guard_matches": 64,
+  "unstarted_independent_confirmation_matches": 360,
+  "all_monitor_pids_exited": true,
+  "running_or_recovery_pending": 0,
+  "active_output_reservations": 0,
+  "selected_package": {
+    "name": "learnerr0_e30_20261027_ready.zip",
+    "path": "submissions/learnerr0_e30_20261027_ready.zip",
+    "desktop_path": "/Users/masahiro/Desktop/learnerr0_e30_20261027_ready.zip",
+    "zip_sha256": "62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13",
+    "zip_bytes": 4538975,
+    "files_sha256": {
+      "GenericTorchModelUtil.py": "e4af2c3704954828834242b24f86748acc0508e0921506c0a5163b2e20f491c7",
+      "PyVirtualSimulatorSample.py": "e6f3c6ddb490168ab81493745fcb0ad3e527f40db84c188cb026fed2ae40310c",
+      "R8ContestPyAgentSample01.py": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+      "R8ContestTorchNNSampleForHandyRL.py": "64df56b1babbd3bd0126af1382a8981ff76287ab4c8c6cee50970362ac1d6be1",
+      "SetTransformer.py": "522d8d2933a8d7caf51f8e1f54e7c6e7930c0d8635ff22aa0feb128ea82ca30a",
+      "__init__.py": "ceca101767824b50c29886c00590cf8998f3a6a70d3055a543c71269283d21ba",
+      "agent_config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+      "args.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "checkpoint.json": "9e77875da37f0f66556e0978d12f666dfc8021012a6df77931f0479674ef3568",
+      "config.json": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+      "model.pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14",
+      "model_config.json": "50fca2cbaba95e9417005ec07089e5f691cfa7938db9a61b5d3487c0777f872c",
+      "static_mask.py": "adc11d32e869d159cb3c38890524680a59d7ca20146166d81afcab88abb2003c"
     }
-  ],
-  "active_attempts": [
-    "runs/009_D1_exploration_main_007_a01"
-  ],
-  "later_same_condition_eight_recovered_and_verified": true,
-  "later_eight_added_to_samples": false,
-  "main_gate_decided": false,
-  "zip_readiness": "zip_readiness_pending.json",
-  "reserved_bytes": 5076231085,
-  "cap_bytes": 5368709120,
-  "controller_pid": 2086,
-  "controller_session": 5803,
-  "attention_session": 37622,
-  "stage_deadline_utc": "2026-10-27T11:14:13.760943+00:00"
+  },
+  "all_retained_with_new_zip_copies_bytes": 3091651816,
+  "cap_bytes": 5368709120
 }

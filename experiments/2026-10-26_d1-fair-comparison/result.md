@@ -1,4 +1,25 @@
-# D1両陣営・複数相手の資源確認と公平比較（実行中）
+# D1固定比較を全回収・不採用、検証済みR0 ZIPを出力（完了）
+
+2026-10-27 00:14 UTC確定。主B26の20seed赤青80戦は、F平均0.567871±seedSE0.036316、
+D1平均0.472827±0.045758。対応差D1−Fは−0.095044±0.042012SE（−2.2623SE、改善方向の片側t p=0.982204）。
+正の2SE/p<=.025/相手非負/赤側悪化保護を満たさず、事前条件どおりD1不採用。
+未開始guard64戦と独立360戦を停止し、部分guard16戦から保護採否を計算しない。
+
+資源pilot18＋主80＝正式98戦/error0。442/443の残8戦は双方完走・全回収し、POST先行442をcanonical、
+443の重複8戦を標本へ加算0。実完走106戦/10保存版、全3,696原本128,158,776bytesを実4セル・
+CPU4/private/offline/image/Input/全SHA・独立検査で照合した。436の回収中断原本50件も保持・SHA再検査。
+最大factory＋初回1.457018秒、RSS0.882309GiB。全監視/attention/caffeinate終了、実行中・回収待ち・稼働予約0。
+
+選択ZIPは [learnerr0_e30_20261027_ready.zip](../../submissions/learnerr0_e30_20261027_ready.zip)。
+Desktopにも同一bytes保存、13flat/4,538,975bytes、SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`。
+10/24 readyと同一内容で、既存実ZIP CPU/offline7戦の全原票を再監査して継承。
+CRC/全13member SHA/提出4関数/Python3.10構文/64MB以内/両コピーを確認した。
+新7戦や新しい性能改善は主張しない。全保持＋新ZIP2コピーは3,091,651,816bytes（約2.88GiB）/5GiB。
+新GPU/学習/Mac ML Ray/公式投稿0。既知metadata不整合2件・C++内部RNG・別CPU全float・別学習seed・
+実サーバーZIP SHA等の未確認事項は維持する。
+
+[完了票](completion.json) / [主ゲート](main_gate.json) / [独立再集計・監視終了](final_review.json) /
+[最終ZIP検査票](zip_readiness.json)。以下は経過記録で、「実行中」「保留」「停止依頼」は当時の状態。
 
 D1の初回4戦/0許容中立性を継承し、同一ZIP/重み/射程/観測/報酬のまま固定比較へ接続した。
 [計画](PLAN.md) / [変更前保存条件](plan_before_implementation.json) / [軽量14検査](verification.json)。

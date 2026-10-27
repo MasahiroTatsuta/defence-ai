@@ -1,0 +1,281 @@
+{
+  "status": "stopped_at_prespecified_gate_no_D1_adoption",
+  "completed_utc": "2026-10-27T00:14:11.543522+00:00",
+  "stop_reason": "fixed_main_gate_not_passed",
+  "phase": "exploration",
+  "planned_matches": 162,
+  "verified_total_matches": 98,
+  "verified_performance_matches": 96,
+  "verified_resource_diagnostic_matches": 2,
+  "unstarted_matches": 64,
+  "canonical_match_errors": 0,
+  "confirmation_360_started": false,
+  "reports": [
+    {
+      "status": "not_passed",
+      "route": "R",
+      "phase": "exploration",
+      "stage": "main",
+      "rows": 80,
+      "estimates": {
+        "D1-F/mixture": {
+          "n": 20,
+          "mean": -0.09504367365091047,
+          "se": 0.04201195807950679,
+          "p_one_sided_student": 0.9822044160049872
+        },
+        "D1-F/B26": {
+          "n": 20,
+          "mean": -0.09504367365091047,
+          "se": 0.04201195807950679,
+          "p_one_sided_student": 0.9822044160049872
+        },
+        "D1-F/B26/Red": {
+          "n": 20,
+          "mean": -0.16195363101810467,
+          "se": 0.07665569828628273,
+          "p_one_sided_student": 0.9759579221572356
+        },
+        "D1-F/B26/Blue": {
+          "n": 20,
+          "mean": -0.028133716283716283,
+          "se": 0.06392703382371487,
+          "p_one_sided_student": 0.6675816327743221
+        }
+      },
+      "checks": {
+        "D1-F/primary_2SE_and_one_sided_p025": false,
+        "D1-F/B26/nonnegative": false,
+        "D1-F/B26/Red/no_negative_2SE": false,
+        "D1-F/B26/Blue/no_negative_2SE": true
+      },
+      "failed_checks": [
+        "D1-F/primary_2SE_and_one_sided_p025",
+        "D1-F/B26/nonnegative",
+        "D1-F/B26/Red/no_negative_2SE"
+      ],
+      "statistic_only_not_native_audit": true,
+      "student_t_assumptions_required": true
+    }
+  ],
+  "rows_sha256": "cde513108c53274185b2197847ce96c74e9e59c9d27458d8473b104b97d6301d",
+  "canonical": [
+    {
+      "job_id": "pilot_01",
+      "attempt": "runs/001_pilot_01_a02",
+      "verified_matches": 4,
+      "report_sha256": "7d2b9884972426f39687ff9554b1094240f5a9aa7c7dd89b378c4ad570cd3ba3"
+    },
+    {
+      "job_id": "pilot_02",
+      "attempt": "runs/002_pilot_02_a01",
+      "verified_matches": 14,
+      "report_sha256": "62acf13f9f487b9b625d49c51f2d4d1e72e940446c1f4887642fe903de57508d"
+    },
+    {
+      "job_id": "D1_exploration_main_001",
+      "attempt": "runs/003_D1_exploration_main_001_a01",
+      "verified_matches": 2,
+      "report_sha256": "591c103ea8864f03af78168023200908652878de2afbe1e1fee6ff45fc8fb2d0"
+    },
+    {
+      "job_id": "D1_exploration_main_002",
+      "attempt": "runs/004_D1_exploration_main_002_a01",
+      "verified_matches": 14,
+      "report_sha256": "15d5a6d12767e0ec3b35c4fb12ecefa26f067b0f39358cc73dfaa516d6a07d98"
+    },
+    {
+      "job_id": "D1_exploration_main_003",
+      "attempt": "runs/005_D1_exploration_main_003_a01",
+      "verified_matches": 14,
+      "report_sha256": "7b597405470db90718275d2fbbc407684c64632c9743bcce2fd37802e5dd6511"
+    },
+    {
+      "job_id": "D1_exploration_main_004",
+      "attempt": "runs/006_D1_exploration_main_004_a01",
+      "verified_matches": 14,
+      "report_sha256": "52495a86d2e77c9ca1f066eb85b9f4a945c568fdf8d2aa6f8947309cfea657ff"
+    },
+    {
+      "job_id": "D1_exploration_main_005",
+      "attempt": "runs/007_D1_exploration_main_005_a01",
+      "verified_matches": 14,
+      "report_sha256": "a446c7c837afc7864a39bbd55bb8df23f8be0ef87d2da2704f0d25835077a52d"
+    },
+    {
+      "job_id": "D1_exploration_main_006",
+      "attempt": "runs/008_D1_exploration_main_006_a01",
+      "verified_matches": 14,
+      "report_sha256": "b4ddb16b5a00fb4751c214d790c0db0552d319a88768d24dbfedd0e7001d01bb"
+    },
+    {
+      "job_id": "D1_exploration_main_007",
+      "attempt": "runs/009_D1_exploration_main_007_a01",
+      "verified_matches": 8,
+      "report_sha256": "34b4c5a0b8ccec54c46586da24a17d6d7c17de6d74d1214c3027a50699369c93"
+    }
+  ],
+  "attempts": [
+    {
+      "job_id": "pilot_01",
+      "attempt": "runs/001_pilot_01_a02",
+      "kernel_ref": "masahirotatsuta/defence-ai434",
+      "terminal_status": "complete",
+      "raw_files": 222,
+      "raw_bytes": 4721646,
+      "inventory_sha256": "03090785b3bbafa5639c40ee690c56afe17685202c64753ad12a9949b118babe",
+      "canonical": true
+    },
+    {
+      "job_id": "pilot_02",
+      "attempt": "runs/002_pilot_02_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai435",
+      "terminal_status": "complete",
+      "raw_files": 434,
+      "raw_bytes": 18531618,
+      "inventory_sha256": "13df1b105f42552b340a522b7996512987c6bae38f6ec75c8365a3d539cfe363",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_001",
+      "attempt": "runs/003_D1_exploration_main_001_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai436",
+      "terminal_status": "complete",
+      "raw_files": 182,
+      "raw_bytes": 2882030,
+      "inventory_sha256": "c4972034ee7eb430192e4ed91f10d7d21e9f473584adfe0984d01c10843e830c",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_002",
+      "attempt": "runs/004_D1_exploration_main_002_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai437",
+      "terminal_status": "complete",
+      "raw_files": 446,
+      "raw_bytes": 15923275,
+      "inventory_sha256": "7f8de5c28b117402370eceb0d69202aad6502c389103acc54a76e19d9fb77f70",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_003",
+      "attempt": "runs/005_D1_exploration_main_003_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai438",
+      "terminal_status": "complete",
+      "raw_files": 446,
+      "raw_bytes": 17429842,
+      "inventory_sha256": "263aa309c9c22d297a5301d6dffc41118aca072deb0a0fc5d89be1d22f68903a",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_004",
+      "attempt": "runs/006_D1_exploration_main_004_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai439",
+      "terminal_status": "complete",
+      "raw_files": 446,
+      "raw_bytes": 14469523,
+      "inventory_sha256": "b0d87126bf4cfc441ec5caf0a650a32f4e3d9f678adc165fad70342c33b2607d",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_005",
+      "attempt": "runs/007_D1_exploration_main_005_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai440",
+      "terminal_status": "complete",
+      "raw_files": 446,
+      "raw_bytes": 14407055,
+      "inventory_sha256": "6b217616bb57b9c5af36ed4cb356a60119db61dc347302e686f8070f8893bb86",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_006",
+      "attempt": "runs/008_D1_exploration_main_006_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai441",
+      "terminal_status": "complete",
+      "raw_files": 446,
+      "raw_bytes": 16843461,
+      "inventory_sha256": "d2427ed974c1df2bed2d063cc68263b873ae996735cd55226b098b0277d41ec8",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_007",
+      "attempt": "runs/009_D1_exploration_main_007_a01",
+      "kernel_ref": "masahirotatsuta/defence-ai442",
+      "terminal_status": "complete",
+      "raw_files": 314,
+      "raw_bytes": 11475874,
+      "inventory_sha256": "7188731f18ef52edb65c23a4b08279c89a55ce1d0f3b4a253d48ccaf9145a375",
+      "canonical": true
+    },
+    {
+      "job_id": "D1_exploration_main_007",
+      "attempt": "runs/009_D1_exploration_main_007_a02",
+      "kernel_ref": "masahirotatsuta/defence-ai443",
+      "terminal_status": "complete",
+      "raw_files": 314,
+      "raw_bytes": 11474452,
+      "inventory_sha256": "83687968a582075c17341fda91de1f18d672f99a88b28d01371ac24d96ac5d3f",
+      "canonical": false
+    }
+  ],
+  "raw_files": 3696,
+  "raw_bytes": 128158776,
+  "all_retained_with_current_protocol_and_receipt_allowance_bytes": 3082573866,
+  "cap_bytes": 5368709120,
+  "all_uncompressed_bytes_rows_sha_exact": true,
+  "compressed_stream_count": 490,
+  "compression_before_bytes": 154953012,
+  "compression_after_bytes": 90967542,
+  "max_factory_plus_first_seconds": 1.457018385000083,
+  "max_peak_rss_gib": 0.8823089599609375,
+  "monitor_pids": [
+    2086,
+    2089,
+    62957,
+    62959,
+    63009,
+    63010,
+    63011,
+    63171,
+    63172,
+    63175,
+    1910,
+    1911,
+    1912,
+    2118,
+    2119,
+    2120,
+    2168,
+    2169,
+    2170,
+    2186,
+    2187,
+    2189,
+    2203,
+    2204,
+    2205,
+    2224,
+    2225,
+    2226,
+    2708,
+    2709,
+    2710,
+    2767,
+    2768,
+    2769
+  ],
+  "all_monitor_pids_exited": true,
+  "running_or_recovery_pending": 0,
+  "active_output_reservations": 0,
+  "controller_elapsed_seconds": 46628.751227,
+  "stage_deadline_utc": "2026-10-27T11:14:13.760943+00:00",
+  "state_sha256": "2ad6c42f4da060543eb15d38461498c54d3bacf5a6148055d99eb3ce9e400109",
+  "reuploads": 1,
+  "failed_posted_attempts": 0,
+  "host_controller_failures": 1,
+  "candidate_adopted": false,
+  "final_D1_zip_seven_done": false,
+  "local_ml_ray_runs": 0,
+  "new_training_runs": 0,
+  "new_gpu_runs": 0,
+  "competition_submission": false
+}
