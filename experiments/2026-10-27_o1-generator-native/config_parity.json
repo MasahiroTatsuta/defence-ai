@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "smoke_config_sha256": "a34115c854aa768b69dd3a62201a273d110b412005b62ebab76d1dedc9612909",
+  "main_config_sha256": "7d591331431a5286da304a7cb5a9d6cd4b74475250d02c6858a2b3890e58b12d",
+  "env_equal": true,
+  "policy_equal": true,
+  "checked_train_fields": {
+    "record_hidden_in": false,
+    "gamma": 0.997,
+    "burn_in_steps": 16,
+    "forward_steps": 64,
+    "actor_return_weight": 1,
+    "observation": false,
+    "compress_steps": 16,
+    "exploration_config": {
+      "alpha": 7.0,
+      "cycle": 16,
+      "eps_decay": -1,
+      "eps_end": 0.4,
+      "eps_start": 0.4,
+      "only_one_explorer_per_policy": false,
+      "use_exploration": true
+    },
+    "worker": {
+      "num_parallel": 2
+    }
+  },
+  "other_training_control_differences": [
+    "seed",
+    "r1_replay_seed",
+    "r1_capture_smoke"
+  ]
+}
