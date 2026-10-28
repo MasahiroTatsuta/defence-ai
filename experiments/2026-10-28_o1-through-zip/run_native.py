@@ -23,6 +23,8 @@ def run(runtime, out, mode):
         text = (runtime / mode / arm / "config.json").read_text().replace("{OUT}", str(out)).replace("{RUNTIME}", str(runtime))
         (folder / "config.json").write_text(text)
         cfg = read(folder / "config.json")
+        from o1_initial_binding import validate_initial_binding
+        validate_initial_binding(cfg, str(runtime / "initial/model.pth"))
         if cfg["train_args"]["Learner"]["actor_return_weight"] != 1:
             raise ValueError("密報酬係数は1固定")
         if mode == "main" and deadline-time.monotonic() < (2-ordinal)*11220+600:

@@ -8,6 +8,7 @@ import tempfile
 from common import HERE, ROOT, read, save, sha
 sys.path.insert(0, str(ROOT))
 from kaggle_nb.shared_source import verify_bundle, install_bundle
+from kaggle_nb.o1_initial_binding import validate_initial_binding
 from build import notebook
 from prepare import FROZEN, R0_SHA, SEEDS
 
@@ -38,8 +39,10 @@ def check():
         assert all(ast.dump(n.args[1]) == ast.dump(expected) for n in converted)
         for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
             assert sha(source / "helpers" / deployed) == sha(ROOT / "kaggle_nb" / original), "new verified Source Input required"
+        assert sha(source / "helpers/o1_initial_binding.py") == sha(ROOT / "kaggle_nb/o1_initial_binding.py")
         for mode in ("smoke", "main"):
             left, right = [read(source / mode / arm / "config.json") for arm in ("Ctrain", "O1")]
+            for cfg in (left, right): validate_initial_binding(cfg, "{RUNTIME}/initial/model.pth")
             assert left["save_dir"] != right["save_dir"]
             left.pop("save_dir");right.pop("save_dir")
             assert left == right
@@ -57,7 +60,7 @@ def check():
         for name in reference["files"]:
             if name.endswith(".py"): ast.parse((source / name).read_text(), feature_version=(3, 10))
     subprocess.run([sys.executable, str(ROOT / "tests/test_terminal_teacher.py")], check=True)
-    sources = [ROOT / "kaggle_nb/gpu_reservation.py", ROOT / "kaggle_nb/gpu_environment_check.py", ROOT / "kaggle_nb/environment_manifests.py", ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py"] + sorted(HERE.glob("*.py"))
+    sources = [ROOT / "kaggle_nb/gpu_reservation.py", ROOT / "kaggle_nb/gpu_environment_check.py", ROOT / "kaggle_nb/environment_manifests.py", ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py", ROOT / "kaggle_nb/o1_initial_binding.py", ROOT / "tests/test_o1_initial_binding.py"] + sorted(HERE.glob("*.py"))
     save(HERE / "checks.json", dict(status="passed", native=False, gpu_started=False,
         source_reference_sha256=sha(HERE / "source_reference.json"),
         sources={str(p.relative_to(ROOT)):sha(p) for p in sources},

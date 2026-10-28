@@ -4478,3 +4478,27 @@ Kaggle照会/公開/POST/新対戦/学習0、STOP維持。実GPUの固定batch�
 次は新Input版と新チェック票の整合、ライブ枠・最大予約・容量・STOP再開条件の確認後に
 各4完走32更新の実GPU疎通/全回収を行う。性能改善認定や本学習の先行起動をしない。
 詳細: experiments/2026-10-28_o1-fixed-batch-ready/result.md。
+
+
+## 2026-10-28 予算・Input確認とO1初回GPU458、初期重み上書きの修正
+
+ライブGPU既消費791.355秒/予約0/実行中0、Dataset v1、固定image/T4を確認。
+旧停止票を保持した別ルートgpu-firstでsources/smoke限定再開。旧＋新POST台帳を継承し、mainは実行器/制御器で拒否。
+Input457v1の全API出力/100member/保存4セルを照合後、458v1へ疎通2808秒を予約。
+RUNTIME環境検査、配布/依存/CUDA backward/315有限tensor/R0 SHA、CUDA数値自己検査は実成功。
+しかしPoolLearner.readyのdummy_entity初期重み照合で失敗し、全出力を回収した。
+PoolStrictModel生成時のR0ロード後、MatchMaker初期参照が旧C0のため元LearnerがC0を再ロードしていた。
+release前のため試合0・実学習更新0、O1/実固定batch/本学習へ未到達。
+
+初期重み検査は緩めず、4設定のLearner参照を専用R0へそろえ、起動前の純粋検査を追加した。
+未公開別候補101member（4設定+run_native変更、helper1追加、元95件不変）。旧公開Input/失敗原票を保持。
+元prepare/checks/run_nativeにも再生成用の同修正を追加。実Learnerの重み再ロードASTで旧上書き/修正R0保持を再現し、80軽量回帰合格。
+native再実行は未実施。候補生成の一時source書込権限とmanifest差分のfixture失敗はローカルで修正・再合格、原本不変。
+
+全2版81原票5365631bytesを独立全SHA照合。GPU今回571.421秒、全研究累計1362.776秒で精算。
+最低再疎通2400+後続本学習25200を足すと28962.776秒/28800秒となり162.776秒不足。
+最大再疎通予約2237秒へ最低条件を下げず、STOPで新POST停止。
+全監視/回収/caffeinate終了、実行中/未精算lease/API予約0。DNSエラー/無応答再POST0。
+次は各3h/4完走32更新/固定batch/回収検査を保持して全工程予算を再設計する。
+新ルートは旧through-zipと今回gpu-first双方の精算/台帳を継承し、新Input/新チェック票で照合する。
+記録: experiments/2026-10-28_o1-gpu-first/result.md。

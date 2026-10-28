@@ -11,6 +11,7 @@ from common import HERE, ROOT, read, save, sha
 
 sys.path.insert(0, str(ROOT))
 from kaggle_nb.shared_source import build_bundle
+from kaggle_nb.o1_initial_binding import bind_initial_weight
 
 FROZEN = ROOT / "experiments/2026-10-20_reward-r1-main-retry2/job01/recovered/files/reward_r1_main_retry2_20261020T035154Z"
 R0_SHA = "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
@@ -74,6 +75,7 @@ def prepare():
             shutil.copyfile(HERE / name, stage / name)
         for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
             shutil.copyfile(ROOT / "kaggle_nb" / original, stage / "helpers" / deployed)
+        shutil.copyfile(ROOT / "kaggle_nb/o1_initial_binding.py", stage / "helpers/o1_initial_binding.py")
         base = read(FROZEN / "main/R0/config.json")
         for mode in ("smoke", "main"):
             configs = []
@@ -86,7 +88,7 @@ def prepare():
                     if isinstance(value, list): return [paths(v) for v in value]
                     if isinstance(value, str): return value.replace("/kaggle/working/" + FROZEN.name, "{RUNTIME}")
                     return value
-                cfg = paths(cfg)
+                cfg = bind_initial_weight(paths(cfg))
                 cfg["env_args"].update(env="handyrl.envs.ASRC.ASRCAISim1ScoreProbe", terminal_score_probe=True)
                 seed = SEEDS[mode]
                 cfg["pool"].update(mode=mode, seed=seed, seconds=1800 if mode == "smoke" else 10800,
