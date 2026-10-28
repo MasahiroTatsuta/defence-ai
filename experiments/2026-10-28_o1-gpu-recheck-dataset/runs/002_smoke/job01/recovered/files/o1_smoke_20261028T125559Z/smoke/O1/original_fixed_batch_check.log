@@ -1,0 +1,28 @@
+/tmp/venv_o1_smoke_20261028T125559Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+/tmp/venv_o1_smoke_20261028T125559Z/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/tmp/venv_o1_smoke_20261028T125559Z/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/tmp/o1_smoke_20261028T125559Z/gpu_verify.py", line 265, in <module>
+    verify(args.batch, args.reference_train, args.candidate_train, args.candidate_sha, args.out)
+  File "/tmp/o1_smoke_20261028T125559Z/gpu_verify.py", line 213, in verify
+    control_batch, o1_batch, provenance = build_terminal_batch(batch_path, captured_args, mode)
+  File "/tmp/o1_smoke_20261028T125559Z/terminal_batch.py", line 131, in build_terminal_batch
+    control = map_r(make_batch(windows, args), lambda v: to_torch(v) if isinstance(v, np.ndarray) else v)
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/batcher.py", line 71, in make_batch
+    obs = rotate(rotate(obs))  # (T, P, ..., ...) -> (P, ..., T, ...) -> (..., T, P, ...)
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/util.py", line 37, in rotate
+    return type(x[0])(
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/util.py", line 38, in <genexpr>
+    rotate(type(x)(xx[i] for xx in x), max_depth - 1)
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/util.py", line 42, in rotate
+    return type(x[0])(
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/util.py", line 43, in <genexpr>
+    (key, rotate(type(x)(xx[key] for xx in x), max_depth - 1))
+  File "/tmp/o1_smoke_20261028T125559Z/repo/handyrl/util.py", line 43, in <genexpr>
+    (key, rotate(type(x)(xx[key] for xx in x), max_depth - 1))
+KeyError: 'enemy_2d'

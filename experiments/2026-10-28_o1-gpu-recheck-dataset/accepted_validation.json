@@ -1,0 +1,138 @@
+{
+  "status": "saved_complete_training_pair_and_gpu_recheck_accepted",
+  "at": "2026-10-28T15:04:39.373811+00:00",
+  "original_training_kernel": "masahirotatsuta/defence-ai464/v1",
+  "original_training_notebook_status": "error",
+  "training_pair_complete": true,
+  "training_matches_accepted": 8,
+  "additional_matches_in_recheck": 0,
+  "validation_kernel": "masahirotatsuta/defence-ai467/v1",
+  "native_verification": {
+    "arms": {
+      "Ctrain": {
+        "checkpoint": "smoke/Ctrain/training/policies/checkpoints/Learner-1.pth",
+        "checkpoint_sha256": "2aa7a2b50eb9e5f3aacbcb868ca5c846767876bd40b38d4151ba5f4a9da7c6ee",
+        "clock": {
+          "drain_seconds": 0,
+          "optimizer_starts_checked": 32,
+          "rollout_starts_checked": 4
+        },
+        "completed_matches": 4,
+        "optimizer_updates": 32,
+        "status": "passed",
+        "strict_cpu_load": true
+      },
+      "O1": {
+        "checkpoint": "smoke/O1/training/policies/checkpoints/Learner-1.pth",
+        "checkpoint_sha256": "a35901ae305a7f1102bc32e3d88330d27ebe4429aa7d393478b37f0f300c5e9d",
+        "clock": {
+          "drain_seconds": 0,
+          "optimizer_starts_checked": 32,
+          "rollout_starts_checked": 4
+        },
+        "completed_matches": 4,
+        "optimizer_updates": 32,
+        "status": "passed",
+        "strict_cpu_load": true
+      }
+    },
+    "main_started": false,
+    "mode": "smoke",
+    "performance_samples_added": 0,
+    "status": "passed"
+  },
+  "recheck": {
+    "additional_training_matches": 0,
+    "both_fixed_batch_arms_same_recheck_gpu": true,
+    "both_training_arms_same_original_gpu": true,
+    "fixed_batch_recheck_gpu_uuid": "6f75350c-14be-bdfe-fd3d-f5074a86b3e5",
+    "original_training_gpu_uuid": "34f33ec7-3115-5f1a-b6f5-28e21baf562e",
+    "status": "passed"
+  },
+  "summary": {
+    "Ctrain": {
+      "matches": 4,
+      "updates": 32,
+      "fixed_batch_status": "passed",
+      "sampled": true,
+      "padding": true,
+      "dense_return_unchanged": true,
+      "value_advantage_changed": true,
+      "target_role_plan": {
+        "roles": [
+          [
+            "critic_value",
+            "TD"
+          ],
+          [
+            "critic_return",
+            "TD"
+          ],
+          [
+            "actor_value",
+            "UPGO"
+          ],
+          [
+            "actor_return",
+            "UPGO"
+          ]
+        ],
+        "actor_value_index": 2,
+        "actor_return_index": 3,
+        "return_indices": [
+          1,
+          3
+        ]
+      },
+      "replay_steps": [
+        198,
+        216,
+        315,
+        202
+      ]
+    },
+    "O1": {
+      "matches": 4,
+      "updates": 32,
+      "fixed_batch_status": "passed",
+      "sampled": true,
+      "padding": true,
+      "dense_return_unchanged": true,
+      "value_advantage_changed": true,
+      "target_role_plan": {
+        "roles": [
+          [
+            "critic_value",
+            "TD"
+          ],
+          [
+            "critic_return",
+            "TD"
+          ],
+          [
+            "actor_value",
+            "UPGO"
+          ],
+          [
+            "actor_return",
+            "UPGO"
+          ]
+        ],
+        "actor_value_index": 2,
+        "actor_return_index": 3,
+        "return_indices": [
+          1,
+          3
+        ]
+      },
+      "replay_steps": [
+        150,
+        155,
+        100,
+        211
+      ]
+    }
+  },
+  "main_started": false,
+  "performance_improvement_verified": false
+}

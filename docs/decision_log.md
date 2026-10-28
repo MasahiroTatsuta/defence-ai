@@ -4502,3 +4502,12 @@ native再実行は未実施。候補生成の一時source書込権限とmanifest
 次は各3h/4完走32更新/固定batch/回収検査を保持して全工程予算を再設計する。
 新ルートは旧through-zipと今回gpu-first双方の精算/台帳を継承し、新Input/新チェック票で照合する。
 記録: experiments/2026-10-28_o1-gpu-first/result.md。
+
+
+## 2026-10-29 O1疎通の全検査合格と本学習〜ZIPの継続承認
+
+予算再設計後の460/462/464は原票全回収・精算。検査器のpolicy -inf全体拒否、TD/UPGO4呼出しを2固定とする仮定、実ReplayBuffer player/turnフィルタ欠落を順に修正した。元train/ReplayBuffer/Generator/Agent/重み/seed/採否は変更せず、観測の補完や正規化はしない。
+464は両群4試合32更新・normal shutdown・同学習GPUを完了。失敗したNotebookはerrorのまま保持し、8完走試合だけを全原票固定した。失敗Kernel InputがKaggleで除外される問題をCPU465で検出・全回収。private Dataset v1へlossless archive49,159,333bytesを転送し、Source466の全SHA/CRC検査後、GPU467で両群sampled/終局/padding固定batchと独立CPU検査に全合格。学習GPUと検査GPUを分けて記録し、各段階内では両群同GPU。検査段階の新対戦/学習0、旧片側試行の8戦は受理pairへ混ぜない。Ctrain/O1のTD/UPGO return全target/gradient不変、actor係数1、value目標/advantage変化を確認。
+Source466/467全349原票57,680,666bytesを全SHA独立監査。GPU累計4002.933秒、本学習24400秒を加えて28402.933/28800秒。全原票精算後の実行中/未精算/API予約0から本学習へ進む。metadataを128MiBとして全保持予約9.109965GiB/10GiB、旧承認票/旧5GiB実験を保持。転送archiveはlocal/remote両方98,318,666bytesをGPU再試行data枠へ計上、完了試行は全SHAの実サイズ、未精算は最大枠で予約。
+ユーザー「寝るので、そのまま本学習〜zip生成までお願いします。」により本学習468v1を起動。通常4セル/run_nativeを使い、fresh R0から各3h・同GPU・actor return係数1。固定Input270/401/466/467、T4/private/image/24400秒をGET照合。本学習全回収後に資源30診断→3者240探索→通過時540独立追試→採用候補の実ZIP7戦、選択ZIPを生成する。採否不通過時は検証済みR0を選択。性能改善認定・本学習完了・ZIP生成はまだ未了。監視は低負荷スクリプト、完了/新エラー/要対応のみ通知。
+正本: experiments/2026-10-29_o1-main/。疎通詳細: experiments/2026-10-28_o1-gpu-recheck-dataset/result.md。
