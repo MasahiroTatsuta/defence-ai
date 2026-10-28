@@ -37,7 +37,7 @@ def close():
                 assert report['gpu_uuid']==clock['gpu_uuid']==gpu_uuid
                 assert all(w['initial_equal'] and not w['cuda'] and w['threads']==1 and w['tensors']==315 for w in ready['workers'])
                 assert v['strict_cpu_load'] and v['completed_matches']>=16 and v['optimizer_updates']>=1000 and read(arm/'process_end.json')['normal_shutdown']
-                assert clock['deadline']-clock['t0']==10800 and report['elapsed_seconds']>=10800 and report['elapsed_seconds']<=11100
+                assert abs((clock['deadline']-clock['t0'])-10800)<1e-6 and report['elapsed_seconds']>=10800 and report['elapsed_seconds']<=11100
                 assert all(ready[k] is True for k in ('initial_equal','optimizer_fresh','replay_fresh'))
                 steps,requests=lines(arm/'optimizer_steps.jsonl'),lines(arm/'rollout_requests.jsonl')
                 assert [s['step'] for s in steps]==list(range(1,report['optimizer_updates']+1)) and [s['index'] for s in requests]==list(range(report['issued_matches']))
