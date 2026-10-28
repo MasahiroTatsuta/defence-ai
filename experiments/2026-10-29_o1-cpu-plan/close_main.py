@@ -31,8 +31,11 @@ def close():
             r=read(job/'recovery_report.json')
             if r['status']!='passed_native':continue
             native,=list((arc/'files').rglob('native_verification.json'));nr=read(native);assert nr['status']=='passed' and nr['mode']=='main'
+            gpu_uuid=read(native.parent/'gpu_topology.json')['selected_uuid']
             for a in ('Ctrain','O1'):
                 arm=native.parent/'main'/a;v=nr['arms'][a];report=read(arm/'arm_report.json');clock=read(arm/'clock.json');ready=read(arm/'ready.json')
+                assert report['gpu_uuid']==clock['gpu_uuid']==gpu_uuid
+                assert all(w['initial_equal'] and not w['cuda'] and w['threads']==1 and w['tensors']==315 for w in ready['workers'])
                 assert v['strict_cpu_load'] and v['completed_matches']>=16 and v['optimizer_updates']>=1000 and read(arm/'process_end.json')['normal_shutdown']
                 assert clock['deadline']-clock['t0']==10800 and report['elapsed_seconds']>=10800 and report['elapsed_seconds']<=11100
                 assert all(ready[k] is True for k in ('initial_equal','optimizer_fresh','replay_fresh'))
