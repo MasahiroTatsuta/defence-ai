@@ -78,6 +78,7 @@ def prepare():
         shutil.copyfile(ROOT / "kaggle_nb/o1_initial_binding.py", stage / "helpers/o1_initial_binding.py")
         shutil.copyfile(ROOT / "kaggle_nb/fixed_batch_numeric.py", stage / "helpers/fixed_batch_numeric.py")
         shutil.copyfile(ROOT / "kaggle_nb/fixed_batch_targets.py", stage / "helpers/fixed_batch_targets.py")
+        shutil.copyfile(ROOT / "kaggle_nb/fixed_batch_replay.py", stage / "helpers/fixed_batch_replay.py")
         base = read(FROZEN / "main/R0/config.json")
         for mode in ("smoke", "main"):
             configs = []

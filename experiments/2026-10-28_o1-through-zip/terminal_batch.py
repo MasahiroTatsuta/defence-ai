@@ -79,6 +79,7 @@ def build_terminal_batch(captured_path, args, mode="terminal"):
     from handyrl.util import map_r
     from src.terminal_teacher import validate_probe
     from io_utils import read, sha
+    from fixed_batch_replay import player_replay_moments
     arm = Path(captured_path).parent
     rows = [json.loads(line) for line in (arm / "replay_teacher_rows.jsonl").read_text().splitlines()]
     if len(rows) != 16 or [r["replay_ordinal"] for r in rows] != list(range(16)):
@@ -112,7 +113,13 @@ def build_terminal_batch(captured_path, args, mode="terminal"):
             blocks.append(path.read_bytes())
         # 他playerを学習対象から外す。選んだ機体の元moment・行動・密報酬は変更しない。
         policies = [policy if p in players else "" for p, policy in enumerate(report["policy_map"])]
-        total = report["steps"]
+        raw_moments = sum([cloudpickle.loads(bz2.decompress(block)) for block in blocks], [])
+        if len(raw_moments) != report["steps"]:
+            raise ValueError("original moment count differs")
+        replay_moments, original_indices = player_replay_moments(raw_moments, players[0], args)
+        blocks = [bz2.compress(cloudpickle.dumps(replay_moments[i:i+args["compress_steps"]]))
+                  for i in range(0, len(replay_moments), args["compress_steps"])]
+        total = len(replay_moments)
         layout = window_layout(total, args["burn_in_steps"], args["forward_steps"], mode)
         train_start, start = layout["train_start"], layout["start"]
         first_block = start // args["compress_steps"]
@@ -123,7 +130,9 @@ def build_terminal_batch(captured_path, args, mode="terminal"):
             start=start, end=total, train_start=train_start, total=total, policy_map=policies))
         receipts.append(dict(generation_index=generation, players=players, legacy_outcome=old,
             utility=candidate, probe_sha256=sha(folder / "terminal_score_probe.json"),
-            layout=layout, start=start, end=total, train_start=train_start, moment_sha256=[b["sha256"] for b in report["blocks"]]))
+            replay_projection="frozen_independent_player_ignore_noaction",
+            original_steps=report["steps"], replay_steps=total,
+            kept_original_indices=original_indices, layout=layout, start=start, end=total, train_start=train_start, moment_sha256=[b["sha256"] for b in report["blocks"]]))
     if len(windows) != 4 or args["batch_size"] != 4 or args["record_hidden_in"] is not False:
         raise ValueError("4実episode・固定batch4・元hidden設定が必要")
     # 同じspaces.sample乱数を再生し、結果の全tensor差分を独立に制限する。
