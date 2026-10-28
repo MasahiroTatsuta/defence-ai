@@ -40,6 +40,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     from handyrl.util import map_r
     from numeric_diagnostics import inspect_tensors
     from fixed_batch_numeric import inspect_fixed_result
+    from fixed_batch_targets import target_roles, validate_trace
     from pool_models import PoolStrictModel
     from reward_factor import actor_advantage
     if (torch.__version__.split('+')[0] != '2.7.0' or not torch.cuda.is_available()
@@ -129,6 +130,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
         before = clone(batch)
         before_hidden = clone(hidden)
         target_calls, priorities, parts, predictions = [], [], {}, []
+        target_modes = []
         def logged_prediction(*values):
             result = forward_prediction(*values)
             predictions.append(clone(result))
@@ -136,6 +138,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
         def logged_target(*target_args):
             result = compute_target(*target_args)
             target_calls.append(result)
+            target_modes.append(target_args[0])
             return result
         def checked_outputs(stage, value):
             if inspect_tensors(value.get('policy'), allow_negative_inf=True):
@@ -153,7 +156,9 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
         def logged_compose(outputs, entropy, logp, rho, advantage, targets, step_batch, step_args):
             if parts:
                 raise ValueError('expected one joint policy-gradient component')
-            av, ar = target_calls[-2][1], target_calls[-1][1]
+            trace_plan = validate_trace(target_calls, step_args, target_modes)
+            av = target_calls[trace_plan['actor_value_index']][1]
+            ar = target_calls[trace_plan['actor_return_index']][1]
             mask = step_batch['turn_mask'] * step_batch['importance_weight']
             if not (mask > 0).any().item():
                 raise ValueError('no valid actor rows')
@@ -185,7 +190,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
         clipped = [clone(p.grad) if p.grad is not None else None for p in parameters]
         optimizer.step()
         result = dict(predictions=predictions, losses=clone(loss), count=count, priorities=priorities,
-                      targets=clone(target_calls), parts=parts, gradients=gradients, clipped=clipped,
+                      targets=clone(target_calls), target_modes=list(target_modes), parts=parts, gradients=gradients, clipped=clipped,
                       clip_norm=clone(norm), model_after=clone(raw.state_dict()),
                       optimizer_after=clone(optimizer.state_dict()), rng_after=clone(rng()))
         issues = inspect_fixed_result(result, inspect_tensors)
@@ -216,10 +221,11 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
             equal(control['losses'][key], candidate['losses'][key], 'Ctrain/O1 loss/' + key)
         for key in ('critic_return_gradient', 'policy_return_gradient', 'return_advantage', 'valid_mask'):
             equal(control['parts'][key], candidate['parts'][key], 'Ctrain/O1 component/' + key)
-        # compute_target呼出順はvalue→return。return教師値とTD/advantageは両群で同じ。
-        if len(control['targets']) != 2 or len(candidate['targets']) != 2:
-            raise ValueError('unexpected target call count')
-        equal(control['targets'][1], candidate['targets'][1], 'dense return targets unchanged')
+        # critic/actor/priorityの各return targetを、実設定の呼出位置で比較する。
+        trace_plan = validate_trace(control['targets'], captured_args, control['target_modes'])
+        validate_trace(candidate['targets'], captured_args, candidate['target_modes'])
+        for index in trace_plan['return_indices']:
+            equal(control['targets'][index], candidate['targets'][index], 'dense return target/' + str(index))
         for result in (control, candidate):
             equal(result['parts']['applied_advantage'],
                   result['parts']['value_advantage'] + result['parts']['return_advantage'],
@@ -232,6 +238,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     report = dict(schema='o1-fixed-batch-v2', status='passed', native=True, batch_sha256=sha(batch_path),
         source_sha256={'original':sha(reference_path),'candidate':sha(candidate_path)},
         exact_original_control_losses_gradients_adam_update=True,
+        target_role_plan=target_roles(captured_args),
         numeric_negative_inf_scope="policy_logits_only_with_strict_model_mask_guard",
         exact_predictions_and_rng=True, exact_dense_return_targets_losses_gradients=True,
         terminal_value_advantage_changed=True, actor_return_weight=1,
