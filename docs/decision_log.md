@@ -4421,3 +4421,8 @@ STOP_NEW_POSTS.jsonによりprepareとpushを両方拒否し、制御をrecovery
 453/455共通Inputは成功、454/456はenvironment_check.pyが/tmpへ移したdistribution/bindingを旧OUTで読む参照不整合で失敗。両版episode/optimizer原票なし、対戦0・更新0・固定batch未到達でGPU疎通成功とは扱わない。追加起動停止を保持して全4版46原票1,437,867bytes/保存4セル・metadata・Input・全SHA・API出力coverageを独立監査合格。GPU申告使用791.355秒/8h、付帯記録36,727,830bytes/64MiB（最終追記前）、全工程予約9.047465GiB/承認10GiB、旧CPU再試行80/128MiB維持。全監視/caffeinate終了・実行中/回収待ち0。
 
 既実ZIP CPU/offline7戦の全原票・保存版・SHAを再監査し、learnerr0_e30_20261028_ready.zipをsubmissions/Desktopへ出力。4,538,975bytes/flat13/CRC/全member SHA/必須4関数/全bytes一致、ZIP SHA62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。10月24日・27日ready同内容、O1改善・採用ではない。新規最終ZIP検査試合0は完全同一bytesによる継承。新本学習0・新性能0・競技投稿0。O1学習接続コードをnative検証完了と混同しない。次はGPUキュー予約の台帳集計と環境検査パスの修正/回帰から。STOPは維持、自動再開なし。
+
+
+## 2026-10-28 — 10月28日readyの公開点報告と次のパッチ選択
+
+ユーザー報告1677.7301851498を原値で保存（サーバー原票未照合）。パッチ選択は10/28 readyを本命、Rcap 10/23 experimentalを異なる挙動の比較用とする。D1は固定主比較の不採用を踏まえて今回は外す。Rcapも正式採用へ変更せず、R0維持。10/24・10/27 readyは10/28 readyと手元全bytes/SHA一致を再確認したため重複枠を使わない。同一内容の公開点の差を実装改善へ帰属させず、新性能標本へ加算0。外部のチェック操作/投稿/対戦/学習は実行していない。

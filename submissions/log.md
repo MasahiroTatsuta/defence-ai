@@ -68,3 +68,5 @@
 | 2026-10-18 | learnerb26_20261017_experimental.zip | 同一SHAae2c118d…/4,539,168bytes/Desktop一致。281/282v1の実ZIP offline7戦全回収・監査合格、エラー0、初回factory込み最大0.769631681秒/RSS0.847965GiB/NN8979/cold10 | submission_zip_offline_verified。性能未確定の実験候補、未提出、既存2選択保持。原票は2026-10-18_experimental-zips-retry1/job03・04 |
 
 | 2026-10-28 | learnerr0_e30_20261028_ready.zip | 既選択R0 e30/update13855の継続版。10/24・10/27 readyと全bytes同一（SHA62b9283d…）、4,538,975bytes/flat13/CRC/全member SHA/必須4関数、旧実ZIP CPU/offline7戦全原票を再監査して継承。Desktopにも同一コピー。O1はGPU環境manifest旧パス参照エラー/キュー予約検査不備で新規起動停止、全投入4版回収済み・対戦/更新0。本学習/性能/採用は未実行。 | 未投稿・R0維持（O1改善版ではない） |
+
+**2026-10-28追加ユーザー報告**：`learnerr0_e30_20261028_ready.zip` 公開点1677.7301851498。サーバー原票/戦績/実ZIPは未照合。次のパッチ選択は10/28 ready（本命）とRcap 10/23 experimental（比較用）。10/24・10/27 readyは手元全bytes/SHA同一のため重複選択しない。固定比較の採否はR0維持、操作/新規対戦/学習0。[報告・選択票](../experiments/2026-10-28_public-r0-rcap/user_report_ready28_selection.json)。
