@@ -6,7 +6,69 @@ from pathlib import Path
 import sys
 
 
-def build_terminal_batch(captured_path, args):
+def validate_fixed_batch_report(report):
+    flags = ("exact_original_control_losses_gradients_adam_update",
+             "exact_sampled_batch_reference_control", "exact_padding_reference_control",
+             "exact_predictions_and_rng", "exact_dense_return_targets_losses_gradients",
+             "terminal_value_advantage_changed", "padding_dense_return_unchanged",
+             "exact_real_values_and_padding", "padding_value_advantage_changed")
+    if (report.get("schema") != "o1-fixed-batch-v2" or report.get("status") != "passed"
+            or report.get("native") is not True or type(report.get("actor_return_weight")) is not int
+            or report["actor_return_weight"] != 1 or any(report.get(k) is not True for k in flags)):
+        raise ValueError("sampled/terminal/padding native fixed-batch gate incomplete")
+    provenance = report.get("terminal_batch_provenance", {})
+    if set(provenance) != {"terminal", "padding"}:
+        raise ValueError("both terminal and padding provenance required")
+    for mode, proof in provenance.items():
+        if (proof.get("mode") != mode or proof.get("real_trainer_batch_matches_replay") is not True
+                or proof.get("exact_other_batch_fields") is not True
+                or proof.get("exact_real_values_and_padding") is not True
+                or len(proof.get("terminal_windows", [])) != 4):
+            raise ValueError("incomplete real episode provenance")
+        if mode == "padding" and any(r["layout"]["pad_before"] <= 0 or r["layout"]["pad_after"] <= 0
+                                      for r in proof["terminal_windows"]):
+            raise ValueError("front and back padding must both be exercised")
+    return report
+
+
+def window_layout(total, burn, forward, mode):
+    if mode not in ("terminal", "padding") or min(total, forward) <= 0 or burn < 0:
+        raise ValueError("invalid window parameters")
+    if total < forward or (mode == "padding" and (forward <= 8 or burn == 0)):
+        raise ValueError("insufficient real terminal steps or padding")
+    train_start = total - (forward if mode == "terminal" else 8)
+    start = max(0, train_start - burn) if mode == "terminal" else train_start
+    before = burn - (train_start - start)
+    after = burn + forward - (total - start) - before
+    return dict(start=start, end=total, train_start=train_start,
+                pad_before=before, pad_after=after)
+
+
+def validate_window_values(control, candidate, masks, outcomes, other_outcomes, layouts):
+    """実tensorをtolistした値を独立検査。実momentと前後paddingを区別する。"""
+    if not (len(control) == len(candidate) == len(masks) == len(layouts)
+            == len(outcomes) == len(other_outcomes) == 4):
+        raise ValueError("expected four windows")
+    for a, b, mask, old, new, layout in zip(control, candidate, masks, outcomes, other_outcomes, layouts):
+        first = layout["pad_before"]
+        last = first + layout["end"] - layout["start"]
+        size = last + layout["pad_after"]
+        if not len(a) == len(b) == len(mask) == size:
+            raise ValueError("window shape mismatch")
+        for t, (av, bv, mv) in enumerate(zip(a, b, mask)):
+            if mv != [[int(first <= t < last)]]:
+                raise ValueError("episode mask differs from window layout")
+            if t < first:
+                if av != [[0.0]] or bv != [[0.0]]:
+                    raise ValueError("front padding must remain zero")
+            elif t < last:
+                if av != bv:
+                    raise ValueError("real moment value changed")
+            elif av != old or bv != new:
+                raise ValueError("terminal padding must equal respective outcome")
+
+
+def build_terminal_batch(captured_path, args, mode="terminal"):
     if sys.platform != "linux" or sys.version_info[:2] != (3, 10):
         raise RuntimeError("Kaggle Linux Python3.10 only")
     import cloudpickle
@@ -51,8 +113,8 @@ def build_terminal_batch(captured_path, args):
         # 他playerを学習対象から外す。選んだ機体の元moment・行動・密報酬は変更しない。
         policies = [policy if p in players else "" for p, policy in enumerate(report["policy_map"])]
         total = report["steps"]
-        train_start = total - args["forward_steps"]
-        start = max(0, train_start - args["burn_in_steps"])
+        layout = window_layout(total, args["burn_in_steps"], args["forward_steps"], mode)
+        train_start, start = layout["train_start"], layout["start"]
         first_block = start // args["compress_steps"]
         old = {int(p): v for p, v in probe["legacy_outcome"].items()}
         candidate = {int(p): v for p, v in utilities.items()}
@@ -61,7 +123,7 @@ def build_terminal_batch(captured_path, args):
             start=start, end=total, train_start=train_start, total=total, policy_map=policies))
         receipts.append(dict(generation_index=generation, players=players, legacy_outcome=old,
             utility=candidate, probe_sha256=sha(folder / "terminal_score_probe.json"),
-            start=start, end=total, train_start=train_start, moment_sha256=[b["sha256"] for b in report["blocks"]]))
+            layout=layout, start=start, end=total, train_start=train_start, moment_sha256=[b["sha256"] for b in report["blocks"]]))
     if len(windows) != 4 or args["batch_size"] != 4 or args["record_hidden_in"] is not False:
         raise ValueError("4実episode・固定batch4・元hidden設定が必要")
     # 同じspaces.sample乱数を再生し、結果の全tensor差分を独立に制限する。
@@ -78,11 +140,16 @@ def build_terminal_batch(captured_path, args):
     for key in control.keys() - {"outcome", "value"}:
         if not equal(control[key], candidate[key]):
             raise ValueError("教師値以外のbatch差分: " + key)
-    # いずれも末尾まで実momentがあるwindow。終局後paddingを人工的に足さない。
-    if not equal(control["value"], candidate["value"]):
-        mask = control["episode_mask"].expand_as(control["value"]) != 0
-        if not torch.equal(control["value"][mask], candidate["value"][mask]):
-            raise ValueError("元予測valueまで変更された")
+    for batch, label in ((control, "legacy_outcome"), (candidate, "utility")):
+        expected = torch.tensor([[[r[label][p]] for p in r["players"]] for r in receipts], dtype=batch["outcome"].dtype)
+        # make_batch outcome shape is (B, 1, P, 1).
+        expected = expected.unsqueeze(1)
+        if not torch.equal(batch["outcome"], expected):
+            raise ValueError("outcome differs from independently validated probe")
+    validate_window_values(control["value"].tolist(), candidate["value"].tolist(),
+        control["episode_mask"].tolist(), control["outcome"][:, 0].tolist(),
+        candidate["outcome"][:, 0].tolist(), [r["layout"] for r in receipts])
     return control, candidate, dict(real_trainer_batch_matches_replay=True,
-        terminal_windows=receipts, exact_other_batch_fields=True,
+        mode=mode, terminal_windows=receipts, exact_other_batch_fields=True,
+        exact_real_values_and_padding=True,
         allowed_fields=["outcome", "value_padding"], selection="first player of each generation in original replay arrival order")

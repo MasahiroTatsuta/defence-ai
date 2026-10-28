@@ -189,38 +189,51 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
         torch.cuda.empty_cache()
         return result
 
-    from terminal_batch import build_terminal_batch
-    control_batch, o1_batch, provenance = build_terminal_batch(batch_path, captured_args)
-    bundle['batch'] = control_batch
-    reference = run(reference_path, 1)
-    control = run(candidate_path, 1)
-    equal(reference, control, 'original vs Ctrain alpha1')
-    candidate = run(candidate_path, 1, o1_batch)
-    for key in ('predictions', 'count', 'rng_after'):
-        equal(control[key], candidate[key], 'Ctrain/O1 ' + key)
-    for key in ('r', 'ent', 'ent_loss'):
-        equal(control['losses'][key], candidate['losses'][key], 'Ctrain/O1 loss/' + key)
-    for key in ('critic_return_gradient', 'policy_return_gradient', 'return_advantage', 'valid_mask'):
-        equal(control['parts'][key], candidate['parts'][key], 'Ctrain/O1 component/' + key)
-    # compute_target呼出順はvalue→return。return教師値とTD/advantageは両群で同じ。
-    if len(control['targets']) != 2 or len(candidate['targets']) != 2:
-        raise ValueError('unexpected target call count')
-    equal(control['targets'][1], candidate['targets'][1], 'dense return targets unchanged')
-    for result in (control, candidate):
-        equal(result['parts']['applied_advantage'],
-              result['parts']['value_advantage'] + result['parts']['return_advantage'],
-              'alpha1 keeps both actor advantages')
-    if torch.equal(control['parts']['value_advantage'], candidate['parts']['value_advantage']):
-        raise ValueError('terminal batch did not demonstrate a nontrivial value target change')
-    report = dict(status='passed', native=True, batch_sha256=sha(batch_path),
+    # 最初のTrainer sampled batchを保持し、原版との全結果を比較する。
+    sampled_reference = run(reference_path, 1)
+    sampled_control = run(candidate_path, 1)
+    equal(sampled_reference, sampled_control, 'sampled original vs Ctrain alpha1')
+    del sampled_reference, sampled_control
+    from terminal_batch import build_terminal_batch, validate_fixed_batch_report
+    provenances = {}
+    for mode in ('terminal', 'padding'):
+        control_batch, o1_batch, provenance = build_terminal_batch(batch_path, captured_args, mode)
+        reference = run(reference_path, 1, control_batch)
+        control = run(candidate_path, 1, control_batch)
+        equal(reference, control, mode + ' original vs Ctrain alpha1')
+        candidate = run(candidate_path, 1, o1_batch)
+        for key in ('predictions', 'count', 'rng_after'):
+            equal(control[key], candidate[key], 'Ctrain/O1 ' + key)
+        for key in ('r', 'ent', 'ent_loss'):
+            equal(control['losses'][key], candidate['losses'][key], 'Ctrain/O1 loss/' + key)
+        for key in ('critic_return_gradient', 'policy_return_gradient', 'return_advantage', 'valid_mask'):
+            equal(control['parts'][key], candidate['parts'][key], 'Ctrain/O1 component/' + key)
+        # compute_target呼出順はvalue→return。return教師値とTD/advantageは両群で同じ。
+        if len(control['targets']) != 2 or len(candidate['targets']) != 2:
+            raise ValueError('unexpected target call count')
+        equal(control['targets'][1], candidate['targets'][1], 'dense return targets unchanged')
+        for result in (control, candidate):
+            equal(result['parts']['applied_advantage'],
+                  result['parts']['value_advantage'] + result['parts']['return_advantage'],
+                  'alpha1 keeps both actor advantages')
+        valid = control['parts']['valid_mask'].expand_as(control['parts']['value_advantage']) > 0
+        if torch.equal(control['parts']['value_advantage'][valid], candidate['parts']['value_advantage'][valid]):
+            raise ValueError(mode + ' batch did not change value advantage on valid actor rows')
+        provenances[mode] = provenance
+        del reference, control, candidate, control_batch, o1_batch
+    report = dict(schema='o1-fixed-batch-v2', status='passed', native=True, batch_sha256=sha(batch_path),
         source_sha256={'original':sha(reference_path),'candidate':sha(candidate_path)},
         exact_original_control_losses_gradients_adam_update=True,
         exact_predictions_and_rng=True, exact_dense_return_targets_losses_gradients=True,
         terminal_value_advantage_changed=True, actor_return_weight=1,
-        terminal_batch_provenance=provenance,
+        terminal_batch_provenance=provenances,
+        exact_sampled_batch_reference_control=True,
+        exact_padding_reference_control=True, padding_dense_return_unchanged=True,
+        exact_real_values_and_padding=True, padding_value_advantage_changed=True,
         constructor_model_config_sha256=sha(pristine_path), torch=torch.__version__,
         gpu_uuid=str(getattr(torch.cuda.get_device_properties(0), 'uuid', None)),
-        limitation='実回収4episodeの終局windowを用いた固定batch。性能改善と別seedでの再現は未検証。')
+        limitation='実Trainer batchと実回収4episodeの終局・前後padding windowを検査。性能改善と別seedでの再現は未検証。')
+    validate_fixed_batch_report(report)
     Path(output).write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
     return report
 

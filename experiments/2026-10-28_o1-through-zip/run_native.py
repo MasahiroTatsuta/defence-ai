@@ -10,6 +10,7 @@ def run(runtime, out, mode):
     if sys.platform != "linux" or sys.version_info[:2] != (3, 10) or mode not in ("smoke", "main"):
         raise RuntimeError("Kaggle Linux Python3.10 only")
     from io_utils import read, save, sha
+    from terminal_batch import validate_fixed_batch_report
     from arm_runner import run as run_arm
     runtime, out = Path(runtime), Path(out)
     deadline = float(os.environ["POOL_NOTEBOOK_DEADLINE"])
@@ -52,6 +53,7 @@ def run(runtime, out, mode):
                     "--candidate-train", str(runtime / "repo/handyrl/train.py"),
                     "--candidate-sha", sha(runtime / "repo/handyrl/train.py"), "--out", str(folder / "fixed_batch_check.json")],
                     cwd=runtime / "repo", env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=300)
+            validate_fixed_batch_report(read(folder / "fixed_batch_check.json"))
         elif (report["completed_matches"] < 16 or report["optimizer_updates"] < 1000
               or report["epoch"] < 3 or report["elapsed_seconds"] < 10800):
             raise ValueError("各3h・16完走・1000更新・epoch3を満たさない")

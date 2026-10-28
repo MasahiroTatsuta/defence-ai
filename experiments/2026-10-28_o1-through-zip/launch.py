@@ -14,6 +14,7 @@ from transport import API, get, token, open_api
 from platform_api import query, live_slots, listing, input_status
 from recover import fetch
 from build import notebook
+from terminal_batch import validate_fixed_batch_report
 from kaggle_nb.gpu_reservation import collect, assess, require, key, booking_lock, ReservationError
 
 TERMINAL = {"complete", "error", "cancelAcknowledged"}
@@ -250,8 +251,7 @@ def recover(attempt):
         if execution["kind"] == "smoke":
             for arm in ("Ctrain", "O1"):
                 check = read(native.parent / "smoke" / arm / "fixed_batch_check.json")
-                assert check["status"] == "passed" and check["exact_original_control_losses_gradients_adam_update"]
-                assert check["exact_dense_return_targets_losses_gradients"] and check["terminal_value_advantage_changed"]
+                validate_fixed_batch_report(check)
             save(HERE / "smoke_gate.json", dict(status="all_smoke_api_outputs_verified",
                 native_verification_sha256=sha(native), native_inventory_sha256=sha(native.parent / "evidence_inventory.json"),
                 api_inventory_sha256=report["inventory_sha256"], kernel_ref=report["kernel_ref"], version=1))
