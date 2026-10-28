@@ -20,7 +20,7 @@ def main():
         status=read(arc/'status.json')['status'];meta=read(arc/'metadata.json')
         assert status in ('complete','error','cancelAcknowledged')
         assert meta['ref']=='masahirotatsuta/'+execution['slug'] and meta['currentVersionNumber']==1
-        gpu=execution['kind']=='smoke';assert meta['enableGpu'] is gpu
+        gpu=execution['kind']!='sources';assert meta['enableGpu'] is gpu
         spec=read(path.parents[1]/'spec.json')
         assert meta['isPrivate'] and not meta['enableTpu'] and meta['enableInternet'] is gpu
         assert meta['dockerImage']==spec['gpu_image' if gpu else 'cpu_image']
@@ -32,7 +32,8 @@ def main():
         if gpu and (job/'recovery_report.json').exists():
             gate=read(job/'recovery_report.json');assert gate['status']=='passed_native'
             native,=list((arc/'files').rglob('native_verification.json'))
-            for arm in ('Ctrain','O1'):validate_fixed_batch_report(read(native.parent/'smoke'/arm/'fixed_batch_check.json'))
+            value=read(native)
+            assert value['mode']=='main' and all(v['completed_matches']>=16 and v['optimizer_updates']>=1000 for v in value['arms'].values())
             native_ok=True
         rows.append(dict(attempt=path.parents[1].name,kernel_ref=meta['ref'],remote_status=status,
             inventory_sha256=sha(arc/'inventory.json'),raw_files=len(inv),raw_bytes=size))
@@ -47,7 +48,7 @@ def main():
         quota_final_sha256=sha(HERE/'quota_final.json'),native_smoke_passed=native_ok,main_started=False)
     save(HERE/'independent_verification.json',report)
     ledger=collect([ROOT/'experiments/2026-10-28_o1-through-zip',ROOT/'experiments/2026-10-28_o1-gpu-first',ROOT/'experiments/2026-10-28_o1-gpu-retry',ROOT/'experiments/2026-10-28_o1-gpu-numeric-retry',HERE],baseline,'masahirotatsuta')
-    budget=assess(ledger,baseline,quota,new_lease_seconds=1,future_seconds=24400)
+    budget=assess(ledger,baseline,quota,new_lease_seconds=1,future_seconds=0)
     assert budget['local_unsettled_full_lease_seconds']==0
     save(HERE/'settled_budget.json',dict(ledger=ledger,assessment_for_future_main_with_one_second_margin=budget))
     print(json.dumps(dict(native_smoke_passed=native_ok,reported_gpu_usage_seconds=used,raw_files=report['raw_files'],raw_bytes=total),ensure_ascii=False))
