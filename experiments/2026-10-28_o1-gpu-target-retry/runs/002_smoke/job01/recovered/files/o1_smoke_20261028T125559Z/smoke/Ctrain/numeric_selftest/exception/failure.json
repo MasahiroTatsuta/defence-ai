@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 121,
+  "stage": "batch_wait",
+  "updates_before": 0,
+  "exception_type": "ValueError",
+  "reason": "injected batch failure",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/o1_smoke_20261028T125559Z/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/tmp/o1_smoke_20261028T125559Z/repo/handyrl/train.py\", line 271, in train\n    batch = self.batcher.batch()\n  File \"/tmp/o1_smoke_20261028T125559Z/helpers/selftest_gpu.py\", line 61, in batch\n    if mode=='exception':raise ValueError('injected batch failure')\nValueError: injected batch failure\n",
+  "snapshot_saved": true
+}
