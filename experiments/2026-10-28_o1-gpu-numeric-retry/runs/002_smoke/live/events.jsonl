@@ -1,0 +1,64 @@
+{"stream_name": "stderr", "time": 6.415735335, "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name": "stderr", "time": 6.415809522, "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name": "stderr", "time": 6.415819012, "data": "0.00s - to python to disable frozen modules.\n"}
+{"stream_name": "stderr", "time": 6.415823039, "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name": "stderr", "time": 6.975059667, "data": "0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+{"stream_name": "stderr", "time": 6.975096377, "data": "0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+{"stream_name": "stderr", "time": 6.975101895, "data": "0.00s - to python to disable frozen modules.\n"}
+{"stream_name": "stderr", "time": 6.975105635, "data": "0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+{"stream_name": "stdout", "time": 8.006934148, "data": "OUT 2026-10-28T12:30:56.294132+00:00 O1 GPU actual start smoke\n"}
+{"stream_name": "stdout", "time": 21.63105458, "data": "開始: setup.log\n"}
+{"stream_name": "stdout", "time": 51.656223865, "data": "setup.log 実行中 / 経過 0.5 分\n"}
+{"stream_name": "stdout", "time": 81.679288918, "data": "setup.log 実行中 / 経過 1.0 分\n"}
+{"stream_name": "stdout", "time": 111.703953738, "data": "setup.log 実行中 / 経過 1.5 分\n"}
+{"stream_name": "stdout", "time": 141.725696311, "data": "setup.log 実行中 / 経過 2.0 分\n"}
+{"stream_name": "stdout", "time": 171.747359924, "data": "setup.log 実行中 / 経過 2.5 分\n"}
+{"stream_name": "stdout", "time": 201.769089886, "data": "setup.log 実行中 / 経過 3.0 分\n"}
+{"stream_name": "stdout", "time": 231.791758266, "data": "setup.log 実行中 / 経過 3.5 分\n"}
+{"stream_name": "stdout", "time": 251.806103386, "data": "完了: setup.log\n"}
+{"stream_name": "stdout", "time": 251.806601604, "data": "開始: environment.log\n"}
+{"stream_name": "stdout", "time": 267.82056181, "data": "完了: environment.log\n"}
+{"stream_name": "stdout", "time": 267.833439857, "data": "開始: pair.log\n"}
+{"stream_name": "stdout", "time": 297.879366992, "data": "pair.log 実行中 / 経過 0.5 分\n"}
+{"stream_name": "stdout", "time": 327.952152128, "data": "pair.log 実行中 / 経過 1.0 分\n"}
+{"stream_name": "stdout", "time": 358.027744554, "data": "pair.log 実行中 / 経過 1.5 分\n"}
+{"stream_name": "stdout", "time": 388.108029517, "data": "pair.log 実行中 / 経過 2.0 分\n"}
+{"stream_name": "stdout", "time": 418.184689924, "data": "pair.log 実行中 / 経過 2.5 分\n"}
+{"stream_name": "stdout", "time": 448.258160699, "data": "pair.log 実行中 / 経過 3.0 分\n"}
+{"stream_name": "stdout", "time": 478.333387286, "data": "pair.log 実行中 / 経過 3.5 分\n"}
+{"stream_name": "stdout", "time": 508.392205252, "data": "pair.log 実行中 / 経過 4.0 分\n"}
+{"stream_name": "stderr", "time": 520.737338277, "data": "Traceback (most recent call last):\n"}
+{"stream_name": "stderr", "time": 520.737382823, "data": "  File \"<string>\", line 1, in <module>\n"}
+{"stream_name": "stderr", "time": 520.737390152, "data": "  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+{"stream_name": "stderr", "time": 520.738186766, "data": "    raise_for_execution_errors(nb, output_path)\n"}
+{"stream_name": "stderr", "time": 520.738324227, "data": "  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+{"stream_name": "stderr", "time": 520.7384021, "data": "    raise error\n"}
+{"stream_name": "stderr", "time": 520.738628018, "data": "papermill.exceptions.PapermillExecutionError: \n"}
+{"stream_name": "stderr", "time": 520.738641863, "data": "---------------------------------------------------------------------------\n"}
+{"stream_name": "stderr", "time": 520.738645786, "data": "Exception encountered at \"In [3]\":\n"}
+{"stream_name": "stderr", "time": 520.738649261, "data": "---------------------------------------------------------------------------\n"}
+{"stream_name": "stderr", "time": 520.738652646, "data": "RuntimeError                              Traceback (most recent call last)\n"}
+{"stream_name": "stderr", "time": 520.738656834, "data": "/tmp/ipykernel_22/2653475934.py in <cell line: 0>()\n"}
+{"stream_name": "stderr", "time": 520.73866096, "data": "      2     snapshot('failed_preparation_time_budget');raise TimeoutError('main preparation budget exceeded')\n"}
+{"stream_name": "stderr", "time": 520.738665136, "data": "      3 try:\n"}
+{"stream_name": "stderr", "time": 520.738668888, "data": "----> 4     run([PY,'-B',str(RUNTIME/'run_native.py'),str(RUNTIME),str(OUT),SPEC['mode']],OUT/'pair.log',\n"}
+{"stream_name": "stderr", "time": 520.738673266, "data": "      5         timeout=DEADLINE-time.monotonic()-300,deadline=DEADLINE-300,cwd=REPO,env=env)\n"}
+{"stream_name": "stderr", "time": 520.7386773, "data": "      6 except BaseException:\n"}
+{"stream_name": "stderr", "time": 520.738681233, "data": "\n"}
+{"stream_name": "stderr", "time": 520.738684697, "data": "/tmp/o1_smoke_20261028T123023Z/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+{"stream_name": "stderr", "time": 520.73868854, "data": "     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+{"stream_name": "stderr", "time": 520.738692051, "data": "     52             if proc.returncode != 0:\n"}
+{"stream_name": "stderr", "time": 520.738695603, "data": "---> 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+{"stream_name": "stderr", "time": 520.738699558, "data": "     54         finally:\n"}
+{"stream_name": "stderr", "time": 520.738703234, "data": "     55             if proc is not None:\n"}
+{"stream_name": "stderr", "time": 520.73870702, "data": "\n"}
+{"stream_name": "stderr", "time": 520.738710494, "data": "RuntimeError: 終了コード1: /kaggle/working/o1_smoke_20261028T123023Z/pair.log\n"}
+{"stream_name": "stderr", "time": 520.738714257, "data": "\n"}
+{"stream_name": "stderr", "time": 522.956855854, "data": "/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+{"stream_name": "stderr", "time": 522.956894066, "data": "  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+{"stream_name": "stderr", "time": 523.117674376, "data": "/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+{"stream_name": "stderr", "time": 523.117708371, "data": "  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+{"stream_name": "stderr", "time": 523.722844006, "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+{"stream_name": "stderr", "time": 524.013621322, "data": "[NbConvertApp] Writing 36029 bytes to __notebook__.ipynb\n"}
+{"stream_name": "stderr", "time": 526.38356624, "data": "[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+{"stream_name": "stderr", "time": 527.223236032, "data": "[NbConvertApp] Writing 378135 bytes to __results__.html\n"}

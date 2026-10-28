@@ -1,0 +1,10 @@
+{
+  "status": "failed",
+  "pid": 120,
+  "stage": "distribution/no_finite_choice",
+  "updates_before": 0,
+  "exception_type": "NumericFailure",
+  "reason": "distribution/no_finite_choice",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/o1_smoke_20261028T123023Z/helpers/numeric_diagnostics.py\", line 152, in run_guarded\n    try:run()\n  File \"/tmp/o1_smoke_20261028T123023Z/repo/handyrl/train.py\", line 283, in train\n    (losses, dcnt) = compute_loss(batch, self.trained_model, hidden, self.args, self.replay_buffer)\n  File \"/tmp/o1_smoke_20261028T123023Z/helpers/selftest_gpu.py\", line 67, in loss\n    DiscreteActionDistribution(types.SimpleNamespace(model=model),outputs['policy'],gym.spaces.Discrete(3),legal)\n  File \"/tmp/o1_smoke_20261028T123023Z/helpers/numeric_diagnostics.py\", line 90, in guarded\n    check_logits(params,legal_actions)\n  File \"/tmp/o1_smoke_20261028T123023Z/helpers/numeric_diagnostics.py\", line 83, in check_logits\n    raise NumericFailure(m.stage)\nnumeric_diagnostics.NumericFailure: distribution/no_finite_choice\n",
+  "snapshot_saved": true
+}
