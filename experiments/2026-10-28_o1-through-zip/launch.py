@@ -14,18 +14,58 @@ from transport import API, get, token, open_api
 from platform_api import query, live_slots, listing, input_status
 from recover import fetch
 from build import notebook
+from kaggle_nb.gpu_reservation import collect, assess, require, key, booking_lock, ReservationError
 
 TERMINAL = {"complete", "error", "cancelAcknowledged"}
+
+
+def verify_current_sources():
+    check = read(HERE / 'checks.json')
+    assert check['status'] == 'passed' and check['source_reference_sha256'] == sha(HERE/'source_reference.json')
+    for name, pin in check['sources'].items():
+        assert sha(ROOT/name) == pin, name
+    reference = read(HERE/'source_reference.json')
+    for original, deployed in (('gpu_environment_check.py','environment_check.py'),
+                               ('environment_manifests.py','environment_manifests.py')):
+        assert reference['files']['helpers/'+deployed]['sha256'] == sha(ROOT/'kaggle_nb'/original), '新しい検証済みSource Inputが必要'
 
 
 def prepare(kind):
     if (HERE / "STOP_NEW_POSTS.json").exists():
         raise RuntimeError("安全停止中。投入済み版の全回収のみ実施し、新POSTしない")
+    with booking_lock(HERE):
+        return _prepare(kind)
+
+
+def gpu_report(quota, lease, future, *, exclude_key=None):
+    baseline = read(HERE / "quota_initial.json")
+    ledger = collect([HERE], baseline, OWNER)
+    return ledger, assess(ledger, baseline, quota, new_lease_seconds=lease,
+                         future_seconds=future, exclude_key=exclude_key)
+
+
+def check_other_active_gpu(active, ledger, credential, snapshot, *, exclude_ref=None):
+    known = ledger['bookings']
+    for row in active:
+        if row['ref'] == exclude_ref:
+            continue
+        key(row['ref'], 1)  # 保存先にも使うrefを検査する。
+        if any(item['ref']==row['ref'] and item['gpu']
+               and item.get('state') not in ('settled','cancelled_before_post') for item in known):
+            raise ReservationError('ローカルPOST原本がGPUを指定する未終端版: '+row['ref'])
+        # 一覧のGPU=false/version0は使わず、現在の保存版metadataを照合する。
+        meta = get(API + '/kernels/pull?' + query(row['ref'].split('/')[-1]), credential)['metadata']
+        save(snapshot / (row['ref'].split('/')[-1]+'-active-metadata.json'), meta)
+        if meta['ref'] != row['ref'] or meta['currentVersionNumber'] <= 0 or meta['enableGpu'] is not False or meta['machineShape'] != 'None':
+            raise ReservationError('外部GPUまたは未確定の実行枠: '+row['ref'])
+
+
+def _prepare(kind):
+    if (HERE / "STOP_NEW_POSTS.json").exists():
+        raise RuntimeError("安全停止中。投入済み版の全回収のみ実施し、新POSTしない")
     assert kind in ("sources", "smoke", "main")
     verified_tls()
-    check = read(HERE / "checks.json")
-    assert check["status"] == "passed" and check["source_reference_sha256"] == sha(HERE / "source_reference.json")
-    for name, pin in check["sources"].items(): assert sha(ROOT / name) == pin, name
+    verify_current_sources()
     raw_budget = read(ROOT / "experiments/2026-10-27_o1-measurement-first/preparation/budget_report.json")
     assert raw_budget["total_reserved_bytes"] <= 10*1024**3
     assert shutil.disk_usage(ROOT).free >= 12*1024**3
@@ -55,26 +95,24 @@ def prepare(kind):
         archived_input_proofs=cpu_spec["archived_input_proofs"])
     inputs = []
     if kind != "sources":
-        assert not any(a.get("enableGpu") for a in active), "別GPU実行枠が使用中"
         prior = read(HERE / "source_gate.json")
         inputs = [prior["kernel_ref"], OWNER+"/defence-ai270", OWNER+"/defence-ai401"]
         quota = get(API + "/kernels/quota", credential)
         save(snap / "quota.json", quota)
-        baseline = read(HERE / "quota_initial.json")
-        seconds = lambda d:d.get("seconds", 0)+d.get("nanos", 0)/1e9
-        assert quota["quotaRefreshTime"] == baseline["quotaRefreshTime"]
-        gpu = quota["gpuQuota"]
-        used = seconds(gpu["timeUsed"])-seconds(baseline["gpuQuota"]["timeUsed"])
-        reserved = seconds(gpu.get("timeReserved", {}))
+        future = 25200 if kind == 'smoke' else 0
+        ledger, report = gpu_report(quota, spec['lease_seconds'], future)
         if kind == "smoke":
-            spec["lease_seconds"] = min(3600, int(28800-used-reserved-25200))
-            assert spec["lease_seconds"] >= 2400, "再疎通と両群3hを8h内に収める予算がない"
-        assert used >= 0 and used+reserved+spec["lease_seconds"] <= 28800
-        assert seconds(gpu["totalTimeAllowed"])-seconds(gpu["timeUsed"])-reserved >= spec["lease_seconds"]
-        # 最初の疎通起動には本学習25200秒も予約。失敗/無応答の旧使用量も除外しない。
-        future = 25200 if kind == "smoke" else 0
-        assert used+reserved+spec["lease_seconds"]+future <= 28800
-        spec["gpu_used_seconds_before_post"] = used
+            candidate = min(3600, report['max_new_lease_seconds'])
+            if candidate >= 2400:
+                spec['lease_seconds'] = candidate
+                ledger, report = gpu_report(quota, candidate, future)
+            else:
+                save(snap/'gpu-ledger.json', ledger); save(snap/'gpu-reservation.json', report)
+                raise ReservationError('再疎通の2400秒と両群3hを全8h内へ予約できない')
+        save(snap/'gpu-ledger.json', ledger); save(snap/'gpu-reservation.json', report)
+        require(report)
+        check_other_active_gpu(active, ledger, credential, snap)
+        spec['gpu_used_seconds_before_post'] = report['settled_or_reported_spent_seconds']
         if kind == "main":
             gate = read(HERE / "smoke_gate.json")
             assert gate["status"] == "all_smoke_api_outputs_verified"
@@ -107,11 +145,40 @@ def prepare(kind):
 def push(attempt):
     if (HERE / "STOP_NEW_POSTS.json").exists():
         raise RuntimeError("安全停止中。POSTを拒否")
+    with booking_lock(HERE):
+        return _push(attempt)
+
+
+def _push(attempt):
+    if (HERE / "STOP_NEW_POSTS.json").exists():
+        raise RuntimeError("安全停止中。POSTを拒否")
     dest = attempt / "job01"
+    if (dest/'post_once.lock').exists():
+        raise FileExistsError('同じ保存版へ二重POSTしない')
+    if (dest/'reservation_cancelled.json').exists():
+        raise ReservationError('POST前に取消済みの予約。新しい準備票が必要')
+    verify_current_sources()
     execution, spec = read(dest / "execution.json"), read(attempt / "spec.json")
     assert sha(attempt / "notebook.ipynb") == execution["notebook_sha256"]
     assert sha(attempt / "spec.json") == execution["spec_sha256"]
+    assert spec['lease_seconds'] == execution['lease_seconds']
+    assert spec['source_reference_sha256'] == sha(HERE/'source_reference.json')
     gpu = execution["kind"] != "sources"
+    if gpu:
+        snapshots = dest/'pre_post_checks'
+        snapshot = snapshots / f'{len(list(snapshots.iterdir()))+1:03d}' if snapshots.exists() else snapshots/'001'
+        snapshot.mkdir(parents=True, exist_ok=False)
+        credential = token()
+        quota = get(API+'/kernels/quota', credential)
+        save(snapshot/'quota.json', quota)
+        _, active = live_slots(credential, snapshot)
+        if len(active) >= 5: raise ReservationError('実行枠が使用中')
+        current_key = key(OWNER+'/'+execution['slug'], execution['version'])
+        future = 25200 if execution['kind']=='smoke' else 0
+        ledger, report = gpu_report(quota, execution['lease_seconds'], future, exclude_key=current_key)
+        save(snapshot/'gpu-ledger.json', ledger); save(snapshot/'gpu-reservation.json', report)
+        require(report)
+        check_other_active_gpu(active, ledger, credential, snapshot)
     request = dict(id=0, slug=OWNER+"/"+execution["slug"], newTitle=execution["slug"],
         text=json.dumps(read(attempt / "notebook.ipynb"), ensure_ascii=False), language="python", kernelType="notebook",
         isPrivate=True, enableGpu=gpu, enableTpu=False, enableInternet=gpu,

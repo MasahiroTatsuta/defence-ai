@@ -71,7 +71,7 @@ env.pop('PIP_CONSTRAINT',None);env.pop('PIP_REQUIREMENT',None)
 try:
     run(['bash',str(HELPERS/'setup_gpu.sh'),str(VENV),str(DIST),str(RUNTIME/'constraints.txt')],OUT/'setup.log',
         timeout=1500,deadline=DEADLINE,cwd=REPO,env=env)
-    run([PY,'-B',str(HELPERS/'environment_check.py'),str(OUT),str(DIST)],OUT/'environment.log',
+    run([PY,'-B',str(HELPERS/'environment_check.py'),str(RUNTIME),str(OUT),str(DIST),str(OUT/'source_receipt.json')],OUT/'environment.log',
         timeout=300,deadline=DEADLINE,cwd=REPO,env=env)
 except BaseException:
     snapshot('failed_environment');raise

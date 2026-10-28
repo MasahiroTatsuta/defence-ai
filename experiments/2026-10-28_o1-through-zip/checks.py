@@ -36,6 +36,8 @@ def check():
         assert len(converted) == 2
         expected = ast.parse("lambda v: to_torch(v) if isinstance(v, np.ndarray) else v", mode="eval").body
         assert all(ast.dump(n.args[1]) == ast.dump(expected) for n in converted)
+        for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
+            assert sha(source / "helpers" / deployed) == sha(ROOT / "kaggle_nb" / original), "new verified Source Input required"
         for mode in ("smoke", "main"):
             left, right = [read(source / mode / arm / "config.json") for arm in ("Ctrain", "O1")]
             assert left["save_dir"] != right["save_dir"]
@@ -55,7 +57,7 @@ def check():
         for name in reference["files"]:
             if name.endswith(".py"): ast.parse((source / name).read_text(), feature_version=(3, 10))
     subprocess.run([sys.executable, str(ROOT / "tests/test_terminal_teacher.py")], check=True)
-    sources = [ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py"] + sorted(HERE.glob("*.py"))
+    sources = [ROOT / "kaggle_nb/gpu_reservation.py", ROOT / "kaggle_nb/gpu_environment_check.py", ROOT / "kaggle_nb/environment_manifests.py", ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py"] + sorted(HERE.glob("*.py"))
     save(HERE / "checks.json", dict(status="passed", native=False, gpu_started=False,
         source_reference_sha256=sha(HERE / "source_reference.json"),
         sources={str(p.relative_to(ROOT)):sha(p) for p in sources},

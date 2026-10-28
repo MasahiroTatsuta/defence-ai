@@ -72,6 +72,8 @@ def prepare():
         shutil.copyfile(OVERLAY, stage / "repo/handyrl/envs/ASRC/ASRCAISim1ScoreProbe.py")
         for name in ("run_native.py", "native_verify.py", "terminal_batch.py", "gpu_verify.py"):
             shutil.copyfile(HERE / name, stage / name)
+        for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
+            shutil.copyfile(ROOT / "kaggle_nb" / original, stage / "helpers" / deployed)
         base = read(FROZEN / "main/R0/config.json")
         for mode in ("smoke", "main"):
             configs = []
