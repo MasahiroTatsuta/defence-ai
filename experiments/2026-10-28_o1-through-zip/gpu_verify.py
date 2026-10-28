@@ -39,6 +39,8 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     from handyrl.model import ModelWrapper, to_numpy
     from handyrl.util import map_r
     from numeric_diagnostics import inspect_tensors
+    from fixed_batch_numeric import inspect_fixed_result
+    from pool_models import PoolStrictModel
     from reward_factor import actor_advantage
     if (torch.__version__.split('+')[0] != '2.7.0' or not torch.cuda.is_available()
             or torch.cuda.device_count() != 1 or 'T4' not in torch.cuda.get_device_name(0)):
@@ -52,6 +54,8 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     if bundle['format'] != 'reward-r1-fixed-batch-v1':
         raise ValueError('wrong batch format')
     cls, obs_space, action_space, action_dist, model_config, captured_args = cloudpickle.loads(bundle['recipe'])
+    if not issubclass(cls, PoolStrictModel):
+        raise ValueError('actual strict policy mask validator required')
     # NN constructorはself.model_configへ出力層を追加する。構築後configを再利用しない。
     from model_recipe import constructor_config
     pristine_path = Path(os.environ['POOL_C0_WEIGHT']).with_name('model_config.json')
@@ -184,7 +188,11 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
                       targets=clone(target_calls), parts=parts, gradients=gradients, clipped=clipped,
                       clip_norm=clone(norm), model_after=clone(raw.state_dict()),
                       optimizer_after=clone(optimizer.state_dict()), rng_after=clone(rng()))
-        finite(result)
+        issues = inspect_fixed_result(result, inspect_tensors)
+        if issues:
+            Path(output).with_suffix('.failure.json').write_text(json.dumps(dict(
+                status='failed', stage='fixed_result_numeric', issues=issues), ensure_ascii=False, indent=2) + '\n')
+            raise ValueError('nonfinite fixed-batch diagnostic: ' + json.dumps(issues, ensure_ascii=False))
         del wrapped, raw, optimizer
         torch.cuda.empty_cache()
         return result
@@ -224,6 +232,7 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     report = dict(schema='o1-fixed-batch-v2', status='passed', native=True, batch_sha256=sha(batch_path),
         source_sha256={'original':sha(reference_path),'candidate':sha(candidate_path)},
         exact_original_control_losses_gradients_adam_update=True,
+        numeric_negative_inf_scope="policy_logits_only_with_strict_model_mask_guard",
         exact_predictions_and_rng=True, exact_dense_return_targets_losses_gradients=True,
         terminal_value_advantage_changed=True, actor_return_weight=1,
         terminal_batch_provenance=provenances,

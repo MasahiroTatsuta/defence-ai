@@ -40,6 +40,7 @@ def check():
         for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
             assert sha(source / "helpers" / deployed) == sha(ROOT / "kaggle_nb" / original), "new verified Source Input required"
         assert sha(source / "helpers/o1_initial_binding.py") == sha(ROOT / "kaggle_nb/o1_initial_binding.py")
+        assert sha(source / "helpers/fixed_batch_numeric.py") == sha(ROOT / "kaggle_nb/fixed_batch_numeric.py")
         for mode in ("smoke", "main"):
             left, right = [read(source / mode / arm / "config.json") for arm in ("Ctrain", "O1")]
             for cfg in (left, right): validate_initial_binding(cfg, "{RUNTIME}/initial/model.pth")
@@ -60,7 +61,7 @@ def check():
         for name in reference["files"]:
             if name.endswith(".py"): ast.parse((source / name).read_text(), feature_version=(3, 10))
     subprocess.run([sys.executable, str(ROOT / "tests/test_terminal_teacher.py")], check=True)
-    sources = [ROOT / "kaggle_nb/gpu_reservation.py", ROOT / "kaggle_nb/gpu_environment_check.py", ROOT / "kaggle_nb/environment_manifests.py", ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py", ROOT / "kaggle_nb/o1_initial_binding.py", ROOT / "tests/test_o1_initial_binding.py"] + sorted(HERE.glob("*.py"))
+    sources = [ROOT / "kaggle_nb/gpu_reservation.py", ROOT / "kaggle_nb/gpu_environment_check.py", ROOT / "kaggle_nb/environment_manifests.py", ROOT / "src/terminal_teacher.py", ROOT / "kaggle_nb/terminal_teacher_hooks.py", ROOT / "tests/test_terminal_teacher.py", ROOT / "kaggle_nb/o1_initial_binding.py", ROOT / "tests/test_o1_initial_binding.py", ROOT / "kaggle_nb/fixed_batch_numeric.py", ROOT / "tests/test_fixed_batch_numeric.py"] + sorted(HERE.glob("*.py"))
     save(HERE / "checks.json", dict(status="passed", native=False, gpu_started=False,
         source_reference_sha256=sha(HERE / "source_reference.json"),
         sources={str(p.relative_to(ROOT)):sha(p) for p in sources},

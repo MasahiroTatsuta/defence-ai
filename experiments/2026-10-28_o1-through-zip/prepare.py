@@ -76,6 +76,7 @@ def prepare():
         for original, deployed in (("gpu_environment_check.py", "environment_check.py"), ("environment_manifests.py", "environment_manifests.py")):
             shutil.copyfile(ROOT / "kaggle_nb" / original, stage / "helpers" / deployed)
         shutil.copyfile(ROOT / "kaggle_nb/o1_initial_binding.py", stage / "helpers/o1_initial_binding.py")
+        shutil.copyfile(ROOT / "kaggle_nb/fixed_batch_numeric.py", stage / "helpers/fixed_batch_numeric.py")
         base = read(FROZEN / "main/R0/config.json")
         for mode in ("smoke", "main"):
             configs = []

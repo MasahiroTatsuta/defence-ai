@@ -1,0 +1,78 @@
+"""疎通原票の再展開・公式S/U再計算・重みstrict CPU読込み。Kaggleのみ。"""
+import bz2
+from pathlib import Path
+import sys
+
+
+def verify(runtime, out, mode):
+    if sys.platform != "linux" or sys.version_info[:2] != (3, 10):
+        raise RuntimeError("Kaggle Linux Python3.10 only")
+    import cloudpickle
+    import torch
+    from io_utils import read, save, sha
+    from control_contract import verify_clock, select_checkpoint
+    from training_adapter import audit_moments
+    from retention import check_episode_blocks, usage
+    from src.terminal_teacher import validate_probe
+    from C0.R8ContestTorchNNSampleForHandyRL import R8ContestTorchNNSampleForHandyRL
+    from ASRCAISim1.plugins.HandyRLUtility.distribution import getActionDistributionClass
+    if torch.cuda.is_available(): raise ValueError("CPU再ロードではCUDAを隠す")
+    torch.set_num_threads(1)
+    initial = torch.load(runtime / "initial/model.pth", map_location="cpu", weights_only=True)
+    if usage(out) > 1024**3: raise ValueError("GPU全出力枠1GiB超過")
+    result, scenarios = {}, {}
+    for arm in ("Ctrain", "O1"):
+        root = out / mode / arm
+        report, ready, clock = [read(root / n) for n in ("arm_report.json", "ready.json", "clock.json")]
+        if not all(ready[k] is True for k in ("initial_equal", "optimizer_fresh", "replay_fresh")):
+            raise ValueError("fresh初期状態ではない")
+        if any(not w["initial_equal"] or w["cuda"] or w["threads"] != 1 or w["tensors"] != 315 for w in ready["workers"]):
+            raise ValueError("actorの初期重み/CPU/threads不一致")
+        if not read(root / "process_end.json")["normal_shutdown"]:
+            raise ValueError("終了不完全")
+        timing = verify_clock(root, report, clock)
+        files = sorted((root / "episodes").glob("*/episode.json"))
+        if len(files) != report["completed_matches"] or (mode == "smoke" and len(files) != 4):
+            raise ValueError("episode件数不一致")
+        physical = []
+        for index, file in enumerate(files):
+            ep = read(file)
+            record, teacher = [read(file.parent / n) for n in ("terminal_score_probe.json", "terminal_teacher.json")]
+            utility = validate_probe(record)
+            target = utility if arm == "O1" else record["legacy_outcome"]
+            if teacher["teacher_outcome"] != target or ep["outcome"] != record["legacy_outcome"]:
+                raise ValueError("元票または教師値の不一致")
+            if teacher["arm"] != arm or teacher["dense_actor_return_weight"] != 1:
+                raise ValueError("群/係数が不一致")
+            witness = check_episode_blocks(file, ep, audit_moments, lambda b: cloudpickle.loads(bz2.decompress(b)))
+            if mode == "smoke" and witness["pruned_blocks"]: raise ValueError("疎通momentの欠損")
+            info = ep["generation"]
+            cfg = read(root / "config.json")
+            if info["index"] != index or info["seed"] != cfg["pool"]["seed"] + index:
+                raise ValueError("中央seedが不一致")
+            physical.append((info["scenario_sha256"], ep["initial_state_sha256"]))
+        if list((root / "numeric_diagnostics").rglob("failure.json")) or list((root / "episodes").glob("*/failure.json")):
+            raise ValueError("故障原票が存在")
+        checkpoints = [read(p) for p in (root / "training/policies/checkpoints").glob("Learner-*.json")]
+        selected = select_checkpoint(checkpoints, 1800 if mode == "smoke" else 10800, mode)
+        weight = Path(selected["path"])
+        if not weight.resolve().is_relative_to(root.resolve()) or sha(weight) != selected["sha256"]:
+            raise ValueError("選択重みの束縛不一致")
+        final = torch.load(weight, map_location="cpu", weights_only=True)
+        if not all(torch.isfinite(v).all() for v in final.values()) or not any(not torch.equal(final[k], v) for k,v in initial.items()):
+            raise ValueError("重みが非有限または更新されていない")
+        obs, action, aux = cloudpickle.loads((root / "spaces.pkl").read_bytes())
+        config = dict(read(runtime / "repo/C0/model_config.json"), custom_classes={}, auxiliary_task_truth_space=aux)
+        model = R8ContestTorchNNSampleForHandyRL(obs, action, getActionDistributionClass(action), config)
+        model.load_state_dict(final, strict=True)
+        result[arm] = dict(status="passed", completed_matches=len(files), optimizer_updates=report["optimizer_updates"],
+            checkpoint=str(weight.relative_to(out)), checkpoint_sha256=sha(weight), strict_cpu_load=True, clock=timing)
+        scenarios[arm] = physical
+    # 疎通の中央カードは4件すべて固定。本学習の非同期発行数は同数とは仮定しない。
+    if mode == "smoke" and scenarios["Ctrain"] != scenarios["O1"]:
+        raise ValueError("疎通の初期物理条件が不一致")
+    save(out / "native_verification.json", dict(status="passed", mode=mode, arms=result,
+         main_started=mode == "main", performance_samples_added=0))
+
+
+if __name__ == "__main__": verify(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
