@@ -1,0 +1,59 @@
+{
+  "status": "validation_conditions_defined_not_launch_ready",
+  "stop_file_preserved": true,
+  "launch_ready": false,
+  "gates": [
+    {
+      "id": "G0",
+      "purpose": "GPU台帳・全工程予算・停止解除前回帰",
+      "status": "not_passed"
+    },
+    {
+      "id": "G1",
+      "purpose": "RUNTIME入力/OUT出力・指定実環境",
+      "status": "not_passed"
+    },
+    {
+      "id": "G2",
+      "purpose": "旧中立性8件のSHA継承・outcomeだけ変更",
+      "status": "prior_native_probe_passed_new_learning_binding_pending"
+    },
+    {
+      "id": "G3",
+      "purpose": "実sampled batchと実終局windowのtarget/loss/gradient/Adam検査",
+      "status": "not_reached"
+    },
+    {
+      "id": "G4",
+      "purpose": "両群4完走/32更新・API全回収・独立監査",
+      "status": "not_reached"
+    },
+    {
+      "id": "G5",
+      "purpose": "各3h本学習・30資源・780性能・実ZIP7",
+      "status": "not_started"
+    }
+  ],
+  "contract_sha256": "c58e7658b67ca2a7708204cb4dd1f6a88bc4fb7026de7047bdcf72ecb2f844da",
+  "initial_weight_sha256": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14",
+  "gpu_cap_seconds": 28800,
+  "previous_reported_spent_seconds": 791.355,
+  "main_lease_seconds": 25200,
+  "max_new_smoke_lease_seconds_from_old_report": 2808.6450000000004,
+  "live_gpu_quota_checked_this_task": false,
+  "existing_smoke_seed_range": [
+    26810000,
+    26810003
+  ],
+  "seeds_reused_only_for_same_conditions_retry": true,
+  "minimum_smoke_episodes_per_arm": 4,
+  "minimum_smoke_optimizer_updates_per_arm": 32,
+  "main_seconds_per_arm": 10800,
+  "main_initialization": "fresh original R0; never smoke checkpoint",
+  "required_contrasts": [
+    "O1-Ctrain",
+    "O1-R0"
+  ],
+  "performance_cases": 780,
+  "new_posts_or_training": 0
+}
