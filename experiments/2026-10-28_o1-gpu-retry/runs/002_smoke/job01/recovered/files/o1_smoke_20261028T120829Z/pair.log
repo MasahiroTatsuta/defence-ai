@@ -1,0 +1,17 @@
+開始: /kaggle/working/o1_smoke_20261028T120829Z/smoke/Ctrain/training.log
+Ctrain 実行中 0.5 分
+Ctrain 実行中 1.0 分
+Ctrain 実行中 1.5 分
+Ctrain 実行中 2.0 分
+Ctrain 実行中 2.5 分
+Ctrain 実行中 3.0 分
+Ctrain 実行中 3.5 分
+完了: /kaggle/working/o1_smoke_20261028T120829Z/smoke/Ctrain/training.log
+Traceback (most recent call last):
+  File "/tmp/o1_smoke_20261028T120829Z/run_native.py", line 71, in <module>
+    run(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+  File "/tmp/o1_smoke_20261028T120829Z/run_native.py", line 53, in run
+    subprocess.run([sys.executable, "-B", str(runtime / "gpu_verify.py"),
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/venv_o1_smoke_20261028T120829Z/bin/python', '-B', '/tmp/o1_smoke_20261028T120829Z/gpu_verify.py', '--batch', '/kaggle/working/o1_smoke_20261028T120829Z/smoke/Ctrain/fixed_batch.pt', '--reference-train', '/tmp/o1_smoke_20261028T120829Z/reference_train.py', '--candidate-train', '/tmp/o1_smoke_20261028T120829Z/repo/handyrl/train.py', '--candidate-sha', '3fc7394b3ae1ff50122e6c9ac5c2d2031ec8de9c4fe49bcfef7855a687244de9', '--out', '/kaggle/working/o1_smoke_20261028T120829Z/smoke/Ctrain/fixed_batch_check.json']' returned non-zero exit status 1.
