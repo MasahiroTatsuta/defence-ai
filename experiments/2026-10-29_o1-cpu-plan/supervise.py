@@ -23,11 +23,27 @@ def commit(root,message):
 def publication_watch(folder):
     key=str(folder);w=folder/'watch_state.json';e=read(folder/'job01/execution.json')
     if key in OWNED:return
-    save(w,dict(status='watching',remote_status='queued',started_utc=e['started_utc'],active_session=True))
-    live=folder/'live';live.mkdir(exist_ok=False)
-    p=subprocess.Popen([sys.executable,'-B',str(HERE/'follow.py'),'--kernel','masahirotatsuta/'+e['slug'],'--version','1','--out',str(live),'--terminal-state',str(w)],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    q=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/response_watch.py'),'--experiment',str(folder),'--watch'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    OWNED[key]=(p,q);save(w,dict(status='watching',remote_status='queued',started_utc=e['started_utc'],active_session=True,sse_pid=p.pid,response_watch_pid=q.pid))
+    previous=read(w) if w.exists() else {}
+    def alive(pid):
+        if not pid:return False
+        r=subprocess.run(['ps','-o','stat=','-p',str(pid)],capture_output=True,text=True)
+        return r.returncode==0 and bool(r.stdout.strip()) and not r.stdout.strip().startswith('Z')
+    processes=[];state=dict(previous,status='watching',remote_status=previous.get('remote_status','queued'),started_utc=e['started_utc'],active_session=True)
+    live=folder/'live'
+    if not alive(previous.get('sse_pid')):
+        continuity={}
+        if live.exists():
+            if (live/'state.json').exists():continuity=read(live/'state.json')
+            saved=folder/('live_previous_'+str(time.time_ns()));live.rename(saved)
+            continuity['preserved_source']=str(saved/'state.json')
+        live.mkdir()
+        if continuity:save(live/'progress_continuity.json',continuity)
+        p=subprocess.Popen([sys.executable,'-B',str(HERE/'follow.py'),'--kernel','masahirotatsuta/'+e['slug'],'--version','1','--out',str(live),'--terminal-state',str(w)],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        processes.append(p);state['sse_pid']=p.pid
+    if not alive(previous.get('response_watch_pid')):
+        q=subprocess.Popen([sys.executable,'-B',str(ROOT/'kaggle_nb/response_watch.py'),'--experiment',str(folder),'--watch'],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        processes.append(q);state['response_watch_pid']=q.pid
+    OWNED[key]=processes;save(w,state)
 
 def publish():
     folders=sorted(HERE.glob('publication*'),key=lambda p:p.name)
