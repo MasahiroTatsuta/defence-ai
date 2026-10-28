@@ -48,7 +48,7 @@ def freeze(phase,publication,resource_gate=None,*,target_override=None):
     caches=[p for p in (ROOT/'experiments').glob('2026-10-29_o1-*/terminal_cache.json') if p.is_file()]
     cache=max(caches,key=lambda p:p.stat().st_mtime) if caches else ROOT/'experiments/2026-10-29_o1-main/terminal_cache.json'
     if cache.exists():shutil.copyfile(cache,target/'terminal_cache.json')
-    for n in ['common.py','recover.py','transport.py','platform_api.py','watch.py','follow.py','launch.py','audit.py','campaign.py','resources.py','build.py'] :shutil.copyfile(HERE/n,target/n)
+    for n in ['common.py','recover.py','transport.py','platform_api.py','watch.py','follow.py','launch.py','audit.py','campaign.py','resources.py','build.py','metadata_budget.py'] :shutil.copyfile(HERE/n,target/n)
     shutil.copytree(HERE/'implementation',target/'implementation',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     imp=target/'implementation';plan=read(HERE/'legacy_plan.json')
     plan.update(cards=cards,variants={a:manifest['arms'][a]['members_sha256'] for a in ('R0','Ctrain','O1')},agent_configs={a:copy.deepcopy(plan['agent_configs']['F']) for a in ('F','R0','Ctrain','O1')},candidate_manifest_sha256=pub['manifest_sha256'],zip_sha256_by_arm={a:manifest['arms'][a]['zip_sha256'] for a in manifest['arms']},phase=phase,planned_matches=len(cards),stage_clock=clock,total_output_cap_bytes=10*1024**3,minimum_reservations=dict(baseline=baseline,candidate_copies=0,future=future,retry=128*MIB),performance_samples_added=0,inherited_verified_matches=0)

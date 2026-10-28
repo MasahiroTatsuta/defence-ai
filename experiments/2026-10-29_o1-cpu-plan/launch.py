@@ -50,6 +50,8 @@ def dependency_proofs(job,state):
 
 
 def preflight(job,state,attempt):
+    from metadata_budget import check
+    check()
     spec=frozen();dest=attempt/'job01';snap=dest/'preflight';snap.mkdir(parents=True)
     assert datetime.now(timezone.utc)<datetime.fromisoformat(spec['stage_deadline_utc'])
     assert shutil.disk_usage(ROOT).free>=spec['budget']['min_free_bytes']
