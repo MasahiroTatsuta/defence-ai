@@ -1,0 +1,9 @@
+開始: /kaggle/working/o1_smoke_20261028T114342Z/smoke/Ctrain/training.log
+Traceback (most recent call last):
+  File "/tmp/o1_smoke_20261028T114342Z/run_native.py", line 69, in <module>
+    run(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+  File "/tmp/o1_smoke_20261028T114342Z/run_native.py", line 41, in run
+    run_arm([sys.executable, "-B", str(runtime / "helpers/launch_arm.py"), str(folder / "config.json")],
+  File "/tmp/o1_smoke_20261028T114342Z/helpers/arm_runner.py", line 45, in run
+    if proc.returncode!=0:raise RuntimeError('arm process failed: '+str(logfile))
+RuntimeError: arm process failed: /kaggle/working/o1_smoke_20261028T114342Z/smoke/Ctrain/training.log

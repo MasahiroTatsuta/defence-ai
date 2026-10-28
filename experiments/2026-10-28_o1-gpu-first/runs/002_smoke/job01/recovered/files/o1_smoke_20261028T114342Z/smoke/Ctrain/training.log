@@ -1,0 +1,34 @@
+/tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+2026-10-28 11:53:10,350	INFO worker.py:1888 -- Started a local Ray instance.
+[36m(pid=451)[0m /tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=451)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(PoolLearner pid=452)[0m /tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+[36m(PoolLearner pid=452)[0m   warnings.warn(
+[36m(pid=452)[0m /tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=452)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(pid=541)[0m /tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=541)[0m   from pkg_resources import resource_stream, resource_exists
+[36m(pid=542)[0m /tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+[36m(pid=542)[0m   from pkg_resources import resource_stream, resource_exists
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+Traceback (most recent call last):
+  File "/tmp/o1_smoke_20261028T114342Z/helpers/launch_arm.py", line 88, in <module>
+    if __name__=='__main__':main(Path(sys.argv[1]).resolve())
+  File "/tmp/o1_smoke_20261028T114342Z/helpers/launch_arm.py", line 59, in main
+    ready=ray.get(learner.ready.remote(),timeout=max(.001,readiness_deadline-time.monotonic()))
+  File "/tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/ray/_private/worker.py", line 2822, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/tmp/venv_o1_smoke_20261028T114342Z/lib/python3.10/site-packages/ray/_private/worker.py", line 930, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(ValueError): [36mray::PoolLearner.ready()[39m (pid=452, ip=172.19.2.2, actor_id=ecb84a15a4d3d1f3256312d201000000, repr=<pool_hooks.PoolLearner object at 0x7c9d88514580>)
+  File "/tmp/o1_smoke_20261028T114342Z/helpers/pool_hooks.py", line 221, in ready
+    counts=[equal_state(self.models['Learner'].state_dict(),initial),equal_state(self.trainer.model.state_dict(),initial)]
+  File "/tmp/o1_smoke_20261028T114342Z/helpers/pool_models.py", line 19, in equal_state
+    raise ValueError('initial tensor differs: '+name)
+ValueError: initial tensor differs: dummy_entity
