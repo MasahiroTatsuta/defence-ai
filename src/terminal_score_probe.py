@@ -152,11 +152,50 @@ def probed_environment_class(base_class, *, fighter_type, weapon_from_json):
     return ProbedEnvironment
 
 
+def _save_probe_failure(path, environment, error):
+    """例外時だけ生カウンタを保持。得点化/再試行せず、元例外を置換しない。"""
+    probe = getattr(environment, "_terminal_score_probe", None)
+    record = dict(schema="terminal-score-probe-failure-v1", status="failed",
+                  error_type=type(error).__name__, error_message=str(error),
+                  performance_samples_added=0, official_score_validated=False)
+    if probe is not None:
+        probe.failed = True
+        record.update(hit_counts=copy.deepcopy(probe.hits), initial_fighters=copy.deepcopy(probe.initial),
+                      legacy_terminal_values=copy.deepcopy(getattr(environment, "_legacy_terminal_values", {})))
+        try:
+            final = _inventory(probe.manager, probe.fighter_type)
+            record.update(final_fighters=final, initial_missiles=_sum_inventory(probe.initial, "initial_missiles"),
+                          remaining_missiles=_sum_inventory(final, "remaining_missiles"),
+                          spent_time=probe.manager.getElapsedTime())
+            ruler = probe.manager.getRuler()()
+            record.update(raw_winner=ruler.winner, end_reason=ruler.getEndReason())
+        except Exception as snapshot_error:
+            record["snapshot_error"] = type(snapshot_error).__name__ + ": " + str(snapshot_error)
+    failure = Path(path).parent / "failure.json"
+    failure.parent.mkdir(parents=True, exist_ok=True)
+    # 先行する故障原本がある場合は書き換えない。
+    try:
+        with failure.open("x") as stream:
+            json.dump(record, stream, sort_keys=True, ensure_ascii=False, allow_nan=False)
+            stream.write("\n")
+    except FileExistsError:
+        pass
+
+
 def write_episode_probe(path, environment, episode):
     """元Generatorのepisodeは変更せず、完走後に別ファイルへ計測票を保存する。"""
     if episode is None:
         raise ValueError("欠損episodeは保存しない")
-    record = environment.terminal_score_record()
+    try:
+        record = environment.terminal_score_record()
+    except BaseException as error:
+        try:
+            _save_probe_failure(path, environment, error)
+        except Exception as save_error:
+            import sys
+            print("terminal score failure snapshot save failed:", type(save_error).__name__,
+                  file=sys.stderr, flush=True)  # 元の計測例外は置き換えない。
+        raise
     if record["legacy_outcome"] != episode["outcome"] or record["legacy_manager_score"] != episode["score"]:
         raise ValueError("Generatorの旧教師値と計測票が不一致")
     data = (json.dumps(record, sort_keys=True, ensure_ascii=False, allow_nan=False) + "\n").encode()

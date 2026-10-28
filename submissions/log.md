@@ -72,3 +72,4 @@
 **2026-10-28追加ユーザー報告**：`learnerr0_e30_20261028_ready.zip` 公開点1677.7301851498。サーバー原票/戦績/実ZIPは未照合。次のパッチ選択は10/28 ready（本命）とRcap 10/23 experimental（比較用）。10/24・10/27 readyは手元全bytes/SHA同一のため重複選択しない。固定比較の採否はR0維持、操作/新規対戦/学習0。[報告・選択票](../experiments/2026-10-28_public-r0-rcap/user_report_ready28_selection.json)。
 
 **2026-10-28 18時台公開パッチ回収**：10/28 ready 1658.6903024954247（掲載5勝5敗）、Rcap 1504.8702353336162（掲載1勝9敗）、全20明細error=false。先頭recordと明細は合算しない。新2原票5,413bytesのSHA/Downloads/CSV/Decimal・float独立集計を確認、R0維持・新規投稿なし。[原票と結果](../experiments/2026-10-28_public-ready28-rcap/result.md)。
+| 2026-10-29 | learnerr0_e30_20261029_ready.zip | R0・本学習後の事前固定ゲートによる選択。本学習の得点計測検査で停止。失敗消費を含むGPU8時間枠では各3時間の2群を再実行できないため。実ZIP CPU/offline検査済み、Desktop同一SHA、未提出。 | — |

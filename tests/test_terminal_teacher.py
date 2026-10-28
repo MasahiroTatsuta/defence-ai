@@ -59,6 +59,20 @@ class TeacherTest(unittest.TestCase):
         with self.assertRaises(ValueError): connect(None, self.record, "O1")
         with self.assertRaises(ValueError): connect(self.episode(self.record), self.record, "other")
 
+    def test_official_multihit_is_unclipped_but_o1_teacher_bound_is_preserved(self):
+        r=copy.deepcopy(self.record);winner='Red';r['raw_winner']=winner
+        r['remaining_missiles']=dict(r['initial_missiles'])
+        for v in r['final_fighters'].values():v['remaining_missiles']=v['initial_missiles']
+        red=next(v for v in r['final_fighters'].values() if v['team']=='Red' and v['initial_missiles']>0)
+        red['remaining_missiles']-=1;r['remaining_missiles']['Red']-=1
+        r['launched_missiles']=dict(Red=1,Blue=0);r['hit_counts']=dict(Red=3,Blue=0)
+        r['official']=score_terminal(winner=winner,end_reason='ELIMINATION',spent_time=600.,hit_counts=r['hit_counts'],launched_missiles=r['launched_missiles'],error=False)
+        r['legacy_outcome']={p:1 if t==winner else -1 for p,t in r['player_teams'].items()}
+        r['candidate_utility_by_player']={p:r['official']['utilities'][t] for p,t in r['player_teams'].items()}
+        ep=self.episode(r);self.assertTrue(any(abs(v)>1 for v in validate_probe(r).values()))
+        original,_=connect(ep,r,'Ctrain');self.assertIs(original,ep)
+        with self.assertRaisesRegex(ValueError,'範囲内教師値'):connect(ep,r,'O1')
+
     def test_explicit_terminal_branches(self):
         for reason in ("ELIMINATION", "TIMEUP", "PENALTY"):
             for winner in ("Red", "Blue", ""):

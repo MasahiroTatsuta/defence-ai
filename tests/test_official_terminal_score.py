@@ -61,6 +61,25 @@ class OfficialTerminalScoreTests(unittest.TestCase):
                 checked += 1
         self.assertEqual(checked, 3564)
 
+    def test_multiple_hit_events_match_official_without_clipping(self):
+        # Official branch, including a losing team's rate>1, winner's S>1,
+        # zero-shot denominator, and TIMEUP. No inference about this failed run's raw counters.
+        for reason,winner,hits,shots in [
+            ('ELIMINATION','Red',dict(Red=1,Blue=3),dict(Red=4,Blue=1)),
+            ('PENALTY','Red',dict(Red=3,Blue=0),dict(Red=1,Blue=2)),
+            ('ELIMINATION','Blue',dict(Red=0,Blue=2),dict(Red=0,Blue=0)),
+            ('TIMEUP','Red',dict(Red=3,Blue=3),dict(Red=1,Blue=1)),
+        ]:
+            ns=dict(teams=['Blue','Red'],episodeScores=dict(Red=0.,Blue=0.),error=False,
+                endReason=reason,winner=winner,loser='Blue' if winner=='Red' else 'Red',
+                hitCounts=hits,launchedMissiles=shots,spentTime=600.)
+            exec(self.reference,ns)
+            result=score_terminal(winner=winner,end_reason=reason,spent_time=600.,hit_counts=hits,launched_missiles=shots,error=False)
+            self.assertEqual(result['scores'],ns['episodeScores'])
+        result=score_terminal(**self.inputs(hit_counts=dict(Red=3,Blue=0),launched_missiles=dict(Red=1,Blue=2)))
+        self.assertGreater(result['scores']['Red'],1.)
+        self.assertGreater(result['utilities']['Red'],1.)
+
     def test_zero_shots_draw_penalty_and_time_boundaries(self):
         self.assertAlmostEqual(score_terminal(**self.inputs(
             hit_counts=dict(Red=0, Blue=0), launched_missiles=dict(Red=0, Blue=0)))["scores"]["Red"], .7)
@@ -86,7 +105,7 @@ class OfficialTerminalScoreTests(unittest.TestCase):
                dict(spent_time=-1), dict(spent_time=math.nan), dict(spent_time=math.inf),
                dict(spent_time=True), dict(spent_time="600"), dict(hit_counts={"Red": 1}),
                dict(hit_counts=dict(Red=True, Blue=0)), dict(hit_counts=dict(Red=1.0, Blue=0)),
-               dict(hit_counts=dict(Red=-1, Blue=0)), dict(hit_counts=dict(Red=5, Blue=0)),
+               dict(hit_counts=dict(Red=-1, Blue=0)),
                dict(launched_missiles=dict(Red=4, Blue=-1)),
                dict(launched_missiles=dict(Red=4, Blue=2, Green=0))]
         for changes in bad:

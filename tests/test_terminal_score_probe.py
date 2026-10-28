@@ -6,6 +6,7 @@ import random
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -79,6 +80,29 @@ class ProbeTests(unittest.TestCase):
         with self.assertRaises(KeyError):
             env._terminal_score_probe.on_hit({})
         self.assertTrue(env._terminal_score_probe.failed)
+
+    def test_failure_keeps_raw_counters_and_original_exception(self):
+        generator = Generator(Measured(dict(terminal_score_probe=True)))
+        episode = generator.execute()
+        before = copy.deepcopy(episode)
+        generator.env._terminal_score_probe.hits['Red'] = 3
+        original = ValueError('synthetic scorer failure')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'terminal_score_probe.json'
+            with patch('src.terminal_score_probe.score_terminal', side_effect=original):
+                with self.assertRaises(ValueError) as caught:
+                    write_episode_probe(path, generator.env, episode)
+            self.assertIs(caught.exception, original)
+            failure = Path(directory) / 'failure.json'
+            record = json.loads(failure.read_bytes())
+            self.assertEqual(record['hit_counts'],dict(Red=3,Blue=0))
+            self.assertEqual(record['initial_missiles']['Red']-record['remaining_missiles']['Red'],1)
+            self.assertFalse(record['official_score_validated'])
+            self.assertFalse(path.exists())
+            raw = failure.read_bytes()
+            with self.assertRaises(ValueError):write_episode_probe(path,generator.env,episode)
+            self.assertEqual(failure.read_bytes(),raw)
+        self.assertEqual(episode,before)
 
     def test_sidecar_is_exclusive_and_episode_is_unmodified(self):
         generator = Generator(Measured(dict(terminal_score_probe=True)))

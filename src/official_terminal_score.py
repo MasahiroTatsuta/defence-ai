@@ -57,8 +57,9 @@ def score_terminal(
         raise ValueError("spent_timeは0以上の有限sim秒が必要")
     hits = _counts("hit_counts", hit_counts)
     shots = _counts("launched_missiles", launched_missiles)
-    if any(hits[t] > shots[t] for t in TEAMS):
-        raise ValueError("命中イベント数が発射数を超えている")
+    # Missile.behaveは各敵機についてHitを発火し、命中後も同じループを続ける。
+    # 公式Fightもevent数/発射数をそのまま使い、率を1で切らない。
+    # よってhits<=shotsやS/Uの範囲を公式得点計算側では仮定しない。
     rates = {t: hits[t] / shots[t] if shots[t] > 0 else 0.0 for t in TEAMS}
     # 配布Fight.runと演算順も同じにする。900秒以内は最大、1800秒以上は0。
     bonus = 0.1 * (1 if spent_time < 900.0 else max(0, 2.0 - spent_time / 900.0))

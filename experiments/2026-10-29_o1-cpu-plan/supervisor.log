@@ -1,0 +1,10 @@
+2026-10-28T15:55:59.963180+00:00 main monitoring
+2026-10-28T15:57:35.799545+00:00 main monitoring
+2026-10-28T17:58:07.106031+00:00 main attention_required_all_old_versions_recovered
+2026-10-28T17:58:07.112583+00:00 ERROR RuntimeError: main training requires investigation; attention_required_all_old_versions_recovered
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-29_o1-cpu-plan/supervise.py", line 150, in <module>
+    if __name__=='__main__':main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-10-29_o1-cpu-plan/supervise.py", line 114, in main
+    if current['status']!='main_all_api_outputs_verified_cpu_evaluation_pending':raise RuntimeError('main training requires investigation; '+current['status'])
+RuntimeError: main training requires investigation; attention_required_all_old_versions_recovered
