@@ -1,11 +1,11 @@
 """新Sourceの実フック・境界教師・保存4セル・旧票拒否をstdlibで検査。"""
-import ast,copy,hashlib,json,os,sys,tempfile,types,unittest,zipfile
+import ast,copy,hashlib,json,os,struct,sys,tempfile,types,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from src.terminal_teacher_raw import CONTRACT_ID
 from kaggle_nb.o1_raw_boundary import CASES,teacher_probe
-from kaggle_nb.o1_raw_native_gate import validate_report,validate_smoke_release,FLAGS,SCHEMA
+from kaggle_nb.o1_raw_native_gate import validate_report,validate_smoke_release,validate_responses,FLAGS,SCHEMA
 from kaggle_nb.shared_source import verify_bundle
 from test_o1_raw_contract import BASE,record,episode
 HERE=ROOT/'experiments/2026-10-29_o1-raw-source-ready'
@@ -23,7 +23,8 @@ def native_fixture():
             p=copy.deepcopy(base)
             for w in p['terminal_windows']:_,w['synthetic_boundary']=teacher_probe(BASE,0,case)
             proofs[case+':'+mode]=p
-    return dict(actor_value_changed_by_case={n:n.startswith('winner_multihit_positive:') for n in proofs},terminal_value_advantage_changed=False,padding_value_advantage_changed=False,boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
+    response={n:not n.startswith('loser_multihit:') for n in proofs}
+    return dict(teacher_batch_changed_by_case=response.copy(),critic_value_changed_by_case=response.copy(),terminal_value_target_changed=True,padding_value_target_changed=True,actor_value_changed_by_case={n:n.startswith('winner_multihit_positive:') for n in proofs},terminal_value_advantage_changed=False,padding_value_advantage_changed=False,boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
 
 class Tests(unittest.TestCase):
     def test_full_archive_source_pins_and_frozen_train_replay_generator(self):
@@ -49,6 +50,19 @@ class Tests(unittest.TestCase):
             if case.endswith('positive'):self.assertGreater(values[0],1)
             if case.endswith('negative'):self.assertLess(values[0],-1)
             if case=='timeup':self.assertEqual(set(values.values()),{0.})
+    def test_float32_identity_boundary_accepts_no_change_and_rejects_false_response(self):
+        values,_=teacher_probe(BASE,0,'loser_multihit')
+        f32=lambda x:struct.unpack('f',struct.pack('f',x))[0]
+        self.assertNotEqual(values[0],BASE['legacy_outcome']['0'])
+        self.assertEqual(f32(values[0]),f32(BASE['legacy_outcome']['0']))
+        r=native_fixture();validate_report(r)
+        for changed in ('critic_value_changed_by_case','actor_value_changed_by_case'):
+            b=copy.deepcopy(r);b[changed]['loser_multihit:terminal']=True
+            with self.assertRaises(ValueError):validate_report(b)
+        b=copy.deepcopy(r);b['critic_value_changed_by_case']['zero_shots:terminal']=False
+        with self.assertRaises(ValueError):validate_report(b)
+        b=copy.deepcopy(r);b['schema']='o1-raw-fixed-batch-v2'
+        with self.assertRaises(ValueError):validate_report(b)
     def test_native_gate_rejects_missing_cases_flags_old_and_tampered_teacher(self):
         r=native_fixture();self.assertIs(validate_report(r),r)
         bads=[]
