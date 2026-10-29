@@ -1,0 +1,2903 @@
+{
+  "status": "verified_saved_training_records_only",
+  "arms": {
+    "Ctrain": {
+      "opponent_color_counts": {
+        "H4/Blue": 33,
+        "H4/Red": 33,
+        "FrozenL50/Blue": 33,
+        "FrozenL50/Red": 33
+      },
+      "completed_matches": 132,
+      "raw_utility_outside_unit_interval_episodes": 0,
+      "max_absolute_raw_utility": 0.8799999999999999,
+      "mean_absolute_raw_utility": 0.5460186152036348,
+      "unit_magnitude_shrunk_episodes": 131,
+      "sign_disagreement_vs_legacy_episodes": 0,
+      "training_scores_not_controlled_evaluation": {
+        "H4/Blue": {
+          "n": 33,
+          "mean": 0.5570530518204315
+        },
+        "H4/Red": {
+          "n": 33,
+          "mean": 0.5435027655444908
+        },
+        "FrozenL50/Blue": {
+          "n": 33,
+          "mean": 0.4677292656838111
+        },
+        "FrozenL50/Red": {
+          "n": 33,
+          "mean": 0.5588068799886982
+        }
+      },
+      "train_args": {
+        "auto_adjust_eval_rate": false,
+        "auto_tune_lr": false,
+        "batch_size": 4,
+        "burn_in_steps": 16,
+        "checkpoint_interval": 1,
+        "compress_steps": 16,
+        "default_lr": 0.0001,
+        "deterministic": {
+          "e": 0.1,
+          "g": 0.1
+        },
+        "entropy_regularization": 0.004,
+        "entropy_regularization_decay": 0.1,
+        "epochs": -1,
+        "eval_rate": 0.0,
+        "exploration_config": {
+          "alpha": 7.0,
+          "cycle": 16,
+          "eps_decay": -1,
+          "eps_end": 0.4,
+          "eps_start": 0.4,
+          "only_one_explorer_per_policy": false,
+          "use_exploration": true
+        },
+        "forward_steps": 64,
+        "gamma": 0.997,
+        "imitation_beta": 0.6,
+        "imitation_kl_threshold": 1.0,
+        "imitation_loss_scale": 1.0,
+        "imitation_loss_threshold": 1.0,
+        "lambda": 0.7,
+        "match_monitor_class": "TwoTeamCombatMatchMonitor",
+        "minimum_episodes": 4,
+        "node_designation": null,
+        "num_batchers": 1,
+        "num_gpus": 1,
+        "observation": false,
+        "policy_target": "UPGO",
+        "policy_to_imitate": [],
+        "policy_to_train": "Learner",
+        "prioritized_replay": true,
+        "record_hidden_in": false,
+        "replay_buffer_config": {
+          "alpha": 0.6,
+          "beta": 0.4,
+          "beta_decay": 6000000,
+          "calc_initial_priority": false,
+          "capacity": 20000,
+          "discard_untrainable_players": true,
+          "eps": 1e-08,
+          "eta": 0.9,
+          "ignore_noaction_timesteps": true,
+          "independent_replay_for_each_player": true,
+          "maximum_episodes": 64,
+          "node_designation": null,
+          "priority_target": "SAME",
+          "store_interval": 1
+        },
+        "seed": 26972000,
+        "separate_policy_gradients": false,
+        "time_limit": 10800,
+        "turn_based_training": false,
+        "update_episodes": 4,
+        "value_target": "TD",
+        "worker": {
+          "num_parallel": 2
+        },
+        "worker_options": {
+          "num_cpus": 0.5
+        },
+        "actor_return_weight": 1,
+        "r1_replay_seed": 26976002,
+        "r1_capture_smoke": false
+      },
+      "arm_report": {
+        "completed_matches": 132,
+        "elapsed_seconds": 10997.336948314,
+        "epoch": 31,
+        "gpu_uuid": "aadebe2f-9837-cad7-fe14-4cb11d3bc63d",
+        "issued_matches": 132,
+        "normal_shutdown": true,
+        "optimizer_updates": 14653,
+        "replay": {
+          "last_policy_map": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Learner"
+          ],
+          "records": 528,
+          "total_data_count": 92829,
+          "untrainable_records": 0
+        },
+        "status": "finished"
+      },
+      "episodes": [
+        {
+          "index": 0,
+          "seed": 26972000,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 223,
+          "scenario_sha256": "4ab4aa701ab464b35f0380bb698cc91357062eca82323a4a6bb1f9659e86d5b8",
+          "initial_state_sha256": "7e630f6fde49aa5f277157c164549e70604242d357b060245481ac380e39063c"
+        },
+        {
+          "index": 1,
+          "seed": 26972001,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 202,
+          "scenario_sha256": "30254c2eb15e01df45c0a3dc25d638cdab1d90b529dad46df74321d0c2697757",
+          "initial_state_sha256": "719479125fc7f88c1b630faa6d2f56722b292c0e65fa5829adb1412846684501"
+        },
+        {
+          "index": 2,
+          "seed": 26972002,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 315,
+          "scenario_sha256": "ccac3f75718d315389c91fc85ad915ccdaae39ad2f50cb361ddca6e5fbce7b40",
+          "initial_state_sha256": "cfc75287c8ebfb153d8dc9611a9622ce6ba29a25b1d253bbc30552ce6931df3e"
+        },
+        {
+          "index": 3,
+          "seed": 26972003,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 306,
+          "scenario_sha256": "3dd1b6e616945554f2915b8d7b50f62b80dbfcbd5a246ec8c42b6fbefbd2f405",
+          "initial_state_sha256": "64b196c0c1248c9b827b9a29ac9b51c1ef5542cb5436774390d3e9d3c2710ef9"
+        },
+        {
+          "index": 4,
+          "seed": 26972004,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 195,
+          "scenario_sha256": "e5a25d7110356769e03d6052e19cec22007b78f4ab1d9688615ffa6eaf6bddb5",
+          "initial_state_sha256": "01902ed3fefb0d9593207e334f66d9963b7063073929d7549a46c2c0656ce0e8"
+        },
+        {
+          "index": 5,
+          "seed": 26972005,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 251,
+          "scenario_sha256": "6a06cfd8502cba51c65f685898a077378f223d2e40e246490491f7171aea571d",
+          "initial_state_sha256": "188ae7bca0740b0b39794281b07bce61be1a2b99b5a6243d8e22ded1e2f02f37"
+        },
+        {
+          "index": 6,
+          "seed": 26972006,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 323,
+          "scenario_sha256": "7d3ef835215de172e8b383905064240649e85088d34fcfc6408cb1f591f214f1",
+          "initial_state_sha256": "dff7a1adad2e70ccbc7a5380d62937df13ae6ebda1fb8d928ab8e48aae517d55"
+        },
+        {
+          "index": 7,
+          "seed": 26972007,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 268,
+          "scenario_sha256": "f530157a2faf57c6c01fbf058b28500db12b26853ab356d5ea01698e3e25df83",
+          "initial_state_sha256": "eefd6597864e30c045a6a9e1eb26c38f92463be09df597def07ed7def63b1b2d"
+        },
+        {
+          "index": 8,
+          "seed": 26972008,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 312,
+          "scenario_sha256": "3e44a0d7114674e5b6d199eed2a167f9120a3de70e4205078232dd70a7d997d4",
+          "initial_state_sha256": "4777a2738a6f14f326d36a1a3f96e4becfe0c04523cee590e2678713b3d4c064"
+        },
+        {
+          "index": 9,
+          "seed": 26972009,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 197,
+          "scenario_sha256": "3219ae8d862413e0e3d9184f4826c43c4718f03fe986dfdd12d66a5bbdd19dee",
+          "initial_state_sha256": "16d85c421c33e96a71e97ea66704ced3094bc9dfeff7bd2dc58918e11ba263f9"
+        },
+        {
+          "index": 10,
+          "seed": 26972010,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 1,
+          "steps": 209,
+          "scenario_sha256": "4ade8d9a0e09937cc914a1e2e3a9d776c877cadf67d0fd611a9947d452362e4d",
+          "initial_state_sha256": "2366d1dfa4f3afa3820bd41d7cc14dccb32fc1e4f32fb79df5af4ecb237cfd20"
+        },
+        {
+          "index": 11,
+          "seed": 26972011,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 1,
+          "steps": 430,
+          "scenario_sha256": "99b7f6865f285a20a4f4b465c47689e1df76ebe71514834bfde917842005fea4",
+          "initial_state_sha256": "ce7a4632985e1a3c07797010d371008ba73d2ba763fdf46982c565f84ce8024c"
+        },
+        {
+          "index": 12,
+          "seed": 26972012,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 1,
+          "steps": 292,
+          "scenario_sha256": "2176f1da8e94243703e940123f47ae8186b70de39d40a87461a00b9d86abf079",
+          "initial_state_sha256": "5d07dbaa9390eada691fd847d7e7557719dfb5a77bc64e4e72d83dc486268583"
+        },
+        {
+          "index": 13,
+          "seed": 26972013,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 2,
+          "steps": 372,
+          "scenario_sha256": "fa7ff40f4dcaa1463d916eb772a4a99a8563a35af95fd799478c9d6272d7f781",
+          "initial_state_sha256": "be8bf82f012f3da915e52e373ed040968c26d04edada972b7bd6212802037357"
+        },
+        {
+          "index": 14,
+          "seed": 26972014,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 2,
+          "steps": 319,
+          "scenario_sha256": "772d147ffb53c7eb2bc22b52447129aa1bc74f254a60f6424d62d2a28c0e39af",
+          "initial_state_sha256": "530ffdb2b3aa3fbdd51929ef8aa643627957ba3f792554fc302a2b3d8f66f81f"
+        },
+        {
+          "index": 15,
+          "seed": 26972015,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 2,
+          "steps": 258,
+          "scenario_sha256": "f1e8dac58ae0b6d98872b0da9c2c8ec059e31f780ff34b77f897b0e86c2a699c",
+          "initial_state_sha256": "dbbf0528e7906807d5acab0e5a85dbf97d50bd0a5ecf155fd6e0cfd797b486cb"
+        },
+        {
+          "index": 16,
+          "seed": 26972016,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 2,
+          "steps": 243,
+          "scenario_sha256": "14a2775c7cf279bf1929da4058712faa1a7497240b4022aec33f9f384d21ac9d",
+          "initial_state_sha256": "dc79d226a3f98a0442bfbac0ea804320b762d0689472b80a870e2b3c95fece09"
+        },
+        {
+          "index": 17,
+          "seed": 26972017,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 3,
+          "steps": 241,
+          "scenario_sha256": "42df77ac8c76c3df9cde311e05ba907af3e07639ed271247359517f4282301f9",
+          "initial_state_sha256": "67841849c2666be5b2bf7c8a85679190fda60cc432b9b5057cec0f2c69c75d82"
+        },
+        {
+          "index": 18,
+          "seed": 26972018,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 3,
+          "steps": 245,
+          "scenario_sha256": "4150e996319e46c93db161d563431f6a85225d9043dfb8874e9dfb51369f1cc7",
+          "initial_state_sha256": "136eaf8ab37608a6ce73158e445db3ff31a572f2a7a305a5da5e39e9534b3170"
+        },
+        {
+          "index": 19,
+          "seed": 26972019,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 3,
+          "steps": 219,
+          "scenario_sha256": "f8814025d14aade9e9cad49202db9aa3c5041e72d160f15a0382a21f67fed20a",
+          "initial_state_sha256": "ee6e714c2510d335c5a208f87fb2659ffd34560df866a59ac50cf91155c66d89"
+        },
+        {
+          "index": 20,
+          "seed": 26972020,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 3,
+          "steps": 320,
+          "scenario_sha256": "d9bb606a2f75b6b44c59b273410194e0bfb0bbac342048910613ec03db4a6f68",
+          "initial_state_sha256": "4cd95ddcd4e48930c117b3105f9d5ce7c5ee2968a376c7af23907d095a54f8c6"
+        },
+        {
+          "index": 21,
+          "seed": 26972021,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 4,
+          "steps": 191,
+          "scenario_sha256": "761ff888b4323515a5dd58998da4d36052ccb92c8145111eeb7d2fbd3d72888a",
+          "initial_state_sha256": "4f0213e4305e0e87937b73ab1424ce51428a0c91b22324c808acd8283f1c2e59"
+        },
+        {
+          "index": 22,
+          "seed": 26972022,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 4,
+          "steps": 363,
+          "scenario_sha256": "3eacaaea1aa46225498086040cb7a56178d105b99660129980d506ebe1797fdb",
+          "initial_state_sha256": "35eb36e8767bcb8d3c7d3eb67ceb630f3147bc7efa4d03f3f64ce530084ca8a4"
+        },
+        {
+          "index": 23,
+          "seed": 26972023,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 4,
+          "steps": 194,
+          "scenario_sha256": "879a240bbfcf87defed03c0fc1f204919ff31c8775916558f7d87ddd2156884a",
+          "initial_state_sha256": "8ae053e7c8345832f22c58e995bbeef68e3550cb21242c942866220ecfc41313"
+        },
+        {
+          "index": 24,
+          "seed": 26972024,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 4,
+          "steps": 212,
+          "scenario_sha256": "18be48b4890b57997846920e08e12d503208903e1137cddda11b264eee4b1047",
+          "initial_state_sha256": "ebcf96c0bd7378cd3aea74922b8b8a63f9ff73c8fa1e465f15842c6e981e1709"
+        },
+        {
+          "index": 25,
+          "seed": 26972025,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 5,
+          "steps": 356,
+          "scenario_sha256": "8c6a2f78a2862a6e1c4f929eaf0a51cabf5729e53801e1b45dcb850945e8cd8b",
+          "initial_state_sha256": "6e23faba538971442220d37f9ca4035e6ba7347740587da8f770d689e66fd3c7"
+        },
+        {
+          "index": 26,
+          "seed": 26972026,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 5,
+          "steps": 202,
+          "scenario_sha256": "a9ca9dfd6d412cbcba4f5c5607ec53b1e6506a6a1f2b2bd81b9a7d4c1cfcdc15",
+          "initial_state_sha256": "562a87870078aced87d47b01909060fd29692c6a9a3d1a1ce558b8c6cf573895"
+        },
+        {
+          "index": 27,
+          "seed": 26972027,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 5,
+          "steps": 170,
+          "scenario_sha256": "bdb69c1a0282340058dc55e803eb71f9464ff612af8743824348062d9e28b086",
+          "initial_state_sha256": "7f95d154143d686bb197c44a5c8b04e464e530ac34b8a247a58b8dbd0845488b"
+        },
+        {
+          "index": 28,
+          "seed": 26972028,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 5,
+          "steps": 300,
+          "scenario_sha256": "d00287045cc0d7ab21573088c1f8d1f288fffe63f97271d7ad09dcabbf510cd5",
+          "initial_state_sha256": "53d7b79a974f1ecefbb822faa80c0436c293e4500a7e51a1908f12fa70a6d4e0"
+        },
+        {
+          "index": 29,
+          "seed": 26972029,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 6,
+          "steps": 266,
+          "scenario_sha256": "a93c7bfd3a08d023a8dbc1d12dd7e173efe5c8f1d9ba8092018e875608c6cc9d",
+          "initial_state_sha256": "f081e7407e729949ba5bb94d46a9f91af6d55371f42ae534c280ed77fbff66d5"
+        },
+        {
+          "index": 30,
+          "seed": 26972030,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 6,
+          "steps": 222,
+          "scenario_sha256": "bc2a548107feed02ba95bfbcea01d1779d7e86bf4e31a3466f6860a735ad96e9",
+          "initial_state_sha256": "25677ef733fa087bfd8c82664bdc1485c6658e6547be000ddec3ffdb2263e2a0"
+        },
+        {
+          "index": 31,
+          "seed": 26972031,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 6,
+          "steps": 418,
+          "scenario_sha256": "ce89e140bf5ba19464a1f88d7863ab7e85b9638f0767c0d18b095f0321739075",
+          "initial_state_sha256": "010c3b38f3688adc6be04afa1571ee823a565b7d6552dcf0eb4f547695cbfb66"
+        },
+        {
+          "index": 32,
+          "seed": 26972032,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 6,
+          "steps": 242,
+          "scenario_sha256": "1a1300277564c00d3aad29fcfad1707da83fe21581183b6b005b7d8351d4727a",
+          "initial_state_sha256": "66760ac381de53af6299c32d8c52b31b312d963d00b407b298086bf8f7cfc128"
+        },
+        {
+          "index": 33,
+          "seed": 26972033,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 6,
+          "steps": 404,
+          "scenario_sha256": "401d0a04cc35787d3536f1192954c82cb81ec255b9b1f4ad6de66867798f36b7",
+          "initial_state_sha256": "c95fbb276721ca2680c2427eba77cb55067a1167ed56884e2e8a14ab2686352e"
+        },
+        {
+          "index": 34,
+          "seed": 26972034,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 7,
+          "steps": 196,
+          "scenario_sha256": "b41362a1d6351b5c85377a873cbb3e503f15c53823c5c2032e1f45cd6d446f68",
+          "initial_state_sha256": "5edc1b23a07b2e594044c96660d61d3f69ae412f44ee74134895de659b76f0ed"
+        },
+        {
+          "index": 35,
+          "seed": 26972035,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 7,
+          "steps": 269,
+          "scenario_sha256": "8fc587c4128e55b1893724f8a89ef3a7ba0333c6c60a3076c31de2a190e06ba5",
+          "initial_state_sha256": "2e6ad6f224a48f8230ac578f70f131843d94db8c010eb3145bdfbdf23519e722"
+        },
+        {
+          "index": 36,
+          "seed": 26972036,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 7,
+          "steps": 160,
+          "scenario_sha256": "c1643e7ec059a437545d3b9cc12274bfcbe89c9a3e6f2e3c8f79129aa14dc149",
+          "initial_state_sha256": "9e82867e8b05c942833616d56269e17259daa0e79c8032b40765bb51b4b53a47"
+        },
+        {
+          "index": 37,
+          "seed": 26972037,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 7,
+          "steps": 293,
+          "scenario_sha256": "1e7fe5006bef5c9d3eb49899dd6f67bc42a69f3ed062ae55110f86bfbf3a7bcd",
+          "initial_state_sha256": "e76353d6c940b4414c242b5ae97126db6cc4217401bad9265e9663d14e7e6f25"
+        },
+        {
+          "index": 38,
+          "seed": 26972038,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 8,
+          "steps": 305,
+          "scenario_sha256": "8f57783ec118d80460c4a9a4bd5a4e8c26e21300421738273c77572a0fe83f78",
+          "initial_state_sha256": "9283d8cd0067ddcefaedb0d018f11379f27bf0948fb222061765ed1ec4e91110"
+        },
+        {
+          "index": 39,
+          "seed": 26972039,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 8,
+          "steps": 290,
+          "scenario_sha256": "57b3d56b34d38df35da809d4e1c8f0f4b1f52be838c9cf212903ec48e3675412",
+          "initial_state_sha256": "db6af9f46bcbebf837afbeac6b1b5d8c25dbbc79366ac1ae53a59cbbe24ed8d1"
+        },
+        {
+          "index": 40,
+          "seed": 26972040,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 8,
+          "steps": 362,
+          "scenario_sha256": "ae002a65f776e23a76db49088b16ad6e2b76baa4da7c04591def3a6ff1028a1a",
+          "initial_state_sha256": "cefc9a64ad8f02da282c8ecf08838b1178ab9d6e5c3ca804d359904c4ab57417"
+        },
+        {
+          "index": 41,
+          "seed": 26972041,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 9,
+          "steps": 228,
+          "scenario_sha256": "929f2ca86690c6938e9a6176aa066257d508578d8b3c52419af80079b669e0dc",
+          "initial_state_sha256": "216a121336310b6bc479609911fb7cb18fc336afac7d77d4ed8d5a775d73c85d"
+        },
+        {
+          "index": 42,
+          "seed": 26972042,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 9,
+          "steps": 399,
+          "scenario_sha256": "6ede06da947d7e2797479d4692032162e09fb0e07bc5dc5b66380c1812601498",
+          "initial_state_sha256": "3112bd1e76b36e6d7cc5ac05644eed5b8a9bb7d5274b5a71365bc5f88ed1519f"
+        },
+        {
+          "index": 43,
+          "seed": 26972043,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 9,
+          "steps": 313,
+          "scenario_sha256": "99259eeb9d5911aa6468b9907b8cccccf7905a1006685ec135f6415285744c96",
+          "initial_state_sha256": "5783b3d3f2aa8ea5ae78904c2e71f4d098a9f6600b50d0034e9134beb4b878e6"
+        },
+        {
+          "index": 44,
+          "seed": 26972044,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 9,
+          "steps": 270,
+          "scenario_sha256": "a66e50c0cfa88d32de7efd94d4eef4c20d7fa94d82ed625eea8431f7e0e7eaa8",
+          "initial_state_sha256": "fa90c4de538a882dae66af2bf70b4b63a85dc0f9df0232cc4c89e15bc4795efd"
+        },
+        {
+          "index": 45,
+          "seed": 26972045,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 10,
+          "steps": 242,
+          "scenario_sha256": "58ec2f6d7cc2a2d7609232510ffcdf536b1fb83f6d23d8b306f1a46b73f96e33",
+          "initial_state_sha256": "e7399ad6f59098b1ed10745355b831fa06bd70f437cd9966e3ae6d2e6a715786"
+        },
+        {
+          "index": 46,
+          "seed": 26972046,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 10,
+          "steps": 272,
+          "scenario_sha256": "01b4969c411806ee852dc0f246a60bc73233958bce53146ddbacb2a018f5e473",
+          "initial_state_sha256": "2e32c8ac4bb192b5cd5b5674470198ca0cdc74e9ae962433ff9616e106a7c573"
+        },
+        {
+          "index": 47,
+          "seed": 26972047,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 10,
+          "steps": 223,
+          "scenario_sha256": "9a916d08aee353a0e24aef14c8b12c58d2c236fe65ff5e3db5dc4b7d2a343c2d",
+          "initial_state_sha256": "ecba3c9d3e76e70eef32539658a0a874bdbbd0ab4dbb779505ac8ef0935bebc4"
+        },
+        {
+          "index": 48,
+          "seed": 26972048,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 10,
+          "steps": 229,
+          "scenario_sha256": "c0ece6b88e85b6d33669c01cf658afe19ae4463d11e547653bd8c730a7f7efbb",
+          "initial_state_sha256": "0a9ebde7e88f7ee432a216c3d466e7337a0842875db857c8ccacdaf31068ff65"
+        },
+        {
+          "index": 49,
+          "seed": 26972049,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 11,
+          "steps": 179,
+          "scenario_sha256": "986c8660364f1481ae358e63106d5356c2d287d355b2e1e2840e7f10f6dac623",
+          "initial_state_sha256": "5849a02b74c9b530eb66fc8d61809b94eeb27a95eccb7b46678f2432baada5b6"
+        },
+        {
+          "index": 50,
+          "seed": 26972050,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 11,
+          "steps": 243,
+          "scenario_sha256": "33cacb3a316523a9ad02024c62929803a3f8d502a526ab6aa0889948d43c059d",
+          "initial_state_sha256": "79e80ffafd81859167bfd19c23176c05ae95aa4daed6574ff56dea31270590c7"
+        },
+        {
+          "index": 51,
+          "seed": 26972051,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 11,
+          "steps": 408,
+          "scenario_sha256": "85a84a9193fc655c046738e968c3cab6d833cdb9f00ed9116569874b822f4baa",
+          "initial_state_sha256": "74a4f893281e74696ff79a8349ea8882b13d0dd384932a7a9c999cc6fb14ec7f"
+        },
+        {
+          "index": 52,
+          "seed": 26972052,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 11,
+          "steps": 222,
+          "scenario_sha256": "b0390d31cf43454c896822473a1a890ae09a308b195766af87b1f81728a06253",
+          "initial_state_sha256": "6982d1d59409e24288e6fd5d811bc87f420e9b0d95be91f71aeb436991c3a006"
+        },
+        {
+          "index": 53,
+          "seed": 26972053,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 12,
+          "steps": 259,
+          "scenario_sha256": "95d1a4bcd9902153c7241b1c3d2a9b7eb5c1b9f323789cae7c8671c596e1a428",
+          "initial_state_sha256": "acd82609ed26e0473bc0d135dbd8b638b95cc3a12b5ba254ebafef4d4ec8b6c8"
+        },
+        {
+          "index": 54,
+          "seed": 26972054,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 12,
+          "steps": 427,
+          "scenario_sha256": "0a73e2b16b0010c5d604934aa0f748b5d5a1aa2e444aeccb829835ee106e3173",
+          "initial_state_sha256": "60c5716db103cf79f0d051d82369e66760323fff0bd9c0265825ecbd57330c39"
+        },
+        {
+          "index": 55,
+          "seed": 26972055,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 12,
+          "steps": 273,
+          "scenario_sha256": "89ba9c5cd9ee6e71704e8c76ea0816bef6157b3a1d4928460a0fbba5ca0d2396",
+          "initial_state_sha256": "55835e60eac09326b3bbdb7a845d6bb7f67b0d0d9cbe8c89f0b04138bfa7cc83"
+        },
+        {
+          "index": 56,
+          "seed": 26972056,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 12,
+          "steps": 263,
+          "scenario_sha256": "a98e2a86829e3e5494c2bc39943db3710ea056eb496c83c5e57a4867d873fc36",
+          "initial_state_sha256": "93e460ee66db23cebce62c450c08dcf7b91a546928c12ea20f042db0d31e15d0"
+        },
+        {
+          "index": 57,
+          "seed": 26972057,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 13,
+          "steps": 264,
+          "scenario_sha256": "75369a430ed476d262e13f6cc6a49e2f412e57ee201a4d9b7f9bb7eddd8ea30a",
+          "initial_state_sha256": "e6f63c31b40a552ebb8d35fd80f5ca547cadb15dffa7b5d44d71abc3d8c05365"
+        },
+        {
+          "index": 58,
+          "seed": 26972058,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 13,
+          "steps": 400,
+          "scenario_sha256": "355a66d93f8774c4401e83a967f376a042f4a021c4db0bc6a780f0180406d91b",
+          "initial_state_sha256": "a450ece6bc4eebcbc4e72c0fc1f77e6f1a351afc70c49415a39da745be637c75"
+        },
+        {
+          "index": 59,
+          "seed": 26972059,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 13,
+          "steps": 214,
+          "scenario_sha256": "670b8cf3bec5a4dce6c34b47c6769fd73735163749787bab16368db88717f2df",
+          "initial_state_sha256": "626540bd04caa42176141aed4eb265fa8c02932c81edcd3c5fbdf269a82ba17c"
+        },
+        {
+          "index": 60,
+          "seed": 26972060,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 13,
+          "steps": 200,
+          "scenario_sha256": "0c8b41e443ecef69fd9c9def0e870ccbe6c5b1203713a1d26a2180dfb1db6d78",
+          "initial_state_sha256": "449cab046b439e70df1886ab199d54e1800350ec50b451aa7df8ac6c5bcb1c69"
+        },
+        {
+          "index": 61,
+          "seed": 26972061,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 14,
+          "steps": 251,
+          "scenario_sha256": "8be413fce7d2ecb01049131d90bf332a105329cd893dc278deafc34a65806ce4",
+          "initial_state_sha256": "3a1de6a2133377b209cb235a4fdc1396d72f1f85685b01d4046f1c95d1bca277"
+        },
+        {
+          "index": 62,
+          "seed": 26972062,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 14,
+          "steps": 508,
+          "scenario_sha256": "77ef3c77a875455476e946c0e42d4ad7aff6fb0adc77ccffd1cc4de4567d0429",
+          "initial_state_sha256": "d702d6f95f3f446ce73b177cbd73f70cfeb40abdb05c109a3402ab871c5c3e35"
+        },
+        {
+          "index": 63,
+          "seed": 26972063,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 14,
+          "steps": 255,
+          "scenario_sha256": "8e56f8ffa8553fb463bfb3cb61eae352963de7ad1bcc7404c8f78ef3633c6e3d",
+          "initial_state_sha256": "ef2d07356eb58bafccd4a5f3099dd77d3abe7ecf91d11428790112b516eedc48"
+        },
+        {
+          "index": 64,
+          "seed": 26972064,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 14,
+          "steps": 339,
+          "scenario_sha256": "b6543bc02ac35f59dda8e9a318ec54007d5539fd2e09c8192cdbc0e0e34f2e63",
+          "initial_state_sha256": "67e297a3f7f2bd7031f357cd6dec6e68ace20c19b878f1964f3cb2e9e29058f1"
+        },
+        {
+          "index": 65,
+          "seed": 26972065,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 14,
+          "steps": 265,
+          "scenario_sha256": "60c66bc4b858ec41c5099aa807c7c2230e1c6c1dfa58a169217d0b3e62e13604",
+          "initial_state_sha256": "6bc6c0a5af9d6de4d837259de8444680632c385cfafbd38f3662d6db1ebfdec0"
+        },
+        {
+          "index": 66,
+          "seed": 26972066,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 15,
+          "steps": 370,
+          "scenario_sha256": "a56409d80d330d3db638cc4e1a62212c1dc638c4222606b464d44f4ba7f3f590",
+          "initial_state_sha256": "ab1f4f6cb23701a535e17c53b5b582ca252874fedc8406e41a4af88569f5ddd6"
+        },
+        {
+          "index": 67,
+          "seed": 26972067,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 15,
+          "steps": 228,
+          "scenario_sha256": "21e71feeb32d56540a065ecf0d73331fb08bceb54fc9cac0f83a5f0cb9c7f15f",
+          "initial_state_sha256": "02696e55d8e8b658e8f477c5223efdc417e084529d13b1c0e05989ee9f230183"
+        },
+        {
+          "index": 68,
+          "seed": 26972068,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 15,
+          "steps": 212,
+          "scenario_sha256": "3936bffde1167685c04c45065a6a0b0e6ecbfaaad981301c7079dfc77b2a1836",
+          "initial_state_sha256": "3099f5597e5587f8fff944878578b8239e1cef4d6d434c26445632dfacfacaba"
+        },
+        {
+          "index": 69,
+          "seed": 26972069,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 16,
+          "steps": 399,
+          "scenario_sha256": "463b4e61d8a4c70a7e582c782111544218c0a3782e0fc45d46bb27f7651854c2",
+          "initial_state_sha256": "18b9ffe5a81704cb1610b3770e21ebe0dbece19fd54d6ddbb533006ddb90b5d3"
+        },
+        {
+          "index": 70,
+          "seed": 26972070,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 16,
+          "steps": 198,
+          "scenario_sha256": "995c053731a62fc995fc763ae74127b16a9a67d780ec2b0289cd35d8607bfc08",
+          "initial_state_sha256": "6b362aa934b39ec115e2dff875f694f0b229db09b600ee9808d83429b1bb9143"
+        },
+        {
+          "index": 71,
+          "seed": 26972071,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 16,
+          "steps": 218,
+          "scenario_sha256": "cc6b35ea840b2c115ca2854f98f630ca27c51f5e7e1381dea3f0e135868aef66",
+          "initial_state_sha256": "c45f93410bde8a5c78ebc1c5fe1c4f4ed26e0e99f0b26212229e3ef3691fb95c"
+        },
+        {
+          "index": 72,
+          "seed": 26972072,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 16,
+          "steps": 200,
+          "scenario_sha256": "b1828c6dafa3c1dd2158276ec3a140fee9b2de7cc4800ce51fce2c68dd28872d",
+          "initial_state_sha256": "8553785a3d825d3fd5350b028ff0c7169f777aec2a85c0b17e32c3547c9bbe5c"
+        },
+        {
+          "index": 73,
+          "seed": 26972073,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 16,
+          "steps": 252,
+          "scenario_sha256": "9056960a4e6b50864e3239dc1657fb5c1360acc2ff90deec2a877575130ba4c9",
+          "initial_state_sha256": "c0c94dc9df9a455d9b2cc54aa125ec4daac79c54a32a8fc2596e5aa3be7385f4"
+        },
+        {
+          "index": 74,
+          "seed": 26972074,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 17,
+          "steps": 254,
+          "scenario_sha256": "0be1a5c48e5014145e91ddd8a71f004f2d4706c1815c9877cff3f31c0917e160",
+          "initial_state_sha256": "a8489addd7f18a51a9ed37f6aa485858a7c8a0f7babf0f58d4664cbda27b6730"
+        },
+        {
+          "index": 75,
+          "seed": 26972075,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 17,
+          "steps": 371,
+          "scenario_sha256": "c27e3787f3edbdbd3924cbfbb776f7e65526b4de2af24906c7a19c93438ccdcc",
+          "initial_state_sha256": "1b3c4ca69e758f3f63e9b6d2b273ae030e090713e4024b8e1f742c225531e90a"
+        },
+        {
+          "index": 76,
+          "seed": 26972076,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 17,
+          "steps": 224,
+          "scenario_sha256": "ae0b5728d79279702f337bd5156e65e4b1892d3a3aeed406e1e7f2859a5d88e7",
+          "initial_state_sha256": "a423206a495b0253981f10a3977850f550d382d3f25e7f7da8ad913f2e6ae972"
+        },
+        {
+          "index": 77,
+          "seed": 26972077,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 18,
+          "steps": 227,
+          "scenario_sha256": "837d4bf50d72ac22ec699bea35faa3f12ef20f8accb56f7ca55fd69b3435f83f",
+          "initial_state_sha256": "6a7ca9ed72dcf1d0f9ba18a062be68a1f0be5695fdfe3bfa3e9d606d6ca9a5d5"
+        },
+        {
+          "index": 78,
+          "seed": 26972078,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 18,
+          "steps": 341,
+          "scenario_sha256": "f9286cab28fb1d9af1b1d1ee9753b2953393b8ddbaa461eb792dd202cb965ca4",
+          "initial_state_sha256": "f58f8adb24430df0324deef52db7a05eb38cb2c615a5a9f2205106debfc53df8"
+        },
+        {
+          "index": 79,
+          "seed": 26972079,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 18,
+          "steps": 506,
+          "scenario_sha256": "836360d28c2b2086ede935cbe7ddd25e7d459fcc23ae877107e9bacf7357a200",
+          "initial_state_sha256": "ac2c8777438ae1f910a8622790abfeb745929f4bf834ebae4b139d879099e7a5"
+        },
+        {
+          "index": 80,
+          "seed": 26972080,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 18,
+          "steps": 260,
+          "scenario_sha256": "743560b749e33a8ad24a6787d757add9928b3430a346e15bce8dd094b7ff4fab",
+          "initial_state_sha256": "42663d2c1d936a104093b092999e5cbf36ae720082731b35b08906277efeef63"
+        },
+        {
+          "index": 81,
+          "seed": 26972081,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 19,
+          "steps": 222,
+          "scenario_sha256": "010f77b7e2e1a9790333dbdedbbbe2aa40270ffe2fc621b5c38b95ad3681b6e0",
+          "initial_state_sha256": "ec1f3e36170e4860d03946a7c95c144a5b9395fd5538827c7c5149a6060b96c3"
+        },
+        {
+          "index": 82,
+          "seed": 26972082,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 19,
+          "steps": 507,
+          "scenario_sha256": "ca233e9f79471736f1dee9ecdc12688823550c83d8676824d30303980ebad855",
+          "initial_state_sha256": "7c704af21a8abecc95b852953453684220c9e5638c82f26e1022ff41cecbbd34"
+        },
+        {
+          "index": 83,
+          "seed": 26972083,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 19,
+          "steps": 393,
+          "scenario_sha256": "70f57ce4de1bcadcd11596c59b26cc677fd69981e14184e8b855f1e546c22197",
+          "initial_state_sha256": "ece108b1054b9f50d8666420fa3bde6194f7010aa49aac2a68f153eeb9b68759"
+        },
+        {
+          "index": 84,
+          "seed": 26972084,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 19,
+          "steps": 316,
+          "scenario_sha256": "a0bcbcbfebc7d9614d444f9c248e6c436e74de1d6001b6cfd1c72a2166ed10b8",
+          "initial_state_sha256": "9bbbf3760428abb64131986a39b44b98e7e35a30cfdd2d89390c22028fedd932"
+        },
+        {
+          "index": 85,
+          "seed": 26972085,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 20,
+          "steps": 239,
+          "scenario_sha256": "857521605618ca27e22e2929caa1aec5a1a7049002e3ce27aae764f6af222557",
+          "initial_state_sha256": "aab97a53b0ea291073f728c7cac6573cd889c26e40248828f201f201d38cd18e"
+        },
+        {
+          "index": 86,
+          "seed": 26972086,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 20,
+          "steps": 201,
+          "scenario_sha256": "f09cc0dd9b2441fb0f433b0b0cc3891bae69726629009ceac039b5fade40a160",
+          "initial_state_sha256": "b8fe10ab498c9758168243b4b61db014ccaf89b644e0c272313f750a1b5bb6f7"
+        },
+        {
+          "index": 87,
+          "seed": 26972087,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 20,
+          "steps": 371,
+          "scenario_sha256": "64d77f7b9438a0310caf0a0c8d13f47f5312296ef5f66208cc732d881b367124",
+          "initial_state_sha256": "09b553caa9246228f960a4d9ff7f5a50c67c7589dad3ccdfb3f055af4bf51d1a"
+        },
+        {
+          "index": 88,
+          "seed": 26972088,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 20,
+          "steps": 258,
+          "scenario_sha256": "e9c0580054b6f29842054521f6fd29b77f6015a5d0b77b5d9e4b47fdd8cc725f",
+          "initial_state_sha256": "5fc52730d434482623806168d816c065e33298880363c904804414299e6d5ecf"
+        },
+        {
+          "index": 89,
+          "seed": 26972089,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 21,
+          "steps": 219,
+          "scenario_sha256": "849216f88f7fca627c325e313f781698e37bad5f3e5e7d3ab581597b9d8b2887",
+          "initial_state_sha256": "7c855cded9c03271866be7b159e02ea2a09087e2293c6f784e757c4979d7a126"
+        },
+        {
+          "index": 90,
+          "seed": 26972090,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 21,
+          "steps": 419,
+          "scenario_sha256": "e979e768c6e73d01489dd3956cdc8546814af39326c323d769beb9bf8f81b747",
+          "initial_state_sha256": "eed4394a403ec1a706de679a559bba42cedf9414ad8e38b78290190e8520b4f9"
+        },
+        {
+          "index": 91,
+          "seed": 26972091,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 21,
+          "steps": 225,
+          "scenario_sha256": "5f0af40de6f3246d72b2ce888cfc44420612636a839cba1979c7fd75685ba952",
+          "initial_state_sha256": "39eec63dc3c46e869a2e3eb596a6f44da228f39825b79e8149f609d582552ec4"
+        },
+        {
+          "index": 92,
+          "seed": 26972092,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 21,
+          "steps": 258,
+          "scenario_sha256": "df4c133c8aec7b69bbd9fb511310af2079a9e17b6dad7254192dcd9df74a2a28",
+          "initial_state_sha256": "f9b9bb8a48d5b96c68175029dfb79ebfdffc36299c7fc2ecde88f39459a71718"
+        },
+        {
+          "index": 93,
+          "seed": 26972093,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 22,
+          "steps": 381,
+          "scenario_sha256": "cce4476a2569344fa56d0b8abdfb28b8f1fbbba4ec2ec7bef7aa88dae79e8a92",
+          "initial_state_sha256": "7ca77717075b45368a125df75b0af6b6fdc8b613a6bd041bf7b14dcf88ca0b7d"
+        },
+        {
+          "index": 94,
+          "seed": 26972094,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 22,
+          "steps": 235,
+          "scenario_sha256": "dc3f487f115ea1b17e0753f5d75960e8015fa1d7224a3f10a5a721894ab07c29",
+          "initial_state_sha256": "2fd4412c151880ae47d35875e2ea39aea8136260a35ca496e34b1d4a48c5267d"
+        },
+        {
+          "index": 95,
+          "seed": 26972095,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 22,
+          "steps": 235,
+          "scenario_sha256": "1fc31f1213770b2dbaebc008a664b46a947961fb68d91eccb2fcda8b5855d311",
+          "initial_state_sha256": "ffdc97716079f7d635dc98978b191a2c8e819cdb1eeafb1448e891ce3a611421"
+        },
+        {
+          "index": 96,
+          "seed": 26972096,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 22,
+          "steps": 343,
+          "scenario_sha256": "588f627ac5773c02f2bc8918fc3816426117c5f0812eeda20c89ce2e10aeb590",
+          "initial_state_sha256": "dffdd97582f55cbf6a682c569f6f88f1fa503f9ac59bb9e9ae6463a541487a29"
+        },
+        {
+          "index": 97,
+          "seed": 26972097,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 23,
+          "steps": 169,
+          "scenario_sha256": "a5ae68c0129cf4fabf36cf86c2bf3769fa78dcf19b271150ac40d3fcccbb620a",
+          "initial_state_sha256": "19b365b6e32daebb886c86f59da6f55435308ef1c84f9e5f16d72fa6117bf9b7"
+        },
+        {
+          "index": 98,
+          "seed": 26972098,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 23,
+          "steps": 278,
+          "scenario_sha256": "a79faea018d8d280e8b757ab9b5f73fb892983e199f8368f47fd9e49591b8dc2",
+          "initial_state_sha256": "8a805b11cc918435fe6576575c0750034e7e3e771415131ca146450184958e65"
+        },
+        {
+          "index": 99,
+          "seed": 26972099,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 23,
+          "steps": 172,
+          "scenario_sha256": "2d63a1b0838773de870df7e9dbe1cc58f971d8aaf9d1bb363e65a80285b2aeae",
+          "initial_state_sha256": "b5827ad33ef1fb3b9168516229a1393c6b67cfcc4061831935f8284b963dd2d0"
+        },
+        {
+          "index": 100,
+          "seed": 26972100,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 23,
+          "steps": 272,
+          "scenario_sha256": "61de91eb73d2b5f7bf31098a9db9855eed1ca1bd0d7ac13da57313ebe7e66a0f",
+          "initial_state_sha256": "495567a59ca791fe6b16e09efa146a4149c14f94f719071071ff41058c1e6a51"
+        },
+        {
+          "index": 101,
+          "seed": 26972101,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 24,
+          "steps": 239,
+          "scenario_sha256": "de414664d6c5299a7f23c4a3eb17264bb5db0f1f8db50e516546d9451b6bd9d0",
+          "initial_state_sha256": "a734fc76e81dc530fadb206428f42bbe077e1823132b9aeef2e83a690db3a08a"
+        },
+        {
+          "index": 102,
+          "seed": 26972102,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 24,
+          "steps": 165,
+          "scenario_sha256": "26d690f89af6b704560fa21ac9333cba199dcafd84edb2330ae06f0889d1066b",
+          "initial_state_sha256": "ba6f48edefbcc6ac9c5106043e8846939c131cedd8e2d6b5fb23e514d80b6e73"
+        },
+        {
+          "index": 103,
+          "seed": 26972103,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 24,
+          "steps": 225,
+          "scenario_sha256": "8bd55ac57b8a62ecfdcd5d278c03ef015502f6c4a5c544a6b402764a03654eea",
+          "initial_state_sha256": "ee2dc1e1435c46cc42c2662c2f5a1796f9003a4d876a242e73bb34958ed1e49f"
+        },
+        {
+          "index": 104,
+          "seed": 26972104,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 24,
+          "steps": 237,
+          "scenario_sha256": "722a9a28ce90af9adb2d2ecb2da5b08197dbdc85e234579e3be09faedab7298d",
+          "initial_state_sha256": "9b2d58513da814920363dc70b7aae0e008188c0e3e83feebaa0691082e9b68c5"
+        },
+        {
+          "index": 105,
+          "seed": 26972105,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 25,
+          "steps": 230,
+          "scenario_sha256": "e9ae1e18447d06594f0d243d729e6cf5322c8bc8d10b11145ad11b0c5ac34e93",
+          "initial_state_sha256": "b98bee3076f720bfb320050b4853619c4c24cd6ec4291bfcd0ea9336b28e841a"
+        },
+        {
+          "index": 106,
+          "seed": 26972106,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 25,
+          "steps": 226,
+          "scenario_sha256": "79fee9375d72cf9540b88bf56b57a65d6cfc067e167c1a171abfde024fc97c10",
+          "initial_state_sha256": "29433d8dc6f6509864e169a0e6f9103f9af6cfa18f37c6961cbd9b9a79db4074"
+        },
+        {
+          "index": 107,
+          "seed": 26972107,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 25,
+          "steps": 201,
+          "scenario_sha256": "c064d2208d1f412de7f929669ec12f3dd57a326d812a9e3c0cbaecb0e8410034",
+          "initial_state_sha256": "4228ea5b36164687d3a722cfe7f35628f35f84728e402e9f4086a6da60012da2"
+        },
+        {
+          "index": 108,
+          "seed": 26972108,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 25,
+          "steps": 209,
+          "scenario_sha256": "a1fcd0f6a4404efea06eadc842b4619cee5962cbf3afce7269c00eb9668bff50",
+          "initial_state_sha256": "8adb6fb3d7dbae2c33b86ac10d71b7c41c5c8f72dd3dffaa58e6f28f3235de54"
+        },
+        {
+          "index": 109,
+          "seed": 26972109,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 26,
+          "steps": 179,
+          "scenario_sha256": "83141070a3fbd6e850f45cf6ef77be22e8d533264612716f021266052123a35e",
+          "initial_state_sha256": "35a4f4ef7bd86b826919d8eee3d83e92e88770231125f3179741f8d72d5f6e79"
+        },
+        {
+          "index": 110,
+          "seed": 26972110,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 26,
+          "steps": 258,
+          "scenario_sha256": "39fc192343910d990b05a20bcba70dcfcb8829f767317a016f86aca3434b795f",
+          "initial_state_sha256": "34115a179db6666999da76900e9de29270d1ac99ecba0edc12e37fa7607d4728"
+        },
+        {
+          "index": 111,
+          "seed": 26972111,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 26,
+          "steps": 140,
+          "scenario_sha256": "ba84585af7d69f78282f76b509d7fc84e74691a4047435ce1652f9031116510d",
+          "initial_state_sha256": "444e7cea44b8d0f33762ed53ba53def9b9c2e006f1d71495631f810e5e9d633e"
+        },
+        {
+          "index": 112,
+          "seed": 26972112,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 26,
+          "steps": 267,
+          "scenario_sha256": "ade19aa837b368df9ba47f5f5077ed53dee274ef1228d87e97946a1f46132c1d",
+          "initial_state_sha256": "c023d308557f03c7c548c5b5453f36150a1fdd91170b9fe41b6b7f0b7aad7692"
+        },
+        {
+          "index": 113,
+          "seed": 26972113,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 27,
+          "steps": 438,
+          "scenario_sha256": "e210a4fc05dc44d6e133edcdc170c119766ffed0b0e92c3df8d94a66921e5fb5",
+          "initial_state_sha256": "9b162c77af869e5cefce88faba75cf2055e7b2a66f625e5256c74acd42368e20"
+        },
+        {
+          "index": 114,
+          "seed": 26972114,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 27,
+          "steps": 301,
+          "scenario_sha256": "c325875f175d3bea6de96c5e5e7229ae4b541fea2e76c8177d293bc9b08823ed",
+          "initial_state_sha256": "f539283920098a7760c348a5ce4fe915014b7e973e21e45796145c9dd8a9ade2"
+        },
+        {
+          "index": 115,
+          "seed": 26972115,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 27,
+          "steps": 211,
+          "scenario_sha256": "695dc5208d1ca37930afbb88f393e0747c614c7dfdf3f9d6bcd2a000681818fa",
+          "initial_state_sha256": "93a6b4e18806cd57974fb29e9731ad15ddeba413592a1d7e329bd79168676fa6"
+        },
+        {
+          "index": 116,
+          "seed": 26972116,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 27,
+          "steps": 294,
+          "scenario_sha256": "e14d490cd080e718514a682139cd1485188c2bf79635a9a7d747473d60a514d5",
+          "initial_state_sha256": "4bc3ccb3d02f69dcb15a3a720f755ae4bf622632a9d1e09953b07e6683f334db"
+        },
+        {
+          "index": 117,
+          "seed": 26972117,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 28,
+          "steps": 600,
+          "scenario_sha256": "dfbed768dba8ee78beff7c292461c1d65c67cce1f1c1922e5dd267acc87b8095",
+          "initial_state_sha256": "26c4cbd11ec6eaf2eee973e86cbda67a904256b93798dadf81526c97e191e325"
+        },
+        {
+          "index": 118,
+          "seed": 26972118,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 28,
+          "steps": 344,
+          "scenario_sha256": "047e828898264e57df4eeb0f002a4700c616a92161f06098bb583f0e11a6d105",
+          "initial_state_sha256": "3ea9ab645e0aabd066daed00d694867245bab14fa7bd85cb4ebeaef65523a6ad"
+        },
+        {
+          "index": 119,
+          "seed": 26972119,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 28,
+          "steps": 196,
+          "scenario_sha256": "f9c1d99ba1ac5600fd44207ad7201322813da99a82971a45096e1a073cf89b21",
+          "initial_state_sha256": "bf05433431e62bcb0dcb42b5f03472f1ba3371256cda8d8674f628d5504ae7a8"
+        },
+        {
+          "index": 120,
+          "seed": 26972120,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 28,
+          "steps": 444,
+          "scenario_sha256": "9aee8cb5101190ae74bce11d2d948cb513426af94118fb0a60de468abe372bdf",
+          "initial_state_sha256": "f1de43c029f27931585c2ee53dbb5314a4da28d5e34a804f97d99424dfaa048c"
+        },
+        {
+          "index": 121,
+          "seed": 26972121,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 29,
+          "steps": 440,
+          "scenario_sha256": "a647d5a9f2297a1d9e5e8ae4b8f44de25b850fe5e4517937f2ee6c7eb46e3a3d",
+          "initial_state_sha256": "8bcb945c5640ae71816aebb10d70a910592428ef691e79820c7e5052778ce44d"
+        },
+        {
+          "index": 122,
+          "seed": 26972122,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 29,
+          "steps": 236,
+          "scenario_sha256": "00a0e927e79db1954bfc21323709f6708ac25c2d516764d2321ca0bdf7ea2e91",
+          "initial_state_sha256": "2b7950bb8a32d31c9f5d1fb465a7889fa2745ed0c30ad9873ba50edcd048f5dc"
+        },
+        {
+          "index": 123,
+          "seed": 26972123,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 29,
+          "steps": 156,
+          "scenario_sha256": "05bfbe97b934db8e34ea595af23eb3cd953d33ab6b25f57956a2ba87ea7c4521",
+          "initial_state_sha256": "99012abc4907e4d4392b1659bd87f5b634535512a44cccd7baea9e486871ce06"
+        },
+        {
+          "index": 124,
+          "seed": 26972124,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 29,
+          "steps": 430,
+          "scenario_sha256": "10431e397ba59b403b08647aa45b594978a7995ffaa347d788538150441b0025",
+          "initial_state_sha256": "3fd706878bd909affa25fb3b2ff60fd8526a4f48dcffa5fed11de9002a5cb657"
+        },
+        {
+          "index": 125,
+          "seed": 26972125,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 30,
+          "steps": 198,
+          "scenario_sha256": "88a2d87ecf15338964d905f5d2d8e54afc141b2db823867889e764e2e3bc3eaa",
+          "initial_state_sha256": "d5fdb5910ec7b2fc6e3c86bfc426d497970dbb55b0d4228fbc25e54c98694101"
+        },
+        {
+          "index": 126,
+          "seed": 26972126,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 30,
+          "steps": 240,
+          "scenario_sha256": "fbdd56ce0123e64cf988e08249aaa65875d0b2c4286c7b4ffb190f1c5666a0c9",
+          "initial_state_sha256": "7f1ec0fc09f0b91b40e618b603c70cc3d4d168a004d3b6751aa52392605798d3"
+        },
+        {
+          "index": 127,
+          "seed": 26972127,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 30,
+          "steps": 184,
+          "scenario_sha256": "05c535d27dbcac1eaf32da0a3bb87c8ee5ed9652d078ad60b33ee9de06799a1d",
+          "initial_state_sha256": "b0c1527f71ec2123d16c166e74f7d97a81c023382c7e6b65c0bfec0e9c9cf6be"
+        },
+        {
+          "index": 128,
+          "seed": 26972128,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 30,
+          "steps": 258,
+          "scenario_sha256": "5c999f2c9c7bd3543607b70ebc62453a9cd661928be3e327c778ec46fcef402a",
+          "initial_state_sha256": "f453170da7f831fca1f53f7eba1f4c4bd2781312cc8de86fe159e88d00bd0c2e"
+        },
+        {
+          "index": 129,
+          "seed": 26972129,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 31,
+          "steps": 264,
+          "scenario_sha256": "873e5ff0a9ec8de8120815ef460f33d56bf35a96ed672978d7ea52b9bad70ebe",
+          "initial_state_sha256": "4cb300fe3641f0db38098022410085925080a8aee898bdfbf47118fdc418e9e7"
+        },
+        {
+          "index": 130,
+          "seed": 26972130,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 31,
+          "steps": 178,
+          "scenario_sha256": "7477670ac2a8966e5a5e5f7e1ca3067699abd52f9bc1fb69dad6932856630f25",
+          "initial_state_sha256": "250a07bf6ed90d5196fbfa6c21d82c8ea18cd6b45eb4bebaed08445be1d09cdf"
+        },
+        {
+          "index": 131,
+          "seed": 26972131,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 31,
+          "steps": 407,
+          "scenario_sha256": "926fbef1ce1ddeeaed34ae2704383998fcfa72c7976ce8dae2ddf148238fc9f1",
+          "initial_state_sha256": "a879e829d5fc61a8c22512fb9bc807f0d15d7e8cf0dff295258eba996edd31c7"
+        }
+      ]
+    },
+    "O1_raw": {
+      "opponent_color_counts": {
+        "H4/Blue": 33,
+        "H4/Red": 33,
+        "FrozenL50/Blue": 32,
+        "FrozenL50/Red": 32
+      },
+      "completed_matches": 130,
+      "raw_utility_outside_unit_interval_episodes": 0,
+      "max_absolute_raw_utility": 0.9486666666666665,
+      "mean_absolute_raw_utility": 0.559499672650125,
+      "unit_magnitude_shrunk_episodes": 130,
+      "sign_disagreement_vs_legacy_episodes": 0,
+      "training_scores_not_controlled_evaluation": {
+        "H4/Blue": {
+          "n": 33,
+          "mean": 0.5715020535020535
+        },
+        "H4/Red": {
+          "n": 33,
+          "mean": 0.5765376633170751
+        },
+        "FrozenL50/Blue": {
+          "n": 32,
+          "mean": 0.5575340909090909
+        },
+        "FrozenL50/Red": {
+          "n": 32,
+          "mean": 0.5520207656926407
+        }
+      },
+      "train_args": {
+        "auto_adjust_eval_rate": false,
+        "auto_tune_lr": false,
+        "batch_size": 4,
+        "burn_in_steps": 16,
+        "checkpoint_interval": 1,
+        "compress_steps": 16,
+        "default_lr": 0.0001,
+        "deterministic": {
+          "e": 0.1,
+          "g": 0.1
+        },
+        "entropy_regularization": 0.004,
+        "entropy_regularization_decay": 0.1,
+        "epochs": -1,
+        "eval_rate": 0.0,
+        "exploration_config": {
+          "alpha": 7.0,
+          "cycle": 16,
+          "eps_decay": -1,
+          "eps_end": 0.4,
+          "eps_start": 0.4,
+          "only_one_explorer_per_policy": false,
+          "use_exploration": true
+        },
+        "forward_steps": 64,
+        "gamma": 0.997,
+        "imitation_beta": 0.6,
+        "imitation_kl_threshold": 1.0,
+        "imitation_loss_scale": 1.0,
+        "imitation_loss_threshold": 1.0,
+        "lambda": 0.7,
+        "match_monitor_class": "TwoTeamCombatMatchMonitor",
+        "minimum_episodes": 4,
+        "node_designation": null,
+        "num_batchers": 1,
+        "num_gpus": 1,
+        "observation": false,
+        "policy_target": "UPGO",
+        "policy_to_imitate": [],
+        "policy_to_train": "Learner",
+        "prioritized_replay": true,
+        "record_hidden_in": false,
+        "replay_buffer_config": {
+          "alpha": 0.6,
+          "beta": 0.4,
+          "beta_decay": 6000000,
+          "calc_initial_priority": false,
+          "capacity": 20000,
+          "discard_untrainable_players": true,
+          "eps": 1e-08,
+          "eta": 0.9,
+          "ignore_noaction_timesteps": true,
+          "independent_replay_for_each_player": true,
+          "maximum_episodes": 64,
+          "node_designation": null,
+          "priority_target": "SAME",
+          "store_interval": 1
+        },
+        "seed": 26972000,
+        "separate_policy_gradients": false,
+        "time_limit": 10800,
+        "turn_based_training": false,
+        "update_episodes": 4,
+        "value_target": "TD",
+        "worker": {
+          "num_parallel": 2
+        },
+        "worker_options": {
+          "num_cpus": 0.5
+        },
+        "actor_return_weight": 1,
+        "r1_replay_seed": 26976002,
+        "r1_capture_smoke": false
+      },
+      "arm_report": {
+        "completed_matches": 130,
+        "elapsed_seconds": 10866.548933136,
+        "epoch": 31,
+        "gpu_uuid": "aadebe2f-9837-cad7-fe14-4cb11d3bc63d",
+        "issued_matches": 130,
+        "normal_shutdown": true,
+        "optimizer_updates": 14486,
+        "replay": {
+          "last_policy_map": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "Learner"
+          ],
+          "records": 520,
+          "total_data_count": 92777,
+          "untrainable_records": 0
+        },
+        "status": "finished"
+      },
+      "episodes": [
+        {
+          "index": 0,
+          "seed": 26972000,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 209,
+          "scenario_sha256": "4ab4aa701ab464b35f0380bb698cc91357062eca82323a4a6bb1f9659e86d5b8",
+          "initial_state_sha256": "7e630f6fde49aa5f277157c164549e70604242d357b060245481ac380e39063c"
+        },
+        {
+          "index": 1,
+          "seed": 26972001,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 250,
+          "scenario_sha256": "30254c2eb15e01df45c0a3dc25d638cdab1d90b529dad46df74321d0c2697757",
+          "initial_state_sha256": "719479125fc7f88c1b630faa6d2f56722b292c0e65fa5829adb1412846684501"
+        },
+        {
+          "index": 2,
+          "seed": 26972002,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 315,
+          "scenario_sha256": "ccac3f75718d315389c91fc85ad915ccdaae39ad2f50cb361ddca6e5fbce7b40",
+          "initial_state_sha256": "cfc75287c8ebfb153d8dc9611a9622ce6ba29a25b1d253bbc30552ce6931df3e"
+        },
+        {
+          "index": 3,
+          "seed": 26972003,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 306,
+          "scenario_sha256": "3dd1b6e616945554f2915b8d7b50f62b80dbfcbd5a246ec8c42b6fbefbd2f405",
+          "initial_state_sha256": "64b196c0c1248c9b827b9a29ac9b51c1ef5542cb5436774390d3e9d3c2710ef9"
+        },
+        {
+          "index": 4,
+          "seed": 26972004,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 195,
+          "scenario_sha256": "e5a25d7110356769e03d6052e19cec22007b78f4ab1d9688615ffa6eaf6bddb5",
+          "initial_state_sha256": "01902ed3fefb0d9593207e334f66d9963b7063073929d7549a46c2c0656ce0e8"
+        },
+        {
+          "index": 5,
+          "seed": 26972005,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 251,
+          "scenario_sha256": "6a06cfd8502cba51c65f685898a077378f223d2e40e246490491f7171aea571d",
+          "initial_state_sha256": "188ae7bca0740b0b39794281b07bce61be1a2b99b5a6243d8e22ded1e2f02f37"
+        },
+        {
+          "index": 6,
+          "seed": 26972006,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 323,
+          "scenario_sha256": "7d3ef835215de172e8b383905064240649e85088d34fcfc6408cb1f591f214f1",
+          "initial_state_sha256": "dff7a1adad2e70ccbc7a5380d62937df13ae6ebda1fb8d928ab8e48aae517d55"
+        },
+        {
+          "index": 7,
+          "seed": 26972007,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 268,
+          "scenario_sha256": "f530157a2faf57c6c01fbf058b28500db12b26853ab356d5ea01698e3e25df83",
+          "initial_state_sha256": "eefd6597864e30c045a6a9e1eb26c38f92463be09df597def07ed7def63b1b2d"
+        },
+        {
+          "index": 8,
+          "seed": 26972008,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 0,
+          "steps": 312,
+          "scenario_sha256": "3e44a0d7114674e5b6d199eed2a167f9120a3de70e4205078232dd70a7d997d4",
+          "initial_state_sha256": "4777a2738a6f14f326d36a1a3f96e4becfe0c04523cee590e2678713b3d4c064"
+        },
+        {
+          "index": 9,
+          "seed": 26972009,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 0,
+          "steps": 197,
+          "scenario_sha256": "3219ae8d862413e0e3d9184f4826c43c4718f03fe986dfdd12d66a5bbdd19dee",
+          "initial_state_sha256": "16d85c421c33e96a71e97ea66704ced3094bc9dfeff7bd2dc58918e11ba263f9"
+        },
+        {
+          "index": 10,
+          "seed": 26972010,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 1,
+          "steps": 308,
+          "scenario_sha256": "4ade8d9a0e09937cc914a1e2e3a9d776c877cadf67d0fd611a9947d452362e4d",
+          "initial_state_sha256": "2366d1dfa4f3afa3820bd41d7cc14dccb32fc1e4f32fb79df5af4ecb237cfd20"
+        },
+        {
+          "index": 11,
+          "seed": 26972011,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 1,
+          "steps": 420,
+          "scenario_sha256": "99b7f6865f285a20a4f4b465c47689e1df76ebe71514834bfde917842005fea4",
+          "initial_state_sha256": "ce7a4632985e1a3c07797010d371008ba73d2ba763fdf46982c565f84ce8024c"
+        },
+        {
+          "index": 12,
+          "seed": 26972012,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 1,
+          "steps": 304,
+          "scenario_sha256": "2176f1da8e94243703e940123f47ae8186b70de39d40a87461a00b9d86abf079",
+          "initial_state_sha256": "5d07dbaa9390eada691fd847d7e7557719dfb5a77bc64e4e72d83dc486268583"
+        },
+        {
+          "index": 13,
+          "seed": 26972013,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 1,
+          "steps": 267,
+          "scenario_sha256": "fa7ff40f4dcaa1463d916eb772a4a99a8563a35af95fd799478c9d6272d7f781",
+          "initial_state_sha256": "be8bf82f012f3da915e52e373ed040968c26d04edada972b7bd6212802037357"
+        },
+        {
+          "index": 14,
+          "seed": 26972014,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 2,
+          "steps": 214,
+          "scenario_sha256": "772d147ffb53c7eb2bc22b52447129aa1bc74f254a60f6424d62d2a28c0e39af",
+          "initial_state_sha256": "530ffdb2b3aa3fbdd51929ef8aa643627957ba3f792554fc302a2b3d8f66f81f"
+        },
+        {
+          "index": 15,
+          "seed": 26972015,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 2,
+          "steps": 234,
+          "scenario_sha256": "f1e8dac58ae0b6d98872b0da9c2c8ec059e31f780ff34b77f897b0e86c2a699c",
+          "initial_state_sha256": "dbbf0528e7906807d5acab0e5a85dbf97d50bd0a5ecf155fd6e0cfd797b486cb"
+        },
+        {
+          "index": 16,
+          "seed": 26972016,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 2,
+          "steps": 244,
+          "scenario_sha256": "14a2775c7cf279bf1929da4058712faa1a7497240b4022aec33f9f384d21ac9d",
+          "initial_state_sha256": "dc79d226a3f98a0442bfbac0ea804320b762d0689472b80a870e2b3c95fece09"
+        },
+        {
+          "index": 17,
+          "seed": 26972017,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 3,
+          "steps": 507,
+          "scenario_sha256": "42df77ac8c76c3df9cde311e05ba907af3e07639ed271247359517f4282301f9",
+          "initial_state_sha256": "67841849c2666be5b2bf7c8a85679190fda60cc432b9b5057cec0f2c69c75d82"
+        },
+        {
+          "index": 18,
+          "seed": 26972018,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 3,
+          "steps": 273,
+          "scenario_sha256": "4150e996319e46c93db161d563431f6a85225d9043dfb8874e9dfb51369f1cc7",
+          "initial_state_sha256": "136eaf8ab37608a6ce73158e445db3ff31a572f2a7a305a5da5e39e9534b3170"
+        },
+        {
+          "index": 19,
+          "seed": 26972019,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 3,
+          "steps": 276,
+          "scenario_sha256": "f8814025d14aade9e9cad49202db9aa3c5041e72d160f15a0382a21f67fed20a",
+          "initial_state_sha256": "ee6e714c2510d335c5a208f87fb2659ffd34560df866a59ac50cf91155c66d89"
+        },
+        {
+          "index": 20,
+          "seed": 26972020,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 3,
+          "steps": 322,
+          "scenario_sha256": "d9bb606a2f75b6b44c59b273410194e0bfb0bbac342048910613ec03db4a6f68",
+          "initial_state_sha256": "4cd95ddcd4e48930c117b3105f9d5ce7c5ee2968a376c7af23907d095a54f8c6"
+        },
+        {
+          "index": 21,
+          "seed": 26972021,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 4,
+          "steps": 228,
+          "scenario_sha256": "761ff888b4323515a5dd58998da4d36052ccb92c8145111eeb7d2fbd3d72888a",
+          "initial_state_sha256": "4f0213e4305e0e87937b73ab1424ce51428a0c91b22324c808acd8283f1c2e59"
+        },
+        {
+          "index": 22,
+          "seed": 26972022,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 4,
+          "steps": 349,
+          "scenario_sha256": "3eacaaea1aa46225498086040cb7a56178d105b99660129980d506ebe1797fdb",
+          "initial_state_sha256": "35eb36e8767bcb8d3c7d3eb67ceb630f3147bc7efa4d03f3f64ce530084ca8a4"
+        },
+        {
+          "index": 23,
+          "seed": 26972023,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 4,
+          "steps": 212,
+          "scenario_sha256": "879a240bbfcf87defed03c0fc1f204919ff31c8775916558f7d87ddd2156884a",
+          "initial_state_sha256": "8ae053e7c8345832f22c58e995bbeef68e3550cb21242c942866220ecfc41313"
+        },
+        {
+          "index": 24,
+          "seed": 26972024,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 4,
+          "steps": 245,
+          "scenario_sha256": "18be48b4890b57997846920e08e12d503208903e1137cddda11b264eee4b1047",
+          "initial_state_sha256": "ebcf96c0bd7378cd3aea74922b8b8a63f9ff73c8fa1e465f15842c6e981e1709"
+        },
+        {
+          "index": 25,
+          "seed": 26972025,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 5,
+          "steps": 259,
+          "scenario_sha256": "8c6a2f78a2862a6e1c4f929eaf0a51cabf5729e53801e1b45dcb850945e8cd8b",
+          "initial_state_sha256": "6e23faba538971442220d37f9ca4035e6ba7347740587da8f770d689e66fd3c7"
+        },
+        {
+          "index": 26,
+          "seed": 26972026,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 5,
+          "steps": 294,
+          "scenario_sha256": "a9ca9dfd6d412cbcba4f5c5607ec53b1e6506a6a1f2b2bd81b9a7d4c1cfcdc15",
+          "initial_state_sha256": "562a87870078aced87d47b01909060fd29692c6a9a3d1a1ce558b8c6cf573895"
+        },
+        {
+          "index": 27,
+          "seed": 26972027,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 5,
+          "steps": 161,
+          "scenario_sha256": "bdb69c1a0282340058dc55e803eb71f9464ff612af8743824348062d9e28b086",
+          "initial_state_sha256": "7f95d154143d686bb197c44a5c8b04e464e530ac34b8a247a58b8dbd0845488b"
+        },
+        {
+          "index": 28,
+          "seed": 26972028,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 5,
+          "steps": 244,
+          "scenario_sha256": "d00287045cc0d7ab21573088c1f8d1f288fffe63f97271d7ad09dcabbf510cd5",
+          "initial_state_sha256": "53d7b79a974f1ecefbb822faa80c0436c293e4500a7e51a1908f12fa70a6d4e0"
+        },
+        {
+          "index": 29,
+          "seed": 26972029,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 6,
+          "steps": 239,
+          "scenario_sha256": "a93c7bfd3a08d023a8dbc1d12dd7e173efe5c8f1d9ba8092018e875608c6cc9d",
+          "initial_state_sha256": "f081e7407e729949ba5bb94d46a9f91af6d55371f42ae534c280ed77fbff66d5"
+        },
+        {
+          "index": 30,
+          "seed": 26972030,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 6,
+          "steps": 261,
+          "scenario_sha256": "bc2a548107feed02ba95bfbcea01d1779d7e86bf4e31a3466f6860a735ad96e9",
+          "initial_state_sha256": "25677ef733fa087bfd8c82664bdc1485c6658e6547be000ddec3ffdb2263e2a0"
+        },
+        {
+          "index": 31,
+          "seed": 26972031,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 6,
+          "steps": 188,
+          "scenario_sha256": "ce89e140bf5ba19464a1f88d7863ab7e85b9638f0767c0d18b095f0321739075",
+          "initial_state_sha256": "010c3b38f3688adc6be04afa1571ee823a565b7d6552dcf0eb4f547695cbfb66"
+        },
+        {
+          "index": 32,
+          "seed": 26972032,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 6,
+          "steps": 253,
+          "scenario_sha256": "1a1300277564c00d3aad29fcfad1707da83fe21581183b6b005b7d8351d4727a",
+          "initial_state_sha256": "66760ac381de53af6299c32d8c52b31b312d963d00b407b298086bf8f7cfc128"
+        },
+        {
+          "index": 33,
+          "seed": 26972033,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 7,
+          "steps": 247,
+          "scenario_sha256": "401d0a04cc35787d3536f1192954c82cb81ec255b9b1f4ad6de66867798f36b7",
+          "initial_state_sha256": "c95fbb276721ca2680c2427eba77cb55067a1167ed56884e2e8a14ab2686352e"
+        },
+        {
+          "index": 34,
+          "seed": 26972034,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 7,
+          "steps": 171,
+          "scenario_sha256": "b41362a1d6351b5c85377a873cbb3e503f15c53823c5c2032e1f45cd6d446f68",
+          "initial_state_sha256": "5edc1b23a07b2e594044c96660d61d3f69ae412f44ee74134895de659b76f0ed"
+        },
+        {
+          "index": 35,
+          "seed": 26972035,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 7,
+          "steps": 383,
+          "scenario_sha256": "8fc587c4128e55b1893724f8a89ef3a7ba0333c6c60a3076c31de2a190e06ba5",
+          "initial_state_sha256": "2e6ad6f224a48f8230ac578f70f131843d94db8c010eb3145bdfbdf23519e722"
+        },
+        {
+          "index": 36,
+          "seed": 26972036,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 7,
+          "steps": 225,
+          "scenario_sha256": "c1643e7ec059a437545d3b9cc12274bfcbe89c9a3e6f2e3c8f79129aa14dc149",
+          "initial_state_sha256": "9e82867e8b05c942833616d56269e17259daa0e79c8032b40765bb51b4b53a47"
+        },
+        {
+          "index": 37,
+          "seed": 26972037,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 8,
+          "steps": 397,
+          "scenario_sha256": "1e7fe5006bef5c9d3eb49899dd6f67bc42a69f3ed062ae55110f86bfbf3a7bcd",
+          "initial_state_sha256": "e76353d6c940b4414c242b5ae97126db6cc4217401bad9265e9663d14e7e6f25"
+        },
+        {
+          "index": 38,
+          "seed": 26972038,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 8,
+          "steps": 343,
+          "scenario_sha256": "8f57783ec118d80460c4a9a4bd5a4e8c26e21300421738273c77572a0fe83f78",
+          "initial_state_sha256": "9283d8cd0067ddcefaedb0d018f11379f27bf0948fb222061765ed1ec4e91110"
+        },
+        {
+          "index": 39,
+          "seed": 26972039,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 8,
+          "steps": 183,
+          "scenario_sha256": "57b3d56b34d38df35da809d4e1c8f0f4b1f52be838c9cf212903ec48e3675412",
+          "initial_state_sha256": "db6af9f46bcbebf837afbeac6b1b5d8c25dbbc79366ac1ae53a59cbbe24ed8d1"
+        },
+        {
+          "index": 40,
+          "seed": 26972040,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 8,
+          "steps": 190,
+          "scenario_sha256": "ae002a65f776e23a76db49088b16ad6e2b76baa4da7c04591def3a6ff1028a1a",
+          "initial_state_sha256": "cefc9a64ad8f02da282c8ecf08838b1178ab9d6e5c3ca804d359904c4ab57417"
+        },
+        {
+          "index": 41,
+          "seed": 26972041,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 9,
+          "steps": 187,
+          "scenario_sha256": "929f2ca86690c6938e9a6176aa066257d508578d8b3c52419af80079b669e0dc",
+          "initial_state_sha256": "216a121336310b6bc479609911fb7cb18fc336afac7d77d4ed8d5a775d73c85d"
+        },
+        {
+          "index": 42,
+          "seed": 26972042,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 9,
+          "steps": 344,
+          "scenario_sha256": "6ede06da947d7e2797479d4692032162e09fb0e07bc5dc5b66380c1812601498",
+          "initial_state_sha256": "3112bd1e76b36e6d7cc5ac05644eed5b8a9bb7d5274b5a71365bc5f88ed1519f"
+        },
+        {
+          "index": 43,
+          "seed": 26972043,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 9,
+          "steps": 166,
+          "scenario_sha256": "99259eeb9d5911aa6468b9907b8cccccf7905a1006685ec135f6415285744c96",
+          "initial_state_sha256": "5783b3d3f2aa8ea5ae78904c2e71f4d098a9f6600b50d0034e9134beb4b878e6"
+        },
+        {
+          "index": 44,
+          "seed": 26972044,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 9,
+          "steps": 317,
+          "scenario_sha256": "a66e50c0cfa88d32de7efd94d4eef4c20d7fa94d82ed625eea8431f7e0e7eaa8",
+          "initial_state_sha256": "fa90c4de538a882dae66af2bf70b4b63a85dc0f9df0232cc4c89e15bc4795efd"
+        },
+        {
+          "index": 45,
+          "seed": 26972045,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 10,
+          "steps": 265,
+          "scenario_sha256": "58ec2f6d7cc2a2d7609232510ffcdf536b1fb83f6d23d8b306f1a46b73f96e33",
+          "initial_state_sha256": "e7399ad6f59098b1ed10745355b831fa06bd70f437cd9966e3ae6d2e6a715786"
+        },
+        {
+          "index": 46,
+          "seed": 26972046,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 10,
+          "steps": 246,
+          "scenario_sha256": "01b4969c411806ee852dc0f246a60bc73233958bce53146ddbacb2a018f5e473",
+          "initial_state_sha256": "2e32c8ac4bb192b5cd5b5674470198ca0cdc74e9ae962433ff9616e106a7c573"
+        },
+        {
+          "index": 47,
+          "seed": 26972047,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 10,
+          "steps": 232,
+          "scenario_sha256": "9a916d08aee353a0e24aef14c8b12c58d2c236fe65ff5e3db5dc4b7d2a343c2d",
+          "initial_state_sha256": "ecba3c9d3e76e70eef32539658a0a874bdbbd0ab4dbb779505ac8ef0935bebc4"
+        },
+        {
+          "index": 48,
+          "seed": 26972048,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 10,
+          "steps": 229,
+          "scenario_sha256": "c0ece6b88e85b6d33669c01cf658afe19ae4463d11e547653bd8c730a7f7efbb",
+          "initial_state_sha256": "0a9ebde7e88f7ee432a216c3d466e7337a0842875db857c8ccacdaf31068ff65"
+        },
+        {
+          "index": 49,
+          "seed": 26972049,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 11,
+          "steps": 267,
+          "scenario_sha256": "986c8660364f1481ae358e63106d5356c2d287d355b2e1e2840e7f10f6dac623",
+          "initial_state_sha256": "5849a02b74c9b530eb66fc8d61809b94eeb27a95eccb7b46678f2432baada5b6"
+        },
+        {
+          "index": 50,
+          "seed": 26972050,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 11,
+          "steps": 327,
+          "scenario_sha256": "33cacb3a316523a9ad02024c62929803a3f8d502a526ab6aa0889948d43c059d",
+          "initial_state_sha256": "79e80ffafd81859167bfd19c23176c05ae95aa4daed6574ff56dea31270590c7"
+        },
+        {
+          "index": 51,
+          "seed": 26972051,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 11,
+          "steps": 223,
+          "scenario_sha256": "85a84a9193fc655c046738e968c3cab6d833cdb9f00ed9116569874b822f4baa",
+          "initial_state_sha256": "74a4f893281e74696ff79a8349ea8882b13d0dd384932a7a9c999cc6fb14ec7f"
+        },
+        {
+          "index": 52,
+          "seed": 26972052,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 11,
+          "steps": 266,
+          "scenario_sha256": "b0390d31cf43454c896822473a1a890ae09a308b195766af87b1f81728a06253",
+          "initial_state_sha256": "6982d1d59409e24288e6fd5d811bc87f420e9b0d95be91f71aeb436991c3a006"
+        },
+        {
+          "index": 53,
+          "seed": 26972053,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 12,
+          "steps": 264,
+          "scenario_sha256": "95d1a4bcd9902153c7241b1c3d2a9b7eb5c1b9f323789cae7c8671c596e1a428",
+          "initial_state_sha256": "acd82609ed26e0473bc0d135dbd8b638b95cc3a12b5ba254ebafef4d4ec8b6c8"
+        },
+        {
+          "index": 54,
+          "seed": 26972054,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 12,
+          "steps": 201,
+          "scenario_sha256": "0a73e2b16b0010c5d604934aa0f748b5d5a1aa2e444aeccb829835ee106e3173",
+          "initial_state_sha256": "60c5716db103cf79f0d051d82369e66760323fff0bd9c0265825ecbd57330c39"
+        },
+        {
+          "index": 55,
+          "seed": 26972055,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 12,
+          "steps": 205,
+          "scenario_sha256": "89ba9c5cd9ee6e71704e8c76ea0816bef6157b3a1d4928460a0fbba5ca0d2396",
+          "initial_state_sha256": "55835e60eac09326b3bbdb7a845d6bb7f67b0d0d9cbe8c89f0b04138bfa7cc83"
+        },
+        {
+          "index": 56,
+          "seed": 26972056,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 12,
+          "steps": 340,
+          "scenario_sha256": "a98e2a86829e3e5494c2bc39943db3710ea056eb496c83c5e57a4867d873fc36",
+          "initial_state_sha256": "93e460ee66db23cebce62c450c08dcf7b91a546928c12ea20f042db0d31e15d0"
+        },
+        {
+          "index": 57,
+          "seed": 26972057,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 13,
+          "steps": 196,
+          "scenario_sha256": "75369a430ed476d262e13f6cc6a49e2f412e57ee201a4d9b7f9bb7eddd8ea30a",
+          "initial_state_sha256": "e6f63c31b40a552ebb8d35fd80f5ca547cadb15dffa7b5d44d71abc3d8c05365"
+        },
+        {
+          "index": 58,
+          "seed": 26972058,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 13,
+          "steps": 331,
+          "scenario_sha256": "355a66d93f8774c4401e83a967f376a042f4a021c4db0bc6a780f0180406d91b",
+          "initial_state_sha256": "a450ece6bc4eebcbc4e72c0fc1f77e6f1a351afc70c49415a39da745be637c75"
+        },
+        {
+          "index": 59,
+          "seed": 26972059,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 13,
+          "steps": 318,
+          "scenario_sha256": "670b8cf3bec5a4dce6c34b47c6769fd73735163749787bab16368db88717f2df",
+          "initial_state_sha256": "626540bd04caa42176141aed4eb265fa8c02932c81edcd3c5fbdf269a82ba17c"
+        },
+        {
+          "index": 60,
+          "seed": 26972060,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 13,
+          "steps": 182,
+          "scenario_sha256": "0c8b41e443ecef69fd9c9def0e870ccbe6c5b1203713a1d26a2180dfb1db6d78",
+          "initial_state_sha256": "449cab046b439e70df1886ab199d54e1800350ec50b451aa7df8ac6c5bcb1c69"
+        },
+        {
+          "index": 61,
+          "seed": 26972061,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 14,
+          "steps": 325,
+          "scenario_sha256": "8be413fce7d2ecb01049131d90bf332a105329cd893dc278deafc34a65806ce4",
+          "initial_state_sha256": "3a1de6a2133377b209cb235a4fdc1396d72f1f85685b01d4046f1c95d1bca277"
+        },
+        {
+          "index": 62,
+          "seed": 26972062,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 14,
+          "steps": 381,
+          "scenario_sha256": "77ef3c77a875455476e946c0e42d4ad7aff6fb0adc77ccffd1cc4de4567d0429",
+          "initial_state_sha256": "d702d6f95f3f446ce73b177cbd73f70cfeb40abdb05c109a3402ab871c5c3e35"
+        },
+        {
+          "index": 63,
+          "seed": 26972063,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 14,
+          "steps": 177,
+          "scenario_sha256": "8e56f8ffa8553fb463bfb3cb61eae352963de7ad1bcc7404c8f78ef3633c6e3d",
+          "initial_state_sha256": "ef2d07356eb58bafccd4a5f3099dd77d3abe7ecf91d11428790112b516eedc48"
+        },
+        {
+          "index": 64,
+          "seed": 26972064,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 14,
+          "steps": 370,
+          "scenario_sha256": "b6543bc02ac35f59dda8e9a318ec54007d5539fd2e09c8192cdbc0e0e34f2e63",
+          "initial_state_sha256": "67e297a3f7f2bd7031f357cd6dec6e68ace20c19b878f1964f3cb2e9e29058f1"
+        },
+        {
+          "index": 65,
+          "seed": 26972065,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 15,
+          "steps": 264,
+          "scenario_sha256": "60c66bc4b858ec41c5099aa807c7c2230e1c6c1dfa58a169217d0b3e62e13604",
+          "initial_state_sha256": "6bc6c0a5af9d6de4d837259de8444680632c385cfafbd38f3662d6db1ebfdec0"
+        },
+        {
+          "index": 66,
+          "seed": 26972066,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 15,
+          "steps": 323,
+          "scenario_sha256": "a56409d80d330d3db638cc4e1a62212c1dc638c4222606b464d44f4ba7f3f590",
+          "initial_state_sha256": "ab1f4f6cb23701a535e17c53b5b582ca252874fedc8406e41a4af88569f5ddd6"
+        },
+        {
+          "index": 67,
+          "seed": 26972067,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 15,
+          "steps": 179,
+          "scenario_sha256": "21e71feeb32d56540a065ecf0d73331fb08bceb54fc9cac0f83a5f0cb9c7f15f",
+          "initial_state_sha256": "02696e55d8e8b658e8f477c5223efdc417e084529d13b1c0e05989ee9f230183"
+        },
+        {
+          "index": 68,
+          "seed": 26972068,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 15,
+          "steps": 377,
+          "scenario_sha256": "3936bffde1167685c04c45065a6a0b0e6ecbfaaad981301c7079dfc77b2a1836",
+          "initial_state_sha256": "3099f5597e5587f8fff944878578b8239e1cef4d6d434c26445632dfacfacaba"
+        },
+        {
+          "index": 69,
+          "seed": 26972069,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 16,
+          "steps": 201,
+          "scenario_sha256": "463b4e61d8a4c70a7e582c782111544218c0a3782e0fc45d46bb27f7651854c2",
+          "initial_state_sha256": "18b9ffe5a81704cb1610b3770e21ebe0dbece19fd54d6ddbb533006ddb90b5d3"
+        },
+        {
+          "index": 70,
+          "seed": 26972070,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 16,
+          "steps": 220,
+          "scenario_sha256": "995c053731a62fc995fc763ae74127b16a9a67d780ec2b0289cd35d8607bfc08",
+          "initial_state_sha256": "6b362aa934b39ec115e2dff875f694f0b229db09b600ee9808d83429b1bb9143"
+        },
+        {
+          "index": 71,
+          "seed": 26972071,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 16,
+          "steps": 262,
+          "scenario_sha256": "cc6b35ea840b2c115ca2854f98f630ca27c51f5e7e1381dea3f0e135868aef66",
+          "initial_state_sha256": "c45f93410bde8a5c78ebc1c5fe1c4f4ed26e0e99f0b26212229e3ef3691fb95c"
+        },
+        {
+          "index": 72,
+          "seed": 26972072,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 16,
+          "steps": 392,
+          "scenario_sha256": "b1828c6dafa3c1dd2158276ec3a140fee9b2de7cc4800ce51fce2c68dd28872d",
+          "initial_state_sha256": "8553785a3d825d3fd5350b028ff0c7169f777aec2a85c0b17e32c3547c9bbe5c"
+        },
+        {
+          "index": 73,
+          "seed": 26972073,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 17,
+          "steps": 252,
+          "scenario_sha256": "9056960a4e6b50864e3239dc1657fb5c1360acc2ff90deec2a877575130ba4c9",
+          "initial_state_sha256": "c0c94dc9df9a455d9b2cc54aa125ec4daac79c54a32a8fc2596e5aa3be7385f4"
+        },
+        {
+          "index": 74,
+          "seed": 26972074,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 17,
+          "steps": 195,
+          "scenario_sha256": "0be1a5c48e5014145e91ddd8a71f004f2d4706c1815c9877cff3f31c0917e160",
+          "initial_state_sha256": "a8489addd7f18a51a9ed37f6aa485858a7c8a0f7babf0f58d4664cbda27b6730"
+        },
+        {
+          "index": 75,
+          "seed": 26972075,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 17,
+          "steps": 362,
+          "scenario_sha256": "c27e3787f3edbdbd3924cbfbb776f7e65526b4de2af24906c7a19c93438ccdcc",
+          "initial_state_sha256": "1b3c4ca69e758f3f63e9b6d2b273ae030e090713e4024b8e1f742c225531e90a"
+        },
+        {
+          "index": 76,
+          "seed": 26972076,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 17,
+          "steps": 257,
+          "scenario_sha256": "ae0b5728d79279702f337bd5156e65e4b1892d3a3aeed406e1e7f2859a5d88e7",
+          "initial_state_sha256": "a423206a495b0253981f10a3977850f550d382d3f25e7f7da8ad913f2e6ae972"
+        },
+        {
+          "index": 77,
+          "seed": 26972077,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 18,
+          "steps": 347,
+          "scenario_sha256": "837d4bf50d72ac22ec699bea35faa3f12ef20f8accb56f7ca55fd69b3435f83f",
+          "initial_state_sha256": "6a7ca9ed72dcf1d0f9ba18a062be68a1f0be5695fdfe3bfa3e9d606d6ca9a5d5"
+        },
+        {
+          "index": 78,
+          "seed": 26972078,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 18,
+          "steps": 290,
+          "scenario_sha256": "f9286cab28fb1d9af1b1d1ee9753b2953393b8ddbaa461eb792dd202cb965ca4",
+          "initial_state_sha256": "f58f8adb24430df0324deef52db7a05eb38cb2c615a5a9f2205106debfc53df8"
+        },
+        {
+          "index": 79,
+          "seed": 26972079,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 18,
+          "steps": 285,
+          "scenario_sha256": "836360d28c2b2086ede935cbe7ddd25e7d459fcc23ae877107e9bacf7357a200",
+          "initial_state_sha256": "ac2c8777438ae1f910a8622790abfeb745929f4bf834ebae4b139d879099e7a5"
+        },
+        {
+          "index": 80,
+          "seed": 26972080,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 18,
+          "steps": 317,
+          "scenario_sha256": "743560b749e33a8ad24a6787d757add9928b3430a346e15bce8dd094b7ff4fab",
+          "initial_state_sha256": "42663d2c1d936a104093b092999e5cbf36ae720082731b35b08906277efeef63"
+        },
+        {
+          "index": 81,
+          "seed": 26972081,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 18,
+          "steps": 260,
+          "scenario_sha256": "010f77b7e2e1a9790333dbdedbbbe2aa40270ffe2fc621b5c38b95ad3681b6e0",
+          "initial_state_sha256": "ec1f3e36170e4860d03946a7c95c144a5b9395fd5538827c7c5149a6060b96c3"
+        },
+        {
+          "index": 82,
+          "seed": 26972082,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 19,
+          "steps": 191,
+          "scenario_sha256": "ca233e9f79471736f1dee9ecdc12688823550c83d8676824d30303980ebad855",
+          "initial_state_sha256": "7c704af21a8abecc95b852953453684220c9e5638c82f26e1022ff41cecbbd34"
+        },
+        {
+          "index": 83,
+          "seed": 26972083,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 19,
+          "steps": 307,
+          "scenario_sha256": "70f57ce4de1bcadcd11596c59b26cc677fd69981e14184e8b855f1e546c22197",
+          "initial_state_sha256": "ece108b1054b9f50d8666420fa3bde6194f7010aa49aac2a68f153eeb9b68759"
+        },
+        {
+          "index": 84,
+          "seed": 26972084,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 19,
+          "steps": 231,
+          "scenario_sha256": "a0bcbcbfebc7d9614d444f9c248e6c436e74de1d6001b6cfd1c72a2166ed10b8",
+          "initial_state_sha256": "9bbbf3760428abb64131986a39b44b98e7e35a30cfdd2d89390c22028fedd932"
+        },
+        {
+          "index": 85,
+          "seed": 26972085,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 20,
+          "steps": 259,
+          "scenario_sha256": "857521605618ca27e22e2929caa1aec5a1a7049002e3ce27aae764f6af222557",
+          "initial_state_sha256": "aab97a53b0ea291073f728c7cac6573cd889c26e40248828f201f201d38cd18e"
+        },
+        {
+          "index": 86,
+          "seed": 26972086,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 20,
+          "steps": 433,
+          "scenario_sha256": "f09cc0dd9b2441fb0f433b0b0cc3891bae69726629009ceac039b5fade40a160",
+          "initial_state_sha256": "b8fe10ab498c9758168243b4b61db014ccaf89b644e0c272313f750a1b5bb6f7"
+        },
+        {
+          "index": 87,
+          "seed": 26972087,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 20,
+          "steps": 471,
+          "scenario_sha256": "64d77f7b9438a0310caf0a0c8d13f47f5312296ef5f66208cc732d881b367124",
+          "initial_state_sha256": "09b553caa9246228f960a4d9ff7f5a50c67c7589dad3ccdfb3f055af4bf51d1a"
+        },
+        {
+          "index": 88,
+          "seed": 26972088,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 20,
+          "steps": 186,
+          "scenario_sha256": "e9c0580054b6f29842054521f6fd29b77f6015a5d0b77b5d9e4b47fdd8cc725f",
+          "initial_state_sha256": "5fc52730d434482623806168d816c065e33298880363c904804414299e6d5ecf"
+        },
+        {
+          "index": 89,
+          "seed": 26972089,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 21,
+          "steps": 247,
+          "scenario_sha256": "849216f88f7fca627c325e313f781698e37bad5f3e5e7d3ab581597b9d8b2887",
+          "initial_state_sha256": "7c855cded9c03271866be7b159e02ea2a09087e2293c6f784e757c4979d7a126"
+        },
+        {
+          "index": 90,
+          "seed": 26972090,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 21,
+          "steps": 224,
+          "scenario_sha256": "e979e768c6e73d01489dd3956cdc8546814af39326c323d769beb9bf8f81b747",
+          "initial_state_sha256": "eed4394a403ec1a706de679a559bba42cedf9414ad8e38b78290190e8520b4f9"
+        },
+        {
+          "index": 91,
+          "seed": 26972091,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 21,
+          "steps": 304,
+          "scenario_sha256": "5f0af40de6f3246d72b2ce888cfc44420612636a839cba1979c7fd75685ba952",
+          "initial_state_sha256": "39eec63dc3c46e869a2e3eb596a6f44da228f39825b79e8149f609d582552ec4"
+        },
+        {
+          "index": 92,
+          "seed": 26972092,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 21,
+          "steps": 370,
+          "scenario_sha256": "df4c133c8aec7b69bbd9fb511310af2079a9e17b6dad7254192dcd9df74a2a28",
+          "initial_state_sha256": "f9b9bb8a48d5b96c68175029dfb79ebfdffc36299c7fc2ecde88f39459a71718"
+        },
+        {
+          "index": 93,
+          "seed": 26972093,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 22,
+          "steps": 242,
+          "scenario_sha256": "cce4476a2569344fa56d0b8abdfb28b8f1fbbba4ec2ec7bef7aa88dae79e8a92",
+          "initial_state_sha256": "7ca77717075b45368a125df75b0af6b6fdc8b613a6bd041bf7b14dcf88ca0b7d"
+        },
+        {
+          "index": 94,
+          "seed": 26972094,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 22,
+          "steps": 199,
+          "scenario_sha256": "dc3f487f115ea1b17e0753f5d75960e8015fa1d7224a3f10a5a721894ab07c29",
+          "initial_state_sha256": "2fd4412c151880ae47d35875e2ea39aea8136260a35ca496e34b1d4a48c5267d"
+        },
+        {
+          "index": 95,
+          "seed": 26972095,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 22,
+          "steps": 176,
+          "scenario_sha256": "1fc31f1213770b2dbaebc008a664b46a947961fb68d91eccb2fcda8b5855d311",
+          "initial_state_sha256": "ffdc97716079f7d635dc98978b191a2c8e819cdb1eeafb1448e891ce3a611421"
+        },
+        {
+          "index": 96,
+          "seed": 26972096,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 22,
+          "steps": 212,
+          "scenario_sha256": "588f627ac5773c02f2bc8918fc3816426117c5f0812eeda20c89ce2e10aeb590",
+          "initial_state_sha256": "dffdd97582f55cbf6a682c569f6f88f1fa503f9ac59bb9e9ae6463a541487a29"
+        },
+        {
+          "index": 97,
+          "seed": 26972097,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 22,
+          "steps": 266,
+          "scenario_sha256": "a5ae68c0129cf4fabf36cf86c2bf3769fa78dcf19b271150ac40d3fcccbb620a",
+          "initial_state_sha256": "19b365b6e32daebb886c86f59da6f55435308ef1c84f9e5f16d72fa6117bf9b7"
+        },
+        {
+          "index": 98,
+          "seed": 26972098,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 23,
+          "steps": 244,
+          "scenario_sha256": "a79faea018d8d280e8b757ab9b5f73fb892983e199f8368f47fd9e49591b8dc2",
+          "initial_state_sha256": "8a805b11cc918435fe6576575c0750034e7e3e771415131ca146450184958e65"
+        },
+        {
+          "index": 99,
+          "seed": 26972099,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 23,
+          "steps": 278,
+          "scenario_sha256": "2d63a1b0838773de870df7e9dbe1cc58f971d8aaf9d1bb363e65a80285b2aeae",
+          "initial_state_sha256": "b5827ad33ef1fb3b9168516229a1393c6b67cfcc4061831935f8284b963dd2d0"
+        },
+        {
+          "index": 100,
+          "seed": 26972100,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 23,
+          "steps": 318,
+          "scenario_sha256": "61de91eb73d2b5f7bf31098a9db9855eed1ca1bd0d7ac13da57313ebe7e66a0f",
+          "initial_state_sha256": "495567a59ca791fe6b16e09efa146a4149c14f94f719071071ff41058c1e6a51"
+        },
+        {
+          "index": 101,
+          "seed": 26972101,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 24,
+          "steps": 322,
+          "scenario_sha256": "de414664d6c5299a7f23c4a3eb17264bb5db0f1f8db50e516546d9451b6bd9d0",
+          "initial_state_sha256": "a734fc76e81dc530fadb206428f42bbe077e1823132b9aeef2e83a690db3a08a"
+        },
+        {
+          "index": 102,
+          "seed": 26972102,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 24,
+          "steps": 378,
+          "scenario_sha256": "26d690f89af6b704560fa21ac9333cba199dcafd84edb2330ae06f0889d1066b",
+          "initial_state_sha256": "ba6f48edefbcc6ac9c5106043e8846939c131cedd8e2d6b5fb23e514d80b6e73"
+        },
+        {
+          "index": 103,
+          "seed": 26972103,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 24,
+          "steps": 224,
+          "scenario_sha256": "8bd55ac57b8a62ecfdcd5d278c03ef015502f6c4a5c544a6b402764a03654eea",
+          "initial_state_sha256": "ee2dc1e1435c46cc42c2662c2f5a1796f9003a4d876a242e73bb34958ed1e49f"
+        },
+        {
+          "index": 104,
+          "seed": 26972104,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 24,
+          "steps": 306,
+          "scenario_sha256": "722a9a28ce90af9adb2d2ecb2da5b08197dbdc85e234579e3be09faedab7298d",
+          "initial_state_sha256": "9b2d58513da814920363dc70b7aae0e008188c0e3e83feebaa0691082e9b68c5"
+        },
+        {
+          "index": 105,
+          "seed": 26972105,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 25,
+          "steps": 231,
+          "scenario_sha256": "e9ae1e18447d06594f0d243d729e6cf5322c8bc8d10b11145ad11b0c5ac34e93",
+          "initial_state_sha256": "b98bee3076f720bfb320050b4853619c4c24cd6ec4291bfcd0ea9336b28e841a"
+        },
+        {
+          "index": 106,
+          "seed": 26972106,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 25,
+          "steps": 198,
+          "scenario_sha256": "79fee9375d72cf9540b88bf56b57a65d6cfc067e167c1a171abfde024fc97c10",
+          "initial_state_sha256": "29433d8dc6f6509864e169a0e6f9103f9af6cfa18f37c6961cbd9b9a79db4074"
+        },
+        {
+          "index": 107,
+          "seed": 26972107,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 25,
+          "steps": 215,
+          "scenario_sha256": "c064d2208d1f412de7f929669ec12f3dd57a326d812a9e3c0cbaecb0e8410034",
+          "initial_state_sha256": "4228ea5b36164687d3a722cfe7f35628f35f84728e402e9f4086a6da60012da2"
+        },
+        {
+          "index": 108,
+          "seed": 26972108,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 25,
+          "steps": 210,
+          "scenario_sha256": "a1fcd0f6a4404efea06eadc842b4619cee5962cbf3afce7269c00eb9668bff50",
+          "initial_state_sha256": "8adb6fb3d7dbae2c33b86ac10d71b7c41c5c8f72dd3dffaa58e6f28f3235de54"
+        },
+        {
+          "index": 109,
+          "seed": 26972109,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 26,
+          "steps": 335,
+          "scenario_sha256": "83141070a3fbd6e850f45cf6ef77be22e8d533264612716f021266052123a35e",
+          "initial_state_sha256": "35a4f4ef7bd86b826919d8eee3d83e92e88770231125f3179741f8d72d5f6e79"
+        },
+        {
+          "index": 110,
+          "seed": 26972110,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 26,
+          "steps": 458,
+          "scenario_sha256": "39fc192343910d990b05a20bcba70dcfcb8829f767317a016f86aca3434b795f",
+          "initial_state_sha256": "34115a179db6666999da76900e9de29270d1ac99ecba0edc12e37fa7607d4728"
+        },
+        {
+          "index": 111,
+          "seed": 26972111,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 26,
+          "steps": 226,
+          "scenario_sha256": "ba84585af7d69f78282f76b509d7fc84e74691a4047435ce1652f9031116510d",
+          "initial_state_sha256": "444e7cea44b8d0f33762ed53ba53def9b9c2e006f1d71495631f810e5e9d633e"
+        },
+        {
+          "index": 112,
+          "seed": 26972112,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 26,
+          "steps": 263,
+          "scenario_sha256": "ade19aa837b368df9ba47f5f5077ed53dee274ef1228d87e97946a1f46132c1d",
+          "initial_state_sha256": "c023d308557f03c7c548c5b5453f36150a1fdd91170b9fe41b6b7f0b7aad7692"
+        },
+        {
+          "index": 113,
+          "seed": 26972113,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 26,
+          "steps": 204,
+          "scenario_sha256": "e210a4fc05dc44d6e133edcdc170c119766ffed0b0e92c3df8d94a66921e5fb5",
+          "initial_state_sha256": "9b162c77af869e5cefce88faba75cf2055e7b2a66f625e5256c74acd42368e20"
+        },
+        {
+          "index": 114,
+          "seed": 26972114,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 27,
+          "steps": 279,
+          "scenario_sha256": "c325875f175d3bea6de96c5e5e7229ae4b541fea2e76c8177d293bc9b08823ed",
+          "initial_state_sha256": "f539283920098a7760c348a5ce4fe915014b7e973e21e45796145c9dd8a9ade2"
+        },
+        {
+          "index": 115,
+          "seed": 26972115,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 27,
+          "steps": 216,
+          "scenario_sha256": "695dc5208d1ca37930afbb88f393e0747c614c7dfdf3f9d6bcd2a000681818fa",
+          "initial_state_sha256": "93a6b4e18806cd57974fb29e9731ad15ddeba413592a1d7e329bd79168676fa6"
+        },
+        {
+          "index": 116,
+          "seed": 26972116,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 27,
+          "steps": 192,
+          "scenario_sha256": "e14d490cd080e718514a682139cd1485188c2bf79635a9a7d747473d60a514d5",
+          "initial_state_sha256": "4bc3ccb3d02f69dcb15a3a720f755ae4bf622632a9d1e09953b07e6683f334db"
+        },
+        {
+          "index": 117,
+          "seed": 26972117,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 27,
+          "steps": 262,
+          "scenario_sha256": "dfbed768dba8ee78beff7c292461c1d65c67cce1f1c1922e5dd267acc87b8095",
+          "initial_state_sha256": "26c4cbd11ec6eaf2eee973e86cbda67a904256b93798dadf81526c97e191e325"
+        },
+        {
+          "index": 118,
+          "seed": 26972118,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 28,
+          "steps": 256,
+          "scenario_sha256": "047e828898264e57df4eeb0f002a4700c616a92161f06098bb583f0e11a6d105",
+          "initial_state_sha256": "3ea9ab645e0aabd066daed00d694867245bab14fa7bd85cb4ebeaef65523a6ad"
+        },
+        {
+          "index": 119,
+          "seed": 26972119,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 28,
+          "steps": 310,
+          "scenario_sha256": "f9c1d99ba1ac5600fd44207ad7201322813da99a82971a45096e1a073cf89b21",
+          "initial_state_sha256": "bf05433431e62bcb0dcb42b5f03472f1ba3371256cda8d8674f628d5504ae7a8"
+        },
+        {
+          "index": 120,
+          "seed": 26972120,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 28,
+          "steps": 474,
+          "scenario_sha256": "9aee8cb5101190ae74bce11d2d948cb513426af94118fb0a60de468abe372bdf",
+          "initial_state_sha256": "f1de43c029f27931585c2ee53dbb5314a4da28d5e34a804f97d99424dfaa048c"
+        },
+        {
+          "index": 121,
+          "seed": 26972121,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 29,
+          "steps": 323,
+          "scenario_sha256": "a647d5a9f2297a1d9e5e8ae4b8f44de25b850fe5e4517937f2ee6c7eb46e3a3d",
+          "initial_state_sha256": "8bcb945c5640ae71816aebb10d70a910592428ef691e79820c7e5052778ce44d"
+        },
+        {
+          "index": 122,
+          "seed": 26972122,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 29,
+          "steps": 175,
+          "scenario_sha256": "00a0e927e79db1954bfc21323709f6708ac25c2d516764d2321ca0bdf7ea2e91",
+          "initial_state_sha256": "2b7950bb8a32d31c9f5d1fb465a7889fa2745ed0c30ad9873ba50edcd048f5dc"
+        },
+        {
+          "index": 123,
+          "seed": 26972123,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 29,
+          "steps": 253,
+          "scenario_sha256": "05bfbe97b934db8e34ea595af23eb3cd953d33ab6b25f57956a2ba87ea7c4521",
+          "initial_state_sha256": "99012abc4907e4d4392b1659bd87f5b634535512a44cccd7baea9e486871ce06"
+        },
+        {
+          "index": 124,
+          "seed": 26972124,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 29,
+          "steps": 219,
+          "scenario_sha256": "10431e397ba59b403b08647aa45b594978a7995ffaa347d788538150441b0025",
+          "initial_state_sha256": "3fd706878bd909affa25fb3b2ff60fd8526a4f48dcffa5fed11de9002a5cb657"
+        },
+        {
+          "index": 125,
+          "seed": 26972125,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 30,
+          "steps": 299,
+          "scenario_sha256": "88a2d87ecf15338964d905f5d2d8e54afc141b2db823867889e764e2e3bc3eaa",
+          "initial_state_sha256": "d5fdb5910ec7b2fc6e3c86bfc426d497970dbb55b0d4228fbc25e54c98694101"
+        },
+        {
+          "index": 126,
+          "seed": 26972126,
+          "opponent": "FrozenL50",
+          "color": "Blue",
+          "model_epoch": 30,
+          "steps": 189,
+          "scenario_sha256": "fbdd56ce0123e64cf988e08249aaa65875d0b2c4286c7b4ffb190f1c5666a0c9",
+          "initial_state_sha256": "7f1ec0fc09f0b91b40e618b603c70cc3d4d168a004d3b6751aa52392605798d3"
+        },
+        {
+          "index": 127,
+          "seed": 26972127,
+          "opponent": "FrozenL50",
+          "color": "Red",
+          "model_epoch": 30,
+          "steps": 186,
+          "scenario_sha256": "05c535d27dbcac1eaf32da0a3bb87c8ee5ed9652d078ad60b33ee9de06799a1d",
+          "initial_state_sha256": "b0c1527f71ec2123d16c166e74f7d97a81c023382c7e6b65c0bfec0e9c9cf6be"
+        },
+        {
+          "index": 128,
+          "seed": 26972128,
+          "opponent": "H4",
+          "color": "Blue",
+          "model_epoch": 30,
+          "steps": 451,
+          "scenario_sha256": "5c999f2c9c7bd3543607b70ebc62453a9cd661928be3e327c778ec46fcef402a",
+          "initial_state_sha256": "f453170da7f831fca1f53f7eba1f4c4bd2781312cc8de86fe159e88d00bd0c2e"
+        },
+        {
+          "index": 129,
+          "seed": 26972129,
+          "opponent": "H4",
+          "color": "Red",
+          "model_epoch": 31,
+          "steps": 222,
+          "scenario_sha256": "873e5ff0a9ec8de8120815ef460f33d56bf35a96ed672978d7ea52b9bad70ebe",
+          "initial_state_sha256": "4cb300fe3641f0db38098022410085925080a8aee898bdfbf47118fdc418e9e7"
+        }
+      ]
+    }
+  },
+  "shared_scenarios_and_initial_physics_checked": 130,
+  "base_r0_checkpoint": {
+    "epoch": 30,
+    "optimizer_updates": 13855,
+    "sha256": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14",
+    "source_certificate_sha256": "9042f38e60c2b1a1c8fb5526927006e027b4358a64a3d6a59dc6dabe9ede0b1f",
+    "status": "passed"
+  },
+  "extra_training_or_matches": 0,
+  "interpretation": "training scores use changing asynchronous policies; not fixed-weight performance; equal episode/color counts do not guarantee equal replay sampling or gradient contribution"
+}
