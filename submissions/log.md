@@ -77,3 +77,4 @@
 
 **2026-10-28 18時台公開パッチ回収**：10/28 ready 1658.6903024954247（掲載5勝5敗）、Rcap 1504.8702353336162（掲載1勝9敗）、全20明細error=false。先頭recordと明細は合算しない。新2原票5,413bytesのSHA/Downloads/CSV/Decimal・float独立集計を確認、R0維持・新規投稿なし。[原票と結果](../experiments/2026-10-28_public-ready28-rcap/result.md)。
 | 2026-10-29 | learnerr0_e30_20261029_ready.zip | R0・本学習後の事前固定ゲートによる選択。本学習の得点計測検査で停止。失敗消費を含むGPU8時間枠では各3時間の2群を再実行できないため。実ZIP CPU/offline検査済み、Desktop同一SHA、未提出。 | — |
+| 2026-10-30 | learnerr0_e30_20261030_ready.zip | R0維持。raw本学習正常終了後、主探索120戦でO1_rawが両対照の採用ゲート不合格。旧readyと同一bytes/SHA62b9283d…、既存実ZIP CPU/offline7戦原票を再監査して継承（新7戦0）、Desktop同一SHA、未提出。 | — |
