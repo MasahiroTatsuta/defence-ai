@@ -4546,3 +4546,10 @@ GPU累計13,338.334秒、今回9,335.401秒。ローカル未精算/GPU実行/AP
 
 ユーザー「教師契約・CPU評価検査の改修と境界テスト」に従い、変更前をコミット保存。src/terminal_teacher_raw.py、official_raw_result.py、kaggle_nb/o1_raw_cpu_check.py・cold_gate・evaluateを追加。旧O1[-1,1]、旧CPU実装/原票/採否境界・Sourceは不変。新schemaで公式生Uを保持し、Ctrain同一episode/O1_raw outcomeだけ変更、float32有限性と型/原票/公式再計算を要求する。範囲外S/Uをクリップせず、合法な値でも損失や勾配がfiniteとは未認定。CPUの公式応答/cold初回factory込み3秒/4CPU/7.5GiB/warmupなしを保持。単独得点資源検査のscore_rowはverified=Falseで、全stream/NN/3者初期物理RNGの独立監査前に性能標本へ受理しない。統計はO1_rawの新routeと契約/SHAを要求、固定N/全相手両色完全3者を検査し2対照/2SE/片側p.025/guard/独立4票を維持。
 新11+旧22=33軽量テスト合格。配布AST3564条件、保存済み115probeの新旧教師一致/Ctrain同一episode、旧native CPU5相手×両色10条件の再計算を確認。偽成功/非有限/bool/改ざん/欠損/重複/冷間時間/RSS/契約違いを拒否。float32目標1e20は有限でも二乗誤差がoverflowする例を検査し、実損失/勾配/clip/Adam検査は次のnative gateとしてfalseを維持。ローカルtorch/numpy/Ray/ASRC起動0。新Source/全stream監査/回収器への配線・新seed台帳・native固定batchは次段階、旧ランチャーへ自動差替え0。13h案未承認で旧8h/STOPを維持し、GPU/新CPU対戦/投稿/ZIP変更0。既存api_rate.json変更は保持。正本: experiments/2026-10-29_o1-raw-contract/result.md・contract.json・verification.json。
+
+
+## 2026-10-29 O1_rawを新Sourceへ接続しnative固定batchを準備
+
+日本語での説明を継続する。ユーザー指定の新Source接続とnative固定batch準備を実施。Source106の全SHAを検証し新115memberを別archiveへ生成、主要train/ReplayBuffer/Generator/モデル等94ファイル不変。Generatorのraw接続・新教師票・replay監査・実終局window・新native gate/独立CPU検証へ配線。旧hook install・旧教師/固定batch/main解放票の混同を拒否。同Source SHA/両群4完走32更新/全API回収の新解放票を要求する。
+実sampledと実terminal/paddingに、公式式で作る人工の正負U範囲外・loser多重Hit・ゼロ発射・TIMEUPを両windowへ投入する実検査口を追加。実moment/密報酬/return/係数1は維持、人工教師は実対戦結果でないと記録する。value critic/actorの非ゼロgrad、各更新後315tensor strict CPUロード、NaN/Inf/float32損失overflow拒否を新報告gateへ追加。
+新8＋既存33＝41軽量テスト合格。実Sourceのhook/padding関数、全member/構文、凍結ファイルSHA、旧票/改ざん/未完了拒否、起動拒否4セルをstdlib/スタブで検査。ローカルtorch/numpy/Ray/ASRC起動0、実GPU損失/勾配/Adam未検証。Source未公開、seed placeholder未割当、13h案未承認で旧8h/STOP維持。準備Sourceはguardで起動拒否し、公開/POST/新対戦/新学習0。検査matrix増で各群fixedbatch上限600秒とする候補のため、両群全工程が予約内へ入るかSource昇格前に再確認する。途中候補はrevisionsへ保存し旧原本の上書き0。既存api_rate.json変更を保持。正本: experiments/2026-10-29_o1-raw-source-ready/result.md。

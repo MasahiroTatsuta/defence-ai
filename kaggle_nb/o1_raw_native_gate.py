@@ -1,0 +1,53 @@
+"""O1_rawのnative固定batch票。旧票・未実行票・境界検査不足を拒否。stdlibのみ。"""
+from kaggle_nb.o1_raw_boundary import CASES
+from src.terminal_teacher_raw import CONTRACT_ID, SCORE_CONTRACT_ID
+SCHEMA='o1-raw-fixed-batch-v1'
+FLAGS=('exact_original_control_losses_gradients_adam_update','exact_sampled_batch_reference_control',
+'exact_padding_reference_control','exact_predictions_and_rng','exact_dense_return_targets_losses_gradients',
+ 'terminal_value_advantage_changed','padding_dense_return_unchanged','exact_real_values_and_padding',
+ 'padding_value_advantage_changed','strict_cpu_reload_of_updated_models','boundary_value_gradients_nonzero')
+
+def validate_report(r):
+    if (r.get('schema')!=SCHEMA or r.get('teacher_contract')!=CONTRACT_ID or r.get('score_contract')!=SCORE_CONTRACT_ID
+        or r.get('status')!='passed' or r.get('native') is not True or type(r.get('actor_return_weight')) is not int
+        or r['actor_return_weight']!=1 or any(r.get(k) is not True for k in FLAGS)):
+        raise ValueError('O1_raw native fixed-batch gate incomplete')
+    if r.get('boundary_faults_rejected')!={'nan':True,'inf':True,'float32_loss_overflow':True}:raise ValueError('boundary numeric fault rejection missing')
+    required={'terminal','padding'}|{c+':'+m for c in CASES for m in ('terminal','padding')}
+    proofs=r.get('terminal_batch_provenance',{})
+    if set(proofs)!=required:raise ValueError('all real and synthetic terminal/padding cases required')
+    for name,p in proofs.items():
+        mode=name.split(':')[-1]
+        if p.get('mode')!=mode or any(p.get(k) is not True for k in ('real_trainer_batch_matches_replay','exact_other_batch_fields','exact_real_values_and_padding')) or len(p.get('terminal_windows',[]))!=4:
+            raise ValueError('real replay provenance missing')
+        for w in p['terminal_windows']:
+            if mode=='padding' and (w['layout']['pad_before']<=0 or w['layout']['pad_after']<=0):raise ValueError('front/back padding required')
+            if ':' in name:
+                b=w.get('synthetic_boundary',{})
+                if b.get('case')!=name.split(':')[0] or b.get('synthetic_teacher_only') is not True or b.get('actual_game_score') is not False:raise ValueError('synthetic provenance required')
+                from src.terminal_teacher_raw import connect, digest
+                probe=b.get('synthetic_probe',{})
+                if digest(probe)!=b.get('synthetic_probe_digest'):raise ValueError('synthetic probe digest differs')
+                _, receipt=connect(dict(outcome=probe['legacy_outcome'],score=probe['legacy_manager_score']),probe,'O1_raw')
+                if receipt!=b.get('teacher_receipt'):raise ValueError('synthetic teacher receipt differs')
+
+    if not r.get('gpu_uuid') or r['gpu_uuid']=='None':raise ValueError('GPU identity missing')
+    for value in [r.get('batch_sha256','')]+list(r.get('source_sha256',{}).values()):
+        if len(value)!=64 or any(c not in '0123456789abcdef' for c in value):raise ValueError('source/batch SHA required')
+    if set(r.get('source_sha256',{}))!={'original','candidate'}:raise ValueError('both loss source pins required')
+    return r
+
+
+def validate_smoke_release(gate,source_archive_sha256):
+    """旧O1の疎通完了票をraw本学習へ流用しない。全API回収票を要求。"""
+    if (gate.get('status')!='all_o1_raw_smoke_api_outputs_verified'
+        or gate.get('teacher_contract')!=CONTRACT_ID
+        or gate.get('source_archive_sha256')!=source_archive_sha256):raise ValueError('fresh raw source smoke release required')
+    for name in ('api_inventory_sha256','native_verification_sha256'):
+        pin=gate.get(name,'')
+        if not isinstance(pin,str) or len(pin)!=64 or any(c not in '0123456789abcdef' for c in pin):raise ValueError('API/native smoke evidence SHA required')
+    if set(gate.get('fixed_batch_reports',{}))!={'Ctrain','O1_raw'} or set(gate.get('training',{}))!={'Ctrain','O1_raw'}:raise ValueError('both raw smoke arms required')
+    for arm in ('Ctrain','O1_raw'):
+        validate_report(gate['fixed_batch_reports'][arm]);r=gate['training'][arm]
+        if type(r.get('completed_matches')) is not int or r['completed_matches']!=4 or type(r.get('optimizer_updates')) is not int or r['optimizer_updates']<32 or r.get('normal_shutdown') is not True:raise ValueError('four real completed episodes and32 updates required')
+    return gate
