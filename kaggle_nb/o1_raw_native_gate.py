@@ -1,11 +1,11 @@
 """O1_rawのnative固定batch票。旧票・未実行票・境界検査不足を拒否。stdlibのみ。"""
 from kaggle_nb.o1_raw_boundary import CASES
 from src.terminal_teacher_raw import CONTRACT_ID, SCORE_CONTRACT_ID
-SCHEMA='o1-raw-fixed-batch-v1'
+SCHEMA='o1-raw-fixed-batch-v2'
 FLAGS=('exact_original_control_losses_gradients_adam_update','exact_sampled_batch_reference_control',
 'exact_padding_reference_control','exact_predictions_and_rng','exact_dense_return_targets_losses_gradients',
- 'terminal_value_advantage_changed','padding_dense_return_unchanged','exact_real_values_and_padding',
- 'padding_value_advantage_changed','strict_cpu_reload_of_updated_models','boundary_value_gradients_nonzero')
+ 'terminal_value_target_changed','padding_dense_return_unchanged','exact_real_values_and_padding',
+ 'padding_value_target_changed','strict_cpu_reload_of_updated_models','boundary_critic_value_gradients_nonzero','raw_candidate_matches_original_loss_math','positive_boundary_actor_advantage_changed')
 
 def validate_report(r):
     if (r.get('schema')!=SCHEMA or r.get('teacher_contract')!=CONTRACT_ID or r.get('score_contract')!=SCORE_CONTRACT_ID
@@ -16,6 +16,12 @@ def validate_report(r):
     required={'terminal','padding'}|{c+':'+m for c in CASES for m in ('terminal','padding')}
     proofs=r.get('terminal_batch_provenance',{})
     if set(proofs)!=required:raise ValueError('all real and synthetic terminal/padding cases required')
+    changes=r.get('actor_value_changed_by_case',{})
+    if set(changes)!=required or any(type(v) is not bool for v in changes.values()):raise ValueError('actual actor change observations required')
+    if any(changes['winner_multihit_positive:'+m] is not True for m in ('terminal','padding')):raise ValueError('positive raw target must exercise actor path')
+    for m in ('terminal','padding'):
+        if r.get(m+'_value_advantage_changed') is not changes[m]:raise ValueError('actor observation fields inconsistent')
+
     for name,p in proofs.items():
         mode=name.split(':')[-1]
         if p.get('mode')!=mode or any(p.get(k) is not True for k in ('real_trainer_batch_matches_replay','exact_other_batch_fields','exact_real_values_and_padding')) or len(p.get('terminal_windows',[]))!=4:

@@ -23,7 +23,7 @@ def native_fixture():
             p=copy.deepcopy(base)
             for w in p['terminal_windows']:_,w['synthetic_boundary']=teacher_probe(BASE,0,case)
             proofs[case+':'+mode]=p
-    return dict(boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
+    return dict(actor_value_changed_by_case={n:n.startswith('winner_multihit_positive:') for n in proofs},terminal_value_advantage_changed=False,padding_value_advantage_changed=False,boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
 
 class Tests(unittest.TestCase):
     def test_full_archive_source_pins_and_frozen_train_replay_generator(self):
@@ -54,6 +54,7 @@ class Tests(unittest.TestCase):
         bads=[]
         for flag in FLAGS:b=copy.deepcopy(r);b[flag]=False;bads.append(b)
         b=copy.deepcopy(r);b['boundary_faults_rejected']['float32_loss_overflow']=False;bads.append(b)
+        b=copy.deepcopy(r);b['actor_value_changed_by_case']['winner_multihit_positive:terminal']=False;bads.append(b)
         b=copy.deepcopy(r);b['schema']='o1-fixed-batch-v2';bads.append(b)
         b=copy.deepcopy(r);b['native']=False;bads.append(b)
         b=copy.deepcopy(r);b['terminal_batch_provenance'].pop('timeup:padding');bads.append(b)

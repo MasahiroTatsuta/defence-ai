@@ -4559,3 +4559,11 @@ GPU累計13,338.334秒、今回9,335.401秒。ローカル未精算/GPU実行/AP
 
 ユーザー「GPU上限の変更やSourceの公開・起動モヤって」を直前の13h案に対する追加実行承認として記録。approval.jsonを作り旧失敗/旧quota基準を継承。gpu_reservation.assessへ明示的な承認票がある場合だけ拡張capを渡せる機能を追加し、デフォルト旧8hを維持。新5+既存28台帳テスト合格。新seed26970000..003/26972000..26974047とreplay26976001/002を既存config/cards/台帳とSource ZIPも含めSHA照合、既知重複0で予約。未知C++乱数履歴の非重複は主張しない。
 新しい境界matrixをケース削減せず完了するため、初回疎通4500秒予約（input100/setup900/env300/両selftest240/両training1200/両fixedbatch1200/CPU300/exit60/余白200）。4完走32更新は不変、wall timeoutを各training600/selftest120として失敗時は原本回収し条件を緩めない。旧13338.334+4500+将来main24400+限定検査retry1800=44038.334秒、13h余白2761.666秒。10GiB全工程予約維持。117-file新Sourceをseed/承認へ束縛し、公開前4セル/旧train不変/全SHAの軽量検査合格。新Source公開・GPU疎通を終了全回収まで監視し、定期モデル起床を行わない。正本: experiments/2026-10-29_o1-raw-live/。
+
+
+## 2026-10-29 raw470のUPGO検査停止を全回収・同条件修正
+
+Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4完走32更新/正常終了の後、固定batchの「terminal batch did not change value advantage on valid actor rows」で停止。教師raw Uは0.58/-0.657/0.7/-0.475で二値から差があり、U同値が原因ではない。O1_raw未開始。失敗175原票28451688bytes、合計183原票29167252bytesを独立全SHA監査し、累計GPU14038.54秒/未精算0/API予約0へ精算。
+凍結losses.pyの実UPGO/TD関数をscalar演算スタブで実行し、values1.5、二値終局1とraw終局0.5では非終局の有効actor行のUPGO advantageが一致しても、TD目標は変わる反例を確認。これは検査の「必ずactor変化」の前提が過剰だったことを示す。具体的な実batchの変化有無は次の参照比較で記録する。
+新Source v2では同じraw batchを凍結原版compute_lossへも投入し、candidateの全損失/勾配/clip/Adam/RNG/目標/priorityを厳密比較する。critic TD目標の有効行での変化を必須化、自然caseのactor変化有無は真値を記録。正の範囲外caseはactor変化とcritic/policyの非ゼロ勾配を引き続き必須とし、負を含む全人工caseでcritic非ゼロ勾配と厳密な原版一致を要求。schema v2と相互整合したフラグ/実測表を要求する。学習Source/訓練条件/教師係数/seed/採否2SE/p/公式制限は変更しない。
+使用済みsmoke seedの同条件retryと記録し、未使用seedの新規試験とは主張しない。main seedは未実行の予約を継承。旧Source/470/4片側試合は保持し成功pairへ混ぜない。13hに旧消費+新4500+main24400+検査1800=44738.54秒で予約、余白2061.46秒。旧失敗出力も再試行保持poolへ計上。新正本: experiments/2026-10-29_o1-raw-live-v2/。
