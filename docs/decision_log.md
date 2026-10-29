@@ -4553,3 +4553,9 @@ GPU累計13,338.334秒、今回9,335.401秒。ローカル未精算/GPU実行/AP
 日本語での説明を継続する。ユーザー指定の新Source接続とnative固定batch準備を実施。Source106の全SHAを検証し新115memberを別archiveへ生成、主要train/ReplayBuffer/Generator/モデル等94ファイル不変。Generatorのraw接続・新教師票・replay監査・実終局window・新native gate/独立CPU検証へ配線。旧hook install・旧教師/固定batch/main解放票の混同を拒否。同Source SHA/両群4完走32更新/全API回収の新解放票を要求する。
 実sampledと実terminal/paddingに、公式式で作る人工の正負U範囲外・loser多重Hit・ゼロ発射・TIMEUPを両windowへ投入する実検査口を追加。実moment/密報酬/return/係数1は維持、人工教師は実対戦結果でないと記録する。value critic/actorの非ゼロgrad、各更新後315tensor strict CPUロード、NaN/Inf/float32損失overflow拒否を新報告gateへ追加。
 新8＋既存33＝41軽量テスト合格。実Sourceのhook/padding関数、全member/構文、凍結ファイルSHA、旧票/改ざん/未完了拒否、起動拒否4セルをstdlib/スタブで検査。ローカルtorch/numpy/Ray/ASRC起動0、実GPU損失/勾配/Adam未検証。Source未公開、seed placeholder未割当、13h案未承認で旧8h/STOP維持。準備Sourceはguardで起動拒否し、公開/POST/新対戦/新学習0。検査matrix増で各群fixedbatch上限600秒とする候補のため、両群全工程が予約内へ入るかSource昇格前に再確認する。途中候補はrevisionsへ保存し旧原本の上書き0。既存api_rate.json変更を保持。正本: experiments/2026-10-29_o1-raw-source-ready/result.md。
+
+
+## 2026-10-29 O1_raw累計13hと公開・初回疎通の承認
+
+ユーザー「GPU上限の変更やSourceの公開・起動モヤって」を直前の13h案に対する追加実行承認として記録。approval.jsonを作り旧失敗/旧quota基準を継承。gpu_reservation.assessへ明示的な承認票がある場合だけ拡張capを渡せる機能を追加し、デフォルト旧8hを維持。新5+既存28台帳テスト合格。新seed26970000..003/26972000..26974047とreplay26976001/002を既存config/cards/台帳とSource ZIPも含めSHA照合、既知重複0で予約。未知C++乱数履歴の非重複は主張しない。
+新しい境界matrixをケース削減せず完了するため、初回疎通4500秒予約（input100/setup900/env300/両selftest240/両training1200/両fixedbatch1200/CPU300/exit60/余白200）。4完走32更新は不変、wall timeoutを各training600/selftest120として失敗時は原本回収し条件を緩めない。旧13338.334+4500+将来main24400+限定検査retry1800=44038.334秒、13h余白2761.666秒。10GiB全工程予約維持。117-file新Sourceをseed/承認へ束縛し、公開前4セル/旧train不変/全SHAの軽量検査合格。新Source公開・GPU疎通を終了全回収まで監視し、定期モデル起床を行わない。正本: experiments/2026-10-29_o1-raw-live/。

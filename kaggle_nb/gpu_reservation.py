@@ -131,7 +131,19 @@ def collect(roots, baseline, owner):
         else: unique[k] = row
     return dict(bookings=list(unique.values()), settled_floor_seconds=float(max(floors)))
 
-def assess(ledger, baseline, quota, *, new_lease_seconds, future_seconds, exclude_key=None):
+def assess(ledger, baseline, quota, *, new_lease_seconds, future_seconds, exclude_key=None, study_cap_seconds=CAP, cap_approval=None):
+    if type(study_cap_seconds) is not int or study_cap_seconds <= 0:
+        raise ReservationError('positive integer study cap required')
+    if study_cap_seconds > CAP:
+        if not isinstance(cap_approval,dict) or not (
+            cap_approval.get('schema')=='gpu-study-cap-approval-v1'
+            and cap_approval.get('scope')=='2026-10-27_o1-study'
+            and cap_approval.get('approved') is True
+            and type(cap_approval.get('cap_seconds')) is int
+            and cap_approval['cap_seconds']==study_cap_seconds
+            and isinstance(cap_approval.get('user_instruction'),str)
+            and cap_approval['user_instruction'].strip()
+        ):raise ReservationError('study cap increase requires explicit matching user approval')
     if quota['quotaRefreshTime'] != baseline['quotaRefreshTime']:
         raise ReservationError('quota epoch changed; carried spend must be explicitly reconciled')
     used = duration(quota['gpuQuota']['timeUsed']); initial = duration(baseline['gpuQuota']['timeUsed'])
@@ -152,15 +164,15 @@ def assess(ledger, baseline, quota, *, new_lease_seconds, future_seconds, exclud
     # API予約の帰属明細がないので、local pendingとの重複を勝手に控除しない。
     accounted = spent+pending+reserved+new+future
     provider_available = total-(initial+spent)-reserved
-    max_new = min(Decimal(CAP)-spent-pending-reserved-future, provider_available-pending-future)
+    max_new = min(Decimal(study_cap_seconds)-spent-pending-reserved-future, provider_available-pending-future)
     maximum = max(0, int(max_new.to_integral_value(rounding=ROUND_FLOOR)))
-    return dict(study_cap_seconds=CAP, settled_or_reported_spent_seconds=float(spent),
+    return dict(study_cap_seconds=study_cap_seconds, settled_or_reported_spent_seconds=float(spent),
         local_unsettled_full_lease_seconds=float(pending), api_reserved_seconds=float(reserved),
         api_reservation_overlap_not_proven=True, new_lease_seconds=int(new), future_seconds=float(future),
         total_upper_bound_seconds=float(accounted), provider_remaining_seconds=float(provider_available),
-        max_new_lease_seconds=maximum, budget_fits=accounted<=CAP and pending+new+future<=provider_available,
+        max_new_lease_seconds=maximum, budget_fits=accounted<=study_cap_seconds and pending+new+future<=provider_available,
         active_gpu_booking_keys=active, concurrent_gpu_limit=1,
-        concurrency_fits=not active, permitted=accounted<=CAP and pending+new+future<=provider_available and not active)
+        concurrency_fits=not active, permitted=accounted<=study_cap_seconds and pending+new+future<=provider_available and not active)
 
 def require(report):
     if not report['permitted']:
