@@ -4528,3 +4528,8 @@ Source466/467全349原票57,680,666bytesを全SHA独立監査。GPU累計4002.93
 O1教師値[-1,1]と採用条件は緩めない。勝者の多重HitによりS>1/U>1なら今もO1学習は拒否し、公式raw値を保持する。この場合の教師仕様は残課題。loser側rate>1でも公式得点が範囲内なら公式計測だけで拒否しない。修正native/学習改善は未検証。Source466原本は変更せず、新Sourceと再検証が必要。
 GPU累計13,338.334秒、今回9,335.401秒。ローカル未精算/GPU実行/API予約0、同じquota起点を保持。8h残15,461.666秒ではfresh2群21600秒もmain lease24400秒も不足するためSTOPし、継ぎ足しや短縮で回避しない。次回mainのみでも累計37,738.334秒（約10.483h）、追加疎通等は別途必要で、未承認の追加消費は行っていない。
 事前選択規則に従い検証済みR0を選択。learnerr0_e30_20261029_ready.zipをsubmissions/Desktopへ生成、flat13/4,538,975bytes/SHA62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。20261028 readyと同一bytesであり、強化版の生成とは扱わない。既存実ZIP CPU/offline7戦の全原票と保存版/metadata/全SHAを再監査して検査を継承。O1/Ctrain途中重み不採用、新CPU評価/新規最終7/競技・パッチ投稿0、全監視終了。下流30/240/540/7の準備は未実行で保持。正本: experiments/2026-10-29_o1-cpu-plan/result.md、failed_main_settlement.json、zip_readiness.json。
+
+
+## 2026-10-29 最新公開パッチ結果を回収
+
+ユーザー指示によりDownloadsの10:56/10:57更新2原票を無変更保存。10/28 ready1637.6401831728276（前回比−21.0501193225971）、Rcap1496.9311790167885（−7.9390563168277）、差ready＋140.7090041560391。先頭recordはready8勝5敗/Rcap8勝24敗1分、前回比は3勝2敗/1勝4敗。掲載10明細は6勝4敗/1勝8敗1分、全20明細error=false、先頭recordとの合算0。新2原票5343bytes、全SHA/Downloads/CSV/Decimal・float独立集計/前回原票SHA不変の照合合格。手元ZIPの既存SHAとready28/29全bytes一致を確認。前回明細との処理時間除外一致は両方0だが、対戦の独立性や相手/seed/投稿ID/サーバーZIPは未確認。公開点を固定CPU比較へ加算せず、R0継続・Rcap不採用を維持。投稿/チェック操作/新対戦/学習/ZIP変更0、O1 STOP状態維持。記録: experiments/2026-10-29_public-ready28-rcap/result.md。
