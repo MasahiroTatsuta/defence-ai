@@ -4540,3 +4540,9 @@ GPU累計13,338.334秒、今回9,335.401秒。ローカル未精算/GPU実行/AP
 今回ユーザー報告のready29公開点1517.3464242183882を原値保存。ready28の直近原票1637.6401831728276との−120.2937589544394は、同一bytesの別提出間の点差で、コード劣化や未開始O1の評価へ帰属しない。サーバー実ZIP/対戦条件/履歴差は未照合。原票は未取得、手元全bytes一致を再確認。
 実Source106のcritic最終LinearとMSE、ReplayBuffer/outcome、TD/UPGO/return経路を調査。範囲制限はモデル由来ではなくteacher接続側。新研究O1_rawでは公式生Uを保持する案を第一候補とし、finiteだけでなく原票/公式再計算/配賦/float32/損失勾配更新を検査する。clipや非線形圧縮は目的を変える別仮説として分離。CPU evaluateとcheck_resultにもSの[0,1]仮定があり、入口だけの修正では再停止リスクが残る。115完走probeの最大|U|約1は旧検査の選別によるため、範囲外頻度の小ささを示さない。旧失敗seedの診断再演や人工境界fixedbatchを先に行い、旧99敗は護衛配置・標的選択の別研究へ回す。
 現在quotaを今回1回だけ照会し累計13338.334秒/API予約0を確認。8hでは不足。12hは疎通3600+main24400+限定診断1800を加えると余白61.666秒のみで、提案は13h/余白3661.666秒/完全main retryなし。20hならmain/疎通の各1回完全retry時間は入るが、全原票と転送両コピー/将来CPU等を数えると10GiBに約0.67MiBの余白だけで実行案として非推奨。暫定保持13h案8.999345GiB、20h案9.999345GiB。native資源診断/再棚卸し/Input/live枠/epochの再検査が必要。予算・教師契約の承認や適用はせず、STOP維持、新POST/学習/対戦/重み変更0。詳細と根拠: experiments/2026-10-29_o1-restart-review/。
+
+
+## 2026-10-29 O1_raw教師契約・CPU評価境界を別moduleで実装
+
+ユーザー「教師契約・CPU評価検査の改修と境界テスト」に従い、変更前をコミット保存。src/terminal_teacher_raw.py、official_raw_result.py、kaggle_nb/o1_raw_cpu_check.py・cold_gate・evaluateを追加。旧O1[-1,1]、旧CPU実装/原票/採否境界・Sourceは不変。新schemaで公式生Uを保持し、Ctrain同一episode/O1_raw outcomeだけ変更、float32有限性と型/原票/公式再計算を要求する。範囲外S/Uをクリップせず、合法な値でも損失や勾配がfiniteとは未認定。CPUの公式応答/cold初回factory込み3秒/4CPU/7.5GiB/warmupなしを保持。単独得点資源検査のscore_rowはverified=Falseで、全stream/NN/3者初期物理RNGの独立監査前に性能標本へ受理しない。統計はO1_rawの新routeと契約/SHAを要求、固定N/全相手両色完全3者を検査し2対照/2SE/片側p.025/guard/独立4票を維持。
+新11+旧22=33軽量テスト合格。配布AST3564条件、保存済み115probeの新旧教師一致/Ctrain同一episode、旧native CPU5相手×両色10条件の再計算を確認。偽成功/非有限/bool/改ざん/欠損/重複/冷間時間/RSS/契約違いを拒否。float32目標1e20は有限でも二乗誤差がoverflowする例を検査し、実損失/勾配/clip/Adam検査は次のnative gateとしてfalseを維持。ローカルtorch/numpy/Ray/ASRC起動0。新Source/全stream監査/回収器への配線・新seed台帳・native固定batchは次段階、旧ランチャーへ自動差替え0。13h案未承認で旧8h/STOPを維持し、GPU/新CPU対戦/投稿/ZIP変更0。既存api_rate.json変更は保持。正本: experiments/2026-10-29_o1-raw-contract/result.md・contract.json・verification.json。

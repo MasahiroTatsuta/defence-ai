@@ -1,0 +1,44 @@
+{
+  "schema": "o1-raw-terminal-teacher-v1",
+  "score_contract": "official-raw-terminal-score-v1",
+  "status": "implemented_boundary_tests_only",
+  "arms": [
+    "R0",
+    "Ctrain",
+    "O1_raw"
+  ],
+  "teacher": "U=2*S-1 using exact official raw score; no clip/normalization",
+  "Ctrain": "original episode identity and binary outcome unchanged",
+  "changed_fields": [
+    "outcome"
+  ],
+  "dense_actor_return_weight": 1,
+  "target_float32_finite_required": true,
+  "finite_target_is_not_finite_loss_guarantee": true,
+  "independent_game_event_stream_and_nn_audit_required": true,
+  "score_and_resource_only_row_verified": false,
+  "cpu": 4,
+  "action_seconds": 3.0,
+  "memory_gib": 7.5,
+  "warmup": false,
+  "improvement_seed_se_min": 2,
+  "improvement_one_sided_p_max": 0.025,
+  "required_contrasts": [
+    "O1_raw-Ctrain",
+    "O1_raw-R0"
+  ],
+  "fixed_cases": {
+    "resource": 30,
+    "exploration": 240,
+    "confirmation": 540,
+    "actual_zip": 7
+  },
+  "old_O1_contract_unchanged": true,
+  "existing_GPU8h_and_STOP_unchanged": true,
+  "budget13h_approved": false,
+  "new_seeds_bound": false,
+  "new_input_uploaded": false,
+  "native_fixed_batch_verified": false,
+  "native_ready": false,
+  "launch_ready": false
+}

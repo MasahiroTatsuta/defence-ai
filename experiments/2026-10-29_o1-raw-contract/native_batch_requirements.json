@@ -1,0 +1,55 @@
+{
+  "status": "prepared_requirements_not_executed",
+  "cases": [
+    {
+      "id": "ordinary",
+      "hits": 1,
+      "shots": 4,
+      "end_reason": "ELIMINATION",
+      "winner": "Red"
+    },
+    {
+      "id": "loser_multihit",
+      "hits": 3,
+      "shots": 1,
+      "end_reason": "ELIMINATION",
+      "winner": "Blue"
+    },
+    {
+      "id": "winner_multihit",
+      "hits": 3,
+      "shots": 1,
+      "end_reason": "ELIMINATION",
+      "winner": "Red"
+    },
+    {
+      "id": "zero_shots",
+      "hits": 0,
+      "shots": 0,
+      "end_reason": "ELIMINATION",
+      "winner": "Red"
+    },
+    {
+      "id": "timeup",
+      "hits": 3,
+      "shots": 1,
+      "end_reason": "TIMEUP",
+      "winner": "Draw"
+    }
+  ],
+  "windows": [
+    "actual sampled batch",
+    "terminal real replay",
+    "burn16 forward64 including terminal and padding"
+  ],
+  "requirements": [
+    "Ctrain original full loss/grad/clip/Adam/RNG equality",
+    "O1_raw value targets and advantages equal float32 raw utility witnesses",
+    "return targets/advantages/reward identical; actor return coefficient1",
+    "all prediction except masked policy negative-inf, loss, grad, clipped grad and updated parameters finite",
+    "U>1 and U<-1 have observed nonzero gradients on valid actor rows",
+    "strict CPU reload of updated315 tensor model",
+    "full native evidence plus all API originals recovered independently"
+  ],
+  "no_gpu_run": true
+}
