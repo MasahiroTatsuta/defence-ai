@@ -1,0 +1,122 @@
+{
+  "status": "static_review_completed_not_organizer_certification",
+  "notice_source": "user_provided_text",
+  "organizer_notice_url_unverified": true,
+  "submission_zip_sha256": "62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13",
+  "source_archive_sha256": "fd861f3a4f1e60e7f6b06696021561704f892194908ccfc44b3e85801103f12e",
+  "files": {
+    "submission/R8ContestPyAgentSample01.py": {
+      "sha256": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+      "manager_calls": [
+        {
+          "line": 1622,
+          "call": "self.manager.getTime"
+        },
+        {
+          "line": 955,
+          "call": "self.manager.getRuler"
+        },
+        {
+          "line": 1252,
+          "call": "self.manager.getRuler"
+        },
+        {
+          "line": 1618,
+          "call": "self.manager.getTime"
+        },
+        {
+          "line": 1256,
+          "call": "self.manager.getElapsedTime"
+        },
+        {
+          "line": 1500,
+          "call": "self.manager.getRuler"
+        },
+        {
+          "line": 2107,
+          "call": "self.manager.getEpoch"
+        },
+        {
+          "line": 937,
+          "call": "self.manager.getRuler"
+        },
+        {
+          "line": 1855,
+          "call": "self.manager.getEpoch"
+        },
+        {
+          "line": 1858,
+          "call": "self.manager.getTime"
+        },
+        {
+          "line": 2109,
+          "call": "self.manager.getTime"
+        },
+        {
+          "line": 1856,
+          "call": "self.manager.getTime"
+        }
+      ],
+      "explicit_enemy_internal_lookup_found": false
+    },
+    "Source/repo/H4/agent.py": {
+      "sha256": "58b3a56f7911b424f5842cca0b9c5eccf46040676076ab1758f23bc76b20d7c5",
+      "manager_calls": [
+        {
+          "line": 129,
+          "call": "self.manager.getElapsedTime"
+        },
+        {
+          "line": 102,
+          "call": "self.manager.getRuler"
+        }
+      ],
+      "explicit_enemy_internal_lookup_found": false
+    }
+  },
+  "agent_or_weights_changed": false,
+  "active_training_source_changed": false,
+  "active_config": {
+    "use_virtual_simulator": false,
+    "use_image_observation": false,
+    "maxEnemy2DNum": 20,
+    "use_enemy_position": true,
+    "use_enemy_velocity": true
+  },
+  "terminal_probe_not_in_submission": true,
+  "irst_review": {
+    "source": "friend observables /sensor/irst/track",
+    "sort_basis": "observed bearing angle",
+    "features": [
+      "observer_origin",
+      "direction",
+      "angular_velocity"
+    ],
+    "explicit_order_identity_matching_found": false,
+    "learned_order_effect_not_measured": true
+  },
+  "inactive_virtual_simulator_file": {
+    "present": true,
+    "enabled": false,
+    "removed": false
+  },
+  "training_terminal_probe": {
+    "references_internal_counters": true,
+    "methods": [
+      "__init__",
+      "outcome",
+      "reset",
+      "score",
+      "step",
+      "terminal_score_record"
+    ],
+    "overrides_agent_observation": false,
+    "terminal_utility_used_for_training": true,
+    "organizer_training_scope_interpretation_unverified": true
+  },
+  "limitations": [
+    "静的検査と手動の入力経路確認。ASRCの動的アクセス権/全nativeコードの適合証明ではない。",
+    "終局報酬・記録器など学習環境側の禁止範囲について運営の明示回答は未取得。",
+    "将来の更新版での動作・性能互換性は未検証。"
+  ]
+}
