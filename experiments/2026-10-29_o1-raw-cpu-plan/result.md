@@ -1,0 +1,5 @@
+**2026-10-29 外出中も最終ZIPまで継続する許可・raw CPU後続接続を準備**: ユーザー「しばらく出かけるので、可能なら最終zip作成までぶっ通しで回して下さい」を保存。新正本experiments/2026-10-29_o1-raw-cpu-plan。raw main477の全回収/独立検査後だけ候補Inputを公開し、資源30→探索240→通過時追試540→実ZIP7（1→6）→選択ZIP/Desktopへ接続。各段階先頭の同CPU3方式全回収後に残りを解放。旧未実行CPUカード810のseed/陣営/相手/順序を継承しrouteのみO1_rawへ。旧Source/STOP/計画は不変。候補checkpoint.jsonのsha256キーを実Policy読込へ合わせ、raw S/負S/1超SとHit>Shotを公式再計算＋全物理弾数差/全Shot・Hitで照合。全NN/hidden/RNG/初期物理/実設定/3秒7.5GiB/cold/4独立統計票を維持。8軽量検査、資源30/探索240/追試540/実ZIP7の凍結・4セル・全予約の模擬検査合格（nativeは未実行）。付帯記録256MiBへ再配分し全保持9,799,287,801bytes=約9.1263GiB/10GiB、旧原本/新raw全組/最終検査/2付帯addendaを保持。GPU上限13hは変更0、全旧消費継承。省エネの全工程supervisorを接続し、モデルは全ZIP完了/新未解決エラー時だけ復帰する。性能不合格は既定通りR0へ戻し、未完了・失敗を採用へ加算しない。投稿/チェック操作は0。
+
+監視再開先はsupervisor_state.json / supervise.log、各phaseのstate.jsonとruns/*/watch_state.json。確定ZIPはzip_readiness.json。実行中本学習のmainは新規に起動せず既存477を継承する。全回収合格前にCPUをPOSTしない。
+
+最終候補はmodel.pthとcheckpoint.jsonだけを変更した13flat/64MB未満の実ZIPとする。統計2対照・2SE・p<=.025・guard・独立追試・実ZIP7の全条件を通した時だけO1_raw。未達なら完全同一bytesの既存R0を選ぶ。O1_rawの性能改善はまだ未確認。
