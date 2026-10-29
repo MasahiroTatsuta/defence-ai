@@ -1,11 +1,21 @@
 """O1_rawのnative固定batch票。旧票・未実行票・境界検査不足を拒否。stdlibのみ。"""
 from kaggle_nb.o1_raw_boundary import CASES
 from src.terminal_teacher_raw import CONTRACT_ID, SCORE_CONTRACT_ID
-SCHEMA='o1-raw-fixed-batch-v3'
+SCHEMA='o1-raw-fixed-batch-v4'
 FLAGS=('exact_original_control_losses_gradients_adam_update','exact_sampled_batch_reference_control',
 'exact_padding_reference_control','exact_predictions_and_rng','exact_dense_return_targets_losses_gradients',
  'exact_critic_target_response','padding_dense_return_unchanged','exact_real_values_and_padding',
  'strict_cpu_reload_of_updated_models','boundary_critic_value_gradients_nonzero','raw_candidate_matches_original_loss_math','positive_boundary_actor_advantage_changed')
+
+def numeric_fault_reason(error,fault):
+    """既存ガードによる数値拒否だけを認定し、別のValueErrorは伝播する。"""
+    message=str(error)
+    if isinstance(error,ValueError):
+        if fault in ('nan','inf') and message=='nonfinite advantage':
+            return 'actor_advantage_guard'
+        if message=='nonfinite fixed-batch diagnostic' or message.startswith('nonfinite fixed-batch diagnostic: '):
+            return 'fixed_result_numeric_guard'
+    raise ValueError('unexpected numeric fault failure: '+fault+'/'+message) from error
 
 def validate_responses(teacher_changes,critic_changes,actor_changes,required):
     for values in (teacher_changes,critic_changes,actor_changes):
@@ -26,6 +36,12 @@ def validate_report(r):
         or r['actor_return_weight']!=1 or any(r.get(k) is not True for k in FLAGS)):
         raise ValueError('O1_raw native fixed-batch gate incomplete')
     if r.get('boundary_faults_rejected')!={'nan':True,'inf':True,'float32_loss_overflow':True}:raise ValueError('boundary numeric fault rejection missing')
+    reasons=r.get('boundary_fault_reasons',{})
+    if set(reasons)!={'nan','inf','float32_loss_overflow'}:raise ValueError('numeric rejection stage evidence missing')
+    for fault,reason in reasons.items():
+        allowed={'fixed_result_numeric_guard'}
+        if fault in ('nan','inf'):allowed.add('actor_advantage_guard')
+        if reason not in allowed:raise ValueError('unrecognized numeric rejection stage')
     required={'terminal','padding'}|{c+':'+m for c in CASES for m in ('terminal','padding')}
     proofs=r.get('terminal_batch_provenance',{})
     if set(proofs)!=required:raise ValueError('all real and synthetic terminal/padding cases required')

@@ -1,0 +1,3 @@
+**2026-10-29 GPU474全回収・既存非有限ガードの拒否理由対応を準備**: Ctrain4完走/32更新正常終了、全12実/人工terminal・paddingの原版raw損失/勾配/更新比較を通過。NaN試験の既存actorガードがValueError(nonfinite advantage)を返し、検査が別文言のみを認めて停止。195原票29,959,887bytesを全回収・独立照合、GPU累計15820.043秒、予約/未精算0、O1_raw未開始。v4はNaN/Infの正確な既存actorガードまたは固定batch数値ガードのみを認め、無関係なValueError/RuntimeErrorは拒否。float32損失overflowは固定batch数値ガード必須。拒否段階も票に残しv4schemaで全回収監査する。既存actor関数そのものをMLなしで実行する境界テストを追加。正本experiments/2026-10-29_o1-raw-live-v4。学習/seed/採否/teacher変更0、上界15820.043+4500+24400+1800=46520.043/46800、余白279.957秒。失敗3組のrawも10GiB保持/検査retry poolへ計上。次はprivate Source全回収→同条件GPU疎通。
+
+10件の軽量検査とSource117/保存4セル/予算/seedの公開前検査合格。全出力回収と独立検査前は疎通成功へ計上しない。本学習はこのcontrollerには含めない。省エネ監視はイベント待ちのみ。

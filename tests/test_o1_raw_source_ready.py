@@ -1,11 +1,11 @@
 """新Sourceの実フック・境界教師・保存4セル・旧票拒否をstdlibで検査。"""
-import ast,copy,hashlib,json,os,struct,sys,tempfile,types,unittest,zipfile
+import ast,copy,hashlib,json,math,os,struct,sys,tempfile,types,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from src.terminal_teacher_raw import CONTRACT_ID
 from kaggle_nb.o1_raw_boundary import CASES,teacher_probe
-from kaggle_nb.o1_raw_native_gate import validate_report,validate_smoke_release,validate_responses,FLAGS,SCHEMA
+from kaggle_nb.o1_raw_native_gate import validate_report,validate_smoke_release,validate_responses,numeric_fault_reason,FLAGS,SCHEMA
 from kaggle_nb.shared_source import verify_bundle
 from test_o1_raw_contract import BASE,record,episode
 HERE=ROOT/'experiments/2026-10-29_o1-raw-source-ready'
@@ -24,7 +24,7 @@ def native_fixture():
             for w in p['terminal_windows']:_,w['synthetic_boundary']=teacher_probe(BASE,0,case)
             proofs[case+':'+mode]=p
     response={n:not n.startswith('loser_multihit:') for n in proofs}
-    return dict(teacher_batch_changed_by_case=response.copy(),critic_value_changed_by_case=response.copy(),terminal_value_target_changed=True,padding_value_target_changed=True,actor_value_changed_by_case={n:n.startswith('winner_multihit_positive:') for n in proofs},terminal_value_advantage_changed=False,padding_value_advantage_changed=False,boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
+    return dict(boundary_fault_reasons={'nan':'actor_advantage_guard','inf':'actor_advantage_guard','float32_loss_overflow':'fixed_result_numeric_guard'},teacher_batch_changed_by_case=response.copy(),critic_value_changed_by_case=response.copy(),terminal_value_target_changed=True,padding_value_target_changed=True,actor_value_changed_by_case={n:n.startswith('winner_multihit_positive:') for n in proofs},terminal_value_advantage_changed=False,padding_value_advantage_changed=False,boundary_faults_rejected={'nan':True,'inf':True,'float32_loss_overflow':True},schema=SCHEMA,teacher_contract=CONTRACT_ID,score_contract='official-raw-terminal-score-v1',status='passed',native=True,actor_return_weight=1,**{k:True for k in FLAGS},terminal_batch_provenance=proofs,gpu_uuid='synthetic_fixture_not_native',batch_sha256='a'*64,source_sha256=dict(original='b'*64,candidate='c'*64))
 
 class Tests(unittest.TestCase):
     def test_full_archive_source_pins_and_frozen_train_replay_generator(self):
@@ -61,8 +61,26 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):validate_report(b)
         b=copy.deepcopy(r);b['critic_value_changed_by_case']['zero_shots:terminal']=False
         with self.assertRaises(ValueError):validate_report(b)
-        b=copy.deepcopy(r);b['schema']='o1-raw-fixed-batch-v2'
-        with self.assertRaises(ValueError):validate_report(b)
+        for schema in ('o1-raw-fixed-batch-v2','o1-raw-fixed-batch-v3'):
+            b=copy.deepcopy(r);b['schema']=schema
+            with self.assertRaises(ValueError):validate_report(b)
+    def test_actual_actor_numeric_guard_is_recognized_but_unrelated_errors_are_not(self):
+        # Sourceの既存関数を変更せず実行。Tensor/MLはスタブし、拒否経路を検証。
+        source=read_member('reward_factor.py');tree=ast.parse(source)
+        nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('coefficient','actor_advantage')]
+        ns={'math':math};exec(compile(ast.Module(body=nodes,type_ignores=[]),'reward_factor.py','exec'),ns)
+        imitation=types.SimpleNamespace(sum=lambda:types.SimpleNamespace(item=lambda:0))
+        diag=types.ModuleType('numeric_diagnostics');diag.current=lambda:None;diag.inspect_tensors=lambda v:any(not math.isfinite(x) for x in v.values())
+        with patch.dict(sys.modules,{'numeric_diagnostics':diag}):
+            for fault,value in [('nan',float('nan')),('inf',float('inf'))]:
+                with self.assertRaises(ValueError) as caught:ns['actor_advantage']({'value':value,'return':.5},{'actor_return_weight':1},{'imitation':imitation})
+                self.assertEqual(numeric_fault_reason(caught.exception,fault),'actor_advantage_guard')
+        self.assertEqual(numeric_fault_reason(ValueError('nonfinite fixed-batch diagnostic'),'float32_loss_overflow'),'fixed_result_numeric_guard')
+        for error in (ValueError('missing tensor'),ValueError('nonfinite advantage extra'),RuntimeError('nonfinite advantage')):
+            with self.assertRaises(ValueError):numeric_fault_reason(error,'nan')
+        with self.assertRaises(ValueError):numeric_fault_reason(ValueError('nonfinite advantage'),'float32_loss_overflow')
+        r=native_fixture();r['boundary_fault_reasons']['nan']='unrelated_failure'
+        with self.assertRaises(ValueError):validate_report(r)
     def test_native_gate_rejects_missing_cases_flags_old_and_tampered_teacher(self):
         r=native_fixture();self.assertIs(validate_report(r),r)
         bads=[]
