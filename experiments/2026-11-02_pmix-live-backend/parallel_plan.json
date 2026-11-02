@@ -1,0 +1,31 @@
+{
+  "status": "design_not_launched",
+  "maximum_concurrent_gpu_jobs": 2,
+  "schedule": [
+    {
+      "phase": "paired_smoke",
+      "parallel_jobs": [
+        "Ctrain",
+        "Pmix"
+      ],
+      "each_matches": 4,
+      "each_min_updates": 32
+    },
+    {
+      "phase": "independent_route",
+      "parallel_jobs": [
+        "Pmix-route0",
+        "Pmix-route4"
+      ],
+      "each_matches": 4,
+      "each_min_updates": 32
+    }
+  ],
+  "phase_gate": "first two jobs must each be terminal, all API outputs recovered, and independently audited before next phase",
+  "gpu": "same T4 model and pinned image; record UUID per job; equality of UUID is not required",
+  "seed_and_physics": "paired smoke uses same 4 seeds and validates scenario and initial physical hashes",
+  "learning": "both groups use normal Ctrain teacher; same initial R0, learning rate, replay settings and 3h main duration",
+  "quota": "sum GPU time across both jobs; previous study usage must carry through provider quota rollover",
+  "limitation": "split runner, guarded per-job Notebook templates and preliminary multi-archive audit are prepared; release, pre-POST frozen inputs, initial POST orchestration and real Kaggle validation remain incomplete",
+  "main_release": false
+}
