@@ -1,3 +1,5 @@
+**2026-11-02 Pmix notebook・省エネ監視の部分接続（未完成）**: 変更前b5877199。4群runner/native検査呼出し付き4セルtemplateは先頭停止、後半index4..7をnative時計で検査。30秒scriptの300秒再POST/旧版全回収と、fetch_kernel全output→archive監査を模擬APIで接続検査。実SSE/response_watch・予約POST backend・rate制御・実Kaggle検査は未接続で起動不可、モデル定期起床/実API/新GPU0。1MiB追加で条件付き16652156542bytes/16GiB、GPU72220.573秒/21h案は未承認。 [詳細](../experiments/2026-11-02_pmix-notebook-runner/result.md)。
+
 **2026-11-02 Pmix Notebook・監査の一部接続（未完成）**: 変更前4f909856。固定相手SHAをepisodeへ出力する候補、起動拒否付き4セルpreview、300秒監視の判断関数、archive/episode原票検査の接続を準備。過去476の360原票・固定execution/specでSource参照票の構造誤認を修正し照合成功。正規Notebook実行セル・API/SSE/POST/全旧版回収・実Pmix原票/固定batch独立gateは未実装、監視/新GPU/対戦/公開0。準備32MiBを加え16651107966bytes/16GiB案、GPU72220.573秒/21h案、未承認。 [詳細](../experiments/2026-11-02_pmix-pipeline/result.md)。
 
 **2026-11-02 Pmix native準備の継続（未完成）**: 変更前4cab385e。Pmix独立経路8戦は4件×2、通しindex0..7、別seed27810004..011の既知重複0。4群処理・全保存版一次監査・16件の予備監査を準備、合成原票で改変/重複を拒否。正規Notebook/実原票配線/監視/API回収・独立gateは未実装で起動拒否。旧消費込みGPU72220.573秒/21h案、保持16617553534bytes/16GiB案、未承認。新対戦/GPU/API/公開0。 [現状](../experiments/2026-11-02_pmix-native-prep/result.md)。
