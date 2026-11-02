@@ -1,3 +1,5 @@
+**2026-11-02 Pmix Notebook・監査の一部接続（未完成）**: 変更前4f909856。固定相手SHAをepisodeへ出力する候補、起動拒否付き4セルpreview、300秒監視の判断関数、archive/episode原票検査の接続を準備。過去476の360原票・固定execution/specでSource参照票の構造誤認を修正し照合成功。正規Notebook実行セル・API/SSE/POST/全旧版回収・実Pmix原票/固定batch独立gateは未実装、監視/新GPU/対戦/公開0。準備32MiBを加え16651107966bytes/16GiB案、GPU72220.573秒/21h案、未承認。 [詳細](../experiments/2026-11-02_pmix-pipeline/result.md)。
+
 **2026-11-02 Pmix native準備の継続（未完成）**: 変更前4cab385e。Pmix独立経路8戦は4件×2、通しindex0..7、別seed27810004..011の既知重複0。4群処理・全保存版一次監査・16件の予備監査を準備、合成原票で改変/重複を拒否。正規Notebook/実原票配線/監視/API回収・独立gateは未実装で起動拒否。旧消費込みGPU72220.573秒/21h案、保持16617553534bytes/16GiB案、未承認。新対戦/GPU/API/公開0。 [現状](../experiments/2026-11-02_pmix-native-prep/result.md)。
 
 **2026-11-02 Pmix候補Sourceの部分接続**: 変更前6e54c9d9。Source475/B26の全SHAから別candidateを作り、H4/C0/B26の割当と固定Policyの動的切替を接続。stdlibで比率・両色・実setAgent・設定差・SHA・改変拒否・起動拒否を確認。4完走ではB26が出ないため別8試合native検証が必要。通常教師両群の専用起動器・API回収と独立gate・追加8試合予算/監視は未実装、候補は起動拒否。GPU/対戦/公開0。旧保持に8MiB追加し9859108403bytes/10GiB。詳細 [部分接続・未了](../experiments/2026-11-02_pmix-source-prep/result.md)。
