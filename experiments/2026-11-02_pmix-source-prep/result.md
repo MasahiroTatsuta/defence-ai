@@ -1,0 +1,13 @@
+# Pmix Source接続・native検証の準備（未完了）
+
+変更前の公開結果/設計/監査をコミット `6e54c9d9` で保存。既存APIキャッシュ3件の未コミット変更はそのまま保持。Source475のarchiveとmanifest、B26提出ZIPのSHA・CRC・全13 memberを照合し、別candidateへ展開した。初回buildはarchive内のsource_manifest.jsonを参照票のfilesに含める誤認で停止し、空の失敗フォルダを保持。manifest_sha256として別途照合するよう修正して再実行した。
+
+候補のpool_models.pyでCtrainはH4/C0の4試合ブロック、PmixはH4/C0/B26の8試合ブロックを設定。各相手の赤青は均等で、元MatchMakerのsetAgentは一度呼び元の乱数消費を保持する。既存FrozenL50をPolicyの表示名として使い、opponent_kindを試合情報へ記録。training_adapter.pyで試合情報と予定表・C0/B26重みSHAを照合し、FrozenL50がC0かB26の提出Policyを直接読む。A25その他を拒否し、両群設定差は保存先と群名だけ。旧Generator/Trainer/ReplayBuffer/損失・報酬・提出Agentコードは変更しない。新routeに旧raw教師を混ぜないため、通常Ctrain教師を両群へ指定する専用起動器が必要だが、まだ実装していない。
+
+candidateは133ファイル、B26重みの複製を含むローカル準備物で、新公開Sourceではない。候補内部に残るsource_manifest.json・binding.json・旧承認票はSource475の旧記録であり、候補の正当性・新予算の承認を示さない。改変後全ファイルのSHAはcandidate_manifest.jsonに別記録。run_native.pyは冒頭から必ず起動拒否する。新しいnative実行器・B26配置と双方Ctrain教師の接続、Source/Input版の固定、監視/回収・独立ゲートは未実装。
+
+stdlib検査：Python3.10構文、候補全SHA、両群設定一致、8回の相手比率と赤青、実setAgent関数のスタブ実行、元setAgentの1回呼出、相手バインディング・異常route拒否、起動拒否に合格。native_gate.pyは12件原票の構造・SHA・seed・比率・学習者replayのみ・固定相手重み・旧教師契約・4完走32更新等の予備チェック。人工の正しい形の票と改ざん票で受理/拒否を確認したが、原票の主張を独立API回収や実codeに照合するゲートではない。[native検証の準備](native_plan.md)を参照。ローカルTorch/numpy/Ray/ASRC起動0。
+
+既存4完走疎通だけではPmixのB26が出現しないため、別の実8件（H4/C0/B26×両色）を先行検査へ追加する必要がある。現20h/16GiB案にはその追加分が十分か未検証。実GPU/native、学習、Source公開、Kaggle API、対戦、ZIP変更、投稿はいずれも0。次は専用起動器・受理証拠/全回収監査・8件に対応する予算と監視を完成し、版/seed/quotaを再確認する。Source接続・native準備全体が完了したとは扱わない。
+
+保持は本ディレクトリ実測約5.71MiB。旧9,850,719,795 bytesに今回8MiBを保守予約すると9,859,108,403 bytes/旧10GiB内。条件付き16GiB予算にも8MiBを追加すると16,332,340,862 bytesで上限内。ただし新Source昇格・追加疎通の全量予算は未完成である。

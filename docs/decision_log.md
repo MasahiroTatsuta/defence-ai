@@ -1,3 +1,5 @@
+**2026-11-02 Pmix候補Sourceの部分接続**: 変更前6e54c9d9。Source475/B26の全SHAから別candidateを作り、H4/C0/B26の割当と固定Policyの動的切替を接続。stdlibで比率・両色・実setAgent・設定差・SHA・改変拒否・起動拒否を確認。4完走ではB26が出ないため別8試合native検証が必要。通常教師両群の専用起動器・API回収と独立gate・追加8試合予算/監視は未実装、候補は起動拒否。GPU/対戦/公開0。旧保持に8MiB追加し9859108403bytes/10GiB。詳細 [部分接続・未了](../experiments/2026-11-02_pmix-source-prep/result.md)。
+
 **2026-11-02 Pmix相手/seed監査と条件付き予算再計算**: A25/B26提出ZIP各13 memberのSHA/CRCをbindingと照合合格。A25は予定上未学習guardだがC0由来で完全未知ではない。候補seed2136個を6674ファイル/ZIP内JSONに照合し既知重複0、未記録RNG非重複は未保証。候補Input128MiBを追加し旧予約込み16323952254bytes/16GiB、GPU旧消費込み69820.573秒/20h、CPU段階計150h/全工程168h案。Source実装・native疎通・実quota/配布版・再監査・新上限承認は未了で起動不可。 [監査・条件付き予算](../experiments/2026-11-02_pmix-audit/result.md)。
 
 **2026-11-02 Pmix診断・比較・予算の設計案**: B26既存40組/120戦を対応CSV化。赤CtrainのR0勝→敗8、敗→勝2、青2/6。通常教師でH4/C0/B26=25/25/50、R0/Ctrain/Pmix、B26・未学習A25候補で探索240→追試540を提案。既存採否・赤青悪化停止・新seed・native中立性を維持。旧保持全予約を継承した新案15.08GiB/16GiB、GPU旧消費込み69820.573秒/20h、完全main再試行なし。CPU期限・相手SHA/seed/実装/実quota未確定、起動不可・未承認。詳細 [設計](../experiments/2026-11-02_pmix-design/design.md)。
