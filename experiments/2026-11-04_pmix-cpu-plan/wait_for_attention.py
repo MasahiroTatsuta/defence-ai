@@ -24,7 +24,10 @@ while True:
             s=read(p)
             if s.get('errors') and notify('cpu_attention_required',dict(phase=phase,errors=s['errors'])):alerted=True;break
     if alerted:break
-    for p in (ROOT/'experiments/2026-11-02_pmix-live-backend/runs').glob('*/retry_action.json'):
+    live=ROOT/'experiments/2026-11-02_pmix-live-backend'
+    pending_main=[] if (live/'main_completion.json').exists() else list((live/'runs').glob('main_*/retry_action.json'))
+    for p in pending_main:
+        if read(p.parent/'job01/execution.json').get('kind')!='main':continue
         r=read(p)
         if r.get('status')=='budget_or_slot_prevents_retry' and notify('main_retry_needs_attention',dict(attempt=p.parent.name,status=r['status'],reason=r.get('reason'))):alerted=True;break
     if alerted:break
