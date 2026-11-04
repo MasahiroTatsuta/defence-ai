@@ -1,5 +1,6 @@
 """各試行を独立に監視し、片方の通信障害で他の回収を妨げない。"""
 TERMINAL={'complete','error','cancelAcknowledged'}
+from error_site import error_site
 
 def cycle(backend,now):
  attempts=list(backend.list_attempts());problems=[]
@@ -20,7 +21,7 @@ def cycle(backend,now):
     backend.record_retry_blocked(a,str(exc));problems.append({'attempt':a['id'],'type':'BudgetOrSlotUnavailable'})
   except Exception as exc:
    # URL/tokenを含み得る例外メッセージは通知しない。
-   problems.append({'attempt':a['id'],'type':type(exc).__name__})
+   problems.append({'attempt':a['id'],'type':type(exc).__name__,'site':error_site(exc)})
  refreshed=list(backend.list_attempts())
  if problems:return {'status':'attention_required','notify':True,'problems':problems}
  if refreshed and all(a.get('remote_status') in TERMINAL and a.get('all_api_recovered') for a in refreshed):

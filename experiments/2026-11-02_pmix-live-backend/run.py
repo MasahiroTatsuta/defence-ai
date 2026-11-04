@@ -4,6 +4,7 @@ from pathlib import Path
 from common import HERE,read
 from backend import Backend
 from monitor import cycle
+from error_site import error_site
 
 def main():
     release=HERE/'release.json'
@@ -21,7 +22,7 @@ def main():
             except Exception as exc:
                 # 接続異常でも他の旧版を放置せず、同じscript内で監視を継続。
                 # URLやcredentialの誤記録を防ぐため例外メッセージは記録しない。
-                backend.notify_once({'status':'attention_required','reason_type':type(exc).__name__})
+                backend.notify_once({'status':'attention_required','reason_type':type(exc).__name__,'site':error_site(exc)})
             time.sleep(30)
     finally:backend.close()
 

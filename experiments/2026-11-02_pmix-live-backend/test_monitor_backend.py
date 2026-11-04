@@ -11,6 +11,7 @@ class Backend:
  def recover_all(self,a,status):self.recovered.append(a['id']);self.rows[1]['all_api_recovered']=True
 b=Backend();r=cycle(b,301);assert r['status']=='attention_required' and b.recovered==['new'] and b.rows[1]['all_api_recovered']
 assert 'synthetic private url' not in str(r)
+assert r['problems'][0]['site'][-1]['function']=='poll' and r['problems'][0]['site'][-1]['line']>0
 class Deferred:
  class BudgetOrSlotUnavailable(Exception):pass
  def __init__(self):self.polled=False
