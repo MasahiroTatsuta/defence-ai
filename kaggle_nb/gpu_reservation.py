@@ -62,7 +62,7 @@ def collect(roots, baseline, owner):
     for root in sorted({Path(p).resolve() for p in roots}):
         root_booking_start = len(bookings)
         settled = {};last_settled_spent=Decimal(0)
-        for proof_name,quota_name in (('independent_verification.json','quota_final.json'),('route_independent_verification.json','route_quota_final.json')):
+        for proof_name,quota_name in (('independent_verification.json','quota_final.json'),('route_independent_verification.json','route_quota_final.json'),('main_independent_verification.json','main_quota_final.json')):
             proof_path=root/proof_name
             if not proof_path.exists():continue
             proof = _read(proof_path)
@@ -125,7 +125,7 @@ def collect(roots, baseline, owner):
             bookings.append(dict(key=k, ref=ref, version=e['version'], gpu=is_gpu,
                 lease_seconds=lease, state=status, execution=str(path)))
         # 初回・経路の各2群は、途中中断で実行票が未配置でも両群を予約する。
-        for stage,roles,lease,folder in (('initial',{'Ctrain','Pmix'},3300,'prepared_pair'),('route',{'Pmix-route0','Pmix-route4'},2300,'prepared_route')):
+        for stage,roles,lease,folder in (('initial',{'Ctrain','Pmix'},3300,'prepared_pair'),('route',{'Pmix-route0','Pmix-route4'},2300,'prepared_route'),('main',{'Ctrain','Pmix'},12880,'prepared_main')):
             intent_path=root/(stage+'_pair_reservation.json')
             if not intent_path.exists():continue
             intent = _read(intent_path); plan_path = root/(stage+'_pair_plan.json')
@@ -141,7 +141,7 @@ def collect(roots, baseline, owner):
                 epath=root/rel/'job01/execution.json';rpath=root/rel/'job01/request.json'
                 if not epath.is_file() or not rpath.is_file() or _sha(epath)!=item.get('execution_sha256') or _sha(rpath)!=item.get('request_sha256') or row.get('sha256',{}).get('job01/execution.json')!=_sha(epath) or row.get('sha256',{}).get('job01/request.json')!=_sha(rpath):raise ReservationError('reserved pair original changed')
                 e=_read(epath);req=_read(rpath);ref=owner+'/'+item.get('slug','')
-                if e.get('role')!=role or e.get('kind')!='smoke' or e.get('slug')!=item.get('slug') or e.get('version')!=1 or e.get('lease_seconds')!=lease or req.get('slug')!=ref or req.get('enableGpu') is not True or req.get('machineShape')!='NvidiaTeslaT4' or req.get('sessionTimeoutSeconds')!=lease:raise ReservationError('reserved pair hardware or identity differs')
+                if e.get('role')!=role or e.get('kind')!=('main' if stage=='main' else 'smoke') or e.get('slug')!=item.get('slug') or e.get('version')!=1 or e.get('lease_seconds')!=lease or req.get('slug')!=ref or req.get('enableGpu') is not True or req.get('machineShape')!='NvidiaTeslaT4' or req.get('sessionTimeoutSeconds')!=lease:raise ReservationError('reserved pair hardware or identity differs')
                 k=key(ref,1)
                 if k not in actual:
                     bookings.append(dict(key=k,ref=ref,version=1,gpu=True,lease_seconds=lease,state='prepared',execution=str(epath)))

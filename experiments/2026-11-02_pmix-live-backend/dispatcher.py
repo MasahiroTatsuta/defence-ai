@@ -37,22 +37,32 @@ def release_check(original,*,initial=False):
     if (lock_exists if initial else not lock_exists) or sha(nb)!=e.get('notebook_sha256') or sha(original/'spec.json')!=e.get('spec_sha256'):raise ReservationError('original frozen attempt mismatch')
     if req.get('text')!=json.dumps(read(nb),ensure_ascii=False) or req.get('enableGpu') is not True or req.get('machineShape')!='NvidiaTeslaT4':raise ReservationError('request differs from frozen notebook')
     if 'UNBOUND TEMPLATE' in req['text'] or 'PREVIEW ONLY' in req['text']:raise ReservationError('unbound Notebook cannot be posted')
-    if e.get('kind')!='smoke' or e.get('lease_seconds')!=req.get('sessionTimeoutSeconds') or e.get('version')!=1:raise ReservationError('retry hardware/lease mismatch')
+    if e.get('kind') not in ('smoke','main') or e.get('lease_seconds')!=req.get('sessionTimeoutSeconds') or e.get('version')!=1:raise ReservationError('retry hardware/lease mismatch')
     role=e.get('role');selected=r
-    if role in ('Pmix-route0','Pmix-route4'):
+    if e.get('kind')=='main':
+        main_path=HERE/'main_release.json';root=ROOT/'experiments/2026-11-02_pmix-gpu2-release'
+        if not main_path.is_file():raise ReservationError('main release missing')
+        main=read(main_path)
+        paths={'initial_release_sha256':release,'route_release_sha256':HERE/'route_release.json','route_settlement_sha256':HERE/'route_independent_verification.json','all_routes_gate_sha256':root/'all_routes_gate.json','main_input_binding_sha256':root/'main_input_binding.json','main_pair_plan_sha256':HERE/'main_pair_plan.json','main_gate_plan_sha256':root/'main_gate_plan.json'}
+        if main.get('schema')!='pmix-main-release-v1' or main.get('launch_ready') is not True or main.get('future_gpu_seconds')!=1800 or main.get('source_archive_sha256')!=r['source_archive_sha256'] or e.get('lease_seconds')!=12880 or e.get('all_raw_cap_bytes')!=512*1024**2 or role not in ('Ctrain','Pmix'):raise ReservationError('main release/conditions differ')
+        for name,path in paths.items():
+            if not path.is_file() or main.get(name)!=sha(path):raise ReservationError('main release evidence differs: '+name)
+        selected=main
+    elif role in ('Pmix-route0','Pmix-route4'):
         route_path=HERE/'route_release.json';pair=ROOT/'experiments/2026-11-02_pmix-gpu2-release/paired_gate.json';settled=HERE/'independent_verification.json';route_plan=HERE/'route_pair_plan.json'
         if not all(x.is_file() for x in (route_path,pair,settled,route_plan)):raise ReservationError('route release/gate/settlement missing')
         route=read(route_path)
         if route.get('schema')!='pmix-route-release-v1' or route.get('launch_ready') is not True or route.get('initial_release_sha256')!=sha(release) or route.get('paired_gate_sha256')!=sha(pair) or route.get('initial_settlement_sha256')!=sha(settled) or route.get('route_pair_plan_sha256')!=sha(route_plan) or route.get('source_archive_sha256')!=r['source_archive_sha256'] or route.get('future_gpu_seconds')!=27560:raise ReservationError('route release binding differs')
         selected=route
     pins=selected.get('notebook_sha256_by_role',{})
-    if role not in ('Ctrain','Pmix','Pmix-route0','Pmix-route4') or pins.get(role)!=sha(nb) or set(req.get('kernelDataSources',[]))!=set(r.get('kernel_inputs',[])) or set(r.get('input_versions',{}))!=set(r.get('kernel_inputs',[])):raise ReservationError('notebook/Input binding mismatch')
+    input_release=selected if e.get('kind')=='main' else r
+    if role not in ('Ctrain','Pmix','Pmix-route0','Pmix-route4') or pins.get(role)!=sha(nb) or set(req.get('kernelDataSources',[]))!=set(input_release.get('kernel_inputs',[])) or set(input_release.get('input_versions',{}))!=set(input_release.get('kernel_inputs',[])):raise ReservationError('notebook/Input binding mismatch')
     if set(r.get('dataset_versions',{}))!=set(req.get('datasetDataSources',[])):raise ReservationError('dataset version binding mismatch')
     canonical={k:v for k,v in req.items() if k not in ('slug','newTitle')}
     canonical_sha=hashlib.sha256(json.dumps(canonical,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     if selected.get('request_template_sha256_by_role',{}).get(role)!=canonical_sha:raise ReservationError('same-workload request binding mismatch')
-    plan_path=HERE/('route_pair_plan.json' if role in ('Pmix-route0','Pmix-route4') else 'initial_pair_plan.json')
-    expected_plan=selected.get('route_pair_plan_sha256') if selected is not r else r.get('initial_pair_plan_sha256')
+    plan_path=HERE/('main_pair_plan.json' if e.get('kind')=='main' else 'route_pair_plan.json' if role in ('Pmix-route0','Pmix-route4') else 'initial_pair_plan.json')
+    expected_plan=selected.get('main_pair_plan_sha256') if e.get('kind')=='main' else selected.get('route_pair_plan_sha256') if selected is not r else r.get('initial_pair_plan_sha256')
     if not plan_path.is_file() or sha(plan_path)!=expected_plan:raise ReservationError('frozen attempt plan missing')
     row=read(plan_path)['jobs'][role];rel=Path(row['prepared'])
     if rel.is_absolute() or '..' in rel.parts:raise ReservationError('unsafe prepared audit path')
@@ -62,6 +72,7 @@ def release_check(original,*,initial=False):
     if read(original/'audit_spec.json')!=audit:raise ReservationError('attempt audit specification differs')
     result=dict(r)
     if selected is not r:result['future_gpu_seconds']=selected['future_gpu_seconds']
+    if e.get('kind')=='main':result.update(kernel_inputs=selected['kernel_inputs'],input_versions=selected['input_versions'])
     return result,a,b,e,req
 
 def repost(original):
@@ -70,6 +81,7 @@ def repost(original):
     except ValueError as exc:raise ReservationError('original outside Pmix runs') from exc
     with booking_lock(HERE):
         r,a,b,e,req=release_check(original)
+        if e['kind']=='main':raise ReservationError('full main retry is not reserved; preserve and recover every submitted version')
         if shutil.disk_usage(ROOT).free<b.get('minimum_free_disk_bytes',12*1024**3):raise ReservationError('insufficient disk space')
         if not (original/'response_watch/snapshot_inventory.json').is_file():raise ReservationError('retry snapshot missing')
         verified_tls();credential=token();snap=original/('retry_preflight_'+str(time.time_ns()));snap.mkdir(exist_ok=False)

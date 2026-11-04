@@ -23,12 +23,15 @@ def after_pair():
  sys.path.insert(0,str(ROOT/'experiments/2026-11-02_pmix-gpu2-release'))
  from build_main_input_binding import build
  build()
- print(json.dumps({'status':'attention_required','stage':'main_training','reason':'orchestration_not_yet_connected'}),flush=True)
- raise RuntimeError('main training orchestration not connected')
+ import main_supervisor
+ return main_supervisor.main()
 
 def main():
  awake=subprocess.Popen(['caffeinate','-dimsu','-w',str(os.getpid())]) if sys.platform=='darwin' else None
  try:
+  if (HERE/'main_release.json').exists():
+   import main_supervisor
+   return main_supervisor.main()
   # 正常待機と全旧版回収は30秒script内。終端までモデルの定期起床は不要。
   run_source.main(keep_awake=False)
   if not (HERE/'source_gate.json').is_file():raise RuntimeError('aggregate Source gate missing after monitoring')
@@ -36,7 +39,7 @@ def main():
   if intent.exists():
    if not locks():raise RuntimeError('pair reserved without POST; inspection required')
    initial_pair.monitor_and_gate(keep_awake=False)
-   after_pair()
+   return after_pair()
   if not (HERE/'release.json').exists():prepare_release.build()
   before=locks();failure=None
   try:

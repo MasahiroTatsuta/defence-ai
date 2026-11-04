@@ -23,13 +23,16 @@ try:
    def route_monitor():events.append('route_gate')
    def route_settle():events.append('route_settle')
    sys.modules['build_main_input_binding']=types.SimpleNamespace(build=lambda:events.append('main_input_binding'))
+   sys.modules['main_supervisor']=types.SimpleNamespace(main=lambda:events.append('main_pipeline'))
    p.run_source=types.SimpleNamespace(main=source);p.prepare_release=types.SimpleNamespace(build=prepare);p.initial_pair=types.SimpleNamespace(post_pair=post,monitor_and_gate=monitor);p.settle_pair=types.SimpleNamespace(settle=settle)
    p.prepare_route=types.SimpleNamespace(build=prepare_route);p.route_pair=types.SimpleNamespace(post_pair=route_post,monitor_and_gate=route_monitor)
    p.settle_route=types.SimpleNamespace(settle=route_settle)
-   try:p.main();raise AssertionError('unfinished pipeline reported success')
-   except (RuntimeError,OSError):pass
+   if variant=='success':p.main()
+   else:
+    try:p.main();raise AssertionError('failed source/POST reported success')
+    except (RuntimeError,OSError):pass
    if variant=='missing_source':assert events==['source']
    elif variant=='post_unknown':assert events==['source','prepare','post','monitor_gate']
-   else:assert events==['source','prepare','post','monitor_gate','settle','prepare_route','route_post','route_gate','route_settle','main_input_binding']
+   else:assert events==['source','prepare','post','monitor_gate','settle','prepare_route','route_post','route_gate','route_settle','main_input_binding','main_pipeline']
 finally:sys.platform=old_platform
-print('supervisor: Source → initial gate → settlement → route gate; incomplete main never reported complete')
+print('supervisor: Source → initial gate → settlement → route gate → main pipeline; failed POST still fully monitored')

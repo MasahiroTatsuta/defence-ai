@@ -85,6 +85,17 @@ class ReservationTests(unittest.TestCase):
   rows=self.collect()['bookings'];self.assertEqual(len(rows),2);self.assertEqual(sum(x['lease_seconds'] for x in rows),4600)
  def test_prepared_current_excluded_once_before_post(self):
   booking(self.root,posted=False);r=self.report(exclude=key(OWNER+'/test1',1));self.assertEqual(r['total_upper_bound_seconds'],28800);self.assertTrue(r['permitted'])
+ def test_main_intent_reserves_two_full_leases_before_either_post(self):
+  plan={'schema':'pmix-main-pair-v1','jobs':{}};jobs=[]
+  for i,role in enumerate(('Ctrain','Pmix')):
+   rel=Path('prepared_main')/role;job=self.root/rel/'job01';slug='main'+str(i)
+   save(job/'execution.json',{'kind':'main','role':role,'slug':slug,'version':1,'lease_seconds':12880});save(job/'request.json',{'slug':OWNER+'/'+slug,'enableGpu':True,'machineShape':'NvidiaTeslaT4','sessionTimeoutSeconds':12880})
+   pins={'job01/execution.json':sha(job/'execution.json'),'job01/request.json':sha(job/'request.json')};plan['jobs'][role]={'prepared':str(rel),'sha256':pins};jobs.append({'role':role,'slug':slug,'execution_sha256':pins['job01/execution.json'],'request_sha256':pins['job01/request.json']})
+  save(self.root/'main_pair_plan.json',plan);save(self.root/'main_pair_reservation.json',{'schema':'pmix-main-pair-reservation-v1','plan_sha256':sha(self.root/'main_pair_plan.json'),'jobs':jobs})
+  rows=self.collect()['bookings'];self.assertEqual(len(rows),2);self.assertEqual(sum(x['lease_seconds'] for x in rows),25760)
+  self.assertTrue(all(x['gpu'] and x['state']=='prepared' for x in rows))
+  save(self.root/'prepared_main/Pmix/job01/request.json',{})
+  with self.assertRaises(ReservationError):self.collect()
  def test_quota_epoch_change_refused(self):
   with self.assertRaises(ReservationError):self.report(q=quota(epoch='epoch2'))
  def test_regression_below_initial_counter_refused(self):

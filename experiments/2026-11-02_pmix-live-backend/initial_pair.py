@@ -121,7 +121,7 @@ def preflight(release,prepared,snap,*,roles=ROLES,lease_seconds=6600,future_seco
  return credential
 
 def post_prepared(stage,roles,prepared,credential):
-  if (stage,tuple(roles)) not in (('initial',ROLES),('route',('Pmix-route0','Pmix-route4'))):raise ReservationError('unexpected pair stage')
+  if (stage,tuple(roles)) not in (('initial',ROLES),('route',('Pmix-route0','Pmix-route4')),('main',ROLES)):raise ReservationError('unexpected pair stage')
   intent={'schema':'pmix-'+stage+'-pair-reservation-v1','plan_sha256':sha(HERE/(stage+'_pair_plan.json')),'created_utc':stamp(),'jobs':[{'role':role,'slug':prepared[role][1]['slug'],'execution_sha256':sha(prepared[role][0]/'job01/execution.json'),'request_sha256':sha(prepared[role][0]/'job01/request.json')} for role in roles]}
   with (HERE/(stage+'_pair_reservation.json')).open('x') as f:json.dump(intent,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
   posted=[]
