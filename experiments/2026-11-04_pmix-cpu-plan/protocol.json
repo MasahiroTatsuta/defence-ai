@@ -1,0 +1,46 @@
+{
+  "status": "cpu_cards_bound_weights_not_yet_bound",
+  "arms": [
+    "R0",
+    "Ctrain",
+    "Pmix"
+  ],
+  "performance_cases": 780,
+  "resource_cases": 30,
+  "exploration_cases": 240,
+  "confirmation_cases": 540,
+  "required_contrasts": [
+    "Pmix-Ctrain",
+    "Pmix-R0"
+  ],
+  "primary_opponents": [
+    "B26"
+  ],
+  "guard_opponents": [
+    "A25"
+  ],
+  "mean_positive_seed_se_min": 2,
+  "one_sided_p_max": 0.025,
+  "guard": "A25 requires both positive 2SE and one-sided p025; no opponent/color negative 2SE",
+  "exploration_confirmation_pooled": false,
+  "first_complete_three_arm_block_before_remaining": true,
+  "resource_stage_cap_hours": 12,
+  "exploration_cap_hours": 30,
+  "confirmation_cap_hours": 60,
+  "cpu": 4,
+  "max_parallel": 3,
+  "max_cases_per_job": 12,
+  "official_action_seconds": 3.0,
+  "memory_gib": 7.5,
+  "warmup": false,
+  "internet": false,
+  "final_actual_zip_cases": 7,
+  "zip_size_bytes_max": 64000000,
+  "selection": "Pmix only after all fixed gates and actual ZIP7; otherwise frozen R0",
+  "seed_audit_sha256": "b369c3ee888ebd2f35f59995bda3b3abb1bf2bda14bd713e9d5d1d31d208d986",
+  "cards_sha256": "703e8b5e2ca5e24bd310fea7048f5bff9fb53f69356f44c04aa3d136779a40e7",
+  "jobs_sha256": "e8451ecc200e3b54b1dc7e7b3e340bf624e8c4cfd15d8a6b68d4d903dddd77bf",
+  "known_opponents_not_unseen_population": true,
+  "pipeline_clock_sha256": "3cf78e45a29afeea65b951d6cc10369b75f49416a71bdfd548b79a12c36d55d2",
+  "cpu_slots_reserved_for_old_unknown": 2
+}
