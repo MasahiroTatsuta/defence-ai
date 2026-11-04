@@ -1,6 +1,6 @@
 """既存SSE・response_watch・Kaggle全回収へ接続する省エネ監視backend。"""
-import json,os,subprocess,sys,time,urllib.parse
-from datetime import datetime,timezone
+import json,os,subprocess,sys,time,urllib.parse,urllib.error
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 from common import HERE,ROOT,OWNER,read,save,stamp,sha
 from transport import API,get,token,fetch_files
@@ -25,8 +25,11 @@ class Backend:
             if not lock.exists():continue
             e=read(p);w=read(attempt/'watch_state.json') if (attempt/'watch_state.json').exists() else {}
             started=response_watch.parse(lock.read_text());elapsed=max(0,(datetime.now(timezone.utc)-started).total_seconds())
+            deferred=read(attempt/'retry_deferred.json') if (attempt/'retry_deferred.json').exists() else {}
+            delay=max(0,(response_watch.parse(deferred['not_before_utc'])-datetime.now(timezone.utc)).total_seconds()) if deferred.get('not_before_utc') else 0
             rows.append(dict(id=str(attempt),slug=e['slug'],version=e['version'],post_monotonic=time.monotonic()-elapsed,
                 remote_status=w.get('remote_status'),all_api_recovered=w.get('all_api_recovered',False),
+                retry_not_before_monotonic=time.monotonic()+delay if delay else 0,
                 retry_dispatched=(attempt/'retry_action.json').exists() and read(attempt/'retry_action.json').get('status')=='same_workload_reposted',
                 retry_blocked=(attempt/'retry_action.json').exists() and read(attempt/'retry_action.json').get('status')=='budget_or_slot_prevents_retry'))
         return rows
@@ -56,10 +59,15 @@ class Backend:
             if proc.poll() is not None or time.monotonic()>=until:raise RuntimeError('SSE progress state unavailable')
             time.sleep(.05)
     def poll(self,a):
-        p=Path(a['id']);status=get(API+'/kernels/status?'+urllib.parse.urlencode({'userName':OWNER,'kernelSlug':a['slug']}),token())['status']
+        p=Path(a['id'])
+        try:status=get(API+'/kernels/status?'+urllib.parse.urlencode({'userName':OWNER,'kernelSlug':a['slug']}),token())['status']
+        except urllib.error.HTTPError as exc:
+            if exc.code!=404:raise
+            # POST受付不明の404は終端扱いせず、無応答タイマーを継続する。
+            status='not_found'
         path=p/'watch_state.json';state=read(path) if path.exists() else {};state.update(remote_status=status,status='watching',active_session=True,checked_utc=stamp());save(path,state)
         if status in ('complete','error','cancelAcknowledged'):return {'remote_status':status}
-        self._follow(a)
+        if status!='not_found':self._follow(a)
         result=response_watch.check(p)
         if result['status']=='terminal':return {'remote_status':status}
         return {'remote_status':status,'last_saved_progress_monotonic':time.monotonic()-result['silence_seconds']}
@@ -76,7 +84,20 @@ class Backend:
         for name in ('job01/post_once.lock','job01/execution.json'):
             if sha(Path(a['id'])/name)!=inv[name]['sha256']:raise ValueError('original lock/execution changed')
     def reserve_and_repost_same_conditions(self,a):
-        new=dispatcher.repost(Path(a['id']))
+        attempt=Path(a['id']);execution=read(attempt/'job01/execution.json')
+        if execution['kind']=='sources_input':
+            import source_input_dispatcher
+            try:new=source_input_dispatcher.repost(attempt)
+            except (ConnectionError,urllib.error.URLError):
+                save(attempt/'retry_deferred.json',{'not_before_utc':(datetime.now(timezone.utc)+timedelta(seconds=300)).isoformat(),'reason':'slot_verification_unavailable'})
+                raise
+        elif execution['kind']=='sources':
+            import source_dispatcher
+            try:new=source_dispatcher.repost(attempt)
+            except (ConnectionError,urllib.error.URLError):
+                save(attempt/'retry_deferred.json',{'not_before_utc':(datetime.now(timezone.utc)+timedelta(seconds=300)).isoformat(),'reason':'slot_verification_unavailable'})
+                raise
+        else:new=dispatcher.repost(attempt)
         save(Path(a['id'])/'retry_action.json',{'status':'same_workload_reposted','new_attempt':str(new),'at':stamp()})
     def record_retry_blocked(self,a,reason):save(Path(a['id'])/'retry_action.json',{'status':'budget_or_slot_prevents_retry','reason':reason,'at':stamp()})
     def recover_all(self,a,status):
@@ -88,7 +109,17 @@ class Backend:
         if snap['remote_status']!=status:raise ValueError('terminal status changed during recovery')
         state=read(p/'watch_state.json');state.update(status='complete',remote_status=status,all_api_recovered=True,active_session=False,finished_utc=stamp())
         if status=='complete':
-            try:state['archive_audit']=audit(p/'job01/recovered',read(p/'audit_spec.json'))
+            try:
+                if e['kind'] in ('sources','sources_input'):
+                    sys.path.insert(0,str(ROOT/'experiments/2026-11-02_pmix-gpu2-release'))
+                    from source_gate import verify
+                    from api_attest import fetch as attest
+                    name='source_input_reference.json' if e['kind']=='sources_input' else 'source_reference.json'
+                    source_ref=read(ROOT/'experiments/2026-11-02_pmix-gpu2-release'/name)
+                    state['archive_audit']=verify(p/'job01/recovered',read(p/'audit_spec.json'),source_ref,attest)
+                    # 同一内容の旧版/再試行をそれぞれ保持し、全終端後に代表を決める。
+                    save(p/'source_gate.json',state['archive_audit'])
+                else:state['archive_audit']=audit(p/'job01/recovered',read(p/'audit_spec.json'))
             except Exception as exc:state['audit_error']=type(exc).__name__+': '+str(exc)
         else:state['audit_error']='remote kernel terminated '+status
         save(p/'watch_state.json',state);save(p/'recovery_summary.json',snap)

@@ -56,6 +56,33 @@ class ReservationTests(unittest.TestCase):
   booking(self.root);self.assertEqual(self.report(q=quota(reserved=3600))['total_upper_bound_seconds'],36000)
  def test_cpu_booking_does_not_use_gpu(self):
   booking(self.root,gpu=False);self.assertTrue(self.report()['permitted'])
+ def test_input_source_booking_remains_cpu_and_cannot_hide_gpu(self):
+  p=booking(self.root,gpu=False);e=json.loads((p/'execution.json').read_text());e['kind']='sources_input';save(p/'execution.json',e)
+  self.assertFalse(self.collect()['bookings'][0]['gpu']);self.assertTrue(self.report()['permitted'])
+  r=json.loads((p/'request.json').read_text());r['enableGpu']=True;save(p/'request.json',r)
+  with self.assertRaises(ReservationError):self.collect()
+ def test_pair_intent_reserves_both_even_before_post_and_deduplicates(self):
+  plan={'schema':'pmix-initial-pair-v1','jobs':{}};jobs=[]
+  for i,role in enumerate(('Ctrain','Pmix')):
+   rel=Path('prepared_pair')/role;job=self.root/rel/'job01';slug='pair'+str(i)
+   e={'kind':'smoke','role':role,'slug':slug,'version':1,'lease_seconds':3300};req={'slug':OWNER+'/'+slug,'enableGpu':True,'machineShape':'NvidiaTeslaT4','sessionTimeoutSeconds':3300}
+   save(job/'execution.json',e);save(job/'request.json',req)
+   pins={'job01/execution.json':sha(job/'execution.json'),'job01/request.json':sha(job/'request.json')}
+   plan['jobs'][role]={'prepared':str(rel),'sha256':pins};jobs.append({'role':role,'slug':slug,'execution_sha256':pins['job01/execution.json'],'request_sha256':pins['job01/request.json']})
+  save(self.root/'initial_pair_plan.json',plan);save(self.root/'initial_pair_reservation.json',{'schema':'pmix-initial-pair-reservation-v1','plan_sha256':sha(self.root/'initial_pair_plan.json'),'jobs':jobs})
+  rows=self.collect()['bookings'];self.assertEqual(len(rows),2);self.assertEqual(sum(x['lease_seconds'] for x in rows),6600)
+  real=booking(self.root,slug='pair0',lease=3300);e=json.loads((real/'execution.json').read_text());e['role']='Ctrain';save(real/'execution.json',e)
+  rows=self.collect()['bookings'];self.assertEqual(len(rows),2);self.assertEqual({x['state'] for x in rows},{'prepared','acceptance_unknown'})
+  (self.root/'prepared_pair/Pmix/job01/request.json').write_text('{}')
+  with self.assertRaises(ReservationError):self.collect()
+ def test_route_pair_intent_reserves_both_before_post(self):
+  plan={'schema':'pmix-route-pair-v1','jobs':{}};jobs=[]
+  for i,role in enumerate(('Pmix-route0','Pmix-route4')):
+   rel=Path('prepared_route')/role;job=self.root/rel/'job01';slug='route'+str(i)
+   save(job/'execution.json',{'kind':'smoke','role':role,'slug':slug,'version':1,'lease_seconds':2300});save(job/'request.json',{'slug':OWNER+'/'+slug,'enableGpu':True,'machineShape':'NvidiaTeslaT4','sessionTimeoutSeconds':2300})
+   pins={'job01/execution.json':sha(job/'execution.json'),'job01/request.json':sha(job/'request.json')};plan['jobs'][role]={'prepared':str(rel),'sha256':pins};jobs.append({'role':role,'slug':slug,'execution_sha256':pins['job01/execution.json'],'request_sha256':pins['job01/request.json']})
+  save(self.root/'route_pair_plan.json',plan);save(self.root/'route_pair_reservation.json',{'schema':'pmix-route-pair-reservation-v1','plan_sha256':sha(self.root/'route_pair_plan.json'),'jobs':jobs})
+  rows=self.collect()['bookings'];self.assertEqual(len(rows),2);self.assertEqual(sum(x['lease_seconds'] for x in rows),4600)
  def test_prepared_current_excluded_once_before_post(self):
   booking(self.root,posted=False);r=self.report(exclude=key(OWNER+'/test1',1));self.assertEqual(r['total_upper_bound_seconds'],28800);self.assertTrue(r['permitted'])
  def test_quota_epoch_change_refused(self):
@@ -101,6 +128,15 @@ class ReservationTests(unittest.TestCase):
   with self.assertRaises(ReservationError):self.collect()
  def test_altered_quota_receipt_cannot_erase_spend(self):
   self.settled_fixture();save(self.root/'quota_final.json',quota())
+  with self.assertRaises(ReservationError):self.collect()
+ def test_route_settlement_extends_without_overwriting_initial(self):
+  self.settled_fixture();initial=(self.root/'independent_verification.json').read_bytes();p=booking(self.root,name='02',slug='test2',lease=2300)
+  save(p/'recovered/status.json',dict(status='complete'));save(p/'recovered/metadata.json',dict(ref=OWNER+'/test2',currentVersionNumber=1,enableGpu=True))
+  inv={n:dict(bytes=(p/'recovered'/n).stat().st_size,sha256=sha(p/'recovered'/n)) for n in ('status.json','metadata.json')};save(p/'recovered/inventory.json',inv)
+  save(self.root/'route_quota_final.json',quota(200));items=json.loads(initial)['attempts']+[dict(remote_status='complete',kernel_ref=OWNER+'/test2',inventory_sha256=sha(p/'recovered/inventory.json'))]
+  route={'status':'all_submitted_versions_all_originals_independently_verified','quota_final_sha256':sha(self.root/'route_quota_final.json'),'reported_gpu_usage_seconds':200,'attempts':items};save(self.root/'route_independent_verification.json',route)
+  result=self.collect();self.assertEqual(result['settled_floor_seconds'],200);self.assertTrue(all(x['state']=='settled' for x in result['bookings']));self.assertEqual((self.root/'independent_verification.json').read_bytes(),initial)
+  save(self.root/'route_quota_final.json',quota(50));route.update(quota_final_sha256=sha(self.root/'route_quota_final.json'),reported_gpu_usage_seconds=50);save(self.root/'route_independent_verification.json',route)
   with self.assertRaises(ReservationError):self.collect()
  def test_prepare_and_push_mutual_exclusion(self):
   script='import fcntl,sys; f=open(sys.argv[1],"a");\ntry: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)\nexcept BlockingIOError: sys.exit(7)'

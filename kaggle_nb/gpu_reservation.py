@@ -60,24 +60,27 @@ def collect(roots, baseline, owner):
     bookings = []
     floors = [Decimal(0)]
     for root in sorted({Path(p).resolve() for p in roots}):
-        settled = {}
-        proof_path = root / 'independent_verification.json'
-        if proof_path.exists():
+        root_booking_start = len(bookings)
+        settled = {};last_settled_spent=Decimal(0)
+        for proof_name,quota_name in (('independent_verification.json','quota_final.json'),('route_independent_verification.json','route_quota_final.json')):
+            proof_path=root/proof_name
+            if not proof_path.exists():continue
             proof = _read(proof_path)
             if proof.get('status') == 'all_submitted_versions_all_originals_independently_verified':
-                final_path = root / 'quota_final.json'
+                final_path = root / quota_name
                 if _sha(final_path) != proof['quota_final_sha256']: raise ReservationError('settled quota SHA differs')
                 final = _read(final_path); old = _read(root / 'quota_initial.json')
                 if old['quotaRefreshTime'] != baseline['quotaRefreshTime'] or duration(old['gpuQuota']['timeUsed']) != duration(baseline['gpuQuota']['timeUsed']):
                     raise ReservationError('settlement baseline differs; never reset old usage')
                 if final['quotaRefreshTime'] != old['quotaRefreshTime']: raise ReservationError('quota epoch changed')
                 spent = duration(final['gpuQuota']['timeUsed'])-duration(old['gpuQuota']['timeUsed'])
-                if spent < 0 or spent != number(proof['reported_gpu_usage_seconds']): raise ReservationError('settled usage differs')
+                if spent < last_settled_spent or spent != number(proof['reported_gpu_usage_seconds']): raise ReservationError('settled usage differs or regressed')
+                last_settled_spent=spent
                 floors.append(spent)
                 for item in proof['attempts']:
                     if item['remote_status'] not in TERMINAL: raise ReservationError('nonterminal settlement')
                     k = key(item['kernel_ref'], 1)
-                    if k in settled: raise ReservationError('duplicate settlement identity')
+                    if k in settled and any(item.get(field)!=settled[k].get(field) for field in ('remote_status','inventory_sha256')): raise ReservationError('conflicting settlement identity')
                     settled[k] = item
         for lock in (root/'runs').glob('*/job01/post_once.lock'):
             if not (lock.parent/'execution.json').is_file():raise ReservationError('POST lock without execution ledger')
@@ -88,7 +91,7 @@ def collect(roots, baseline, owner):
             ref = req['slug'] if req else owner + '/' + e['slug']
             k = key(ref, e['version'])
             is_gpu = e['kind'] in ('smoke', 'main')
-            if e['kind'] not in ('sources', 'smoke', 'main'): raise ReservationError('unknown execution kind')
+            if e['kind'] not in ('sources', 'sources_input', 'smoke', 'main'): raise ReservationError('unknown execution kind')
             lease = e['lease_seconds']
             if type(lease) is not int or lease <= 0: raise ReservationError('positive lease required')
             if req:
@@ -121,6 +124,27 @@ def collect(roots, baseline, owner):
                 if _read(job/'recovered/status.json').get('status') in TERMINAL: status = 'terminal_unsettled'
             bookings.append(dict(key=k, ref=ref, version=e['version'], gpu=is_gpu,
                 lease_seconds=lease, state=status, execution=str(path)))
+        # 初回・経路の各2群は、途中中断で実行票が未配置でも両群を予約する。
+        for stage,roles,lease,folder in (('initial',{'Ctrain','Pmix'},3300,'prepared_pair'),('route',{'Pmix-route0','Pmix-route4'},2300,'prepared_route')):
+            intent_path=root/(stage+'_pair_reservation.json')
+            if not intent_path.exists():continue
+            intent = _read(intent_path); plan_path = root/(stage+'_pair_plan.json')
+            if intent.get('schema')!='pmix-'+stage+'-pair-reservation-v1' or not plan_path.is_file() or _sha(plan_path)!=intent.get('plan_sha256'):
+                raise ReservationError('pair reservation plan mismatch')
+            plan=_read(plan_path); jobs=intent.get('jobs')
+            if plan.get('schema')!='pmix-'+stage+'-pair-v1' or not isinstance(jobs,list) or len(jobs)!=2 or {x.get('role') for x in jobs}!=roles:
+                raise ReservationError('pair reservation malformed')
+            actual={x['key'] for x in bookings[root_booking_start:]}
+            for item in jobs:
+                role=item['role'];row=plan.get('jobs',{}).get(role,{});rel=Path(row.get('prepared',''))
+                if rel.is_absolute() or '..' in rel.parts or not (root/rel).resolve().is_relative_to((root/folder).resolve()):raise ReservationError('unsafe reserved pair path')
+                epath=root/rel/'job01/execution.json';rpath=root/rel/'job01/request.json'
+                if not epath.is_file() or not rpath.is_file() or _sha(epath)!=item.get('execution_sha256') or _sha(rpath)!=item.get('request_sha256') or row.get('sha256',{}).get('job01/execution.json')!=_sha(epath) or row.get('sha256',{}).get('job01/request.json')!=_sha(rpath):raise ReservationError('reserved pair original changed')
+                e=_read(epath);req=_read(rpath);ref=owner+'/'+item.get('slug','')
+                if e.get('role')!=role or e.get('kind')!='smoke' or e.get('slug')!=item.get('slug') or e.get('version')!=1 or e.get('lease_seconds')!=lease or req.get('slug')!=ref or req.get('enableGpu') is not True or req.get('machineShape')!='NvidiaTeslaT4' or req.get('sessionTimeoutSeconds')!=lease:raise ReservationError('reserved pair hardware or identity differs')
+                k=key(ref,1)
+                if k not in actual:
+                    bookings.append(dict(key=k,ref=ref,version=1,gpu=True,lease_seconds=lease,state='prepared',execution=str(epath)))
     # 同じ版を指すaliasは1つ。異なる資源条件や精算状態なら推測せず拒否する。
     unique = {}
     for row in bookings:

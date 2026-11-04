@@ -13,7 +13,7 @@ def cycle(backend,now):
    last=state.get('last_saved_progress_monotonic')
    if last is None:last=a['post_monotonic']
    if now<last:raise ValueError('nonmonotonic progress')
-   if now-last<300 or a.get('retry_dispatched') or a.get('retry_blocked'):continue
+   if now-last<300 or a.get('retry_dispatched') or a.get('retry_blocked') or now<a.get('retry_not_before_monotonic',0):continue
    backend.preserve_snapshot_and_post_lock(a)
    try:backend.reserve_and_repost_same_conditions(a)
    except backend.BudgetOrSlotUnavailable as exc:

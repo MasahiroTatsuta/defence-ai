@@ -11,4 +11,11 @@ class Backend:
  def recover_all(self,a,status):self.recovered.append(a['id']);self.rows[1]['all_api_recovered']=True
 b=Backend();r=cycle(b,301);assert r['status']=='attention_required' and b.recovered==['new'] and b.rows[1]['all_api_recovered']
 assert 'synthetic private url' not in str(r)
+class Deferred:
+ class BudgetOrSlotUnavailable(Exception):pass
+ def __init__(self):self.polled=False
+ def list_attempts(self):return [{'id':'old','post_monotonic':0,'retry_not_before_monotonic':600}]
+ def poll(self,a):self.polled=True;return {'remote_status':'not_found','last_saved_progress_monotonic':0}
+ def preserve_snapshot_and_post_lock(self,a):raise AssertionError('retry was not deferred')
+d=Deferred();assert cycle(d,400)['status']=='monitoring' and d.polled
 print('monitor: one connection error does not block other terminal recovery')

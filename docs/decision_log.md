@@ -1,4 +1,18 @@
-**2026-11-02 Pmix GPU2・SSE監視backend（実行未開始）**: 変更前737a2c58。実SSEで旧476の59イベント受信成功、quota新週GPU使用/予約0・提供30hを1回照会。旧研究消費39120.573秒を維持して新週quotaと分離し、GPU同時2件/全leaseを保守計上。GPU2は別UUID許容・同T4/初期物理/seedを照合するsplit候補。疎通計11200秒・本学習計25760秒・検査1800秒を加え旧込み77880.573秒/22h、保持16787422846bytes/16GiB案、未承認。SSE/300秒監視・予約付き再POST/全回収を組込みmock検証、Source/Notebook release・初回POST・split独立gateは未完成で起動拒否。実GPU/対戦/POST/常駐監視0。 [詳細](../experiments/2026-11-02_pmix-live-backend/result.md)。
+**2026-11-02 監視後続と入力票**: 全4群gate後の全版原票・quota再精算と、本学習用Input票の生成を監視へ接続。再開時は既存Input票と再監査結果の一致を必須にし、改変を拒否する。監視順序・再開・改変拒否を合成原票で検証し、GPU台帳32件を含む関連検査は合格。本学習自動起動・CPU選抜は未接続で、その直前で要対応停止する。旧494/495の受付は不明のまま監視中、実GPU POST/新学習なし。fallback ZIPはR0既存正本と同一SHA、Desktopとsubmissionsの両方を再照合した。
+
+**2026-11-02 Pmix GPU2 Source497回収、494/495受付不明**: 変更前6a924e06。非公開CPU版494 HTTPError/GET404、495 HTTP400/GET404。ユーザー確認では画面に表示なし。09:24 UTC時点で両status APIは「No runs found for this kernel.」、output404/pull403、存在しない対照slugとは異なる。照会原票は保存したが将来受付なし・全回収の証明とは扱わない。識別不能行と旧版を別枠計上して再POST。版270 v1からB26 SHAを照合してInput復元する約465KB方式へ変更。496はInput探索の誤りで失敗・全回収、修正版497は正常終了し全API出力・保存セル・Source全SHA独立検査合格。SHA `4795a9a72138d883ffadf16f53f6bf9be1b176caa37228a62364e841d705f767`。4群templateと段階検査に497を束縛したが起動拒否維持、494/495原本・ロックと監視も保持。GPU POST・実nativeなし、GPU22h/保持16GiBは未承認。Source関連を含む保持案17,022,303,870 bytes。[詳細](../experiments/2026-11-02_pmix-gpu2-release/README.md)。
+
+**同日の追加点検**: 497用の初版GPUテンプレートが旧ZIP名を探索することを発見し、実出力名 `pmix_sources.zip` に修正したv2を固定。旧版は段階検査から拒否。`gpu_readiness.py` は初回2群起動器とseed/release票が未完成であることも明示する。Source監査以外の実GPU試行・native検査は行っていない。
+
+**同日の初回2群準備**: 09:47 UTC再照会でも494/495はstatus「No runs found for this kernel.」・output404・pull403。終端・全回収扱いはせず低負荷監視を継続。Source497中のGPU両群seedと経路seedを照合し、過去2監査の6,674/6,683原本に変更欠損なし。レビュー用seed/release/初回2群候補を固定したが予約・承認・起動票ではない。初回2群起動器、先行全回収確認、2群の永続予約、未受付時のPOSTロック・回収を実装し、模擬POSTとGPU予約30検査に合格。正式seed/release/起動計画、実Kaggle統合、上限承認は残り、GPU POST・実native0。詳細は[作業記録](../experiments/2026-11-02_pmix-gpu2-release/README.md)。
+
+**同日の上限承認と監視統合**: GPU22h・保持16 GiBへの直前質問に対するユーザー「買えてよし」を承認として `2026-11-02_pmix-live-backend/approval.json` / `budget.json` に保存。保持予約17,022,303,870 bytes、旧GPU消費39120.573秒を継承。seed監査を再実行して予約、497/270/401・C0/B26・初期ZIP・Datasetを実APIで照合。`pipeline_supervisor.py` は494/495の全回収後、凍結release作成→GPU初回2群POST→監視・全回収→独立gateを自動実行。各群回収上限128MiB、Notebook保存112MiB。模擬release・模擬API通し検査と台帳30検査に合格、実GPU POST・実native0。旧版不明のため待機中。経路・本学習自動化は未完成で初回gate後に要対応通知する。
+
+**同日の後続接続とfallback**: 初回2群の全原票・GPU quotaを独立照合して精算し、初回release/独立gate/精算票に束縛した経路2群の起動・全4群gateまで接続。再POST系譜では旧版も検査し完了版だけを候補とする。模擬試験でroute2群・精算・改変拒否を確認、実GPU0。本学習自動接続は未完成。ユーザーの成果ZIP要望に合わせ、既存検証済みR0と同一SHAの `learnerr0_e30_20261102_fallback.zip` をsubmissions/Desktopへ作成、新学習・新試合は0。保持追加予約11,175,102 bytesを計上し全予約17,033,478,972 bytes/16GiB。Pmixは監視継続。[作業記録](../experiments/2026-11-02_pmix-gpu2-release/README.md)。
+
+**同日のCPU検査import修正**: v2 GPU templateのCPU検査は `offset_clock.py` の保存名とimport名が不一致で失敗するため、自動起動を一時外して旧Source監視だけを継続。v4では検査script隣に正名で配置し4群の実importを検査、v3生成途中原本も保持。release/gateはv4以外を拒否。別途、本学習1群の3h/最低16完走/1000更新/epoch3・CPU strict読込・host raw監査を候補実装し合成検査。実GPU/本学習・CPU選抜なし。
+
+**2026-11-02 Pmix GPU2・SSE監視backend（前段階）**: 変更前737a2c58。実SSEで旧476の59イベント受信成功、quota新週GPU使用/予約0・提供30hを1回照会。旧研究消費39120.573秒を維持して新週quotaと分離し、GPU同時2件/全leaseを保守計上。GPU2は別UUID許容・同T4/初期物理/seedを照合するsplit候補。疎通計11200秒・本学習計25760秒・検査1800秒を加え旧込み77880.573秒/22h、保持16787422846bytes/16GiB案、未承認。SSE/300秒監視・予約付き再POST/全回収を組込みmock検証。 [詳細](../experiments/2026-11-02_pmix-live-backend/result.md)。
 
 **2026-11-02 Pmix notebook・省エネ監視の部分接続（未完成）**: 変更前b5877199。4群runner/native検査呼出し付き4セルtemplateは先頭停止、後半index4..7をnative時計で検査。30秒scriptの300秒再POST/旧版全回収と、fetch_kernel全output→archive監査を模擬APIで接続検査。実SSE/response_watch・予約POST backend・rate制御・実Kaggle検査は未接続で起動不可、モデル定期起床/実API/新GPU0。1MiB追加で条件付き16652156542bytes/16GiB、GPU72220.573秒/21h案は未承認。 [詳細](../experiments/2026-11-02_pmix-notebook-runner/result.md)。
 

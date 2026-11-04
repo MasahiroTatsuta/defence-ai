@@ -18,12 +18,17 @@ def listing(kind,credential,dest):
         rows.extend(chunk)
     raise ValueError('owner listing incomplete')
 
-def live_slots(credential,dest):
+def live_slots(credential,dest,*,reserve_default_rows=False):
     rows=listing('kernels',credential,dest);cachepath=HERE/'terminal_cache.json'
     cache=read(cachepath) if cachepath.exists() else {};active=[];pending=[];observations=[];errors=[]
     for row in rows:
+        # CPU Sourceの再試行では、識別不能な既定値行を空き枠と見なさず、
+        # 1件につきCPU/GPUの両方を占有する最悪ケースとして予約する。
+        if row.get('id')==0 and row.get('ref')=='' and row.get('slug')=='' and row.get('author')=='' and row.get('currentVersionNumber')==0:
+            active.append(dict(ref='',status='unidentified',unknown_hardware=True));continue
         key=row['ref']+'|'+str(row['currentVersionNumber'])+'|'+str(row.get('lastRunTime'))
-        if key not in cache:pending.append((key,row))
+        # 404は終端でなく、旧cacheに残っていても毎回事実を再確認する。
+        if cache.get(key) not in TERMINAL:pending.append((key,row))
     def check(pair):
         key,row=pair
         try:status=get(API+'/kernels/status?'+query(row['ref'].split('/')[-1]),credential)
@@ -35,7 +40,10 @@ def live_slots(credential,dest):
         time.sleep(1.1)
         key,row,status=check(pair)
         observations.append(dict(ref=row['ref'],status=status))
-        if status['status'] in TERMINAL or status['status']=='not_found':cache[key]=status['status']
+        if status['status'] in TERMINAL:cache[key]=status['status']
+        elif status['status']=='not_found':
+            cache.pop(key,None)
+            active.append(dict(ref=row['ref'],status='not_found',unknown_hardware=True))
         elif status['status']=='connection_error':
             errors.append(dict(ref=row['ref'],status=status));break
         else:active.append(dict(ref=row['ref'],status=status['status'],enableGpu=row['enableGpu']))
