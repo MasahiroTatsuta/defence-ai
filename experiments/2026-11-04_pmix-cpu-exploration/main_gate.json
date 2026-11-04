@@ -1,0 +1,74 @@
+{
+  "status": "not_passed",
+  "route": "Pmix",
+  "phase": "exploration",
+  "stage": "main",
+  "rows": 120,
+  "estimates": {
+    "Pmix-Ctrain/mixture": {
+      "n": 20,
+      "mean": 0.013265526262952729,
+      "se": 0.04104435717560634,
+      "p_one_sided_student": 0.3750370106523754
+    },
+    "Pmix-Ctrain/B26": {
+      "n": 20,
+      "mean": 0.013265526262952729,
+      "se": 0.04104435717560634,
+      "p_one_sided_student": 0.3750370106523754
+    },
+    "Pmix-Ctrain/B26/Red": {
+      "n": 20,
+      "mean": -0.03979598465260228,
+      "se": 0.08297547395087446,
+      "p_one_sided_student": 0.6815109044212762
+    },
+    "Pmix-Ctrain/B26/Blue": {
+      "n": 20,
+      "mean": 0.06632703717850774,
+      "se": 0.07309267209424568,
+      "p_one_sided_student": 0.1877706599354244
+    },
+    "Pmix-R0/mixture": {
+      "n": 20,
+      "mean": -0.002075562917474677,
+      "se": 0.06584968798304168,
+      "p_one_sided_student": 0.5124080857454543
+    },
+    "Pmix-R0/B26": {
+      "n": 20,
+      "mean": -0.002075562917474677,
+      "se": 0.06584968798304168,
+      "p_one_sided_student": 0.5124080857454543
+    },
+    "Pmix-R0/B26/Red": {
+      "n": 20,
+      "mean": -0.0504623016689193,
+      "se": 0.08521905583434361,
+      "p_one_sided_student": 0.7196336505697145
+    },
+    "Pmix-R0/B26/Blue": {
+      "n": 20,
+      "mean": 0.046311175833969945,
+      "se": 0.09008141094033773,
+      "p_one_sided_student": 0.3065536638406684
+    }
+  },
+  "checks": {
+    "Pmix-Ctrain/primary_2SE_and_one_sided_p025": false,
+    "Pmix-Ctrain/B26/nonnegative": true,
+    "Pmix-Ctrain/B26/Red/no_negative_2SE": true,
+    "Pmix-Ctrain/B26/Blue/no_negative_2SE": true,
+    "Pmix-R0/primary_2SE_and_one_sided_p025": false,
+    "Pmix-R0/B26/nonnegative": false,
+    "Pmix-R0/B26/Red/no_negative_2SE": true,
+    "Pmix-R0/B26/Blue/no_negative_2SE": true
+  },
+  "failed_checks": [
+    "Pmix-Ctrain/primary_2SE_and_one_sided_p025",
+    "Pmix-R0/primary_2SE_and_one_sided_p025",
+    "Pmix-R0/B26/nonnegative"
+  ],
+  "statistic_only_not_native_audit": true,
+  "student_t_assumptions_required": true
+}

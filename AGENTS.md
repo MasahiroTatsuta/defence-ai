@@ -26,6 +26,8 @@
 
 ## 配布v1.2.0の回収と今後の課題（2026-11-05）
 
+- Pmixの最終ZIPまでの工程は同日完了した。資源30/探索B26 120戦error0、改善gate未達でR0を維持し `learnerr0_e30_20261105_ready.zip` をsubmissions/Desktopへ保存。検証はv1.1.0限定、同一bytesの既存実ZIP7戦を再監査継承した。正本は [完了結果](experiments/2026-11-04_pmix-cpu-plan/result.md)。新実行は終了し、旧494/495だけ受付不明の別監視を継続する。
+
 - ユーザー指定で `zip_data/simulator_dist_v1.2.0.zip` を回収・静的監査した。SHAは `5dbb73bb23f0e54cb33da6b42d5986ce13f72b64c60dc913581b1e9b18fff4bc`。稼働中のPmix Source/CPU比較・Kaggle Inputはv1.1.0のまま固定し、途中で切り替えない。
 - v1.2.0ではオープン機体の降下旋回の左右差修正もある。これはv1.1.0暫定告知のユース旋回差とは別で、R0/Ctrain/Pmixの `fromDirAndVel` / `dstDir` に直接関係する。IRST UUID順序変更（同seedでも実行ごとに順序が変わる）、Agentの座標系経由取得制限も移行時に確認する。
 - Linuxは同じpackage版・ファイル名の2wheelのnative bytesが更新された。版文字列だけで新旧を判定しない。別Input/SHA固定→CPU/offline疎通・公式制限→降下旋回/IRST反復診断→新版内の固定重み比較を今後の課題とし、必要な再学習は測定後に判断する。旧新版標本は合算せず、旧版ZIP検査を新版互換性の保証に使わない。
