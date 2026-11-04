@@ -1,0 +1,34 @@
+--- v1.1.0/simulator/src/SimulationManager.cpp
++++ v1.2.0/simulator/src/SimulationManager.cpp
+@@ -3345,15 +3345,29 @@
+     .def("createVirtualSimulationManager",py::overload_cast<const nl::json&>(&SimulationManagerAccessorBase::createVirtualSimulationManager<>))
+     DEF_FUNC(SimulationManagerAccessorBase,getRootCRS)
+     DEF_FUNC(SimulationManagerAccessorBase,getCRSConfig)
+-    .def("getCRSes",py::overload_cast<>(&SimulationManagerAccessorBase::getCRSes<>,py::const_))
++    .def("getCRSes",[](const SimulationManagerAccessorBase& v){
++        //Agentからの座標系一覧の取得は禁止(他機体のbodyCRSから真値が得られてしまうため)
++        if(dynamic_cast<const SimulationManagerAccessorForAgent*>(&v)){
++            throw std::runtime_error("getCRSes is not allowed for Agent.");
++        }
++        return v.getCRSes<>();
++    })
+     .def("getCRSes",[](SimulationManagerAccessorBase& v,const py::object& matcher){
++        if(dynamic_cast<const SimulationManagerAccessorForAgent*>(&v)){
++            throw std::runtime_error("getCRSes is not allowed for Agent.");
++        }
+         MapIterable<CoordinateReferenceSystem,EntityIdentifier,CoordinateReferenceSystem>::MatcherType wrapped=[matcher](MapIterable<CoordinateReferenceSystem,EntityIdentifier,CoordinateReferenceSystem>::ConstSharedType p)->bool {
+             std::shared_ptr<CoordinateReferenceSystem> non_const=std::const_pointer_cast<CoordinateReferenceSystem>(p);
+             return py::cast<bool>(matcher(non_const));
+         };
+         return v.getCRSes<>(wrapped);
+     },py::keep_alive<0,2>())
+-    .def("getCRS",&SimulationManagerAccessorBase::getCRS<>)
++    .def("getCRS",[](const SimulationManagerAccessorBase& v,const std::string& fullName){
++        if(dynamic_cast<const SimulationManagerAccessorForAgent*>(&v)){
++            throw std::runtime_error("getCRS is not allowed for Agent.");
++        }
++        return v.getCRS<>(fullName);
++    })
+     DEF_FUNC(SimulationManagerAccessorBase,getTeams)
+     ;
+ 

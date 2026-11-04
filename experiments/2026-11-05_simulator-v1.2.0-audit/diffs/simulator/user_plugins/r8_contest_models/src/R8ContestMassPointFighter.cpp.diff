@@ -1,0 +1,11 @@
+--- v1.1.0/simulator/user_plugins/r8_contest_models/src/R8ContestMassPointFighter.cpp
++++ v1.2.0/simulator/user_plugins/r8_contest_models/src/R8ContestMassPointFighter.cpp
+@@ -501,7 +501,7 @@
+         double cosRoll=ey.dot(rotationAxis);
+         double roll=atan2(sinRoll,cosRoll);
+         if(roll>M_PI_2){
+-            roll=M_PI-roll;
++            roll=roll-M_PI;
+         }else if(roll<-M_PI_2){
+             roll=M_PI+roll;
+         }

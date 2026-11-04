@@ -1,0 +1,11 @@
+--- v1.1.0/simulator/src/Agent.cpp
++++ v1.2.0/simulator/src/Agent.cpp
+@@ -743,7 +743,7 @@
+ {
+     using namespace pybind11::literals;
+ 
+-    FACTORY_ADD_BASE(Agent,{"Agent","!AnyOther"},{"!Agent","AnyOthers"})
++    FACTORY_ADD_BASE(Agent,{"Agent","!AnyOther"},{"!Agent","!CoordinateReferenceSystem","AnyOthers"})
+ 
+     expose_entity_subclass<Agent>(m,"Agent")
+     DEF_FUNC(Agent,getStepCount)

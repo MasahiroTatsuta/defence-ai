@@ -1,0 +1,13 @@
+--- v1.1.0/simulator/src/SensorV2.cpp
++++ v1.2.0/simulator/src/SensorV2.cpp
+@@ -306,6 +306,10 @@
+     // 次回再探知された場合は新しいUUIDになる。
+     trackUUIDs.swap(nextTrackUUIDs);
+ 
++    // 並び順から敵機を識別できないように、匿名UUIDの順に並べ替える。
++    std::sort(track.begin(),track.end(),[](const Track2D& a,const Track2D& b){
++        return a.truth < b.truth;
++    });
+     observables["track"]=track;
+ }
+ 

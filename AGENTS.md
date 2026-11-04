@@ -24,6 +24,13 @@
 `docs/strategy_current.md` は2026-09-12のスナップショットで、現行の数値ではない。
 コードの過去の設計コメントと、`args.json` / `config.json` の実際の値も区別する。
 
+## 配布v1.2.0の回収と今後の課題（2026-11-05）
+
+- ユーザー指定で `zip_data/simulator_dist_v1.2.0.zip` を回収・静的監査した。SHAは `5dbb73bb23f0e54cb33da6b42d5986ce13f72b64c60dc913581b1e9b18fff4bc`。稼働中のPmix Source/CPU比較・Kaggle Inputはv1.1.0のまま固定し、途中で切り替えない。
+- v1.2.0ではオープン機体の降下旋回の左右差修正もある。これはv1.1.0暫定告知のユース旋回差とは別で、R0/Ctrain/Pmixの `fromDirAndVel` / `dstDir` に直接関係する。IRST UUID順序変更（同seedでも実行ごとに順序が変わる）、Agentの座標系経由取得制限も移行時に確認する。
+- Linuxは同じpackage版・ファイル名の2wheelのnative bytesが更新された。版文字列だけで新旧を判定しない。別Input/SHA固定→CPU/offline疎通・公式制限→降下旋回/IRST反復診断→新版内の固定重み比較を今後の課題とし、必要な再学習は測定後に判断する。旧新版標本は合算せず、旧版ZIP検査を新版互換性の保証に使わない。
+- 差分・影響・未確認・保持配分は [監査結果](experiments/2026-11-05_simulator-v1.2.0-audit/result.md)。新版のインストール・実対戦・環境移行はまだ行っていない。
+
 ## 次のO1研究の保持上限（ユーザー承認、2026-10-27）
 
 - 2026-11-02追加：Pmix GPU2全工程の22時間・保持16 GiBへの上限変更について、具体的な上限を尋ねた直後のユーザー回答「買えてよし」を承認として記録する。正本は `experiments/2026-11-02_pmix-live-backend/approval.json` と `budget.json`。従来の13時間・10 GiBの原本や既消費を変更せず、旧版全回収・seed・Input固定・実行枠・独立検査の条件も維持する。

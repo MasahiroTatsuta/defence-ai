@@ -1,0 +1,36 @@
+--- v1.1.0/simulator/user_plugins/r8_contest_models/src/PlanarFighter.cpp
++++ v1.2.0/simulator/user_plugins/r8_contest_models/src/PlanarFighter.cpp
+@@ -18,9 +18,11 @@
+     auto [vMin,vMax]=getVelocityRange(motion,extra);
+     auto [pitchMin,pitchMax]=getPitchRateRange(motion,extra);
+     auto [yawMin,yawMax]=getYawRateRange(motion,extra);
+-    yawMin=std::min(pitchMin,yawMin);
+-    yawMax=std::max(pitchMax,yawMax);
+-    yaw=std::clamp(yaw,yawMin,yawMax);
++    double yawLimit=std::max(
++        std::max(abs(pitchMin),abs(pitchMax)),
++        std::max(abs(yawMin),abs(yawMax))
++    );
++    yaw=std::clamp(yaw,-yawLimit,yawLimit);
+     double accel=getThrust()/m;
+     Eigen::Vector3d omega=motion.relHtoP(Eigen::Vector3d(0,0,yaw),"NED",false);
+     auto qToParentFromNED=motion.getCRS()->getEquivalentQuaternionToTopocentricCRS(motion.pos(),motion.time,"NED").conjugate();
+@@ -155,12 +157,14 @@
+         double dt=p->interval[SimPhase::BEHAVE]*manager->getBaseTimeStep();
+         auto [pitchMin,pitchMax]=p->getPitchRateRange(p->motion,extra);
+         auto [yawMin,yawMax]=p->getYawRateRange(p->motion,extra);
+-        yawMin=std::min(pitchMin,yawMin);
+-        yawMax=std::max(pitchMax,yawMax);
++        double yawLimit=std::max(
++            std::max(abs(pitchMin),abs(pitchMax)),
++            std::max(abs(yawMin),abs(yawMax))
++        );
+         if(rotationAxis(2)>=0){
+-            yaw=std::clamp(eTheta/dt,yawMin,yawMax);
++            yaw=std::clamp(eTheta/dt,-yawLimit,yawLimit);
+         }else{
+-            yaw=std::clamp(-eTheta/dt,yawMin,yawMax);
++            yaw=std::clamp(-eTheta/dt,-yawLimit,yawLimit);
+         }
+     }else if(cmd.contains("dstTurnRate")){
+         if(cmd.at("dstTurnRate").is_number()){

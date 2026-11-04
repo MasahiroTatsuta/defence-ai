@@ -1,0 +1,11 @@
+--- v1.1.0/simulator/src/Controller.cpp
++++ v1.2.0/simulator/src/Controller.cpp
+@@ -107,7 +107,7 @@
+ {
+     using namespace pybind11::literals;
+ 
+-    FACTORY_ADD_BASE(Controller,{"Controller","PhysicalAsset","Callback","!AnyOthers"},{"!Agent","AnyOthers"})
++    FACTORY_ADD_BASE(Controller,{"Controller","PhysicalAsset","Callback","!AnyOthers"},{"!Agent","!CoordinateReferenceSystem","AnyOthers"})
+ 
+     expose_entity_subclass<Controller>(m,"Controller")
+     DEF_READWRITE(Controller,name)

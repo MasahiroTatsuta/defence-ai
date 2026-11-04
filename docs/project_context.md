@@ -3,6 +3,8 @@
 旧 `CLAUDE.md` の詳細を移した背景資料。パス表記は特記がなければリポジトリルート基準。
 作業指示の正本は [`AGENTS.md`](../AGENTS.md)、必須ルールは [`docs/RULES.md`](RULES.md)。
 
+**2026-11-05 配布1.2.0を回収・静的監査、環境移行は未実施**: 旧配布と全7,187ファイルを比較し変更14、追加/削除0。オープン機体の降下旋回左右差、IRST UUID順序、Agentの座標系経由情報取得制限、ユース機体旋回上限が修正された。LinuxのASRCAISim1/r8_contest_modelsはpackage版・ファイル名が同じでもnative bytesが変わる。R0/Ctrain/Pmixの制御方式に直接関係するため、別InputでCPU/offline疎通→降下旋回/IRST反復診断→新版内の固定重み比較を今後の課題にした。現行Pmix比較はv1.1.0のまま完了させ、旧版ZIPの検査を新版互換性へ流用しない。旧新版成績の合算・現在の公開点変化を新版へ帰属しない。[変更・影響・検証課題](../experiments/2026-11-05_simulator-v1.2.0-audit/result.md)。
+
 **2026-10-12 配布版1.1.0へ差分移行・CPU疎通7戦を確認**: パッケージ版ASRCAISim1 2.0.1は据え置きでもwheelの中身・物理・観測・対戦条件・得点集計が変更された。本体/評価/設定/新9wheelを新版へ更新し、HandyRL等の独自修正を保持。defence-ai226 v1の全7戦完走・エラー0、初回モデルロード込み最大2.545秒/RSS0.954 GiB・CPU4/Python3.10/offlineを回収原票から確認した。FREE_VECTOR・固定L50のCPUロード/両陣営完走、新runtime内wheel由来17,019ファイルSHAは成功。強さの多数戦評価と最終投稿環境の全確認は残る。旧成績は当時の環境によるもので新版に合算しない。[回収結果](../experiments/2026-10-12_simulator-v110-smoke-recovery/result.md)、[事前監査](../experiments/2026-10-12_simulator-v1.1.0-audit/result.md)、[移行条件](../experiments/2026-10-12_simulator-v1.1.0-migration/result.md)を参照する。
 
 **2026-09-14 の運用整理**: 現在地は [`HANDOFF.md`](HANDOFF.md) を優先する。

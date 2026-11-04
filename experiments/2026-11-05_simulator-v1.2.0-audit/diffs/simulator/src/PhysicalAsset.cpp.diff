@@ -1,0 +1,11 @@
+--- v1.1.0/simulator/src/PhysicalAsset.cpp
++++ v1.2.0/simulator/src/PhysicalAsset.cpp
+@@ -797,7 +797,7 @@
+ void exportPhysicalAsset(py::module &m, const std::shared_ptr<asrc::core::FactoryHelper>& factoryHelper)
+ {
+     using namespace pybind11::literals;
+-    FACTORY_ADD_BASE(PhysicalAsset,{"Controller","PhysicalAsset","Callback","!AnyOthers"},{"!Agent","AnyOthers"})
++    FACTORY_ADD_BASE(PhysicalAsset,{"Controller","PhysicalAsset","Callback","!AnyOthers"},{"!Agent","!CoordinateReferenceSystem","AnyOthers"})
+ 
+     bind_stl_container<std::map<std::string,std::shared_ptr<PhysicalAssetAccessor>>>(m,py::module_local(false));
+ 
