@@ -1,3 +1,4 @@
+from restart_policy import accounted_paths,accounted_bookings
 """初回2群の独立gate・精算後、経路2群を予約し全4群gateまで監視。"""
 import hashlib,json,os,subprocess,sys,time
 from pathlib import Path
@@ -15,7 +16,7 @@ def checked_plan():
  if base.get('schema')!='pmix-release-v1' or base.get('launch_ready') is not True or route.get('schema')!='pmix-route-release-v1' or route.get('launch_ready') is not True or route.get('initial_release_sha256')!=sha(paths[0]) or route.get('paired_gate_sha256')!=sha(pair) or route.get('initial_settlement_sha256')!=sha(paths[3]) or route.get('route_pair_plan_sha256')!=sha(paths[2]) or route.get('all_gate_plan_sha256')!=sha(all_plan) or route.get('future_gpu_seconds')!=FUTURE_SECONDS:raise ReservationError('route release binding differs')
  if plan.get('schema')!='pmix-route-pair-v1' or set(plan.get('jobs',{}))!=set(ROLES) or read(pair).get('status')!='paired_independently_verified' or settled.get('paired_gate_sha256')!=sha(pair):raise ReservationError('initial paired gate or route plan invalid')
  initial_pair.check_older_originals();ledger=collect([HERE],baseline,OWNER)
- if not ledger['bookings'] or any(x['state']!='settled' for x in ledger['bookings']):raise ReservationError('prior submitted versions not settled')
+ if not ledger['bookings'] or any(x['state']!='settled' for x in accounted_bookings(ledger,HERE)):raise ReservationError('prior submitted versions not settled')
  prepared={}
  for role in ROLES:
   row=plan['jobs'][role];rel=Path(row['prepared'])

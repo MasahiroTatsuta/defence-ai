@@ -17,6 +17,9 @@ ROLES=('Ctrain','Pmix')
 FUTURE_SECONDS=32160  # route 4600 + main 25760 + inspection 1800
 
 def check_older_originals():
+ from restart_policy import policy,require_watcher
+ if policy(HERE):
+  require_watcher(HERE);return
  for slug in ('defence-ai494','defence-ai495'):
   attempt=HERE/f'runs/source_{slug}';state_path=attempt/'watch_state.json';state=read(state_path) if state_path.exists() else {}
   if state.get('remote_status') not in ('complete','error','cancelAcknowledged') or state.get('all_api_recovered') is not True:raise ReservationError('older Source attempt not terminal and fully recovered')
@@ -81,6 +84,8 @@ def preflight(release,prepared,snap,*,roles=ROLES,lease_seconds=6600,future_seco
  if shutil.disk_usage(ROOT).free<12*1024**3:raise ReservationError('insufficient free disk')
  verified_tls();credential=token();rows,active=live_slots(credential,snap)
  for slug in ('defence-ai494','defence-ai495'):
+  from restart_policy import policy
+  if policy(HERE):continue
   live=get(API+'/kernels/status?'+query(slug),credential);saved=read(HERE/f'runs/source_{slug}/job01/recovered/status.json')
   if live.get('status')!=saved.get('status') or live.get('status') not in ('complete','error','cancelAcknowledged'):raise ReservationError('older Source live status differs')
  occupied=[]

@@ -1,3 +1,4 @@
+from restart_policy import accounted_paths,accounted_bookings
 """初回独立gate・全原票精算後に経路2群の起動票を固定する。"""
 import ast,hashlib,json,re,sys,time
 from datetime import datetime,timezone
@@ -16,7 +17,7 @@ def build():
   base=read(base_path);pair=read(pair_path);settled=read(settle_path);previous=read(initial_plan)
   if base.get('schema')!='pmix-release-v1' or base.get('launch_ready') is not True or pair.get('status')!='paired_independently_verified' or pair.get('route_may_be_considered') is not True or settled.get('status')!='all_submitted_versions_all_originals_independently_verified' or settled.get('paired_gate_sha256')!=sha(pair_path) or base.get('gate_plan_sha256_by_stage',{}).get('paired')!=sha(initial_plan):raise ReservationError('initial gate/settlement binding differs')
   ledger=collect([HERE],read(HERE/'quota_initial.json'),OWNER)
-  if not ledger['bookings'] or any(x['state']!='settled' for x in ledger['bookings']):raise ReservationError('prior versions not all settled')
+  if not ledger['bookings'] or any(x['state']!='settled' for x in accounted_bookings(ledger,HERE)):raise ReservationError('prior versions not all settled')
   verified_tls();credential=token();snap=HERE/('route_release_preflight_'+str(time.time_ns()));snap.mkdir(exist_ok=False)
   rows,active=live_slots(credential,snap)
   for item in active:

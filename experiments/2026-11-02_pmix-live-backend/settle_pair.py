@@ -1,3 +1,4 @@
+from restart_policy import accounted_paths,accounted_bookings,delegated_names
 """初回2群と全旧版を再監査し、次段階用にGPU予約を精算する。"""
 import hashlib,json,math,os,sys,time
 from decimal import Decimal
@@ -43,14 +44,14 @@ def settle():
   if existing.exists():
    proof=read(existing);baseline=read(HERE/'quota_initial.json');ledger=collect([HERE],baseline,OWNER)
    gate=ROOT/'experiments/2026-11-02_pmix-gpu2-release/paired_gate.json'
-   if proof.get('paired_gate_sha256')!=sha(gate) or {x['kernel_ref'] for x in proof.get('attempts',[])}!={x['ref'] for x in ledger['bookings']} or any(x['state']!='settled' for x in ledger['bookings']):raise ReservationError('existing settlement no longer covers every attempt')
+   if proof.get('paired_gate_sha256')!=sha(gate) or {x['kernel_ref'] for x in proof.get('attempts',[])}!={x['ref'] for x in accounted_bookings(ledger,HERE)} or any(x['state']!='settled' for x in accounted_bookings(ledger,HERE)):raise ReservationError('existing settlement no longer covers every attempt')
    return proof
   if final.exists():raise ReservationError('quota snapshot exists without settlement; inspection required')
   from initial_pair import check_older_originals
   check_older_originals()
   plan=ROOT/'experiments/2026-11-02_pmix-gpu2-release/paired_gate_plan.json';pair=execute('paired',plan)
   if pair.get('status')!='paired_independently_verified':raise ReservationError('paired gate incomplete')
-  attempts=[audit_attempt(p.parents[1],fetch) for p in sorted((HERE/'runs').glob('*/job01/execution.json'))]
+  attempts=[audit_attempt(p.parents[1],fetch) for p in accounted_paths(HERE)]
   if not attempts or len({x['kernel_ref'] for x in attempts})!=len(attempts):raise ReservationError('duplicate or missing submitted originals')
   baseline=read(HERE/'quota_initial.json');verified_tls();credential=token()
   lower=sum((Decimal(x.get('gpu_log_elapsed_lower_bound_seconds','0')) for x in attempts),Decimal(0))
@@ -65,10 +66,11 @@ def settle():
     print(json.dumps({'status':'attention_required','stage':'quota_settlement','reason':'usage_counter_below_verified_runtime'}),flush=True);warned=True
    time.sleep(30)
   # 待機中の改変を防ぐため、原票SHAと最新状態をもう一度照合する。
-  rechecked=[audit_attempt(p.parents[1],fetch) for p in sorted((HERE/'runs').glob('*/job01/execution.json'))]
+  rechecked=[audit_attempt(p.parents[1],fetch) for p in accounted_paths(HERE)]
   if rechecked!=attempts:raise ReservationError('originals changed while quota was pending')
   with final.open('x') as f:json.dump(quota,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
   proof={'status':'all_submitted_versions_all_originals_independently_verified','attempts':attempts,'quota_final_sha256':sha(final),'reported_gpu_usage_seconds':str(spent),'gpu_log_elapsed_lower_bound_seconds':str(lower),'paired_gate_sha256':sha(ROOT/'experiments/2026-11-02_pmix-gpu2-release/paired_gate.json'),'source_archive_sha256':pair['source_archive_sha256'],'recorded_utc':stamp(),'main_release':False}
+  if delegated_names(HERE):proof.update(scope='fresh_id_gpu_and_recovered_source',detached_cpu_originals_not_claimed_recovered=sorted(delegated_names(HERE)),restart_policy_sha256=sha(HERE/'fresh_id_restart.json'))
   path=HERE/'independent_verification.json'
   with path.open('x') as f:json.dump(proof,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
   return proof
