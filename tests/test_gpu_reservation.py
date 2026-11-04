@@ -154,4 +154,11 @@ class ReservationTests(unittest.TestCase):
   p=self.root/'.gpu_booking.lock'
   with booking_lock(self.root):self.assertEqual(subprocess.run([sys.executable,'-c',script,str(p)]).returncode,7)
   self.assertEqual(subprocess.run([sys.executable,'-c',script,str(p)]).returncode,0)
+ def test_main_settlement_keeps_prior_usage_and_cannot_regress(self):
+  self.settled_fixture();before=(self.root/'independent_verification.json').read_bytes();prior=json.loads(before)
+  save(self.root/'main_quota_final.json',quota(300));proof=dict(prior,quota_final_sha256=sha(self.root/'main_quota_final.json'),reported_gpu_usage_seconds=300)
+  save(self.root/'main_independent_verification.json',proof)
+  self.assertEqual(self.collect()['settled_floor_seconds'],300);self.assertEqual((self.root/'independent_verification.json').read_bytes(),before)
+  save(self.root/'main_quota_final.json',quota(50));proof.update(quota_final_sha256=sha(self.root/'main_quota_final.json'),reported_gpu_usage_seconds=50);save(self.root/'main_independent_verification.json',proof)
+  with self.assertRaises(ReservationError):self.collect()
 if __name__=='__main__':unittest.main()

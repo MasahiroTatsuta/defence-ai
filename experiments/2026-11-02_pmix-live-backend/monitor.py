@@ -13,7 +13,9 @@ def cycle(backend,now):
     backend.recover_all(a,status);continue
    last=state.get('last_saved_progress_monotonic')
    if last is None:last=a['post_monotonic']
-   if now<last:raise ValueError('nonmonotonic progress')
+   # nowはpoll開始前に採った値。照会/SSE接続中の新着進捗はnowより後になる。
+   # この場合は新しい応答が来ているので再POSTを要求しない。
+   if now<last:continue
    if now-last<300 or a.get('retry_dispatched') or a.get('retry_blocked') or now<a.get('retry_not_before_monotonic',0):continue
    backend.preserve_snapshot_and_post_lock(a)
    try:backend.reserve_and_repost_same_conditions(a)

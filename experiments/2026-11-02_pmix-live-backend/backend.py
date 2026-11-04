@@ -20,10 +20,10 @@ class Backend:
     def __init__(self,*,include_detached=False):self.followers={};self.notified=set();self.include_detached=include_detached
     def list_attempts(self):
         rows=[]
+        from restart_policy import delegated_names
+        detached=set() if self.include_detached else delegated_names(HERE)
         for p in sorted((HERE/'runs').glob('*/job01/execution.json')):
-            if not self.include_detached:
-                from restart_policy import delegated_names
-                if p.parents[1].name in delegated_names(HERE):continue
+            if p.parents[1].name in detached:continue
             attempt=p.parents[1];lock=p.parent/'post_once.lock'
             if not lock.exists():continue
             e=read(p);w=read(attempt/'watch_state.json') if (attempt/'watch_state.json').exists() else {}

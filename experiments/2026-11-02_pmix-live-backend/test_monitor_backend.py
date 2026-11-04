@@ -19,4 +19,7 @@ class Deferred:
  def poll(self,a):self.polled=True;return {'remote_status':'not_found','last_saved_progress_monotonic':0}
  def preserve_snapshot_and_post_lock(self,a):raise AssertionError('retry was not deferred')
 d=Deferred();assert cycle(d,400)['status']=='monitoring' and d.polled
+class ArrivedDuringPoll(Deferred):
+ def poll(self,a):return {'remote_status':'running','last_saved_progress_monotonic':401}
+fresh=ArrivedDuringPoll();assert cycle(fresh,400)=={'status':'monitoring','notify':False}
 print('monitor: one connection error does not block other terminal recovery')

@@ -42,13 +42,13 @@ def accounted_bookings(ledger,root=None):
  if not names:return ledger['bookings']
  return [b for b in ledger['bookings'] if Path(b['execution']).parents[1].name not in names]
 
-def baseline_idle(row,root=None):
- p=policy(root)
+def baseline_idle(row,root=None,*,receipt=None):
+ p=receipt if receipt is not None else policy(root)
  if not p:return False
  return [row.get('ref'),row.get('currentVersionNumber'),row.get('lastRunTime')] in p['idle_listing_keys']
 
-def anonymous_idle(rows,root=None):
- p=policy(root)
+def anonymous_idle(rows,root=None,*,receipt=None):
+ p=receipt if receipt is not None else policy(root)
  if not p:return False
  empty=[x for x in rows if x.get('id')==0 and x.get('ref')=='' and x.get('currentVersionNumber')==0]
  return len(empty)==p.get('anonymous_idle_count') and all(x.get('hasEnableGpu') is False and x.get('hasCurrentVersionNumber') is False and x.get('hasEnableTpu') is False for x in empty)

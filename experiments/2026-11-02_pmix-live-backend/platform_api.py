@@ -20,8 +20,9 @@ def listing(kind,credential,dest):
 
 def live_slots(credential,dest,*,reserve_default_rows=False):
     rows=listing('kernels',credential,dest);cachepath=HERE/'terminal_cache.json'
-    from restart_policy import anonymous_idle,baseline_idle
-    baseline_anonymous=anonymous_idle(rows,HERE)
+    from restart_policy import anonymous_idle,baseline_idle,policy
+    receipt=policy(HERE)  # 旧POST原本のSHAは1つの一覧snapshotにつき1回検査。
+    baseline_anonymous=anonymous_idle(rows,HERE,receipt=receipt)
     cache=read(cachepath) if cachepath.exists() else {};active=[];pending=[];observations=[];errors=[]
     for row in rows:
         # CPU Sourceの再試行では、識別不能な既定値行を空き枠と見なさず、
@@ -31,7 +32,7 @@ def live_slots(credential,dest,*,reserve_default_rows=False):
             active.append(dict(ref='',status='unidentified',unknown_hardware=True));continue
         # ユーザーがNo Active Eventsを確認した同じ保存版/実行時刻の行。
         # 新ID、版更新、実行時刻変更はこの基準に含めない。
-        if baseline_idle(row,HERE):continue
+        if baseline_idle(row,HERE,receipt=receipt):continue
         key=row['ref']+'|'+str(row['currentVersionNumber'])+'|'+str(row.get('lastRunTime'))
         # 404は終端でなく、旧cacheに残っていても毎回事実を再確認する。
         if cache.get(key) not in TERMINAL:pending.append((key,row))
@@ -49,7 +50,7 @@ def live_slots(credential,dest,*,reserve_default_rows=False):
         if status['status'] in TERMINAL:cache[key]=status['status']
         elif status['status']=='not_found':
             cache.pop(key,None)
-            if baseline_idle(row,HERE):continue
+            if baseline_idle(row,HERE,receipt=receipt):continue
             active.append(dict(ref=row['ref'],status='not_found',unknown_hardware=True))
         elif status['status']=='connection_error':
             errors.append(dict(ref=row['ref'],status=status));break
