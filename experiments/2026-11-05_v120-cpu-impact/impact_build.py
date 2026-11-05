@@ -12,7 +12,13 @@ try:
   manifest_file=OUT/('distribution_'+version+'.json');save(manifest_file,manifest)
   run([PY,str(HELPERS/'check_runtime.py'),str(OUT/('environment_'+version+'.json')),str(manifest_file),str(directory)],OUT/('environment_'+version+'.log'),timeout=300,deadline=DEADLINE,cwd=REPO,env=env)
   assert read(OUT/('environment_'+version+'.json'))['distribution_version']==version
-  run([PY,'-B',str(HELPERS/'impact_worker.py'),str(OUT/('impact_'+version+'.json')),str(JOB['seed']),version],OUT/('impact_'+version+'.log'),timeout=900,deadline=DEADLINE,cwd=REPO,env=dict(env,PYTHONHASHSEED=str(JOB['seed'])))
+  rows=[];base=None
+  for repetition in range(3):
+   destination=OUT/('impact_'+version+'_rep'+str(repetition)+'.json')
+   run([PY,'-B',str(HELPERS/'impact_worker.py'),str(destination),str(JOB['seed']),version,str(repetition)],OUT/('impact_'+version+'_rep'+str(repetition)+'.log'),timeout=900,deadline=DEADLINE,cwd=REPO,env=dict(env,PYTHONHASHSEED=str(JOB['seed'])))
+   actual=read(destination);assert len(actual['repeats'])==1 and actual['repeats'][0]['repetition']==repetition
+   rows.extend(actual['repeats']);base=actual
+  base['repeats']=rows;save(OUT/('impact_'+version+'.json'),base)
   assert read(OUT/('impact_'+version+'.json'))['status']=='native_impact_probe_complete'
  state['status']='native_checked'
 except BaseException as exc:

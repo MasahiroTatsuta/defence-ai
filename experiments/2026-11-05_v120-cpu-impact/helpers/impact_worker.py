@@ -22,7 +22,7 @@ def main():
  from src.utils import make_match_info
  import SubmissionAgent as module
  torch.set_num_threads(1);repeats=[]
- for repetition in range(3):
+ for repetition in ([int(sys.argv[4])] if len(sys.argv)>4 else range(3)):
   random.seed(seed);np.random.seed(seed);torch.manual_seed(seed)
   red=dict(userModelID='ProbeR0',userModuleID='SubmissionAgent',args=json.loads(Path('SubmissionAgent/args.json').read_text()))
   blue=dict(userModelID='ProbeBM',userModuleID='Agents.BenchMark',args=json.loads(Path('Agents/BenchMark/args.json').read_text()))

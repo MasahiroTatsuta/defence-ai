@@ -59,9 +59,17 @@ def all_jobs():
   while True:
    for name,job in [('rest',rest),('impact',read(HERE/'impact_job.json') if (HERE/'impact_job.json').exists() else None)]:
     if job is None or name in children or (HERE/(name+'_completion.json')).exists():continue
+    prior=read(HERE/(name+'_state.json')) if (HERE/(name+'_state.json')).exists() else {}
+    if prior.get('status')=='watching' and prior.get('pid'):
+     command=subprocess.run(['ps','-o','args=','-p',str(prior['pid'])],capture_output=True,text=True).stdout
+     if 'supervise.py '+name in command:children[name]=None;continue
     save(HERE/(name+'_job.json'),job)
     with (HERE/(name+'.process.log')).open('ab') as out:children[name]=subprocess.Popen([sys.executable,'-B','-u',str(HERE/'supervise.py'),name],stdout=out,stderr=subprocess.STDOUT,cwd=ROOT)
-   if children and any(child.poll() not in (None,0) for child in children.values()):raise RuntimeError('diagnostic child failed; other child monitors continue independently')
+   if children and any(child is not None and child.poll() not in (None,0) for child in children.values()):raise RuntimeError('diagnostic child failed; other child monitors continue independently')
+   for name,child in children.items():
+    if child is None and not (HERE/(name+'_completion.json')).exists():
+     prior=read(HERE/(name+'_state.json'));command=subprocess.run(['ps','-o','args=','-p',str(prior['pid'])],capture_output=True,text=True).stdout
+     if 'supervise.py '+name not in command:raise RuntimeError('adopted diagnostic monitor stopped')
    if all((HERE/(name+'_completion.json')).exists() for name in ['rest','impact']):break
    if datetime.now(timezone.utc)>=datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc']):raise TimeoutError('fixed whole-study deadline')
    time.sleep(30)
