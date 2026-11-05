@@ -1,0 +1,524 @@
+{
+  "job_duration_caps_not_runtime_forecast": true,
+  "normal_critical_path_hours": 168.0,
+  "Source_normal_hours": 2.0,
+  "phase_hours": {
+    "neutrality": 5.0,
+    "resource": 7.0,
+    "exploration": 47.0,
+    "confirmation": 102.5,
+    "final_zip": 4.5
+  },
+  "shared_retry_hours": 12,
+  "additional_queue_or_recovery_buffer_hours": 8.0,
+  "total_with_retry_and_buffer": 188.0,
+  "headroom_to_192_hours": 4.0,
+  "each_stage_largest_single_retry_fits_hard_stage_cap": true,
+  "schedules": {
+    "neutrality": [
+      {
+        "job": "neutrality_first_001",
+        "started_seconds": 0.0,
+        "ended_seconds": 5400.0
+      },
+      {
+        "job": "neutrality_rest_002",
+        "started_seconds": 5400.0,
+        "ended_seconds": 18000.0
+      },
+      {
+        "job": "neutrality_rest_003",
+        "started_seconds": 5400.0,
+        "ended_seconds": 14400.0
+      }
+    ],
+    "resource": [
+      {
+        "job": "resource_first_001",
+        "started_seconds": 0.0,
+        "ended_seconds": 7200.0
+      },
+      {
+        "job": "resource_rest_002",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "resource_rest_003",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "resource_rest_004",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      }
+    ],
+    "exploration": [
+      {
+        "job": "exploration_B26_first_001",
+        "started_seconds": 0.0,
+        "ended_seconds": 7200.0
+      },
+      {
+        "job": "exploration_A25_first_015",
+        "started_seconds": 7200.0,
+        "ended_seconds": 14400.0
+      },
+      {
+        "job": "exploration_B26_rest_002",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "exploration_B26_rest_003",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "exploration_A25_rest_016",
+        "started_seconds": 14400.0,
+        "ended_seconds": 32400.0
+      },
+      {
+        "job": "exploration_A25_rest_017",
+        "started_seconds": 25200.0,
+        "ended_seconds": 43200.0
+      },
+      {
+        "job": "exploration_A25_rest_018",
+        "started_seconds": 25200.0,
+        "ended_seconds": 43200.0
+      },
+      {
+        "job": "exploration_A25_rest_019",
+        "started_seconds": 32400.0,
+        "ended_seconds": 50400.0
+      },
+      {
+        "job": "exploration_A25_rest_020",
+        "started_seconds": 43200.0,
+        "ended_seconds": 61200.0
+      },
+      {
+        "job": "exploration_A25_rest_021",
+        "started_seconds": 43200.0,
+        "ended_seconds": 61200.0
+      },
+      {
+        "job": "exploration_A25_rest_022",
+        "started_seconds": 50400.0,
+        "ended_seconds": 68400.0
+      },
+      {
+        "job": "exploration_A25_rest_023",
+        "started_seconds": 61200.0,
+        "ended_seconds": 79200.0
+      },
+      {
+        "job": "exploration_A25_rest_024",
+        "started_seconds": 61200.0,
+        "ended_seconds": 79200.0
+      },
+      {
+        "job": "exploration_A25_rest_025",
+        "started_seconds": 68400.0,
+        "ended_seconds": 86400.0
+      },
+      {
+        "job": "exploration_A25_rest_026",
+        "started_seconds": 79200.0,
+        "ended_seconds": 97200.0
+      },
+      {
+        "job": "exploration_A25_rest_027",
+        "started_seconds": 79200.0,
+        "ended_seconds": 97200.0
+      },
+      {
+        "job": "exploration_A25_rest_028",
+        "started_seconds": 86400.0,
+        "ended_seconds": 104400.0
+      },
+      {
+        "job": "exploration_B26_rest_004",
+        "started_seconds": 97200.0,
+        "ended_seconds": 115200.0
+      },
+      {
+        "job": "exploration_B26_rest_005",
+        "started_seconds": 97200.0,
+        "ended_seconds": 115200.0
+      },
+      {
+        "job": "exploration_B26_rest_006",
+        "started_seconds": 104400.0,
+        "ended_seconds": 122400.0
+      },
+      {
+        "job": "exploration_B26_rest_007",
+        "started_seconds": 115200.0,
+        "ended_seconds": 133200.0
+      },
+      {
+        "job": "exploration_B26_rest_008",
+        "started_seconds": 115200.0,
+        "ended_seconds": 133200.0
+      },
+      {
+        "job": "exploration_B26_rest_009",
+        "started_seconds": 122400.0,
+        "ended_seconds": 140400.0
+      },
+      {
+        "job": "exploration_B26_rest_010",
+        "started_seconds": 133200.0,
+        "ended_seconds": 151200.0
+      },
+      {
+        "job": "exploration_B26_rest_011",
+        "started_seconds": 133200.0,
+        "ended_seconds": 151200.0
+      },
+      {
+        "job": "exploration_B26_rest_012",
+        "started_seconds": 140400.0,
+        "ended_seconds": 158400.0
+      },
+      {
+        "job": "exploration_B26_rest_013",
+        "started_seconds": 151200.0,
+        "ended_seconds": 169200.0
+      },
+      {
+        "job": "exploration_B26_rest_014",
+        "started_seconds": 151200.0,
+        "ended_seconds": 169200.0
+      }
+    ],
+    "confirmation": [
+      {
+        "job": "confirmation_B26_first_001",
+        "started_seconds": 0.0,
+        "ended_seconds": 7200.0
+      },
+      {
+        "job": "confirmation_A25_first_032",
+        "started_seconds": 7200.0,
+        "ended_seconds": 14400.0
+      },
+      {
+        "job": "confirmation_B26_rest_002",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "confirmation_B26_rest_003",
+        "started_seconds": 7200.0,
+        "ended_seconds": 25200.0
+      },
+      {
+        "job": "confirmation_A25_rest_033",
+        "started_seconds": 14400.0,
+        "ended_seconds": 32400.0
+      },
+      {
+        "job": "confirmation_A25_rest_034",
+        "started_seconds": 25200.0,
+        "ended_seconds": 43200.0
+      },
+      {
+        "job": "confirmation_A25_rest_035",
+        "started_seconds": 25200.0,
+        "ended_seconds": 43200.0
+      },
+      {
+        "job": "confirmation_A25_rest_036",
+        "started_seconds": 32400.0,
+        "ended_seconds": 50400.0
+      },
+      {
+        "job": "confirmation_A25_rest_037",
+        "started_seconds": 43200.0,
+        "ended_seconds": 61200.0
+      },
+      {
+        "job": "confirmation_A25_rest_038",
+        "started_seconds": 43200.0,
+        "ended_seconds": 61200.0
+      },
+      {
+        "job": "confirmation_A25_rest_039",
+        "started_seconds": 50400.0,
+        "ended_seconds": 68400.0
+      },
+      {
+        "job": "confirmation_A25_rest_040",
+        "started_seconds": 61200.0,
+        "ended_seconds": 79200.0
+      },
+      {
+        "job": "confirmation_A25_rest_041",
+        "started_seconds": 61200.0,
+        "ended_seconds": 79200.0
+      },
+      {
+        "job": "confirmation_A25_rest_042",
+        "started_seconds": 68400.0,
+        "ended_seconds": 86400.0
+      },
+      {
+        "job": "confirmation_A25_rest_043",
+        "started_seconds": 79200.0,
+        "ended_seconds": 97200.0
+      },
+      {
+        "job": "confirmation_A25_rest_044",
+        "started_seconds": 79200.0,
+        "ended_seconds": 97200.0
+      },
+      {
+        "job": "confirmation_A25_rest_045",
+        "started_seconds": 86400.0,
+        "ended_seconds": 104400.0
+      },
+      {
+        "job": "confirmation_A25_rest_046",
+        "started_seconds": 97200.0,
+        "ended_seconds": 115200.0
+      },
+      {
+        "job": "confirmation_A25_rest_047",
+        "started_seconds": 97200.0,
+        "ended_seconds": 115200.0
+      },
+      {
+        "job": "confirmation_A25_rest_048",
+        "started_seconds": 104400.0,
+        "ended_seconds": 122400.0
+      },
+      {
+        "job": "confirmation_A25_rest_049",
+        "started_seconds": 115200.0,
+        "ended_seconds": 133200.0
+      },
+      {
+        "job": "confirmation_A25_rest_050",
+        "started_seconds": 115200.0,
+        "ended_seconds": 133200.0
+      },
+      {
+        "job": "confirmation_A25_rest_051",
+        "started_seconds": 122400.0,
+        "ended_seconds": 140400.0
+      },
+      {
+        "job": "confirmation_A25_rest_052",
+        "started_seconds": 133200.0,
+        "ended_seconds": 151200.0
+      },
+      {
+        "job": "confirmation_A25_rest_053",
+        "started_seconds": 133200.0,
+        "ended_seconds": 151200.0
+      },
+      {
+        "job": "confirmation_A25_rest_054",
+        "started_seconds": 140400.0,
+        "ended_seconds": 158400.0
+      },
+      {
+        "job": "confirmation_A25_rest_055",
+        "started_seconds": 151200.0,
+        "ended_seconds": 169200.0
+      },
+      {
+        "job": "confirmation_A25_rest_056",
+        "started_seconds": 151200.0,
+        "ended_seconds": 169200.0
+      },
+      {
+        "job": "confirmation_A25_rest_057",
+        "started_seconds": 158400.0,
+        "ended_seconds": 176400.0
+      },
+      {
+        "job": "confirmation_A25_rest_058",
+        "started_seconds": 169200.0,
+        "ended_seconds": 187200.0
+      },
+      {
+        "job": "confirmation_A25_rest_059",
+        "started_seconds": 169200.0,
+        "ended_seconds": 187200.0
+      },
+      {
+        "job": "confirmation_A25_rest_060",
+        "started_seconds": 176400.0,
+        "ended_seconds": 194400.0
+      },
+      {
+        "job": "confirmation_A25_rest_061",
+        "started_seconds": 187200.0,
+        "ended_seconds": 205200.0
+      },
+      {
+        "job": "confirmation_B26_rest_004",
+        "started_seconds": 187200.0,
+        "ended_seconds": 205200.0
+      },
+      {
+        "job": "confirmation_B26_rest_005",
+        "started_seconds": 194400.0,
+        "ended_seconds": 212400.0
+      },
+      {
+        "job": "confirmation_B26_rest_006",
+        "started_seconds": 205200.0,
+        "ended_seconds": 223200.0
+      },
+      {
+        "job": "confirmation_B26_rest_007",
+        "started_seconds": 205200.0,
+        "ended_seconds": 223200.0
+      },
+      {
+        "job": "confirmation_B26_rest_008",
+        "started_seconds": 212400.0,
+        "ended_seconds": 230400.0
+      },
+      {
+        "job": "confirmation_B26_rest_009",
+        "started_seconds": 223200.0,
+        "ended_seconds": 241200.0
+      },
+      {
+        "job": "confirmation_B26_rest_010",
+        "started_seconds": 223200.0,
+        "ended_seconds": 241200.0
+      },
+      {
+        "job": "confirmation_B26_rest_011",
+        "started_seconds": 230400.0,
+        "ended_seconds": 248400.0
+      },
+      {
+        "job": "confirmation_B26_rest_012",
+        "started_seconds": 241200.0,
+        "ended_seconds": 259200.0
+      },
+      {
+        "job": "confirmation_B26_rest_013",
+        "started_seconds": 241200.0,
+        "ended_seconds": 259200.0
+      },
+      {
+        "job": "confirmation_B26_rest_014",
+        "started_seconds": 248400.0,
+        "ended_seconds": 266400.0
+      },
+      {
+        "job": "confirmation_B26_rest_015",
+        "started_seconds": 259200.0,
+        "ended_seconds": 277200.0
+      },
+      {
+        "job": "confirmation_B26_rest_016",
+        "started_seconds": 259200.0,
+        "ended_seconds": 277200.0
+      },
+      {
+        "job": "confirmation_B26_rest_017",
+        "started_seconds": 266400.0,
+        "ended_seconds": 284400.0
+      },
+      {
+        "job": "confirmation_B26_rest_018",
+        "started_seconds": 277200.0,
+        "ended_seconds": 295200.0
+      },
+      {
+        "job": "confirmation_B26_rest_019",
+        "started_seconds": 277200.0,
+        "ended_seconds": 295200.0
+      },
+      {
+        "job": "confirmation_B26_rest_020",
+        "started_seconds": 284400.0,
+        "ended_seconds": 302400.0
+      },
+      {
+        "job": "confirmation_B26_rest_021",
+        "started_seconds": 295200.0,
+        "ended_seconds": 313200.0
+      },
+      {
+        "job": "confirmation_B26_rest_022",
+        "started_seconds": 295200.0,
+        "ended_seconds": 313200.0
+      },
+      {
+        "job": "confirmation_B26_rest_023",
+        "started_seconds": 302400.0,
+        "ended_seconds": 320400.0
+      },
+      {
+        "job": "confirmation_B26_rest_024",
+        "started_seconds": 313200.0,
+        "ended_seconds": 331200.0
+      },
+      {
+        "job": "confirmation_B26_rest_025",
+        "started_seconds": 313200.0,
+        "ended_seconds": 331200.0
+      },
+      {
+        "job": "confirmation_B26_rest_026",
+        "started_seconds": 320400.0,
+        "ended_seconds": 338400.0
+      },
+      {
+        "job": "confirmation_B26_rest_027",
+        "started_seconds": 331200.0,
+        "ended_seconds": 349200.0
+      },
+      {
+        "job": "confirmation_B26_rest_028",
+        "started_seconds": 331200.0,
+        "ended_seconds": 349200.0
+      },
+      {
+        "job": "confirmation_B26_rest_029",
+        "started_seconds": 338400.0,
+        "ended_seconds": 356400.0
+      },
+      {
+        "job": "confirmation_B26_rest_030",
+        "started_seconds": 349200.0,
+        "ended_seconds": 367200.0
+      },
+      {
+        "job": "confirmation_A25_rest_062",
+        "started_seconds": 349200.0,
+        "ended_seconds": 361800.0
+      },
+      {
+        "job": "confirmation_B26_rest_031",
+        "started_seconds": 356400.0,
+        "ended_seconds": 369000.0
+      }
+    ],
+    "final_zip": [
+      {
+        "job": "final_zip_first_001",
+        "started_seconds": 0.0,
+        "ended_seconds": 3600.0
+      },
+      {
+        "job": "final_zip_rest_002",
+        "started_seconds": 3600.0,
+        "ended_seconds": 16200.0
+      }
+    ]
+  }
+}

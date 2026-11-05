@@ -1,0 +1,3037 @@
+[
+  {
+    "id": "neutrality_first_001",
+    "phase": "neutrality",
+    "cards": [
+      "V120P_neutrality_B26_Red_27850000_R0_normal",
+      "V120P_neutrality_B26_Red_27850000_R0_measured"
+    ],
+    "requires": [],
+    "requires_gates": [
+      "new_Source_all_API_verified",
+      "seed_reservation_and_budget_live_ready"
+    ],
+    "release_required": true,
+    "kind": "normal_measured_pair",
+    "all_raw_cap_bytes": 17825792,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 5400,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "neutrality_rest_002",
+    "phase": "neutrality",
+    "cards": [
+      "V120P_neutrality_B26_Red_27850000_Ctrain_normal",
+      "V120P_neutrality_B26_Red_27850000_Ctrain_measured",
+      "V120P_neutrality_B26_Red_27850000_Pmix_normal",
+      "V120P_neutrality_B26_Red_27850000_Pmix_measured",
+      "V120P_neutrality_B26_Blue_27850001_R0_normal",
+      "V120P_neutrality_B26_Blue_27850001_R0_measured"
+    ],
+    "requires": [
+      "neutrality_first_001"
+    ],
+    "requires_gates": [
+      "new_Source_all_API_verified",
+      "seed_reservation_and_budget_live_ready"
+    ],
+    "release_required": true,
+    "kind": "normal_measured_pairs",
+    "all_raw_cap_bytes": 51380224,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 12600,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "neutrality_rest_003",
+    "phase": "neutrality",
+    "cards": [
+      "V120P_neutrality_B26_Blue_27850001_Ctrain_normal",
+      "V120P_neutrality_B26_Blue_27850001_Ctrain_measured",
+      "V120P_neutrality_B26_Blue_27850001_Pmix_normal",
+      "V120P_neutrality_B26_Blue_27850001_Pmix_measured"
+    ],
+    "requires": [
+      "neutrality_first_001"
+    ],
+    "requires_gates": [
+      "new_Source_all_API_verified",
+      "seed_reservation_and_budget_live_ready"
+    ],
+    "release_required": true,
+    "kind": "normal_measured_pairs",
+    "all_raw_cap_bytes": 34603008,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 9000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "resource_first_001",
+    "phase": "resource",
+    "cards": [
+      "V120P_resource_H4_Red_27850100_R0_measured",
+      "V120P_resource_H4_Red_27850100_Ctrain_measured",
+      "V120P_resource_H4_Red_27850100_Pmix_measured"
+    ],
+    "requires": [
+      "neutrality_first_001",
+      "neutrality_rest_002",
+      "neutrality_rest_003"
+    ],
+    "requires_gates": [
+      "native_qualification_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 13631488,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 7200,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "resource_rest_002",
+    "phase": "resource",
+    "cards": [
+      "V120P_resource_H4_Blue_27850101_Ctrain_measured",
+      "V120P_resource_H4_Blue_27850101_Pmix_measured",
+      "V120P_resource_H4_Blue_27850101_R0_measured",
+      "V120P_resource_C0_Red_27850102_Pmix_measured",
+      "V120P_resource_C0_Red_27850102_R0_measured",
+      "V120P_resource_C0_Red_27850102_Ctrain_measured",
+      "V120P_resource_C0_Blue_27850103_R0_measured",
+      "V120P_resource_C0_Blue_27850103_Pmix_measured",
+      "V120P_resource_C0_Blue_27850103_Ctrain_measured"
+    ],
+    "requires": [
+      "resource_first_001"
+    ],
+    "requires_gates": [
+      "native_qualification_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "resource_rest_003",
+    "phase": "resource",
+    "cards": [
+      "V120P_resource_A25_Red_27850104_Pmix_measured",
+      "V120P_resource_A25_Red_27850104_Ctrain_measured",
+      "V120P_resource_A25_Red_27850104_R0_measured",
+      "V120P_resource_A25_Blue_27850105_Ctrain_measured",
+      "V120P_resource_A25_Blue_27850105_R0_measured",
+      "V120P_resource_A25_Blue_27850105_Pmix_measured",
+      "V120P_resource_B26_Red_27850106_R0_measured",
+      "V120P_resource_B26_Red_27850106_Ctrain_measured",
+      "V120P_resource_B26_Red_27850106_Pmix_measured"
+    ],
+    "requires": [
+      "resource_first_001"
+    ],
+    "requires_gates": [
+      "native_qualification_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "resource_rest_004",
+    "phase": "resource",
+    "cards": [
+      "V120P_resource_B26_Blue_27850107_Ctrain_measured",
+      "V120P_resource_B26_Blue_27850107_Pmix_measured",
+      "V120P_resource_B26_Blue_27850107_R0_measured",
+      "V120P_resource_BenchMark_Red_27850108_Pmix_measured",
+      "V120P_resource_BenchMark_Red_27850108_R0_measured",
+      "V120P_resource_BenchMark_Red_27850108_Ctrain_measured",
+      "V120P_resource_BenchMark_Blue_27850109_R0_measured",
+      "V120P_resource_BenchMark_Blue_27850109_Pmix_measured",
+      "V120P_resource_BenchMark_Blue_27850109_Ctrain_measured"
+    ],
+    "requires": [
+      "resource_first_001"
+    ],
+    "requires_gates": [
+      "native_qualification_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_first_001",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851000_R0_measured",
+      "V120P_exploration_B26_Red_27851000_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851000_Pmix_measured"
+    ],
+    "requires": [
+      "resource_first_001",
+      "resource_rest_002",
+      "resource_rest_003",
+      "resource_rest_004"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 13631488,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 7200,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "exploration_B26_rest_002",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851000_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851000_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851000_R0_measured",
+      "V120P_exploration_B26_Red_27851001_Pmix_measured",
+      "V120P_exploration_B26_Red_27851001_R0_measured",
+      "V120P_exploration_B26_Red_27851001_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851001_R0_measured",
+      "V120P_exploration_B26_Blue_27851001_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851001_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_003",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851002_Pmix_measured",
+      "V120P_exploration_B26_Red_27851002_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851002_R0_measured",
+      "V120P_exploration_B26_Blue_27851002_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851002_R0_measured",
+      "V120P_exploration_B26_Blue_27851002_Pmix_measured",
+      "V120P_exploration_B26_Red_27851003_R0_measured",
+      "V120P_exploration_B26_Red_27851003_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851003_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_004",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851003_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851003_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851003_R0_measured",
+      "V120P_exploration_B26_Red_27851004_Pmix_measured",
+      "V120P_exploration_B26_Red_27851004_R0_measured",
+      "V120P_exploration_B26_Red_27851004_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851004_R0_measured",
+      "V120P_exploration_B26_Blue_27851004_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851004_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_005",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851005_Pmix_measured",
+      "V120P_exploration_B26_Red_27851005_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851005_R0_measured",
+      "V120P_exploration_B26_Blue_27851005_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851005_R0_measured",
+      "V120P_exploration_B26_Blue_27851005_Pmix_measured",
+      "V120P_exploration_B26_Red_27851006_R0_measured",
+      "V120P_exploration_B26_Red_27851006_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851006_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_006",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851006_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851006_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851006_R0_measured",
+      "V120P_exploration_B26_Red_27851007_Pmix_measured",
+      "V120P_exploration_B26_Red_27851007_R0_measured",
+      "V120P_exploration_B26_Red_27851007_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851007_R0_measured",
+      "V120P_exploration_B26_Blue_27851007_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851007_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_007",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851008_Pmix_measured",
+      "V120P_exploration_B26_Red_27851008_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851008_R0_measured",
+      "V120P_exploration_B26_Blue_27851008_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851008_R0_measured",
+      "V120P_exploration_B26_Blue_27851008_Pmix_measured",
+      "V120P_exploration_B26_Red_27851009_R0_measured",
+      "V120P_exploration_B26_Red_27851009_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851009_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_008",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851009_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851009_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851009_R0_measured",
+      "V120P_exploration_B26_Red_27851010_Pmix_measured",
+      "V120P_exploration_B26_Red_27851010_R0_measured",
+      "V120P_exploration_B26_Red_27851010_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851010_R0_measured",
+      "V120P_exploration_B26_Blue_27851010_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851010_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_009",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851011_Pmix_measured",
+      "V120P_exploration_B26_Red_27851011_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851011_R0_measured",
+      "V120P_exploration_B26_Blue_27851011_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851011_R0_measured",
+      "V120P_exploration_B26_Blue_27851011_Pmix_measured",
+      "V120P_exploration_B26_Red_27851012_R0_measured",
+      "V120P_exploration_B26_Red_27851012_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851012_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_010",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851012_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851012_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851012_R0_measured",
+      "V120P_exploration_B26_Red_27851013_Pmix_measured",
+      "V120P_exploration_B26_Red_27851013_R0_measured",
+      "V120P_exploration_B26_Red_27851013_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851013_R0_measured",
+      "V120P_exploration_B26_Blue_27851013_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851013_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_011",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851014_Pmix_measured",
+      "V120P_exploration_B26_Red_27851014_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851014_R0_measured",
+      "V120P_exploration_B26_Blue_27851014_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851014_R0_measured",
+      "V120P_exploration_B26_Blue_27851014_Pmix_measured",
+      "V120P_exploration_B26_Red_27851015_R0_measured",
+      "V120P_exploration_B26_Red_27851015_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851015_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_012",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851015_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851015_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851015_R0_measured",
+      "V120P_exploration_B26_Red_27851016_Pmix_measured",
+      "V120P_exploration_B26_Red_27851016_R0_measured",
+      "V120P_exploration_B26_Red_27851016_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851016_R0_measured",
+      "V120P_exploration_B26_Blue_27851016_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851016_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_013",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Red_27851017_Pmix_measured",
+      "V120P_exploration_B26_Red_27851017_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851017_R0_measured",
+      "V120P_exploration_B26_Blue_27851017_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851017_R0_measured",
+      "V120P_exploration_B26_Blue_27851017_Pmix_measured",
+      "V120P_exploration_B26_Red_27851018_R0_measured",
+      "V120P_exploration_B26_Red_27851018_Ctrain_measured",
+      "V120P_exploration_B26_Red_27851018_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_B26_rest_014",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_B26_Blue_27851018_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851018_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851018_R0_measured",
+      "V120P_exploration_B26_Red_27851019_Pmix_measured",
+      "V120P_exploration_B26_Red_27851019_R0_measured",
+      "V120P_exploration_B26_Red_27851019_Ctrain_measured",
+      "V120P_exploration_B26_Blue_27851019_R0_measured",
+      "V120P_exploration_B26_Blue_27851019_Pmix_measured",
+      "V120P_exploration_B26_Blue_27851019_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_first_015",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851000_R0_measured",
+      "V120P_exploration_A25_Red_27851000_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851000_Pmix_measured"
+    ],
+    "requires": [
+      "resource_first_001",
+      "resource_rest_002",
+      "resource_rest_003",
+      "resource_rest_004",
+      "exploration_B26_first_001"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 13631488,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 7200,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "exploration_A25_rest_016",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851000_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851000_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851000_R0_measured",
+      "V120P_exploration_A25_Red_27851001_Pmix_measured",
+      "V120P_exploration_A25_Red_27851001_R0_measured",
+      "V120P_exploration_A25_Red_27851001_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851001_R0_measured",
+      "V120P_exploration_A25_Blue_27851001_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851001_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_017",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851002_Pmix_measured",
+      "V120P_exploration_A25_Red_27851002_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851002_R0_measured",
+      "V120P_exploration_A25_Blue_27851002_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851002_R0_measured",
+      "V120P_exploration_A25_Blue_27851002_Pmix_measured",
+      "V120P_exploration_A25_Red_27851003_R0_measured",
+      "V120P_exploration_A25_Red_27851003_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851003_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_018",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851003_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851003_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851003_R0_measured",
+      "V120P_exploration_A25_Red_27851004_Pmix_measured",
+      "V120P_exploration_A25_Red_27851004_R0_measured",
+      "V120P_exploration_A25_Red_27851004_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851004_R0_measured",
+      "V120P_exploration_A25_Blue_27851004_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851004_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_019",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851005_Pmix_measured",
+      "V120P_exploration_A25_Red_27851005_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851005_R0_measured",
+      "V120P_exploration_A25_Blue_27851005_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851005_R0_measured",
+      "V120P_exploration_A25_Blue_27851005_Pmix_measured",
+      "V120P_exploration_A25_Red_27851006_R0_measured",
+      "V120P_exploration_A25_Red_27851006_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851006_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_020",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851006_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851006_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851006_R0_measured",
+      "V120P_exploration_A25_Red_27851007_Pmix_measured",
+      "V120P_exploration_A25_Red_27851007_R0_measured",
+      "V120P_exploration_A25_Red_27851007_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851007_R0_measured",
+      "V120P_exploration_A25_Blue_27851007_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851007_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_021",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851008_Pmix_measured",
+      "V120P_exploration_A25_Red_27851008_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851008_R0_measured",
+      "V120P_exploration_A25_Blue_27851008_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851008_R0_measured",
+      "V120P_exploration_A25_Blue_27851008_Pmix_measured",
+      "V120P_exploration_A25_Red_27851009_R0_measured",
+      "V120P_exploration_A25_Red_27851009_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851009_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_022",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851009_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851009_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851009_R0_measured",
+      "V120P_exploration_A25_Red_27851010_Pmix_measured",
+      "V120P_exploration_A25_Red_27851010_R0_measured",
+      "V120P_exploration_A25_Red_27851010_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851010_R0_measured",
+      "V120P_exploration_A25_Blue_27851010_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851010_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_023",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851011_Pmix_measured",
+      "V120P_exploration_A25_Red_27851011_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851011_R0_measured",
+      "V120P_exploration_A25_Blue_27851011_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851011_R0_measured",
+      "V120P_exploration_A25_Blue_27851011_Pmix_measured",
+      "V120P_exploration_A25_Red_27851012_R0_measured",
+      "V120P_exploration_A25_Red_27851012_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851012_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_024",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851012_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851012_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851012_R0_measured",
+      "V120P_exploration_A25_Red_27851013_Pmix_measured",
+      "V120P_exploration_A25_Red_27851013_R0_measured",
+      "V120P_exploration_A25_Red_27851013_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851013_R0_measured",
+      "V120P_exploration_A25_Blue_27851013_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851013_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_025",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851014_Pmix_measured",
+      "V120P_exploration_A25_Red_27851014_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851014_R0_measured",
+      "V120P_exploration_A25_Blue_27851014_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851014_R0_measured",
+      "V120P_exploration_A25_Blue_27851014_Pmix_measured",
+      "V120P_exploration_A25_Red_27851015_R0_measured",
+      "V120P_exploration_A25_Red_27851015_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851015_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_026",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851015_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851015_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851015_R0_measured",
+      "V120P_exploration_A25_Red_27851016_Pmix_measured",
+      "V120P_exploration_A25_Red_27851016_R0_measured",
+      "V120P_exploration_A25_Red_27851016_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851016_R0_measured",
+      "V120P_exploration_A25_Blue_27851016_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851016_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_027",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Red_27851017_Pmix_measured",
+      "V120P_exploration_A25_Red_27851017_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851017_R0_measured",
+      "V120P_exploration_A25_Blue_27851017_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851017_R0_measured",
+      "V120P_exploration_A25_Blue_27851017_Pmix_measured",
+      "V120P_exploration_A25_Red_27851018_R0_measured",
+      "V120P_exploration_A25_Red_27851018_Ctrain_measured",
+      "V120P_exploration_A25_Red_27851018_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "exploration_A25_rest_028",
+    "phase": "exploration",
+    "cards": [
+      "V120P_exploration_A25_Blue_27851018_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851018_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851018_R0_measured",
+      "V120P_exploration_A25_Red_27851019_Pmix_measured",
+      "V120P_exploration_A25_Red_27851019_R0_measured",
+      "V120P_exploration_A25_Red_27851019_Ctrain_measured",
+      "V120P_exploration_A25_Blue_27851019_R0_measured",
+      "V120P_exploration_A25_Blue_27851019_Pmix_measured",
+      "V120P_exploration_A25_Blue_27851019_Ctrain_measured"
+    ],
+    "requires": [
+      "exploration_A25_first_015"
+    ],
+    "requires_gates": [
+      "resource_maxima_times1p5_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_first_001",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852000_R0_measured",
+      "V120P_confirmation_B26_Red_27852000_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852000_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001",
+      "exploration_B26_rest_002",
+      "exploration_B26_rest_003",
+      "exploration_B26_rest_004",
+      "exploration_B26_rest_005",
+      "exploration_B26_rest_006",
+      "exploration_B26_rest_007",
+      "exploration_B26_rest_008",
+      "exploration_B26_rest_009",
+      "exploration_B26_rest_010",
+      "exploration_B26_rest_011",
+      "exploration_B26_rest_012",
+      "exploration_B26_rest_013",
+      "exploration_B26_rest_014",
+      "exploration_A25_first_015",
+      "exploration_A25_rest_016",
+      "exploration_A25_rest_017",
+      "exploration_A25_rest_018",
+      "exploration_A25_rest_019",
+      "exploration_A25_rest_020",
+      "exploration_A25_rest_021",
+      "exploration_A25_rest_022",
+      "exploration_A25_rest_023",
+      "exploration_A25_rest_024",
+      "exploration_A25_rest_025",
+      "exploration_A25_rest_026",
+      "exploration_A25_rest_027",
+      "exploration_A25_rest_028"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 13631488,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 7200,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "confirmation_B26_rest_002",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852000_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852000_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852000_R0_measured",
+      "V120P_confirmation_B26_Red_27852001_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852001_R0_measured",
+      "V120P_confirmation_B26_Red_27852001_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852001_R0_measured",
+      "V120P_confirmation_B26_Blue_27852001_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852001_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_003",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852002_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852002_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852002_R0_measured",
+      "V120P_confirmation_B26_Blue_27852002_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852002_R0_measured",
+      "V120P_confirmation_B26_Blue_27852002_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852003_R0_measured",
+      "V120P_confirmation_B26_Red_27852003_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852003_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_004",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852003_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852003_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852003_R0_measured",
+      "V120P_confirmation_B26_Red_27852004_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852004_R0_measured",
+      "V120P_confirmation_B26_Red_27852004_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852004_R0_measured",
+      "V120P_confirmation_B26_Blue_27852004_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852004_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_005",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852005_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852005_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852005_R0_measured",
+      "V120P_confirmation_B26_Blue_27852005_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852005_R0_measured",
+      "V120P_confirmation_B26_Blue_27852005_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852006_R0_measured",
+      "V120P_confirmation_B26_Red_27852006_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852006_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_006",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852006_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852006_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852006_R0_measured",
+      "V120P_confirmation_B26_Red_27852007_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852007_R0_measured",
+      "V120P_confirmation_B26_Red_27852007_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852007_R0_measured",
+      "V120P_confirmation_B26_Blue_27852007_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852007_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_007",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852008_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852008_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852008_R0_measured",
+      "V120P_confirmation_B26_Blue_27852008_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852008_R0_measured",
+      "V120P_confirmation_B26_Blue_27852008_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852009_R0_measured",
+      "V120P_confirmation_B26_Red_27852009_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852009_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_008",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852009_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852009_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852009_R0_measured",
+      "V120P_confirmation_B26_Red_27852010_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852010_R0_measured",
+      "V120P_confirmation_B26_Red_27852010_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852010_R0_measured",
+      "V120P_confirmation_B26_Blue_27852010_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852010_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_009",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852011_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852011_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852011_R0_measured",
+      "V120P_confirmation_B26_Blue_27852011_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852011_R0_measured",
+      "V120P_confirmation_B26_Blue_27852011_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852012_R0_measured",
+      "V120P_confirmation_B26_Red_27852012_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852012_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_010",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852012_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852012_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852012_R0_measured",
+      "V120P_confirmation_B26_Red_27852013_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852013_R0_measured",
+      "V120P_confirmation_B26_Red_27852013_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852013_R0_measured",
+      "V120P_confirmation_B26_Blue_27852013_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852013_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_011",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852014_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852014_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852014_R0_measured",
+      "V120P_confirmation_B26_Blue_27852014_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852014_R0_measured",
+      "V120P_confirmation_B26_Blue_27852014_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852015_R0_measured",
+      "V120P_confirmation_B26_Red_27852015_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852015_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_012",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852015_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852015_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852015_R0_measured",
+      "V120P_confirmation_B26_Red_27852016_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852016_R0_measured",
+      "V120P_confirmation_B26_Red_27852016_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852016_R0_measured",
+      "V120P_confirmation_B26_Blue_27852016_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852016_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_013",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852017_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852017_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852017_R0_measured",
+      "V120P_confirmation_B26_Blue_27852017_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852017_R0_measured",
+      "V120P_confirmation_B26_Blue_27852017_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852018_R0_measured",
+      "V120P_confirmation_B26_Red_27852018_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852018_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_014",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852018_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852018_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852018_R0_measured",
+      "V120P_confirmation_B26_Red_27852019_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852019_R0_measured",
+      "V120P_confirmation_B26_Red_27852019_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852019_R0_measured",
+      "V120P_confirmation_B26_Blue_27852019_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852019_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_015",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852020_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852020_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852020_R0_measured",
+      "V120P_confirmation_B26_Blue_27852020_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852020_R0_measured",
+      "V120P_confirmation_B26_Blue_27852020_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852021_R0_measured",
+      "V120P_confirmation_B26_Red_27852021_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852021_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_016",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852021_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852021_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852021_R0_measured",
+      "V120P_confirmation_B26_Red_27852022_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852022_R0_measured",
+      "V120P_confirmation_B26_Red_27852022_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852022_R0_measured",
+      "V120P_confirmation_B26_Blue_27852022_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852022_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_017",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852023_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852023_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852023_R0_measured",
+      "V120P_confirmation_B26_Blue_27852023_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852023_R0_measured",
+      "V120P_confirmation_B26_Blue_27852023_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852024_R0_measured",
+      "V120P_confirmation_B26_Red_27852024_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852024_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_018",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852024_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852024_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852024_R0_measured",
+      "V120P_confirmation_B26_Red_27852025_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852025_R0_measured",
+      "V120P_confirmation_B26_Red_27852025_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852025_R0_measured",
+      "V120P_confirmation_B26_Blue_27852025_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852025_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_019",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852026_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852026_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852026_R0_measured",
+      "V120P_confirmation_B26_Blue_27852026_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852026_R0_measured",
+      "V120P_confirmation_B26_Blue_27852026_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852027_R0_measured",
+      "V120P_confirmation_B26_Red_27852027_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852027_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_020",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852027_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852027_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852027_R0_measured",
+      "V120P_confirmation_B26_Red_27852028_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852028_R0_measured",
+      "V120P_confirmation_B26_Red_27852028_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852028_R0_measured",
+      "V120P_confirmation_B26_Blue_27852028_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852028_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_021",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852029_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852029_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852029_R0_measured",
+      "V120P_confirmation_B26_Blue_27852029_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852029_R0_measured",
+      "V120P_confirmation_B26_Blue_27852029_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852030_R0_measured",
+      "V120P_confirmation_B26_Red_27852030_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852030_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_022",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852030_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852030_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852030_R0_measured",
+      "V120P_confirmation_B26_Red_27852031_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852031_R0_measured",
+      "V120P_confirmation_B26_Red_27852031_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852031_R0_measured",
+      "V120P_confirmation_B26_Blue_27852031_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852031_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_023",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852032_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852032_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852032_R0_measured",
+      "V120P_confirmation_B26_Blue_27852032_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852032_R0_measured",
+      "V120P_confirmation_B26_Blue_27852032_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852033_R0_measured",
+      "V120P_confirmation_B26_Red_27852033_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852033_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_024",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852033_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852033_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852033_R0_measured",
+      "V120P_confirmation_B26_Red_27852034_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852034_R0_measured",
+      "V120P_confirmation_B26_Red_27852034_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852034_R0_measured",
+      "V120P_confirmation_B26_Blue_27852034_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852034_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_025",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852035_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852035_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852035_R0_measured",
+      "V120P_confirmation_B26_Blue_27852035_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852035_R0_measured",
+      "V120P_confirmation_B26_Blue_27852035_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852036_R0_measured",
+      "V120P_confirmation_B26_Red_27852036_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852036_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_026",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852036_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852036_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852036_R0_measured",
+      "V120P_confirmation_B26_Red_27852037_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852037_R0_measured",
+      "V120P_confirmation_B26_Red_27852037_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852037_R0_measured",
+      "V120P_confirmation_B26_Blue_27852037_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852037_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_027",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852038_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852038_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852038_R0_measured",
+      "V120P_confirmation_B26_Blue_27852038_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852038_R0_measured",
+      "V120P_confirmation_B26_Blue_27852038_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852039_R0_measured",
+      "V120P_confirmation_B26_Red_27852039_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852039_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_028",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852039_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852039_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852039_R0_measured",
+      "V120P_confirmation_B26_Red_27852040_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852040_R0_measured",
+      "V120P_confirmation_B26_Red_27852040_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852040_R0_measured",
+      "V120P_confirmation_B26_Blue_27852040_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852040_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_029",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852041_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852041_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852041_R0_measured",
+      "V120P_confirmation_B26_Blue_27852041_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852041_R0_measured",
+      "V120P_confirmation_B26_Blue_27852041_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852042_R0_measured",
+      "V120P_confirmation_B26_Red_27852042_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852042_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_030",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Blue_27852042_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852042_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852042_R0_measured",
+      "V120P_confirmation_B26_Red_27852043_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852043_R0_measured",
+      "V120P_confirmation_B26_Red_27852043_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852043_R0_measured",
+      "V120P_confirmation_B26_Blue_27852043_Pmix_measured",
+      "V120P_confirmation_B26_Blue_27852043_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_B26_rest_031",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_B26_Red_27852044_Pmix_measured",
+      "V120P_confirmation_B26_Red_27852044_Ctrain_measured",
+      "V120P_confirmation_B26_Red_27852044_R0_measured",
+      "V120P_confirmation_B26_Blue_27852044_Ctrain_measured",
+      "V120P_confirmation_B26_Blue_27852044_R0_measured",
+      "V120P_confirmation_B26_Blue_27852044_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 26214400,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 12600,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_first_032",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852000_R0_measured",
+      "V120P_confirmation_A25_Red_27852000_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852000_Pmix_measured"
+    ],
+    "requires": [
+      "exploration_B26_first_001",
+      "exploration_B26_rest_002",
+      "exploration_B26_rest_003",
+      "exploration_B26_rest_004",
+      "exploration_B26_rest_005",
+      "exploration_B26_rest_006",
+      "exploration_B26_rest_007",
+      "exploration_B26_rest_008",
+      "exploration_B26_rest_009",
+      "exploration_B26_rest_010",
+      "exploration_B26_rest_011",
+      "exploration_B26_rest_012",
+      "exploration_B26_rest_013",
+      "exploration_B26_rest_014",
+      "exploration_A25_first_015",
+      "exploration_A25_rest_016",
+      "exploration_A25_rest_017",
+      "exploration_A25_rest_018",
+      "exploration_A25_rest_019",
+      "exploration_A25_rest_020",
+      "exploration_A25_rest_021",
+      "exploration_A25_rest_022",
+      "exploration_A25_rest_023",
+      "exploration_A25_rest_024",
+      "exploration_A25_rest_025",
+      "exploration_A25_rest_026",
+      "exploration_A25_rest_027",
+      "exploration_A25_rest_028",
+      "confirmation_B26_first_001"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 13631488,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 7200,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "confirmation_A25_rest_033",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852000_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852000_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852000_R0_measured",
+      "V120P_confirmation_A25_Red_27852001_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852001_R0_measured",
+      "V120P_confirmation_A25_Red_27852001_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852001_R0_measured",
+      "V120P_confirmation_A25_Blue_27852001_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852001_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_034",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852002_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852002_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852002_R0_measured",
+      "V120P_confirmation_A25_Blue_27852002_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852002_R0_measured",
+      "V120P_confirmation_A25_Blue_27852002_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852003_R0_measured",
+      "V120P_confirmation_A25_Red_27852003_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852003_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_035",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852003_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852003_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852003_R0_measured",
+      "V120P_confirmation_A25_Red_27852004_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852004_R0_measured",
+      "V120P_confirmation_A25_Red_27852004_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852004_R0_measured",
+      "V120P_confirmation_A25_Blue_27852004_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852004_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_036",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852005_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852005_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852005_R0_measured",
+      "V120P_confirmation_A25_Blue_27852005_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852005_R0_measured",
+      "V120P_confirmation_A25_Blue_27852005_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852006_R0_measured",
+      "V120P_confirmation_A25_Red_27852006_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852006_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_037",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852006_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852006_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852006_R0_measured",
+      "V120P_confirmation_A25_Red_27852007_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852007_R0_measured",
+      "V120P_confirmation_A25_Red_27852007_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852007_R0_measured",
+      "V120P_confirmation_A25_Blue_27852007_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852007_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_038",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852008_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852008_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852008_R0_measured",
+      "V120P_confirmation_A25_Blue_27852008_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852008_R0_measured",
+      "V120P_confirmation_A25_Blue_27852008_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852009_R0_measured",
+      "V120P_confirmation_A25_Red_27852009_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852009_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_039",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852009_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852009_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852009_R0_measured",
+      "V120P_confirmation_A25_Red_27852010_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852010_R0_measured",
+      "V120P_confirmation_A25_Red_27852010_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852010_R0_measured",
+      "V120P_confirmation_A25_Blue_27852010_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852010_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_040",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852011_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852011_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852011_R0_measured",
+      "V120P_confirmation_A25_Blue_27852011_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852011_R0_measured",
+      "V120P_confirmation_A25_Blue_27852011_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852012_R0_measured",
+      "V120P_confirmation_A25_Red_27852012_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852012_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_041",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852012_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852012_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852012_R0_measured",
+      "V120P_confirmation_A25_Red_27852013_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852013_R0_measured",
+      "V120P_confirmation_A25_Red_27852013_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852013_R0_measured",
+      "V120P_confirmation_A25_Blue_27852013_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852013_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_042",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852014_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852014_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852014_R0_measured",
+      "V120P_confirmation_A25_Blue_27852014_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852014_R0_measured",
+      "V120P_confirmation_A25_Blue_27852014_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852015_R0_measured",
+      "V120P_confirmation_A25_Red_27852015_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852015_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_043",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852015_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852015_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852015_R0_measured",
+      "V120P_confirmation_A25_Red_27852016_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852016_R0_measured",
+      "V120P_confirmation_A25_Red_27852016_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852016_R0_measured",
+      "V120P_confirmation_A25_Blue_27852016_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852016_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_044",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852017_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852017_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852017_R0_measured",
+      "V120P_confirmation_A25_Blue_27852017_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852017_R0_measured",
+      "V120P_confirmation_A25_Blue_27852017_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852018_R0_measured",
+      "V120P_confirmation_A25_Red_27852018_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852018_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_045",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852018_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852018_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852018_R0_measured",
+      "V120P_confirmation_A25_Red_27852019_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852019_R0_measured",
+      "V120P_confirmation_A25_Red_27852019_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852019_R0_measured",
+      "V120P_confirmation_A25_Blue_27852019_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852019_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_046",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852020_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852020_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852020_R0_measured",
+      "V120P_confirmation_A25_Blue_27852020_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852020_R0_measured",
+      "V120P_confirmation_A25_Blue_27852020_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852021_R0_measured",
+      "V120P_confirmation_A25_Red_27852021_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852021_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_047",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852021_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852021_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852021_R0_measured",
+      "V120P_confirmation_A25_Red_27852022_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852022_R0_measured",
+      "V120P_confirmation_A25_Red_27852022_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852022_R0_measured",
+      "V120P_confirmation_A25_Blue_27852022_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852022_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_048",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852023_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852023_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852023_R0_measured",
+      "V120P_confirmation_A25_Blue_27852023_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852023_R0_measured",
+      "V120P_confirmation_A25_Blue_27852023_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852024_R0_measured",
+      "V120P_confirmation_A25_Red_27852024_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852024_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_049",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852024_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852024_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852024_R0_measured",
+      "V120P_confirmation_A25_Red_27852025_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852025_R0_measured",
+      "V120P_confirmation_A25_Red_27852025_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852025_R0_measured",
+      "V120P_confirmation_A25_Blue_27852025_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852025_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_050",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852026_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852026_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852026_R0_measured",
+      "V120P_confirmation_A25_Blue_27852026_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852026_R0_measured",
+      "V120P_confirmation_A25_Blue_27852026_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852027_R0_measured",
+      "V120P_confirmation_A25_Red_27852027_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852027_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_051",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852027_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852027_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852027_R0_measured",
+      "V120P_confirmation_A25_Red_27852028_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852028_R0_measured",
+      "V120P_confirmation_A25_Red_27852028_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852028_R0_measured",
+      "V120P_confirmation_A25_Blue_27852028_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852028_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_052",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852029_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852029_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852029_R0_measured",
+      "V120P_confirmation_A25_Blue_27852029_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852029_R0_measured",
+      "V120P_confirmation_A25_Blue_27852029_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852030_R0_measured",
+      "V120P_confirmation_A25_Red_27852030_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852030_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_053",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852030_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852030_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852030_R0_measured",
+      "V120P_confirmation_A25_Red_27852031_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852031_R0_measured",
+      "V120P_confirmation_A25_Red_27852031_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852031_R0_measured",
+      "V120P_confirmation_A25_Blue_27852031_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852031_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_054",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852032_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852032_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852032_R0_measured",
+      "V120P_confirmation_A25_Blue_27852032_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852032_R0_measured",
+      "V120P_confirmation_A25_Blue_27852032_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852033_R0_measured",
+      "V120P_confirmation_A25_Red_27852033_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852033_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_055",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852033_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852033_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852033_R0_measured",
+      "V120P_confirmation_A25_Red_27852034_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852034_R0_measured",
+      "V120P_confirmation_A25_Red_27852034_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852034_R0_measured",
+      "V120P_confirmation_A25_Blue_27852034_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852034_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_056",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852035_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852035_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852035_R0_measured",
+      "V120P_confirmation_A25_Blue_27852035_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852035_R0_measured",
+      "V120P_confirmation_A25_Blue_27852035_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852036_R0_measured",
+      "V120P_confirmation_A25_Red_27852036_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852036_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_057",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852036_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852036_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852036_R0_measured",
+      "V120P_confirmation_A25_Red_27852037_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852037_R0_measured",
+      "V120P_confirmation_A25_Red_27852037_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852037_R0_measured",
+      "V120P_confirmation_A25_Blue_27852037_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852037_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_058",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852038_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852038_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852038_R0_measured",
+      "V120P_confirmation_A25_Blue_27852038_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852038_R0_measured",
+      "V120P_confirmation_A25_Blue_27852038_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852039_R0_measured",
+      "V120P_confirmation_A25_Red_27852039_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852039_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_059",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852039_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852039_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852039_R0_measured",
+      "V120P_confirmation_A25_Red_27852040_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852040_R0_measured",
+      "V120P_confirmation_A25_Red_27852040_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852040_R0_measured",
+      "V120P_confirmation_A25_Blue_27852040_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852040_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_060",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852041_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852041_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852041_R0_measured",
+      "V120P_confirmation_A25_Blue_27852041_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852041_R0_measured",
+      "V120P_confirmation_A25_Blue_27852041_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852042_R0_measured",
+      "V120P_confirmation_A25_Red_27852042_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852042_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_061",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Blue_27852042_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852042_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852042_R0_measured",
+      "V120P_confirmation_A25_Red_27852043_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852043_R0_measured",
+      "V120P_confirmation_A25_Red_27852043_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852043_R0_measured",
+      "V120P_confirmation_A25_Blue_27852043_Pmix_measured",
+      "V120P_confirmation_A25_Blue_27852043_Ctrain_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 38797312,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 18000,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "confirmation_A25_rest_062",
+    "phase": "confirmation",
+    "cards": [
+      "V120P_confirmation_A25_Red_27852044_Pmix_measured",
+      "V120P_confirmation_A25_Red_27852044_Ctrain_measured",
+      "V120P_confirmation_A25_Red_27852044_R0_measured",
+      "V120P_confirmation_A25_Blue_27852044_Ctrain_measured",
+      "V120P_confirmation_A25_Blue_27852044_R0_measured",
+      "V120P_confirmation_A25_Blue_27852044_Pmix_measured"
+    ],
+    "requires": [
+      "confirmation_A25_first_032"
+    ],
+    "requires_gates": [
+      "one_candidate_locked_from_complete_exploration",
+      "remaining_budget_reforecast_passed"
+    ],
+    "release_required": true,
+    "kind": "three_arm",
+    "all_raw_cap_bytes": 26214400,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 12600,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  },
+  {
+    "id": "final_zip_first_001",
+    "phase": "final_zip",
+    "cards": [
+      "V120P_final_zip_H4_Red_27853000_SELECTED_measured"
+    ],
+    "requires": [],
+    "requires_gates": [
+      "selected_actual_ZIP_frozen",
+      "all_submitted_versions_recovered_at_selection"
+    ],
+    "release_required": true,
+    "kind": "actual_zip_first",
+    "all_raw_cap_bytes": 5242880,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 3600,
+    "notebook_session_seconds": 21600,
+    "first_gate": true
+  },
+  {
+    "id": "final_zip_rest_002",
+    "phase": "final_zip",
+    "cards": [
+      "V120P_final_zip_H4_Blue_27853001_SELECTED_measured",
+      "V120P_final_zip_BenchMark_Red_27853002_SELECTED_measured",
+      "V120P_final_zip_BenchMark_Blue_27853003_SELECTED_measured",
+      "V120P_final_zip_C0_Red_27853004_SELECTED_measured",
+      "V120P_final_zip_C0_Blue_27853005_SELECTED_measured",
+      "V120P_final_zip_SELECTED_Red_27853006_SELECTED_measured"
+    ],
+    "requires": [
+      "final_zip_first_001"
+    ],
+    "requires_gates": [
+      "selected_actual_ZIP_frozen",
+      "all_submitted_versions_recovered_at_selection"
+    ],
+    "release_required": true,
+    "kind": "actual_zip_rest",
+    "all_raw_cap_bytes": 26214400,
+    "case_seconds": 1800,
+    "nonmatch_seconds": 1800,
+    "queue_recovery_in_phase_buffer": true,
+    "normal_execution_seconds": 12600,
+    "notebook_session_seconds": 21600,
+    "first_gate": false
+  }
+]

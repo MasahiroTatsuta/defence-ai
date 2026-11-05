@@ -26,6 +26,8 @@
 
 ## 配布v1.2.0の回収と今後の課題（2026-11-05）
 
+- 同日追加：新版固定重み比較の設計を `experiments/2026-11-05_v120-performance-design/` に固定した。R0/Ctrain/Pmix、native12＋資源30＋探索240＋独立追試540＋実ZIP7で最大829戦/試験99job＋Source公開1件。Ctrain/Pmixの2候補を探索のHolm補正で選抜し、両相手B26/A25・両対照への正2SEと独立追試を要求する。GPU追加0、保持案17,152,643,825bytes/16GiB、全体192h。予算再配分は未発効・旧票は変更しない。新Source/厳密replay中立性監査器・全seed監査/実予約・live枠/Input確認・資源再予測が未了でlaunch_ready=false、実行/POST0。[設計](experiments/2026-11-05_v120-performance-design/design.md)。
+
 - 同日追加：専用v1.2.0 InputでCPU診断7戦（R0実ZIP4・基準3）と隔離影響診断を全回収・独立検査して完了。公式行動最大0.379831秒、生成＋初回0.422864秒、RSS0.863049GiB、採用7戦error0。nativeで降下旋回の左右差解消、同seedでIRST元順序変動、今回R0の行置換logits差0、Agent getCRS/getCRSes拒否を確認。長期hidden・新版性能は未確認。次は新版内の固定重み性能比較を設計し、旧版標本を足さない。共有dist/Agent/重み/ZIP・旧Inputは変更せず、新GPU/学習/競技投稿0。[実測結果](experiments/2026-11-05_v120-cpu-impact/result.md)。
 
 - Pmixの最終ZIPまでの工程は同日完了した。資源30/探索B26 120戦error0、改善gate未達でR0を維持し `learnerr0_e30_20261105_ready.zip` をsubmissions/Desktopへ保存。検証はv1.1.0限定、同一bytesの既存実ZIP7戦を再監査継承した。正本は [完了結果](experiments/2026-11-04_pmix-cpu-plan/result.md)。新実行は終了し、旧494/495だけ受付不明の別監視を継続する。

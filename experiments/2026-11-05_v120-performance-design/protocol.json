@@ -1,0 +1,74 @@
+{
+  "schema": "v120-fixed-weight-comparison-v1",
+  "status": "design_only",
+  "distribution_version": "1.2.0",
+  "arms": [
+    "R0",
+    "Ctrain",
+    "Pmix"
+  ],
+  "selection_candidates": [
+    "Ctrain",
+    "Pmix"
+  ],
+  "fallback": "R0",
+  "primary_opponents": [
+    "B26",
+    "A25"
+  ],
+  "diagnostic_opponents": [
+    "H4",
+    "C0",
+    "A25",
+    "B26",
+    "BenchMark"
+  ],
+  "counts": {
+    "neutrality": 12,
+    "resource": 30,
+    "exploration": 240,
+    "confirmation": 540,
+    "final_zip": 7
+  },
+  "job_counts": {
+    "neutrality": 3,
+    "resource": 4,
+    "exploration": 28,
+    "confirmation": 62,
+    "final_zip": 2
+  },
+  "max_normal_matches": 829,
+  "exploration_seed_units_per_opponent": 20,
+  "confirmation_seed_units_per_opponent": 45,
+  "experimental_unit": "scenario seed; Red/Blue mean; all three arms share initial physical scenario within each block",
+  "UUID_and_observation_equality_not_assumed": true,
+  "old_or_smoke_scores_pooled": false,
+  "resource_scores_used_for_selection": false,
+  "raw_score_contract": "official_v120_raw_S_no_clipping",
+  "direction": "larger is better",
+  "minimum_positive_SE": 2,
+  "per_color_negative_SE_stop": 2,
+  "candidate_route": "four positive contrasts: candidate minus each other arm on B26 and A25",
+  "candidate_route_p": "maximum of the four one-sided Student p values (intersection-union)",
+  "exploration_family_alpha": 0.025,
+  "exploration_multiple_candidates": "Holm across the two composite candidate p values; initial threshold .0125",
+  "confirmation_alpha": 0.025,
+  "confirmation_candidate_frozen_before_first_confirmation_POST": true,
+  "confirmation_not_pooled_with_exploration": true,
+  "SE_zero": "not adopted; do not fabricate infinite significance",
+  "missing_error_nan": "invalid stage; never add to success",
+  "all_four_selected_candidate_confirmation_contrasts_required": true,
+  "native_neutrality_gate": "same captured policy input/hidden/RNG strict replay: action, model outputs, post-hidden and post-RNG equality; hash and trace do not mutate native calls; do not infer neutrality from equal outcome under uncontrolled UUIDs",
+  "lazy_model_and_policy_reset_state_must_match": true,
+  "joint_policy_call_order_and_opponent_RNG_must_match": true,
+  "StaticMaskScope_must_be_restored": true,
+  "first_R0_normal_measured_pair_full_API_recovery": true,
+  "native_first_pair_then_rest10": true,
+  "first_three_arm_block_of_each_opponent_stage_full_recovery": true,
+  "performance_gates_only_after_all_two_opponents_complete": true,
+  "actual_selected_ZIP7_before_export": true,
+  "final_ZIP_matches_are_diagnostic_only": true,
+  "early_statistical_peeking": false,
+  "performance_false_improvement_not_promised": true,
+  "launch_ready": false
+}
