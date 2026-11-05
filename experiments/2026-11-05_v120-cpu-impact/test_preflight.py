@@ -6,6 +6,13 @@ import build,launch
 from common import HERE,read
 
 class Preflight(unittest.TestCase):
+ def test_impact_retry_preserves_the_same_job(self):
+  p=read(HERE/'plan.json');job=read(HERE/'impact_job.json')
+  def fixed(path):
+   return {'plan.json':p,'impact_job.json':job,'first_completion.json':{'status':'all_raw_independently_verified'},'clock.json':{'deadline_utc':'2099-01-01T00:00:00+00:00'}}[Path(path).name]
+  with patch.object(launch,'read',side_effect=fixed):
+   launch.authorize(dict(job,is_retry=True))
+   with self.assertRaises(AssertionError):launch.authorize(dict(job,is_retry=True,seed=1))
  def test_impact_pins_both_versions_in_one_notebook(self):
   import impact_build
   with tempfile.TemporaryDirectory() as folder:

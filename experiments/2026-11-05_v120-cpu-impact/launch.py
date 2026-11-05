@@ -12,7 +12,7 @@ def authorize(job):
  p=read(HERE/'plan.json');jobid=job['id']
  if jobid=='first':assert job['cards']==[p['first']]
  elif jobid=='rest':assert job['cards']==p['rest']
- elif jobid=='impact':assert job==read(HERE/'impact_job.json') and job['kind']=='native_impact'
+ elif jobid=='impact':assert {k:v for k,v in job.items() if k!='is_retry'}==read(HERE/'impact_job.json') and job['kind']=='native_impact'
  else:raise ValueError('unknown diagnostic job')
  if jobid!='first':assert read(HERE/'first_completion.json')['status']=='all_raw_independently_verified'
  assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
