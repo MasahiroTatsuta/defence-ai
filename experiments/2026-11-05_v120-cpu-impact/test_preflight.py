@@ -11,6 +11,9 @@ class Preflight(unittest.TestCase):
    dest=Path(folder)/'first';p=read(HERE/'plan.json');job=dict(id='first',cards=[p['first']],session_seconds=5400,output_cap_bytes=60*1024**2,all_raw_cap_bytes=64*1024**2)
    spec=build.notebook(job,dest,read(HERE/'clock.json'));self.assertEqual(len(read(dest/'notebook.ipynb')['cells']),4)
    self.assertEqual(spec['distribution']['distribution_version'],'1.2.0');self.assertIn('--force-reinstall',read(dest/'notebook.ipynb')['cells'][1]['source'])
+   import ast,base64,gzip
+   first=read(dest/'notebook.ipynb')['cells'][0]['source'];packed=next(n.value for n in ast.walk(ast.parse(first)) if isinstance(n,ast.Constant) and isinstance(n.value,str) and len(n.value)>10000)
+   payload=json.loads(gzip.decompress(base64.b64decode(packed)));self.assertIn("'distribution_version': '1.2.0'",payload['OVERLAY']['src/result_metrics.py'])
  def test_followup_requires_real_recovery(self):
   p=read(HERE/'plan.json');job=dict(id='rest',cards=p['rest'],session_seconds=14400,all_raw_cap_bytes=96*1024**2)
   with patch.object(launch,'read',side_effect=lambda path: p if Path(path).name=='plan.json' else {'status':'not_recovered'}):

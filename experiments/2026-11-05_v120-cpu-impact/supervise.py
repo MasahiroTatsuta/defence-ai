@@ -11,10 +11,11 @@ def monitor(job):
  state=dict(status='watching',pid=os.getpid(),job=job['id'],started_utc=stamp());save(HERE/(job['id']+'_state.json'),state)
  try:
   attempts=sorted(p for p in (HERE/'runs').glob('*_'+job['id']) if (p/'job01/post_once.lock').exists()) if (HERE/'runs').exists() else []
-  if not attempts:attempts=[launch.post(job)]
+  if not any(not (a/'failure.json').exists() for a in attempts):attempts.append(launch.post(dict(job,is_retry=True) if attempts else job))
   while True:
    active=[]
    for a in attempts:
+    if (a/'failure.json').exists():continue
     if (a/'completion.json').exists():accepted=accepted or a;continue
     if a not in owned:
      live=a/'live';live.mkdir(exist_ok=True);save(a/'watch_state.json',dict(status='watching',remote_status='queued',started_utc=read(a/'job01/execution.json')['started_utc']))

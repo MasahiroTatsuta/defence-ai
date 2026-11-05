@@ -32,6 +32,8 @@ def _post(job):
  attempt=runs/(str(len(list(runs.iterdir()))+1).zfill(3)+'_'+job['id']);spec=build.notebook(job,attempt,read(HERE/'clock.json'));folder=attempt/'job01';folder.mkdir()
  assert read(HERE/'dataset_verified.json')['status']=='all_11_files_sha_verified'
  old=read(ROOT/'experiments/2026-11-04_pmix-cpu-resource/campaign.json')
+ for ref in spec['dataset_inputs']:
+  status=get(API+'/datasets/status/'+ref,credential);assert (status if isinstance(status,str) else status['status'])=='ready'
  input_spec=dict(archived_input_proofs=dict(old['archived_input_proofs']))
  for ref in spec['kernel_inputs']:
   pulled=get(API+'/kernels/pull?'+query(ref.split('/')[-1]),credential)['metadata'];assert pulled['currentVersionNumber']==1
@@ -57,8 +59,14 @@ def inspect(attempt):
  e=read(attempt/'job01/execution.json');credential=token();q=query(e['slug']);status=get(API+'/kernels/status?'+q,credential)
  save(attempt/'job01/latest-status.json',status)
  if status['status'] not in TERMINAL:return status['status'],None
+ save(attempt/'watch_state.json',dict(status='recovering',remote_status=status['status'],started_utc=e['started_utc']))
  fetch(e['slug'],attempt/'job01/recovered')
- report=verify(attempt);save(attempt/'completion.json',report);return status['status'],report
+ try:report=verify(attempt)
+ except Exception as exc:
+  save(attempt/'failure.json',dict(status='failed_all_raw_recovered',error_type=type(exc).__name__,inventory_sha256=sha(attempt/'job01/recovered/inventory.json'),at=stamp()))
+  save(attempt/'watch_state.json',dict(status='failed',remote_status=status['status'],started_utc=e['started_utc'],all_api_recovered=True))
+  raise
+ save(attempt/'completion.json',report);return status['status'],report
 
 def verify(attempt):
  arc=attempt/'job01/recovered';inv=read(arc/'inventory.json');spec=read(attempt/'spec.json');job=read(attempt/'job.json');meta=read(arc/'metadata.json')
@@ -76,6 +84,11 @@ def verify(attempt):
  env=read(root/'environment.json');assert env['distribution_version']=='1.2.0'
  assert {n:v['sha256'] for n,v in env['installed_wheels'].items()}==spec['distribution']['wheels']
  assert read(root/'r0_zip_binding.json')['sha256']==spec['zip_sha256']
+ if job['id']=='impact':
+  from impact_audit import verify_impact
+  result=verify_impact(root,job,spec)
+  result.update(kernel_ref=OWNER+'/'+read(attempt/'job01/execution.json')['slug'],raw_files=len(inv),raw_bytes=sum(v['bytes'] for v in inv.values()),inventory_sha256=sha(arc/'inventory.json'),at=stamp())
+  return result
  helper=HERE/'helpers/check_result.py';modspec=importlib.util.spec_from_file_location('raw_result_check',helper);module=importlib.util.module_from_spec(modspec);modspec.loader.exec_module(module)
  results=[module.check(root/'matches'/str(i),card) for i,card in enumerate(job['cards'])]
  assert results==summary['completed']

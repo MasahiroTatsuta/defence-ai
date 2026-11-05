@@ -93,10 +93,13 @@ def notebook(job,dest,clock):
  if job['id']=='impact':
   from impact_build import notebook as impact_notebook
   return impact_notebook(job,dest,clock)
+ return base_notebook(job,dest,clock)
+
+def base_notebook(job,dest,clock):
  old=read(ROOT/'experiments/2026-11-04_pmix-cpu-resource/campaign.json');p=read(HERE/'plan.json');binding=read(ROOT/'experiments/2026-11-04_pmix-cpu-plan/publication/job01/recovered/files/pmix_candidates/candidate_input_manifest.json')['arms']['R0']
  assert binding['zip_sha256']==p['zip_sha256']
  overlay={n:(ROOT/n).read_text() for n in ['validate.py','src/fight.py','src/validator.py','src/utils.py','src/result_metrics.py']+[str(v.relative_to(ROOT)) for v in (ROOT/'common').glob('*.json')]}
- overlay['src/result_metrics.py']=overlay['src/result_metrics.py'].replace('v1.1.0','v1.2.0')
+ overlay['src/result_metrics.py']=overlay['src/result_metrics.py'].replace('1.1.0','1.2.0')
  helpers={f.name:f.read_text() for f in (HERE/'helpers').glob('*.py')}
  spec=dict(distribution=read(HERE/'distribution_manifest.json'),bundle_manifest_sha256=old['bundle_manifest_sha256'],bundle_files=old['bundle_files'],zip_sha256=p['zip_sha256'],agent_files=binding['members_sha256'],deadline_utc=clock['deadline_utc'],helpers_sha256={n:hashlib.sha256(s.encode()).hexdigest() for n,s in helpers.items()},overlay_sha256={n:hashlib.sha256(s.encode()).hexdigest() for n,s in overlay.items()},kernel_inputs=['masahirotatsuta/defence-ai226','masahirotatsuta/defence-ai504'],dataset_inputs=['masahirotatsuta/'+read(HERE/'input_manifest.json')['dataset_slug']],docker_image=old['docker_image'])
  payload=dict(SPEC=spec,JOB=job,HELPER_FILES=helpers,OVERLAY=overlay);packed=base64.b64encode(gzip.compress(json.dumps(payload,ensure_ascii=False).encode(),mtime=0)).decode()
