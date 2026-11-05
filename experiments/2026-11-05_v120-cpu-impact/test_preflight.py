@@ -6,6 +6,13 @@ import build,launch
 from common import HERE,read
 
 class Preflight(unittest.TestCase):
+ def test_impact_pins_both_versions_in_one_notebook(self):
+  import impact_build
+  with tempfile.TemporaryDirectory() as folder:
+   dest=Path(folder)/'impact';spec=impact_build.notebook(read(HERE/'impact_job.json'),dest,read(HERE/'clock.json'))
+   self.assertEqual(spec['old_distribution']['distribution_version'],'1.1.0');self.assertEqual(spec['distribution']['distribution_version'],'1.2.0')
+   self.assertEqual(len(spec['dataset_inputs']),2);self.assertIn('impact_worker.py',spec['helpers_sha256'])
+   self.assertEqual(len(read(dest/'notebook.ipynb')['cells']),4)
  def test_saved_four_cells(self):
   with tempfile.TemporaryDirectory() as folder:
    dest=Path(folder)/'first';p=read(HERE/'plan.json');job=dict(id='first',cards=[p['first']],session_seconds=5400,output_cap_bytes=60*1024**2,all_raw_cap_bytes=64*1024**2)
