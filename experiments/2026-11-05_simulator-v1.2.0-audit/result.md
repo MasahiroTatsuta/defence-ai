@@ -1,5 +1,7 @@
 # 配布v1.2.0の回収・差分と今後の課題
 
+**同日追加：専用CPUの実測が完了。** 診断7戦（R0 ZIP4・基準3）とnative影響診断を全回収・独立検査した。新版性能は未確定、共有環境は従来のまま。[実測結果・更新された残課題](../2026-11-05_v120-cpu-impact/result.md)。以下は回収・静的監査時点の記録。
+
 Downloadsのsimulator_dist_v120.zipを、配布READMEの表記 **1.2.0** と確認し、zip_data/simulator_dist_v1.2.0.zipへ無変更保存した。188,008,972bytes、SHA256は5dbb73bb23f0e54cb33da6b42d5986ce13f72b64c60dc913581b1e9b18fff4bc。これは回収と静的監査であり、現在の作業環境・Kaggle Dataset・Source・実行中CPU比較はv1.1.0のまま。
 
 ## 確認した変更

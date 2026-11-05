@@ -13,7 +13,7 @@
 
 旧追試未開始の予約成分から768MiBを配分し、16GiB・GPU22hの総上限を維持する。Input/展開/roundtrip192MiB、通常原票256MiB、再試行256MiB、metadata64MiB。12時間期限はDataset最初のPOSTからで再開で戻さない。runtime bundleを新規出力せず、原票と設定・native証明・ログだけを全回収する。
 
-初回520は新版nativeと実対戦の完走後、計測票のdistribution_versionが1.1.0のままという生成不具合でNotebook検査が失敗した。25原本を全回収し、成功標本へ加えない。隔離result_metricsの版ラベルを修正し、同seed・同Agent/重み/制限で521へ再試行。元のPOST lock・保存セル・失敗原本を保持した。版ラベルの固定回帰を追加している。
+初回520は新版nativeと実対戦の完走後、計測票のdistribution_versionが1.1.0のままという生成不具合でNotebook検査が失敗した。30原本（API5を含む）を全回収し、成功標本へ加えない。隔離result_metricsの版ラベルを修正し、同seed・同Agent/重み/制限で521へ再試行。元のPOST lock・保存セル・失敗原本を保持した。版ラベルの固定回帰を追加している。
 
 通常監視はsupervise.py/follow.py/response_watch.pyの30秒スクリプトに任せ、300秒無進捗時の同条件再POSTを予約枠内で行う。全旧版を回収してから段階完了。モデル向けはwait_event.pyの新規エラーまたは全完了だけ。再開先はsupervisor_state.json・各first/rest/impact_state.jsonとruns/*/job01原票。
 

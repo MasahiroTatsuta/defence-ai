@@ -1,0 +1,91 @@
+{
+  "status": "v120_CPU_smoke_and_native_impact_independently_verified",
+  "zip_sha256": "62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13",
+  "verified_diagnostic_matches": 7,
+  "verified_R0_zip_matches": 4,
+  "baseline_matches": 3,
+  "match_errors_in_accepted_seven": 0,
+  "failed_versions_preserved": 2,
+  "all_posted_versions": [
+    {
+      "attempt": "001_first",
+      "kernel_ref": "defence-ai520",
+      "remote_status": "error",
+      "accepted": false,
+      "raw_files": 30,
+      "raw_bytes": 239771,
+      "inventory_sha256": "f2d7c6e0ca6410fb1a56fbc150907c07682fedfc871f12a2e963c23e811e3157"
+    },
+    {
+      "attempt": "002_first",
+      "kernel_ref": "defence-ai521",
+      "remote_status": "complete",
+      "accepted": true,
+      "raw_files": 33,
+      "raw_bytes": 253102,
+      "inventory_sha256": "14a099e5468f7b126008d435e4618e8cac7f9328432edcccd5a86d69115476bf"
+    },
+    {
+      "attempt": "003_impact",
+      "kernel_ref": "defence-ai522",
+      "remote_status": "error",
+      "accepted": false,
+      "raw_files": 32,
+      "raw_bytes": 146120,
+      "inventory_sha256": "bad997d8fade58f175d71489af546e8255c1b5a9b4ceb88168cbca3ae29b98af"
+    },
+    {
+      "attempt": "004_rest",
+      "kernel_ref": "defence-ai523",
+      "remote_status": "complete",
+      "accepted": true,
+      "raw_files": 63,
+      "raw_bytes": 521064,
+      "inventory_sha256": "b763babf53f445fd06a8a44d8e404495d0a8d1090358941c74eb24ca5855023b"
+    },
+    {
+      "attempt": "005_impact",
+      "kernel_ref": "defence-ai524",
+      "remote_status": "complete",
+      "accepted": true,
+      "raw_files": 55,
+      "raw_bytes": 335132,
+      "inventory_sha256": "ddc39b93f9cf1f9988c0cdaab663529df07c7e4b43a906f50f971acff6ce61ab"
+    }
+  ],
+  "raw_files": 213,
+  "raw_bytes": 1495189,
+  "max_action_seconds": 0.3798303419999911,
+  "max_creation_plus_first_action_seconds": 0.4228634859999829,
+  "max_rss_bytes": 926691328,
+  "native_effects": {
+    "1.1.0": {
+      "max_descending_pitch_rate_gap": 0.11331675580150638,
+      "max_isolated_altitude_gap_m": 371.6467118317787,
+      "raw_IRST_orders": 1,
+      "canonical_IRST_orders": 1,
+      "max_NN_finite_logit_delta": 0.0,
+      "all_NN_permutations_close": true
+    },
+    "1.2.0": {
+      "max_descending_pitch_rate_gap": 1.3877787807814457e-17,
+      "max_isolated_altitude_gap_m": 6.366462912410498e-12,
+      "raw_IRST_orders": 3,
+      "canonical_IRST_orders": 1,
+      "max_NN_finite_logit_delta": 0.0,
+      "all_NN_permutations_close": true
+    }
+  },
+  "same_CPU_old_new": true,
+  "same_initial_physics": true,
+  "new_distribution": "1.2.0",
+  "normal_runtime_native_bytes_verified": true,
+  "isolated_mechanics_not_official_matches": true,
+  "long_horizon_hidden_sensitivity_measured": false,
+  "server_environment_version_verified": false,
+  "performance_samples_added": 0,
+  "stronger_model_confirmed": false,
+  "new_training": false,
+  "competition_submission": false,
+  "at": "2026-11-05T01:50:11.481741+00:00"
+}
