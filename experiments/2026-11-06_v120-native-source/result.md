@@ -25,3 +25,16 @@ Source ZIPと全member、配布9wheel、提出3重み、B26、Input226/270/295/5
 ## 状態の正本
 
 `source_manifest.json`/`release.json`が固定内容、`supervisor_state.json`が実行状態、`runs/*/job01/recovered/inventory.json`が全原票。native12完了の認定は`completion.json`の`all_native12_recovered_verified`を条件とする。初回実行前にはnative成功を主張しない。
+
+
+## 2026-11-06 JST 完了結果
+
+最終private Sourceは **defence-ai531 v1**、ZIP SHA `2b3278da759ffcf47918ff19b2ced589b446e33d5fa7789408df89c457cd69f2`。初回532のR0赤通常／計測2戦を全回収・独立検査後、533の残6戦・534の残4戦を実行した。最終SourceでR0/Ctrain/Pmix×赤青×通常／計測の**12完走/error0、厳密replay24回合格**。初期物理・ペア内CPU条件、実入力からのNN/hidden/行動/全RNGの厳密照合、cold制限を検査した。
+
+公式行動最大 **0.917539秒**、生成＋初回 **0.940603秒**、最大RSS **939,548,672bytes（0.8751GiB）**。最大1件の全保存量3,069,732bytes/8MiB、全API・host固定費最大281,949bytes/1MiBを確認。全10保存版の**398原票・77,671,389bytes**をSHAと完全inventoryで再監査した。過去Sourceで成功した6診断を最終12件へ重複加算しない。
+
+526はreplay保存処理がhost用psutilへ不要依存し失敗。stdlib保存へ直し527/528で初回対を合格した。その後530は長いPmix試合の原票が7MiB stream枠へ到達して失敗。設計どおりNNは厳密SHA、観測は機体別の可逆zlib辞書で全値を保持する形式へ変更した。保存済み3原票の全入力を復元して一致を確認し、例として7,350,433→2,625,974bytesへ縮小した。helper変更後はSourceを別ID531へ固定し、先頭対を含め全12件を再実行した。旧Source・失敗2版・POST lock・全原本を残し、依存版・seed・重み・行動制限・容量枠は緩めていない。接続/改変拒否/可逆圧縮のstdlib検査は**15件合格**。
+
+Source原本コピーの配分は、既存Source16MiB内で256KiBへ更新（全4 ZIPで144,225bytes）。共有失敗/再試行枠は34,905,516bytes/128MiB、全将来予約17,152,643,825bytes/16GiBを維持した。新GPU・学習・競技投稿・性能標本への加算は0。今回の監視/SSE/response/caffeinateは終了し、旧494/495の受付不明監視PID22016だけを維持する。
+
+完了の正本は`completion.json`、独立再監査は`final_independent_verification.json`。これは新版での計測接続・実行互換性の診断であり、強さの採否ではない。次は資源30の実行器・初回3方式ブロック・全回収ゲートを接続し、最大実測×1.5で全工程の時間/容量を再予測する。探索240・追試540の入口は閉じたままとする。既存ready提出ZIPは変更していない。
