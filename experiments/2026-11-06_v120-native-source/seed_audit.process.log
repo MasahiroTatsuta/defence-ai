@@ -1,0 +1,12 @@
+seed audit scope complete: experiments
+seed audit scope complete: kaggle_nb
+seed audit scope complete: tests
+seed audit scope complete: checkpoints
+seed audit scope complete: submissions
+seed audit scope complete: zip_data
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/seed_audit.py", line 144, in <module>
+    if __name__=='__main__':audit()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/seed_audit.py", line 138, in audit
+    assert report['status']=='passed',dict(collisions=collisions[:10],errors=errors[:10])
+AssertionError: {'collisions': [], 'errors': [{'file': 'zip_data/simulator_dist_v1.1.0.zip!simulator/doc/src/format/SimulationManager_config.json', 'error': 'JSONDecodeError'}, {'file': 'zip_data/simulator_dist_v1.2.0.zip!simulator/doc/src/format/SimulationManager_config.json', 'error': 'JSONDecodeError'}]}
