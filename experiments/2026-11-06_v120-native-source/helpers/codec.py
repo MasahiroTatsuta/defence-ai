@@ -26,6 +26,9 @@ def unpack(v):
 
 def encoded(v):return json.dumps(v,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()
 def digest(v):return hashlib.sha256(encoded(v)).hexdigest()
+def save(path,value):
+ path=Path(path);temporary=path.with_name(path.name+'.saving')
+ temporary.write_bytes(encoded(value)+b'\n');temporary.replace(path)
 def rng():
  import random,numpy as np,torch
  return pack((random.getstate(),np.random.get_state(),torch.get_rng_state()))

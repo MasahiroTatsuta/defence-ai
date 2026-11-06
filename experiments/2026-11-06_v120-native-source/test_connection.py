@@ -69,6 +69,13 @@ class Tests(unittest.TestCase):
    self.assertEqual(result['retry_pool_bytes'],48*1024**2)
  def test_no_local_ml_imports(self):
   self.assertFalse(any(n.split('.')[0] in ('torch','numpy','ray','ASRCAISim1') for n in sys.modules))
+ def test_target_process_save_has_no_host_psutil_dependency(self):
+  for name in ('native_worker.py','replay.py'):
+   tree=ast.parse((HERE/'helpers'/name).read_text())
+   self.assertFalse(any(isinstance(n,ast.ImportFrom) and n.module=='runtime' for n in ast.walk(tree)))
+  with tempfile.TemporaryDirectory() as d:
+   from codec import save as target_save
+   p=Path(d)/'report.json';target_save(p,{'status':'synthetic'});self.assertEqual(read(p),{'status':'synthetic'})
 
 if __name__=='__main__':
  result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))

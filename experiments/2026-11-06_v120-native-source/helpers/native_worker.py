@@ -1,7 +1,7 @@
 """固定実ZIP、公式Fight、cold制限、両チーム順序付き原観測を保存。Kaggle限定。"""
 import base64,importlib,json,os,pickle,random,resource,runpy,sys,time
 from pathlib import Path
-from codec import Stream,pack,digest,rng
+from codec import Stream,pack,digest,rng,save
 from measurement import plain,measured,install_forward
 
 def main():
@@ -13,7 +13,6 @@ def main():
  import src.fight as fight
  import src.validator as validator
  from ASRCAISim1.core import Fighter
- from runtime import save
  stream=Stream(dest/'calls.jsonl.gz',7*1024**2);cache={};factories={};resets=[];times={'Red':[],'Blue':[]};creation={'Red':0.,'Blue':0.};header=False
  original_info=validator.make_match_info
  def fixed(*a,**kw):

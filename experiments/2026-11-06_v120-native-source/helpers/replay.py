@@ -1,7 +1,7 @@
 """新processで同じ入力・全RNG・両チーム呼出順を通常/計測で再生し原票と厳密比較。"""
 import base64,hashlib,importlib,json,os,pickle,sys
 from pathlib import Path
-from codec import pack,unpack,digest,rng,restore_rng,rows
+from codec import pack,unpack,digest,rng,restore_rng,rows,save
 from measurement import plain,measured,install_forward
 
 def replay(path):
@@ -44,5 +44,4 @@ def replay(path):
  return dict(status='passed',input_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),proofs=proofs,exact_actions_NN_hidden_RNG=True,combined_both_teams_order=True,lazy_model_and_reset_checked=True,performance_samples_added=0)
 
 if __name__=='__main__':
- from runtime import save
  save(Path(sys.argv[2]),replay(sys.argv[1]))

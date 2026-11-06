@@ -8,7 +8,9 @@ def monitor(job):
  lock=(HERE/(job['id']+'.lock')).open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  state=dict(status='watching',pid=os.getpid(),job=job['id'],started_utc=stamp());save(HERE/(job['id']+'_state.json'),state)
  owned={};retried=set();accepted=None
- def attempts():return sorted(p for p in (HERE/'runs').glob('*_'+job['id']) if (p/'job01/post_once.lock').exists())
+ def attempts():
+  source=read(HERE/'source_manifest.json')['spec']['files_sha256']
+  return sorted(p for p in (HERE/'runs').glob('*_'+job['id']) if (p/'job01/post_once.lock').exists() and read(p/'spec.json')['files_sha256']==source)
  def close_watch(a):
   for process in owned.get(a,[]):
    if process.poll() is None:process.terminate()
@@ -17,7 +19,9 @@ def monitor(job):
   current=attempts()
   if not current:
    while True:
-    try:current=[launch.post(job)];break
+    try:
+     earlier=any((p/'job01/post_once.lock').exists() for p in (HERE/'runs').glob('*_'+job['id']))
+     current=[launch.post(dict(job,is_retry=True) if earlier else job)];break
     except BlockingIOError:time.sleep(30)
   if all((a/'failure.json').exists() for a in current):raise RuntimeError('all earlier attempts failed; preserve originals and repair before relaunch')
   while True:
