@@ -48,10 +48,10 @@ class Tests(unittest.TestCase):
  def test_DAG_schedule_respects_gate(self):
   jobs=[dict(id='first',requires=[]),dict(id='rest1',requires=['first']),dict(id='rest2',requires=['first'])]
   self.assertEqual(reforecast.list_schedule(jobs,{'first':4,'rest1':6,'rest2':3},3),10)
- def synthetic_forecast(self,case_bytes):
+ def synthetic_forecast(self,case_bytes,queue_seconds=2):
   actual_read=reforecast.read;outputs={};jobs=[j for j in read(HERE/'plan.json')['jobs'] if j['phase']=='resource'];reports={}
   for j in jobs:
-   reports[j['id']+'_completion.json']=dict(status='all_raw_independently_verified',verified_matches=len(j['cards']),sizes=[dict(card_id=c['card_id'],variant=c['variant'],opponent=c['opponent'],color=c['color'],case_bytes=case_bytes) for c in j['cards']],times=[dict(card_id=c['card_id'],all_case_seconds=10,official_process_seconds=9) for c in j['cards']],full_POST_to_host_audit_seconds=len(j['cards'])*10+5,fixed_all_host_API_bytes=100000)
+   reports[j['id']+'_completion.json']=dict(status='all_raw_independently_verified',verified_matches=len(j['cards']),sizes=[dict(card_id=c['card_id'],variant=c['variant'],opponent=c['opponent'],color=c['color'],case_bytes=case_bytes) for c in j['cards']],times=[dict(card_id=c['card_id'],all_case_seconds=10,official_process_seconds=9) for c in j['cards']],notebook_wall_seconds=len(j['cards'])*10+3,full_POST_to_host_audit_seconds=len(j['cards'])*10+3+queue_seconds,fixed_all_host_API_bytes=100000)
   def fake(p):return reports[Path(p).name] if Path(p).name in reports else actual_read(p)
   with patch.object(reforecast,'read',fake),patch.object(reforecast,'sha',lambda p:'0'*64),patch.object(reforecast,'save',lambda p,v:outputs.update(result=v)):
    return reforecast.forecast()
@@ -59,6 +59,12 @@ class Tests(unittest.TestCase):
   result=self.synthetic_forecast(100000);self.assertEqual(result['status'],'passed');self.assertTrue(result['scores_not_used'])
  def test_maxima1p5_storage_overflow_closes_performance(self):
   result=self.synthetic_forecast(3*1024**2);self.assertEqual(result['status'],'failed');self.assertFalse(result['performance_launch_ready'])
+ def test_external_queue_is_kept_in_queue_budget_and_phase_wall(self):
+  a=self.synthetic_forecast(100000);b=self.synthetic_forecast(100000,queue_seconds=100)
+  self.assertTrue(b['gates']['whole_job_nonmatch1800']);self.assertGreater(b['predicted_wall_seconds']['exploration'],a['predicted_wall_seconds']['exploration'])
+  self.assertGreater(b['queue8h_proof']['total_upper_seconds'],a['queue8h_proof']['total_upper_seconds'])
+ def test_external_queue8h_overflow_still_closes_performance(self):
+  result=self.synthetic_forecast(100000,queue_seconds=1000);self.assertFalse(result['gates']['whole_pipeline_queue8h']);self.assertFalse(result['performance_launch_ready'])
  def test_all_sources_Python310_and_no_local_ML(self):
   for p in HERE.rglob('*.py'):ast.parse(p.read_text(),feature_version=(3,10))
   self.assertFalse(any(n.split('.')[0] in ('torch','numpy','ray','ASRCAISim1') for n in sys.modules))
