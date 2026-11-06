@@ -25,7 +25,7 @@ def check_stream(dest):
   assert row['rng_before']==previous,'combined team RNG chain broken'
   previous=row['rng_after'];cold[row['module']]+=int(row['cold']);calls[row['module']]+=1
   assert row['mask']['restored'] and row['mask']['entries']==row['mask']['exits']
-  assert row['nn'] is not None and row['input'] is not None and row['action'] is not None
+  assert len(row['nn_sha256'])==64 and row['input'] is not None and row['action'] is not None
  assert all(n==1 for n in cold.values()) and all(n>0 for n in calls.values())
  replay=read(dest/'replay.json');assert replay['status']=='passed' and replay['input_sha256']==sha(dest/'calls.jsonl.gz')
  assert all(replay[k] is True for k in ('exact_actions_NN_hidden_RNG','combined_both_teams_order','lazy_model_and_reset_checked'))

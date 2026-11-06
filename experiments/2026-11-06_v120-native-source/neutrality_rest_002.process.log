@@ -1,0 +1,11 @@
+  ... 44 件
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/supervise.py", line 97, in <module>
+    else:monitor(next(j for j in read(HERE/'plan.json')['jobs'] if j['id']==sys.argv[1]))
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/supervise.py", line 37, in monitor
+    remote,result=launch.inspect(a)
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/launch.py", line 80, in inspect
+    try:report=verify(attempt)
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/launch.py", line 88, in verify
+    assert read(arc/'status.json')['status']=='complete','remote execution failed; originals retained'
+AssertionError: remote execution failed; originals retained

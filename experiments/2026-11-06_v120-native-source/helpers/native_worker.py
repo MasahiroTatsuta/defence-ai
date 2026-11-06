@@ -34,8 +34,8 @@ def main():
     if before!=cache.get('last_rng',before):stream.write(dict(kind='external_rng',state=state,reason='RNG advanced outside recorded policy calls'))
     cold=p.model is None;hidden_before=digest(pack(p.hidden));cache.pop('nn',None)
     action=(measured if card['mode']=='measured' else plain)(p,original_step,args)
-    stream.write(dict(kind='step',module=p.__class__.__module__,input=pack(args[:5]),action=pack(action),rng_before=before,rng_after=digest(rng()),
-      hidden_before=hidden_before,hidden_after=digest(pack(p.hidden)),cold=cold,nn=cache.get('nn'),mask=p._static_mask_scope.evidence()))
+    stream.write(dict(kind='step',module=p.__class__.__module__,agent=args[4],input=pack(args[:5]),action=pack(action),rng_before=before,rng_after=digest(rng()),
+      hidden_before=hidden_before,hidden_after=digest(pack(p.hidden)),cold=cold,nn_sha256=digest(cache.get('nn')),mask=p._static_mask_scope.evidence()))
     assert p._static_mask_scope.evidence()['restored']
     cache['last_rng']=digest(rng())
     return action

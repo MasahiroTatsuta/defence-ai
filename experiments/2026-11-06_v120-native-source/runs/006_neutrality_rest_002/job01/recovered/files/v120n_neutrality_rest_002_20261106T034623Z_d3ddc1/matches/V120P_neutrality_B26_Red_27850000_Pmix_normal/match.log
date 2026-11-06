@@ -1,0 +1,105 @@
+/tmp/defence_submission_venv310/lib/python3.10/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+pygame 2.6.1 (SDL 2.28.4, Python 3.10.12)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+
+Validation:
+random test: 0
+
+You are Red
+
+---fight 1---
+=====Agent classes=====
+Agent_1  =  <class 'OpponentAgent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+Agent_0  =  <class 'SubmissionAgent.R8ContestPyAgentSample01.R8ContestPyAgentSample01'>
+=====Policies=====
+Policy_1  =  <class 'OpponentAgent.CpuPolicy'>
+Policy_0  =  <class 'SubmissionAgent.CpuPolicy'>
+=====Policy Map (at reset)=====
+Blue_1_1:Agent_1:Policy_1  ->  Policy_1
+Blue_1_2:Agent_1:Policy_1  ->  Policy_1
+Blue_1_3:Agent_1:Policy_1  ->  Policy_1
+Blue_1_4:Agent_1:Policy_1  ->  Policy_1
+Red_0_1:Agent_0:Policy_0  ->  Policy_0
+Red_0_2:Agent_0:Policy_0  ->  Policy_0
+Red_0_3:Agent_0:Policy_0  ->  Policy_0
+Red_0_4:Agent_0:Policy_0  ->  Policy_0
+=====Agent to Asset map=====
+BlueE_Agent:BlueEscorted1:Internal  ->  {
+   0  :  Blue/BlueE
+}
+Blue_1_1:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF1
+}
+Blue_1_2:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF2
+}
+Blue_1_3:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF3
+}
+Blue_1_4:Agent_1:Policy_1  ->  {
+   0  :  Blue/BlueF4
+}
+RedE_Agent:RedEscorted1:Internal  ->  {
+   0  :  Red/RedE
+}
+Red_0_1:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF1
+}
+Red_0_2:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF2
+}
+Red_0_3:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF3
+}
+Red_0_4:Agent_0:Policy_0  ->  {
+   0  :  Red/RedF4
+}
+Catched error in Red. compressed case evidence cap exceeded; partial invalid case retained
+Traceback (most recent call last):
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 388, in run
+    red_actions = step_foward(func = wrap_get_action_from_obs, args=(policies, rewards, terminateds, truncateds, infos, observation_space, action_space, policyMapper, obs, 'Red'), time_out=time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 541, in step_foward
+    r = func(args, time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/native_worker.py", line 70, in wrapped
+    try:return original(args,time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 533, in wrap_get_action_from_obs
+    return get_action_from_obs(*args)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 530, in get_action_from_obs
+    actions[k] = policies[policyMapper(k)].step(o, rewards[k], terminateds[k] or truncateds[k], infos[k], k, observation_space[k], action_space[k])
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/native_worker.py", line 37, in step
+    stream.write(dict(kind='step',module=p.__class__.__module__,input=pack(args[:5]),action=pack(action),rng_before=before,rng_after=digest(rng()),
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/codec.py", line 47, in write
+    if self.path.stat().st_size>self.cap:raise RuntimeError('compressed case evidence cap exceeded; partial invalid case retained')
+RuntimeError: compressed case evidence cap exceeded; partial invalid case retained
+
+Catched error in Blue. compressed case evidence cap exceeded; partial invalid case retained
+Traceback (most recent call last):
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 398, in run
+    blue_actions = step_foward(func = wrap_get_action_from_obs, args=(policies, rewards, terminateds, truncateds, infos, observation_space, action_space, policyMapper, obs, 'Blue'), time_out=time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 541, in step_foward
+    r = func(args, time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/native_worker.py", line 70, in wrapped
+    try:return original(args,time_out)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 533, in wrap_get_action_from_obs
+    return get_action_from_obs(*args)
+  File "/tmp/defence_submission_venv310/lib/python3.10/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/src/fight.py", line 530, in get_action_from_obs
+    actions[k] = policies[policyMapper(k)].step(o, rewards[k], terminateds[k] or truncateds[k], infos[k], k, observation_space[k], action_space[k])
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/native_worker.py", line 34, in step
+    if before!=cache.get('last_rng',before):stream.write(dict(kind='external_rng',state=state,reason='RNG advanced outside recorded policy calls'))
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/codec.py", line 47, in write
+    if self.path.stat().st_size>self.cap:raise RuntimeError('compressed case evidence cap exceeded; partial invalid case retained')
+RuntimeError: compressed case evidence cap exceeded; partial invalid case retained
+
+Time elapsed: 260.61538004875183[s]
+winner= nocontest
+match 0: 1557441 [Bytes] so far
+
+num fights: 1
+
+Saved the result to /kaggle/working/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/matches/V120P_neutrality_B26_Red_27850000_Pmix_normal/0/validation_results.json
+

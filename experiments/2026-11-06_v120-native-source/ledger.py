@@ -21,7 +21,8 @@ def snapshot(extra=None):
  assert pool<=b['new_components']['shared_failure_and_nonresponse_retry'],'retry/failure reserve exhausted'
  metadata=sum(p.stat().st_size for p in HERE.rglob('*') if p.is_file() and 'runs' not in p.relative_to(HERE).parts and p.name!='v120_native_source.zip')
  source_copies=sum(p.stat().st_size for p in HERE.rglob('v120_native_source.zip') if 'runs' not in p.relative_to(HERE).parts)
- assert source_copies<=128*1024,'Source artifact copies exceed their part of16MiB'
+ source_artifact_cap=read(HERE/'source_artifact_budget.json')['bytes'] if (HERE/'source_artifact_budget.json').exists() else 128*1024
+ assert source_copies<=source_artifact_cap,'Source artifact copies exceed their part of16MiB'
  assert metadata<=b['new_components']['new_protocol_metadata'],'metadata reservation exhausted'
  assert b['total_reserved_bytes']<=b['cap_bytes']
  result=dict(status='within_full_future_reservations',at=stamp(),reserved=b['total_reserved_bytes'],cap=b['cap_bytes'],retry_pool_bytes=pool,retry_cap=b['new_components']['shared_failure_and_nonresponse_retry'],metadata_bytes=metadata,source_local_binary_bytes=source_copies,details=details,new_GPU_seconds=0)

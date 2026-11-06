@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/check_result.py", line 33, in <module>
+    dest,card,out=map(Path,sys.argv[1:]);out.write_text(json.dumps(check(dest,json.loads(card.read_text())),indent=2)+'\n')
+  File "/tmp/v120n_neutrality_rest_002_20261106T034623Z_d3ddc1/helpers/check_result.py", line 8, in check
+    if any(x in log for x in ('TimeOut','Traceback (most recent call last)','MemoryLimitExceed')):raise ValueError('match error/timeout')
+ValueError: match error/timeout

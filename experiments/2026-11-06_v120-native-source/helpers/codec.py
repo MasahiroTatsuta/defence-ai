@@ -1,5 +1,5 @@
 """型・dtype・順序を保存する観測原票。ローカル監査はdecodeせずMLをimportしない。"""
-import base64,gzip,hashlib,json,math
+import base64,gzip,hashlib,json,math,zlib
 from pathlib import Path
 
 def pack(v):
@@ -36,13 +36,26 @@ def restore_rng(state):
  import random,numpy as np,torch
  a,b,c=unpack(state);random.setstate(a);np.random.set_state(b);torch.set_rng_state(torch.from_numpy(c))
 def rows(path):
+ previous={}
  with gzip.open(path,'rt') as f:
-  for line in f:yield json.loads(line)
+  for line in f:
+   row=json.loads(line)
+   if 'input_zdict' in row:
+    key=(row['module'],row['agent']);decoder=zlib.decompressobj(zdict=previous.get(key,b''))
+    data=decoder.decompress(base64.b64decode(row.pop('input_zdict'),validate=True));data+=decoder.flush()
+    assert decoder.eof and not decoder.unused_data
+    previous[key]=data[-32768:];row['input']=json.loads(data)
+   yield row
 
 class Stream:
  def __init__(self,path,cap):
   self.path=Path(path);self.file=gzip.open(path,'xb',compresslevel=6);self.cap=cap;self.hash=hashlib.sha256();self.count=0;self.bytes=0
+  self.previous={}
  def write(self,row):
+  if row.get('kind')=='step':
+   row=dict(row);key=(row['module'],row['agent']);data=encoded(row.pop('input'))
+   coder=zlib.compressobj(level=9,zdict=self.previous.get(key,b''));compressed=coder.compress(data)+coder.flush()
+   row['input_zdict']=base64.b64encode(compressed).decode();self.previous[key]=data[-32768:]
   raw=encoded(row)+b'\n';self.file.write(raw);self.file.flush();self.hash.update(raw);self.count+=1;self.bytes+=len(raw)
   if self.path.stat().st_size>self.cap:raise RuntimeError('compressed case evidence cap exceeded; partial invalid case retained')
  def close(self):

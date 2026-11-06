@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 from common import HERE,ROOT,read,save,sha
 sys.path.insert(0,str(HERE/'helpers'))
-from codec import pack,encoded,digest,Stream
+from codec import pack,encoded,digest,Stream,rows
 import build,launch,ledger,measurement
 from seed_audit import configured,python_seeds
 from audit_native import check_stream
@@ -76,6 +76,12 @@ class Tests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    from codec import save as target_save
    p=Path(d)/'report.json';target_save(p,{'status':'synthetic'});self.assertEqual(read(p),{'status':'synthetic'})
+ def test_per_agent_dictionary_is_lossless_and_order_sensitive(self):
+  records=[dict(kind='step',module=m,agent=m+str(i%2),input=pack({'time':i,'obs':[1,2,3]})) for i in range(20) for m in ('R','B')]
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'raw.gz';out=Stream(p,1024**2)
+   for row in records:out.write(row)
+   out.close();self.assertEqual(list(rows(p)),records)
 
 if __name__=='__main__':
  result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(Tests))

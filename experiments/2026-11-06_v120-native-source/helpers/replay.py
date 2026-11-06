@@ -30,7 +30,7 @@ def replay(path):
    assert pack(action)==row['action'],'action changed'
    assert digest(rng())==row['rng_after'],'RNG changed'
    assert digest(pack(p.hidden))==row['hidden_after'],'hidden changed'
-   assert cache.get('nn')==row['nn'],'NN outputs changed'
+   assert digest(cache.get('nn'))==row['nn_sha256'],'NN outputs changed'
    assert p._static_mask_scope.evidence()==row['mask'],'StaticMask scope/counters changed'
    all_output.update(digest(dict(action=pack(action),nn=cache.get('nn'),hidden=pack(p.hidden),rng=rng())).encode())
    cold[row['module']]+=row['cold'];count+=1

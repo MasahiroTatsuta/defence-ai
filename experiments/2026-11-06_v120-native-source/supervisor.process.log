@@ -12,3 +12,11 @@ Traceback (most recent call last):
   File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/launch.py", line 88, in verify
     assert read(arc/'status.json')['status']=='complete','remote execution failed; originals retained'
 AssertionError: remote execution failed; originals retained
+  ... 2 件
+  ... 36 件
+Traceback (most recent call last):
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/supervise.py", line 96, in <module>
+    if len(sys.argv)==1:main()
+  File "/Users/masahiro/dev/defence-ai/experiments/2026-11-06_v120-native-source/supervise.py", line 81, in main
+    if child is not None and child.poll() not in (None,0):raise RuntimeError('native child needs repair; other already posted versions remain monitored')
+RuntimeError: native child needs repair; other already posted versions remain monitored
