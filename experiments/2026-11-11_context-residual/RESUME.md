@@ -3,6 +3,15 @@
 2026-11-11 JST。基準保存`debc3dd82`以降、rootが以下を実装。新規Kaggle POST/新学習/新実対戦0。
 前回の3並行担当は利用制限で停止したため、以後はユーザーの消費抑制指示に従い並列モデルを起動しない。
 
+## 省エネ引き継ぎ（2026-11-11 05:23 JST頃）
+
+実取得で残15%を検知しモデル作業を停止。実装保存コミット`5b1f2398a`、新POST/学習/対戦0。
+次resetは2026-11-11 01:02:23 UTC、CLI同threadをgpt-6.1-sol/highで一度再開する設定。
+quota watcher PID41102、旧494/495 watcher PID22016（再開時は実process/状態を再確認）。
+seed監査は完了しfinisherは正常終了。GPU/nativeは動いていない。
+GitHubへ今回の新コミットはまだpushしていない。既存dirty cache3件は保持。
+中間ZIPはartifact_manifest.json参照、提出物や学習済み成果とは扱わない。
+
 ## 今回保存したもの・すぐ次にすること
 
 - `budget.json`/`protocol.json`/`clock.json`/`authorization.json`: 再配分を作成。旧探索28attempt/4,925ファイル439,076,236bytesを独立SHA再照合、原票は`prior_exploration_inventory.json.gz`。
