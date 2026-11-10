@@ -13,6 +13,9 @@
 
 ## セッション開始時に読むもの
 
+別エージェント/Claude Codeへ移行する場合は [docs/AGENT_TRANSFER.md](docs/AGENT_TRANSFER.md) も参照。
+`docs/HANDOFF.md` は2026-11-10に短い現在地へ整理し、以前の全文を `docs/HANDOFF_HISTORY_20261110.md` に保持した。
+
 1. [docs/HANDOFF.md](docs/HANDOFF.md) — 現在地、測定の作法、次の候補。
 2. [docs/RULES.md](docs/RULES.md) — 必須ルール。必ず読んで守る。
 3. [docs/decision_log.md](docs/decision_log.md) — 最新の記録と、今回の作業に関係する過去の判断・失敗。

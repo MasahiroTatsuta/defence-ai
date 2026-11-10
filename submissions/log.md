@@ -78,3 +78,12 @@
 **2026-10-28 18時台公開パッチ回収**：10/28 ready 1658.6903024954247（掲載5勝5敗）、Rcap 1504.8702353336162（掲載1勝9敗）、全20明細error=false。先頭recordと明細は合算しない。新2原票5,413bytesのSHA/Downloads/CSV/Decimal・float独立集計を確認、R0維持・新規投稿なし。[原票と結果](../experiments/2026-10-28_public-ready28-rcap/result.md)。
 | 2026-10-29 | learnerr0_e30_20261029_ready.zip | R0・本学習後の事前固定ゲートによる選択。本学習の得点計測検査で停止。失敗消費を含むGPU8時間枠では各3時間の2群を再実行できないため。実ZIP CPU/offline検査済み、Desktop同一SHA、未提出。 | — |
 | 2026-10-30 | learnerr0_e30_20261030_ready.zip | R0維持。raw本学習正常終了後、主探索120戦でO1_rawが両対照の採用ゲート不合格。旧readyと同一bytes/SHA62b9283d…、既存実ZIP CPU/offline7戦原票を再監査して継承（新7戦0）、Desktop同一SHA、未提出。 | — |
+
+**2026-11-02 Pmix待機中のR0 fallback ZIP（未提出）**：`learnerr0_e30_20261102_fallback.zip`、13 flat/4,538,975 bytes/SHA256 `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`、submissions/Desktop一致。従来の検証済みR0と同一bytes、既存CPU/offline 7戦の検査を継承。新しい対戦・学習・性能改善・公式投稿は0。Pmix研究は継続。詳細は `experiments/2026-11-02_pmix-gpu2-release/r0_fallback_receipt.json`。
+| 2026-11-05 | learnerr0_e30_20261105_ready.zip | experiments/2026-11-04_pmix-cpu-plan / R0・本学習後の事前固定ゲートによる選択。explorationの事前統計ゲート不合格。実ZIP CPU/offline検査済み、Desktop同一SHA、未提出。 | — |
+
+**2026-11-05検証範囲の補足**：同日ready ZIPは既存R0と完全同一bytes/SHA62b9283d…77ee13。既存実ZIP CPU/offline7戦を原票再監査して継承し、新規実ZIP7戦は0。検証環境は配布v1.1.0。回収したv1.2.0での互換性・性能は未検証で、今後のCPU疎通・固定重み比較の課題として保存した。
+
+**2026-11-05 v1.2.0専用CPU診断**：同日ready ZIPは従来R0と同一bytes/SHA62b9283d…77ee13。新版でR0対BM/H4両陣営の実ZIP4戦＋基準3戦の計7診断を全回収・独立照合しerror0、cold公式最大0.379831秒/生成込み0.422864秒/RSS0.863049GiB。新版の強さ・サーバー環境版は未確定、7戦全てをR0 ZIP戦と数えない。ユーザー報告の公開点1654.8624489140252を保存（原票未照合）、本作業の新規投稿なし。[原票・影響診断](../experiments/2026-11-05_v120-cpu-impact/result.md)。
+
+**2026-11-07 新版固定比較の完了（11/10引き継ぎ追記）**：v1.2.0で資源30＋探索240を270完走/error0、全回収/独立検査完了。Ctrain/Pmixは両方とも改善ゲート不合格でR0維持。既存ready ZIPのbytes/SHAは不変。独立追試540と新版の実ZIP7戦は未実行で、資源/探索を最終ZIP7戦の代用に数えない。新規競技投稿なし。[結果](../experiments/2026-11-06_v120-resource-performance/result.md)。
