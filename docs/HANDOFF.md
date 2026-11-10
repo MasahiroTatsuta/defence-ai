@@ -1,6 +1,10 @@
 # 現在地・再開手順
 
 更新: **2026-11-10**。新しいエージェントは [AGENTS.md](../AGENTS.md) / [RULES.md](RULES.md) と本書を先に読む。
+
+**2026-11-11 新研究着手**: ユーザー指示で、凍結R0＋状況依存残差の学習から最終ZIPまで進める。
+正本は [研究README](../experiments/2026-11-11_context-residual/README.md) と [再開・省エネ手順](../experiments/2026-11-11_context-residual/RESUME.md)。
+新規実行はまだ0。従来のR0維持判定は変わらない。残量20%でcheckpointし、待機はモデルを使わないscriptへ委譲する。
 移行・認証・不足成果物の確認は [AGENT_TRANSFER.md](AGENT_TRANSFER.md)。
 従来の詳細な引き継ぎ全文は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md) に無変更保存した。
 判断の経緯は [decision_log.md](decision_log.md)。古い数値より、以下の確定票を優先する。
