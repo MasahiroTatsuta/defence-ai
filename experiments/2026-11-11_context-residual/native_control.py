@@ -27,7 +27,7 @@ def assert_release():
 def post(block,serial):
     assert_release()
     # Full reservations, including queued/unknown jobs; prior bootstrap retries share this pool.
-    old_retry=sum(total(p) for p in (HERE/'bootstrap_runs').iterdir() if p.is_dir() and p.name!='001')
+    old_retry=total(HERE/'bootstrap_failures')+max(0,total(HERE/'bootstrap_runs')-16*MIB)
     duplicates=sum(1 for p in RUNS.glob('*/job.json') if read(p)['attempt_serial']>1)
     assert old_retry+(duplicates+(serial>1))*17*MIB<=102*MIB
     credential=token()
@@ -126,7 +126,9 @@ def main():
     if not os.environ.get('SSL_CERT_FILE'):
         ca=ROOT/'.venv/lib/python3.10/site-packages/certifi/cacert.pem'
         assert ca.is_file();os.environ['SSL_CERT_FILE']=str(ca)
-    assert read(HERE/'native_safety.json')['status']=='passed_before_first_POST'
+    safety=read(HERE/'native_safety.json')
+    assert safety['status']=='passed_before_first_POST'
+    for name,digest in safety['code_sha256'].items():assert sha(HERE/name)==digest,name
     assert read(HERE/'bootstrap_completion.json')['all_attempts_recovered']
     RUNS.mkdir(exist_ok=True);assert not list(RUNS.iterdir()),'existing native runs require explicit adoption'
     paths=list(HERE.glob('*.py'))+list((HERE/'native_helpers').glob('*.py'))

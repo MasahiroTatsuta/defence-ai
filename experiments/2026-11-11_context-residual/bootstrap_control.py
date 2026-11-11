@@ -59,7 +59,7 @@ def post(index):
     assert datetime.now(timezone.utc) < datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
     runs = HERE/'bootstrap_runs'
     # Source16MiB + two duplicate32MiB leases stay inside the extra102MiB retry pool.
-    assert total(runs) + 32*MIB <= 16*MIB + 102*MIB
+    assert total(runs) + total(HERE/'bootstrap_failures') + 32*MIB <= 16*MIB + 102*MIB
     attempt = runs/('%03d' % index)
     build_bootstrap.build(attempt)
     folder = attempt/'job01'
@@ -107,6 +107,7 @@ def post(index):
             reply=json.loads(response.read())
         save(folder/'response.json',reply)
         assert not reply.get('error') and reply['versionNumber']==1
+        save(folder/'acceptance.json',dict(status='accepted',version=1,at=stamp()))
     except Exception as exc:
         # A lost reply is not evidence of rejection. Start saved-version monitoring below.
         save(folder/'post_exception.json',dict(error_type=type(exc).__name__,acceptance_unknown=True))

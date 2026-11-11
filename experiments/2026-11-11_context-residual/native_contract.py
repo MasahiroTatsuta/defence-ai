@@ -84,7 +84,11 @@ def main(package_name, fixture_path, output):
     valid_inputs = [(o,h) for o,h in inputs if bool(o['observation_mask']['parent'][:,0].eq(1).all())]
     assert valid_inputs
     obs, hidden = max(valid_inputs, key=lambda pair: int(pair[0]['observation_mask']['enemy'].sum()))
-    original_outputs = base(obs, hidden)
+    # Both sides must use Policy's no_grad inference path. MultiheadAttention can
+    # select a different CPU kernel when reference parameters require gradients.
+    with torch.no_grad():
+        original_outputs = base(obs, hidden)
+        equal(original_outputs, model(obs, hidden))
     # Gate-feature permutation test with frozen outputs held fixed (base symmetry tested separately).
     permuted = copy.deepcopy(obs)
     for key in model.entity_names:
