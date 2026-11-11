@@ -26,7 +26,7 @@ def assess(quota,mode,pending=0):
     upper=Decimal(budget['GPU_carried_seconds'])+used+reserved+pending+lease+future
     provider=used+reserved+pending+lease+future
     return dict(permitted=upper<=79200 and provider<=seconds(quota['gpuQuota']['totalTimeAllowed']),
-                study_upper_seconds=str(upper),provider_need_seconds=str(provider),lease_seconds=lease,future_seconds=future,
+                study_upper_seconds=str(upper),provider_need_seconds=str(provider),lease_seconds=lease,future_seconds=str(future),
                 actual_epoch_used_seconds=str(used),api_reserved_seconds=str(reserved))
 
 def post(mode):
