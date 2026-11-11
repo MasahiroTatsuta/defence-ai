@@ -13,15 +13,12 @@
 
 ## セッション開始時に読むもの
 
-### 使用枠に応じる省エネ運用（ユーザー指定、2026-11-11）
+### 使用枠に応じる運用（ユーザー更新、2026-11-11）
 
-- 当面は並列モデル呼出しをせず、研究を単一モデルで進める。
-- `experiments/2026-11-11_context-residual/live/eco/status.json`がある場合、まとまった編集・外部起動の前に確認する。
-  180秒より古ければ`python3 tools/codex_eco.py probe --config experiments/2026-11-11_context-residual/live/eco/config.json`で更新する。
-- 5時間枠の残20%以下で新規モデル作業を止め、15%以下は至急checkpointを残す。推定の残量を使わない。
-  研究の`RESUME.md`へ実状態を保存し、同toolの`checkpoint`後にターンを終了する。
-- 監視・回収scriptは継続。モデルの定期起床なし。watcherが新しいquota窓を確認した時だけ同threadを一度再開する。
-  利用枠の取得不能・自動再開未検証は明示する。詳細は同研究の`RESUME.md`。
+- ユーザー「指定内容はASTRA使っていないので白紙にして作業を続けて」により、Solでの作業では残20%/15%による自主休止とquota reset後の自動再開を解除する。
+- 並列モデル呼出しは行わず、単一モデルで研究を進める。正常待機の監視・回収は低負荷scriptへ任せる。
+- 実験のGPU/保持/期限・公式制限・全回収/独立検査の条件は維持する。
+- 以前の使用枠運用の原記録は研究の`RESUME.md`とgit履歴へ保持する。
 
 別エージェント/Claude Codeへ移行する場合は [docs/AGENT_TRANSFER.md](docs/AGENT_TRANSFER.md) も参照。
 `docs/HANDOFF.md` は2026-11-10に短い現在地へ整理し、以前の全文を `docs/HANDOFF_HISTORY_20261110.md` に保持した。
