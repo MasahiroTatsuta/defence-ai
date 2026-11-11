@@ -3,6 +3,18 @@
 2026-11-11 JST。基準保存`debc3dd82`以降、rootが以下を実装。初回CPU POST・全回収を実施し、native対戦へ接続。新学習0。
 前回の3並行担当は利用制限で停止したため、以後はユーザーの消費抑制指示に従い並列モデルを起動しない。
 
+## 使用枠による停止（2026-11-11 11:10 JST頃）
+
+実取得で残20%を確認し、新しいモデル作業を停止。観測時刻unix=1794362995.160379。
+reset予定は2026-11-11T06:45:19+00:00（JST 15:45:19）。checkpoint後、watcherが新窓を実確認してから同threadへ一度再開を試みる。
+前回の再開はexit1で失敗、今回の成功は未確認。次の設定はgpt-6.1-sol/high・並列モデルなし。
+直近確認: native controller PID44585、quota watcher PID44407、旧494/495監視PID22016は生存。
+569 v1はv1.2.0環境検査に合格し02:09 UTC頃の`開始: match.log`を受信。12戦の完走・採否はまだ未確認。
+`live/native_state.json`、各`native_runs/*/recovery_done.json`、`native_completion.json`を最初に読む。
+nativeはスクリプトが継続する。GPU起動器は未完成なので、この待機中にGPU学習が自動開始するわけではない。
+実装/原票/中間ZIP票は9e34b5968までGitHub mainへpush済み。ZIP正本は`cpu_verified_artifact_manifest.json`（提出用ではない）。
+再開後はnativeエラーがあれば原本回収のうえ修正し、GPU専用runner・実loss/凍結検査・全回収を接続する。
+
 ## 最新の実行状態（2026-11-11 11時台 JST）
 
 - 初回567はCPU契約検査で失敗、全回収。比較基準側のno_grad条件を修正し、568 v1は合格。
