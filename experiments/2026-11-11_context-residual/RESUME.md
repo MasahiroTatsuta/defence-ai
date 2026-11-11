@@ -1,3 +1,12 @@
+## native12回収完了（2026-11-11 ユーザーの「回収」への対応）
+
+569〜574相当の6ブロック/12戦はscriptが全回収し、今回ホストで全原票・SHA・公式制限・replay票を再照合して合格。
+正本は`native_completion.json`と`native_independent_recheck.json`。294原票19,660,811bytes、12完走/error0。
+最大行動0.798227354秒、生成＋初回0.811291298秒、最大RSS940,916,736bytes。
+R0/Zero交差replayで行動・NN・hidden・RNGが厳密一致。学習/性能改善を確認した試験ではなく、新GPU/学習0。
+native監視は全工程完了済み。旧494/495とquota watcherは別管理。次はGPU専用runner/real loss検査の接続。
+回収時の実残12%につき、新しい研究実装は開始せず、結果保存後checkpointして休止。
+
 # 再開と省エネ運用
 
 2026-11-11 JST。基準保存`debc3dd82`以降、rootが以下を実装。初回CPU POST・全回収を実施し、native対戦へ接続。新学習0。
