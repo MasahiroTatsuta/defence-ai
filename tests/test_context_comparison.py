@@ -1,5 +1,6 @@
 """Statistical acceptance, phase identity and canonical ZIP guards; no ML/network."""
-import copy,hashlib,io,json
+import copy,hashlib,io,json,tempfile
+from contextlib import ExitStack
 from pathlib import Path
 import sys,unittest,zipfile
 from unittest.mock import patch
@@ -7,6 +8,7 @@ from unittest.mock import patch
 SCOPE=Path(__file__).resolve().parents[1]/'experiments/2026-11-11_context-residual'
 sys.path.insert(0,str(SCOPE))
 import comparison_statistics as stats
+import comparison_control as controller
 from canonical_package import make
 
 class ComparisonTests(unittest.TestCase):
@@ -51,5 +53,40 @@ class ComparisonTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(a)) as z:self.assertEqual({n:z.read(n) for n in z.namelist()},members)
         unsafe=dict(members);unsafe['../escape']=unsafe.pop('f0.py')
         with self.assertRaises(AssertionError):make(unsafe)
+    def test_scheduler_first_gate_three_slots_and_persistent_attempt_selection(self):
+        with tempfile.TemporaryDirectory() as directory,ExitStack() as stack:
+            root=Path(directory);runs=root/'comparison_runs';runs.mkdir()
+            real_plan=json.loads((SCOPE/'comparison_plan.json').read_text())
+            jobs=[j for j in real_plan['jobs'] if j['phase']=='resource'];completed=set();inflight=set();polls={}
+            controller.save(root/'comparison_plan.json',dict(jobs=jobs))
+            stack.enter_context(patch.object(controller,'HERE',root));stack.enter_context(patch.object(controller,'RUNS',runs))
+            def post(job,serial):
+                if job['requires']:self.assertIn('resource_001',completed)
+                self.assertLess(len(inflight),3);inflight.add(job['id'])
+                a=runs/(job['id']+f'_{serial:02d}')
+                controller.save(a/'job.json',dict(job,serial=serial));controller.save(a/'job01/execution.json',dict(slug=job['id']))
+                (a/'job01/post_once.lock').write_text('test')
+                return a
+            def get(url,*args):
+                from urllib.parse import urlparse,parse_qs
+                name=parse_qs(urlparse(url).query)['kernelSlug'][0];polls[name]=polls.get(name,0)+1
+                return dict(status='complete' if polls[name]>=2 else 'running')
+            def verify(a):
+                j=controller.read(a/'job.json');inflight.remove(j['id']);completed.add(j['id'])
+                return dict(status='all_raw_independently_verified',job_id=j['id'],inventory_sha256='a'*64,
+                            verified_rows=[dict(card_id=c['card_id']) for c in j['cards']])
+            for name,value in [('post',post),('get',get),('verify',verify),('fetch',lambda *a:None),('token',lambda:'TEST'),
+                               ('follower',lambda *a:0),('stop_follower',lambda *a:None),('wants_retry',lambda *a:False)]:
+                stack.enter_context(patch.object(controller,name,side_effect=value))
+            stack.enter_context(patch.object(controller.time,'sleep'))
+            reports,rows=controller.phase('resource');self.assertEqual(len(rows),20);self.assertFalse(inflight)
+            # A completed duplicate is selected explicitly, then survives a restart
+            # even though lexicographic traversal visits the original first.
+            duplicate=runs/'resource_001_02';job=jobs[0]
+            controller.save(duplicate/'job.json',dict(job,serial=2));controller.save(duplicate/'job01/execution.json',dict(slug='duplicate'))
+            (duplicate/'job01/post_once.lock').write_text('test')
+            controller.save(duplicate/'recovery_done.json',dict(reports[0],inventory_sha256='b'*64))
+            controller.save(root/'comparison_accepted/resource_001.json',dict(attempt=str(duplicate),inventory_sha256='b'*64))
+            replayed,_=controller.phase('resource');self.assertEqual(replayed[0]['inventory_sha256'],'b'*64)
 
 if __name__=='__main__':unittest.main()
