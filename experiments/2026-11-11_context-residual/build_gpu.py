@@ -111,6 +111,7 @@ def notebook(mode,dest):
     files['helpers/c0_reference.py']=(HERE/'native_helpers/c0_reference.py').read_bytes()
     spec=read(NATIVE_SOURCE/'source_manifest.json')['spec']
     spec=dict(spec,kernel_inputs=['masahirotatsuta/defence-ai497','masahirotatsuta/defence-ai568','masahirotatsuta/defence-ai295'],mode=mode,
+              docker_image=read(GPU_SOURCE/'initial_pair_candidate_v2.json')['gpu_image_candidate'],
               lease_seconds=2400 if mode=='smoke' else 10200,run_name='context_residual_'+mode,
               absolute_deadline=read(HERE/'clock.json')['deadline_utc'],native_gate_sha256=sha(HERE/'native_independent_recheck.json'))
     archive=ROOT/'experiments/2026-11-02_pmix-live-backend/runs/source_input_defence-ai497/job01/recovered'
@@ -130,7 +131,7 @@ def notebook(mode,dest):
     cells=["import base64,gzip,json\nglobals().update(json.loads(gzip.decompress(base64.b64decode("+repr(packed)+"))))\n"+FIRST,SECOND,THIRD,FOURTH]
     for c in cells:ast.parse(c,feature_version=(3,10))
     dest=Path(dest);dest.mkdir(parents=True,exist_ok=False);save(dest/'spec.json',dict(spec,overlay_sha256=payload['OVERLAY_SHA']))
-    save(dest/'job.json',dict(id='gpu_'+mode,session_seconds=spec['lease_seconds'],all_raw_cap_bytes=128*1024**2))
+    save(dest/'job.json',dict(id='gpu_'+mode,session_seconds=spec['lease_seconds'],all_raw_cap_bytes=124*1024**2))
     save(dest/'notebook.ipynb',dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3')),
         cells=[dict(cell_type='code',metadata={},id='resgpu-'+str(i),execution_count=None,outputs=[],source=c) for i,c in enumerate(cells)]))
     return spec

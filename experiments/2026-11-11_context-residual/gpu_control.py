@@ -31,6 +31,7 @@ def post(mode):
     release=read(HERE/'gpu_release.json')
     for n,h in release['files_sha256'].items():assert sha(HERE/n)==h,n
     assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
+    assert total(HERE/'gpu_failures')+248*MIB<=256*MIB,'training raw plus settled failed originals exceed reservation'
     assert shutil.disk_usage(HERE).free>=12*1024**3
     attempt=HERE/'gpu_runs'/mode;spec=build_gpu.notebook(mode,attempt)
     folder=attempt/'job01';folder.mkdir()
@@ -56,7 +57,7 @@ def post(mode):
         isPrivate=True,enableGpu=True,enableTpu=False,enableInternet=True,machineShape='NvidiaTeslaT4',
         datasetDataSources=spec['dataset_inputs'],kernelDataSources=spec['kernel_inputs'],competitionDataSources=[],modelDataSources=[],
         sessionTimeoutSeconds=spec['lease_seconds'],dockerImage=spec['docker_image'],dockerImagePinningType='original')
-    save(folder/'execution.json',dict(slug=slug,version=1,started_utc=stamp(),mode=mode,all_raw_cap_bytes=128*MIB,lease_seconds=spec['lease_seconds']))
+    save(folder/'execution.json',dict(slug=slug,version=1,started_utc=stamp(),mode=mode,all_raw_cap_bytes=124*MIB,lease_seconds=spec['lease_seconds']))
     save(folder/'request.json',request)
     for p in folder.rglob('*.json'):
         if p.name.startswith('kernels-page') or p.name.endswith('_output-list.json'):
@@ -98,7 +99,7 @@ def verify(attempt):
         loss=read(out/'real_loss_verification.json')
         assert loss['status']=='passed' and all(loss[k] for k in ('sampled_actual_loss_reference_exact','base_315_exact','base_gradients_absent','adapter_gradients_finite_nonzero','strict_CPU_reload','real_sampled_batch'))
         assert loss['batch_sha256']==sha(out/'smoke/Pmix/fixed_batch.pt')
-    assert total(attempt)<=128*MIB and summary['notebook_elapsed_seconds']<=spec['lease_seconds']
+    assert total(attempt)<=124*MIB and summary['notebook_elapsed_seconds']<=spec['lease_seconds']
     return dict(status='all_raw_verified_quota_settlement_pending',mode=mode,at=stamp(),raw_files=len(inv),raw_bytes=sum(r['bytes'] for r in inv.values()),
                 inventory_sha256=sha(archive/'inventory.json'),output_root=str(out),notebook_elapsed_seconds=summary['notebook_elapsed_seconds'],
                 completed_matches=rollout['matches'],checkpoint=checkpoint['selected_checkpoint'],performance_samples_added=0)
@@ -132,8 +133,13 @@ def main():
     safety=read(HERE/'gpu_safety.json');assert safety['status']=='passed_before_first_POST'
     for n,h in safety['files_sha256'].items():assert sha(HERE/n)==h,n
     assert not (HERE/'gpu_release.json').exists() and not (HERE/'gpu_runs').exists()
-    q=get(API+'/kernels/quota',token());save(HERE/'gpu_quota_initial.json',q)
-    assert seconds(q['gpuQuota']['timeUsed'])==0 and seconds(q['gpuQuota']['timeReserved'])==0,'new quota baseline needs reconciliation'
+    q=get(API+'/kernels/quota',token())
+    baseline=HERE/'gpu_quota_initial.json'
+    if not baseline.exists():
+        assert seconds(q['gpuQuota']['timeUsed'])==0,'new quota baseline needs reconciliation'
+        save(baseline,q)
+    assert q['quotaRefreshTime']==read(baseline)['quotaRefreshTime'] and seconds(q['gpuQuota']['timeReserved'])==0
+    assert assess(q,'smoke')['permitted'],'failed spend plus all new/future reservations must fit'
     files=list(HERE.glob('*.py'))+list((HERE/'gpu_helpers').glob('*.py'))+[p for p in (HERE/'training_overlay_v4').rglob('*') if p.is_file()]
     files += [HERE/n for n in ('budget.json','protocol.json','clock.json','seed_binding.json','native_independent_recheck.json')]
     save(HERE/'gpu_release.json',dict(at=stamp(),files_sha256={str(p.relative_to(HERE)):sha(p) for p in files},scope='single visible T4; smoke900sec8matches32updates; main7200sec; all-recovery gate'))
