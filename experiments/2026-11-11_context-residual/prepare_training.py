@@ -22,7 +22,7 @@ def build(dest):
     spec=read(HERE/'protocol.json')
     files={};origins={}
     with zipfile.ZipFile(SOURCE) as z:
-        for name in ('helpers/pool_models.py','helpers/pool_hooks.py','helpers/launch_arm.py','repo/handyrl/train.py'):
+        for name in ('helpers/pool_models.py','helpers/pool_hooks.py','helpers/launch_arm.py','helpers/retention.py','repo/handyrl/train.py'):
             original=z.read(name);text=original.decode();origins[name]=hashlib.sha256(original).hexdigest()
             if name=='helpers/pool_models.py':
                 text=replace_once(text,'class PoolStrictModel(R8ContestTorchNNSampleForHandyRL):',
@@ -39,6 +39,10 @@ def build(dest):
             elif name=='helpers/launch_arm.py':
                 text=replace_once(text,"health['completed']==4","health['completed']==8")
                 text=replace_once(text,"report['completed_matches']!=4","report['completed_matches']!=8")
+            elif name=='helpers/retention.py':
+                text=replace_once(text,'RESERVE=64*1024**2','RESERVE=16*1024**2')
+                text=replace_once(text,'        keep=set(reports[:4]+reports[-2:])',
+                    "        keep=set(reports) if read(arm/'config.json')['pool']['mode']=='smoke' else set(reports[:4]+reports[-2:])")
             else:
                 text=replace_once(text,'self.params = list(self.model.parameters())',
                                   'self.params = [p for p in self.model.parameters() if p.requires_grad]')
@@ -47,7 +51,7 @@ def build(dest):
             name=mode+'/Pmix/config.json';original=z.read(name);cfg=json.loads(original)
             origins[name]=hashlib.sha256(original).hexdigest()
             seed=seeds['training_'+mode][0]
-            seconds=1800 if mode=='smoke' else spec['training_seconds']
+            seconds=900 if mode=='smoke' else spec['training_seconds']
             cfg['pool'].update(seed=seed,max_issued=len(seeds['training_'+mode]),seconds=seconds,smoke_rollouts=8)
             cfg['match_maker_args'].update(seed=seed,pool=dict(cfg['pool']))
             cfg['train_args']['Learner'].update(seed=seeds['adapter_initialization'][0],

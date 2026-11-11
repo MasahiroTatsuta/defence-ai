@@ -19,7 +19,7 @@ def selected_checkpoint(folder,mode):
     assert report['optimizer_updates']>=(32 if mode=='smoke' else 1000)
     assert report['completed_matches']>=(8 if mode=='smoke' else 16)
     if mode=='smoke':assert report['completed_matches']==report['issued_matches']==8
-    assert pool['seconds']==(1800 if mode=='smoke' else 7200)
+    assert pool['seconds']==(900 if mode=='smoke' else 7200)
     assert abs(clock['deadline']-clock['t0']-pool['seconds'])<1e-6
     records=[json.loads(s) for s in (folder/'checkpoints.jsonl').read_text().splitlines() if s]
     eligible=[r for r in records if r['eligible'] and 0<=r['elapsed_seconds']<=pool['seconds']]
