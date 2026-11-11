@@ -1,0 +1,177 @@
+{
+  "status": "complete_budget_design_not_execution_release",
+  "at": "2026-11-11T15:58:00.743822+00:00",
+  "deadline_utc": "2026-11-14T02:57:41.860551+00:00",
+  "quota_observation_sha256": "7ecc642f83b68db614bc5f647b00773fb15c8cb71709ee8d0d24a07649ec88ad",
+  "GPU_current_conservative_seconds": "73986.009",
+  "GPU_current_reserved_seconds": "0",
+  "GPU_remaining_seconds": "5213.991",
+  "prior_global_reservation_bytes": 17152643825,
+  "prior_budget_sha256": "7fcc44303692feaf390317c082ef1b50a3717df248916d0a22c9aa6edec142bb",
+  "completed_exploration_actual_bytes": 116972247,
+  "completed_exploration_kept_upper_bytes": 134217728,
+  "reallocated_unstarted_confirmation_bytes": 1574961152,
+  "reallocated_completed_exploration_headroom_bytes": 566231040,
+  "current_training_and_diagnostic_reservations_bytes": 182715390,
+  "settled_training_headroom_bytes": 85720066,
+  "proposals": {
+    "A_frozen_residual_half": {
+      "launch_ready": false,
+      "new_training": false,
+      "CPU_jobs_normal": 80,
+      "CPU_jobs_retry": 2,
+      "CPU_matches_planned": 559,
+      "CPU_matches_upper_including_two_retries": 575,
+      "GPU_jobs_normal": 0,
+      "GPU_jobs_verification_retry": 0,
+      "allocations_MiB": {
+        "source_and_CPU_contract": 16,
+        "native12": 42,
+        "resource20": 64,
+        "exploration160": 501,
+        "confirmation360": 1126,
+        "actual_ZIP7": 23,
+        "final_exports_review": 32,
+        "metadata": 16,
+        "CPU_retry_two_largest_jobs": 50
+      },
+      "new_reserved_bytes": 1960837120,
+      "global_reserved_bytes": 16972288753,
+      "retention_fit": true,
+      "GPU_plan": {
+        "new_GPU_seconds": 0
+      },
+      "GPU_total_new_reserved_seconds": 0,
+      "GPU_upper_seconds": "73986.009",
+      "GPU_fit": true,
+      "GPU_remaining_after_reservations_seconds": "5213.991",
+      "phase_wall_hours": {
+        "implementation_and_freeze": "2",
+        "source_and_CPU_contract": "1",
+        "native12": "2",
+        "resource20": "2",
+        "exploration160": "9",
+        "confirmation360": "18",
+        "actual_ZIP7": "5",
+        "final_audit_and_export": "2.666666666666666666666666667",
+        "normal_queue": "2",
+        "all_retries": "12"
+      },
+      "total_wall_hours": "55.66666666666666666666666667",
+      "total_wall_seconds": "200400.0000000000000000000000",
+      "latest_work_start_UTC": "2026-11-11T19:17:41.860551+00:00",
+      "latest_work_start_JST": "2026-11-12T04:17:41.860551+09:00",
+      "deadline_fit_at_design": true,
+      "blockers": [
+        "new code/Source and CPU/native qualification pending",
+        "new seed complete audit and durable reservation pending",
+        "fresh live slots/Input SHA/quota pre-POST checks pending",
+        "new resource20 reforecast must pass all 1.5x byte/time/deadline gates"
+      ]
+    },
+    "B_single_residual_short_training": {
+      "launch_ready": false,
+      "new_training": true,
+      "CPU_jobs_normal": 80,
+      "CPU_jobs_retry": 2,
+      "CPU_matches_planned": 559,
+      "CPU_matches_upper_including_two_retries": 575,
+      "GPU_jobs_normal": 2,
+      "GPU_jobs_verification_retry": 1,
+      "allocations_MiB": {
+        "source_and_CPU_contract": 16,
+        "native12": 42,
+        "resource20": 64,
+        "exploration160": 501,
+        "confirmation360": 1126,
+        "actual_ZIP7": 23,
+        "final_exports_review": 32,
+        "metadata": 16,
+        "CPU_retry_two_largest_jobs": 50,
+        "GPU_all_raw_normal_and_retry": 128
+      },
+      "new_reserved_bytes": 2095054848,
+      "global_reserved_bytes": 17020786415,
+      "retention_fit": true,
+      "GPU_plan": {
+        "smoke_lease_seconds": 1500,
+        "smoke_learning_cap_seconds": 600,
+        "main_lease_seconds": 2700,
+        "main_learning_seconds": 1500,
+        "verification_retry_seconds": 900
+      },
+      "GPU_total_new_reserved_seconds": 5100,
+      "GPU_upper_seconds": "79086.009",
+      "GPU_fit": true,
+      "GPU_remaining_after_reservations_seconds": "113.991",
+      "phase_wall_hours": {
+        "implementation_and_freeze": "2",
+        "source_and_CPU_contract": "1",
+        "native12": "2",
+        "resource20": "2",
+        "exploration160": "9",
+        "confirmation360": "18",
+        "actual_ZIP7": "5",
+        "final_audit_and_export": "2.666666666666666666666666667",
+        "normal_queue": "2",
+        "all_retries": "12",
+        "GPU_smoke_main_and_host_gates": "1.5"
+      },
+      "total_wall_hours": "57.16666666666666666666666667",
+      "total_wall_seconds": "205800.0000000000000000000000",
+      "latest_work_start_UTC": "2026-11-11T17:47:41.860551+00:00",
+      "latest_work_start_JST": "2026-11-12T02:47:41.860551+09:00",
+      "deadline_fit_at_design": true,
+      "blockers": [
+        "new code/Source and CPU/native qualification pending",
+        "new seed complete audit and durable reservation pending",
+        "fresh live slots/Input SHA/quota pre-POST checks pending",
+        "new resource20 reforecast must pass all 1.5x byte/time/deadline gates"
+      ],
+      "additional_constraints": [
+        "smoke8 completed/32 updates and all-output independent host recovery before main",
+        "main>=16 completed and>=1000 updates; last atomic checkpoint within1500s; no gate relaxation",
+        "900s is verification-only retry; a full smoke/main duplicate requires new actual-spend reconciliation and may not fit",
+        "new GPU image fixed to verified T4 image; one GPU at a time"
+      ]
+    }
+  },
+  "three_arm_reference_wall_hours": "70.66666666666666666666666667",
+  "three_arm_estimate_deadline_fit": false,
+  "maximum_new_case_raw_bytes": 3145728,
+  "one_case_factor": 1.5,
+  "old_raw_originals_deleted": false,
+  "old_ledger_rewritten": false,
+  "model_parallelism": false,
+  "proposed_seeds_not_audited_or_reserved": {
+    "initializer": 27919000,
+    "smoke": [
+      27920000,
+      27920007
+    ],
+    "main": [
+      27921000,
+      27923047
+    ],
+    "native": [
+      27924000,
+      27924001
+    ],
+    "resource": [
+      27924100,
+      27924109
+    ],
+    "exploration": [
+      27925000,
+      27925019
+    ],
+    "confirmation": [
+      27926000,
+      27926044
+    ],
+    "actual_ZIP": [
+      27927000,
+      27927006
+    ]
+  }
+}

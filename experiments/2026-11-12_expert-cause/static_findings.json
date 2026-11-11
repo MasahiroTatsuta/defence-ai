@@ -1,0 +1,53 @@
+{
+  "status": "static_mechanism_bound_to_saved_training_overlay",
+  "at": "2026-11-11T16:02:33.304281+00:00",
+  "sources": [
+    {
+      "path": "experiments/2026-11-11_context-residual/training_overlay_v5/helpers/residual_model.py",
+      "sha256": "ab5942a384c19ae9c8967f21ed663644624efc6d223583bcf7b40e9116de51f2",
+      "lines": [
+        49,
+        79,
+        80,
+        83,
+        85,
+        86,
+        87,
+        121,
+        125,
+        131,
+        132,
+        133,
+        148
+      ]
+    },
+    {
+      "path": "experiments/2026-11-11_context-residual/training_overlay_v5/repo/handyrl/train.py",
+      "sha256": "9b003d9ec16f209afb28d6c287726ccc889a0794c62c0ffb09818e16151b7f71",
+      "lines": [
+        79,
+        82,
+        84,
+        120,
+        211,
+        212
+      ]
+    }
+  ],
+  "facts": {
+    "base_315_frozen": true,
+    "critic_does_not_route_through_gate": true,
+    "all_expert_output_layers_zero_at_initialization": true,
+    "actor_loss_gate_gradient_zero_at_initialization": true,
+    "Adam_weight_decay": 1e-05,
+    "action_distribution_entropy_present": true,
+    "explicit_gate_entropy_or_load_balance_loss_present": false,
+    "main_early_epoch1_to16_weights_available": false,
+    "historical_expert_gradient_and_Adam_update_log_available": false
+  },
+  "limits": [
+    "Network Jacobian is not historical RL loss gradient or optimizer update.",
+    "Current diagnostic inputs come from the selected final policy, not original early training occupancy.",
+    "Context group zeroing does not identify score counterfactuals."
+  ]
+}

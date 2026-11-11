@@ -3,6 +3,10 @@
 今回の目的は保存原票・重みから集中の仕組みを調べ、次案の全工程予算を設計すること。新規学習は実行しない。
 使用中のモデルはAstra。単一モデルで作業し、監視はエラー・完了検知だけにする。
 
+**完了**: CPU614 v1の50原票を全回収し、8軌跡×2経路・256点の診断と独立検査を完了した。
+[結果](result.md)、[次案・全工程予算](next_design.md)、[再開先](RESUME.md)、[レビュー成果ZIP票](final_artifact.json)。
+新学習/新性能比較は起動していない。全回収済みrunnerを再起動しない。
+
 ## 事前固定した診断
 
 旧探索の先頭2 seed、B26/A25両相手・両色の候補8軌跡を選び、得点を使って選別しない。
@@ -26,4 +30,6 @@ CPU1job＋同条件retry1job、各3600秒/全原票16MiB。実装metadata8MiB、
 既使用136,578,046bytes＋44MiBは256MiB以内。GPU追加0、新試合0、新学習0。16GiB/旧GPU22h/元の11月14日期限を維持。
 POST前にInput v1/SHA/CPU枠を照合し、保存版全回収・独立検査まで連続script処理する。
 
-正本は`panel.json`、`diagnostic_budget.json`。完了済み旧runnerは再実行しない。
+事前固定の正本は`panel.json`、`diagnostic_budget.json`。次案は`next_budget.json`、再集計は`analyze.py`。
+レビューZIPは重み/提出物を含まず、今回の全50原票・診断コード・集計・予算票を含む。
+リポジトリルートへ展開したコピーでも`analyze.py`は相対位置から今回原票を検査できる。
