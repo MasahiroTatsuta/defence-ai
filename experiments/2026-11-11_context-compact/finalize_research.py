@@ -92,7 +92,7 @@ def finish():
     handoff=f"# 現在地・再開手順\n\n更新: {stamp()}。\n\n状況依存残差研究の最終選択: **{final['selected']}**。実ZIP7戦合格、競技投稿なし。\n\n正本: [結果](../experiments/2026-11-11_context-residual/result.md)、[最終ZIP](../experiments/2026-11-11_context-residual/final_artifact.json)、[全原票監査](../experiments/2026-11-11_context-residual/final_raw_audit.json)。\n\n実装/予算/使用枠指示の履歴は[RESUME](../experiments/2026-11-11_context-residual/RESUME.md)。Solでは使用枠の自主休止指定は解除済み。正常監視はscriptで行う。\n\nGPU保守累計{gpu_upper}秒/79200秒、保持予約16GiB内、元の絶対期限2026-11-14 02:57:41 UTCを維持。\n旧494/495は受付不明として別監視/CPU2予約を維持する。完了済みrunnerを再実行しない。\n\n以前の引き継ぎは[退避原本](../experiments/2026-11-11_context-residual/handoff_before_completion.md)に保持。\n"
     (ROOT/'docs/HANDOFF.md').write_text(handoff)
     decision=ROOT/'docs/decision_log.md';decision.write_text(f"**{stamp()} 状況依存残差研究の全工程完了**: {final['selected']}を選択、実ZIP7戦合格、競技投稿なし。GPU保守累計{gpu_upper}秒/22h。全新規原票{audit['raw_files']}ファイルを再SHA照合。正本はexperiments/2026-11-11_context-residual/result.md。\n\n"+decision.read_text())
-    dest=HERE/'artifacts/context_residual_20261111_final_review.zip';assert not dest.exists()
+    dest=HERE/'artifacts/context_residual_20261111_final_review.zip';dest.parent.mkdir(parents=True,exist_ok=True);assert not dest.exists()
     candidate=read(HERE/'candidate_binding.json');assert sha(Path(candidate['path']))==candidate['zip_sha256']
     members={'submission/'+Path(final['paths'][0]).name:Path(final['paths'][0]),'research_candidate/SwitchResidual_candidate.zip':Path(candidate['path'])}
     excluded={'api_rate.json','terminal_cache.json','gpu_quota_initial.json','cpu_verified_artifact_manifest.json','artifact_manifest.json'}
