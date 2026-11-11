@@ -1,0 +1,54 @@
+{
+  "status": "frozen_design_native_and_source_pending",
+  "candidate_count": 1,
+  "base": "R0",
+  "base_model_sha256": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14",
+  "method": "frozen_R0_context_gated_bounded_logit_residual",
+  "experts": 3,
+  "width": 32,
+  "logit_delta_bound": 0.5,
+  "modified_actions": [
+    "turn",
+    "pitch",
+    "shotInterval",
+    "shotThreshold"
+  ],
+  "target_unchanged": true,
+  "learning_rate": 0.0001,
+  "teacher": "unchanged_Ctrain_win_loss_and_dense_return",
+  "training_opponent_schedule": "Pmix_25percent_H4_25percent_C0_50percent_B26",
+  "training_seconds": 7200,
+  "checkpoint": "last_complete_checkpoint_at_normal_training_shutdown",
+  "minimum_main_completed_matches": 16,
+  "minimum_main_updates": 1000,
+  "exploration_seed_units_each_opponent": 20,
+  "confirmation_seed_units_each_opponent": 45,
+  "opponents": [
+    "B26",
+    "A25"
+  ],
+  "arms": [
+    "R0",
+    "SwitchResidual"
+  ],
+  "colors": [
+    "Red",
+    "Blue"
+  ],
+  "gate": {
+    "unit": "same_seed_Red_Blue_mean",
+    "all_opponents_required": true,
+    "min_improvement_SE": 2,
+    "one_sided_student_p_max": 0.025,
+    "reject_any_color_negative_at_least_2SE": true
+  },
+  "independently_confirm_same_candidate": true,
+  "no_pooling_old_or_cross_phase": true,
+  "failed_candidate_fallback": "R0",
+  "old_240_is_diagnostic_only": true,
+  "untested_model_classes": [
+    "all_global_optima",
+    "other_training_seeds",
+    "unseen_opponent_population"
+  ]
+}

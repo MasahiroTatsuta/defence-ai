@@ -1,3 +1,5 @@
+**2026-11-11T08:16:35.954971+00:00 記録容量障害への可逆圧縮対策**: 初回学習83戦11,519更新は検査合格したが、資源B26/Blue/SwitchResidualの記録3,462,527bytes×1.5がcase4MiBを超えて性能未実行。原本・初回R0実ZIP7を保持し、全20原票のcanonical行/型/dtype/buffer/action/hidden/NN/RNG一致を照合したXZへ変更。全streams30,049,644→10,717,356bytes、最大1,207,648bytes。再資源20戦の36MiBを既存additional retryへ予約、旧失敗込み67,243,403bytes/102MiB。GPU追加0・同一候補/547カード/seed/統計境界/1.5倍/case4MiB/22h/16GiB/期限を維持し、実記録時間とメモリを再検証してから未実行性能へ接続する。正本: experiments/2026-11-11_context-compact/README.md。
+
 **2026-11-11T08:05:35.067005+00:00 状況依存残差研究の全工程完了**: R0を選択、実ZIP7戦合格、競技投稿なし。GPU保守累計73986.009秒/22h。全新規原票1875ファイルを再SHA照合。正本はexperiments/2026-11-11_context-residual/result.md。
 
 **2026-11-11T05:18:13.084696+00:00 GPU577/CPU579検査合格・本学習580開始**: 正常8戦32更新と229原票22,832,155bytesを全回収・独立検査・精算。CPU579で実保存recipeのcritic順return,valueを維持したloss/adapter/base315不変・全rolloutを再検査し、20原票176,202bytesを全回収。580 v1を04:40 UTC受付、fresh339から7200秒の学習窓で実行。GPU/予算条件を変えず、学習後の固定CPU資源20→探索160→独立追試360→実ZIP7に状況別gate/有効候補内中心化補正の観測・RNG/通常計測replay一致検査を追加。最終原票監査/成果reviewZIP/GitHub更新は模擬試験3件で未回収拒否・pushのみ再試行・未POSTの枠競合保存を確認。実trained CPU/改善採用は未確認。正本: experiments/2026-11-11_context-residual/RESUME.md。

@@ -1,5 +1,7 @@
 # 現在地・再開手順
 
+**継続中: 2026-11-11T08:16:35.954971+00:00** 可逆記録圧縮で資源gateの容量障害を解消し、同じ学習候補の未実行性能比較へ進む。正本: [context-compact README](../experiments/2026-11-11_context-compact/README.md) / [RESUME](../experiments/2026-11-11_context-compact/RESUME.md)。旧context-residualのR0 ZIP/全原票は変更しない。追加GPU0、資源再試行36MiBを既存retryへ予約。547カード・seed・採否・公式制限・22h/16GiB/元期限を維持。以下は初回完了時の履歴。
+
 更新: 2026-11-11T08:05:35.066140+00:00。
 
 状況依存残差研究の最終選択: **R0**。実ZIP7戦合格、競技投稿なし。
