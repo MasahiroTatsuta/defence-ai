@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 import urllib.request
 from common import HERE, ROOT, OWNER, read, save, sha, stamp, verified_tls
 from platform_api import live_slots, query, listing, input_status
@@ -24,16 +25,34 @@ import build_bootstrap
 
 MIB = 1024**2
 TERMINAL = {'complete', 'error', 'cancelAcknowledged'}
+DATA_FILES = ('authorization.json','budget.json','protocol.json','clock.json','seed_binding.json','model_fixture.json.gz')
+
+
+def failure_details(exc):
+    return dict(error_type=type(exc).__name__,at=stamp(),
+                frames=[dict(file=Path(f.filename).name,line=f.lineno,function=f.name)
+                        for f in traceback.extract_tb(exc.__traceback__)])
 
 
 def total(path):
     return sum(p.stat().st_size for p in path.rglob('*') if p.is_file())
 
 
+def wants_retry(attempt, remote, now=None):
+    if remote.get('status') in TERMINAL or (attempt/'recovery_done.json').exists():
+        return False
+    e=read(attempt/'job01/execution.json')
+    live=read(attempt/'live/state.json') if (attempt/'live/state.json').exists() else {}
+    last=datetime.fromisoformat(live.get('last_event_utc',e['started_utc']))
+    return ((now or datetime.now(timezone.utc))-last).total_seconds()>=300
+
+
 def post(index):
     release = read(HERE/'bootstrap_release.json')
     for name, digest in release['code_sha256'].items():
         assert sha(HERE/name) == digest, 'frozen source changed: '+name
+    for name, digest in release['data_sha256'].items():
+        assert sha(HERE/name) == digest, 'frozen conditions changed: '+name
     assert read(HERE/'authorization.json')['scope'][0] == 'private Source'
     assert read(HERE/'budget.json')['GPU_new_reserved_seconds'] == 14400
     assert index <= 3 and shutil.disk_usage(HERE).free >= 12*1024**3
@@ -151,7 +170,8 @@ def main():
     assert read(HERE/'live/seed_completion.json')['status']=='all_seed_audits_passed'
     release=HERE/'bootstrap_release.json'
     assert not release.exists()
-    save(release,dict(code_sha256={p.name:sha(p) for p in HERE.glob('*.py')},at=stamp(),scope='bootstrap_only'))
+    save(release,dict(code_sha256={p.name:sha(p) for p in HERE.glob('*.py')},
+                     data_sha256={n:sha(HERE/n) for n in DATA_FILES},at=stamp(),scope='bootstrap_only'))
     state_path=HERE/'live/bootstrap_state.json'
     attempts=[]
     followers={}
@@ -159,6 +179,17 @@ def main():
     success=None
     pending_post=True
     while True:
+        # A job may have become terminal during the sleep: recover it before any retry.
+        if pending_post and attempts:
+            for old in attempts:
+                if (old/'recovery_done.json').exists():continue
+                try:
+                    e=read(old/'job01/execution.json')
+                    fresh=get(API+'/kernels/status?'+query(e['slug']),token())
+                    save(old/'status.json',fresh)
+                    if not wants_retry(old,fresh):pending_post=False
+                except OSError:
+                    pass  # transport success is never saved-version progress
         if pending_post and not failure and success is None:
             try:
                 attempt=post(len(attempts)+1)
@@ -170,7 +201,7 @@ def main():
                         stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
             except Exception as exc:
                 failure=True
-                save(HERE/'live/bootstrap_post_gate_error.json',dict(error_type=type(exc).__name__,at=stamp(),old_attempts_still_monitored=True))
+                save(HERE/'live/bootstrap_post_gate_error.json',dict(failure_details(exc),old_attempts_still_monitored=True))
             pending_post=False
         pending=[]
         for attempt in attempts:
@@ -188,13 +219,14 @@ def main():
                     try:
                         report=verify(attempt)
                     except Exception as exc:
-                        report=dict(status='failed_all_raw_recovered',error_type=type(exc).__name__,at=stamp())
+                        report=dict(failure_details(exc),status='failed_all_raw_recovered')
                         failure=True
                     save(attempt/'recovery_done.json',report)
                     if report['status']=='CPU_contract_and_initial_package_all_recovered' and success is None:success=report
-                    followers[str(attempt)].terminate()
+                    follower=followers.get(str(attempt))
+                    if follower is not None and follower.poll() is None:follower.terminate()
                 except Exception as exc:
-                    save(attempt/'recovery_error.json',dict(error_type=type(exc).__name__,at=stamp()))
+                    save(attempt/'recovery_error.json',failure_details(exc))
                     failure=True
                     pending.append(attempt)
             else:
@@ -205,7 +237,7 @@ def main():
                     save(attempt/'retry_required.json',dict(at=stamp(),last_saved_progress_utc=last.isoformat(),API_running_not_progress=True))
                     if len(attempts)<3 and success is None and not failure:pending_post=True
         save(state_path,dict(status='monitoring' if pending else ('review_required' if failure else 'complete'),
-                             pending=[str(p) for p in pending],attempts=len(attempts),at=stamp(),new_GPU=0))
+                             pending=[str(p) for p in pending],attempts=len(attempts),at=stamp(),new_GPU=0,pid=os.getpid()))
         if not pending and not pending_post:
             if success is not None and not failure:
                 save(HERE/'bootstrap_completion.json',dict(success,all_attempts_recovered=True))
