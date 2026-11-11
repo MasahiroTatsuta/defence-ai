@@ -1,0 +1,39 @@
+{
+  "status": "overlay_prepared_NOT_launch_ready",
+  "source497_sha256": "4795a9a72138d883ffadf16f53f6bf9be1b176caa37228a62364e841d705f767",
+  "original_sha256": {
+    "helpers/pool_models.py": "2e3d4a65a79ea88ddd252fa35feb3e1afdab21f89ef6435279726601d4875f32",
+    "helpers/pool_hooks.py": "4dbfd9df6e4d30dd40497237c6df3ae1d3795be72eaf75a29bcf44c1710abb4a",
+    "helpers/launch_arm.py": "53348ad8a49e31dd0f79e68c9f22bfca32b1db9c8ef9b105711110254c8285bc",
+    "repo/handyrl/train.py": "3fc7394b3ae1ff50122e6c9ac5c2d2031ec8de9c4fe49bcfef7855a687244de9",
+    "smoke/Pmix/config.json": "85e2e6af503d845af639ebcf59514d2fec9a8b2343b82bc761ca62794d6974d2",
+    "main/Pmix/config.json": "e79cad0594b037d2c4944a8de4709c800b7437f7bd95bacc31ec2ddc4d9866fa"
+  },
+  "overlay_sha256": {
+    "helpers/pool_models.py": "a88a99dd0efd8572b188cdc7e103e49c9b677fa6184e2e6f8148bc52f2d77c5e",
+    "helpers/pool_hooks.py": "fca857a52f10f8004b8dc599d34091af59eb32cd9e4d43dce9ef3c02459478e3",
+    "helpers/launch_arm.py": "6466f9aa0a5de7a239c875e4526c956f5dba6e7df72210e5630e853344c54699",
+    "repo/handyrl/train.py": "9b003d9ec16f209afb28d6c287726ccc889a0794c62c0ffb09818e16151b7f71",
+    "smoke/Pmix/config.json": "ed388cbac3994a262649e6d1891c98b83cefeb7bb3862644660992d603661a5d",
+    "main/Pmix/config.json": "c3a0210cf268e355e68ee3ef607479c4830cb744994b9eeee7ad1bcbbd415714",
+    "helpers/residual_model.py": "ab5942a384c19ae9c8967f21ed663644624efc6d223583bcf7b40e9116de51f2"
+  },
+  "base": "frozen R0 loaded through verified initial wrapper checkpoint",
+  "opponent_schedule": "Pmix unchanged",
+  "smoke_matches": 8,
+  "smoke_updates": 32,
+  "main_seconds": 7200,
+  "algorithm_seed": 27909000,
+  "shared_seed_domains": [
+    "adapter CPU initialization",
+    "learner initialization",
+    "deterministic replay sampler"
+  ],
+  "required_before_POST": [
+    "native12 all raw independent gate",
+    "GPU runtime/Input/Source fixed",
+    "GPU quota and lease",
+    "real fixed-batch loss+adapter gradients+frozen base audit",
+    "dedicated one-arm runner and all-output controller"
+  ]
+}
