@@ -52,6 +52,10 @@ def main():
             break
         time.sleep(30)
     if follow.poll() is None:follow.terminate()
+    return verify(attempt)
+
+def verify(attempt):
+    folder=attempt/'job01';spec=read(attempt/'spec.json');slug=read(folder/'execution.json')['slug']
     arc=folder/'recovered';inv=read(arc/'inventory.json')
     assert set(inv)=={str(p.relative_to(arc)) for p in arc.rglob('*') if p.is_file() and p.name!='inventory.json'}
     for n,pin in inv.items():assert sha(arc/n)==pin['sha256'] and (arc/n).stat().st_size==pin['bytes']
@@ -73,6 +77,7 @@ def main():
     save(HERE/'semantic_gate.json',dict(status='CPU_actual_recipe_loss_and_feature_order_passed',at=stamp(),context_critic_order=loss['context_critic_order'],
          raw_files=len(inv),raw_bytes=sum(x['bytes'] for x in inv.values()),inventory_sha256=sha(arc/'inventory.json'),kernel_ref=OWNER+'/'+slug,
          sampled_batch_sha256=spec['batch_sha256'],GPU_raw_inventory_sha256=spec['GPU_raw_inventory_sha256'],new_GPU=0,new_matches=0))
+    return read(HERE/'semantic_gate.json')
 
 if __name__=='__main__':
     with (HERE/'semantic.lock').open('a') as lock:

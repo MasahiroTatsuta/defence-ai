@@ -53,7 +53,7 @@ snapshot('passed_pending_api_recovery')
     packed=base64.b64encode(gzip.compress(json.dumps(payload).encode(),mtime=0)).decode()
     cells=["import base64,gzip,json\nglobals().update(json.loads(gzip.decompress(base64.b64decode("+repr(packed)+"))))\n"+first,second,third,fourth]
     for c in cells:ast.parse(c,feature_version=(3,10))
-    dest=Path(dest);dest.mkdir(parents=True,exist_ok=False);save(dest/'spec.json',dict(spec,extension_sha256=payload['OVERLAY_SHA'],batch_sha256=sha(batch),GPU_raw_inventory_sha256=payload['RAW_INVENTORY_SHA']))
+    dest=Path(dest);dest.mkdir(parents=True,exist_ok=False);spec.update(extension_sha256=payload['OVERLAY_SHA'],batch_sha256=sha(batch),GPU_raw_inventory_sha256=payload['RAW_INVENTORY_SHA']);save(dest/'spec.json',spec)
     save(dest/'job.json',dict(id='semantic',session_seconds=1800,all_raw_cap_bytes=4*1024**2))
     save(dest/'notebook.ipynb',dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3')),
        cells=[dict(cell_type='code',metadata={},id='semantic-'+str(i),execution_count=None,outputs=[],source=c) for i,c in enumerate(cells)]))
