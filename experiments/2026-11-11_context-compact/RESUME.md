@@ -1,3 +1,11 @@
+# 全工程完了（再実行しない）
+
+固定候補の探索160戦はエラー0、両相手の改善gate未達でR0を維持。独立追試は未起動。
+実ZIP7戦・全回収・独立検査・GitHub更新まで完了。正本はresult.md/interpretation.md/research_completion.json。
+提出ZIPはsubmissions/Desktopのlearnerr0_v120_20261111_ready.zip。成果ZIPはfinal_delivery_manifest.json。
+追加GPU0、累計73,986.009秒/22h、保持16GiB、元の11月14日期限は変更なし。正常監視を目的にモデルを起動しない。
+旧494/495は別監視のまま。以下は実行前の履歴。
+
 # 再開先
 
 Solの使用枠20%/15%自主停止ルールは解除済み。単一モデル、正常待機はscriptのみ。
