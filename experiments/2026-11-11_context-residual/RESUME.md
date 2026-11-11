@@ -1,18 +1,34 @@
 # 再開と省エネ運用
 
-2026-11-11 JST。基準保存`debc3dd82`以降、rootが以下を実装。新規Kaggle POST/新学習/新実対戦0。
+2026-11-11 JST。基準保存`debc3dd82`以降、rootが以下を実装。初回CPU POST・全回収を実施し、native対戦へ接続。新学習0。
 前回の3並行担当は利用制限で停止したため、以後はユーザーの消費抑制指示に従い並列モデルを起動しない。
 
-## 省エネ引き継ぎ（2026-11-11 05:23 JST頃）
+## 最新の実行状態（2026-11-11 11時台 JST）
 
-実取得で残15%を検知しモデル作業を停止。実装保存コミット`5b1f2398a`、新POST/学習/対戦0。
-次resetは2026-11-11 01:02:23 UTC、CLI同threadをgpt-6.1-sol/highで一度再開する設定。
-quota watcher PID41102、旧494/495 watcher PID22016（再開時は実process/状態を再確認）。
-seed監査は完了しfinisherは正常終了。GPU/nativeは動いていない。
-GitHubへ今回の新コミットはまだpushしていない。既存dirty cache3件は保持。
-中間ZIPはartifact_manifest.json参照、提出物や学習済み成果とは扱わない。
+- 初回567はCPU契約検査で失敗、全回収。比較基準側のno_grad条件を修正し、568 v1は合格。
+  `bootstrap_completion.json`と`cpu_contract_result.md`が正本。22ファイル9,001,427bytes。
+  94観測、base315テンソル不変、339state/追加56,994パラメータ、初期Zero ZIPを取得。新学習/性能標本0。
+- 567原本は`bootstrap_failures/567/`、POST前CA失敗は`preflight_failures/001_CA_lookup/`。
+  原本を消さず移動して保持した。567の5,351,741bytesは追加retry102MiBから消費。
+- `continue_native.py`が568全回収ゲート後に`native_control.py`を起動。
+  現時点controller PID44585、先頭B26赤R0/Zeroの2戦は**defence-ai569 v1受付済み**。
+  `live/native_state.json`/`native_runs/01_01/`で実状態を読む。実戦の開始/完走は受付だけでは断定しない。
+  先頭2戦の全回収・交差replay成功後、残り5ブロックを新CPU最大3件で自動処理する。
+  300秒の保存版ログ無応答、同条件retry、全旧attempt回収をscriptが担当する。
+- native用`measurement_context.py`はbaseでなくwrapper最終logitsを捕捉。
+  原本stage_worker/replayを分離し、BaseR0/BaseZero双方を同一保存観測で厳密比較する。
+  2件のstubテストと6Notebook/24セルの構文・12カードseed照合済み。**実native合格は未確認**。
+- `prepare_training.py`でSource497 SHA固定の`training_overlay/`を作成済み。
+  凍結base・trainableのみAdam・smoke8戦32更新・main7200秒、新seedへ接続。GPU constructorのCUDA乱数を保護。
+  learner/replay/adapter初期化は予約済み27909000を意図的に共用（overlay_manifest参照）。
+  **GPU専用Notebook/環境検査・real loss/base不変検査・予約起動/全回収はまだ未実装**。
+  `training_checkpoint_check.py`は339state/base315完全不変・追加パラメータだけのoptimizer・最終適格checkpoint/CPUロード検査を実装（native未実行、selector軽量検査のみ）。次はnative12結果を回収しつつこれらを接続。旧GPU verifyの315/Ctrain/Pmix/10800s合格票を流用しない。
+- quota watcherはPID44407へ更新。前の自動再開はexit1で失敗しており成功と扱わない。
+  次回はCLI出力を破棄せず、秘密を残さない固定エラーカテゴリだけ保存する。現在同threadの別モデルを起動しない。
+  正常待機はscriptのみ、現在のモデル作業は残20%でcheckpoint終了する。
+- 旧494/495のCPU2予約と監視は継続。残GPU14980.775秒/新予約14400秒、期限11/14 02:57:41 UTCを維持。
 
-## 今回保存したもの・すぐ次にすること
+## 初期実装時の記録（上の最新状態を優先）
 
 - `budget.json`/`protocol.json`/`clock.json`/`authorization.json`: 再配分を作成。旧探索28attempt/4,925ファイル439,076,236bytesを独立SHA再照合、原票は`prior_exploration_inventory.json.gz`。
 - `seed_binding.json`: 2,141seed予約済み。初回監査は型説明2件のみ失敗原票保持、`close_seed_audit.py`と`seed_range_supplement.py`が照合を完了。`live/seed_completion.json`はall_seed_audits_passed。これらは**再実行しない**。
@@ -42,7 +58,7 @@ GitHubへ今回の新コミットはまだpushしていない。既存dirty cach
 - checkpointなしに別のモデル作業を起動しない。`--last`や別アカウントを使わない。credit購入/手動reset消費はしない。
 - 協調停止方式なので、既に進行中のモデル推論を厳密20%の瞬間で強制停止するものではない。
 - 待機ループとRPCはモデル推論0。再開後の実作業は通常どおり使用枠を消費する。
-- 起動/プロセス生存と残量取得は実確認するが、resetを跨いだ本番の自動再開は未検証。分岐テストだけで実証済みとはしない。
+- 起動/プロセス生存と残量取得は実確認するが、resetを跨いだ初回の自動再開はexit1で失敗。原因カテゴリ記録を追加したが、成功は未確認。
 
 ## 次の実装
 

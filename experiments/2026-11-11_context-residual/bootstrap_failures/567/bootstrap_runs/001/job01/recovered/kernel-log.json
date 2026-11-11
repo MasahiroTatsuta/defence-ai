@@ -1,0 +1,58 @@
+[{"stream_name":"stderr","time":7.992302154,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.9923770990000005,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.992385076,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.992390047,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.711418498,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.711487778,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.711496813,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.711501419,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":32.237483954,"data":"OUT 2026-11-11T01:51:58.429116+00:00 context_bootstrap Source/Input SHA verified\n"}
+,{"stream_name":"stdout","time":32.255275528,"data":"開始: restore.log\n"}
+,{"stream_name":"stdout","time":62.284290764,"data":"restore.log 実行中 / 経過 0.5 分\n"}
+,{"stream_name":"stdout","time":92.30297537,"data":"restore.log 実行中 / 経過 1.0 分\n"}
+,{"stream_name":"stdout","time":122.323000695,"data":"restore.log 実行中 / 経過 1.5 分\n"}
+,{"stream_name":"stdout","time":152.345088103,"data":"restore.log 実行中 / 経過 2.0 分\n"}
+,{"stream_name":"stdout","time":182.37156673,"data":"restore.log 実行中 / 経過 2.5 分\n"}
+,{"stream_name":"stdout","time":202.382190312,"data":"完了: restore.log\n"}
+,{"stream_name":"stdout","time":202.382420712,"data":"開始: reinstall.log\n"}
+,{"stream_name":"stdout","time":214.394513607,"data":"完了: reinstall.log\n"}
+,{"stream_name":"stdout","time":214.39561325,"data":"開始: environment.log\n"}
+,{"stream_name":"stdout","time":229.405983174,"data":"完了: environment.log\n"}
+,{"stream_name":"stdout","time":229.407034153,"data":"OUT 2026-11-11T01:55:15.599240+00:00 v1.2.0 installed native bytes verified\n"}
+,{"stream_name":"stdout","time":229.428303412,"data":"開始: contract.log\n"}
+,{"stream_name":"stderr","time":242.780008452,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":242.780053671,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":242.780061985,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":242.780333836,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":242.780360146,"data":"  File \"/usr/local/lib/python3.12/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":242.780534765,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":242.780690409,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":242.780700442,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":242.780706115,"data":"Exception encountered at \"In [3]\":\n"}
+,{"stream_name":"stderr","time":242.780711357,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":242.780716443,"data":"RuntimeError                              Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":242.780734891,"data":"/tmp/ipykernel_16/2738428073.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":242.780739331,"data":"      1 assert state['status']=='ready'\n"}
+,{"stream_name":"stderr","time":242.780743476,"data":"----\u003e 2 run([PY,'-B',str(HELPERS/'native_contract.py'),'SubmissionAgent',str(HELPERS/'model_fixture.json.gz'),str(OUT/'contract')],OUT/'contract.log',timeout=1200,deadline=DEADLINE,cwd=REPO,env=env)\n"}
+,{"stream_name":"stderr","time":242.780762917,"data":"      3 contract=read(OUT/'contract/model_contract.json');assert contract['status']=='passed'\n"}
+,{"stream_name":"stderr","time":242.780767923,"data":"      4 assert contract['initial_checkpoint_saved_before_artificial_update']\n"}
+,{"stream_name":"stderr","time":242.78077305,"data":"      5 members={n:(REPO/'SubmissionAgent'/n).read_bytes() for n in SPEC['bindings']['weights']['R0']['members_sha256']}\n"}
+,{"stream_name":"stderr","time":242.780777342,"data":"\n"}
+,{"stream_name":"stderr","time":242.78078178,"data":"/tmp/context_context_bootstrap_20261111T015136Z_b6b6fd/helpers/runtime.py in run(command, logfile, timeout, deadline, cwd, env)\n"}
+,{"stream_name":"stderr","time":242.780786872,"data":"     51                 time.sleep(min(1, max(0.01, limit-time.monotonic())))\n"}
+,{"stream_name":"stderr","time":242.780790886,"data":"     52             if proc.returncode != 0:\n"}
+,{"stream_name":"stderr","time":242.780794794,"data":"---\u003e 53                 raise RuntimeError(f'終了コード{proc.returncode}: {logfile}')\n"}
+,{"stream_name":"stderr","time":242.780799366,"data":"     54         finally:\n"}
+,{"stream_name":"stderr","time":242.780803151,"data":"     55             if proc is not None:\n"}
+,{"stream_name":"stderr","time":242.780806932,"data":"\n"}
+,{"stream_name":"stderr","time":242.780810661,"data":"RuntimeError: 終了コード1: /kaggle/working/context_context_bootstrap_20261111T015136Z_b6b6fd/contract.log\n"}
+,{"stream_name":"stderr","time":242.780815027,"data":"\n"}
+,{"stream_name":"stderr","time":246.07670673,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":246.076751837,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":246.267233514,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":246.267278418,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":250.035129143,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":250.413513791,"data":"[NbConvertApp] Writing 155130 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":253.401407524,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":254.427886741,"data":"[NbConvertApp] Writing 468191 bytes to __results__.html\n"}
+]
