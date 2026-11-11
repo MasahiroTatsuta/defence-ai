@@ -131,7 +131,7 @@ def main():
     if not (HERE/'candidate_binding.json').exists():bind()
     release=HERE/'comparison_release.json'
     if not release.exists():
-        files=[*HERE.glob('comparison_*.py'),HERE/'build_comparison.py',HERE/'canonical_package.py',HERE/'bind_candidate.py',*HERE.glob('native_helpers/*.py')]
+        files=[*HERE.glob('comparison_*.py'),HERE/'build_comparison.py',HERE/'canonical_package.py',HERE/'bind_candidate.py',HERE/'feature_contract.py',*HERE.glob('native_helpers/*.py')]
         files += [HERE/n for n in ('candidate_binding.json','comparison_plan.json','protocol.json','budget.json','clock.json','seed_binding.json')]
         save(release,dict(at=stamp(),files_sha256={str(p.relative_to(HERE)):sha(p) for p in files}))
     RUNS.mkdir(exist_ok=True)

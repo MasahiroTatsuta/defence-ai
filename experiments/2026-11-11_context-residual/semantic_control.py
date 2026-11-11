@@ -64,6 +64,7 @@ def main():
     assert set(proof)=={str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name not in ('evidence_inventory.json','completion.json')}
     for n,pin in proof.items():assert sha(out/n)==pin['sha256'] and (out/n).stat().st_size==pin['bytes']
     assert read(out/'completion.json')['inventory_sha256']==sha(out/'evidence_inventory.json')
+    assert read(out/'semantic_environment.json')['status']=='passed' and read(out/'semantic_environment.json')['distribution_version']=='1.2.0'
     loss=read(out/'semantic_loss.json');checkpoint=read(out/'checkpoint_verification.json');rollout=read(out/'rollout_verification.json')
     assert loss['status']=='passed' and loss['context_critic_order']==checkpoint['context_critic_order']==['return','value']
     assert loss['constructor_feature_order_from_actual_recipe'] and loss['batch_sha256']==spec['batch_sha256']

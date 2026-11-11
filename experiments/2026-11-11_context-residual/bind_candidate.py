@@ -3,6 +3,7 @@ import json,zipfile
 from pathlib import Path
 from common import HERE,read,save,sha,stamp
 from canonical_package import make
+from feature_contract import training_export_config
 
 def bind():
     assert not (HERE/'candidate_binding.json').exists()
@@ -22,7 +23,7 @@ def bind():
     # Context uses named critic outputs in constructor order. Preserve the actual
     # training recipe's order, even when JSON object values compare equal.
     model_config=read(out/'main/Pmix/config.json')['policy_config']['Learner']['model_config']
-    assert model_config==json.loads(members['model_config.json'])
+    model_config=training_export_config(json.loads(members['model_config.json']),model_config)
     members['model_config.json']=(json.dumps(model_config,ensure_ascii=False,indent=2)+'\n').encode()
     semantic=read(HERE/'semantic_gate.json')
     assert semantic['status']=='CPU_actual_recipe_loss_and_feature_order_passed'

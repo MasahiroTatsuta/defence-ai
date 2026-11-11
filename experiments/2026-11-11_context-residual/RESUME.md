@@ -1,3 +1,25 @@
+## 現在の最優先：補助入力の順序確認後にmainへ進む（2026-11-11 13:25 JST頃）
+
+- GPU577はSSEでエラーなし終端、全API回収中。最終の`gpu_runs/smoke/recovery_done.json`と`gpu_smoke_gate.json`を確認する。
+- Source497のGPU configではcriticキー順がreturn,value、初期Zero ZIPのCPU configではvalue,return。
+  dictの値は等しくても残差contextの末尾2列の順が変わるため、このままのexportを禁止した。
+- `gpu_runs/main/PREPOST_HOLD.json`を意図的に作り、本学習の新規POSTを阻止している（POST lock/予約/実GPU起動なし）。
+  既存GPU controllerはsmokeの回収/精算まで継続し、mainのbuilderで既存directoryを検出して停止する見込み。
+  このholdを消して即mainを起動せず、下記CPU semantic検査を先に合格させる。
+- `semantic_control.py` PID46068がsmoke回収を待つ。Source497＋GPU577保存バッチ＋CPU runtime226＋v120を使用するCPU/offline補足。
+  `semantic_helpers/residual_loss_verify_cpu.py`は実保存recipeのcritic順を保持して原版/候補loss・adapter更新・base315不変を検査する。
+  `training_checkpoint_check_v2.py`はInput内の実weightを元の保存パスから安全に対応付け、学習時config順でstrictロードする。
+  `residual_rollout_verify_cpu.py`は元の全8試合/全moment/seed/相手/教師/replay drainを再検査する。
+  合格時の`semantic_gate.json`が必要。新GPU/学習/試合0、Source private枠内4MiB上界。
+- `feature_contract.py`/`bind_candidate.py`/`build_comparison.py`は、候補のmodel_config値の等価性を検査しつつ**実学習側のキー順**を維持する。
+  候補ZIPのmodel_config bytesもbindingへ固定する。比較テスト8件はJSON値が等しくても順序が異なる回帰例を含め合格。
+- semantic helperの模擬4セル生成（明示的にtraining-normal gateだけをmock）は構文合格。実CPU結果はまだ未確認。
+- semantic gate合格後：GPU577全回収/正常8戦32更新/精算票を再確認し、holdを記録保存してmainを新IDで起動する。
+  現gpu_control.mainは既存gpu_runs等を拒否するので**最初から再実行しない**。`post('main')`＋monitor/精算を使う専用resumeを作る。
+  そのresumeにもsemantic_gateと元smoke gate/releaseの固定を要求する。main7200秒/lease10200秒/初期339再ロードを維持。
+- CPU pipeline handoffはmain gate待機中だが、bind_candidate/build_comparisonを更新したのでcomparison_safetyのSHAを更新してから進める。
+- 577がもし全体errorで終わっても正常trainingが保存されていれば診断Inputとしてだけ使う。failedをcompleteと扱わず、補足gateの原票/範囲を明示する。
+
 ## GPU修正後の再実行と全後続接続（2026-11-11 13時台 JST）
 
 - 使用枠20%/15%休止ルールはユーザーが解除済み。Sol単一モデルで継続、quota watcherは停止。

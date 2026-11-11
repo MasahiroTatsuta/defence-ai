@@ -19,8 +19,9 @@ def notebook(dest):
     for p in (HERE/'semantic_helpers').glob('*.py'):files['helpers/'+p.name]=p.read_bytes()
     files['helpers/c0_reference.py']=(HERE/'native_helpers/c0_reference.py').read_bytes()
     files['helpers/restore_runtime.py']=(build_gpu.NATIVE_SOURCE/'helpers/restore_runtime.py').read_bytes()
+    files['helpers/feature_contract.py']=(HERE/'feature_contract.py').read_bytes()
     spec=dict(native,mode='semantic',lease_seconds=1800,run_name='context_semantic_smoke',absolute_deadline=read(HERE/'clock.json')['deadline_utc'])
-    spec['kernel_inputs']=['masahirotatsuta/defence-ai497','masahirotatsuta/defence-ai568','masahirotatsuta/defence-ai295','masahirotatsuta/defence-ai226',OWNER_REF:='masahirotatsuta/'+execution['slug']]
+    spec['kernel_inputs']=['masahirotatsuta/defence-ai497','masahirotatsuta/defence-ai568','masahirotatsuta/defence-ai295','masahirotatsuta/defence-ai226','masahirotatsuta/'+execution['slug']]
     gpu_spec=read(attempt/'spec.json');spec['archived_input_proofs']=gpu_spec['archived_input_proofs']
     with __import__('zipfile').ZipFile(build_gpu.GPU_SOURCE/'bundles/pmix_sources_input.zip') as z:artifacts=z.read('helpers/artifacts.py').decode()
     payload=dict(SPEC=spec,REFERENCE=reference,SHARED_SOURCE=(ROOT/'kaggle_nb/shared_source.py').read_text(),ARTIFACTS=artifacts,
@@ -36,6 +37,8 @@ env=dict(os.environ,CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS=
  POOL_BINDING=str(RUNTIME/'binding.json'),POOL_C0_WEIGHT=str(RUNTIME/'initial/model.pth'),POOL_OUTPUT_DIR=str(OUT),POOL_STAGE_CAP_BYTES=str(120*1024**2),SEMANTIC_REPORT_DIR=str(OUT))
 env.pop('PIP_CONSTRAINT',None);env.pop('PIP_REQUIREMENT',None)
 run([PY,'-m','pip','install','--no-index','--no-deps','--force-reinstall']+[str(DIST/n) for n in DISTRIBUTION['wheels']],OUT/'reinstall.log',timeout=300,deadline=DEADLINE,cwd=REPO,env=env)
+check="import sys,json,torch,importlib.metadata;from pathlib import Path;from distribution import verify_installed_wheels;assert torch.__version__=='2.7.0+cpu' and not torch.cuda.is_available();assert importlib.metadata.version('numpy')=='1.26.4';manifest=json.loads(Path(sys.argv[2]).read_text());proof=verify_installed_wheels(sys.argv[1],manifest);Path(sys.argv[3]).write_text(json.dumps(dict(status='passed',distribution_version='1.2.0',torch=torch.__version__,installed_wheels=proof),indent=2))"
+run([PY,'-B','-c',check,str(DIST),str(RUNTIME/'distribution_v120.json'),str(OUT/'semantic_environment.json')],OUT/'environment.log',timeout=120,deadline=DEADLINE,cwd=REPO,env=env)
 '''
     third='''roots=[p.parent for p in find_inputs('/kaggle/input','evidence_inventory.json') if sha(p)==RAW_INVENTORY_SHA];assert len(roots)==1;GPU_OUT=roots[0]
 batch=GPU_OUT/'smoke/Pmix/fixed_batch.pt';assert sha(batch)==BATCH_SHA

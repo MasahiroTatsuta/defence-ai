@@ -62,8 +62,8 @@ def verify(batch_path, reference_path, candidate_path, candidate_sha, output):
     if sha(pristine_path) != binding['c0_members']['model_config.json']:
         raise ValueError('pristine constructor config hash differs')
     training_critic_order=list(model_config['critic'])
-    pristine=json.loads(pristine_path.read_bytes())
-    pristine['critic']={key:pristine['critic'][key] for key in training_critic_order}
+    from feature_contract import actual_recipe_pristine
+    pristine=actual_recipe_pristine(json.loads(pristine_path.read_bytes()),model_config)
     model_config = constructor_config(pristine, model_config)
     if captured_args.get('separate_policy_gradients') is not False or captured_args.get('policy_to_imitate'):
         raise ValueError('batch does not match frozen R0/R1 design')

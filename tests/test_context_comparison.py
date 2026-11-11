@@ -10,8 +10,17 @@ sys.path.insert(0,str(SCOPE))
 import comparison_statistics as stats
 import comparison_control as controller
 from canonical_package import make
+from feature_contract import training_export_config,actual_recipe_pristine
 
 class ComparisonTests(unittest.TestCase):
+    def test_equal_JSON_values_still_preserve_actual_feature_order(self):
+        pristine=dict(critic=dict(value={'width':32},**{'return':{'width':32}}))
+        training=dict(critic={'return':{'width':32},'value':{'width':32}})
+        self.assertEqual(pristine,training)
+        self.assertNotEqual(list(pristine['critic']),list(training['critic']))
+        self.assertEqual(list(training_export_config(pristine,training)['critic']),['return','value'])
+        self.assertEqual(list(actual_recipe_pristine(pristine,training)['critic']),['return','value'])
+        with self.assertRaises(ValueError):training_export_config(pristine,dict(critic={'return':{'width':64},'value':{'width':32}}))
     def rows(self):
         plan=json.loads((SCOPE/'comparison_plan.json').read_text());rows=[]
         for j in plan['jobs']:
