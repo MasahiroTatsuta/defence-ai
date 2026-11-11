@@ -1,3 +1,5 @@
+**2026-11-11T15:05:34.025723+00:00 状況依存残差研究の全工程完了**: R0を選択、実ZIP7戦合格、競技投稿なし。GPU保守累計73986.009秒/22h。全新規原票2919ファイルを再SHA照合。正本はexperiments/2026-11-11_context-residual/result.md。
+
 **2026-11-11T08:16:35.954971+00:00 記録容量障害への可逆圧縮対策**: 初回学習83戦11,519更新は検査合格したが、資源B26/Blue/SwitchResidualの記録3,462,527bytes×1.5がcase4MiBを超えて性能未実行。原本・初回R0実ZIP7を保持し、全20原票のcanonical行/型/dtype/buffer/action/hidden/NN/RNG一致を照合したXZへ変更。全streams30,049,644→10,717,356bytes、最大1,207,648bytes。再資源20戦の36MiBを既存additional retryへ予約、旧失敗込み67,243,403bytes/102MiB。GPU追加0・同一候補/547カード/seed/統計境界/1.5倍/case4MiB/22h/16GiB/期限を維持し、実記録時間とメモリを再検証してから未実行性能へ接続する。正本: experiments/2026-11-11_context-compact/README.md。
 
 **2026-11-11T08:05:35.067005+00:00 状況依存残差研究の全工程完了**: R0を選択、実ZIP7戦合格、競技投稿なし。GPU保守累計73986.009秒/22h。全新規原票1875ファイルを再SHA照合。正本はexperiments/2026-11-11_context-residual/result.md。

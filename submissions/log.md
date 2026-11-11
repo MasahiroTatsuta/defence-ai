@@ -89,3 +89,5 @@
 **2026-11-07 新版固定比較の完了（11/10引き継ぎ追記）**：v1.2.0で資源30＋探索240を270完走/error0、全回収/独立検査完了。Ctrain/Pmixは両方とも改善ゲート不合格でR0維持。既存ready ZIPのbytes/SHAは不変。独立追試540と新版の実ZIP7戦は未実行で、資源/探索を最終ZIP7戦の代用に数えない。新規競技投稿なし。[結果](../experiments/2026-11-06_v120-resource-performance/result.md)。
 
 2026-11-11 状況依存残差研究: R0を選択。v1.2.0実ZIP7戦合格、learnerr0_v120_20261111_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿は未実施。
+
+2026-11-11 状況依存残差研究: R0を選択。v1.2.0実ZIP7戦合格、learnerr0_v120_20261111_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿は未実施。
