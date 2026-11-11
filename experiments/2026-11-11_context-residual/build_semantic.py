@@ -30,7 +30,7 @@ def notebook(dest):
         BUNDLE_SHA=native['bundle_manifest_sha256'],BUNDLE_FILES=native['bundle_files'],BATCH_SHA=sha(batch),RAW_INVENTORY_SHA=sha(raw/'evidence_inventory.json'))
     first=build_gpu.FIRST[:build_gpu.FIRST.index('gpus=subprocess.check_output')]+"write(OUT/'campaign.json',SPEC)\nsnapshot('inputs_checked')\n"
     second='''bundles=[p.parent for p in find_inputs('/kaggle/input','bundle_manifest.json') if sha(p)==BUNDLE_SHA];assert len(bundles)==1;BUNDLE=bundles[0]
-assert sha(BUNDLE/'runtime.tar.gz')==BUNDLE_FILES['runtime.tar.gz']
+assert sha(BUNDLE/'runtime.tar.gz')==read(BUNDLE/'bundle_manifest.json')['runtime_sha256']
 run([sys.executable,str(HELPERS/'restore_runtime.py'),str(BUNDLE/'runtime.tar.gz'),str(BUNDLE/'bundle_manifest.json')],OUT/'restore.log',timeout=900,deadline=DEADLINE)
 PY='/tmp/defence_submission_venv310/bin/python'
 env=dict(os.environ,CUDA_VISIBLE_DEVICES='',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1',MPLBACKEND='Agg',PYTHONPATH=os.pathsep.join(map(str,(RUNTIME,RUNTIME/'project',REPO,RUNTIME/'module',HELPERS))),
