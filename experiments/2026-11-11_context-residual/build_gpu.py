@@ -103,8 +103,8 @@ def notebook(mode,dest):
     assert read(HERE/'native_independent_recheck.json')['status']=='native12_all_raw_independently_rechecked'
     done=read(HERE/'bootstrap_completion.json');out=Path(done['output_root'])
     zero=read(out/'zero_manifest.json');contract=read(out/'contract/model_contract.json')
-    manifest=read(HERE/'training_overlay_v4/overlay_manifest.json')
-    files={n:(HERE/'training_overlay_v4'/n).read_bytes() for n in manifest['overlay_sha256']}
+    manifest=read(HERE/'training_overlay_v5/overlay_manifest.json')
+    files={n:(HERE/'training_overlay_v5'/n).read_bytes() for n in manifest['overlay_sha256']}
     for n,h in manifest['overlay_sha256'].items():assert __import__('hashlib').sha256(files[n]).hexdigest()==h
     for p in (HERE/'gpu_helpers').glob('*.py'):files['helpers/'+p.name]=p.read_bytes()
     files['helpers/training_checkpoint_check.py']=(HERE/'training_checkpoint_check.py').read_bytes()

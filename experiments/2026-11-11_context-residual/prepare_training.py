@@ -34,6 +34,12 @@ def build(dest):
             elif name=='helpers/pool_hooks.py':
                 text=replace_once(text,'self.num_returned_episodes==4','self.num_returned_episodes==8')
                 text=replace_once(text,'self.num_returned_episodes!=4','self.num_returned_episodes!=8')
+                text=replace_once(text,'                    self.update();self.shutdown_flag=True;self.trainer.pool_stop.set();self.trainer.pool_consumed.set()',
+                    "                    if getattr(self,'pool_published_steps',-1)<self.trainer.steps:self.update()\n"
+                    "                    self.shutdown_flag=True;self.trainer.pool_stop.set();self.trainer.pool_consumed.set()")
+                text=replace_once(text,'        def update_model(self,state,steps):atomic_checkpoint(self,state,steps)',
+                    "        def update_model(self,state,steps):\n"
+                    "            atomic_checkpoint(self,state,steps);self.pool_published_steps=steps")
                 # Four learner aircraft per match is unchanged; do not replace this multiplier.
                 assert 'expected=4*self.num_returned_episodes' in text
             elif name=='helpers/launch_arm.py':

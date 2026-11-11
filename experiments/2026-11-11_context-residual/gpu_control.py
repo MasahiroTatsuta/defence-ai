@@ -19,7 +19,9 @@ def assess(quota,mode,pending=0):
     assert quota['quotaRefreshTime']==initial['quotaRefreshTime'],'quota epoch changed; reconciliation needed'
     used=seconds(quota['gpuQuota']['timeUsed']);reserved=seconds(quota['gpuQuota']['timeReserved'])
     assert used>=seconds(initial['gpuQuota']['timeUsed'])
-    lease=2400 if mode=='smoke' else 10200;future=12000 if mode=='smoke' else 1800
+    revision=read(HERE/'gpu_retry_debit.json') if (HERE/'gpu_retry_debit.json').exists() else dict(remaining_verification_retry_seconds='1800')
+    retry=Decimal(revision['remaining_verification_retry_seconds'])
+    lease=2400 if mode=='smoke' else 10200;future=(10200 if mode=='smoke' else 0)+retry
     # All usage in the new epoch is conservatively included, even if ownership is unknown.
     upper=Decimal(budget['GPU_carried_seconds'])+used+reserved+pending+lease+future
     provider=used+reserved+pending+lease+future
@@ -31,7 +33,8 @@ def post(mode):
     release=read(HERE/'gpu_release.json')
     for n,h in release['files_sha256'].items():assert sha(HERE/n)==h,n
     assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
-    assert total(HERE/'gpu_failures')+248*MIB<=256*MIB,'training raw plus settled failed originals exceed reservation'
+    assert 248*MIB<=read(HERE/'budget.json')['new_components_bytes']['training_all_raw']
+    assert total(HERE/'gpu_failures')+total(HERE/'bootstrap_failures')<=read(HERE/'budget.json')['new_components_bytes']['additional_retry']
     assert shutil.disk_usage(HERE).free>=12*1024**3
     attempt=HERE/'gpu_runs'/mode;spec=build_gpu.notebook(mode,attempt)
     folder=attempt/'job01';folder.mkdir()
@@ -140,8 +143,10 @@ def main():
         save(baseline,q)
     assert q['quotaRefreshTime']==read(baseline)['quotaRefreshTime'] and seconds(q['gpuQuota']['timeReserved'])==0
     assert assess(q,'smoke')['permitted'],'failed spend plus all new/future reservations must fit'
-    files=list(HERE.glob('*.py'))+list((HERE/'gpu_helpers').glob('*.py'))+[p for p in (HERE/'training_overlay_v4').rglob('*') if p.is_file()]
+    names=('gpu_control.py','build_gpu.py','prepare_training.py','training_checkpoint_check.py','common.py','platform_api.py','transport.py','recover.py','partial_recovery.py','bootstrap_control.py','build_bootstrap.py','native_helpers/c0_reference.py')
+    files=[HERE/n for n in names]+list((HERE/'gpu_helpers').glob('*.py'))+[p for p in (HERE/'training_overlay_v5').rglob('*') if p.is_file()]
     files += [HERE/n for n in ('budget.json','protocol.json','clock.json','seed_binding.json','native_independent_recheck.json')]
+    if (HERE/'gpu_retry_debit.json').exists():files.append(HERE/'gpu_retry_debit.json')
     save(HERE/'gpu_release.json',dict(at=stamp(),files_sha256={str(p.relative_to(HERE)):sha(p) for p in files},scope='single visible T4; smoke900sec8matches32updates; main7200sec; all-recovery gate'))
     for mode in ('smoke','main'):
         try:attempt=post(mode)

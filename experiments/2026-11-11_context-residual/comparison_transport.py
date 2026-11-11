@@ -17,7 +17,7 @@ def post(job,serial=1):
     for n,h in release['files_sha256'].items():assert sha(HERE/n)==h,n
     assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
     assert shutil.disk_usage(HERE).free>=12*1024**3
-    retry=total(HERE/'bootstrap_failures')
+    retry=total(HERE/'bootstrap_failures')+total(HERE/'gpu_failures')
     for f in RUNS.glob('*/job.json'):
         j=read(f)
         if j['serial']>1:retry+=j['all_raw_cap_bytes']
