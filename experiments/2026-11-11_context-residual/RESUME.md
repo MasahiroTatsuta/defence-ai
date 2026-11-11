@@ -1,3 +1,34 @@
+## GPU修正後の再実行と全後続接続（2026-11-11 13時台 JST）
+
+- 使用枠20%/15%休止ルールはユーザーが解除済み。Sol単一モデルで継続、quota watcherは停止。
+- native12は全回収/独立再検査に合格。現在のGPU疎通は**defence-ai577 v1**、04:04 UTC頃に実開始、GPU環境構築中。
+  GPU controller PID45902、CPU handoff PID45881（実状態はliveのprocess/logを優先）。
+- 575はCPU固定イメージをGPUへ使ったためnvidia-smi exit12、全回収、消費19.207秒。
+- 576は正しいGPUイメージでv1.2.0/torch2.7/CUDA検査を通過、**8試合・32更新を実達成**。
+  ただしsuper.feed_episodesが32更新を保存した後にsmoke最終化がもう一度snapshotを要求し待ち状態になった。
+  正常終了/全replay drain検査は未達なので成功には数えない。221原票22,827,283bytesを全回収。
+  `gpu_failures/575/`と`gpu_failures/576/`に原本・POST lock・旧release/safetyを保持。
+- `training_overlay_v5/`はpublished stepsを記録し、新しい更新がないとき再snapshotを要求しない。
+  実feedメソッドをAST抽出したstub2試験（super保存済み/未保存）が合格。報酬・seed・更新数・相手比率を維持。
+- `gpu_retry_debit.json`: 失敗2版のGPU804.598秒を既存1800秒検査retryへ計上、残995.402秒。
+  成功smoke将来2400秒＋main10200秒＋残retry995.402秒＋失敗804.598＋旧64219.225 =78619.225秒/79200秒。
+  全失敗GPU原本約23.7MBは追加retry102MiBへ計上し、bootstrap失敗約5.35MBと合算。旧budget原本は変更しない。
+  GPU正常版rawは各124MiB×2（training256MiB内）。新たな上限変更・購入はない。
+- smokeの実学習窓は900秒以内に8完走32更新、Notebook/GPUlease全体2400秒。
+  構築/ready/終了/実loss/CPU再読込を同leaseに含める。mainは7200秒学習/lease10200秒、最低16完走1000更新。
+  `gpu_control.py`が全API回収・実batch原版loss一致・base315不変・339state CPU読込・相手/seed/教師/全rolloutを検査し、quota精算後だけmainへ進む。
+- `comparison_plan.json`は全547カード/73jobをCPU得点を見る前に固定。資源20→探索160→通過時のみ独立追試360→実ZIP7。
+  `continue_comparison.py`がmain全回収ゲートを待ち、候補を1つ固定してCPU pipelineを開始する。
+  新CPU最大3＋旧不明2、先頭完全ブロック全回収、300秒同条件再POST、全attempt回収、最初に検査合格した版の永続固定を実装。
+  `comparison_control.py`と`comparison_transport.py`が本体。資源1.5倍の容量/時間再予測と、両相手正2SE/片側p<=.025/色別悪化禁止を守る。
+  統計/ZIP/schedulerの7軽量試験、73Notebook/292セルの模擬future gate構文、Python3.10/3.13でstored ZIP byte一致を確認。
+  **実trained339のCPU比較/改善/採用はまだ0。** 学習候補はまだ未固定であり、架空のgateを実ファイルへ保存していない。
+- canonical_package.pyで同一bytes ZIPを作り、actualZIP7が合格してからsubmissions/Desktopへ出力する。
+  selected ZIPの出力名はSwitchResidualかR0、競技投稿は行わない。保存原本は消さない。
+- 原票/コードの修正時は稼働中releaseが固定するファイルを変更しない。
+  GPU releaseはGPU依存だけを固定するため、CPU比較コードの独立編集でmain起動を妨げない。
+- まだ調査する点: GPU577の正常終了/実loss/rollout/CPU reload gate、main実行、実trained CPU初回、資源予測、性能判定と最終ZIP。
+
 ## 使用枠休止ルールの解除（2026-11-11）
 
 ユーザーの最新指示により、Sol作業中の残20%/15%による休止とreset後の自動再開を解除。
