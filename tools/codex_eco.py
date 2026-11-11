@@ -16,6 +16,7 @@ from pathlib import Path
 import selectors
 import signal
 import subprocess
+import threading
 import time
 
 
@@ -107,6 +108,44 @@ def ready(checkpoint, state, now, deadline):
             and now < deadline)
 
 
+def notice_class(text):
+    """Store only fixed categories; never persist CLI text, credentials, URLs or tool output."""
+    value=text.lower()
+    if any(x in value for x in ('usage limit','rate limit','quota exceeded')):return 'usage_limit'
+    if any(x in value for x in ('unauthorized','authentication','not authenticated','401')):return 'authentication'
+    if 'model' in value and any(x in value for x in ('not found','not supported','does not exist','unavailable')):return 'model_unavailable'
+    if any(x in value for x in ('unexpected argument','unrecognized','usage:')):return 'CLI_arguments'
+    if any(x in value for x in ('certificate','tls','ssl')):return 'TLS'
+    if any(x in value for x in ('timed out','timeout','stream disconnected','connection','reconnecting')):return 'connection'
+    if 'thread' in value and any(x in value for x in ('not found','busy','active')):return 'thread_state'
+    return 'unclassified'
+
+
+def capture_diagnostics(proc):
+    state={'stderr_lines':0,'json_events':0,'error_categories':[]}
+    def record(value):
+        category=notice_class(value)
+        if category not in state['error_categories']:state['error_categories'].append(category)
+    def drain(pipe,is_json):
+        try:
+            for line in pipe:
+                if is_json:
+                    state['json_events']+=1
+                    try:event=json.loads(line)
+                    except ValueError:continue
+                    if event.get('type') in ('error','turn.failed'):
+                        record(str(event.get('message') or event.get('error') or ''))
+                else:
+                    state['stderr_lines']+=1
+                    record(line)
+        finally:pipe.close()
+    threads=[threading.Thread(target=drain,args=(proc.stdout,True),daemon=True),
+             threading.Thread(target=drain,args=(proc.stderr,False),daemon=True)]
+    for worker in threads:worker.start()
+    proc.eco_diagnostics=state
+    proc.eco_threads=threads
+
+
 def run_model(config, state_dir, checkpoint):
     """Only after handoff + verified reset. No --last, no new account/model fallback."""
     digest = hashlib.sha256(json.dumps(checkpoint, sort_keys=True).encode()).hexdigest()
@@ -128,8 +167,9 @@ def run_model(config, state_dir, checkpoint):
               '11/14の絶対期限、GPU22h・保持16GiB、公式制限・全回収と独立検査を守る。'
               '未完を完了とせず、最終ZIPまで進める。')
     proc = subprocess.Popen(command, cwd=config['cwd'], stdin=subprocess.PIPE,
-                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             text=True, start_new_session=True)
+    capture_diagnostics(proc)
     proc.stdin.write(prompt)
     proc.stdin.close()
     write(receipt, dict(status='model_running', pid=proc.pid, at=time.time(),
@@ -187,8 +227,10 @@ def main():
             write(state_dir / 'status.json', state)
             if child and child[0].poll() is not None:
                 proc, receipt = child
+                for worker in proc.eco_threads:worker.join(timeout=2)
                 record = read(receipt)
-                record.update(status='model_turn_ended', exit_code=proc.returncode, ended_at=time.time())
+                record.update(status='model_turn_ended', exit_code=proc.returncode, ended_at=time.time(),
+                              diagnostics=proc.eco_diagnostics)
                 write(receipt, record)
                 child = None
             checkpoint_path = state_dir / 'checkpoint.json'
