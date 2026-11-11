@@ -16,6 +16,22 @@ import native_control as c
 
 
 class NativeTests(unittest.TestCase):
+    def test_context_summary_bounds_and_aggregation(self):
+        spec=importlib.util.spec_from_file_location('context_aggregation',SCOPE/'native_helpers/measurement_context.py')
+        codec=types.ModuleType('codec');codec.pack=lambda x:x;codec.digest=lambda x:x;codec.rng=lambda:None
+        with patch.dict(sys.modules,{'codec':codec}):
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        cache={}
+        for _ in range(2):module.record_switch(cache,'SubmissionAgent',[.1,.2,.7],[.25,-.5],3,1,False)
+        row=next(iter(cache['switch_context_summary'].values()))
+        self.assertEqual(row['calls'],2);self.assertEqual(row['observer_RNG_checks'],2)
+        self.assertEqual(row['gate_argmax_counts'],[0,0,2]);self.assertEqual(row['max_absolute_delta'],.5)
+        with self.assertRaises(AssertionError):module.record_switch({},'SubmissionAgent',[.1,.2,.7],[.6],3,0,False)
+        with self.assertRaises(AssertionError):module.record_switch({},'SubmissionAgent',[float('nan'),.2,.7],[0.],3,0,False)
+        equal_shift={};module.record_switch(equal_shift,'SubmissionAgent',[.1,.2,.7],[.4,.4,-.5],3,0,False,{'turn':3},{'turn':[True,True,False]})
+        row=next(iter(equal_shift['switch_context_summary'].values()))
+        self.assertEqual(row['head_centered_absolute_delta_sum']['turn'],0.)
+        self.assertEqual(row['head_delta_range_max']['turn'],0.)
     def test_measurement_observes_corrected_wrapper_output(self):
         codec=types.ModuleType('codec');codec.pack=lambda v:v;codec.digest=lambda v:v;codec.rng=lambda:None
         class Flag:

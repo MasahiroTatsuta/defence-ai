@@ -12,20 +12,31 @@ import build_comparison
 MIB=1024**2
 RUNS=HERE/'comparison_runs'
 
+def preserve_unposted(attempt):
+    if not attempt.exists():return
+    assert not list(attempt.rglob('post_once.lock')),'refuse to reuse an already submitted attempt'
+    target=HERE/'comparison_prepost_failures'/attempt.name
+    index=1
+    while target.with_name(target.name+'_'+str(index)).exists():index+=1
+    target=target.with_name(target.name+'_'+str(index));target.parent.mkdir(parents=True,exist_ok=True)
+    save(attempt/'unposted_preservation.json',dict(at=stamp(),no_POST_lock=True,reason='preflight folder preserved before retry; no push was issued'))
+    attempt.rename(target)
+
 def post(job,serial=1):
     release=read(HERE/'comparison_release.json')
     for n,h in release['files_sha256'].items():assert sha(HERE/n)==h,n
     assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
     assert shutil.disk_usage(HERE).free>=12*1024**3
-    retry=total(HERE/'bootstrap_failures')+total(HERE/'gpu_failures')+total(HERE/'semantic_failures')
+    attempt=RUNS/f"{job['id']}_{serial:02d}";preserve_unposted(attempt)
+    retry=total(HERE/'bootstrap_failures')+total(HERE/'gpu_failures')+total(HERE/'semantic_failures')+total(HERE/'comparison_prepost_failures')
     for f in RUNS.glob('*/job.json'):
         j=read(f)
         if j['serial']>1:retry+=j['all_raw_cap_bytes']
-    if serial>1:assert retry+job['all_raw_cap_bytes']<=read(HERE/'budget.json')['new_components_bytes']['additional_retry']
+    assert retry+(job['all_raw_cap_bytes'] if serial>1 else 0)<=read(HERE/'budget.json')['new_components_bytes']['additional_retry']
     credential=token();snap=HERE/'live/comparison_prepost'/f"{job['id']}_{serial}"
     rows,active=live_slots(credential,snap/'slots')
     if len(active)>=5 or sum(not r.get('reserved_cpu_only',False) for r in active)>=3:raise BlockingIOError('CPU reservations full')
-    attempt=RUNS/f"{job['id']}_{serial:02d}";spec=build_comparison.notebook(job,attempt)
+    spec=build_comparison.notebook(job,attempt)
     save(attempt/'job.json',dict(job,serial=serial));folder=attempt/'job01';folder.mkdir()
     shutil.move(str(snap/'slots'),str(folder/'slots'))
     for ref in spec['dataset_inputs']:
@@ -85,6 +96,10 @@ def verify(attempt):
         replay=read(d/'replay.json')
         assert replay['status']=='passed' and replay['input_sha256']==sha(d/'calls.jsonl.gz') and replay['exact_policy_actions_NN_hidden_RNG'] and replay['combined_both_teams_order']
         assert len(replay['proofs'])==2 and replay['proofs'][0]['calls']>0 and replay['proofs'][0]['output_sha256']==replay['proofs'][1]['output_sha256']
+        switch=read(d/'metrics.json')['switch_context_summary']
+        assert replay['proofs'][0]['switch_context_summary']==replay['proofs'][1]['switch_context_summary']==switch
+        if card['variant']=='SwitchResidual':assert switch,'trained wrapper diagnostics missing'
+        for values in switch.values():assert values['calls']==values['observer_RNG_checks'] and values['max_absolute_delta']<=.5+1e-7
         raw=d/'0/validation_results.json'
         rows.append(dict(card,score=result['scores'][card['color']],verified=True,error=None,score_contract='official_v120_raw_S_no_clipping',raw_result_sha256=sha(raw),
                          max_action_seconds=max(result['max_action_seconds'].values()),peak_rss_bytes=result['peak_rss_bytes']))

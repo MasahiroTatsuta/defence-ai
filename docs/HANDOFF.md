@@ -4,7 +4,10 @@
 
 **2026-11-11 新研究着手**: ユーザー指示で、凍結R0＋状況依存残差の学習から最終ZIPまで進める。
 正本は [研究README](../experiments/2026-11-11_context-residual/README.md) と [再開・省エネ手順](../experiments/2026-11-11_context-residual/RESUME.md)。
-CPU初回568とnative12は全回収・独立検査に合格。GPU575/576の失敗原本を保持し、577で修正後の疎通を再実行中。576は8試合32更新を達成したが正常終了失敗のため未合格。性能改善は未確認、R0維持判定は変わらない。使用枠による休止はユーザーの最新指示で解除。待機監視はモデルを使わないscriptへ委譲する。
+CPU初回568/native12/GPU577正常8戦32更新/CPU579実保存recipe検査は全回収・独立検査に合格。失敗原本も保持。
+**GPU580 v1は11/11 04:40 UTC受付、本学習7200秒を実行中**。専用controllerが全回収・精算後にCPU資源20→探索160→条件付き追試360→実ZIP7へ接続する。
+学習時のcriticキー順を候補ZIPへ保持し、状況別gate/有効候補内の補正診断と最終review ZIP/原票監査も接続。
+実trained CPU/性能改善は未確認、R0維持判定は変わらない。使用枠による休止はユーザーの最新指示で解除。待機監視はモデルを使わないscriptへ委譲する。
 移行・認証・不足成果物の確認は [AGENT_TRANSFER.md](AGENT_TRANSFER.md)。
 従来の詳細な引き継ぎ全文は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md) に無変更保存した。
 判断の経緯は [decision_log.md](decision_log.md)。古い数値より、以下の確定票を優先する。

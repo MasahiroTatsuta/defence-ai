@@ -131,7 +131,7 @@ def main():
     if not (HERE/'candidate_binding.json').exists():bind()
     release=HERE/'comparison_release.json'
     if not release.exists():
-        files=[*HERE.glob('comparison_*.py'),HERE/'build_comparison.py',HERE/'canonical_package.py',HERE/'bind_candidate.py',HERE/'feature_contract.py',*HERE.glob('native_helpers/*.py')]
+        files=[*HERE.glob('comparison_*.py'),HERE/'build_comparison.py',HERE/'canonical_package.py',HERE/'bind_candidate.py',HERE/'feature_contract.py',HERE/'diagnostic_report.py',HERE/'finalize_research.py',*HERE.glob('native_helpers/*.py')]
         files += [HERE/n for n in ('candidate_binding.json','comparison_plan.json','protocol.json','budget.json','clock.json','seed_binding.json')]
         save(release,dict(at=stamp(),files_sha256={str(p.relative_to(HERE)):sha(p) for p in files}))
     RUNS.mkdir(exist_ok=True)
@@ -146,7 +146,9 @@ def main():
                 if confirmation['passed']:chosen='SwitchResidual'
         save(HERE/'selection.json',dict(selected=chosen,at=stamp(),candidate_sha256=read(HERE/'candidate_binding.json')['zip_sha256'],frozen_before_actual_ZIP=True))
         phase('selected_ZIP');export_selected()
-        save(HERE/'research_completion.json',dict(status='all_started_versions_recovered_and_final_ZIP_exported',at=stamp(),selected=chosen,competition_submission=False))
+        from finalize_research import finish
+        finish()
+        save(HERE/'research_completion.json',dict(status='all_new_study_versions_recovered_final_ZIP_review_and_GitHub_updated',at=stamp(),selected=chosen,competition_submission=False,prior_unknown_494_495_excluded=True))
     except BaseException as exc:
         save(HERE/'live/comparison_error.json',failure_details(exc));raise
     finally:

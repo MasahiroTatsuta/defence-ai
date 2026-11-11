@@ -75,6 +75,7 @@ def main():
   save(dest/'metrics.json',dict(distribution_version='1.2.0',seed=card['seed'],python_version=list(sys.version_info[:3]),python_executable=sys.executable,
     peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,cpu_affinity=sorted(os.sched_getaffinity(0)),team_action_seconds=times,policy_creation_seconds=creation,
     creation_plus_first_action={c:creation[c]+v[0] if v else None for c,v in times.items()},includes_first_model_load=True,model_warmup=False,
-    cpu_identity=Path('/proc/cpuinfo').read_text().split('\n\n')[0],stream_rows=proof['rows'],mode=card['mode'],case_wall_seconds=time.monotonic()-wall))
+    cpu_identity=Path('/proc/cpuinfo').read_text().split('\n\n')[0],stream_rows=proof['rows'],mode=card['mode'],case_wall_seconds=time.monotonic()-wall,
+    switch_context_summary=cache.get('switch_context_summary',{})))
 
 if __name__=='__main__':main()

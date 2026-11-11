@@ -18,6 +18,7 @@ def replay(path):
   if kinds[name]:install_forward(module,cache)
  proofs=[]
  for mode in ('normal','measured'):
+  cache['switch_context_summary']={}
   policies={v['module']:modules[v['module']].getUserPolicy(v['args']) for v in header['factories']}
   for name,p in policies.items():
    before=digest(rng());p.reset();assert digest(rng())==before
@@ -40,8 +41,9 @@ def replay(path):
   for name,p in policies.items():
    if kinds[name]:
     model=p.model;before=digest(rng());p.reset();assert p.hidden=={} and p.model is model and digest(rng())==before and p._static_mask_scope.evidence()['restored']
-  proofs.append(dict(mode=mode,calls=count,cold_calls=cold,output_sha256=all_output.hexdigest()))
+  proofs.append(dict(mode=mode,calls=count,cold_calls=cold,output_sha256=all_output.hexdigest(),switch_context_summary=cache['switch_context_summary']))
  assert proofs[0]['output_sha256']==proofs[1]['output_sha256']
+ assert proofs[0]['switch_context_summary']==proofs[1]['switch_context_summary']
  return dict(status='passed',input_sha256=hashlib.sha256(Path(path).read_bytes()).hexdigest(),proofs=proofs,wall_seconds=time.monotonic()-started,
   exact_policy_actions_NN_hidden_RNG=True,combined_both_teams_order=True,lazy_model_and_reset_checked=True,
   rule_policy_replayed=True,rule_native_internal_Agent_not_replayed=True,performance_samples_added=0)

@@ -1,4 +1,21 @@
-## 現在の最優先：補助入力の順序確認後にmainへ進む（2026-11-11 13:25 JST頃）
+## 現在の最優先：GPU580本学習から固定CPU比較へ（2026-11-11 14:25 JST頃）
+
+- GPU577は正常8完走/32更新、229原票22,832,155bytesを全回収・独立検査・quota精算して合格。`gpu_smoke_gate.json`が正本。
+- CPU579は実保存recipeのcritic順return,valueで実batch原版loss/adapter更新/base315不変と全8rolloutを再検査して合格。
+  20原票176,202bytes、追加GPU/学習/試合0。`semantic_gate.json`が正本。578のruntime SHA参照ミスによる失敗原本も全回収して保持。
+- **defence-ai580 v1**は04:40:13 UTCに受付、環境検査後にfresh初期339重みから学習を開始。学習窓7200秒、全lease10200秒。
+  `resume_gpu_main.py` PID46235がSSE/API監視→全回収→独立検査→quota精算→`gpu_main_gate.json`まで担当する。
+  main_resume.log冒頭のsemantic_errorは以前の停止記録。稼働process/保存版580のSSEを現在地として確認する。
+- CPU handoff `continue_comparison.py` PID45881はmain gate待ち。候補の学習時critic順をconfig bytesまで固定してから資源20へ進む。
+- CPU比較の将来helperへ状況別gate/補正診断を追加。観測敵航跡数/敵ミサイル観測有無/前回発射コマンドで集約し、追加NNやsamplingをしない。
+  有効行動候補内の中心化補正も記録し、全logit共通の加算や無効候補の差を効果と誤認しない。通常/計測replayと集計値の厳密一致、各forwardのRNG不変を要求。
+  実trained CPUでの新診断は先頭資源ブロックの全回収まで未確認。観測フレームを性能標本へ加算しない。
+- `finalize_research.py`は全新規POST原本の再SHA監査→結果/CSV→提出ZIPを含むreview ZIP→引き継ぎ/GitHub更新を担当。
+  未回収版を拒否し、pushのみ失敗した際は作成済みZIPを変えず再試行できる。模擬原票の2試験で確認済み。
+- 学習・性能比較はまだ途中。採用/改善を断定せず、探索両相手正2SE＋独立追試の条件を維持。元の22h/16GiB/11月14日期限は変更なし。
+- 以前のholdとsemantic停止は履歴として以下へ残す。完了済みsmoke/native/semanticのrunnerを再実行しない。
+
+## 補助入力の順序確認後にmainへ進む（以下は13:25 JST頃の履歴）
 
 - GPU577はSSEでエラーなし終端、全API回収中。最終の`gpu_runs/smoke/recovery_done.json`と`gpu_smoke_gate.json`を確認する。
 - Source497のGPU configではcriticキー順がreturn,value、初期Zero ZIPのCPU configではvalue,return。
