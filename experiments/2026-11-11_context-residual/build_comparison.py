@@ -11,6 +11,7 @@ hits=[p for p in find_inputs('/kaggle/input','SwitchResidual_zero.zip') if sha(p
 zero=CANDIDATE['initial_zero_manifest'];extract_zip(hits[0],REPO/'BaseTrained',zero['members_sha256'],zero['zip_sha256'])
 hits=[p for p in find_inputs('/kaggle/input',TRAINED_WEIGHT_NAME) if sha(p)==CANDIDATE['model_sha256']];assert len(hits)==1
 shutil.copy2(hits[0],REPO/'BaseTrained/model.pth');(REPO/'BaseTrained/checkpoint.json').write_text(CANDIDATE['checkpoint_bytes'])
+(REPO/'BaseTrained/model_config.json').write_text(CANDIDATE['model_config_bytes'])
 assert {p.name:sha(p) for p in (REPO/'BaseTrained').iterdir() if p.is_file()}==CANDIDATE['members_sha256']
 if JOB['phase']=='selected_ZIP':
  from canonical_package import make

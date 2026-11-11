@@ -19,6 +19,14 @@ def bind():
                     base_model_sha256=read(HERE/'protocol.json')['base_model_sha256'],gpu_main_gate_sha256=sha(HERE/'gpu_main_gate.json'))
     checkpoint_bytes=(json.dumps(checkpoint,ensure_ascii=False,indent=2)+'\n').encode()
     members.update({'model.pth':weight.read_bytes(),'checkpoint.json':checkpoint_bytes})
+    # Context uses named critic outputs in constructor order. Preserve the actual
+    # training recipe's order, even when JSON object values compare equal.
+    model_config=read(out/'main/Pmix/config.json')['policy_config']['Learner']['model_config']
+    assert model_config==json.loads(members['model_config.json'])
+    members['model_config.json']=(json.dumps(model_config,ensure_ascii=False,indent=2)+'\n').encode()
+    semantic=read(HERE/'semantic_gate.json')
+    assert semantic['status']=='CPU_actual_recipe_loss_and_feature_order_passed'
+    assert list(model_config['critic'])==semantic['context_critic_order']
     archive=make(members);folder=HERE/'candidate';folder.mkdir(exist_ok=False)
     # Settled training reservations include this export and two future final copies.
     used=sum(f.stat().st_size for base in (HERE/'gpu_runs',HERE/'gpu_failures') for f in base.rglob('*') if f.is_file())
@@ -29,6 +37,7 @@ def bind():
     result=dict(status='trained_candidate_locked_before_CPU_scores',at=stamp(),path=str(dest),zip_sha256=sha(dest),bytes=dest.stat().st_size,
                 members_sha256={n:hashlib.sha256(v).hexdigest() for n,v in members.items()},model_sha256=chosen['sha256'],checkpoint=checkpoint,
                 checkpoint_bytes=checkpoint_bytes.decode(),kernel_ref='masahirotatsuta/'+e['slug'],version=1,
+                model_config_bytes=members['model_config.json'].decode(),context_critic_order=list(model_config['critic']),
                 initial_zero_manifest=zero,gpu_main_gate_sha256=sha(HERE/'gpu_main_gate.json'),performance_improvement_confirmed=False,
                 training_raw_plus_3_exports_upper_bytes=used+3*len(archive))
     save(HERE/'candidate_binding.json',result);return result
