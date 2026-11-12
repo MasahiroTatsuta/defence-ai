@@ -1,17 +1,18 @@
 # Claude Code・別エージェントへの引き継ぎ
 
-更新日: 2026-11-10。共通ルールの正本は[AGENTS.md](../AGENTS.md)と[RULES.md](RULES.md)。
+更新日: 2026-11-12。共通ルールの正本は[AGENTS.md](../AGENTS.md)と[RULES.md](RULES.md)。
 会話の推測より、完了票・保存版・コード・SHAを優先する。
+以前の全文は[変更前原本](../experiments/2026-11-12_next-strategy-budget/AGENT_TRANSFER_before_20261112.md)に保存した。
 
 ## 最初の作業
 
-1. [HANDOFF.md](HANDOFF.md)を読み、R0維持・未完の新版実ZIP7戦・旧CPU2件の受付不明を把握する。
+1. [HANDOFF.md](HANDOFF.md)を読み、半減案不採用・R0新版実ZIP7完了・旧CPU2件の受付不明を把握する。
 2. `git status --short --untracked-files=no`を確認する。既存変更・未追跡原票・POST lockを削除しない。
 3. `python3 tools/handoff_status.py --verify-local`で小さい完了票と主要ローカル成果物を照合する。
 4. 次に行う作業を一つ決める。完了済みの`prepare.py`/`supervise.py`/`finalize.py`を状況確認目的で再実行しない。
 
 上の確認scriptはstdlib・読取り専用。MLライブラリ、Kaggle API、学習/対戦/POSTを起動しない。
-スクリプトの合格は全4356原票の再監査や提出互換性の保証ではない。
+スクリプトの合格は全原票の再監査や新しい提出互換性の保証ではない。半減研究の3,206原票は専用完了票で検査済みだが、このscriptは小さい証拠鎖と指定成果物だけを再照合する。
 
 ## 同じMacの同じ作業場所で引き継ぐ場合
 
@@ -37,7 +38,9 @@ API認証とSSH鍵は、データ転送ZIPやGitへ含めず別途設定する�
 | C0参照ZIP | `masahirotatsuta/defence-ai295` v1 Output | `helpers/c0_reference.py`が旧回収票/CRC/13memberを検査 |
 | v1.2.0 Linux wheel | private Dataset `masahirotatsuta/asrc-simulator-v120-20261105` v1 | 同名同版でもbytesが違う。9wheelのSHA/installed bytesで判定 |
 | 配布全体ZIP | ローカル `zip_data/simulator_dist_v1.2.0.zip` または正規配布 | SHA `5dbb73bb23f0e54cb33da6b42d5986ce13f72b64c60dc913581b1e9b18fff4bc` |
-| 現在のready ZIP | `submissions/learnerr0_e30_20261105_ready.zip` | SHA `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`、4,538,975bytes/13 flat |
+| 現在のready ZIP | `submissions/learnerr0_v120_20261112_ready.zip` | SHA `62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13`、4,538,975bytes/13 flat。11/5・11/11と同一bytes、新版実ZIP7完了 |
+| 不採用の半減候補 | `experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip`、Source615 v1 Output | ZIP SHA `1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff`。提出用と取り違えない |
+| 半減研究の最終レビュー | `experiments/2026-11-12_half-performance/artifacts/half_residual_20261112_final_review.zip` | SHA `9c3c9356b014655126758defd482bca80e18a8457fa9d382b1e4fe4be6ea3bed`、8,336,231bytes |
 | 全原票・seed監査原本 | 元Macの`experiments/`、または対応Kaggle保存版Output | 各`inventory.json`/完了票/SHA。失敗版も保持 |
 
 `kaggle_nb/fetch_kernel.py --help`で既存回収器の使い方を確認する。回収先は新しい場所にし、
@@ -47,25 +50,20 @@ InputとGitの取得だけで、過去の完全seed監査や全原票検査を�
 
 ## 再開の優先順位
 
-**第一候補: 固定R0のv1.2.0実ZIP7戦。** 元設計の `final_zip` カード7件と予約seed
-`27853000..27853006`、H4/BM/C0両色＋同型戦を確認する。最初1戦を全回収後だけ残6へ進む。
-R0自体のbytesを変えない。新しい最終ZIP用runner/回収器/独立検査はまだ未接続。
-資源30や探索を、新seedの実ZIP7戦の代わりに数えない。
+**第一候補: 任務失敗の保存軌跡診断D0。** [原因整理](../experiments/2026-11-12_next-strategy-budget/cause_review.md)と[全工程予算](../experiments/2026-11-12_next-strategy-budget/next_design.md)を読む。最大6h/64MiB/GPU0/新対戦0の設計。Source/入力と記録の有無を確認し、NN指令を実発射へ読み替えない。
 
-**第二候補: 追加学習で低下した理由の読取り診断。** 新版240戦・保存済み学習原票を利用し、
-Ctrain/Pmixの両方がR0より低いことから仮説を分ける。混合相手だけやv1.2.0だけを原因と断定しない。
-採否やseedを後から変えず、再学習は診断と全工程予算の設計から始める。
+**構造候補: 単一残差N1。** 2時間学習から全回収/独立追試/実ZIPまで76h40m、追加GPU4h、旧込み24h33m06秒。現22h/元期限では実行不可。25hへの変更案は承認済みではない。保持再配分後16GiB内の設計も未発効。残GPUだけを見て25分学習へ短縮しない。
 
-既存の探索240 runnerは完了済みで、新たに起動する対象ではない。独立追試540は候補なしで未起動。
-その失敗条件を無視して、別候補へ差し替えたり追試を開始しない。
+今後の[作戦・学習案リスト](STRATEGY_BACKLOG.md)には優先度・既試行との差・初回検証・停止条件を記載した。Pmix/O1/半減等の不採用を未試行扱いしない。
+半減のSource615/native12→資源20→探索160→R0実ZIP7は全199戦error0で完了。旧探索240を含む完了済みrunnerは起動しない。不採用による未開始追試へ別候補を差し込まず、未使用予約seedも流用しない。
 
 ## 時計・予算・自動化
 
 - 全体192hの起点は `2026-11-06T02:57:41.860551+00:00`。
   絶対期限は `2026-11-14T02:57:41.860551+00:00`（JST 11/14 11:57:41）。移行・再起動で戻さない。
-- 旧GPU消費込み64,219.225秒/79,200秒（22h）、残14,980.775秒。追加3h×2群は残枠に入らない。
-- 全将来の論理保持予約17,152,643,825bytes/17,179,869,184bytes（16GiB）。
-  旧nativeの失敗・重複34,905,516bytes/共有128MiBを継承。旧予算・STOP・原本を変更しない。
+- 旧GPU消費込み73,986.009秒/79,200秒（22h）、残5,213.991秒。11/12のquota GETでも予約0を確認。quota窓が変わっても研究の既消費を消さない。
+- 直近完了工程の予約17,032,057,585bytesに、今回の分析/引き継ぎ32MiBを加えた現予約は17,065,612,017bytes/16GiB。
+  N1の未発効再配分案は16,995,357,425bytes。提案額を現在の空き枠や実行許可へ変換しない。旧予算・STOP・失敗/重複原本を保持する。
 - 192h/段階期限/将来分予約を再点検してから新工程を実行する。残余を新しい上限と誤認しない。
 - 監視は30秒API/SSE/300秒無進捗対応・全回収の低負荷script。正常待機でモデルを定期起床させない。
 - 上限やsource/seed/前段全回収ゲートをエラー回避のために緩めない。
@@ -73,7 +71,7 @@ Ctrain/Pmixの両方がR0より低いことから仮説を分ける。混合相�
 ## 旧494/495だけは受付不明
 
 `experiments/2026-11-02_pmix-live-backend/watch_detached_cpu.py`が独立監視中。
-2026-11-10確認ではPID22016、`detached_monitor_state.json`の`last_poll_utc`が更新されていた。
+直近の引き継ぎ確認ではPID22016。`tools/handoff_status.py`で現在のprocessとstateを読み取る。
 PIDの数値だけで稼働や終端を断定せず、実processの引数・state・最終応答時刻を確認する。
 別マシンへprocessは移らない。元の監視を維持するか、同時起動を避けて引き継ぐ。
 受付不明のCPU2予約を、勝手に空きや終端へ変換しない。
@@ -83,8 +81,8 @@ PIDの数値だけで稼働や終端を断定せず、実processの引数・stat
 
 ## 引き継ぎ時点の未コミット変更
 
-2026-11-10開始時には古い`api_rate.json`と`terminal_cache.json`3件、`submissions/log.md`が変更されていた。
-運用cacheは上書き/取消しをしない。投稿ログの既存追記は内容確認後に保存する。
+2026-11-12開始時には古い`api_rate.json`1件と`terminal_cache.json`4件が変更されていた。
+運用cacheは上書き/取消しをしない。投稿ログへの既存追記も保持する。
 大量の未追跡原票はローカルに保持し、`git add .`で一括公開しない。
 
 GitHubの同期方法・公開対象・監査結果は `experiments/2026-11-10_agent-handoff/` の記録を参照する。
