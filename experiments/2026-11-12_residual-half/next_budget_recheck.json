@@ -1,0 +1,52 @@
+{
+  "status": "post_native_future_budget_proposal_not_released",
+  "at": "2026-11-12T05:30:03.738016+00:00",
+  "global_deadline_utc": "2026-11-14T02:57:41.860551+00:00",
+  "native_completion_present": true,
+  "CPU_jobs_normal": 73,
+  "CPU_retry_jobs_max": 1,
+  "CPU_matches_normal": 547,
+  "CPU_matches_upper": 555,
+  "allocations_MiB": {
+    "resource20": 64,
+    "exploration160": 501,
+    "confirmation360": 1126,
+    "actual_ZIP7": 23,
+    "final_exports": 32,
+    "metadata": 16,
+    "one_CPU_retry": 25
+  },
+  "new_future_reserved_bytes": 1873805312,
+  "global_reserved_upper_bytes": 17032057585,
+  "cap_bytes": 17179869184,
+  "prior_exploration_keep_bytes": 134217728,
+  "prior_exploration_actual_bytes": 116972247,
+  "old_ledgers_unchanged": true,
+  "wall_hours": {
+    "resource20": "2",
+    "exploration160": "9",
+    "confirmation360": "18",
+    "actual_ZIP7": "5",
+    "audit_export": "2.666666666666666666666666667",
+    "normal_queue": "2",
+    "one_retry_with_queue_recovery": "6"
+  },
+  "total_future_hours": "44.66666666666666666666666667",
+  "latest_future_start_utc": "2026-11-12T06:17:41.860551+00:00",
+  "latest_future_start_JST": "2026-11-12T15:17:41.860551+09:00",
+  "deadline_fit_now": true,
+  "new_GPU": 0,
+  "performance_launch_ready": false,
+  "resource_launch_ready": false,
+  "changes_from_prior_proposal": [
+    "future CPU retry maximum 2 -> 1; all future job leases capped16200s (old maximum21000); new1.5x resource forecast must fit; reserve4.5h lease+1.5h queue/recovery",
+    "Source/implementation/native already completed are not reserved a second time; full stage140MiB still retained"
+  ],
+  "blockers": [
+    "native12 all raw independent audit",
+    "future runner and 73 fixed jobs must be frozen and checked",
+    "resource20 must newly pass 1.5x time/byte/session/nonmatch/remaining-deadline gates",
+    "live slots/Input/quota and seed reservation binding must be rechecked before POST"
+  ],
+  "adoption_unchanged": "both B26/A25 positive2SE and one-sidedp<=.025; no color negative2SE; separate20/45 seed stages; no old/resource pooling"
+}

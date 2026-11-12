@@ -1,6 +1,20 @@
 # 現在地・再開手順
 
-更新: 2026-11-12 JST。
+## 半減候補の現在地（2026-11-12）
+
+Source615 v1・84seed予約・CPU契約94観測・native12戦を全回収/独立検査。287原票12,446,437bytes、最大行動0.877765秒、生成＋初回0.905749秒、RSS1,039,204,352bytes。重み339テンソルのSHA不変、補正上限0.5→0.25だけ変更。正式選択R0、性能改善未確認。
+
+[検証結果](../experiments/2026-11-12_residual-half/result.md) / [検証成果ZIP票](../experiments/2026-11-12_residual-half/final_artifact.json)。完了済み親runnerを再起動しない。
+
+外出中の継続指示により、後続を[half-performance](../experiments/2026-11-12_half-performance/README.md)へ接続。`prepare_run.py` PID56501、`main.py`子processが資源20→探索160→通過時追試360→実ZIP7→独立監査/exportをscript処理。先頭622 v1は05:30:47 UTC受付。モデルの定期確認なし、新エラー/全工程完了だけイベント通知。
+
+通常73CPUjob/547戦、後続retry最大1job/8戦、最大lease16200秒（元21000秒から厳格化）。新資源1.5倍予測が探索9h/追試18h/各job/case3MiB/全期限へ収まるまで性能へ進めない。統計・公式制限は維持。全保持17,032,057,585bytes/16GiB、GPU追加0/累計73,986.009秒、元期限11/14 11:57:41 JST。
+
+実状態は同rootの`live/comparison_state.json`、`live/*error*.json`、`comparison_runs/*/recovery_done.json`。全完了は`completion.json`/`final_artifact.json`まで未認定。途中でrunnerを重複起動しない。旧494/495別監視・CPU2予約は維持。
+
+以下は今回開始前の記録。
+
+更新: 2026-11-12T05:32:55.526865+00:00。
 
 状況依存残差研究の最終選択: **R0**。実ZIP7戦合格、競技投稿なし。
 
