@@ -91,3 +91,5 @@
 2026-11-11 状況依存残差研究: R0を選択。v1.2.0実ZIP7戦合格、learnerr0_v120_20261111_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿は未実施。
 
 2026-11-11 状況依存残差研究: R0を選択。v1.2.0実ZIP7戦合格、learnerr0_v120_20261111_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿は未実施。
+
+2026-11-12 半減候補比較: R0、実ZIP7合格、learnerr0_v120_20261112_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿なし。
