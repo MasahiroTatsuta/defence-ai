@@ -8,6 +8,7 @@ if __name__=='__main__':
   if done.exists():print(json.dumps(dict(event='all_native_resource_complete',receipt=str(done))),flush=True);break
   errors=[HERE/'live'/name for name in ('error.json','gate_error.json','post_error.json')]
   found=[str(p) for p in errors if p.exists()]
+  found += [str(p) for p in (HERE/'runs').glob('*/recovery_error.json') if not (p.parent/'recovery_done.json').exists()]
   if found:print(json.dumps(dict(event='new_unresolved_error',receipts=found)),flush=True);break
   state=HERE/'live/state.json'
   if state.exists():

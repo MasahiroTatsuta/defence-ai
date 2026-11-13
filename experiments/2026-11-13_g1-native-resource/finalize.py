@@ -47,7 +47,8 @@ G1 mode集計: `{mode}`。元R0/半減の保存軌跡上INTERCEPT0と今回の�
 資源2jobは、未計測のH4/BenchMark相手Policy出力を同形式で読んだpost-match検査器の型エラーで中断した。Agent/recorder/NNは変更せず、計測対象のActorだけをjoinする検査器修正を行った。
 完走して全検査済みの2対4戦を親error jobから独立確定し、対の揃わなかったH4赤/BM赤の旧R0各1戦は主集計へ加算しない。未着手8戦を通常continuation、H4赤/BM赤のR0/G1計4戦を予約済み1回のretry jobで同CPUに揃えた。
 全原票・親job error状態・旧検査器を保持し、得点で採用試合を選んでいない。実完走{c['physical_completed_matches']}戦、主32戦以外{c['extra_completed_not_in_primary']}戦は別保持。CPU retryは1job/4戦（既実行の重複は2戦）で元最大8戦以内。normal Resource旧86MiBから旧失敗原本16＋Resource0 18＋通常継続34=68MiBへ別精算し、retry36MiBと全320MiB/元期限を維持した。
-途中jobをsuccessへ書き換えず、complete済みの対だけを証拠付きで確定した。継続の追加1POSTは既存metadata/queue予算内、全pilotのPOST上限13（Source2＋native/resource11）。attempt一覧は独立検査票に保持する。
+管理用complete-prefixを誤って起動した665は、Notebook予算0秒で試合開始前に停止。全12原票119971bytesを2MiB上界の別回収contextで回収し、元execution/POST lockは変更していない。scheduler/launcher両方へ管理グループ起動拒否を追加。追加2MiBを未使用normal resource枠から充当し、normal70MiB/旧86MiB内・全320MiB/元期限は不変。665の実対戦0を主32戦へ加算しない。
+途中jobをsuccessへ書き換えず、complete済みの対だけを証拠付きで確定した。継続の追加1POSTは既存metadata/queue予算内、全pilotのPOST上限14（Source2＋native/resource12、うち管理グループ665は実対戦0）。attempt一覧は独立検査票に保持する。
 
 前半320MiBの既存予約を継承し、全保持{current_global}bytes/16GiB（公開パッチ回収4MiBを別加算）、追加GPU/学習/Source公開/競技投稿0。
 margin16MiBをレビューexportへ振り替えたが総予約を増やしていない。全原票本体をローカル実験dirへ保持し、レビューZIPはコード・全SHA一覧・小さい検査票・G1候補・選択R0を含む。
@@ -70,6 +71,8 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  for f in HERE.glob('*.json'):
   if f.name not in ('completion.json','artifact_manifest.json','git_receipt.json'):files['metadata/'+f.name]=f
  for name in ('result.md','README.md','seed_audit.json.gz','g1_native_helpers.zip'):files['study/'+name]=HERE/name
+ for f in (HERE/'before_virtual_group_fix').glob('*'):
+  if f.is_file():files['before_virtual_group_fix/'+f.name]=f
  for f in (HERE/'instrument_v1').rglob('*'):
   if f.is_file() and f.suffix in ('.py','.json','.zip'):files['instrument_v1/'+str(f.relative_to(HERE/'instrument_v1'))]=f
  for f in (HERE/'host_verify_before_float_fix').glob('*'):

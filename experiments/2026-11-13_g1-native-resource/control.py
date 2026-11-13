@@ -59,7 +59,7 @@ def main():
      if j['id'] not in accepted:target=(next(x for x in jobs if x['id']==j['id']),j['serial']+1,old);break
     if target is None:
      launched={read(a/'job.json')['id'] for a in attempts}
-     ready=[j for j in jobs if j['id'] not in launched and all(n in accepted for n in j['requires'])]
+     ready=[j for j in jobs if j['id'] not in launched and j['id'] not in accepted and not j.get('already_complete',False) and all(n in accepted for n in j['requires'])]
      if ready:target=(ready[0],ready[0].get('planned_serial',1),None)
     if target:
      j,serial,old=target

@@ -22,6 +22,7 @@ def preserve_unposted(attempt):
 def post(job,serial=1):
     release=read(HERE/'release.json')
     assert job in read(HERE/'plan.json')['jobs']
+    assert not job.get('already_complete',False) and job['session_seconds']>0 and job['cards'],'virtual/empty/completed groups cannot POST'
     for n,h in release['files_sha256'].items():assert sha(HERE/n)==h,n
     assert datetime.now(timezone.utc)<datetime.fromisoformat(read(HERE/'clock.json')['deadline_utc'])
     assert shutil.disk_usage(HERE).free>=12*1024**3
