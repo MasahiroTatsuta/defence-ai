@@ -2,6 +2,14 @@
 
 更新: 2026-11-13 JST。
 
+**G1の期限内性能比較を17hへ再設計。実行/POSTは未開始、最終選択はR0。** [新正本](../experiments/2026-11-13_g1-deadline-performance/design.md) / [全工程票](../experiments/2026-11-13_g1-deadline-performance/full_pipeline_budget.json)。探索160＋独立360は新資源実測×1.5でも理想3並列/固定費0で23.8965h、元期限へ入らない。追試を削って採用せず、探索160と全回収/独立監査・同一R0最終出力だけを行う。有望でもG1は未確認/未採用、独立360とG1実ZIP7は未解放。
+
+新票は準備1h＋探索8波12h＋追加受付待ち2h＋異常原票回収.5h＋最終監査1h＋出力.5h＝17h。元期限11/14 02:57:41 UTC（11:57:41 JST）は不変。準備開始の最終時刻11/13 09:57:41 UTC（18:57:41 JST）を過ぎたらこの票で起動しない。最初に`python3 experiments/2026-11-13_g1-deadline-performance/admission.py`を実行する。これは準備前の全17hを読取り照合するだけで、起動解放しない。
+
+後続は新しい凍結探索Notebook/統計/全回収controller/最小監視を接続→変更分seed閉鎖・fresh Input/live3枠と保持/残時計確認→先頭8戦全回収→残19job最大3並列。Source655/Agent/315tensor/閾値/全160カード/既存85seed予約/元採否式は不変。先頭結果の得点で固定Nを短縮しない。正常待機はscriptのみ。旧完了controllerを再起動しない。
+
+設計8MiBだけ発効し現在16479458033bytes/16GiB。後半448MiBは未発効提案、追加後16949220081bytes（余白230649103bytes）、旧予算の精算なし。Source/CPU retryは各1消費済みで追加retry0。無応答/エラー時は予算を超えて再POSTせず原票回収とR0終了。新GPU/学習/競技投稿0。以下のnative完了時点の額/次工程記述は履歴であり、この更新を優先する。
+
 **G1 native12＋資源20の主32戦を全回収・独立検査・成果ZIP出力まで完了。提出選択は同一R0。** [結果](../experiments/2026-11-13_g1-native-resource/result.md) / [レビューZIP](../experiments/2026-11-13_g1-native-resource/artifacts/G1_native12_resource20_20261113_review.zip)。796原票27439844bytes、実完走34戦のうち不揃いだった旧R0単独2戦を主集計から除外、主32戦/全実試合error0。Source655/Agent/315テンソル/閾値/seedは不変。
 
 別幾何/状態計算・64厳密NN replay・全SHA/公式S Decimal照合が合格。担当不一致/同時複数介入0、実turn変更Red1913/Blue1692、INTERCEPT262呼出し、G1自機MWS526（guard25）は全て元NNturnを維持。最大行動.799682秒/生成初回.818710秒/RSS1092640768bytes。最大case1319270bytes×1.5=1978905bytesは性能側2MiB内だが余裕は小さい。

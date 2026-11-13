@@ -19,6 +19,7 @@ G1 = ROOT/'experiments/2026-11-13_mission-switch-design'
 G1SOURCE = ROOT/'experiments/2026-11-13_g1-source'
 G1NATIVE = ROOT/'experiments/2026-11-13_g1-native-resource'
 LATEST_PATCH = ROOT/'experiments/2026-11-13_public-latest-patch'
+G1DEADLINE = ROOT/'experiments/2026-11-13_g1-deadline-performance'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -147,6 +148,8 @@ def inspect(verify_local=False):
                 if c['native_matches']!=12 or c['resource_matches']!=20 or c['errors_in_accepted32']!=0:issues.append('G1 native/資源の件数不一致')
                 if verify_local and sha(ROOT/artifact['path'])!=artifact['sha256']:issues.append('G1 nativeレビューZIP SHA不一致')
                 result.update(current_reserved_bytes=c['global_reserved_bytes'],G1_native_resource_status=c['status'],
+                    G1_design_status='Agent_Source_native_resource_qualified_performance_pending',
+                    G1_remaining_pilot_requires_reforecast=False,
                     G1_live_native_matches=12,G1_resource_matches=20,G1_accepted_match_errors=0,G1_support=c['support'],
                     G1_new_GPU_seconds=0,G1_new_performance_samples=0,G1_Source_Agent_bytes_unchanged=True,
                     G1_current_primary_matches=32,G1_actual_completed_matches=check['physical_completed_matches'],
@@ -158,6 +161,26 @@ def inspect(verify_local=False):
                 latest_public_patch_name=summary['name'],latest_public_rating=summary['public_rating'],latest_public_details=summary['detail_record'],
                 public_patch_not_controlled_samples=True)
             if verify_local and sha(ROOT/p['artifact'])!=p['artifact_SHA256']:issues.append('最新公開パッチZIP SHA不一致')
+        if (G1DEADLINE/'full_pipeline_budget.json').exists():
+            b=read(G1DEADLINE/'full_pipeline_budget.json');a=read(G1DEADLINE/'analysis_budget.json')
+            if a['global_reserved_bytes']!=result['current_reserved_bytes']+a['additional_bytes']:issues.append('G1期限内設計の現在保持台帳不一致')
+            if b['proposed_global_reserved_bytes']!=a['global_reserved_bytes']+b['proposed_new_bytes']:issues.append('G1期限内設計の提案保持計算不一致')
+            if b['proposed_global_reserved_bytes']>b['cap_bytes']:issues.append('G1期限内設計の提案保持超過')
+            if b['launch_ready'] or b['performance_allocation_activated'] or b['G1_adoption_released']:issues.append('G1期限内設計を実行解放と誤認')
+            if b['CPU_retry_jobs_remaining']!=0 or b['Source_retry_jobs_remaining']!=0:issues.append('G1既消費retryを復活させない')
+            result.update(current_reserved_bytes=a['global_reserved_bytes'],
+                G1_deadline_design='exploration160_and_unchanged_R0_export_17h_not_launched',
+                G1_deadline_design_hours=17,G1_deadline_design_fits_now=(deadline-now).total_seconds()>=b['total_wall_seconds'],
+                G1_latest_workflow_start_utc=b['latest_workflow_start_utc'],G1_proposed_global_bytes=b['proposed_global_reserved_bytes'],
+                G1_performance_budget_activated=False,G1_performance_released=False,G1_adoption_released=False,
+                G1_native_retry_reserved=0,G1_CPU_retry_jobs_remaining=0,
+                next_work='元期限内17h票の残時計を確認し、新しい探索160 Notebook/統計/回収/最小監視を凍結接続。独立360とG1採用は未解放、R0維持')
+            if (G1DEADLINE/'completion.json').exists():
+                c=read(G1DEADLINE/'completion.json')
+                if c['status']!='deadline_performance_design_verified_exported_no_execution':issues.append('G1期限内設計の完了状態不一致')
+                for name,pin in c['verification_receipt_pins'].items():
+                    if sha(G1DEADLINE/name)!=pin:issues.append('G1期限内設計票SHA不一致: '+name)
+                if verify_local and sha(ROOT/c['artifact_path'])!=c['artifact_SHA256']:issues.append('G1期限内設計ZIP SHA不一致')
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]
@@ -179,7 +202,7 @@ def inspect(verify_local=False):
         result['legacy_watch_PIDs']=[line.split()[0] for line in ps.stdout.splitlines() if 'python' in line and 'watch_detached_cpu.py' in line]
     except (OSError,subprocess.SubprocessError): result['legacy_watch_PIDs']='unverified'
     result['issues']=issues;result['status']='passed' if not issues else 'needs_attention'
-    result['verification_scope']='immutable completion receipts and optional five selected ZIPs + D0 archive/derived tables and G1 Source receipts/selected ZIPs; not all raw-files or new native compatibility; no live quota call'
+    result['verification_scope']='immutable completion receipts, G1 deadline-design receipts, optional selected ZIPs and D0 derived tables; not all raw-files or new native compatibility; no live quota call'
     return result
 
 
