@@ -1,0 +1,1566 @@
+{
+  "status": "unreleased",
+  "jobs": [
+    {
+      "id": "source",
+      "phase": "source_contract",
+      "cards": [],
+      "requires": [],
+      "session_seconds": 7200,
+      "retention_MiB": 16
+    },
+    {
+      "id": "native_0_R0",
+      "phase": "native",
+      "cards": [
+        "native_N0_B26_Red_R0_normal",
+        "native_N0_B26_Red_R0_measured"
+      ],
+      "requires": [
+        "source"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "native_0_G1",
+      "phase": "native",
+      "cards": [
+        "native_N0_B26_Red_G1_normal",
+        "native_N0_B26_Red_G1_measured"
+      ],
+      "requires": [
+        "native_0_R0"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "native_1_R0",
+      "phase": "native",
+      "cards": [
+        "native_N1_A25_Blue_R0_normal",
+        "native_N1_A25_Blue_R0_measured"
+      ],
+      "requires": [
+        "native_0_G1"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "native_1_G1",
+      "phase": "native",
+      "cards": [
+        "native_N1_A25_Blue_G1_normal",
+        "native_N1_A25_Blue_G1_measured"
+      ],
+      "requires": [
+        "native_0_G1"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "native_2_R0",
+      "phase": "native",
+      "cards": [
+        "native_N2_self_Red_R0_normal",
+        "native_N2_self_Red_R0_measured"
+      ],
+      "requires": [
+        "native_0_G1"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "native_2_G1",
+      "phase": "native",
+      "cards": [
+        "native_N2_self_Red_G1_normal",
+        "native_N2_self_Red_G1_measured"
+      ],
+      "requires": [
+        "native_0_G1"
+      ],
+      "session_seconds": 10800,
+      "retention_MiB": 10
+    },
+    {
+      "id": "resource_0",
+      "phase": "resource",
+      "cards": [
+        "resource_R0_B26_Red_R0_normal",
+        "resource_R0_B26_Red_G1_normal",
+        "resource_R1_A25_Blue_R0_normal",
+        "resource_R1_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "native_0_R0",
+        "native_0_G1",
+        "native_1_R0",
+        "native_1_G1",
+        "native_2_R0",
+        "native_2_G1"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "resource_1",
+      "phase": "resource",
+      "cards": [
+        "resource_R2_B26_Blue_R0_normal",
+        "resource_R2_B26_Blue_G1_normal",
+        "resource_R3_A25_Red_R0_normal",
+        "resource_R3_A25_Red_G1_normal",
+        "resource_R4_H4_Red_R0_normal",
+        "resource_R4_H4_Red_G1_normal",
+        "resource_R5_H4_Blue_R0_normal",
+        "resource_R5_H4_Blue_G1_normal"
+      ],
+      "requires": [
+        "resource_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 34
+    },
+    {
+      "id": "resource_2",
+      "phase": "resource",
+      "cards": [
+        "resource_R6_BenchMark_Red_R0_normal",
+        "resource_R6_BenchMark_Red_G1_normal",
+        "resource_R7_BenchMark_Blue_R0_normal",
+        "resource_R7_BenchMark_Blue_G1_normal",
+        "resource_R8_C0_Red_R0_normal",
+        "resource_R8_C0_Red_G1_normal",
+        "resource_R9_C0_Blue_R0_normal",
+        "resource_R9_C0_Blue_G1_normal"
+      ],
+      "requires": [
+        "resource_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 34
+    },
+    {
+      "id": "exploration_0",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E0_B26_Red_R0_normal",
+        "exploration_E0_B26_Red_G1_normal",
+        "exploration_E0_B26_Blue_R0_normal",
+        "exploration_E0_B26_Blue_G1_normal",
+        "exploration_E0_A25_Red_R0_normal",
+        "exploration_E0_A25_Red_G1_normal",
+        "exploration_E0_A25_Blue_R0_normal",
+        "exploration_E0_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "resource_0",
+        "resource_1",
+        "resource_2"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_1",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E1_B26_Red_R0_normal",
+        "exploration_E1_B26_Red_G1_normal",
+        "exploration_E1_B26_Blue_R0_normal",
+        "exploration_E1_B26_Blue_G1_normal",
+        "exploration_E1_A25_Red_R0_normal",
+        "exploration_E1_A25_Red_G1_normal",
+        "exploration_E1_A25_Blue_R0_normal",
+        "exploration_E1_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_2",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E2_B26_Red_R0_normal",
+        "exploration_E2_B26_Red_G1_normal",
+        "exploration_E2_B26_Blue_R0_normal",
+        "exploration_E2_B26_Blue_G1_normal",
+        "exploration_E2_A25_Red_R0_normal",
+        "exploration_E2_A25_Red_G1_normal",
+        "exploration_E2_A25_Blue_R0_normal",
+        "exploration_E2_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_3",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E3_B26_Red_R0_normal",
+        "exploration_E3_B26_Red_G1_normal",
+        "exploration_E3_B26_Blue_R0_normal",
+        "exploration_E3_B26_Blue_G1_normal",
+        "exploration_E3_A25_Red_R0_normal",
+        "exploration_E3_A25_Red_G1_normal",
+        "exploration_E3_A25_Blue_R0_normal",
+        "exploration_E3_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_4",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E4_B26_Red_R0_normal",
+        "exploration_E4_B26_Red_G1_normal",
+        "exploration_E4_B26_Blue_R0_normal",
+        "exploration_E4_B26_Blue_G1_normal",
+        "exploration_E4_A25_Red_R0_normal",
+        "exploration_E4_A25_Red_G1_normal",
+        "exploration_E4_A25_Blue_R0_normal",
+        "exploration_E4_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_5",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E5_B26_Red_R0_normal",
+        "exploration_E5_B26_Red_G1_normal",
+        "exploration_E5_B26_Blue_R0_normal",
+        "exploration_E5_B26_Blue_G1_normal",
+        "exploration_E5_A25_Red_R0_normal",
+        "exploration_E5_A25_Red_G1_normal",
+        "exploration_E5_A25_Blue_R0_normal",
+        "exploration_E5_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_6",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E6_B26_Red_R0_normal",
+        "exploration_E6_B26_Red_G1_normal",
+        "exploration_E6_B26_Blue_R0_normal",
+        "exploration_E6_B26_Blue_G1_normal",
+        "exploration_E6_A25_Red_R0_normal",
+        "exploration_E6_A25_Red_G1_normal",
+        "exploration_E6_A25_Blue_R0_normal",
+        "exploration_E6_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_7",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E7_B26_Red_R0_normal",
+        "exploration_E7_B26_Red_G1_normal",
+        "exploration_E7_B26_Blue_R0_normal",
+        "exploration_E7_B26_Blue_G1_normal",
+        "exploration_E7_A25_Red_R0_normal",
+        "exploration_E7_A25_Red_G1_normal",
+        "exploration_E7_A25_Blue_R0_normal",
+        "exploration_E7_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_8",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E8_B26_Red_R0_normal",
+        "exploration_E8_B26_Red_G1_normal",
+        "exploration_E8_B26_Blue_R0_normal",
+        "exploration_E8_B26_Blue_G1_normal",
+        "exploration_E8_A25_Red_R0_normal",
+        "exploration_E8_A25_Red_G1_normal",
+        "exploration_E8_A25_Blue_R0_normal",
+        "exploration_E8_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_9",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E9_B26_Red_R0_normal",
+        "exploration_E9_B26_Red_G1_normal",
+        "exploration_E9_B26_Blue_R0_normal",
+        "exploration_E9_B26_Blue_G1_normal",
+        "exploration_E9_A25_Red_R0_normal",
+        "exploration_E9_A25_Red_G1_normal",
+        "exploration_E9_A25_Blue_R0_normal",
+        "exploration_E9_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_10",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E10_B26_Red_R0_normal",
+        "exploration_E10_B26_Red_G1_normal",
+        "exploration_E10_B26_Blue_R0_normal",
+        "exploration_E10_B26_Blue_G1_normal",
+        "exploration_E10_A25_Red_R0_normal",
+        "exploration_E10_A25_Red_G1_normal",
+        "exploration_E10_A25_Blue_R0_normal",
+        "exploration_E10_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_11",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E11_B26_Red_R0_normal",
+        "exploration_E11_B26_Red_G1_normal",
+        "exploration_E11_B26_Blue_R0_normal",
+        "exploration_E11_B26_Blue_G1_normal",
+        "exploration_E11_A25_Red_R0_normal",
+        "exploration_E11_A25_Red_G1_normal",
+        "exploration_E11_A25_Blue_R0_normal",
+        "exploration_E11_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_12",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E12_B26_Red_R0_normal",
+        "exploration_E12_B26_Red_G1_normal",
+        "exploration_E12_B26_Blue_R0_normal",
+        "exploration_E12_B26_Blue_G1_normal",
+        "exploration_E12_A25_Red_R0_normal",
+        "exploration_E12_A25_Red_G1_normal",
+        "exploration_E12_A25_Blue_R0_normal",
+        "exploration_E12_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_13",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E13_B26_Red_R0_normal",
+        "exploration_E13_B26_Red_G1_normal",
+        "exploration_E13_B26_Blue_R0_normal",
+        "exploration_E13_B26_Blue_G1_normal",
+        "exploration_E13_A25_Red_R0_normal",
+        "exploration_E13_A25_Red_G1_normal",
+        "exploration_E13_A25_Blue_R0_normal",
+        "exploration_E13_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_14",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E14_B26_Red_R0_normal",
+        "exploration_E14_B26_Red_G1_normal",
+        "exploration_E14_B26_Blue_R0_normal",
+        "exploration_E14_B26_Blue_G1_normal",
+        "exploration_E14_A25_Red_R0_normal",
+        "exploration_E14_A25_Red_G1_normal",
+        "exploration_E14_A25_Blue_R0_normal",
+        "exploration_E14_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_15",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E15_B26_Red_R0_normal",
+        "exploration_E15_B26_Red_G1_normal",
+        "exploration_E15_B26_Blue_R0_normal",
+        "exploration_E15_B26_Blue_G1_normal",
+        "exploration_E15_A25_Red_R0_normal",
+        "exploration_E15_A25_Red_G1_normal",
+        "exploration_E15_A25_Blue_R0_normal",
+        "exploration_E15_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_16",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E16_B26_Red_R0_normal",
+        "exploration_E16_B26_Red_G1_normal",
+        "exploration_E16_B26_Blue_R0_normal",
+        "exploration_E16_B26_Blue_G1_normal",
+        "exploration_E16_A25_Red_R0_normal",
+        "exploration_E16_A25_Red_G1_normal",
+        "exploration_E16_A25_Blue_R0_normal",
+        "exploration_E16_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_17",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E17_B26_Red_R0_normal",
+        "exploration_E17_B26_Red_G1_normal",
+        "exploration_E17_B26_Blue_R0_normal",
+        "exploration_E17_B26_Blue_G1_normal",
+        "exploration_E17_A25_Red_R0_normal",
+        "exploration_E17_A25_Red_G1_normal",
+        "exploration_E17_A25_Blue_R0_normal",
+        "exploration_E17_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_18",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E18_B26_Red_R0_normal",
+        "exploration_E18_B26_Red_G1_normal",
+        "exploration_E18_B26_Blue_R0_normal",
+        "exploration_E18_B26_Blue_G1_normal",
+        "exploration_E18_A25_Red_R0_normal",
+        "exploration_E18_A25_Red_G1_normal",
+        "exploration_E18_A25_Blue_R0_normal",
+        "exploration_E18_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "exploration_19",
+      "phase": "exploration",
+      "cards": [
+        "exploration_E19_B26_Red_R0_normal",
+        "exploration_E19_B26_Red_G1_normal",
+        "exploration_E19_B26_Blue_R0_normal",
+        "exploration_E19_B26_Blue_G1_normal",
+        "exploration_E19_A25_Red_R0_normal",
+        "exploration_E19_A25_Red_G1_normal",
+        "exploration_E19_A25_Blue_R0_normal",
+        "exploration_E19_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_0",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C0_B26_Red_R0_normal",
+        "confirmation_C0_B26_Red_G1_normal",
+        "confirmation_C0_B26_Blue_R0_normal",
+        "confirmation_C0_B26_Blue_G1_normal",
+        "confirmation_C0_A25_Red_R0_normal",
+        "confirmation_C0_A25_Red_G1_normal",
+        "confirmation_C0_A25_Blue_R0_normal",
+        "confirmation_C0_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "exploration_0",
+        "exploration_1",
+        "exploration_2",
+        "exploration_3",
+        "exploration_4",
+        "exploration_5",
+        "exploration_6",
+        "exploration_7",
+        "exploration_8",
+        "exploration_9",
+        "exploration_10",
+        "exploration_11",
+        "exploration_12",
+        "exploration_13",
+        "exploration_14",
+        "exploration_15",
+        "exploration_16",
+        "exploration_17",
+        "exploration_18",
+        "exploration_19"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_1",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C1_B26_Red_R0_normal",
+        "confirmation_C1_B26_Red_G1_normal",
+        "confirmation_C1_B26_Blue_R0_normal",
+        "confirmation_C1_B26_Blue_G1_normal",
+        "confirmation_C1_A25_Red_R0_normal",
+        "confirmation_C1_A25_Red_G1_normal",
+        "confirmation_C1_A25_Blue_R0_normal",
+        "confirmation_C1_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_2",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C2_B26_Red_R0_normal",
+        "confirmation_C2_B26_Red_G1_normal",
+        "confirmation_C2_B26_Blue_R0_normal",
+        "confirmation_C2_B26_Blue_G1_normal",
+        "confirmation_C2_A25_Red_R0_normal",
+        "confirmation_C2_A25_Red_G1_normal",
+        "confirmation_C2_A25_Blue_R0_normal",
+        "confirmation_C2_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_3",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C3_B26_Red_R0_normal",
+        "confirmation_C3_B26_Red_G1_normal",
+        "confirmation_C3_B26_Blue_R0_normal",
+        "confirmation_C3_B26_Blue_G1_normal",
+        "confirmation_C3_A25_Red_R0_normal",
+        "confirmation_C3_A25_Red_G1_normal",
+        "confirmation_C3_A25_Blue_R0_normal",
+        "confirmation_C3_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_4",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C4_B26_Red_R0_normal",
+        "confirmation_C4_B26_Red_G1_normal",
+        "confirmation_C4_B26_Blue_R0_normal",
+        "confirmation_C4_B26_Blue_G1_normal",
+        "confirmation_C4_A25_Red_R0_normal",
+        "confirmation_C4_A25_Red_G1_normal",
+        "confirmation_C4_A25_Blue_R0_normal",
+        "confirmation_C4_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_5",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C5_B26_Red_R0_normal",
+        "confirmation_C5_B26_Red_G1_normal",
+        "confirmation_C5_B26_Blue_R0_normal",
+        "confirmation_C5_B26_Blue_G1_normal",
+        "confirmation_C5_A25_Red_R0_normal",
+        "confirmation_C5_A25_Red_G1_normal",
+        "confirmation_C5_A25_Blue_R0_normal",
+        "confirmation_C5_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_6",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C6_B26_Red_R0_normal",
+        "confirmation_C6_B26_Red_G1_normal",
+        "confirmation_C6_B26_Blue_R0_normal",
+        "confirmation_C6_B26_Blue_G1_normal",
+        "confirmation_C6_A25_Red_R0_normal",
+        "confirmation_C6_A25_Red_G1_normal",
+        "confirmation_C6_A25_Blue_R0_normal",
+        "confirmation_C6_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_7",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C7_B26_Red_R0_normal",
+        "confirmation_C7_B26_Red_G1_normal",
+        "confirmation_C7_B26_Blue_R0_normal",
+        "confirmation_C7_B26_Blue_G1_normal",
+        "confirmation_C7_A25_Red_R0_normal",
+        "confirmation_C7_A25_Red_G1_normal",
+        "confirmation_C7_A25_Blue_R0_normal",
+        "confirmation_C7_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_8",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C8_B26_Red_R0_normal",
+        "confirmation_C8_B26_Red_G1_normal",
+        "confirmation_C8_B26_Blue_R0_normal",
+        "confirmation_C8_B26_Blue_G1_normal",
+        "confirmation_C8_A25_Red_R0_normal",
+        "confirmation_C8_A25_Red_G1_normal",
+        "confirmation_C8_A25_Blue_R0_normal",
+        "confirmation_C8_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_9",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C9_B26_Red_R0_normal",
+        "confirmation_C9_B26_Red_G1_normal",
+        "confirmation_C9_B26_Blue_R0_normal",
+        "confirmation_C9_B26_Blue_G1_normal",
+        "confirmation_C9_A25_Red_R0_normal",
+        "confirmation_C9_A25_Red_G1_normal",
+        "confirmation_C9_A25_Blue_R0_normal",
+        "confirmation_C9_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_10",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C10_B26_Red_R0_normal",
+        "confirmation_C10_B26_Red_G1_normal",
+        "confirmation_C10_B26_Blue_R0_normal",
+        "confirmation_C10_B26_Blue_G1_normal",
+        "confirmation_C10_A25_Red_R0_normal",
+        "confirmation_C10_A25_Red_G1_normal",
+        "confirmation_C10_A25_Blue_R0_normal",
+        "confirmation_C10_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_11",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C11_B26_Red_R0_normal",
+        "confirmation_C11_B26_Red_G1_normal",
+        "confirmation_C11_B26_Blue_R0_normal",
+        "confirmation_C11_B26_Blue_G1_normal",
+        "confirmation_C11_A25_Red_R0_normal",
+        "confirmation_C11_A25_Red_G1_normal",
+        "confirmation_C11_A25_Blue_R0_normal",
+        "confirmation_C11_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_12",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C12_B26_Red_R0_normal",
+        "confirmation_C12_B26_Red_G1_normal",
+        "confirmation_C12_B26_Blue_R0_normal",
+        "confirmation_C12_B26_Blue_G1_normal",
+        "confirmation_C12_A25_Red_R0_normal",
+        "confirmation_C12_A25_Red_G1_normal",
+        "confirmation_C12_A25_Blue_R0_normal",
+        "confirmation_C12_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_13",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C13_B26_Red_R0_normal",
+        "confirmation_C13_B26_Red_G1_normal",
+        "confirmation_C13_B26_Blue_R0_normal",
+        "confirmation_C13_B26_Blue_G1_normal",
+        "confirmation_C13_A25_Red_R0_normal",
+        "confirmation_C13_A25_Red_G1_normal",
+        "confirmation_C13_A25_Blue_R0_normal",
+        "confirmation_C13_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_14",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C14_B26_Red_R0_normal",
+        "confirmation_C14_B26_Red_G1_normal",
+        "confirmation_C14_B26_Blue_R0_normal",
+        "confirmation_C14_B26_Blue_G1_normal",
+        "confirmation_C14_A25_Red_R0_normal",
+        "confirmation_C14_A25_Red_G1_normal",
+        "confirmation_C14_A25_Blue_R0_normal",
+        "confirmation_C14_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_15",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C15_B26_Red_R0_normal",
+        "confirmation_C15_B26_Red_G1_normal",
+        "confirmation_C15_B26_Blue_R0_normal",
+        "confirmation_C15_B26_Blue_G1_normal",
+        "confirmation_C15_A25_Red_R0_normal",
+        "confirmation_C15_A25_Red_G1_normal",
+        "confirmation_C15_A25_Blue_R0_normal",
+        "confirmation_C15_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_16",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C16_B26_Red_R0_normal",
+        "confirmation_C16_B26_Red_G1_normal",
+        "confirmation_C16_B26_Blue_R0_normal",
+        "confirmation_C16_B26_Blue_G1_normal",
+        "confirmation_C16_A25_Red_R0_normal",
+        "confirmation_C16_A25_Red_G1_normal",
+        "confirmation_C16_A25_Blue_R0_normal",
+        "confirmation_C16_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_17",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C17_B26_Red_R0_normal",
+        "confirmation_C17_B26_Red_G1_normal",
+        "confirmation_C17_B26_Blue_R0_normal",
+        "confirmation_C17_B26_Blue_G1_normal",
+        "confirmation_C17_A25_Red_R0_normal",
+        "confirmation_C17_A25_Red_G1_normal",
+        "confirmation_C17_A25_Blue_R0_normal",
+        "confirmation_C17_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_18",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C18_B26_Red_R0_normal",
+        "confirmation_C18_B26_Red_G1_normal",
+        "confirmation_C18_B26_Blue_R0_normal",
+        "confirmation_C18_B26_Blue_G1_normal",
+        "confirmation_C18_A25_Red_R0_normal",
+        "confirmation_C18_A25_Red_G1_normal",
+        "confirmation_C18_A25_Blue_R0_normal",
+        "confirmation_C18_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_19",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C19_B26_Red_R0_normal",
+        "confirmation_C19_B26_Red_G1_normal",
+        "confirmation_C19_B26_Blue_R0_normal",
+        "confirmation_C19_B26_Blue_G1_normal",
+        "confirmation_C19_A25_Red_R0_normal",
+        "confirmation_C19_A25_Red_G1_normal",
+        "confirmation_C19_A25_Blue_R0_normal",
+        "confirmation_C19_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_20",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C20_B26_Red_R0_normal",
+        "confirmation_C20_B26_Red_G1_normal",
+        "confirmation_C20_B26_Blue_R0_normal",
+        "confirmation_C20_B26_Blue_G1_normal",
+        "confirmation_C20_A25_Red_R0_normal",
+        "confirmation_C20_A25_Red_G1_normal",
+        "confirmation_C20_A25_Blue_R0_normal",
+        "confirmation_C20_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_21",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C21_B26_Red_R0_normal",
+        "confirmation_C21_B26_Red_G1_normal",
+        "confirmation_C21_B26_Blue_R0_normal",
+        "confirmation_C21_B26_Blue_G1_normal",
+        "confirmation_C21_A25_Red_R0_normal",
+        "confirmation_C21_A25_Red_G1_normal",
+        "confirmation_C21_A25_Blue_R0_normal",
+        "confirmation_C21_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_22",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C22_B26_Red_R0_normal",
+        "confirmation_C22_B26_Red_G1_normal",
+        "confirmation_C22_B26_Blue_R0_normal",
+        "confirmation_C22_B26_Blue_G1_normal",
+        "confirmation_C22_A25_Red_R0_normal",
+        "confirmation_C22_A25_Red_G1_normal",
+        "confirmation_C22_A25_Blue_R0_normal",
+        "confirmation_C22_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_23",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C23_B26_Red_R0_normal",
+        "confirmation_C23_B26_Red_G1_normal",
+        "confirmation_C23_B26_Blue_R0_normal",
+        "confirmation_C23_B26_Blue_G1_normal",
+        "confirmation_C23_A25_Red_R0_normal",
+        "confirmation_C23_A25_Red_G1_normal",
+        "confirmation_C23_A25_Blue_R0_normal",
+        "confirmation_C23_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_24",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C24_B26_Red_R0_normal",
+        "confirmation_C24_B26_Red_G1_normal",
+        "confirmation_C24_B26_Blue_R0_normal",
+        "confirmation_C24_B26_Blue_G1_normal",
+        "confirmation_C24_A25_Red_R0_normal",
+        "confirmation_C24_A25_Red_G1_normal",
+        "confirmation_C24_A25_Blue_R0_normal",
+        "confirmation_C24_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_25",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C25_B26_Red_R0_normal",
+        "confirmation_C25_B26_Red_G1_normal",
+        "confirmation_C25_B26_Blue_R0_normal",
+        "confirmation_C25_B26_Blue_G1_normal",
+        "confirmation_C25_A25_Red_R0_normal",
+        "confirmation_C25_A25_Red_G1_normal",
+        "confirmation_C25_A25_Blue_R0_normal",
+        "confirmation_C25_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_26",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C26_B26_Red_R0_normal",
+        "confirmation_C26_B26_Red_G1_normal",
+        "confirmation_C26_B26_Blue_R0_normal",
+        "confirmation_C26_B26_Blue_G1_normal",
+        "confirmation_C26_A25_Red_R0_normal",
+        "confirmation_C26_A25_Red_G1_normal",
+        "confirmation_C26_A25_Blue_R0_normal",
+        "confirmation_C26_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_27",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C27_B26_Red_R0_normal",
+        "confirmation_C27_B26_Red_G1_normal",
+        "confirmation_C27_B26_Blue_R0_normal",
+        "confirmation_C27_B26_Blue_G1_normal",
+        "confirmation_C27_A25_Red_R0_normal",
+        "confirmation_C27_A25_Red_G1_normal",
+        "confirmation_C27_A25_Blue_R0_normal",
+        "confirmation_C27_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_28",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C28_B26_Red_R0_normal",
+        "confirmation_C28_B26_Red_G1_normal",
+        "confirmation_C28_B26_Blue_R0_normal",
+        "confirmation_C28_B26_Blue_G1_normal",
+        "confirmation_C28_A25_Red_R0_normal",
+        "confirmation_C28_A25_Red_G1_normal",
+        "confirmation_C28_A25_Blue_R0_normal",
+        "confirmation_C28_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_29",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C29_B26_Red_R0_normal",
+        "confirmation_C29_B26_Red_G1_normal",
+        "confirmation_C29_B26_Blue_R0_normal",
+        "confirmation_C29_B26_Blue_G1_normal",
+        "confirmation_C29_A25_Red_R0_normal",
+        "confirmation_C29_A25_Red_G1_normal",
+        "confirmation_C29_A25_Blue_R0_normal",
+        "confirmation_C29_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_30",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C30_B26_Red_R0_normal",
+        "confirmation_C30_B26_Red_G1_normal",
+        "confirmation_C30_B26_Blue_R0_normal",
+        "confirmation_C30_B26_Blue_G1_normal",
+        "confirmation_C30_A25_Red_R0_normal",
+        "confirmation_C30_A25_Red_G1_normal",
+        "confirmation_C30_A25_Blue_R0_normal",
+        "confirmation_C30_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_31",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C31_B26_Red_R0_normal",
+        "confirmation_C31_B26_Red_G1_normal",
+        "confirmation_C31_B26_Blue_R0_normal",
+        "confirmation_C31_B26_Blue_G1_normal",
+        "confirmation_C31_A25_Red_R0_normal",
+        "confirmation_C31_A25_Red_G1_normal",
+        "confirmation_C31_A25_Blue_R0_normal",
+        "confirmation_C31_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_32",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C32_B26_Red_R0_normal",
+        "confirmation_C32_B26_Red_G1_normal",
+        "confirmation_C32_B26_Blue_R0_normal",
+        "confirmation_C32_B26_Blue_G1_normal",
+        "confirmation_C32_A25_Red_R0_normal",
+        "confirmation_C32_A25_Red_G1_normal",
+        "confirmation_C32_A25_Blue_R0_normal",
+        "confirmation_C32_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_33",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C33_B26_Red_R0_normal",
+        "confirmation_C33_B26_Red_G1_normal",
+        "confirmation_C33_B26_Blue_R0_normal",
+        "confirmation_C33_B26_Blue_G1_normal",
+        "confirmation_C33_A25_Red_R0_normal",
+        "confirmation_C33_A25_Red_G1_normal",
+        "confirmation_C33_A25_Blue_R0_normal",
+        "confirmation_C33_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_34",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C34_B26_Red_R0_normal",
+        "confirmation_C34_B26_Red_G1_normal",
+        "confirmation_C34_B26_Blue_R0_normal",
+        "confirmation_C34_B26_Blue_G1_normal",
+        "confirmation_C34_A25_Red_R0_normal",
+        "confirmation_C34_A25_Red_G1_normal",
+        "confirmation_C34_A25_Blue_R0_normal",
+        "confirmation_C34_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_35",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C35_B26_Red_R0_normal",
+        "confirmation_C35_B26_Red_G1_normal",
+        "confirmation_C35_B26_Blue_R0_normal",
+        "confirmation_C35_B26_Blue_G1_normal",
+        "confirmation_C35_A25_Red_R0_normal",
+        "confirmation_C35_A25_Red_G1_normal",
+        "confirmation_C35_A25_Blue_R0_normal",
+        "confirmation_C35_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_36",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C36_B26_Red_R0_normal",
+        "confirmation_C36_B26_Red_G1_normal",
+        "confirmation_C36_B26_Blue_R0_normal",
+        "confirmation_C36_B26_Blue_G1_normal",
+        "confirmation_C36_A25_Red_R0_normal",
+        "confirmation_C36_A25_Red_G1_normal",
+        "confirmation_C36_A25_Blue_R0_normal",
+        "confirmation_C36_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_37",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C37_B26_Red_R0_normal",
+        "confirmation_C37_B26_Red_G1_normal",
+        "confirmation_C37_B26_Blue_R0_normal",
+        "confirmation_C37_B26_Blue_G1_normal",
+        "confirmation_C37_A25_Red_R0_normal",
+        "confirmation_C37_A25_Red_G1_normal",
+        "confirmation_C37_A25_Blue_R0_normal",
+        "confirmation_C37_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_38",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C38_B26_Red_R0_normal",
+        "confirmation_C38_B26_Red_G1_normal",
+        "confirmation_C38_B26_Blue_R0_normal",
+        "confirmation_C38_B26_Blue_G1_normal",
+        "confirmation_C38_A25_Red_R0_normal",
+        "confirmation_C38_A25_Red_G1_normal",
+        "confirmation_C38_A25_Blue_R0_normal",
+        "confirmation_C38_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_39",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C39_B26_Red_R0_normal",
+        "confirmation_C39_B26_Red_G1_normal",
+        "confirmation_C39_B26_Blue_R0_normal",
+        "confirmation_C39_B26_Blue_G1_normal",
+        "confirmation_C39_A25_Red_R0_normal",
+        "confirmation_C39_A25_Red_G1_normal",
+        "confirmation_C39_A25_Blue_R0_normal",
+        "confirmation_C39_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_40",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C40_B26_Red_R0_normal",
+        "confirmation_C40_B26_Red_G1_normal",
+        "confirmation_C40_B26_Blue_R0_normal",
+        "confirmation_C40_B26_Blue_G1_normal",
+        "confirmation_C40_A25_Red_R0_normal",
+        "confirmation_C40_A25_Red_G1_normal",
+        "confirmation_C40_A25_Blue_R0_normal",
+        "confirmation_C40_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_41",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C41_B26_Red_R0_normal",
+        "confirmation_C41_B26_Red_G1_normal",
+        "confirmation_C41_B26_Blue_R0_normal",
+        "confirmation_C41_B26_Blue_G1_normal",
+        "confirmation_C41_A25_Red_R0_normal",
+        "confirmation_C41_A25_Red_G1_normal",
+        "confirmation_C41_A25_Blue_R0_normal",
+        "confirmation_C41_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_42",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C42_B26_Red_R0_normal",
+        "confirmation_C42_B26_Red_G1_normal",
+        "confirmation_C42_B26_Blue_R0_normal",
+        "confirmation_C42_B26_Blue_G1_normal",
+        "confirmation_C42_A25_Red_R0_normal",
+        "confirmation_C42_A25_Red_G1_normal",
+        "confirmation_C42_A25_Blue_R0_normal",
+        "confirmation_C42_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_43",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C43_B26_Red_R0_normal",
+        "confirmation_C43_B26_Red_G1_normal",
+        "confirmation_C43_B26_Blue_R0_normal",
+        "confirmation_C43_B26_Blue_G1_normal",
+        "confirmation_C43_A25_Red_R0_normal",
+        "confirmation_C43_A25_Red_G1_normal",
+        "confirmation_C43_A25_Blue_R0_normal",
+        "confirmation_C43_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "confirmation_44",
+      "phase": "confirmation",
+      "cards": [
+        "confirmation_C44_B26_Red_R0_normal",
+        "confirmation_C44_B26_Red_G1_normal",
+        "confirmation_C44_B26_Blue_R0_normal",
+        "confirmation_C44_B26_Blue_G1_normal",
+        "confirmation_C44_A25_Red_R0_normal",
+        "confirmation_C44_A25_Red_G1_normal",
+        "confirmation_C44_A25_Blue_R0_normal",
+        "confirmation_C44_A25_Blue_G1_normal"
+      ],
+      "requires": [
+        "confirmation_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 18
+    },
+    {
+      "id": "ZIP_0",
+      "phase": "ZIP",
+      "cards": [
+        "ZIP_Z0_H4_Red_selected_normal"
+      ],
+      "requires": [
+        "confirmation_0",
+        "confirmation_1",
+        "confirmation_2",
+        "confirmation_3",
+        "confirmation_4",
+        "confirmation_5",
+        "confirmation_6",
+        "confirmation_7",
+        "confirmation_8",
+        "confirmation_9",
+        "confirmation_10",
+        "confirmation_11",
+        "confirmation_12",
+        "confirmation_13",
+        "confirmation_14",
+        "confirmation_15",
+        "confirmation_16",
+        "confirmation_17",
+        "confirmation_18",
+        "confirmation_19",
+        "confirmation_20",
+        "confirmation_21",
+        "confirmation_22",
+        "confirmation_23",
+        "confirmation_24",
+        "confirmation_25",
+        "confirmation_26",
+        "confirmation_27",
+        "confirmation_28",
+        "confirmation_29",
+        "confirmation_30",
+        "confirmation_31",
+        "confirmation_32",
+        "confirmation_33",
+        "confirmation_34",
+        "confirmation_35",
+        "confirmation_36",
+        "confirmation_37",
+        "confirmation_38",
+        "confirmation_39",
+        "confirmation_40",
+        "confirmation_41",
+        "confirmation_42",
+        "confirmation_43",
+        "confirmation_44"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 4
+    },
+    {
+      "id": "ZIP_1",
+      "phase": "ZIP",
+      "cards": [
+        "ZIP_Z1_H4_Blue_selected_normal",
+        "ZIP_Z2_C0_Red_selected_normal",
+        "ZIP_Z3_C0_Blue_selected_normal",
+        "ZIP_Z4_BenchMark_Red_selected_normal",
+        "ZIP_Z5_BenchMark_Blue_selected_normal",
+        "ZIP_Z6_self_Red_selected_normal"
+      ],
+      "requires": [
+        "ZIP_0"
+      ],
+      "session_seconds": 16200,
+      "retention_MiB": 14
+    }
+  ],
+  "slot_to_seed": {
+    "N0": 27971001,
+    "N1": 27971002,
+    "N2": 27971003,
+    "R0": 27972001,
+    "R1": 27972002,
+    "R2": 27972003,
+    "R3": 27972004,
+    "R4": 27972005,
+    "R5": 27972006,
+    "R6": 27972007,
+    "R7": 27972008,
+    "R8": 27972009,
+    "R9": 27972010,
+    "E0": 27973001,
+    "E1": 27973002,
+    "E2": 27973003,
+    "E3": 27973004,
+    "E4": 27973005,
+    "E5": 27973006,
+    "E6": 27973007,
+    "E7": 27973008,
+    "E8": 27973009,
+    "E9": 27973010,
+    "E10": 27973011,
+    "E11": 27973012,
+    "E12": 27973013,
+    "E13": 27973014,
+    "E14": 27973015,
+    "E15": 27973016,
+    "E16": 27973017,
+    "E17": 27973018,
+    "E18": 27973019,
+    "E19": 27973020,
+    "C0": 27974001,
+    "C1": 27974002,
+    "C2": 27974003,
+    "C3": 27974004,
+    "C4": 27974005,
+    "C5": 27974006,
+    "C6": 27974007,
+    "C7": 27974008,
+    "C8": 27974009,
+    "C9": 27974010,
+    "C10": 27974011,
+    "C11": 27974012,
+    "C12": 27974013,
+    "C13": 27974014,
+    "C14": 27974015,
+    "C15": 27974016,
+    "C16": 27974017,
+    "C17": 27974018,
+    "C18": 27974019,
+    "C19": 27974020,
+    "C20": 27974021,
+    "C21": 27974022,
+    "C22": 27974023,
+    "C23": 27974024,
+    "C24": 27974025,
+    "C25": 27974026,
+    "C26": 27974027,
+    "C27": 27974028,
+    "C28": 27974029,
+    "C29": 27974030,
+    "C30": 27974031,
+    "C31": 27974032,
+    "C32": 27974033,
+    "C33": 27974034,
+    "C34": 27974035,
+    "C35": 27974036,
+    "C36": 27974037,
+    "C37": 27974038,
+    "C38": 27974039,
+    "C39": 27974040,
+    "C40": 27974041,
+    "C41": 27974042,
+    "C42": 27974043,
+    "C43": 27974044,
+    "C44": 27974045,
+    "Z0": 27975001,
+    "Z1": 27975002,
+    "Z2": 27975003,
+    "Z3": 27975004,
+    "Z4": 27975005,
+    "Z5": 27975006,
+    "Z6": 27975007
+  },
+  "reason": "native/resource require qualified Source and fresh execution release; 67h full pipeline does not fit original deadline"
+}
