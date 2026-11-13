@@ -15,6 +15,7 @@ PERF = ROOT/'experiments/2026-11-12_half-performance'
 NATIVE = ROOT/'experiments/2026-11-12_residual-half'
 D0 = ROOT/'experiments/2026-11-13_mission-trace-diagnostic'
 D1 = ROOT/'experiments/2026-11-13_d1-native-probe'
+G1 = ROOT/'experiments/2026-11-13_mission-switch-design'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -96,6 +97,15 @@ def inspect(verify_local=False):
                 if sha(D1/'diagnosis.json')!=complete['diagnosis_sha256']:issues.append('D1診断SHA不一致')
                 result['D1_status']=complete['status']
                 result['next_work']='D1完了。護衛MWSに依存しない任務切替を、届く味方位置/速度/敵航跡で設計し、CPU比較を予算化する'
+        if (G1/'full_pipeline_budget.json').exists():
+            g=read(G1/'full_pipeline_budget.json');p=read(G1/'pilot_budget.json');a=read(G1/'analysis_budget.json')
+            result.update(current_reserved_bytes=a['global_reserved_bytes'],G1_design_status='reference_and_budget_only_not_deployed',
+                G1_full_hours=g['total_wall_hours'],G1_pilot_hours=p['total_wall_hours'],G1_full_launch_ready=g['launch_ready'],
+                G1_full_deadline_fit_now=(deadline-now).total_seconds()>=g['total_wall_seconds'],
+                G1_pilot_deadline_fit_now=(deadline-now).total_seconds()>=p['total_wall_seconds'],
+                G1_retention_proposal_active=g['settlement_activated'],G1_numeric_seeds_reserved=False,
+                next_work='G1参照設計をAgentへ実装し、Source固定・新seed全監査・前半native/資源を接続。全67h工程は元期限に入らず未解放')
+            if g['launch_ready'] or g['settlement_activated']:issues.append('G1は未解放設計のはず')
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]

@@ -50,6 +50,9 @@ InputとGitの取得だけで、過去の完全seed監査や全原票検査を�
 
 ## 再開の優先順位
 
+**G1設計完了**: [設計・予算](../experiments/2026-11-13_mission-switch-design/design.md)。参照コードは希望方位までで、提出Agent/native接続は未実装。全80戦68600入力で担当一致、実迎撃・性能は未確認。次はG1実装/Source固定/新seed監査/前半native。前半32戦18h・320MiB、全559戦67h・1466MiB。全工程は元期限不成立、全票未発効。現在の実予約は設計32MiBだけを加えた16131330801bytes。過去のSourceや未使用予約seedを差し替え再起動しない。
+
+
 **D1完了更新**: [native確定解釈](../experiments/2026-11-13_d1-native-probe/interpretation.md)。Source649/native650〜653 v1、全8戦error0・219原票・16厳密replay。護衛MWS共有キーは6921観測すべて欠測。R0の指令33→Shot31、残2は承認待ちの被弾・死亡。相手側5件は未解明。D1を再実行せず、届く合法観測で任務切替の次案を設計する。保持予約は新精算後16097776369bytes/16GiB、GPU・絶対期限不変。以下のD0直後の記述は設計履歴。
 
 **D0/D1は完了。次は届く合法観測で任務切替を設計する。** [D0結果](../experiments/2026-11-13_mission-trace-diagnostic/result.md)、[全160戦のHTML](../experiments/2026-11-13_mission-trace-diagnostic/mission_viewer.html)、[次計測の仕様](../experiments/2026-11-13_mission-trace-diagnostic/next_probe_spec.md)を読む。全274202入力・1280機体系列・320視点83332フレームを独立検査済み。D0解析/独立検査は元6h内に完了。再開時には期限経過のため、既検証成果物の梱包だけ別の1h以内の完了処理へ移した。96MiB拘束・GPU0/新対戦0、元時計は保持。原64MiB票と追加32MiB票を別保持。
