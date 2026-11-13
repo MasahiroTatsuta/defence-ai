@@ -48,7 +48,7 @@ G1 mode集計: `{mode}`。元R0/半減の保存軌跡上INTERCEPT0と今回の�
 完走して全検査済みの2対4戦を親error jobから独立確定し、対の揃わなかったH4赤/BM赤の旧R0各1戦は主集計へ加算しない。未着手8戦を通常continuation、H4赤/BM赤のR0/G1計4戦を予約済み1回のretry jobで同CPUに揃えた。
 全原票・親job error状態・旧検査器を保持し、得点で採用試合を選んでいない。実完走{c['physical_completed_matches']}戦、主32戦以外{c['extra_completed_not_in_primary']}戦は別保持。CPU retryは1job/4戦（既実行の重複は2戦）で元最大8戦以内。normal Resource旧86MiBから旧失敗原本16＋Resource0 18＋通常継続34=68MiBへ別精算し、retry36MiBと全320MiB/元期限を維持した。
 管理用complete-prefixを誤って起動した665は、Notebook予算0秒で試合開始前に停止。全12原票119971bytesを2MiB上界の別回収contextで回収し、元execution/POST lockは変更していない。scheduler/launcher両方へ管理グループ起動拒否を追加。追加2MiBを未使用normal resource枠から充当し、normal70MiB/旧86MiB内・全320MiB/元期限は不変。665の実対戦0を主32戦へ加算しない。
-途中jobをsuccessへ書き換えず、complete済みの対だけを証拠付きで確定した。継続の追加1POSTは既存metadata/queue予算内、全pilotのPOST上限14（Source2＋native/resource12、うち管理グループ665は実対戦0）。attempt一覧は独立検査票に保持する。
+途中jobをsuccessへ書き換えず、complete済みの対だけを証拠付きで確定した。継続の追加1POSTは既存metadata/queue予算内、全pilotのPOST上限15（Source2＋native/resource13、うち管理グループ665は実対戦0）。attempt一覧は独立検査票に保持する。
 
 前半320MiBの既存予約を継承し、全保持{current_global}bytes/16GiB（公開パッチ回収4MiBを別加算）、追加GPU/学習/Source公開/競技投稿0。
 margin16MiBをレビューexportへ振り替えたが総予約を増やしていない。全原票本体をローカル実験dirへ保持し、レビューZIPはコード・全SHA一覧・小さい検査票・G1候補・選択R0を含む。
@@ -59,6 +59,7 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
 実ZIP7と探索160/独立追試360は未実行。G1候補をready扱いせず、submissions/Desktopの既存R0を変更しない。
 1.5倍の最大case {1.5*c['max_case_bytes']:.0f}bytesが性能側の厳しい2MiB上限へ収まるか: {support['strict_performance_2MiB_case_cap_1_5x_supported']}。
 全67h工程は元期限に収まらず未解放。迎撃成立だけで採用せず、B26/A25両相手正2SE・片側p<=.025・色別悪化なしと独立360戦を維持する。
+666はH4青/BM青の4戦完走後、C0読込み補助c0_reference.pyの同梱漏れで停止した。旧原票と完走2対4戦を独立確定し、既存検証済みhelperを同一SHAで追加、未着手C0赤青×R0/G1の4戦だけ通常continuationで実行した。retry追加0/同カード再試行0。666保持8MiB＋C0通常18MiBへ旧通常34MiBを別精算し、normal resource62MiB/旧86MiB内、全320MiB/元期限を維持する。
 次はこの新しい資源実測で全工程票を再計算する。時計/保持を変更する場合は旧票を保持した新しい具体案が必要で、今回の完了済みcontrollerを再起動しない。
 
 新工程のcontrol/SSE/caffeinateは終了。旧494/495の別script監視とCPU2予約は継続する。
@@ -73,6 +74,8 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  for name in ('result.md','README.md','seed_audit.json.gz','g1_native_helpers.zip'):files['study/'+name]=HERE/name
  for f in (HERE/'before_virtual_group_fix').glob('*'):
   if f.is_file():files['before_virtual_group_fix/'+f.name]=f
+ for f in (HERE/'instrument_v2').rglob('*'):
+  if f.is_file() and f.suffix in ('.py','.json','.zip'):files['instrument_v2/'+str(f.relative_to(HERE/'instrument_v2'))]=f
  for f in (HERE/'instrument_v1').rglob('*'):
   if f.is_file() and f.suffix in ('.py','.json','.zip'):files['instrument_v1/'+str(f.relative_to(HERE/'instrument_v1'))]=f
  for f in (HERE/'host_verify_before_float_fix').glob('*'):

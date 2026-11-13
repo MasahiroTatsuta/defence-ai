@@ -30,7 +30,9 @@ def freeze():
 
 
 def notebook(job,dest):
- fixed=read(HERE/'source_manifest.json');g1=fixed['G1'];base=g1['base'];spec=dict(base['spec']);spec['kernel_inputs']=spec['kernel_inputs']+['masahirotatsuta/defence-ai531','masahirotatsuta/defence-ai655']
+ fixed=read(HERE/'source_manifest.json')
+ if any(c['opponent']=='C0' for c in job['cards']):assert 'c0_reference.py' in fixed['helpers_members'],'C0 install helper must be frozen before POST'
+ g1=fixed['G1'];base=g1['base'];spec=dict(base['spec']);spec['kernel_inputs']=spec['kernel_inputs']+['masahirotatsuta/defence-ai531','masahirotatsuta/defence-ai655']
  first=template('FIRST').replace("'v120n_'","'g1n_'")
  addition="""
 helper_blob=base64.b64decode(HELPER_B64);assert hashlib.sha256(helper_blob).hexdigest()==FIXED['helpers_SHA256']
