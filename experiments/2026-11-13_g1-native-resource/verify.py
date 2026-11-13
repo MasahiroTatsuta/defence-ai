@@ -1,5 +1,5 @@
 """全API原票、32カード、公式制限、Source/NN/役割traceをHostで独立検査。"""
-import hashlib,json,lzma,sys
+import hashlib,json,lzma,sys,math
 from datetime import datetime,timezone
 from collections import Counter
 from pathlib import Path
@@ -10,6 +10,16 @@ sys.path.insert(0,str(HERE/'helpers'))
 from check_result import check
 from g1_check import verify as g1_check
 MIB=1024**2
+
+
+def same_probe_report(host,saved):
+ assert host.keys()==saved.keys()
+ for key in host:
+  if key in ('max_body_conversion_error','max_actual_last_action_error'):
+   assert math.isfinite(host[key]) and math.isfinite(saved[key]) and abs(host[key]-saved[key])<=1e-15
+   limit=2e-11 if key=='max_body_conversion_error' else 5e-7
+   assert 0<=host[key]<limit and 0<=saved[key]<limit
+  else:assert host[key]==saved[key],key
 
 
 def verify(attempt):
@@ -32,7 +42,7 @@ def verify(attempt):
   d=out/'matches'/card['card_id'];assert read(d/'card.json')==card
   assert read(d/'initial_config.json')['manager']['seed']==card['seed']
   c=check(d,card);assert c==read(d/'check.json');checks.append(c)
-  p=g1_check(d);assert p==read(d/'g1_check.json');probes.append(p)
+  p=g1_check(d);same_probe_report(p,read(d/'g1_check.json'));probes.append(p)
   manifest=read(d/'g1_probe_manifest.json')
   expected_source=fixed['G1']['spec']['candidate']['members_sha256' if card['variant']=='G1' else 'base_members_sha256']['R8ContestPyAgentSample01.py']
   assert len(manifest['modules'])==(2 if card['opponent']=='self' else 1)
