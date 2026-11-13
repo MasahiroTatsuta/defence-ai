@@ -9,6 +9,9 @@ def main():
  assert not (HERE/'completion.json').exists()
  c=read(HERE/'independent_check.json');assert c['status']=='passed' and c['native_matches']==12 and c['resource_matches']==20
  b=read(HERE/'budget.json');assert datetime.now(timezone.utc)<datetime.fromisoformat(b['stage_deadline_utc'])
+ current_global=b['global_reserved_bytes']
+ if (HERE/'external_retention_additions.json').exists():
+  extra=read(HERE/'external_retention_additions.json');assert sha(ROOT/extra['budget_path'])==extra['budget_SHA256'];current_global=extra['global_reserved_bytes'];assert current_global<=b['retention_cap_bytes']
  parent=ROOT/'experiments/2026-11-13_g1-source';carry=read(HERE/'parent_carry_inventory.json')
  for n,pin in carry.items():assert sha(ROOT/n)==pin['sha256'] and (ROOT/n).stat().st_size==pin['bytes']
  monitored=[HERE/'live/state.json']+list((HERE/'runs').glob('*/live/state.json'))
@@ -43,7 +46,7 @@ G1 mode集計: `{mode}`。元R0/半減の保存軌跡上INTERCEPT0と今回の�
 全{c['raw_files']}原票/{c['raw_bytes']}bytesをSHA再検査した。[全原票SHA](all_originals_sha256.json)、[各戦](case_summary.json)、[独立検査](independent_check.json)、[成立範囲](support_gate.json)。
 失敗/重複attemptがある場合も全回収し、主32戦へ加算しない。attempt一覧は独立検査票に保持する。
 
-前半320MiBの既存予約を継承し、全保持{b['global_reserved_bytes']}bytes/16GiB、追加GPU/学習/Source公開/競技投稿0。
+前半320MiBの既存予約を継承し、全保持{current_global}bytes/16GiB（公開パッチ回収4MiBを別加算）、追加GPU/学習/Source公開/競技投稿0。
 margin16MiBをレビューexportへ振り替えたが総予約を増やしていない。全原票本体をローカル実験dirへ保持し、レビューZIPはコード・全SHA一覧・小さい検査票・G1候補・選択R0を含む。
 元絶対期限 {b['original_deadline_utc']}、前半段階期限 {b['stage_deadline_utc']} は不変。GPU旧込み73986.009秒/22h。
 
@@ -67,6 +70,9 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  for f in (HERE/'host_verify_before_float_fix').glob('*'):
   if f.is_file():files['host_fix_history/'+f.name]=f
  for f in (HERE/'runs').glob('*/recovery_done_original_mismatch.json'):files['host_fix_history/'+f.parent.name+'/'+f.name]=f
+ patch=ROOT/'experiments/2026-11-13_public-latest-patch'
+ if (patch/'completion.json').exists():
+  for n in ('result.md','summary.json','verification.json','comparison.json','completion.json'):files['latest_public_patch/'+n]=patch/n
  for name in ('source_completion.json','candidate_manifest.json','seed_binding.json','g1_source.zip'):files['parent/'+name]=parent/name
  files['candidate/G1_candidate.zip']=parent/'G1_candidate.zip'
  files['selected_R0/learnerr0_v120_20261112_ready.zip']=ROOT/'submissions/learnerr0_v120_20261112_ready.zip'
@@ -92,7 +98,7 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  assert datetime.now(timezone.utc)<datetime.fromisoformat(b['stage_deadline_utc'])
  save(HERE/'completion.json',dict(status='G1_native12_resource20_completed_verified_exported',at=stamp(),native_matches=12,resource_matches=20,errors_in_accepted32=0,
   Source655_Agent_unchanged=True,seed_slots_used=13,new_GPU_seconds=0,learning=0,competition_submission=0,performance_samples_added=0,selected='unchanged_R0',
-  global_reserved_bytes=b['global_reserved_bytes'],actual_child_bytes=actual,actual_parent_source_bytes=b['parent_actual_bytes'],all_originals_SHA256=sha(HERE/'all_originals_sha256.json'),
+  global_reserved_bytes=current_global,actual_child_bytes=actual,actual_parent_source_bytes=b['parent_actual_bytes'],all_originals_SHA256=sha(HERE/'all_originals_sha256.json'),
   artifact_manifest_SHA256=sha(HERE/'artifact_manifest.json'),verification_receipt_pins={n:sha(HERE/n) for n in ('independent_check.json','support_gate.json','all_cases_completion.json','seed_binding.json','seed_prePOST_closure.json','watch_final_state.json','budget.json')},
   support=support,stage_deadline_utc=b['stage_deadline_utc'],original_deadline_utc=b['original_deadline_utc']))
  print(json.dumps(read(HERE/'artifact_manifest.json'),ensure_ascii=False))

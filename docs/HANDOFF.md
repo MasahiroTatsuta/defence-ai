@@ -30,6 +30,8 @@ G1実装/Source/seedは上記で完了。次は前半native/資源の実行接�
 
 提出用: `submissions/learnerr0_v120_20261112_ready.zip` とDesktop、4538975bytes/13flat/SHA62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。11/5・11/11と同一bytes、新版実ZIP7合格済み。[半減工程](../experiments/2026-11-12_half-performance/result.md)。D0レビューZIPは引き継ぎ用で、外側を競技投稿しない。
 
+[最新版公開パッチ](../experiments/2026-11-13_public-latest-patch/result.md)を追加回収。11/12 ready=1621.3889847419027、掲載4勝6敗/10明細error0、先頭recordは5勝3敗/8件で別集合。自軍3機以上残存の敗戦2/6。前11/11 readyから+11.9405750941744だが、手元4ZIPは同一R0でサーバーZIP/相手/seed/日時は未確認、G1未投稿/性能標本加算0。回収4MiBを別予約し、現在の全保持16471069425bytes/16GiB（native既存予算票はその時点の原本として維持）。
+
 [公開2原票](../experiments/2026-11-12_public-ready-patches/result.md)も回収済み。11/11 ready=1609.4484096477283・掲載4勝6敗、11/5 ready=1499.5162471186434・掲載0勝10敗。全20件error0、手元は同一R0。相手/seed/サーバーZIP/環境未照合、先頭recordと明細は別集合。
 
 **D1は完了。** 観測入口と射撃ゲートを計測してから、R0保持＋単一防衛役等の一仮説を選ぶ。[作戦一覧](STRATEGY_BACKLOG.md)。単一残差N1は全76h40m/追加GPU4h、旧込み88386.009秒。現22h/元期限では不可、25h変更案・保持再配分案は未発効。
