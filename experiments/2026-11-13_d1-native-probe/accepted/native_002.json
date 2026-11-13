@@ -1,0 +1,125 @@
+{
+  "status": "all_raw_independently_verified",
+  "job_id": "native_002",
+  "phase": "native",
+  "at": "2026-11-13T00:49:55.785624+00:00",
+  "kernel_ref": "masahirotatsuta/defence-ai651",
+  "inventory_sha256": "5daa35bbf7564a3e9b9d26a91cc89d49e3137b197a2cc6d6b2c491d7321b6fad",
+  "raw_files": 53,
+  "raw_bytes": 1539069,
+  "performance_samples_added": 0,
+  "output_root": "/Users/masahiro/dev/defence-ai/experiments/2026-11-13_d1-native-probe/runs/native_002_01/job01/recovered/files/d1n_native_002_20261113T003502Z_bbd2ec",
+  "checks": [
+    {
+      "status": "passed",
+      "card": {
+        "card_id": "native_002_normal",
+        "block_id": "native_002",
+        "phase": "native",
+        "variant": "R0",
+        "opponent": "B26",
+        "color": "Blue",
+        "seed": 27961001,
+        "mode": "normal"
+      },
+      "scores": {
+        "Blue": 0.22018181818181826,
+        "Red": 0.7798181818181817
+      },
+      "end_reason": "ELIMINATION",
+      "peak_rss_bytes": 1061634048,
+      "max_action_seconds": {
+        "Red": 0.6421230820000119,
+        "Blue": 0.403721709000024
+      },
+      "creation_plus_first_action": {
+        "Red": 0.6616092489999801,
+        "Blue": 0.4243394510000371
+      }
+    },
+    {
+      "status": "passed",
+      "card": {
+        "card_id": "native_002_measured",
+        "block_id": "native_002",
+        "phase": "native",
+        "variant": "R0",
+        "opponent": "B26",
+        "color": "Blue",
+        "seed": 27961001,
+        "mode": "measured"
+      },
+      "scores": {
+        "Blue": 0.22018181818181826,
+        "Red": 0.7798181818181817
+      },
+      "end_reason": "ELIMINATION",
+      "peak_rss_bytes": 1083629568,
+      "max_action_seconds": {
+        "Red": 0.4479678509999303,
+        "Blue": 0.4253687359999958
+      },
+      "creation_plus_first_action": {
+        "Red": 0.4671813419998898,
+        "Blue": 0.4475942069999519
+      }
+    }
+  ],
+  "probes": [
+    {
+      "status": "passed",
+      "mode": "normal",
+      "deploy_rows": 0,
+      "sensor_rows": 0,
+      "escort_views": 0,
+      "escort_sensor_keys_missing": 0,
+      "escort_MWS_key_missing": 0,
+      "escort_MWS_positive": 0,
+      "firing_first_failure_counts": {},
+      "events": {
+        "Shot": 16,
+        "Hit": 4
+      },
+      "event_counts_match_official_terminal": true,
+      "extra_native_shot_gate_evaluations": 0,
+      "external_data_used_for_Agent": false
+    },
+    {
+      "status": "passed",
+      "mode": "measured",
+      "deploy_rows": 1797,
+      "sensor_rows": 1802,
+      "escort_views": 1802,
+      "escort_sensor_keys_missing": 1802,
+      "escort_MWS_key_missing": 1802,
+      "escort_MWS_positive": 0,
+      "firing_first_failure_counts": {
+        "no_target": 1239,
+        "range": 516,
+        "command": 18,
+        "not_launchable": 16,
+        "cooldown": 8
+      },
+      "events": {
+        "Shot": 16,
+        "Hit": 4
+      },
+      "event_counts_match_official_terminal": true,
+      "extra_native_shot_gate_evaluations": 0,
+      "external_data_used_for_Agent": false
+    }
+  ],
+  "verified_matches": 2,
+  "case_bytes": [
+    672988,
+    780021
+  ],
+  "case_seconds": [
+    275.245849996,
+    315.107243357
+  ],
+  "notebook_wall_seconds": 819.2124416910001,
+  "initial_physics_equal": true,
+  "full_closed_loop_scores_equality_required": false,
+  "reason": "same-seed IRST UUID ordering can change per process; exact saved-input replay and reversible deploy AST required"
+}

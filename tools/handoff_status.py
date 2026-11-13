@@ -14,6 +14,7 @@ PLAN = ROOT/'experiments/2026-11-12_next-strategy-budget'
 PERF = ROOT/'experiments/2026-11-12_half-performance'
 NATIVE = ROOT/'experiments/2026-11-12_residual-half'
 D0 = ROOT/'experiments/2026-11-13_mission-trace-diagnostic'
+D1 = ROOT/'experiments/2026-11-13_d1-native-probe'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -82,6 +83,19 @@ def inspect(verify_local=False):
             if not archive.is_file() or sha(archive)!=diag_delivery['sha256']: issues.append('D0レビューZIP不足/SHA不一致')
             for name,pin in diagnostic['derived_file_pins'].items():
                 if not (D0/name).is_file() or sha(D0/name)!=pin: issues.append('D0派生表/HTML SHA不一致: '+name)
+        if (D1/'budget.json').exists():
+            b=read(D1/'budget.json');native=read(D1/'native_completion.json') if (D1/'native_completion.json').exists() else None
+            source=read(D1/'source_completion.json') if (D1/'source_completion.json').exists() else None
+            result.update(current_reserved_bytes=b['total_reserved_bytes'],D1_status=native['status'] if native else 'native validation in progress; completion receipt required',
+                D1_Source=source['kernel_ref'] if source else 'publication not verified',D1_new_GPU_seconds=0,D1_planned_matches=8,
+                D1_native_all_recovered=bool(native),D1_phase_deadline_utc=b['stage_deadline_utc'],
+                next_work='D1 scriptの全回収・検査を完了し、合法共有入口と射撃ゲートのnative原票から次案を決める')
+            if b['total_reserved_bytes']>b['cap_bytes']:issues.append('D1保持予約超過')
+            if (D1/'completion.json').exists():
+                complete=read(D1/'completion.json')
+                if sha(D1/'diagnosis.json')!=complete['diagnosis_sha256']:issues.append('D1診断SHA不一致')
+                result['D1_status']=complete['status']
+                result['next_work']='D1完了。護衛MWSに依存しない任務切替を、届く味方位置/速度/敵航跡で設計し、CPU比較を予算化する'
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]

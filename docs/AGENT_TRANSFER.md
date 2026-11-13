@@ -50,9 +50,11 @@ InputとGitの取得だけで、過去の完全seed監査や全原票検査を�
 
 ## 再開の優先順位
 
-**D0は完了。次はD1の観測入口・射撃ゲートのnative計測接続。** [D0結果](../experiments/2026-11-13_mission-trace-diagnostic/result.md)、[全160戦のHTML](../experiments/2026-11-13_mission-trace-diagnostic/mission_viewer.html)、[次計測の仕様](../experiments/2026-11-13_mission-trace-diagnostic/next_probe_spec.md)を読む。全274202入力・1280機体系列・320視点83332フレームを独立検査済み。D0解析/独立検査は元6h内に完了。再開時には期限経過のため、既検証成果物の梱包だけ別の1h以内の完了処理へ移した。96MiB拘束・GPU0/新対戦0、元時計は保持。原64MiB票と追加32MiB票を別保持。
+**D1完了更新**: [native確定解釈](../experiments/2026-11-13_d1-native-probe/interpretation.md)。Source649/native650〜653 v1、全8戦error0・219原票・16厳密replay。護衛MWS共有キーは6921観測すべて欠測。R0の指令33→Shot31、残2は承認待ちの被弾・死亡。相手側5件は未解明。D1を再実行せず、届く合法観測で任務切替の次案を設計する。保持予約は新精算後16097776369bytes/16GiB、GPU・絶対期限不変。以下のD0直後の記述は設計履歴。
 
-護衛MWSは全入力0、配布C++にradarの有無で共有sensorが欠落する経路がある。実際の共有前後のnative計測は未実行。通過指令3239→弾数減少3008は可変遅延で対応し、205は期待区間に減少なし、26は観測末尾で打切り。これを実Shot/Hitの完全な因果列と呼ばない。近接防衛の効果も未確認。
+**D0/D1は完了。次は届く合法観測で任務切替を設計する。** [D0結果](../experiments/2026-11-13_mission-trace-diagnostic/result.md)、[全160戦のHTML](../experiments/2026-11-13_mission-trace-diagnostic/mission_viewer.html)、[次計測の仕様](../experiments/2026-11-13_mission-trace-diagnostic/next_probe_spec.md)を読む。全274202入力・1280機体系列・320視点83332フレームを独立検査済み。D0解析/独立検査は元6h内に完了。再開時には期限経過のため、既検証成果物の梱包だけ別の1h以内の完了処理へ移した。96MiB拘束・GPU0/新対戦0、元時計は保持。原64MiB票と追加32MiB票を別保持。
+
+護衛MWSは全入力0、配布C++にradarの有無で共有sensorが欠落する経路がある。D1では合法共有入口の欠測をnative確認済み。護衛自身の内部センサは未計測。通過指令3239→弾数減少3008は可変遅延で対応し、205は期待区間に減少なし、26は観測末尾で打切り。これを実Shot/Hitの完全な因果列と呼ばない。近接防衛の効果も未確認。
 
 D0レビューZIPの正本は`experiments/2026-11-13_mission-trace-diagnostic/artifact_manifest.json`。全派生表とHTMLはZIP内にあるが、大きい元rawは元Mac/保存版に残す。Git cloneだけでは原票の再検査に足りない。`source_pins.json`と`case_sources.json`から回収先・受付/検査票を辿る。
 
@@ -66,7 +68,7 @@ D0レビューZIPの正本は`experiments/2026-11-13_mission-trace-diagnostic/ar
 - 全体192hの起点は `2026-11-06T02:57:41.860551+00:00`。
   絶対期限は `2026-11-14T02:57:41.860551+00:00`（JST 11/14 11:57:41）。移行・再起動で戻さない。
 - 旧GPU消費込み73,986.009秒/79,200秒（22h）、残5,213.991秒。11/12のquota GETでも予約0を確認。quota窓が変わっても研究の既消費を消さない。
-- 直近完了工程17,032,057,585bytes＋前分析32MiB＋D0 96MiBで、現予約17,166,275,313bytes/16GiB、余白13,593,871bytes。
+- 直近完了工程17,032,057,585bytes＋前分析32MiB＋D0 96MiBで、D1精算後の現予約16,097,776,369bytes/16GiB。
   N1の未発効再配分案は16,995,357,425bytes。提案額を現在の空き枠や実行許可へ変換しない。旧予算・STOP・失敗/重複原本を保持する。
 - 192h/段階期限/将来分予約を再点検してから新工程を実行する。残余を新しい上限と誤認しない。
 - 監視は30秒API/SSE/300秒無進捗対応・全回収の低負荷script。正常待機でモデルを定期起床させない。
