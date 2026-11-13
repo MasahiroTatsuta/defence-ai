@@ -1,5 +1,7 @@
 # 次のnative接続で満たす条件
 
+確定Sourceは655 v1（extension SHAはsource_completion.json）。Agent bytesを固定したまま、native計測器は次の保存Notebookコードとして凍結し、追加Source公開jobを増やさない。
+
 このSource段階はlive対戦0、性能標本0。CPU contractの実MotionState/TeamOrigin/nljson検査を、飛行の完走や改善と読み替えない。
 
 - 設計正本は `../2026-11-13_mission-switch-design/design.md`。定数と参照式は同一bytes。補正はdeployのローカルturnコピーだけ。`__init__.py` / Policy / NN / 315テンソル / 射撃 / pitch / mask / safetyはR0のまま。

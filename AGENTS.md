@@ -34,6 +34,12 @@
 `docs/strategy_current.md` は2026-09-12のスナップショットで、現行の数値ではない。
 コードの過去の設計コメントと、`args.json` / `config.json` の実際の値も区別する。
 
+## G1実装・Source・seedの現在地（2026-11-13）
+
+- [今回の正本](experiments/2026-11-13_g1-source/result.md)。G1 Agent/Source655 v1/新85seed完全監査・559カード対応まで完了。R0他12ファイル/315テンソル/Policy/NN不変。実native型のCPU契約528条件/48入力と両側128保存入力×通常/計測の厳密再生に合格したが、live対戦/実迎撃/公式3秒7.5GiB/性能は未確認。提出は既存R0を維持する。
+- 初回654の失敗原票/凍結Sourceは保持。Source retry1は消費済み、native CPU retry1予約。前半320MiBだけ発効し全保持16466875121bytes/16GiB、旧GPU73986.009秒/22h/元絶対期限は不変。全67hの性能工程と492MiB精算案は未発効。
+- 次は[native接続条件](experiments/2026-11-13_g1-source/native_next.md)を読み、残時計/予算/Input/live枠を再確認してnative12→資源20を新しい凍結計測Notebookへ接続する。完了済みSource controllerを再起動せず、G1 SourceのAgent bytesを変えない。未解放の85seedも別案へ再利用しない。正常監視は最小scriptだけを維持する。
+
 ## 配布v1.2.0の回収と今後の課題（2026-11-05）
 
 - 同日追加：新版固定重み比較の設計を `experiments/2026-11-05_v120-performance-design/` に固定した。R0/Ctrain/Pmix、native12＋資源30＋探索240＋独立追試540＋実ZIP7で最大829戦/試験99job＋Source公開1件。Ctrain/Pmixの2候補を探索のHolm補正で選抜し、両相手B26/A25・両対照への正2SEと独立追試を要求する。GPU追加0、保持案17,152,643,825bytes/16GiB、全体192h。予算再配分は未発効・旧票は変更しない。新Source/厳密replay中立性監査器・全seed監査/実予約・live枠/Input確認・資源再予測が未了でlaunch_ready=false、実行/POST0。[設計](experiments/2026-11-05_v120-performance-design/design.md)。

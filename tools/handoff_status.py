@@ -16,6 +16,7 @@ NATIVE = ROOT/'experiments/2026-11-12_residual-half'
 D0 = ROOT/'experiments/2026-11-13_mission-trace-diagnostic'
 D1 = ROOT/'experiments/2026-11-13_d1-native-probe'
 G1 = ROOT/'experiments/2026-11-13_mission-switch-design'
+G1SOURCE = ROOT/'experiments/2026-11-13_g1-source'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -106,6 +107,31 @@ def inspect(verify_local=False):
                 G1_retention_proposal_active=g['settlement_activated'],G1_numeric_seeds_reserved=False,
                 next_work='G1参照設計をAgentへ実装し、Source固定・新seed全監査・前半native/資源を接続。全67h工程は元期限に入らず未解放')
             if g['launch_ready'] or g['settlement_activated']:issues.append('G1は未解放設計のはず')
+        if (G1SOURCE/'budget.json').exists():
+            budget=read(G1SOURCE/'budget.json');binding=read(G1SOURCE/'seed_binding.json')
+            result.update(current_reserved_bytes=budget['global_reserved_bytes'],G1_numeric_seeds_reserved=True,
+                G1_seed_count=sum(len(v) for v in binding['reserved_ranges'].values()),
+                G1_pilot_stage_deadline_utc=budget['stage_deadline_utc'],G1_native_released=False,
+                G1_resource_released=False,G1_performance_released=False,
+                G1_Source_status='CPU contract/recovery in progress; completion receipt required')
+            if budget['global_reserved_bytes']>budget['retention_cap_bytes']:issues.append('G1前半保持予約超過')
+            if (G1SOURCE/'completion.json').exists():
+                completed=read(G1SOURCE/'completion.json');artifact=read(G1SOURCE/'artifact_manifest.json')
+                if completed['status']!='G1_Agent_Source_CPU_contract_seed_audit_completed_and_exported':issues.append('G1 Source完了状態不一致')
+                for name,pin in completed['verification_receipt_pins'].items():
+                    if sha(G1SOURCE/name)!=pin:issues.append('G1 Source検査票SHA不一致: '+name)
+                if sha(G1SOURCE/'artifact_manifest.json')!=completed['artifact_manifest_SHA256']:issues.append('G1 Source成果物票SHA不一致')
+                if verify_local:
+                    if sha(ROOT/artifact['path'])!=artifact['sha256']:issues.append('G1 SourceレビューZIP SHA不一致')
+                    if sha(G1SOURCE/'G1_candidate.zip')!=completed['candidate_SHA256']:issues.append('G1候補ZIP SHA不一致')
+                    if sha(G1SOURCE/'g1_source.zip')!=completed['source_SHA256']:issues.append('G1 Source ZIP SHA不一致')
+                result.update(G1_design_status='Agent_implemented_CPU_contract_qualified_live_native_pending',
+                    G1_Source_status=completed['status'],G1_Source=completed['source'],G1_Source_POST=completed['Source_POST'],
+                    G1_failed_Source_POST=completed['failed_Source_POST'],G1_live_native_matches=0,G1_performance_samples_added=0,
+                    G1_Source_retries_remaining=0,G1_native_retry_reserved=1,
+                    next_work='G1 native12→資源20の計測/回収gateを接続。残時計/予算とlive Input/枠を再確認してから解放。性能67hは未解放')
+                result.pop('G1_pilot_deadline_fit_now',None)
+                result['G1_remaining_pilot_requires_reforecast']=True
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]
@@ -127,7 +153,7 @@ def inspect(verify_local=False):
         result['legacy_watch_PIDs']=[line.split()[0] for line in ps.stdout.splitlines() if 'python' in line and 'watch_detached_cpu.py' in line]
     except (OSError,subprocess.SubprocessError): result['legacy_watch_PIDs']='unverified'
     result['issues']=issues;result['status']='passed' if not issues else 'needs_attention'
-    result['verification_scope']='immutable completion receipts and optional five selected ZIPs + D0 archive/derived tables; not all raw-files or new native compatibility; no live quota call'
+    result['verification_scope']='immutable completion receipts and optional five selected ZIPs + D0 archive/derived tables and G1 Source receipts/selected ZIPs; not all raw-files or new native compatibility; no live quota call'
     return result
 
 
