@@ -108,6 +108,7 @@ def main():
    path=arc/name;assert sha(path)==pin['sha256'] and path.stat().st_size==pin['bytes'];raw_index[str(path.relative_to(ROOT))]=pin
   attempts.append(dict(attempt=a.name,status=read(f)['status'],raw_files=len(inventory),completed_case_result_files=len(physical_cases),inventory_SHA256=sha(arc/'inventory.json')))
  assert len(cases)==len(seen)==32 and Counter(c['card']['phase'] for c in cases)==dict(native=12,resource=20)
+ assert {c['card']['seed'] for c in cases}==set(read(HERE/'seed_binding.json')['reserved_ranges']['native']+read(HERE/'seed_binding.json')['reserved_ranges']['resource'])
  assert bycolor['Red']>0 and bycolor['Blue']>0 and max_action<3 and max_cold<3 and max_rss<7.5*1024**3 and max_case<=4*1024**2
  for n,h in read(HERE/'release.json')['files_sha256'].items():assert sha(HERE/n)==h,n
  # No future exploration is authorized here, regardless of diagnostic support.

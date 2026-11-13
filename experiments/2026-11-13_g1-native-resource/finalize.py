@@ -33,6 +33,7 @@ Source655のAgent bytes・315テンソル・閾値・85seed予約を維持し、
 - 幾何/役割/状態をSource参照実装をimportしない別計算で{c['independent_geometry_state_calls']}呼出し照合。{c['team_frames_checked']}チーム時刻で担当不一致0・同時複数介入0。両色の実turn変更は {c['actual_turn_changes_by_team']}。
 - 自機MWS {c['self_MWS_calls']}呼出し（うちguard警報{c['guard_self_MWS_calls']}）ですべてNNturnを保ち、元R0回避を優先した。guard警報0の場合、その条件のlive支持は欠測として残し、Source655のCPU契約検査と区別する。
 - 実INTERCEPTは {mode.get('INTERCEPT',0)}呼出し/{len(c['INTERCEPT_cases'])}戦、{proof}。modeの観察を勝敗改善と読み替えない。
+- 初回G1の回収後、OS間libmの丸めで派生max角度誤差が約7e-18だけ異なり、Hostの検査票同値判定が停止した。原票/旧判定を保持し、その派生値だけ1e-15以内で照合するHost修正を行った。行動/NN/hidden/RNGの厳密比較と元のbody2e-11/last-action5e-7上限は不変、再対戦/CPU retry消費0。
 - 公式Sを60桁Decimalで再計算し最大差 {c['independent_Decimal_score_max_abs_error']}。seedはnative3/資源10の計13枠、初期物理と対のCPU条件を照合した。旧/性能標本へ合算しない。
 
 G1 mode集計: `{mode}`。元R0/半減の保存軌跡上INTERCEPT0と今回の新しい飛行を別標本として扱う。
@@ -63,6 +64,9 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  for f in HERE.glob('*.json'):
   if f.name not in ('completion.json','artifact_manifest.json','git_receipt.json'):files['metadata/'+f.name]=f
  for name in ('result.md','README.md','seed_audit.json.gz','g1_native_helpers.zip'):files['study/'+name]=HERE/name
+ for f in (HERE/'host_verify_before_float_fix').glob('*'):
+  if f.is_file():files['host_fix_history/'+f.name]=f
+ for f in (HERE/'runs').glob('*/recovery_done_original_mismatch.json'):files['host_fix_history/'+f.parent.name+'/'+f.name]=f
  for name in ('source_completion.json','candidate_manifest.json','seed_binding.json','g1_source.zip'):files['parent/'+name]=parent/name
  files['candidate/G1_candidate.zip']=parent/'G1_candidate.zip'
  files['selected_R0/learnerr0_v120_20261112_ready.zip']=ROOT/'submissions/learnerr0_v120_20261112_ready.zip'
