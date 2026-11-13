@@ -50,7 +50,7 @@ InputとGitの取得だけで、過去の完全seed監査や全原票検査を�
 
 ## 再開の優先順位
 
-**G1実装/Source/seed完了**: [正本](../experiments/2026-11-13_g1-source/result.md)。Source655 v1、実native型のdeploy528/両色順序48入力、両側128入力×通常/計測の厳密NN/hidden/RNGを確認。新85seedを127832設定/ZIP11515項目で監査し559カードへbind。654の失敗も含む43原票540199bytesを全SHA検査。G1候補はlive未検証、既存R0を維持。前半320MiBを発効し全16466875121bytes/16GiB、Source retry残0/native retry1予約。次は[native12→資源20の接続](../experiments/2026-11-13_g1-source/native_next.md)で、残時計/予算/Input/live枠を確認して別の凍結計測Notebookを作る。完了済みSource controllerを再起動しない。全559戦67h/492MiB精算案は元期限不成立の未発効票。未使用の旧seed・今回85seedを別案へ流用しない。Source frozen bytesとcandidate bytesはcompletion.jsonを優先する。
+**G1 native12/資源20も完了**: [正本](../experiments/2026-11-13_g1-native-resource/result.md)。Source655不変、主32戦error0・796原票27439844bytes、64厳密NN replay/別幾何・状態/Decimal得点/全SHAが合格。INTERCEPT262・guard自己MWS25・担当不一致/複数介入0。実完走34戦の旧R0単独2戦は除外。663〜666の失敗（型誤認/管理グループ誤起動/C0 helper漏れ）と原票を保持し、全回収済み。現在状態はcompletion.json/watch_final_state.json。完了controllerを再起動しない。レビューZIPはコード・小票・全原票SHA一覧・候補/R0を含み、全原票本体はローカル/Kaggle保存版へ保持。G1性能/実ZIP7は未確認、既存R0を維持。全保持16471069425bytes/16GiB（公開パッチ4MiB含む）、GPU73986.009秒/22h・元期限不変。全67h性能工程/492MiB精算案は未発効。次は新資源で全工程予算を再予測する。未使用72seed枠も別案へ流用しない。最新11/12 ready公開パッチ1621.3889847419027も別回収済みで、G1の点数や固定CPU標本と混同しない。
 
 
 **D1完了更新**: [native確定解釈](../experiments/2026-11-13_d1-native-probe/interpretation.md)。Source649/native650〜653 v1、全8戦error0・219原票・16厳密replay。護衛MWS共有キーは6921観測すべて欠測。R0の指令33→Shot31、残2は承認待ちの被弾・死亡。相手側5件は未解明。D1を再実行せず、届く合法観測で任務切替の次案を設計する。保持予約は新精算後16097776369bytes/16GiB、GPU・絶対期限不変。以下のD0直後の記述は設計履歴。

@@ -2,23 +2,31 @@
 
 更新: 2026-11-13 JST。
 
-**G1 native12→資源20を接続し、先頭R0の保存版656を起動。全工程は未完了。** [実行正本](../experiments/2026-11-13_g1-native-resource/progress.md)。新9job/32カード、Source655/Agent bytes/seed/元期限を固定。先頭R0 pair全回収→G1 pair全回収→残native→資源4→残16をscriptで進める。既存前半320MiBを継承し二重加算0、16MiBをmarginから小レビューexportへ再配分。全保持16466875121bytes/16GiBは不変。正常監視はscriptだけで、モデルは新エラー/全完了時に対応する。完了認定は新rootのcompletion.jsonで行う。
+**G1 native12＋資源20の主32戦を全回収・独立検査・成果ZIP出力まで完了。提出選択は同一R0。** [結果](../experiments/2026-11-13_g1-native-resource/result.md) / [レビューZIP](../experiments/2026-11-13_g1-native-resource/artifacts/G1_native12_resource20_20261113_review.zip)。796原票27439844bytes、実完走34戦のうち不揃いだった旧R0単独2戦を主集計から除外、主32戦/全実試合error0。Source655/Agent/315テンソル/閾値/seedは不変。
+
+別幾何/状態計算・64厳密NN replay・全SHA/公式S Decimal照合が合格。担当不一致/同時複数介入0、実turn変更Red1913/Blue1692、INTERCEPT262呼出し、G1自機MWS526（guard25）は全て元NNturnを維持。最大行動.799682秒/生成初回.818710秒/RSS1092640768bytes。最大case1319270bytes×1.5=1978905bytesは性能側2MiB内だが余裕は小さい。
+
+663/664はpost-match検査器の相手Policy型誤認、665は管理グループ誤起動による試合前0秒停止（実対戦0）、666はC0 helper同梱漏れ。各失敗原票/旧コード/POST lockを保持。完走した同CPUの対だけを別票で確定し、未着手分を継続、H4赤/BM赤の2対4戦だけを1retry jobで揃えた（重複実試合は2戦）。665全12原票も回収。Root error履歴を現在の新エラーと扱わずcompletion.json/watch_final_state.jsonを優先する。
+
+新Source公開/GPU/学習/競技投稿0。既存前半320MiBを再配分内で完了し、最新公開パッチ回収4MiBを含む全保持16471069425bytes/16GiB。GPU73986.009秒/22h/元絶対期限は不変。新controller/SSE/caffeinateは終了、旧494/495のみ別監視/CPU2予約。
+
+次は新資源実測で性能比較の全工程票を再予測する。全67hは元期限に収まらず、探索160/独立360/実ZIP7/採用は未解放。実迎撃の成立を強さの改善と読まない。完了controllerを再起動せず、G1候補をready扱いしない。
 
 **D1 native8戦・全回収/独立検査/成果物出力まで完了。D0も完了、半減案は不採用、提出選択は同一R0。**
 
-**G1 Agent実装・Source固定・新85seed監査まで完了。live対戦・性能比較は未実行、提出選択は同一R0。** [今回の結果](../experiments/2026-11-13_g1-source/result.md)。確定Source655 v1、extension SHA368c054d394c7324f3352eb0132b6b62697425ae857676c0efb87eb23d1dfa8d。R0のAgentへvalidate resetとdeploy turnコピーの2hookだけを追加、他12ファイルと315テンソル/Policy/NNは同一bytes。G1候補15flatのSHA3a7f3a4dcb1b9b085c6fccdefe74ca4e594ee4e4f6f0acdaac85e9c1dff79de0、live未検証なのでready扱いしない。
+**Source固定時点の履歴：G1 Agent実装・Source固定・新85seed監査まで完了。後段native/資源は上記で完了、性能比較は未実行。** [今回の結果](../experiments/2026-11-13_g1-source/result.md)。確定Source655 v1、extension SHA368c054d394c7324f3352eb0132b6b62697425ae857676c0efb87eb23d1dfa8d。R0のAgentへvalidate resetとdeploy turnコピーの2hookだけを追加、他12ファイルと315テンソル/Policy/NNは同一bytes。G1候補15flatのSHA3a7f3a4dcb1b9b085c6fccdefe74ca4e594ee4e4f6f0acdaac85e9c1dff79de0、live未検証なのでready扱いしない。
 
 ローカル実deploy528条件/両色順序48、Kaggle指定CPU/native型528条件/48入力、両側128保存入力×通常/計測の行動・logits・hidden・RNG・mask厳密再生が合格。654は検査fixtureのCRS欠落で停止し、実配列bool判定も修正して655で合格。失敗を含む43原票540199bytesを全回収・独立SHA照合。新対戦/GPU/学習/競技投稿0。
 
 127832設定ファイル/ZIP11515項目、2506固有Python/199埋込payload、閉鎖再SHAで新85seedの衝突なし。native3/資源10/探索20/独立45/実ZIP7を559カードへbind済み。未解放のseedも他案へ使い回さない。前半320MiBを発効し、全保持16466875121bytes/16GiB。Source retry1を消費、native CPU retry1は未使用予約。元全体期限は不変、前半期限は11/13 21:35:31 UTC。
 
-次は[接続条件](../experiments/2026-11-13_g1-source/native_next.md)でnative12→資源20を新たな計測Notebookへ固定する。残時計/予算の再予測とInput/live枠確認後、R0先頭1対の全回収→G1先頭1対→残りへ進む。実担当一致・両色の実turn変更・自機MWS優先・実INTERCEPTを確認するまで探索を解放しない。今回のSource用controllerは完了済みなので再起動しない。
+Source時点の[接続条件](../experiments/2026-11-13_g1-source/native_next.md)は後段で履行した。以下は起動前履歴：残時計/予算の再予測とInput/live枠確認後、R0先頭1対の全回収→G1先頭1対→残りへ進む。実担当一致・両色の実turn変更・自機MWS優先・実INTERCEPTを確認するまで探索を解放しない。今回のSource用controllerは完了済みなので再起動しない。
 
 [設計正本](../experiments/2026-11-13_mission-switch-design/design.md)の閾値は不変。元R0全80戦/68600入力の参照ではINTERCEPT0であり、実飛行や強さの証拠ではない。[全559戦/77job・67h票](../experiments/2026-11-13_mission-switch-design/full_pipeline_budget.json)と492MiB精算案は未発効、元期限には入らない。追試360を削って採用しない。前半予約を全工程へ二重加算しない。
 
 今回の正本: [D1 native結果](../experiments/2026-11-13_d1-native-probe/interpretation.md)。Source649/650〜653 v1、8戦error0・219原票全SHA再検査、16厳密replay合格。護衛共有6921観測すべてでMWSキー自体が欠測。R0の通過33→実Shot31、未発射2は承認待ちの発射機被弾・死亡。両側77→70は全Shotを一意に対応し、相手側の未発射5件は内訳未解明。最大行動.660492秒/生成初回.679442秒/RSS1101819904bytes。新GPU/学習/競技投稿0。
 
-G1実装/Source/seedは上記で完了。次は前半native/資源の実行接続。護衛MWS依存の切替は候補から外す。単一防衛役の効果は未証明なので、CPU比較の新Source/seed/全予算を固定してから試す。R0射程ゲートやNNの射撃なしを変更する根拠にはしない。
+G1実装/Source/seed/native/資源は上記で完了。次は性能工程の全予算再予測。護衛MWS依存の切替は候補から外す。単一防衛役の効果は未証明なので、CPU比較の新Source/seed/全予算を固定してから試す。R0射程ゲートやNNの射撃なしを変更する根拠にはしない。
 
 今回の正本: [D0結果](../experiments/2026-11-13_mission-trace-diagnostic/result.md)、[全160戦の閲覧HTML](../experiments/2026-11-13_mission-trace-diagnostic/mission_viewer.html)、[次のnative計測仕様](../experiments/2026-11-13_mission-trace-diagnostic/next_probe_spec.md)。全27万4,202入力・1,280機体系列・320視点83,332フレーム、原票1503 SHAと別decoder独立検査合格。
 
@@ -38,7 +46,7 @@ G1実装/Source/seedは上記で完了。次は前半native/資源の実行接�
 
 GPU累計73986.009秒/79200秒、残5213.991秒。直近quota GETは11/12予約0、現在のlive枠確認の代用にしない。
 元絶対期限2026-11-14 02:57:41 UTC（11:57:41 JST）は不変。
-現保持予約はD1後16097776369bytes＋G1設計32MiB＋G1前半320MiB＝16466875121bytes/16GiB。G1全工程と492MiB精算案は未発効、前半だけ予約済み（Source完了、native/資源未解放）。半減完了の4354原本を再SHA検査し、既存1787MiB予約を256MiBへ別台帳で精算。原本・旧予算票・旧seedは保持。D0の96MiBは不変。D1段階期限は11/13 18:06:27 UTC、元全体期限を変更しない。未発効N1再配分案を流用していない。
+現保持予約はD1後16097776369bytes＋G1設計32MiB＋G1前半320MiB＝16466875121bytes/16GiB。G1全工程と492MiB精算案は未発効、前半はSource/native/資源まで完了、性能は未解放。半減完了の4354原本を再SHA検査し、既存1787MiB予約を256MiBへ別台帳で精算。原本・旧予算票・旧seedは保持。D0の96MiBは不変。D1段階期限は11/13 18:06:27 UTC、元全体期限を変更しない。未発効N1再配分案を流用していない。
 
-監視はscriptの新エラー/全完了通知のみ。単一モデル、Solの20%/15%自主休止は解除済み。D1/G1 Sourceのcontrol/SSE/caffeinateは終了。旧494/495も受付不明の別監視/CPU2予約を継続。
+監視はscriptの新エラー/全完了通知のみ。単一モデル、Solの20%/15%自主休止は解除済み。D1/G1 Source/native/資源のcontrol/SSE/caffeinateは終了。旧494/495も受付不明の別監視/CPU2予約を継続。
 `python3 tools/handoff_status.py --verify-local` は旧完了票・主要ZIP・D0レビュー/派生表・G1 Source完了票/候補/レビューZIPのSHAと監視stateを読取り確認する。全原票の再検査やnative互換性試験ではない。[移行手順](AGENT_TRANSFER.md)。

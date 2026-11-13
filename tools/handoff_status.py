@@ -17,6 +17,8 @@ D0 = ROOT/'experiments/2026-11-13_mission-trace-diagnostic'
 D1 = ROOT/'experiments/2026-11-13_d1-native-probe'
 G1 = ROOT/'experiments/2026-11-13_mission-switch-design'
 G1SOURCE = ROOT/'experiments/2026-11-13_g1-source'
+G1NATIVE = ROOT/'experiments/2026-11-13_g1-native-resource'
+LATEST_PATCH = ROOT/'experiments/2026-11-13_public-latest-patch'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -132,6 +134,30 @@ def inspect(verify_local=False):
                     next_work='G1 native12→資源20の計測/回収gateを接続。残時計/予算とlive Input/枠を再確認してから解放。性能67hは未解放')
                 result.pop('G1_pilot_deadline_fit_now',None)
                 result['G1_remaining_pilot_requires_reforecast']=True
+        if (G1NATIVE/'budget.json').exists():
+            native_budget=read(G1NATIVE/'budget.json')
+            result.update(current_reserved_bytes=native_budget['global_reserved_bytes'],G1_native_resource_status='execution_or_final_audit_in_progress',
+                G1_native_resource_report='experiments/2026-11-13_g1-native-resource/result.md')
+            if (G1NATIVE/'completion.json').exists():
+                c=read(G1NATIVE/'completion.json');artifact=read(G1NATIVE/'artifact_manifest.json');check=read(G1NATIVE/'independent_check.json')
+                if c['status']!='G1_native12_resource20_completed_verified_exported':issues.append('G1 native/資源の完了状態不一致')
+                for n,pin in c['verification_receipt_pins'].items():
+                    if sha(G1NATIVE/n)!=pin:issues.append('G1 native/資源の完了票SHA不一致: '+n)
+                if sha(G1NATIVE/'artifact_manifest.json')!=c['artifact_manifest_SHA256']:issues.append('G1 native/資源の成果物票SHA不一致')
+                if c['native_matches']!=12 or c['resource_matches']!=20 or c['errors_in_accepted32']!=0:issues.append('G1 native/資源の件数不一致')
+                if verify_local and sha(ROOT/artifact['path'])!=artifact['sha256']:issues.append('G1 nativeレビューZIP SHA不一致')
+                result.update(current_reserved_bytes=c['global_reserved_bytes'],G1_native_resource_status=c['status'],
+                    G1_live_native_matches=12,G1_resource_matches=20,G1_accepted_match_errors=0,G1_support=c['support'],
+                    G1_new_GPU_seconds=0,G1_new_performance_samples=0,G1_Source_Agent_bytes_unchanged=True,
+                    G1_current_primary_matches=32,G1_actual_completed_matches=check['physical_completed_matches'],
+                    G1_CPU_retry_jobs_used=1,G1_complete_controllers_must_not_restart=True,
+                    next_work='実測資源でG1性能比較の全予算を再設計。全67hは元期限に入らず、性能/採用は未解放。既存R0を維持')
+        if (LATEST_PATCH/'completion.json').exists():
+            p=read(LATEST_PATCH/'completion.json');summary=read(LATEST_PATCH/'summary.json')
+            result.update(current_reserved_bytes=max(result['current_reserved_bytes'],p['global_reserved_bytes']),
+                latest_public_patch_name=summary['name'],latest_public_rating=summary['public_rating'],latest_public_details=summary['detail_record'],
+                public_patch_not_controlled_samples=True)
+            if verify_local and sha(ROOT/p['artifact'])!=p['artifact_SHA256']:issues.append('最新公開パッチZIP SHA不一致')
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]

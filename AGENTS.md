@@ -34,11 +34,18 @@
 `docs/strategy_current.md` は2026-09-12のスナップショットで、現行の数値ではない。
 コードの過去の設計コメントと、`args.json` / `config.json` の実際の値も区別する。
 
+## G1 native・資源診断の現在地（2026-11-13）
+
+- [正本](experiments/2026-11-13_g1-native-resource/result.md)。Source655/Agent/315テンソル/閾値/seedを固定してnative12＋資源20の主32戦を完了、全796原票27439844bytesを独立検査。実完走34戦の旧不揃いR0単独2戦は主集計から除外し、主32/全実試合error0。実INTERCEPT262、guard自身MWS25で元R0を優先、担当不一致/複数介入0。最大公式行動.799682秒/生成初回.818710秒/RSS1092640768bytes。
+- 663/664/665/666の失敗原票とコード/POST lockを保持。型誤認/C0 helper同梱漏れは計測・接続側、665は管理用グループ誤起動で実対戦0。完走済みの対だけを別票で確定し、1CPU retry/4戦（重複実試合2）と未着手分の通常継続で完了した。Source/Agent/比較条件・3秒7.5GiBは不変。現在はcompletion.json/watch_final_state.jsonを優先し、完了controllerを再起動しない。
+- 前半320MiB内と、別の最新公開パッチ回収4MiBで全保持16471069425bytes/16GiB。GPU旧込み73986.009秒/22h・元絶対期限不変、新GPU/学習/競技投稿0。全67h工程と492MiB精算案は未発効。性能改善/実ZIP7/採用は未確認で、提出は同一R0を維持する。次は新資源実測を用いる全工程予算の再予測。
+- 最新公開11/12 readyは1621.3889847419027、掲載4勝6敗/error0を回収済み。手元は旧readyと同一R0。サーバーZIP/相手/seed等未照合、G1未投稿、固定CPU性能標本へ合算しない。[公開パッチ](experiments/2026-11-13_public-latest-patch/result.md)。
+
 ## G1実装・Source・seedの現在地（2026-11-13）
 
-- [今回の正本](experiments/2026-11-13_g1-source/result.md)。G1 Agent/Source655 v1/新85seed完全監査・559カード対応まで完了。R0他12ファイル/315テンソル/Policy/NN不変。実native型のCPU契約528条件/48入力と両側128保存入力×通常/計測の厳密再生に合格したが、live対戦/実迎撃/公式3秒7.5GiB/性能は未確認。提出は既存R0を維持する。
+- [今回の正本](experiments/2026-11-13_g1-source/result.md)。G1 Agent/Source655 v1/新85seed完全監査・559カード対応まで完了。R0他12ファイル/315テンソル/Policy/NN不変。実native型のCPU契約528条件/48入力と両側128保存入力×通常/計測の厳密再生に合格したが、Source時点で未確認だったlive対戦/実迎撃/公式制限は上記後段で確認した。性能/実ZIP7は未確認で提出は既存R0を維持する。
 - 初回654の失敗原票/凍結Sourceは保持。Source retry1は消費済み、native CPU retry1予約。前半320MiBだけ発効し全保持16466875121bytes/16GiB、旧GPU73986.009秒/22h/元絶対期限は不変。全67hの性能工程と492MiB精算案は未発効。
-- 次は[native接続条件](experiments/2026-11-13_g1-source/native_next.md)を読み、残時計/予算/Input/live枠を再確認してnative12→資源20を新しい凍結計測Notebookへ接続する。完了済みSource controllerを再起動せず、G1 SourceのAgent bytesを変えない。未解放の85seedも別案へ再利用しない。正常監視は最小scriptだけを維持する。
+- Source時点の[native接続条件](experiments/2026-11-13_g1-source/native_next.md)を読み、残時計/予算/Input/live枠を再確認してnative12→資源20を新しい凍結計測Notebookへ接続する。完了済みSource controllerを再起動せず、G1 SourceのAgent bytesを変えない。未解放の85seedも別案へ再利用しない。正常監視は最小scriptだけを維持する。
 
 ## 配布v1.2.0の回収と今後の課題（2026-11-05）
 
