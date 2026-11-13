@@ -2,6 +2,8 @@
 
 更新: 2026-11-13 JST。
 
+**G1 native12→資源20を接続し、先頭R0の保存版656を起動。全工程は未完了。** [実行正本](../experiments/2026-11-13_g1-native-resource/progress.md)。新9job/32カード、Source655/Agent bytes/seed/元期限を固定。先頭R0 pair全回収→G1 pair全回収→残native→資源4→残16をscriptで進める。既存前半320MiBを継承し二重加算0、16MiBをmarginから小レビューexportへ再配分。全保持16466875121bytes/16GiBは不変。正常監視はscriptだけで、モデルは新エラー/全完了時に対応する。完了認定は新rootのcompletion.jsonで行う。
+
 **D1 native8戦・全回収/独立検査/成果物出力まで完了。D0も完了、半減案は不採用、提出選択は同一R0。**
 
 **G1 Agent実装・Source固定・新85seed監査まで完了。live対戦・性能比較は未実行、提出選択は同一R0。** [今回の結果](../experiments/2026-11-13_g1-source/result.md)。確定Source655 v1、extension SHA368c054d394c7324f3352eb0132b6b62697425ae857676c0efb87eb23d1dfa8d。R0のAgentへvalidate resetとdeploy turnコピーの2hookだけを追加、他12ファイルと315テンソル/Policy/NNは同一bytes。G1候補15flatのSHA3a7f3a4dcb1b9b085c6fccdefe74ca4e594ee4e4f6f0acdaac85e9c1dff79de0、live未検証なのでready扱いしない。
