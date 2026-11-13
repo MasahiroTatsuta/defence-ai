@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""現在の引き継ぎを読取り照合。stdlibのみ。ネットワーク/ML/POST/書込みなし。"""
+import argparse
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT/'experiments/2026-11-12_next-strategy-budget'
+PERF = ROOT/'experiments/2026-11-12_half-performance'
+NATIVE = ROOT/'experiments/2026-11-12_residual-half'
+ARTIFACTS = {
+    'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
+    'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
+    'experiments/2026-11-12_half-performance/artifacts/half_residual_20261112_final_review.zip': '9c3c9356b014655126758defd482bca80e18a8457fa9d382b1e4fe4be6ea3bed',
+    'experiments/2026-11-06_v120-native-source/v120_native_source.zip': '2b3278da759ffcf47918ff19b2ced589b446e33d5fa7789408df89c457cd69f2',
+    'zip_data/simulator_dist_v1.2.0.zip': '5dbb73bb23f0e54cb33da6b42d5986ce13f72b64c60dc913581b1e9b18fff4bc',
+}
+
+
+def read(path): return json.loads(path.read_bytes())
+def sha(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024), b''): h.update(block)
+    return h.hexdigest()
+
+
+def inspect(verify_local=False):
+    now = datetime.now(timezone.utc)
+    result = dict(checked_utc=now.isoformat(), read_only=True, network_used=False,
+                  ML_imported=any(n.split('.')[0] in ('torch','numpy','ray','ASRCAISim1') for n in sys.modules))
+    issues = []
+    try:
+        for name, pin in read(PLAN/'handoff_receipt_pins.json').items():
+            if sha(ROOT/name) != pin: issues.append('固定完了票SHA不一致: '+name)
+        done=read(PERF/'completion.json'); artifact=read(PERF/'final_artifact.json')
+        review=read(PERF/'delivery_manifest.json'); native=read(NATIVE/'independent_check.json')
+        supplement=read(PERF/'supplemental_independent_check.json')
+        if done['status'] != 'all_pipeline_outputs_recovered_verified_and_exported' or done['selected'] != 'R0': issues.append('最終選択/全工程完了状態が想定と異なる')
+        if sha(PERF/'final_artifact.json') != done['artifact_sha256']: issues.append('自動成果物票SHA不一致')
+        if sha(PERF/'completion.json') != review['original_pipeline_completion_sha256']: issues.append('最終レビューから完了票へのSHA不一致')
+        if native['native_matches'] != 12 or supplement['cases'] != 199 or supplement['raw_files'] != 3206: issues.append('native/全試合数が想定と異なる')
+        if artifact['counts'] != dict(resource=20,exploration=160,selected_ZIP=7): issues.append('完了工程の試合数不一致')
+        if read(PERF/'exploration_gate.json')['passed'] is not False: issues.append('半減候補の不採用gate不一致')
+        if list((PERF/'comparison_runs').glob('confirmation_*')): issues.append('未開始のはずの追試attemptが存在')
+        plan=read(PLAN/'next_budget.json'); n1=plan['N1_single_residual_2h']; active=read(PLAN/'analysis_budget.json')
+        deadline=datetime.fromisoformat(plan['deadline_utc']); remaining=(deadline-now).total_seconds()
+        result.update(selection='R0',resource_matches=20,exploration_matches=160,native_matches=12,
+            total_new_matches=199,raw_files=3206,confirmation360_started=False,actual_v120_ZIP7_completed=True,
+            overall_deadline_utc=deadline.isoformat(),overall_clock_expired=now>=deadline,
+            GPU_spent_seconds=plan['GPU_used_seconds'],GPU_remaining_seconds=plan['GPU_remaining_seconds'],GPU_cap_seconds=79200,
+            current_reserved_bytes=active['global_reserved_bytes'],retention_cap_bytes=active['cap_bytes'],
+            N1_launch_ready=n1['launch_ready'],N1_proposed_GPU_upper_seconds=n1['GPU_upper_seconds'],
+            N1_deadline_fits_now=Decimal(str(remaining))>=Decimal(n1['total_wall_seconds']),
+            D0_deadline_fits_now=remaining>=plan['recommended_immediate_diagnostic']['total_wall_seconds'],
+            next_work='D0: 保存済み軌跡の任務失敗・欠測診断。N1はGPU上限/期限と新Source/seed等の条件未達',
+            strategy_list='docs/STRATEGY_BACKLOG.md',quota_observed_at=read(PLAN/'quota_observation.json')['at'])
+        if plan['execution_released'] or n1['launch_ready']: issues.append('この設計票は実行解放用ではない')
+    except (OSError,KeyError,ValueError,TypeError) as exc:
+        issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
+    result['local_artifacts']=[]
+    for name,pin in ARTIFACTS.items():
+        p=ROOT/name;entry=dict(path=name,exists=p.is_file())
+        if p.is_file():
+            entry['bytes']=p.stat().st_size
+            if verify_local:
+                entry['SHA_verified']=sha(p)==pin
+                if not entry['SHA_verified']: issues.append('ローカル成果物SHA不一致: '+name)
+        elif verify_local: issues.append('ローカル専用成果物不足: '+name)
+        result['local_artifacts'].append(entry)
+    try:
+        state=read(ROOT/'experiments/2026-11-02_pmix-live-backend/detached_monitor_state.json')
+        result['legacy_CPU_watch']={k:state.get(k) for k in ('status','last_poll_utc','scope')}
+    except (OSError,ValueError): result['legacy_CPU_watch']={'status':'local_state_missing; terminal not assumed'}
+    try:
+        ps=subprocess.run(['ps','-ax','-o','pid=,args='],capture_output=True,text=True,timeout=10,check=True)
+        result['legacy_watch_PIDs']=[line.split()[0] for line in ps.stdout.splitlines() if 'python' in line and 'watch_detached_cpu.py' in line]
+    except (OSError,subprocess.SubprocessError): result['legacy_watch_PIDs']='unverified'
+    result['issues']=issues;result['status']='passed' if not issues else 'needs_attention'
+    result['verification_scope']='small immutable completion receipts and optional five local SHA; not all raw-files or new native compatibility; no live quota call'
+    return result
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--verify-local',action='store_true',help='主要5ローカル成果物のSHAも照合。不足時exit2。')
+    a=p.parse_args();r=inspect(a.verify_local);print(json.dumps(r,ensure_ascii=False,indent=2))
+    return 0 if r['status']=='passed' else 2
+
+
+if __name__=='__main__': raise SystemExit(main())

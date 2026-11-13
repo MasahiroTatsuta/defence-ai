@@ -1,0 +1,41 @@
+{
+  "agent_sha256": "e064fcd0fb70100b2b2ed7671fa53547baa0c3b697a61457a1c30d2385c0d745",
+  "agent_config_sha256": "047306cd4e93f157203fa7c52b6542bb3116e495c63335b624ab70f520573c0f",
+  "R0_and_half_agent_and_config_identical": true,
+  "source_file": "agent_source_reference.py",
+  "source_lines": {
+    "observation_assembly": [
+      985,
+      1164
+    ],
+    "friend_features": [
+      1440,
+      1545
+    ],
+    "previous_action": [
+      1410,
+      1438
+    ],
+    "native_shot_filter": [
+      1824,
+      1873
+    ],
+    "evasion_override": [
+      1772,
+      1785
+    ],
+    "observed_missile_origins": [
+      1666,
+      1687
+    ]
+  },
+  "time_axis": "3 seconds * per-agent call index, requiring cross-agent own-observation position/aliveness consistency, initial physics and terminal step_count/common time checks",
+  "target_identity": "row index only within current observation; never persistent ID; no IRST identity matching",
+  "previous_fire": "next parent[3:9] onehot is previous deploy filtered command, not native Shot event",
+  "missing": [
+    "native Shot/Hit event timestamp and target identities",
+    "isLaunchableAt result, own flying missile identity/count, target-specific cooldown state",
+    "actual continuous control commands after boundary/altitude corrections",
+    "observations after all external own fighters die"
+  ]
+}

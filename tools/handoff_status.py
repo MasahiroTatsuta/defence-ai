@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT/'experiments/2026-11-12_next-strategy-budget'
 PERF = ROOT/'experiments/2026-11-12_half-performance'
 NATIVE = ROOT/'experiments/2026-11-12_residual-half'
+D0 = ROOT/'experiments/2026-11-13_mission-trace-diagnostic'
 ARTIFACTS = {
     'submissions/learnerr0_v120_20261112_ready.zip': '62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13',
     'experiments/2026-11-12_residual-half/candidate/SwitchResidual_half_candidate.zip': '1e270116590d25fa20af032bf5a17843d2c0d382947a0bb067382a3dbe2867ff',
@@ -61,6 +62,26 @@ def inspect(verify_local=False):
             next_work='D0: 保存済み軌跡の任務失敗・欠測診断。N1はGPU上限/期限と新Source/seed等の条件未達',
             strategy_list='docs/STRATEGY_BACKLOG.md',quota_observed_at=read(PLAN/'quota_observation.json')['at'])
         if plan['execution_released'] or n1['launch_ready']: issues.append('この設計票は実行解放用ではない')
+        diagnostic=read(D0/'completion.json'); diag_delivery=read(D0/'artifact_manifest.json')
+        if sha(D0/'artifact_manifest.json')!=diagnostic['artifact_manifest_sha256']: issues.append('D0成果物票SHA不一致')
+        for name,pin in diagnostic['verification_receipt_pins'].items():
+            if sha(D0/name)!=pin: issues.append('D0検査完了票SHA不一致: '+name)
+        if diagnostic['status']!='saved_trace_diagnostic_completed_and_exported': issues.append('D0未完了')
+        if diagnostic['cases']!=160 or diagnostic['calls']!=274202 or diagnostic['new_GPU_seconds']!=0 or diagnostic['new_matches']!=0:
+            issues.append('D0全量/新実行数不一致')
+        allocation=read(D0/'retention_supplement.json')
+        if allocation['global_reserved_bytes']>allocation['cap_bytes']: issues.append('D0保持予約超過')
+        result.update(D0_status=diagnostic['status'],D0_cases=160,D0_calls=274202,D0_team_frames=83332,
+            D0_native_shared_sensor_probe_executed=False,D0_diagnostic_only=True,
+            current_reserved_bytes=allocation['global_reserved_bytes'],D0_actual_retained_bytes=diagnostic['retention']['actual_phase_bytes'],
+            D0_report='experiments/2026-11-13_mission-trace-diagnostic/result.md',
+            next_work='D1: 護衛MWS共有入口と射撃ゲートのnative計測仕様をSource/新seed/全予算へ接続。D0は完了、N1は未解放')
+        result.pop('D0_deadline_fits_now',None)
+        if verify_local:
+            archive=ROOT/diag_delivery['path']
+            if not archive.is_file() or sha(archive)!=diag_delivery['sha256']: issues.append('D0レビューZIP不足/SHA不一致')
+            for name,pin in diagnostic['derived_file_pins'].items():
+                if not (D0/name).is_file() or sha(D0/name)!=pin: issues.append('D0派生表/HTML SHA不一致: '+name)
     except (OSError,KeyError,ValueError,TypeError) as exc:
         issues.append('完了票/設計票の不足または不正: '+type(exc).__name__)
     result['local_artifacts']=[]
@@ -82,7 +103,7 @@ def inspect(verify_local=False):
         result['legacy_watch_PIDs']=[line.split()[0] for line in ps.stdout.splitlines() if 'python' in line and 'watch_detached_cpu.py' in line]
     except (OSError,subprocess.SubprocessError): result['legacy_watch_PIDs']='unverified'
     result['issues']=issues;result['status']='passed' if not issues else 'needs_attention'
-    result['verification_scope']='small immutable completion receipts and optional five local SHA; not all raw-files or new native compatibility; no live quota call'
+    result['verification_scope']='immutable completion receipts and optional five selected ZIPs + D0 archive/derived tables; not all raw-files or new native compatibility; no live quota call'
     return result
 
 
