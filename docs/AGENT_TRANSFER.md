@@ -4,6 +4,8 @@
 会話の推測より、完了票・保存版・コード・SHAを優先する。
 以前の全文は[変更前原本](../experiments/2026-11-12_next-strategy-budget/AGENT_TRANSFER_before_20261112.md)に保存した。
 
+Claude Codeへ貼り付ける短い開始文は[CLAUDE_START_HERE.md](CLAUDE_START_HERE.md)。同じMacの既存リポジトリを開き、再開時に残時計を確認する。
+
 ## 最初の作業
 
 1. [HANDOFF.md](HANDOFF.md)を読み、半減案不採用・R0新版実ZIP7完了・旧CPU2件の受付不明を把握する。
