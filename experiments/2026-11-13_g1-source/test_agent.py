@@ -6,6 +6,9 @@ pkg=types.ModuleType('g1_test');pkg.__path__=[str(HERE/'helpers')];sys.modules['
 from g1_test.g1_adapter import apply_turn,reset_agent,nearest_turn
 from g1_test.g1_reference import Aircraft,PARAMS
 
+class RuntimeTable(list):
+ def __bool__(self):raise ValueError("numpy table has no scalar truth value")
+
 class Vec(list):
  def __iadd__(self,v):self[:]=[a+b for a,b in zip(self,v)];return self
  def __itruediv__(self,v):self[:]=[a/v for a in self];return self
@@ -57,6 +60,7 @@ def agent(own='F1',angle=0,order=('F1','F2','F3','F4','Escort')):
   actionInfos={own:types.SimpleNamespace(velRecovery=False,lastShotTimes={})},mws=[[] for n in names],use_action_mask=False,
   use_override_evasion=True,last_action_dim=10,no_vertical_maneuver=False,use_altitude_command=False,pitchTable=[math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15)],
   always_maxAB=True,minimumV=150,minimumRecoveryV=180,minimumRecoveryDstV=200,use_Rmax_fire=True,shotIntervalTable=[5,10,20,40,80],shotThresholdTable=[0,.1,.2,.3,.4,.5],maxSimulShot=4,observables={own:{}},evasion_turnTable=[math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15,30,45)])
+ a.turnTable=RuntimeTable(a.turnTable)
  for f in ('extractFriendObservables','extractFriendMissileObservables','extractEnemyMissileObservables'):setattr(a,f,lambda:None)
  return a,own,raw
 
@@ -132,7 +136,7 @@ def main():
  checks=dict(status='passed',actual_complete_deploy_comparisons=cases,friend_order_color_cases=permutations,malformed_fallbacks=5,
    disabled_exact_full_deploy=True,enabled_only_local_turn_copy=True,self_MWS_priority=True,non_guard_R0=True,
    firing_accessor_and_cooldown_last_action_preserved=True,reference_byte_exact=True,reset_and_per_instance_state=True,
-   body_yaw_not_velocity=True,native_or_ML_imports=False,native_compatibility_claimed=False,
+   body_yaw_not_velocity=True,non_boolean_runtime_table_regression=True,native_or_ML_imports=False,native_compatibility_claimed=False,
    files_sha256={n:sha(HERE/n) for n in ('package.py','helpers/g1_adapter.py','helpers/g1_reference.py','test_agent.py')})
  save(HERE/'local_checks.json',checks);print({k:v for k,v in checks.items() if k!='files_sha256'})
 

@@ -9,7 +9,7 @@ def reset_agent(agent):
 
 
 def nearest_turn(table, angle, original):
-    if not table or not math.isfinite(angle) or not all(math.isfinite(float(x)) for x in table):
+    if len(table) == 0 or not math.isfinite(angle) or not all(math.isfinite(float(x)) for x in table):
         raise ValueError('invalid runtime radians turn table')
     # Relative action angles are bounded steering offsets, not headings modulo 2pi.
     errors = [abs(float(value)-angle) for value in table]

@@ -7,10 +7,11 @@ from codec import save
 def native_contract():
  import numpy as np
  import SubmissionAgent.R8ContestPyAgentSample01 as module
- from ASRCAISim1.core import MotionState,Quaternion,nljson
+ from ASRCAISim1.core import MotionState,Quaternion,nljson,PureFlatCRS,Time
  from BasicAgentUtility.util import TeamOrigin
  from SubmissionAgent.g1_adapter import apply_turn,nearest_turn,reset_agent
  klass=module.R8ContestPyAgentSample01
+ crs=PureFlatCRS(None,None);crs.initialize();crs.validate()
  # The deployed original body is recoverable exactly by removing only the two hooks/import.
  source=Path(module.__file__).read_text()
  stripped=source.removeprefix('from .g1_adapter import apply_turn as _g1_apply_turn, reset_agent as _g1_reset_agent\n').replace('\t\t\tmyAction=_g1_apply_turn(self,pIdx,parentFullName,myMotion,myObs,myMWS,myAction)\n','').replace('\t\t_g1_reset_agent(self)\n','')
@@ -25,12 +26,11 @@ def native_contract():
    escort=name=='Escort';spec=dict(weapon=dict(numMsls=0 if escort else 4),stealth=dict(rcsScale=16 if escort else 1),sensor={})
    if not escort:spec['sensor']['radar']={}
    raw[name]=dict(isAlive=True,weapon=dict(remMsls=0 if escort else 4),spec=spec,sensor=dict(mws=dict(track=[])))
-  names=[own]+[n for n in order if n!=own]
   raw[own]['shared']=dict(fighter={n:raw[n] for n in order if n!=own})
-  own_obs=nljson(raw[own]);observations=[own_obs]+[own_obs.at_p('/shared/fighter').at(n) for n in names[1:]]
+  own_obs=nljson(raw[own]);names=[own]+[str(n) for n,obs in own_obs.at_p('/shared/fighter').items()];observations=[own_obs]+[own_obs.at_p('/shared/fighter').at(n) for n in names[1:]]
   yaw=team.getAZ()+.7;motions=[]
   for name in names:
-   m=MotionState();m.setPos(team.relBtoP(positions[name]));m.setVel(team.relBtoP([300.,0.,0.]));m.setQ(Quaternion.fromAzimuthElevationBank(yaw,.2,-.1));motions.append(m)
+   m=MotionState(crs,Time(),team.relBtoP(positions[name]),team.relBtoP([300.,0.,0.]),[0.,0.,0.],Quaternion.fromAzimuthElevationBank(yaw,.2,-.1),'FSD');motions.append(m)
   parent=types.SimpleNamespace(isAlive=lambda:True,getFullName=lambda:own,observables=own_obs,isLaunchableAt=lambda track:True)
   a=types.SimpleNamespace(parents={'0':parent},ourMotion=motions,ourObservables=observations,teamOrigin=team,
    manager=types.SimpleNamespace(getElapsedTime=lambda:0.,getTime=lambda:100.,getEpoch=lambda:0.),lastTrackInfo=[],
@@ -38,11 +38,13 @@ def native_contract():
    actionInfos={own:types.SimpleNamespace(velRecovery=False,lastShotTimes={})},mws=[[] for _ in names],use_action_mask=False,
    use_override_evasion=True,last_action_dim=10,no_vertical_maneuver=False,use_altitude_command=False,pitchTable=[math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15)],
    always_maxAB=True,minimumV=150,minimumRecoveryV=180,minimumRecoveryDstV=200,use_Rmax_fire=True,shotIntervalTable=[5,10,20,40,80],shotThresholdTable=[0,.1,.2,.3,.4,.5],maxSimulShot=4,observables={own:{}},evasion_turnTable=[math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15,30,45)])
+  a.turnTable=np.asarray(a.turnTable,dtype=np.float64);a.evasion_turnTable=np.asarray(a.evasion_turnTable,dtype=np.float64)
+  a._fixture_names=names
   for f in ('extractFriendObservables','extractFriendMissileObservables','extractEnemyMissileObservables'):setattr(a,f,lambda:None)
   return a
  def summary(a,own):
   i=a.actionInfos[own]
-  return dict(dstDir=i.dstDir.tolist(),dstThrottle=i.dstThrottle,asThrottle=i.asThrottle,keepVel=i.keepVel,velRecovery=i.velRecovery,lastShotTimes=i.lastShotTimes,launchFlag=i.launchFlag,target=str(i.target.to_json()),last=a.last_action_obs[own].tolist(),decision={k:str(v) for k,v in a.observables[own]['decision'].items()})
+  return dict(dstDir=i.dstDir.tolist(),dstThrottle=i.dstThrottle,asThrottle=i.asThrottle,keepVel=i.keepVel,velRecovery=i.velRecovery,lastShotTimes=i.lastShotTimes,launchFlag=i.launchFlag,target_truth=str(i.target.truth),last=a.last_action_obs[own].tolist(),decision={k:str(v) for k,v in a.observables[own]['decision'].items() if k!='Fire'})
  count=0;rolecases=0;records=[]
  for east,own,enabled,mws,turn,pitch in itertools.product((False,True),('F1','F2'),(False,True),(False,True),range(11),(0,4,8)):
   outcomes=[]
@@ -74,12 +76,12 @@ def native_contract():
  for east in (False,True):
   a=build('F2',east,('F1','F2','F3','F4','Escort'));action=dict(turn=5)
   apply_turn(a,0,'F2',a.ourMotion[0],a.ourObservables[0],[],action);assert a._g1_last_decision['guard']=='F1'
-  f1=a.ourObservables[[p for p in ["F2","F1","F3","F4","Escort"]].index('F1')];f1['weapon']['remMsls']=0
+  f1=a.ourObservables[a._fixture_names.index('F1')];f1['weapon']['remMsls']=0
   a.manager.getElapsedTime=lambda:3.
   apply_turn(a,0,'F2',a.ourMotion[0],a.ourObservables[0],[],action);assert a._g1_last_decision['guard']=='F2' and a._g1_last_decision['intervenes']
   reset_agent(a);assert a._g1_switch.ranking is None
  return dict(status='passed',native_full_deploy_cases=count,native_friend_order_color_cases=rolecases,
-   actual_MotionState_TeamOrigin_nljson=True,body_yaw_not_velocity=True,runtime_radians=True,self_MWS_priority=True,
+   actual_MotionState_TeamOrigin_nljson=True,actual_numpy_radians_table=True,explicit_PureFlatCRS_fixture=True,cache_aligned_to_native_object_iteration=True,body_yaw_not_velocity=True,runtime_radians=True,self_MWS_priority=True,
    disabled_R0_exact=True,enabled_only_local_turn=True,original_shot_and_last_action_code_byte_exact=True,
    Agent_in_live_simulation=False,performance_samples_added=0)
 

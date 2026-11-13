@@ -37,7 +37,10 @@ def main():
                         if wants_retry(a,r) and not (a/'retry_action.json').exists():retry.append(a)
                         continue
                 report=read(done)
-                if report['status']!='all_raw_independently_verified':failed=True;continue
+                if report['status']!='all_raw_independently_verified':
+                    resolved=a/'resolution.json'
+                    if resolved.exists() and read(resolved)['status']=='fixed_source_retry_started':continue
+                    failed=True;continue
                 jobid=report['job_id']
                 if jobid not in accepted:
                     accepted[jobid]=report;save(HERE/'accepted'/(jobid+'.json'),report)
