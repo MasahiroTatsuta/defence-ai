@@ -109,6 +109,10 @@ def main():
   attempts.append(dict(attempt=a.name,status=read(f)['status'],raw_files=len(inventory),completed_case_result_files=len(physical_cases),inventory_SHA256=sha(arc/'inventory.json')))
  assert len(cases)==len(seen)==32 and Counter(c['card']['phase'] for c in cases)==dict(native=12,resource=20)
  assert {c['card']['seed'] for c in cases}==set(read(HERE/'seed_binding.json')['reserved_ranges']['native']+read(HERE/'seed_binding.json')['reserved_ranges']['resource'])
+ physical_matches=[]
+ for f in (HERE/'runs').glob('*/job01/recovered/files/**/matches/*/0/validation_results.json'):
+  r=read(f);physical_matches.append(dict(path=str(f.relative_to(ROOT)),error=bool(r['details']['0']['error'])))
+ assert len(physical_matches)<=40
  assert bycolor['Red']>0 and bycolor['Blue']>0 and max_action<3 and max_cold<3 and max_rss<7.5*1024**3 and max_case<=4*1024**2
  for n,h in read(HERE/'release.json')['files_sha256'].items():assert sha(HERE/n)==h,n
  # No future exploration is authorized here, regardless of diagnostic support.
@@ -117,6 +121,7 @@ def main():
   performance_released=False,adoption_released=False,full_67h_fits_original_deadline=False)
  save(HERE/'all_originals_sha256.json',raw_index);save(HERE/'case_summary.json',cases);save(HERE/'support_gate.json',support)
  save(HERE/'independent_check.json',dict(status='passed',at=stamp(),native_matches=12,resource_matches=20,errors_in_accepted32=0,strict_NN_replay_chains=64,
+  physical_completed_matches=len(physical_matches),extra_completed_not_in_primary=len(physical_matches)-32,physical_game_errors=sum(x['error'] for x in physical_matches),
   raw_files=len(raw_index),raw_bytes=sum(x['bytes'] for x in raw_index.values()),attempts=attempts,source_Agent_bytes_unchanged=True,seed_slots_used=13,
   independent_geometry_state_calls=actor_calls,team_frames_checked=frames_checked,role_disagreement_frames=0,multiple_intervention_frames=0,
   G1_modes=dict(modecount),actual_turn_changes_by_team=dict(bycolor),self_MWS_calls=warnings,guard_self_MWS_calls=guard_warnings,INTERCEPT_cases=intercept_cases,

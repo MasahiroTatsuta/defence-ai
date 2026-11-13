@@ -22,6 +22,31 @@ def same_probe_report(host,saved):
   else:assert host[key]==saved[key],key
 
 
+def verify_case(dest,card,fixed):
+ d=Path(dest);assert read(d/'card.json')==card
+ assert read(d/'initial_config.json')['manager']['seed']==card['seed']
+ c=check(d,card);assert c==read(d/'check.json')
+ p=g1_check(d);same_probe_report(p,read(d/'g1_check.json'))
+ manifest=read(d/'g1_probe_manifest.json')
+ expected_source=fixed['G1']['spec']['candidate']['members_sha256' if card['variant']=='G1' else 'base_members_sha256']['R8ContestPyAgentSample01.py']
+ assert len(manifest['modules'])==(2 if card['opponent']=='self' else 1)
+ assert all(v['Agent_source_SHA256']==expected_source and v['G1']==(card['variant']=='G1') for v in manifest['modules'].values())
+ stream=read(d/'stream_manifest.json');h=hashlib.sha256();size=0;count=0;header=None;cold=0
+ with lzma.open(d/'calls.jsonl.xz','rb') as f:
+  for line in f:
+   h.update(line);size+=len(line);count+=1;r=json.loads(line)
+   if r['kind']=='header':header=r
+   if r['kind']=='step':
+    cold+=r['cold']
+    if r['neural']:assert r['mask']['restored']
+ assert header and cold==sum(v['neural'] for v in header['factories'])
+ assert stream['completed'] and stream['uncompressed_sha256']==h.hexdigest() and stream['uncompressed_bytes']==size and stream['rows']==count
+ replay=read(d/'replay.json');assert replay['status']=='passed' and replay['input_sha256']==sha(d/'calls.jsonl.xz') and replay['exact_policy_actions_NN_hidden_RNG']
+ assert len(replay['proofs'])==2 and replay['proofs'][0]['output_sha256']==replay['proofs'][1]['output_sha256']
+ assert total(d)<=4*MIB
+ return c,p,total(d),read(d/'timing.json')['all_case_seconds']
+
+
 def verify(attempt):
  arc=attempt/'job01/recovered';inventory=read(arc/'inventory.json');job=read(attempt/'job.json');spec=read(attempt/'spec.json');fixed=read(HERE/'source_manifest.json')
  assert set(inventory)=={str(p.relative_to(arc)) for p in arc.rglob('*') if p.is_file() and p.name!='inventory.json'}
@@ -39,27 +64,8 @@ def verify(attempt):
  assert environment['distribution_version']=='1.2.0' and {n:v['sha256'] for n,v in environment['installed_wheels'].items()}==base['spec']['distribution']['wheels']
  checks=[];probes=[];sizes=[];times=[]
  for card in job['cards']:
-  d=out/'matches'/card['card_id'];assert read(d/'card.json')==card
-  assert read(d/'initial_config.json')['manager']['seed']==card['seed']
-  c=check(d,card);assert c==read(d/'check.json');checks.append(c)
-  p=g1_check(d);same_probe_report(p,read(d/'g1_check.json'));probes.append(p)
-  manifest=read(d/'g1_probe_manifest.json')
-  expected_source=fixed['G1']['spec']['candidate']['members_sha256' if card['variant']=='G1' else 'base_members_sha256']['R8ContestPyAgentSample01.py']
-  assert len(manifest['modules'])==(2 if card['opponent']=='self' else 1)
-  assert all(v['Agent_source_SHA256']==expected_source and v['G1']==(card['variant']=='G1') for v in manifest['modules'].values())
-  stream=read(d/'stream_manifest.json');h=hashlib.sha256();size=0;count=0;header=None;cold=0
-  with lzma.open(d/'calls.jsonl.xz','rb') as f:
-   for line in f:
-    h.update(line);size+=len(line);count+=1;r=json.loads(line)
-    if r['kind']=='header':header=r
-    if r['kind']=='step':
-     cold+=r['cold']
-     if r['neural']:assert r['mask']['restored']
-  assert header and cold==sum(v['neural'] for v in header['factories'])
-  assert stream['completed'] and stream['uncompressed_sha256']==h.hexdigest() and stream['uncompressed_bytes']==size and stream['rows']==count
-  replay=read(d/'replay.json');assert replay['status']=='passed' and replay['input_sha256']==sha(d/'calls.jsonl.xz') and replay['exact_policy_actions_NN_hidden_RNG']
-  assert len(replay['proofs'])==2 and replay['proofs'][0]['output_sha256']==replay['proofs'][1]['output_sha256']
-  sizes.append(total(d));times.append(read(d/'timing.json')['all_case_seconds']);assert total(d)<=4*MIB
+  c,p,size,seconds=verify_case(out/'matches'/card['card_id'],card,fixed)
+  checks.append(c);probes.append(p);sizes.append(size);times.append(seconds)
  pairs=[]
  if job['phase']=='native':pairs=[job['cards']]
  else:pairs=[job['cards'][i:i+2] for i in range(0,len(job['cards']),2)]

@@ -28,9 +28,10 @@ def verify(dest):
   for line in f:h.update(line);size+=len(line);count+=1
  assert manifest['records']==manifest['RNG_checks']==count>0
  assert h.hexdigest()==manifest['stream']['uncompressed_sha256'] and size==manifest['stream']['uncompressed_bytes']
+ traced_actors={r['agent'] for r in rows(stream)}
  expected=defaultdict(list)
  for row in rows(dest/'calls.jsonl.xz'):
-  if row['kind']=='step':expected[row['agent']].append(decode_action(row['action'])[0])
+  if row['kind']=='step' and row['agent'] in traced_actors:expected[row['agent']].append(decode_action(row['action'])[0])
  algorithms={};ordinal=Counter();modes=Counter();frames=defaultdict(list);changes=0;changes_by_team=Counter();mws_calls=0;guard_mws=0;largest_body_error=0;largest_last_error=0
  for row in rows(stream):
   actor=row['agent'];assert expected[actor][ordinal[actor]]==row['nn_action'];ordinal[actor]+=1

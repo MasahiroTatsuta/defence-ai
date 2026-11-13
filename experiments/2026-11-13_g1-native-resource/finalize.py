@@ -30,7 +30,7 @@ Source655のAgent bytes・315テンソル・閾値・85seed予約を維持し、
 ## 実行と実測
 
 - nativeはR0先頭通常/計測1対→全回収→G1先頭1対→全回収→両色/selfの残8戦。資源はB26赤/A25青の先頭4戦→全回収→残16戦へ進めた。
-- 全9jobはCPU4以下/offline/private/Python3.10/torch2.7.0/v1.2.0の9wheel実bytesに固定。3秒/7.5GiBを緩めず、warmupなしの生成＋初回も検査した。
+- 全NotebookはCPU4以下/offline/private/Python3.10/torch2.7.0/v1.2.0の9wheel実bytesに固定。3秒/7.5GiBを緩めず、warmupなしの生成＋初回も検査した。
 - 最大行動 {c['max_action_seconds']:.9f}秒、生成＋初回 {c['max_creation_plus_first_action_seconds']:.9f}秒、RSS {c['peak_RSS_bytes']}bytes。
 - 両側全入力の通常/計測64 replay chainでNN行動・logits・hidden・RNG・maskが厳密一致。外部loggerは元deploy/apply/snapshotを各1回だけ呼び、追加NN/射撃ゲート評価は0。
 - 幾何/役割/状態をSource参照実装をimportしない別計算で{c['independent_geometry_state_calls']}呼出し照合。{c['team_frames_checked']}チーム時刻で担当不一致0・同時複数介入0。両色の実turn変更は {c['actual_turn_changes_by_team']}。
@@ -44,7 +44,10 @@ G1 mode集計: `{mode}`。元R0/半減の保存軌跡上INTERCEPT0と今回の�
 ## 原票・予算
 
 全{c['raw_files']}原票/{c['raw_bytes']}bytesをSHA再検査した。[全原票SHA](all_originals_sha256.json)、[各戦](case_summary.json)、[独立検査](independent_check.json)、[成立範囲](support_gate.json)。
-失敗/重複attemptがある場合も全回収し、主32戦へ加算しない。attempt一覧は独立検査票に保持する。
+資源2jobは、未計測のH4/BenchMark相手Policy出力を同形式で読んだpost-match検査器の型エラーで中断した。Agent/recorder/NNは変更せず、計測対象のActorだけをjoinする検査器修正を行った。
+完走して全検査済みの2対4戦を親error jobから独立確定し、対の揃わなかったH4赤/BM赤の旧R0各1戦は主集計へ加算しない。未着手8戦を通常continuation、H4赤/BM赤のR0/G1計4戦を予約済み1回のretry jobで同CPUに揃えた。
+全原票・親job error状態・旧検査器を保持し、得点で採用試合を選んでいない。実完走{c['physical_completed_matches']}戦、主32戦以外{c['extra_completed_not_in_primary']}戦は別保持。CPU retryは1job/4戦（既実行の重複は2戦）で元最大8戦以内。normal Resource旧86MiBから旧失敗原本16＋Resource0 18＋通常継続34=68MiBへ別精算し、retry36MiBと全320MiB/元期限を維持した。
+途中jobをsuccessへ書き換えず、complete済みの対だけを証拠付きで確定した。継続の追加1POSTは既存metadata/queue予算内、全pilotのPOST上限13（Source2＋native/resource11）。attempt一覧は独立検査票に保持する。
 
 前半320MiBの既存予約を継承し、全保持{current_global}bytes/16GiB（公開パッチ回収4MiBを別加算）、追加GPU/学習/Source公開/競技投稿0。
 margin16MiBをレビューexportへ振り替えたが総予約を増やしていない。全原票本体をローカル実験dirへ保持し、レビューZIPはコード・全SHA一覧・小さい検査票・G1候補・選択R0を含む。
@@ -67,6 +70,8 @@ margin16MiBをレビューexportへ振り替えたが総予約を増やしてい
  for f in HERE.glob('*.json'):
   if f.name not in ('completion.json','artifact_manifest.json','git_receipt.json'):files['metadata/'+f.name]=f
  for name in ('result.md','README.md','seed_audit.json.gz','g1_native_helpers.zip'):files['study/'+name]=HERE/name
+ for f in (HERE/'instrument_v1').rglob('*'):
+  if f.is_file() and f.suffix in ('.py','.json','.zip'):files['instrument_v1/'+str(f.relative_to(HERE/'instrument_v1'))]=f
  for f in (HERE/'host_verify_before_float_fix').glob('*'):
   if f.is_file():files['host_fix_history/'+f.name]=f
  for f in (HERE/'runs').glob('*/recovery_done_original_mismatch.json'):files['host_fix_history/'+f.parent.name+'/'+f.name]=f

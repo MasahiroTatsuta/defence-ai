@@ -51,9 +51,11 @@ def main():
     assert outcomes[0]==outcomes[1],(index,own)
     calls.write(dict(kind='step',agent='Red/'+own+':Agent',action=pack([action])))
     comparisons+=1
+   calls.write(dict(kind='step',agent='untraced_rule_None',action=None))
+   calls.write(dict(kind='step',agent='untraced_rule_dict',action=pack(dict(turn=5))))
    calls.close();probe.close(dest);checks.append(verify(dest))
  assert comparisons==96 and all(c['status']=='passed' for c in checks)
- save(HERE/'local_checks.json',dict(status='passed',actual_deploy_wrapper_comparisons=96,normal_measured_MWS_turn_variants=24,independent_reference_checks=24,
+ save(HERE/'local_checks.json',dict(status='passed',actual_deploy_wrapper_comparisons=96,normal_measured_MWS_turn_variants=24,untraced_rule_None_and_dict_regression=True,independent_reference_checks=24,
   original_deploy_body_retained=True,snapshot_and_apply_once=True,nonturn_and_input_action_unchanged=True,
   per_team_single_guard=True,body_basis_and_last_action_checked=True,native_ML_or_numpy_imported=False,
   NN_RNG_boundary_stub=True,real_RNG_and_NN_replay_required_on_Kaggle=True,

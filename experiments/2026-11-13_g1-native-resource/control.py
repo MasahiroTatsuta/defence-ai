@@ -60,7 +60,7 @@ def main():
     if target is None:
      launched={read(a/'job.json')['id'] for a in attempts}
      ready=[j for j in jobs if j['id'] not in launched and all(n in accepted for n in j['requires'])]
-     if ready:target=(ready[0],1,None)
+     if ready:target=(ready[0],ready[0].get('planned_serial',1),None)
     if target:
      j,serial,old=target
      try:
