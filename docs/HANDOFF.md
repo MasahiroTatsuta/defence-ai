@@ -1,6 +1,8 @@
 # 現在地・再開手順
 
-更新: 2026-11-13 JST。
+更新: 2026-11-14 JST（Claude Code引継ぎ）。
+
+**2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
 **G1の期限内性能比較を17hへ再設計。実行/POSTは未開始、最終選択はR0。** [新正本](../experiments/2026-11-13_g1-deadline-performance/design.md) / [全工程票](../experiments/2026-11-13_g1-deadline-performance/full_pipeline_budget.json)。探索160＋独立360は新資源実測×1.5でも理想3並列/固定費0で23.8965h、元期限へ入らない。追試を削って採用せず、探索160と全回収/独立監査・同一R0最終出力だけを行う。有望でもG1は未確認/未採用、独立360とG1実ZIP7は未解放。
 
