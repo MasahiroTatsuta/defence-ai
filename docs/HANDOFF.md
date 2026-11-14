@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-14 22:27 JST G1探索160完了・不採用**: [結果](../experiments/2026-11-15_g1-exploration/result.md)。160戦error0、G1−R0合算−.0587±.0451SE、B26/A25とも負、Blue側−2.87SE。採否条件不成立でG1打ち切り、提出はR0維持。controller/監視は終了済み。次はS1（相手護衛への到達を速める突破役）の設計（Fable推奨）。
+
 **2026-11-14 S1診断（新対戦0）**: [結果](../experiments/2026-11-14_s1-reach-diagnostic/result.md)。R0 80戦で片側だけが相手護衛40km圏に入った50戦は全て到達側が勝利（自軍のみ34勝、相手のみ16敗）。相手のみ到達の16敗では侵入は概ね1機、自軍機は両護衛から100km以上の中間域。G1の狙いと整合。S1は相手護衛を合法観測で見分けられるかの確認が先。レポート骨子は[docs/report_outline.md](report_outline.md)。
 
 **2026-11-14 G1探索160を起動**: [実行dir](../experiments/2026-11-15_g1-exploration/README.md)。先頭job=defence-ai669を18:38 JSTにPOST・受付済み。controller（`control.py`、PIDは`live/state.json`）が先頭8戦の全回収・検査合格後に残り19jobを最大5並列で起動し、全回収・検査まで自動処理する。完了は`all_cases_completion.json`、異常は`live/error.json`/`post_error.json`。完了後に`python3 -B analyze.py`で事前固定の判定。Kaggle APIが既定のPython-urllib User-Agentへ404を返すようになったため、このdirの`common.py`で明示UAを付けた（旧dirのscriptは未修正）。controllerが止まっていたら同コマンドで再開できる（POST済みattemptは再POSTしない）。
