@@ -8,7 +8,7 @@
 |---|---|
 | `helpers/s1_reference.py` | stdlibのみ。相手護衛の航跡判定（x 105〜155km・高度10000±500m・水平速度180〜330m/s）、カプセル軌道モデル、突破役の選定（t=0の前方順、残弾>0の上位K機）、会合点（4回反復）、未探知時の探索目標 |
 | `helpers/s1_adapter.py` | G1 adapterから機械的に派生。観測取得・自機MWS・機体基準のturn変換はG1と同一で、判断クラスだけ差替え |
-| `package.py` | 実R0 ZIP（SHA62b9283d…77ee13）へ可逆な2hook（validate reset・deployのturnコピー）と3モジュールを追加。他13ファイル・315テンソルは同一bytes |
+| `package.py` | 実R0 ZIP（SHA62b9283d…77ee13）へ可逆な2hook（validate reset・deployのturnコピー）と3モジュールを追加。他12ファイル（315テンソルを含む）は同一bytes |
 | `S1a_candidate.zip` / `S1b_candidate.zip` | K=1 / K=2。違いは`s1_arm.py`の定数1行だけ。Git対象外、SHAは`candidate_manifest.json` |
 
 - S1a: ddccc802dc5f4d0e50674eece005482e3fbdbcc3dabc189150ed24bf330183d7
