@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-15 00:53 JST S1探索240を起動（先頭job defence-ai690受付済み）**: [実行dir](../experiments/2026-11-15_s1-exploration/README.md)。native12と同一bytesの仕組み。controllerが先頭job全回収後に残り19jobを最大5並列で起動し全回収・検査まで自動処理。完了は`all_cases_completion.json`→`python3 -B analyze.py`（設計3章の固定式）。止まっていたら同コマンドで再開。ユーザー指示「寝るので最後までぶっ通しで」により判定・記録まで続行。
+
 **2026-11-15 00:19 JST S1 native12合格**: [結果](../experiments/2026-11-14_s1-native/result.md)。12戦error0、両色で実turn変更・突撃・MWS優先を確認、公式制限内。1seedの得点は診断のみ。次は探索240戦（新seed 28083001〜28083020、20job×12戦、先頭job全回収後に残り、設計3章の固定式で判定）。controller/監視は終了済み。
 
 **2026-11-14 23:32 JST S1 native12を起動（defence-ai689、POST受付済み）**: [実行dir](../experiments/2026-11-14_s1-native/README.md)。S1のAgentはNotebookへ埋め込み（新Source kernel POSTなし）、計測はG1探索と同構造。新seed 66個（native1/探索20/追試45）を全保持ファイル132,323件・ZIP内12,305項目で衝突なしと確認し予約（`seed_binding.json`）。controller（`python3 -B control.py`）が回収・検査まで自動処理し、完了は`all_cases_completion.json`、異常は`live/error.json`/`post_error.json`。止まっていたら同コマンドで再開（POST済みは再POSTしない）。
