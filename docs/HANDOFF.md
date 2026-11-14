@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-14 最終期の提案（未承認）**: [計画](../experiments/2026-11-14_final-phase-plan/plan.md)。G1探索160→S1（相手護衛への到達を速める突破役、まず既存D0で診断）→公開枠でR0と同時比較→レポート。期限案P1 11/19・P2 11/30・P3 12/10・凍結12/15。CPUのみ、GPU新規0、保持24GiB案、494/495予約解除案。承認まで実行0。
+
 **2026-11-14 公開パッチ回収**: [結果](../experiments/2026-11-14_public-patch/result.md)。R0 ready=1555.9447218935811（11/13の1621.3889847419027から−65.44）、record14勝14敗、掲載10明細は0勝10敗/error0で9件が自軍3機以上残存の敗戦。Rcap実験版=1512.6728674482272、42勝161敗4分1無効。手元R0は同一bytes。相手/seed/サーバーZIP未照合、性能標本へ加算0。
 
 **G1の期限内性能比較を17hへ再設計。実行/POSTは未開始、最終選択はR0。** [新正本](../experiments/2026-11-13_g1-deadline-performance/design.md) / [全工程票](../experiments/2026-11-13_g1-deadline-performance/full_pipeline_budget.json)。探索160＋独立360は新資源実測×1.5でも理想3並列/固定費0で23.8965h、元期限へ入らない。追試を削って採用せず、探索160と全回収/独立監査・同一R0最終出力だけを行う。有望でもG1は未確認/未採用、独立360とG1実ZIP7は未解放。
