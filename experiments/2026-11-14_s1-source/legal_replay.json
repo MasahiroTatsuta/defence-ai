@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "source": "experiments/2026-11-15_g1-exploration g1_legal.jsonl.xz (own-side legal inputs, 160 matches)",
+  "open_loop": true,
+  "performance_evidence": false,
+  "reference_sha256": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+  "input_files": 160,
+  "K1": {
+    "matches": 160,
+    "calls": 145073,
+    "modes": {
+      "R0_SUPPORT": 103376,
+      "SEARCH": 10658,
+      "STRIKE": 29419,
+      "R0_EVADE": 1620
+    },
+    "team_frames": 44376,
+    "striker_set_disagreement_frames": 0,
+    "over_k_intervention_frames": 0,
+    "nonfinite_bearings": 0,
+    "striker_calls": 40077,
+    "turn_changed_vs_NN": 35647,
+    "turn_changed_frac": 0.8895,
+    "first_STRIKE_s": {
+      "n": 160,
+      "median": 192.0,
+      "p90": 267.0,
+      "p99": 402.0,
+      "max": 420.0
+    },
+    "matches_with_STRIKE": 160,
+    "reobservation_prediction_error_m_gap_le30s": {
+      "n": 58380,
+      "median": 172.7,
+      "p90": 491.3,
+      "p99": 1044.1,
+      "max": 2542.4
+    },
+    "reobservation_prediction_error_m_gap_gt30s": {
+      "n": 640,
+      "median": 659.4,
+      "p90": 2906.5,
+      "p99": 87903.6,
+      "max": 113935.7
+    },
+    "local_step_seconds": {
+      "median": 2.6753001293400303e-05,
+      "p99": 0.0033603669980948325,
+      "max": 0.04103468999892357,
+      "note": "Intel Mac local, informational only"
+    }
+  },
+  "escort_gate": {
+    "position_gate_track_obs": 59643,
+    "speed_rejected": 0,
+    "speed_quantiles": [
+      186.5,
+      197.2,
+      210.6,
+      251.4,
+      289.7,
+      302.6,
+      316.7
+    ],
+    "striker_frames_by_gated_track_count": {
+      "0": 27704,
+      "1": 16672
+    }
+  },
+  "K2": {
+    "matches": 160,
+    "calls": 145073,
+    "modes": {
+      "R0_SUPPORT": 65140,
+      "SEARCH": 21373,
+      "STRIKE": 55804,
+      "R0_EVADE": 2756
+    },
+    "team_frames": 44376,
+    "striker_set_disagreement_frames": 0,
+    "over_k_intervention_frames": 0,
+    "nonfinite_bearings": 0,
+    "striker_calls": 77177,
+    "turn_changed_vs_NN": 68743,
+    "turn_changed_frac": 0.8907,
+    "first_STRIKE_s": {
+      "n": 160,
+      "median": 192.0,
+      "p90": 267.0,
+      "p99": 402.0,
+      "max": 420.0
+    },
+    "matches_with_STRIKE": 160,
+    "reobservation_prediction_error_m_gap_le30s": {
+      "n": 58380,
+      "median": 172.7,
+      "p90": 491.3,
+      "p99": 1044.1,
+      "max": 2542.4
+    },
+    "reobservation_prediction_error_m_gap_gt30s": {
+      "n": 640,
+      "median": 659.4,
+      "p90": 2906.5,
+      "p99": 87903.6,
+      "max": 113935.7
+    },
+    "local_step_seconds": {
+      "median": 2.9058999643893912e-05,
+      "p99": 0.0033705219975672662,
+      "max": 0.04985173400200438,
+      "note": "Intel Mac local, informational only"
+    }
+  }
+}

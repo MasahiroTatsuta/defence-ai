@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-14 S1実装・ローカル検査・合法入力再生まで完了（POST未着手）**: [結果](../experiments/2026-11-14_s1-source/result.md)。候補S1a/S1bのZIPは`experiments/2026-11-14_s1-source/`（Git対象外、SHAは`candidate_manifest.json`）。次はKaggle用Source作成とnative疎通→新20seed監査→探索240戦。採否式は設計3章で固定。
+
 **2026-11-14 S1設計を固定（実装・POST未着手）**: [設計](../experiments/2026-11-14_s1-design/design.md)。相手護衛は公開ルール＋観測航跡の位置・高度で合法に識別でき（適合率99.95%）、周回軌道モデルで数分先を予測できる。R0のNNを保持し、突破役（前方順のK機、K=1と2の2腕）の水平旋回だけを予測会合点へ差し替える。G1のhookを流用。次は変更前コミット→`s1_reference.py`/`s1_adapter.py`実装→既存160戦の合法入力再生→新Source・新20seed監査→探索240戦（20job×12戦、先頭job全回収後に残り）。採否式は設計3章で固定済み、変更しない。
 
 **2026-11-14 22:27 JST G1探索160完了・不採用**: [結果](../experiments/2026-11-15_g1-exploration/result.md)。160戦error0、G1−R0合算−.0587±.0451SE、B26/A25とも負、Blue側−2.87SE。採否条件不成立でG1打ち切り、提出はR0維持。controller/監視は終了済み。次はS1（相手護衛への到達を速める突破役）の設計（Fable推奨）。
