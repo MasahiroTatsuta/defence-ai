@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-14 G1探索160を起動**: [実行dir](../experiments/2026-11-15_g1-exploration/README.md)。先頭job=defence-ai669を18:38 JSTにPOST・受付済み。controller（`control.py`、PIDは`live/state.json`）が先頭8戦の全回収・検査合格後に残り19jobを最大5並列で起動し、全回収・検査まで自動処理する。完了は`all_cases_completion.json`、異常は`live/error.json`/`post_error.json`。完了後に`python3 -B analyze.py`で事前固定の判定。Kaggle APIが既定のPython-urllib User-Agentへ404を返すようになったため、このdirの`common.py`で明示UAを付けた（旧dirのscriptは未修正）。controllerが止まっていたら同コマンドで再開できる（POST済みattemptは再POSTしない）。
+
 **2026-11-14 最終期の計画（同日ユーザー承認、[承認票](../experiments/2026-11-14_final-phase-plan/approval.json)。締切12/18 23:59・投稿6回/日・2チェック、GPU枠30h復活の報告あり・GPU使用は別提案まで0、494/495予約解除）**: [計画](../experiments/2026-11-14_final-phase-plan/plan.md)。G1探索160→S1（相手護衛への到達を速める突破役、まず既存D0で診断）→公開枠でR0と同時比較→レポート。期限案P1 11/19・P2 11/30・P3 12/10・凍結12/15。CPUのみ、GPU新規0、保持24GiB案、494/495予約解除案。承認まで実行0。
 
 **2026-11-14 公開パッチ回収**: [結果](../experiments/2026-11-14_public-patch/result.md)。R0 ready=1555.9447218935811（11/13の1621.3889847419027から−65.44）、record14勝14敗、掲載10明細は0勝10敗/error0で9件が自軍3機以上残存の敗戦。Rcap実験版=1512.6728674482272、42勝161敗4分1無効。手元R0は同一bytes。相手/seed/サーバーZIP未照合、性能標本へ加算0。
