@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-15 17:41 JST S1a実ZIP7を起動（先頭job defence-ai755受付済み）**: [設計・合否](../experiments/2026-11-15_s1a-zip7/design.md) / [実行dir](../experiments/2026-11-15_s1a-zip7/README.md)。提出用ZIP `experiments/2026-11-15_s1a-zip7/learnerr0_s1a_v120_20261115_candidate.zip`（SHA b54bfbec…2943、Git対象外）。2job（1戦→6戦）、40〜60分見込み。controller（`python3 -B control.py`）が全回収・検査まで自動処理。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`（submissions/とDesktopへ複製、log.md追記）。異常は`live/error.json`/`post_error.json`。合格しても提出選択はR0のまま、公開枠でR0と同時比較（投稿はユーザー）。
+
 **2026-11-15 17:22 JST S1a独立追試360完了・経路A通過**: [結果](../experiments/2026-11-15_s1-confirmation/result.md)。360戦error0、S1a−R0 +.1225±.0275（t4.45）、両相手・両色とも有意に正（青+.1066 t3.01）。勝利R0 100/S1a 142。controller/監視は終了済み。次はS1a候補ZIP（`experiments/2026-11-14_s1-source/S1a_candidate.zip`）の実ZIP7→公開枠でR0と同時比較（投稿はユーザー）。それまで提出はR0。
 
 **2026-11-15 公開パッチ回収**: [結果](../experiments/2026-11-15_public-patch/result.md)。R0 ready 1543.66（前日比−12.28）、16勝22敗、掲載10件は全敗。Rcap 1518.06。標本加算0。
