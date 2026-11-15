@@ -6,7 +6,7 @@
 
 ## 実行
 
-- 2job（defence-ai755：1戦 → 全回収・検査合格後 defence-ai756相当の2job目：6戦）。全回収・Host独立検査合格、error0・再POST0・失敗job0、GPU0。
+- 2job（defence-ai755：1戦 → 全回収・検査合格後 defence-ai756：6戦）。全回収・Host独立検査合格、error0・再POST0・失敗job0、GPU0。
 - 両jobでKaggle側が作ったZIPのSHA・サイズ・16 memberがHostのZIPと一致し、展開物だけをAgentとして使ったことを結合票で確認。
 
 | 条件 | seed | 自軍得点（診断） | 終局 | 最大行動秒 | 生成＋初回秒 | 最大RSS |
