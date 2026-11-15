@@ -4,6 +4,10 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-15 18:30 JST S1a実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-15_s1a-zip7/result.md)。`learnerr0_s1a_v120_20261115_experimental.zip`（SHA b54bfbec…2943）。7戦error0、3秒/7.5GiB内。R0 ready（SHA62b9283d…ee13）もDesktopへ複製済み。
+- 公開比較（ユーザー操作）：S1aと、比較用のR0の新しい投稿（`learnerr0_v120_20261112_ready.zip`の同一bytesで可）を同じ日に投稿し、同じ期間の勝率・点を比べる。既存R0の点は過去の相手で積み上がった値なので直接比べない。数日（各30戦以上）たまったら公開パッチ回収で照合する。
+- 最終チェック2枠の推奨：①S1a（`learnerr0_s1a_v120_20261115_experimental.zip`）②R0（`learnerr0_v120_20261112_ready.zip`）。手元では両相手・両色でS1aが有意に上だが、公開の相手は未確認なので、実績のあるR0を保険として残す。公開比較でS1aがR0を明らかに下回った場合だけ、この組を見直す。今後より良い案が通過した場合はR0枠と入れ替えを検討する。
+
 **2026-11-15 17:41 JST S1a実ZIP7を起動（先頭job defence-ai755受付済み）**: [設計・合否](../experiments/2026-11-15_s1a-zip7/design.md) / [実行dir](../experiments/2026-11-15_s1a-zip7/README.md)。提出用ZIP `experiments/2026-11-15_s1a-zip7/learnerr0_s1a_v120_20261115_candidate.zip`（SHA b54bfbec…2943、Git対象外）。2job（1戦→6戦）、40〜60分見込み。controller（`python3 -B control.py`）が全回収・検査まで自動処理。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`（submissions/とDesktopへ複製、log.md追記）。異常は`live/error.json`/`post_error.json`。合格しても提出選択はR0のまま、公開枠でR0と同時比較（投稿はユーザー）。
 
 **2026-11-15 17:22 JST S1a独立追試360完了・経路A通過**: [結果](../experiments/2026-11-15_s1-confirmation/result.md)。360戦error0、S1a−R0 +.1225±.0275（t4.45）、両相手・両色とも有意に正（青+.1066 t3.01）。勝利R0 100/S1a 142。controller/監視は終了済み。次はS1a候補ZIP（`experiments/2026-11-14_s1-source/S1a_candidate.zip`）の実ZIP7→公開枠でR0と同時比較（投稿はユーザー）。それまで提出はR0。
