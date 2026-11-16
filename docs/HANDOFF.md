@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-16 公開同時比較パッチ回収**: [結果](../experiments/2026-11-16_public-compare-patch/result.md)。S1a 1574.48（9勝9敗）、R0再投稿 1547.95（5勝8敗）、差+26.5。両者30戦未満で判定保留。
+
 **2026-11-15 19:14 JST 公開同時比較の初期値（パッチ前・ユーザー報告）**: [記録](../experiments/2026-11-15_public-compare/result.md)。S1a 1673.77、同日投稿R0 1437.98。戦数未照合のため判定せず、各30戦以上でパッチ回収して比較。
 
 **2026-11-15 18:30 JST S1a実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-15_s1a-zip7/result.md)。`learnerr0_s1a_v120_20261115_experimental.zip`（SHA b54bfbec…2943）。7戦error0、3秒/7.5GiB内。R0 ready（SHA62b9283d…ee13）もDesktopへ複製済み。
