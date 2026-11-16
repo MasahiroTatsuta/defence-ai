@@ -4,17 +4,18 @@
 import math
 
 PARAMS=dict(
-    # 高度保持：目標高度と、偏差の区切り、指令ピッチ角（度、上昇が正）
-    hold_altitude_m=9000.,band_small_m=250.,band_large_m=1500.,pitch_small_deg=5.,pitch_large_deg=10.,
+    # 高度保持：選べる目標高度（腕ごとに1つ）と、偏差の区切り、指令ピッチ角（度、上昇が正）
+    hold_altitudes_m=(9000.,12000.),band_small_m=250.,band_large_m=1500.,pitch_small_deg=5.,pitch_large_deg=10.,
     # 相手護衛への射撃：NNが選べる上限と同じ射程条件、差し替えの最小間隔
     forced_shot_rnorm_max=.5,forced_shot_min_gap_s=20.,
     table_tolerance=1e-9)
 
 
-def pitch_command_deg(altitude_m):
-    """目標ピッチ角（度）。e=目標高度−高度。非有限ならNone。"""
-    if not math.isfinite(altitude_m):return None
-    P=PARAMS;e=P['hold_altitude_m']-altitude_m
+def pitch_command_deg(altitude_m,hold_altitude_m):
+    """目標ピッチ角（度）。e=目標高度−高度。高度が非有限、または目標高度が設計の値でなければNone。"""
+    P=PARAMS
+    if not math.isfinite(altitude_m) or hold_altitude_m not in P['hold_altitudes_m']:return None
+    e=hold_altitude_m-altitude_m
     if e>P['band_large_m']:return P['pitch_large_deg']
     if e>P['band_small_m']:return P['pitch_small_deg']
     if e>=-P['band_small_m']:return 0.
@@ -22,9 +23,9 @@ def pitch_command_deg(altitude_m):
     return -P['pitch_large_deg']
 
 
-def pitch_index(pitch_table_rad,altitude_m):
+def pitch_index(pitch_table_rad,altitude_m,hold_altitude_m):
     """pitchTable（ラジアン）の中で指令値と一致する番号。一意に無ければNone（pitchを変えない）。"""
-    command=pitch_command_deg(altitude_m)
+    command=pitch_command_deg(altitude_m,hold_altitude_m)
     if command is None:return None
     want=math.radians(command)
     hits=[i for i,value in enumerate(pitch_table_rad) if math.isfinite(value) and abs(value-want)<=PARAMS['table_tolerance']]

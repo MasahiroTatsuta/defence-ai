@@ -4,7 +4,7 @@ import math
 import sys
 from .s1_reference import Aircraft, StrikerSwitch, is_escort_track
 from . import s2_reference as s2
-from .s1_arm import STRIKERS, ALTITUDE_HOLD, FORCE_ESCORT_SHOT
+from .s1_arm import STRIKERS, ALTITUDE_HOLD, HOLD_ALTITUDE_M, FORCE_ESCORT_SHOT
 
 SHOT_KEYS = ('target', 'shotInterval', 'shotThreshold')
 
@@ -84,13 +84,13 @@ def _range_function(agent):
 
 
 def _hold_altitude(agent, snapshot, copied):
-    """高度保持：突破役の介入時刻だけ、pitchを高度9,000mへ向かう既存表の値にする。"""
-    record = dict(applied=False, nn_pitch=int(copied['pitch']), altitude=None, index=None)
+    """高度保持：突破役の介入時刻だけ、pitchを腕の目標高度へ向かう既存表の値にする。"""
+    record = dict(applied=False, nn_pitch=int(copied['pitch']), altitude=None, index=None, hold_altitude=HOLD_ALTITUDE_M)
     if getattr(agent, 'no_vertical_maneuver', False) or getattr(agent, 'use_altitude_command', False):
         return dict(record, reason='pitch action is not a pitch angle')
     own = next(f for f in snapshot[2] if f.name == snapshot[1])
     altitude = -own.p[2]
-    index = s2.pitch_index([float(x) for x in agent.pitchTable], altitude)
+    index = s2.pitch_index([float(x) for x in agent.pitchTable], altitude, HOLD_ALTITUDE_M)
     record.update(altitude=altitude, index=index)
     if index is None:
         return dict(record, reason='no unique pitch table entry')

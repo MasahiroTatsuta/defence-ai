@@ -4,43 +4,45 @@
 
 競技への投稿・チェック操作はユーザーが行う。Kaggleの実行は起動から全回収・検査まで一組で行い、待機はscriptに任せる（AGENTS.mdの監視規則）。
 
+腕：S2a＝高度12,000m保持、S2b＝12,000m保持＋護衛への射撃、S2c＝9,000m保持＋護衛への射撃。基準はS1a。
+
 ## 0. 始める前
 
 1. `git status --short` と `python3 tools/handoff_status.py --verify-local`。
 2. `cd experiments/2026-11-16_s2-source && ../../.venv/bin/python -B test_agent.py`、`cd ../2026-11-16_s2-design && python3 -B test_judge.py` が通ること。
 3. 公開パッチが届いていたら先に回収する（S1a対R0の同時比較）。S2の工程とは独立。
 
-## 1. Sourceとnative12（期限 11/18）
+## 1. Sourceとnative18（期限 11/18）
 
 派生元：`experiments/2026-11-14_s1-native/`（native12）と `experiments/2026-11-15_s1-confirmation/`（controller・検査・回収）。
 
-1. 新しい実行dirを作る（例 `experiments/2026-11-17_s2-native/`）。S1のSource作成手順で `s2_source.zip` を作る。中身はS2a・S2bのagent一式（`../2026-11-16_s2-source/` の候補と同じbytes）と、基準のS1a（`s1_source.zip` SHA 74d36505… のS1aをそのまま）。
+1. 新しい実行dirを作る（例 `experiments/2026-11-17_s2-native/`）。S1のSource作成手順で `s2_source.zip` を作る。中身はS2a・S2b・S2cのagent一式（`../2026-11-16_s2-source/` の候補と同じbytes）と、基準のS1a（`s1_source.zip` SHA 74d36505… のS1aをそのまま）。
 2. 相手にS1aを使えるようにする。提出用ZIP `submissions/learnerr0_s1a_v120_20261115_experimental.zip`（SHA b54bfbec6a562176768a6f1d6ef79d99e62396101415c2fd66a68fb077b72943）を展開した16ファイルを相手モジュールとして置き、job内でSHAを確認する。S1a実ZIP7の「自己対戦」の置き方を流用する。
 3. 計測の記録（`s1_legal.jsonl.xz`）へ、`decision['s2_altitude']` と `decision['s2_shot']`（adapterが既に作る）、`pitchTable` を足す。
-4. Host検査（`verify.py`）を直す：介入時刻のpitchは `s2_reference.pitch_index` の再計算と一致、S2aの射撃3項目はNNと一致、S2bの差し替えは記録上 (a)〜(d) がすべて真の時刻だけ、非介入時刻はNN行動と厳密一致。
+4. Host検査（`verify.py`）を直す：介入時刻のpitchは `s2_reference.pitch_index` の再計算と一致、S2aの射撃3項目はNNと一致、S2b・S2cの差し替えは記録上 (a)〜(d) がすべて真の時刻だけ、非介入時刻はNN行動と厳密一致。
 5. seedを監査して予約する（設計4章の案：native 28090001、探索 28091001〜020 と 28092001〜020、追試 28093001〜045 と 28094001〜045、実ZIP7 28096001〜007）。S1a実ZIP7の `seed_audit.py` を流用。
-6. native12を実行：{S2a, S2b}×{B26, A25, S1a}×{赤, 青}。先頭1戦の全回収・検査のあと残り。
-7. 合格条件は設計3-2の4項目。**4番（高度7,000m以上からの対護衛発射の距離の中央値が50km以上、該当5回以上）を満たさなければ探索へ進まず、結果を記録してユーザーへ報告する。**
-8. nativeで実装を直した場合：ローカル検査をやり直し、候補ZIPを作り直してSHAを記録し、native12を新しいseedでやり直す（直す前の原票は残す）。規則そのもの（高度9,000m・区切り・20秒・RNorm0.5）は変えない。
+6. native18を実行：{S2a, S2b, S2c}×{B26, A25, S1a}×{赤, 青}。先頭1戦の全回収・検査のあと残り。
+7. 合格条件は設計3-2の1〜4。**4番（高度7,000m以上からの対護衛発射の距離の中央値が50km以上、該当5回以上）を満たさなければ探索へ進まず、結果を記録してユーザーへ報告する。** 5番（巡航速度）は記録するだけ。
+8. nativeで実装を直した場合：ローカル検査をやり直し、候補ZIPを作り直してSHAを記録し、native18を新しいseedでやり直す（直す前の原票は残す）。規則そのもの（高度12,000m／9,000m・区切り・20秒・RNorm0.5）は変えない。
 
-## 2. 探索400（判定の期限 11/19）
+## 2. 探索560（判定の期限 11/20）
 
-1. `plan.json`：20job×20戦。job j は G 12戦（s_j × B26/A25 × 赤青 × S1a/S2a/S2b）と H 8戦（{s_j, u_j} × S2a/S2b × 赤青、相手S1a）。先頭job→全回収・検査→残り19jobを最大5並列。再試行は2jobまで。
-2. `analyze.py` は、受理済みの400戦を `judge.py` の記録形式（block・job・seed・opponent・color・variant・score）へ並べて `judge_exploration` を呼ぶだけにする。判定の計算を書き直さない。
+1. `plan.json`：20job×28戦。job j は G 16戦（s_j × B26/A25 × 赤青 × S1a/S2a/S2b/S2c）と H 12戦（{s_j, u_j} × S2a/S2b/S2c × 赤青、相手S1a）。先頭job→全回収・検査→残り19jobを最大5並列。再試行は2jobまで。
+2. `analyze.py` は、受理済みの560戦を `judge.py` の記録形式（block・job・seed・opponent・color・variant・score）へ並べて `judge_exploration` を呼ぶだけにする。判定の計算を書き直さない。
 3. 結果の分かれ道：
-   - `A:S2a` / `A:S2b` / `B:S2a` / `B:S2b` → その腕と経路を記録して3へ。
+   - `A:<腕>` / `B:<腕>` → その腕と経路を記録して3へ。
    - `stop_S2` → S2は打ち切り。候補はS1a／R0のまま。補助集計（設計3-6）を結果に残し、6へ。
-4. 補助集計を必ず残す：勝ちの終局時刻、最初の対護衛発射の時刻・距離・高度、突破役の喪失率、Hの色別。
+4. 補助集計を必ず残す：勝ちの終局時刻、最初の対護衛発射の時刻・距離・高度、突破役の巡航速度と喪失率、Hの色別、腕どうしの差（S2b−S2a、S2b−S2c）。
 
-## 3. 独立追試540（判定の期限 11/21）
+## 3. 独立追試540（判定の期限 11/22）
 
 1. 選ばれた1腕だけ。45job×12戦（G 8戦＋H 4戦）。探索の標本は合算しない。再試行は4jobまで。
 2. `judge_confirmation(records, arm, path)` に、探索で選ばれた腕と経路をそのまま渡す。
 3. `to_actual_ZIP7:…` → 4へ。`stop_S2` → 打ち切り、6へ。
 
-## 4. 実ZIP7（期限 11/22）
+## 4. 実ZIP7（期限 11/23）
 
-S1aのとき（`experiments/2026-11-15_s1a-zip7/`）と同じ作り方・同じ7条件。合格したら `submissions/` とDesktopへ複製し、`submissions/log.md` に記録。ファイル名の案：`learnerr0_s2a_v120_<日付>_experimental.zip`（S2bなら `s2b`）。
+S1aのとき（`experiments/2026-11-15_s1a-zip7/`）と同じ作り方・同じ7条件。合格したら `submissions/` とDesktopへ複製し、`submissions/log.md` に記録。ファイル名の案：`learnerr0_s2a_v120_<日付>_experimental.zip`（腕に合わせて `s2b`・`s2c`）。
 
 ## 5. 公開枠の同時比較（ユーザー操作）
 
@@ -50,7 +52,7 @@ S1aのとき（`experiments/2026-11-15_s1a-zip7/`）と同じ作り方・同じ7
 ## 6. S2が打ち切りになった場合
 
 - 最終チェック2枠はS1a対R0の公開比較で決める（今の推奨はS1a＋R0）。
-- 新しい案を足す場合は、補助集計でどこが外れたかを見てから一因子だけ決める。例：突破役が多く失われた→高度保持をやめて射撃の差し替えだけにする案（S2bから高度保持を外したもの）。到達は早まったが当たらない→差し替えの射程条件を見直す案。**どちらも新しい設計票と新しいseedが要る。同じseedで別案を試さない。閾値の事後掃引をしない。**
+- 新しい案を足す場合は、補助集計でどこが外れたかを見てから一因子だけ決める。例：突破役が多く失われた→高度保持をやめて射撃の差し替えだけにする案。到達は早まったが当たらない→差し替えの射程条件を見直す案。**どちらも新しい設計票と新しいseedが要る。同じseedで別案を試さない。閾値の事後掃引をしない。**
 - 残りの時間は創意工夫レポート（`docs/report_outline.md`）に使う。凍結は12/15。
 
 ## 記録するもの（各段階）

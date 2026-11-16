@@ -89,9 +89,15 @@ def agent(own='F4',alt=10000.,angle=0,ammo=None,pitch_deg=PITCH_DEG):
 FIGHTER=((60000.,20000.,-3000.),(-400.,0.,0.));ESCORT=((125000.,0.,-10000.),(0.,250.,0.));ESCORT_FAR=((115000.,60000.,-10000.),(0.,-250.,0.))
 SCENES={0:[],1:[FIGHTER],2:[ESCORT],3:[FIGHTER,ESCORT]}
 def tracks(scene):return [Track(p,v) for p,v in SCENES[scene]]
-EXPECTED_PITCH={12000.:3,10000.:4,9000.:5,8000.:6,5000.:7}  # 独立に書いた期待値（表の番号）
+# 独立に書いた期待値（表の番号）。目標高度ごとに、機体高度→番号
+EXPECTED={9000.:{14000.:3,12000.:3,11000.:3,10000.:4,9000.:5,8000.:6,5000.:7},12000.:{14000.:3,12000.:5,11000.:6,10000.:7,9000.:7,8000.:7,5000.:7}}
+HOLD=dict(value=12000.)
+class _Expected:
+ def __getitem__(self,alt):return EXPECTED[HOLD['value']][alt]
+ def __iter__(self):return iter(EXPECTED[9000.])
+EXPECTED_PITCH=_Expected()
 
-def set_arm(alt_hold,shot):adapter.ALTITUDE_HOLD=alt_hold;adapter.FORCE_ESCORT_SHOT=shot;adapter.STRIKERS=1
+def set_arm(alt_hold,shot,hold=12000.):adapter.ALTITUDE_HOLD=alt_hold;adapter.FORCE_ESCORT_SHOT=shot;adapter.STRIKERS=1;adapter.HOLD_ALTITUDE_M=hold;HOLD['value']=hold
 
 def output(a,name):
  info=vars(a.actionInfos[name]).copy();info['target']=info['target'].to_json()
@@ -99,14 +105,16 @@ def output(a,name):
 
 def reference_units():
  n=0
- for alt,deg in ((9000.,0.),(8750.,0.),(8749.9,5.),(7500.,5.),(7499.9,10.),(2000.,10.),(9250.,0.),(9250.1,-5.),(10500.,-5.),(10500.1,-10.),(15000.,-10.)):
-  assert s2.pitch_command_deg(alt)==deg,(alt,deg);n+=1
- assert s2.pitch_command_deg(math.nan) is None and s2.pitch_command_deg(math.inf) is None;n+=2
+ for hold in (9000.,12000.):
+  for off,deg in ((0.,0.),(-250.,0.),(-250.1,5.),(-1500.,5.),(-1500.1,10.),(-7000.,10.),(250.,0.),(250.1,-5.),(1500.,-5.),(1500.1,-10.),(3000.,-10.)):
+   assert s2.pitch_command_deg(hold+off,hold)==deg,(hold,off,deg);n+=1
+ assert s2.pitch_command_deg(math.nan,9000.) is None and s2.pitch_command_deg(math.inf,9000.) is None and s2.pitch_command_deg(9000.,10000.) is None;n+=3
  table=[math.radians(x) for x in PITCH_DEG]
- assert [s2.pitch_index(table,a) for a in (12000.,10000.,9000.,8000.,5000.)]==[3,4,5,6,7];n+=5
- assert s2.pitch_index([math.radians(x) for x in (-45,-10,0,10)],8000.) is None  # +5度が表に無い
- assert s2.pitch_index(table+[math.radians(5)],8000.) is None  # 一意でない
- assert s2.pitch_index(table,math.nan) is None;n+=3
+ for hold,want in EXPECTED.items():
+  assert [s2.pitch_index(table,a,hold) for a in want]==list(want.values());n+=len(want)
+ assert s2.pitch_index([math.radians(x) for x in (-45,-10,0,10)],8000.,9000.) is None  # +5度が表に無い
+ assert s2.pitch_index(table+[math.radians(5)],8000.,9000.) is None  # 一意でない
+ assert s2.pitch_index(table,math.nan,9000.) is None and s2.pitch_index(table,9000.,7000.) is None;n+=4
  pred=(125000.,2000.)
  assert s2.escort_track_index([],pred,is_escort_track) is None and s2.escort_track_index([FIGHTER],pred,is_escort_track) is None
  assert s2.escort_track_index([FIGHTER,ESCORT],pred,is_escort_track)==1 and s2.escort_track_index([ESCORT,FIGHTER],pred,is_escort_track)==0
@@ -141,7 +149,8 @@ def main():
  for tree in (ast.parse(source),ast.parse(patched)):
   local=dict(ns);exec(compile(ast.Module(body=[deploy(tree)],type_ignores=[]),'<actual-R0-S2-deploy>','exec'),local);functions.append(local['deploy'])
  cases=0;changed=dict(pitch=0,shot=0)
- arms=dict(S1_equivalent=(False,False),S2a=(True,False),S2b=(True,True))
+ arms=dict(S1_equivalent=(False,False,12000.),S2a=(True,False,12000.),S2b=(True,True,12000.),S2c=(True,True,9000.))
+ assert {k:(v['ALTITUDE_HOLD'],v['FORCE_ESCORT_SHOT'],v['HOLD_ALTITUDE_M']) for k,v in ARMS.items()}=={k:v for k,v in arms.items() if k!='S1_equivalent'}
  for (arm_name,arm),alt in itertools.product(arms.items(),EXPECTED_PITCH):
   set_arm(*arm)
   turns=range(11) if alt==10000. else (5,)
@@ -161,7 +170,7 @@ def main():
      if intervened:
       assert own=='F4' and enabled and not mws and d['intervenes']
       assert ('s2_altitude' in d)==arm[0] and ('s2_shot' in d)==arm[1]
-      if arm[0]:assert d['s2_altitude']['applied'] and d['s2_altitude']['index']==EXPECTED_PITCH[alt] and d['s2_altitude']['altitude']==alt
+      if arm[0]:assert d['s2_altitude']['applied'] and d['s2_altitude']['index']==EXPECTED_PITCH[alt] and d['s2_altitude']['altitude']==alt and d['s2_altitude']['hold_altitude']==arm[2]
       if arm[1]:assert d['s2_shot']['forced']==(scene in (2,3) and can and rnorm<=.5),(scene,can,rnorm,d['s2_shot'])
      else:
       assert 's2_altitude' not in d and 's2_shot' not in d and a._s2_last_forced_t is None if hasattr(a,'_s2_last_forced_t') else True
@@ -181,7 +190,7 @@ def main():
    got.append((mod.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],m,action),a._s1_last_decision))
   assert got[0]==got[1];equal+=1
  # (d) 20秒の間隔：t=0で差替え、3・18秒は差替えなし（NNの射撃のまま）、21秒で再び差替え
- set_arm(True,True);RANGE.update(value=.2,error=None);LAUNCH.update(value=True,error=None)
+ set_arm(True,True,9000.);RANGE.update(value=.2,error=None);LAUNCH.update(value=True,error=None)
  a,name,raw=agent('F4');a.lastTrackInfo=tracks(3);forced=[]
  for t in (0.,3.,18.,21.,24.,41.):
   CLOCK['t']=t;action=dict(turn=5,pitch=4,target=1,shotInterval=3,shotThreshold=2)
@@ -202,6 +211,7 @@ def main():
   else:assert r['pitch']==EXPECTED_PITCH[10000.] and (r['target'],r['shotInterval'],r['shotThreshold'])==(0,3,2) and not d['s2_shot']['forced'] and a._s2_last_forced_t is None
  RANGE.update(value=.1,error=None);LAUNCH.update(value=True,error=None)
  # 交代：先頭順位F4が弾切れならF3が突破役になり、F3にだけ高度保持が掛かる
+ set_arm(True,True,9000.)
  for own,expect in (('F4',False),('F3',True)):
   a,name,raw=agent(own,alt=5000.,ammo=dict(F4=0));action=dict(turn=5,pitch=4,target=0,shotInterval=3,shotThreshold=2)
   r=adapter.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],[],action)
@@ -213,7 +223,7 @@ def main():
  a,name,raw=agent('F4');a.lastTrackInfo=tracks(2);adapter.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],[],dict(turn=5,pitch=4,target=0,shotInterval=3,shotThreshold=2))
  assert a._s2_last_forced_t==0.;adapter.reset_agent(a);assert a._s2_last_forced_t is None and a._s1_switch.ranking is None
  units=reference_units()
- assert arm_source(ARMS['S2a'])!=arm_source(ARMS['S2b']) and set(ARMS)=={'S2a','S2b'}
+ assert len({arm_source(v) for v in ARMS.values()})==3 and set(ARMS)=={'S2a','S2b','S2c'}
  imports=set()
  for f in ('s2_reference.py','s1_adapter.py'):
   tree=ast.parse((HERE/'helpers'/f).read_text())

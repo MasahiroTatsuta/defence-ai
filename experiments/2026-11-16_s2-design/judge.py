@@ -2,7 +2,7 @@
 
 入力は試合記録のlist。1試合が1件：
   dict(block='G'|'H', job=int, seed=int, opponent='B26'|'A25'|'S1a', color='Red'|'Blue',
-       variant='S1a'|'S2a'|'S2b', score=自軍の得点)
+       variant='S1a'|'S2a'|'S2b'|'S2c', score=自軍の得点)
 - Gブロック：同seed・同相手・同色で S1a と各腕を対にする（相手はB26/A25）。単位はjob。
 - Hブロック：各腕が相手S1a（提出用ZIPの同一bytes）と赤青で対戦。単位はseed。
 errorや欠損のある試合は入れない。揃っていなければ例外を出し、判定しない。
@@ -10,12 +10,12 @@ errorや欠損のある試合は入れない。揃っていなければ例外を
 import math
 import statistics as st
 
-ARMS = ('S2a', 'S2b')
+ARMS = ('S2a', 'S2b', 'S2c')
 G_OPPONENTS = ('B26', 'A25')
 COLORS = ('Red', 'Blue')
-# 片側t分布の臨界値（scipy.stats.t.ppfで確認：df39 p.0125=2.3313 / p.025=2.0227、df19 p.005=2.8609、df89 p.025=1.9870、df44 p.025=2.0154）
-T_EXPLORE_H_FIRST = 2.331
-T_EXPLORE_H_SECOND = 2.023
+# 片側t分布の臨界値（scipy.stats.t.ppfで確認：df39 p.025/3=2.5017 / p.0125=2.3313 / p.025=2.0227、df19 p.005=2.8609、df89 p.025=1.9870、df44 p.025=2.0154）
+# 探索のH：3腕のHolm補正（tの大きい順に p<=.025/3、.025/2、.025）
+T_EXPLORE_H_HOLM = (2.502, 2.331, 2.023)
 T_EXPLORE_G_PATH_B = 2.861
 T_CONFIRM_H = 1.987
 T_CONFIRM_G = 2.015
@@ -115,12 +115,14 @@ def _above(s, k):
 
 
 def judge_exploration(records):
-    """design.md 3-3。戻り値のverdictは 'A:S2a' / 'A:S2b' / 'B:S2a' / 'B:S2b' / 'stop_S2'。"""
+    """design.md 3-3。戻り値のverdictは 'A:<腕>' / 'B:<腕>' / 'stop_S2'。"""
     s = {arm: _arm_summary(records, arm, EXPLORE_JOBS, EXPLORE_H_SEEDS) for arm in ARMS}
-    # 経路A：HにHolm補正（tの大きい腕から。同値はS2aを先に）
+    # 経路A：HにHolm補正（tの大きい腕から順に。前の腕が通らなければ以降は評価しない。同値は名前順）
     order = sorted(ARMS, key=lambda a: (-s[a]['H']['t'], a))
-    h_significant = {order[0]: s[order[0]]['H']['t'] >= T_EXPLORE_H_FIRST}
-    h_significant[order[1]] = bool(h_significant[order[0]] and s[order[1]]['H']['t'] >= T_EXPLORE_H_SECOND)
+    h_significant, still = {}, True
+    for a, threshold in zip(order, T_EXPLORE_H_HOLM):
+        still = bool(still and s[a]['H']['t'] >= threshold)
+        h_significant[a] = still
     guards = {a: dict(G_ge_minus_1SE=_above(s[a]['G'], 1),
                       B26_gt_minus_2SE=_above(s[a]['G_B26'], 2), A25_gt_minus_2SE=_above(s[a]['G_A25'], 2),
                       Red_gt_minus_2SE=_above(s[a]['G_Red'], 2), Blue_gt_minus_2SE=_above(s[a]['G_Blue'], 2))
@@ -148,7 +150,7 @@ def judge_exploration(records):
 def judge_confirmation(records, arm, path):
     """design.md 3-4。armは探索で選ばれた腕、pathは探索で通った経路 'A' か 'B'。"""
     if arm not in ARMS or path not in ('A', 'B'):
-        raise ValueError('arm must be S2a/S2b and path must be A/B')
+        raise ValueError('arm must be one of the S2 arms and path must be A/B')
     if any(r['variant'] not in (arm, 'S1a') for r in records):
         raise ValueError('confirmation holds only the selected arm and S1a')
     s = _arm_summary(records, arm, CONFIRM_JOBS, CONFIRM_H_SEEDS)

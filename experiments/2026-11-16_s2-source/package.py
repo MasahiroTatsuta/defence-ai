@@ -8,10 +8,12 @@ S1_MANIFEST=ROOT/'experiments/2026-11-14_s1-source/candidate_manifest.json'
 IMPORT='from .s1_adapter import apply_turn as _s1_apply_turn, reset_agent as _s1_reset_agent\n'
 HOOK='\t\t\tmyAction=_s1_apply_turn(self,pIdx,parentFullName,myMotion,myObs,myMWS,myAction)\n'
 RESET='\t\t_s1_reset_agent(self)\n'
-ARMS={'S2a':dict(ALTITUDE_HOLD=True,FORCE_ESCORT_SHOT=False),'S2b':dict(ALTITUDE_HOLD=True,FORCE_ESCORT_SHOT=True)}
+ARMS={'S2a':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=12000.0,FORCE_ESCORT_SHOT=False),
+      'S2b':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=12000.0,FORCE_ESCORT_SHOT=True),
+      'S2c':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=9000.0,FORCE_ESCORT_SHOT=True)}
 HELPERS=('s1_reference.py','s2_reference.py','s1_adapter.py')
 def arm_source(flags):
-    return '"""S2 arm constants: one striker, altitude hold, forced escort shot."""\nSTRIKERS = 1\nALTITUDE_HOLD = %s\nFORCE_ESCORT_SHOT = %s\n'%(flags['ALTITUDE_HOLD'],flags['FORCE_ESCORT_SHOT'])
+    return '"""S2 arm constants: one striker, altitude hold and its altitude, forced escort shot."""\nSTRIKERS = 1\nALTITUDE_HOLD = %s\nHOLD_ALTITUDE_M = %r\nFORCE_ESCORT_SHOT = %s\n'%(flags['ALTITUDE_HOLD'],flags['HOLD_ALTITUDE_M'],flags['FORCE_ESCORT_SHOT'])
 
 def transform(source):
     assert source.count('myAction=action[pIdx]\n') == 1 and source.count('def validate(self):\n') == 1

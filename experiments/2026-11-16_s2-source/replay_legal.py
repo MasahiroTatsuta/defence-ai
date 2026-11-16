@@ -10,7 +10,7 @@ TABLE=[math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15)]
 def main():
     dirs=sorted(glob.glob(str(ROOT/'experiments/2026-11-15_s1-confirmation/runs/*/job01/recovered/files/*/matches/*_S1a_normal')))
     assert len(dirs)==180
-    frames=0;pitch=collections.Counter();none=0;alts=[];cand=0;with_track=0;mismatch=0;matches_with_candidate=0
+    frames=0;pitch={9000.:collections.Counter(),12000.:collections.Counter()};none=0;alts=[];cand=0;with_track=0;mismatch=0;matches_with_candidate=0
     for d in dirs:
         last={};switch={};any_c=False
         with lzma.open(d+'/s1_legal.jsonl.xz','rt') as f:
@@ -25,9 +25,10 @@ def main():
                 if ref['intervenes']!=dec['intervenes'] or ref['mode']!=dec['mode']:mismatch+=1
                 if not ref['intervenes']:continue
                 frames+=1;me=next(x for x in friends if x.name==own);alt=-me.p[2];alts.append(alt)
-                idx=s2.pitch_index(TABLE,alt)
-                if idx is None:none+=1
-                else:pitch[idx]+=1
+                for hold in pitch:
+                    idx=s2.pitch_index(TABLE,alt,hold)
+                    if idx is None:none+=1
+                    else:pitch[hold][idx]+=1
                 if sw.memory is not None:
                     i=s2.escort_track_index(enemies,sw.escort_at(t),is_escort_track)
                     if i is not None:
@@ -36,7 +37,7 @@ def main():
         matches_with_candidate+=any_c
     alts.sort();q=lambda p:alts[int(p*(len(alts)-1))]
     out=dict(status='replayed_open_loop_not_performance',matches=len(dirs),striker_intervention_frames=frames,S1_reference_mismatch_frames=mismatch,
-        pitch_index_none=none,pitch_index_counts={str(k):v for k,v in sorted(pitch.items())},
+        pitch_index_none=none,pitch_index_counts={str(int(h)):{str(k):v for k,v in sorted(c.items())} for h,c in pitch.items()},
         altitude_m_quantiles=dict(q10=q(.1),q25=q(.25),q50=q(.5),q75=q(.75),q90=q(.9)),
         frames_with_escort_track=with_track,shot_candidates_by_a_and_d_only=cand,matches_with_candidate=matches_with_candidate,
         note='(b) isLaunchableAt and (c) calcRNorm are native-only; candidates are an upper bound')
