@@ -1,4 +1,4 @@
-"""実R0 ZIPへ、S1と同じ可逆な2hookと判断モジュールを追加してS2a/S2bの2候補を作る。
+"""実R0 ZIPへ、S1と同じ可逆な2hookと判断モジュールを追加してS2a〜S2dの4候補を作る。
 agent本体（R8ContestPyAgentSample01.py）と s1_reference.py はS1aと同一bytes。変わるのは s1_adapter.py・s1_arm.py と新しい s2_reference.py だけ。"""
 import ast,hashlib,zipfile
 from common import HERE,ROOT,sha,save,read
@@ -10,7 +10,8 @@ HOOK='\t\t\tmyAction=_s1_apply_turn(self,pIdx,parentFullName,myMotion,myObs,myMW
 RESET='\t\t_s1_reset_agent(self)\n'
 ARMS={'S2a':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=12000.0,FORCE_ESCORT_SHOT=False),
       'S2b':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=12000.0,FORCE_ESCORT_SHOT=True),
-      'S2c':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=9000.0,FORCE_ESCORT_SHOT=True)}
+      'S2c':dict(ALTITUDE_HOLD=True,HOLD_ALTITUDE_M=9000.0,FORCE_ESCORT_SHOT=True),
+      'S2d':dict(ALTITUDE_HOLD=False,HOLD_ALTITUDE_M=None,FORCE_ESCORT_SHOT=True)}
 HELPERS=('s1_reference.py','s2_reference.py','s1_adapter.py')
 def arm_source(flags):
     return '"""S2 arm constants: one striker, altitude hold and its altitude, forced escort shot."""\nSTRIKERS = 1\nALTITUDE_HOLD = %s\nHOLD_ALTITUDE_M = %r\nFORCE_ESCORT_SHOT = %s\n'%(flags['ALTITUDE_HOLD'],flags['HOLD_ALTITUDE_M'],flags['FORCE_ESCORT_SHOT'])

@@ -11,19 +11,20 @@
 | `helpers/s1_adapter.py` | S1 adapterを拡張。観測取得・turn変換はS1と同じ。S1が介入した時刻だけ、行動の写しのpitchと（条件成立時の）射撃3項目を変える。失敗したS2部分はNNの値へ戻す |
 | `helpers/s1_arm.py` | 腕の定数（`STRIKERS`・`ALTITUDE_HOLD`・`HOLD_ALTITUDE_M`・`FORCE_ESCORT_SHOT`）。`package.py` が候補ごとに書き出す |
 | `package.py` | 実R0 ZIP（SHA 62b9283d…ee13）へS1と同じ2hookと上のモジュールを追加。agent本体と `s1_reference.py` がS1aと同一bytesであることを確認してから書き出す |
-| `S2a_candidate.zip` / `S2b_candidate.zip` / `S2c_candidate.zip` | Git対象外。SHAは `candidate_manifest.json`。S1aと違うのは `s1_adapter.py`・`s1_arm.py`・`s2_reference.py` の3つだけ |
+| `S2a_candidate.zip` 〜 `S2d_candidate.zip` | Git対象外。SHAは `candidate_manifest.json`。S1aと違うのは `s1_adapter.py`・`s1_arm.py`・`s2_reference.py` の3つだけ |
 
 | 腕 | 保つ高度 | 護衛への射撃 | 候補ZIPのSHA |
 |---|---|---|---|
 | S2a | 12,000m | なし | d950ac74b72028d3ddb029642ef49df5b5d3b27fe2ee0ff19989e0470c1f8022 |
 | S2b | 12,000m | あり | c8bb526c7066edbf15e8f8562da3e0d6bdb72f4f943dfdf2fd92adbbd581c270 |
 | S2c | 9,000m | あり | 2a6fc937b717a4d32a49e4d2c8f0b20a5397b217a6b4445de502ac0eede1d471 |
+| S2d | 変えない（NNのまま） | あり | 2519a632f044a52b2b87eff5f3ab4fe844c99c5b2bfeaee34225a2d07c5fd90b |
 
 nativeで直す必要が出たら、どのPOSTよりも前に候補ZIPを作り直してSHAを記録し直す（POST後は変えない）。作り直すときは既存の候補ZIPと `candidate_manifest.json` を消してから `.venv/bin/python -B package.py`。
 
-## ローカル検査（`test_agent.py` → `local_checks.json`、`.venv/bin/python -B test_agent.py`、約45秒）
+## ローカル検査（`test_agent.py` → `local_checks.json`、`.venv/bin/python -B test_agent.py`、約1分）
 
-- 実R0のdeploy関数全体を境界stubで実行し、「元のS1 adapter（S1 sourceの実bytes）の行動に、検査内で独立に書いたS2の規則を重ねた行動」を元のdeployへ渡した結果と、パッチ版の結果を13,152条件で照合。腕4種（旗なし・S2a・S2b・S2c）×高度7種×機体3×有効/無効×MWS有無×turn×pitch×航跡4種×RNorm3種×発射可否。
+- 実R0のdeploy関数全体を境界stubで実行し、「元のS1 adapter（S1 sourceの実bytes）の行動に、検査内で独立に書いたS2の規則を重ねた行動」を元のdeployへ渡した結果と、パッチ版の結果を16,440条件で照合。腕5種（旗なし・S2a・S2b・S2c・S2d）×高度7種×機体3×有効/無効×MWS有無×turn×pitch×航跡4種×RNorm3種×発射可否。
 - 旗を両方falseにすると、元のS1 adapterと返す行動・判断が352条件で完全一致。
 - 20秒の間隔（0秒で差し替え→3・18秒は差し替えなし→21秒で再び差し替え）、射程計算・発射可否の例外やNaNでは射撃3項目をNNへ戻して間隔の記録も戻すこと、pitch表に値が無ければpitchだけNNのままにすること、突破役の交代、自機MWS・支援機・無効時は元の行動オブジェクトをそのまま返すこと、resetを確認。
 - 参照の単体検査63項目（高度の境界値を両方の目標高度で、表の番号、設計に無い目標高度は拒否、並び順を入れ替えても同じ航跡を選ぶこと等）。
@@ -36,7 +37,7 @@ Kaggleで記録した1試合ぶんの行から、差し替えが設計どおり�
 
 - 非介入時刻はNN行動と完全一致。介入時刻のpitchは高度保持の参照と一致（表に値が無い時刻はNNのまま）。射撃なしの腕は射撃3項目がNNと一致。
 - 射撃ありの腕は、(a) 護衛航跡の番号を参照で再計算して一致、(d) 20秒の間隔を検査側の状態で再計算して一致、(b)(c) は記録された発射可否とRNormを使い、「(a)〜(d)がすべて成立」と「差し替えた」がちょうど一致すること、差し替えた値が（護衛の番号・最小間隔・最大閾値）であること。
-- 検査の検査：stubでadapterを時系列に動かした記録は4腕とも通り、記録を1か所書き換えた11通りと腕の取り違え3通りはすべて違反として検出。
+- 検査の検査：stubでadapterを時系列に動かした記録は基準S1aと4腕すべて通り、記録を1か所書き換えた11通りと腕の取り違え4通りはすべて違反として検出。
 - 記録に足す項目は `pitch_table`（既存の `turn_table` と同じ形）だけ。`s2_altitude`・`s2_shot` はadapterが `decision` に入れている。
 
 ## 既存記録の開ループ再生（`replay_legal.py` → `legal_replay.json`、約2分半）

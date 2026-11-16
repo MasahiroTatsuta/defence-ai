@@ -40,6 +40,7 @@ def main():
     assert s['S2a']['pitch_changed']==20 and s['S2a']['shot_forced']==0
     # RNormが0.5以下になるのは18秒から。18・39・60秒で差し替え（30・33秒は自機MWSで非介入）
     assert s['S2b']['shot_forced']==3 and s['S2b']['forced_max_rnorm']==.5 and s['S2c']['shot_forced']==3 and s['S2c']['pitch_changed']==20
+    assert s['S2d']['shot_forced']==3 and s['S2d']['pitch_changed']==0 and s['S2d']['intervened']==20
     rows=simulate('S2b');strike=[i for i,r in enumerate(rows) if r['decision']['intervenes']];forced=[i for i in strike if r_forced(rows[i])]
     idle=[i for i,r in enumerate(rows) if not r['decision']['intervenes']];quiet=[i for i in strike if not r_forced(rows[i])]
     edits=dict(
@@ -56,8 +57,8 @@ def main():
         role_differs=lambda r:(r[idle[0]]['decision'].update(intervenes=True),))
     for name,edit in edits.items():assert broken(rows,'S2b',edit),name
     # 腕の取り違え：S2bの記録をS2a・S2c・S1aとして検査すると通らない
-    for other in ('S1a','S2a','S2c'):assert broken(rows,other,lambda r:None),other
+    for other in ('S1a','S2a','S2c','S2d'):assert broken(rows,other,lambda r:None),other
     assert not broken(rows,'S2b',lambda r:None)
-    print('verify_reference tests passed',{k:(v['intervened'],v['pitch_changed'],v['shot_forced']) for k,v in summary.items()},'mutations rejected',len(edits)+3)
+    print('verify_reference tests passed',{k:(v['intervened'],v['pitch_changed'],v['shot_forced']) for k,v in summary.items()},'mutations rejected',len(edits)+4)
 def r_forced(row):return bool(row['decision'].get('s2_shot',{}).get('forced'))
 if __name__=='__main__':main()

@@ -2,7 +2,7 @@
 
 入力は試合記録のlist。1試合が1件：
   dict(block='G'|'H', job=int, seed=int, opponent='B26'|'A25'|'S1a', color='Red'|'Blue',
-       variant='S1a'|'S2a'|'S2b'|'S2c', score=自軍の得点)
+       variant='S1a'|'S2a'|'S2b'|'S2c'|'S2d', score=自軍の得点)
 - Gブロック：同seed・同相手・同色で S1a と各腕を対にする（相手はB26/A25）。単位はjob。
 - Hブロック：各腕が相手S1a（提出用ZIPの同一bytes）と赤青で対戦。単位はseed。
 errorや欠損のある試合は入れない。揃っていなければ例外を出し、判定しない。
@@ -10,12 +10,12 @@ errorや欠損のある試合は入れない。揃っていなければ例外を
 import math
 import statistics as st
 
-ARMS = ('S2a', 'S2b', 'S2c')
+ARMS = ('S2a', 'S2b', 'S2c', 'S2d')
 G_OPPONENTS = ('B26', 'A25')
 COLORS = ('Red', 'Blue')
-# 片側t分布の臨界値（scipy.stats.t.ppfで確認：df39 p.025/3=2.5017 / p.0125=2.3313 / p.025=2.0227、df19 p.005=2.8609、df89 p.025=1.9870、df44 p.025=2.0154）
-# 探索のH：3腕のHolm補正（tの大きい順に p<=.025/3、.025/2、.025）
-T_EXPLORE_H_HOLM = (2.502, 2.331, 2.023)
+# 片側t分布の臨界値（scipy.stats.t.ppfで確認：df39 p.025/4=2.6189 / p.025/3=2.5017 / p.0125=2.3313 / p.025=2.0227、df19 p.005=2.8609、df89 p.025=1.9870、df44 p.025=2.0154）
+# 探索のH：Holm補正（tの大きい順に p<=.025/4、.025/3、.025/2、.025）。腕がk個なら後ろのk個を使う
+T_EXPLORE_H_HOLM = (2.619, 2.502, 2.331, 2.023)
 T_EXPLORE_G_PATH_B = 2.861
 T_CONFIRM_H = 1.987
 T_CONFIRM_G = 2.015
@@ -114,26 +114,33 @@ def _above(s, k):
     return s['mean'] >= -s['se'] if k == 1 else s['mean'] > -2 * s['se']
 
 
-def judge_exploration(records):
-    """design.md 3-3。戻り値のverdictは 'A:<腕>' / 'B:<腕>' / 'stop_S2'。"""
-    s = {arm: _arm_summary(records, arm, EXPLORE_JOBS, EXPLORE_H_SEEDS) for arm in ARMS}
+def judge_exploration(records, arms=ARMS):
+    """design.md 3-3。戻り値のverdictは 'A:<腕>' / 'B:<腕>' / 'stop_S2'。
+    armsは探索に入れた腕（既定は4腕。前提の確認が崩れた場合の探索は ('S2d',) だけ。design.md 3-2）。"""
+    arms = tuple(arms)
+    if not arms or len(set(arms)) != len(arms) or any(a not in ARMS for a in arms):
+        raise ValueError('arms must be a non-empty subset of %r' % (ARMS,))
+    if any(r['variant'] not in (*arms, 'S1a') for r in records):
+        raise ValueError('records hold a variant outside the explored arms')
+    thresholds = T_EXPLORE_H_HOLM[-len(arms):]
+    s = {arm: _arm_summary(records, arm, EXPLORE_JOBS, EXPLORE_H_SEEDS) for arm in arms}
     # 経路A：HにHolm補正（tの大きい腕から順に。前の腕が通らなければ以降は評価しない。同値は名前順）
-    order = sorted(ARMS, key=lambda a: (-s[a]['H']['t'], a))
+    order = sorted(arms, key=lambda a: (-s[a]['H']['t'], a))
     h_significant, still = {}, True
-    for a, threshold in zip(order, T_EXPLORE_H_HOLM):
+    for a, threshold in zip(order, thresholds):
         still = bool(still and s[a]['H']['t'] >= threshold)
         h_significant[a] = still
     guards = {a: dict(G_ge_minus_1SE=_above(s[a]['G'], 1),
                       B26_gt_minus_2SE=_above(s[a]['G_B26'], 2), A25_gt_minus_2SE=_above(s[a]['G_A25'], 2),
                       Red_gt_minus_2SE=_above(s[a]['G_Red'], 2), Blue_gt_minus_2SE=_above(s[a]['G_Blue'], 2))
-              for a in ARMS}
-    path_a = {a: bool(h_significant[a] and all(guards[a].values())) for a in ARMS}
+              for a in arms}
+    path_a = {a: bool(h_significant[a] and all(guards[a].values())) for a in arms}
     # 経路B：Aを通らなかった腕だけ
     path_b = {a: bool(not path_a[a] and s[a]['G']['t'] >= T_EXPLORE_G_PATH_B
                       and s[a]['G_B26']['mean'] >= 0 and s[a]['G_A25']['mean'] >= 0 and s[a]['H']['mean'] >= 0)
-              for a in ARMS}
-    passed_a = [a for a in ARMS if path_a[a]]
-    passed_b = [a for a in ARMS if path_b[a]]
+              for a in arms}
+    passed_a = [a for a in arms if path_a[a]]
+    passed_b = [a for a in arms if path_b[a]]
     if passed_a:
         chosen = min(passed_a, key=lambda a: (-s[a]['H']['mean'], a))
         verdict = 'A:' + chosen
@@ -142,7 +149,7 @@ def judge_exploration(records):
         verdict = 'B:' + chosen
     else:
         chosen, verdict = None, 'stop_S2'
-    return dict(stage='exploration', summary=s, holm_order=order, H_significant=h_significant, guards=guards,
+    return dict(stage='exploration', arms=list(arms), holm_thresholds=list(thresholds), summary=s, holm_order=order, H_significant=h_significant, guards=guards,
                 path_A=path_a, path_B=path_b, selected_arm=chosen, verdict=verdict,
                 criterion='design.md 3-3 (fixed 2026-11-16 before first POST)')
 

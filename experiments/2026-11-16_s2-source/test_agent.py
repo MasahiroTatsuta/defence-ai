@@ -149,7 +149,7 @@ def main():
  for tree in (ast.parse(source),ast.parse(patched)):
   local=dict(ns);exec(compile(ast.Module(body=[deploy(tree)],type_ignores=[]),'<actual-R0-S2-deploy>','exec'),local);functions.append(local['deploy'])
  cases=0;changed=dict(pitch=0,shot=0)
- arms=dict(S1_equivalent=(False,False,12000.),S2a=(True,False,12000.),S2b=(True,True,12000.),S2c=(True,True,9000.))
+ arms=dict(S1_equivalent=(False,False,12000.),S2a=(True,False,12000.),S2b=(True,True,12000.),S2c=(True,True,9000.),S2d=(False,True,None))
  assert {k:(v['ALTITUDE_HOLD'],v['FORCE_ESCORT_SHOT'],v['HOLD_ALTITUDE_M']) for k,v in ARMS.items()}=={k:v for k,v in arms.items() if k!='S1_equivalent'}
  for (arm_name,arm),alt in itertools.product(arms.items(),EXPECTED_PITCH):
   set_arm(*arm)
@@ -223,7 +223,7 @@ def main():
  a,name,raw=agent('F4');a.lastTrackInfo=tracks(2);adapter.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],[],dict(turn=5,pitch=4,target=0,shotInterval=3,shotThreshold=2))
  assert a._s2_last_forced_t==0.;adapter.reset_agent(a);assert a._s2_last_forced_t is None and a._s1_switch.ranking is None
  units=reference_units()
- assert len({arm_source(v) for v in ARMS.values()})==3 and set(ARMS)=={'S2a','S2b','S2c'}
+ assert len({arm_source(v) for v in ARMS.values()})==4 and set(ARMS)=={'S2a','S2b','S2c','S2d'}
  imports=set()
  for f in ('s2_reference.py','s1_adapter.py'):
   tree=ast.parse((HERE/'helpers'/f).read_text())

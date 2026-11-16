@@ -32,16 +32,22 @@ def main():
     # 1. 効果なし → 打ち切り
     r=E(noise_g,noise_h);assert r['verdict']=='stop_S2' and abs(r['summary']['S2a']['H']['mean'])<1e-12 and r['summary']['S2a']['H']['n']==40 and r['summary']['S2a']['G']['n']==20
     # 2. S2bだけHが強い → A:S2b
-    r=E(noise_g,lambda a,k,c:(.2 if a=='S2b' else 0)+.1*sign(k));assert r['verdict']=='A:S2b' and r['path_A']=={'S2a':False,'S2b':True,'S2c':False}
+    r=E(noise_g,lambda a,k,c:(.2 if a=='S2b' else 0)+.1*sign(k));assert r['verdict']=='A:S2b' and r['path_A']=={'S2a':False,'S2b':True,'S2c':False,'S2d':False}
     # 3. 両方強い → Hの平均が大きい方
     r=E(noise_g,lambda a,k,c:(.25 if a=='S2a' else .2)+.1*sign(k));assert r['verdict']=='A:S2a' and all(r['path_A'].values())
-    # 4. Holm（3腕）：1番目が2.502未満なら、以降が閾値以上でも通さない。途中で落ちたら後ろも通さない
-    m=lambda t:h_with_t(t,40);H3=lambda ta,tb,tc:(lambda a,k,c:m(dict(S2a=ta,S2b=tb,S2c=tc)[a])+.1*sign(k))
-    r=E(noise_g,H3(2.45,2.40,2.10));assert r['verdict']=='stop_S2' and abs(r['summary']['S2a']['H']['t']-2.45)<1e-9 and r['holm_order']==['S2a','S2b','S2c']
-    r=E(noise_g,H3(2.55,2.40,2.10));assert r['path_A']=={'S2a':True,'S2b':True,'S2c':True} and r['verdict']=='A:S2a'
-    r=E(noise_g,H3(2.55,2.40,2.00));assert r['path_A']=={'S2a':True,'S2b':True,'S2c':False}
-    r=E(noise_g,H3(2.55,2.20,2.10));assert r['path_A']=={'S2a':True,'S2b':False,'S2c':False}
-    r=E(noise_g,H3(2.10,2.40,2.60));assert r['holm_order']==['S2c','S2b','S2a'] and r['path_A']=={'S2a':True,'S2b':True,'S2c':True} and r['verdict']=='A:S2c'
+    # 4. Holm（4腕）：1番目が2.619未満なら、以降が閾値以上でも通さない。途中で落ちたら後ろも通さない
+    m=lambda t:h_with_t(t,40);H4=lambda ta,tb,tc,td:(lambda a,k,c:m(dict(S2a=ta,S2b=tb,S2c=tc,S2d=td)[a])+.1*sign(k))
+    P=lambda r:[r['path_A'][a] for a in J.ARMS]
+    r=E(noise_g,H4(2.60,2.55,2.40,2.10));assert r['verdict']=='stop_S2' and abs(r['summary']['S2a']['H']['t']-2.60)<1e-9 and r['holm_order']==['S2a','S2b','S2c','S2d'] and r['holm_thresholds']==[2.619,2.502,2.331,2.023]
+    r=E(noise_g,H4(2.65,2.55,2.40,2.10));assert P(r)==[True,True,True,True] and r['verdict']=='A:S2a'
+    r=E(noise_g,H4(2.65,2.55,2.40,2.00));assert P(r)==[True,True,True,False]
+    r=E(noise_g,H4(2.65,2.45,2.40,2.10));assert P(r)==[True,False,False,False]
+    r=E(noise_g,H4(2.10,2.40,2.55,2.65));assert r['holm_order']==['S2d','S2c','S2b','S2a'] and P(r)==[True,True,True,True] and r['verdict']=='A:S2d'
+    # 4b. 腕を絞った探索（前提が崩れた場合のS2dだけ）：閾値は2.023の1つ
+    one=lambda t:J.judge_exploration(build(20,('S2d',),noise_g,lambda a,k,c:m(t)+.1*sign(k)),arms=('S2d',))
+    r=one(2.10);assert r['verdict']=='A:S2d' and r['holm_thresholds']==[2.023] and list(r['summary'])==['S2d']
+    assert one(2.00)['verdict']=='stop_S2'
+    assert raises(lambda:J.judge_exploration(build(20,J.ARMS,noise_g,noise_h),arms=('S2d',))) and raises(lambda:J.judge_exploration(build(20,('S2d',),noise_g,noise_h),arms=()))
     # 5. Hは強いがGが悪い → 歯止めで不通過
     r=E(lambda a,j,o,c:(-.2 if a=='S2b' else 0)+.1*sign(j),lambda a,k,c:(.2 if a=='S2b' else 0)+.1*sign(k))
     assert r['verdict']=='stop_S2' and r['H_significant']['S2b'] and not r['guards']['S2b']['G_ge_minus_1SE']
@@ -49,7 +55,7 @@ def main():
     r=E(lambda a,j,o,c:((-.12 if o=='B26' else .12) if a=='S2b' else 0)+.02*sign(j),lambda a,k,c:(.2 if a=='S2b' else 0)+.1*sign(k))
     assert r['guards']['S2b']['G_ge_minus_1SE'] and not r['guards']['S2b']['B26_gt_minus_2SE'] and r['verdict']=='stop_S2'
     # 6. 経路B：Gが強くHは0
-    r=E(lambda a,j,o,c:(.2 if a=='S2a' else 0)+.1*sign(j),noise_h);assert r['verdict']=='B:S2a' and r['path_B']=={'S2a':True,'S2b':False,'S2c':False}
+    r=E(lambda a,j,o,c:(.2 if a=='S2a' else 0)+.1*sign(j),noise_h);assert r['verdict']=='B:S2a' and r['path_B']=={'S2a':True,'S2b':False,'S2c':False,'S2d':False}
     # 6b. Gが強くてもHが負なら経路Bも不通過
     r=E(lambda a,j,o,c:(.2 if a=='S2a' else 0)+.1*sign(j),lambda a,k,c:-.05+.1*sign(k));assert r['verdict']=='stop_S2'
     # 7. AとBが両方いる → Aを優先
@@ -59,7 +65,7 @@ def main():
     assert raises(lambda:J.judge_exploration(rows[:-1])) and raises(lambda:J.judge_exploration(rows+[rows[0]]))
     assert raises(lambda:J.judge_exploration([dict(r,score=math.nan) if i==5 else r for i,r in enumerate(rows)]))
     assert raises(lambda:J.judge_exploration(build(19,J.ARMS,noise_g,noise_h)))
-    assert raises(lambda:J.judge_exploration([dict(r,opponent='B26') if r['block']=='H' and i%28==20 else r for i,r in enumerate(rows)]))
+    assert raises(lambda:J.judge_exploration([dict(r,opponent='B26') if r['block']=='H' and i%36==24 else r for i,r in enumerate(rows)]))
     # 9. 追試
     C=lambda arm,path,g,h:J.judge_confirmation(build(45,(arm,),g,h),arm,path)
     r=C('S2b','A',noise_g,lambda a,k,c:.1+.1*sign(k));assert r['passed'] and r['verdict']=='to_actual_ZIP7:S2b' and r['summary']['H']['n']==90 and r['summary']['G']['n']==45

@@ -25,7 +25,8 @@ from s1_reference import Aircraft, StrikerSwitch, is_escort_track
 ARMS = dict(S1a=dict(ALTITUDE_HOLD=False, HOLD_ALTITUDE_M=None, FORCE_ESCORT_SHOT=False),
             S2a=dict(ALTITUDE_HOLD=True, HOLD_ALTITUDE_M=12000.0, FORCE_ESCORT_SHOT=False),
             S2b=dict(ALTITUDE_HOLD=True, HOLD_ALTITUDE_M=12000.0, FORCE_ESCORT_SHOT=True),
-            S2c=dict(ALTITUDE_HOLD=True, HOLD_ALTITUDE_M=9000.0, FORCE_ESCORT_SHOT=True))
+            S2c=dict(ALTITUDE_HOLD=True, HOLD_ALTITUDE_M=9000.0, FORCE_ESCORT_SHOT=True),
+            S2d=dict(ALTITUDE_HOLD=False, HOLD_ALTITUDE_M=None, FORCE_ESCORT_SHOT=True))
 SHOT_KEYS = ('target', 'shotInterval', 'shotThreshold')
 FORCED_SHOT = dict(shotInterval=0, shotThreshold=5)  # 表 [5,10,20,40,80] の最小と [0,.1,.2,.3,.4,.5] の最大
 
