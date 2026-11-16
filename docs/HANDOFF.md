@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-17 05:22 JST S2 native18 合格・判定 `explore_4_arms`**: [結果](../experiments/2026-11-17_s2-native/result.md)。18戦error0・再POST0、最大行動.740秒/RSS1.00GiB。高度保持は実際に11,808m（12km腕）・8,824m（9km腕）で飛び、巡航は約516m/s（低高度の基準420m/sの1.23倍）。高度7km以上からの対護衛発射35回の距離中央値68km（基準50km）。前提(i)(ii)とも成立で4腕すべて探索へ。1 seedの得点は診断のみ（高い腕は対S1aで8戦中5敗、遠い発射の成否は未確認）。controller/監視は終了済み。次は手順書の2（探索720の実行dir作成・起動）。提出の選択は不変。
+
 **2026-11-17 03:57 JST S2 native18を起動（先頭job defence-ai757 受付済み）**: [実行dir](../experiments/2026-11-17_s2-native/README.md)。seed 28090001×{S2a,S2b,S2c,S2d}×{B26,S1a}×赤青＋基準S1a×B26×赤青＝18戦。先頭1戦（S2b×相手S1a×赤）→全回収・検査→残り17戦をcontroller（`python3 -B control.py`）が自動処理。相手S1aは提出用ZIPと同一bytesをKaggle側で再現して使う（Hostで再現一致を確認済み、`test_projection.py`）。S2の138 seedを全142,809ファイル・ZIP内12,459項目で衝突なしと確認し予約（`s2_seed_binding.json`）。POST前に、護衛航跡の番号がtarget行動の範囲を超える時刻は差し替えない番人をadapterへ追加し候補を作り直した（設計2章に注記）。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`explore_4_arms` / `explore_S2d_only` / `review_required`）。異常は`live/error.json` / `post_error.json`。止まっていたら同コマンドで再開（POST済みは再POSTしない）。提出の選択は不変。
 
 **2026-11-16 23時 JST S2の設計票を固定・判断部分を実装（新対戦0、POST0）**: [設計・判定式](../experiments/2026-11-16_s2-design/design.md) / [実行手順書](../experiments/2026-11-16_s2-design/runbook.md) / [実装とローカル検査](../experiments/2026-11-16_s2-source/README.md)。

@@ -1,0 +1,661 @@
+{
+  "status": "analyzed",
+  "verdict": "explore_4_arms",
+  "exploration_arms": [
+    "S2a",
+    "S2b",
+    "S2c",
+    "S2d"
+  ],
+  "condition_1_2": "all 18 matches accepted by full recovery and Host independent verification",
+  "condition_3_altitude": {
+    "S2a": {
+      "target_m": 12000.0,
+      "frames": 291,
+      "median_m": 11807.65276600994,
+      "passed": true
+    },
+    "S2b": {
+      "target_m": 12000.0,
+      "frames": 291,
+      "median_m": 11807.65276600994,
+      "passed": true
+    },
+    "S2c": {
+      "target_m": 9000.0,
+      "frames": 254,
+      "median_m": 8824.294856527165,
+      "passed": true
+    }
+  },
+  "condition_4_premise": {
+    "range": {
+      "launches": 35,
+      "median_distance_m": 68350.27842350281,
+      "passed": true
+    },
+    "speed": {
+      "by_color": {
+        "Red": {
+          "baseline_low_median": 420.0051530783107,
+          "baseline_frames": 5,
+          "12000": {
+            "median": 515.5291148493924,
+            "frames": 82,
+            "ratio": 1.2274352137609872,
+            "passed": true
+          },
+          "9000": {
+            "median": 518.0186805487348,
+            "frames": 41,
+            "ratio": 1.2333626784149225,
+            "passed": true
+          }
+        },
+        "Blue": {
+          "baseline_low_median": 419.52487782377017,
+          "baseline_frames": 10,
+          "12000": {
+            "median": 515.1457149823357,
+            "frames": 60,
+            "ratio": 1.2279265002223132,
+            "passed": true
+          },
+          "9000": {
+            "median": 518.0186805487343,
+            "frames": 20,
+            "ratio": 1.2347746413416236,
+            "passed": true
+          }
+        }
+      },
+      "altitude_passing_both_colors": {
+        "12000": true,
+        "9000": true
+      },
+      "passed": true
+    },
+    "rule": "(i) or (ii); (ii) needs one altitude that passes for both colours"
+  },
+  "matches": [
+    {
+      "card_id": "native_N00_S1a_Red_S2b_normal",
+      "variant": "S2b",
+      "opponent": "S1a",
+      "color": "Red",
+      "score": 0.25384615384615394,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11729.802568923144,
+      "cruise_median": 515.5291148493928,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": null,
+      "first_escort_launch": {
+        "t": 438.0,
+        "distance": 93267.80708891926,
+        "altitude": 11800.122227739996,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 2,
+      "forced_escort_launches": 2,
+      "S2_rules": {
+        "rows": 778,
+        "intervened": 174,
+        "pitch_changed": 158,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 2,
+        "shot_candidates": 97,
+        "forced_min_rnorm": 0.4610946968262577,
+        "forced_max_rnorm": 0.4855557210197021
+      },
+      "max_action_seconds": 0.6071361919999845,
+      "peak_rss_bytes": 1063714816
+    },
+    {
+      "card_id": "native_N01_B26_Red_S2a_normal",
+      "variant": "S2a",
+      "opponent": "B26",
+      "color": "Red",
+      "score": 0.5,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.65276600999,
+      "cruise_median": 515.5291148493924,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": 354.0,
+      "first_escort_launch": {
+        "t": 462.0,
+        "distance": 40727.16578722405,
+        "altitude": 2476.2797452318127,
+        "striker": false,
+        "forced": false
+      },
+      "escort_launches": 5,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 607,
+        "intervened": 158,
+        "pitch_changed": 142,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6430960949999189,
+      "peak_rss_bytes": 1058115584
+    },
+    {
+      "card_id": "native_N02_B26_Blue_S2a_normal",
+      "variant": "S2a",
+      "opponent": "B26",
+      "color": "Blue",
+      "score": 0.2400000000000001,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.652766009847,
+      "cruise_median": 515.1457149823357,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": 270.0,
+      "first_escort_launch": {
+        "t": 384.0,
+        "distance": 66436.59623032488,
+        "altitude": 10968.497893403815,
+        "striker": true,
+        "forced": false
+      },
+      "escort_launches": 3,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 676,
+        "intervened": 168,
+        "pitch_changed": 147,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6869513169999664,
+      "peak_rss_bytes": 1059721216
+    },
+    {
+      "card_id": "native_N03_S1a_Red_S2a_normal",
+      "variant": "S2a",
+      "opponent": "S1a",
+      "color": "Red",
+      "score": 0.25384615384615394,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11800.122227739996,
+      "cruise_median": 515.5291148493928,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": null,
+      "first_escort_launch": {
+        "t": 441.0,
+        "distance": 90850.47602598669,
+        "altitude": 11800.122227739996,
+        "striker": true,
+        "forced": false
+      },
+      "escort_launches": 2,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 778,
+        "intervened": 174,
+        "pitch_changed": 159,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6857234670000025,
+      "peak_rss_bytes": 1063387136
+    },
+    {
+      "card_id": "native_N04_S1a_Blue_S2a_normal",
+      "variant": "S2a",
+      "opponent": "S1a",
+      "color": "Blue",
+      "score": 0.7428571428571428,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.652766009891,
+      "cruise_median": 513.1174124738476,
+      "low_cruise_median": 487.22716594893495,
+      "first_striker_MWS_t": 207.0,
+      "first_escort_launch": {
+        "t": 429.0,
+        "distance": 82450.7835456373,
+        "altitude": 11783.110029736621,
+        "striker": true,
+        "forced": false
+      },
+      "escort_launches": 3,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 590,
+        "intervened": 157,
+        "pitch_changed": 143,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6813272630001848,
+      "peak_rss_bytes": 1055170560
+    },
+    {
+      "card_id": "native_N05_B26_Red_S2b_normal",
+      "variant": "S2b",
+      "opponent": "B26",
+      "color": "Red",
+      "score": 0.5,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.65276600999,
+      "cruise_median": 515.5291148493924,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": 354.0,
+      "first_escort_launch": {
+        "t": 447.0,
+        "distance": 82322.03664247338,
+        "altitude": 9749.57944442853,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 5,
+      "forced_escort_launches": 3,
+      "S2_rules": {
+        "rows": 607,
+        "intervened": 158,
+        "pitch_changed": 142,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 3,
+        "shot_candidates": 71,
+        "forced_min_rnorm": -0.03412410975842257,
+        "forced_max_rnorm": 0.4753113229916497
+      },
+      "max_action_seconds": 0.6893782229999488,
+      "peak_rss_bytes": 1058496512
+    },
+    {
+      "card_id": "native_N06_B26_Blue_S2b_normal",
+      "variant": "S2b",
+      "opponent": "B26",
+      "color": "Blue",
+      "score": 0.7818181818181817,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.652766009847,
+      "cruise_median": 515.1457149823357,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": 270.0,
+      "first_escort_launch": {
+        "t": 354.0,
+        "distance": 77368.27791545613,
+        "altitude": 8743.00160368932,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 3,
+      "forced_escort_launches": 3,
+      "S2_rules": {
+        "rows": 632,
+        "intervened": 157,
+        "pitch_changed": 138,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 3,
+        "shot_candidates": 67,
+        "forced_min_rnorm": 0.08261679862068054,
+        "forced_max_rnorm": 0.49333854799568205
+      },
+      "max_action_seconds": 0.6660662199999479,
+      "peak_rss_bytes": 1055551488
+    },
+    {
+      "card_id": "native_N07_S1a_Blue_S2b_normal",
+      "variant": "S2b",
+      "opponent": "S1a",
+      "color": "Blue",
+      "score": 0.26,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 11807.652766009891,
+      "cruise_median": 513.1174124738476,
+      "low_cruise_median": 487.22716594893495,
+      "first_striker_MWS_t": 207.0,
+      "first_escort_launch": {
+        "t": 402.0,
+        "distance": 89939.62195968353,
+        "altitude": 11353.542129221834,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 3,
+      "forced_escort_launches": 2,
+      "S2_rules": {
+        "rows": 650,
+        "intervened": 177,
+        "pitch_changed": 161,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 2,
+        "shot_candidates": 57,
+        "forced_min_rnorm": 0.35012804722371965,
+        "forced_max_rnorm": 0.4581513759838698
+      },
+      "max_action_seconds": 0.7398829149999528,
+      "peak_rss_bytes": 1057742848
+    },
+    {
+      "card_id": "native_N08_B26_Red_S2c_normal",
+      "variant": "S2c",
+      "opponent": "B26",
+      "color": "Red",
+      "score": 0.5,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 8824.294856527165,
+      "cruise_median": 518.0186805487348,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": null,
+      "first_escort_launch": {
+        "t": 381.0,
+        "distance": 79121.49738140372,
+        "altitude": 8824.294856527165,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 6,
+      "forced_escort_launches": 5,
+      "S2_rules": {
+        "rows": 665,
+        "intervened": 177,
+        "pitch_changed": 162,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 5,
+        "shot_candidates": 88,
+        "forced_min_rnorm": -0.0717630424346686,
+        "forced_max_rnorm": 0.49777763293422855
+      },
+      "max_action_seconds": 0.6710287710002376,
+      "peak_rss_bytes": 1059405824
+    },
+    {
+      "card_id": "native_N09_B26_Blue_S2c_normal",
+      "variant": "S2c",
+      "opponent": "B26",
+      "color": "Blue",
+      "score": 0.15000000000000002,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 8824.29485652714,
+      "cruise_median": 518.0186805487343,
+      "low_cruise_median": 488.649677837798,
+      "first_striker_MWS_t": 237.0,
+      "first_escort_launch": null,
+      "escort_launches": 0,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 501,
+        "intervened": 120,
+        "pitch_changed": 104,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 38,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6438409080001293,
+      "peak_rss_bytes": 1051672576
+    },
+    {
+      "card_id": "native_N10_S1a_Red_S2c_normal",
+      "variant": "S2c",
+      "opponent": "S1a",
+      "color": "Red",
+      "score": 0.21000000000000008,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 8824.294856527165,
+      "cruise_median": 518.0186805487348,
+      "low_cruise_median": 506.4754915122784,
+      "first_striker_MWS_t": 258.0,
+      "first_escort_launch": {
+        "t": 384.0,
+        "distance": 80323.14648540897,
+        "altitude": 8783.474188555127,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 2,
+      "forced_escort_launches": 2,
+      "S2_rules": {
+        "rows": 645,
+        "intervened": 198,
+        "pitch_changed": 178,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 2,
+        "shot_candidates": 65,
+        "forced_min_rnorm": 0.30751955637336115,
+        "forced_max_rnorm": 0.49846167629674537
+      },
+      "max_action_seconds": 0.6676828660001775,
+      "peak_rss_bytes": 1061408768
+    },
+    {
+      "card_id": "native_N11_S1a_Blue_S2c_normal",
+      "variant": "S2c",
+      "opponent": "S1a",
+      "color": "Blue",
+      "score": 0.7545454545454545,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 8824.29485652714,
+      "cruise_median": 518.0186805487343,
+      "low_cruise_median": null,
+      "first_striker_MWS_t": 216.0,
+      "first_escort_launch": {
+        "t": 462.0,
+        "distance": 79021.20152169316,
+        "altitude": 8812.075978480527,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 4,
+      "forced_escort_launches": 4,
+      "S2_rules": {
+        "rows": 534,
+        "intervened": 172,
+        "pitch_changed": 153,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 4,
+        "shot_candidates": 56,
+        "forced_min_rnorm": -0.14824741184665413,
+        "forced_max_rnorm": 0.468318934512428
+      },
+      "max_action_seconds": 0.6604365010002766,
+      "peak_rss_bytes": 1056485376
+    },
+    {
+      "card_id": "native_N12_B26_Red_S2d_normal",
+      "variant": "S2d",
+      "opponent": "B26",
+      "color": "Red",
+      "score": 0.725,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2282.657662569967,
+      "cruise_median": null,
+      "low_cruise_median": 420.0051530783107,
+      "first_striker_MWS_t": null,
+      "first_escort_launch": {
+        "t": 504.0,
+        "distance": 42051.77691460078,
+        "altitude": 2273.447867355975,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 4,
+      "forced_escort_launches": 2,
+      "S2_rules": {
+        "rows": 647,
+        "intervened": 189,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 2,
+        "shot_candidates": 94,
+        "forced_min_rnorm": 0.14653085838137933,
+        "forced_max_rnorm": 0.4815292561246542
+      },
+      "max_action_seconds": 0.6710111090001192,
+      "peak_rss_bytes": 1059028992
+    },
+    {
+      "card_id": "native_N13_B26_Blue_S2d_normal",
+      "variant": "S2d",
+      "opponent": "B26",
+      "color": "Blue",
+      "score": 0.1875000000000001,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2516.993749292418,
+      "cruise_median": null,
+      "low_cruise_median": 419.52487782377017,
+      "first_striker_MWS_t": 270.0,
+      "first_escort_launch": null,
+      "escort_launches": 0,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 533,
+        "intervened": 161,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 82,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.697211982999761,
+      "peak_rss_bytes": 1054519296
+    },
+    {
+      "card_id": "native_N14_S1a_Red_S2d_normal",
+      "variant": "S2d",
+      "opponent": "S1a",
+      "color": "Red",
+      "score": 0.7332941176470588,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2213.0187708670383,
+      "cruise_median": null,
+      "low_cruise_median": 420.0051530783107,
+      "first_striker_MWS_t": 264.0,
+      "first_escort_launch": {
+        "t": 525.0,
+        "distance": 46045.88589577273,
+        "altitude": 3430.6448194228983,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 5,
+      "forced_escort_launches": 4,
+      "S2_rules": {
+        "rows": 842,
+        "intervened": 279,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 4,
+        "shot_candidates": 93,
+        "forced_min_rnorm": 0.028403851067161878,
+        "forced_max_rnorm": 0.482492636444315
+      },
+      "max_action_seconds": 0.6896605309998449,
+      "peak_rss_bytes": 1065656320
+    },
+    {
+      "card_id": "native_N15_S1a_Blue_S2d_normal",
+      "variant": "S2d",
+      "opponent": "S1a",
+      "color": "Blue",
+      "score": 0.26903921568627454,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2744.5061423735415,
+      "cruise_median": null,
+      "low_cruise_median": 419.1859749974092,
+      "first_striker_MWS_t": 213.0,
+      "first_escort_launch": {
+        "t": 627.0,
+        "distance": 40811.59338117796,
+        "altitude": 2000.0599331511967,
+        "striker": true,
+        "forced": true
+      },
+      "escort_launches": 2,
+      "forced_escort_launches": 2,
+      "S2_rules": {
+        "rows": 1028,
+        "intervened": 281,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 2,
+        "shot_candidates": 98,
+        "forced_min_rnorm": 0.415965831710458,
+        "forced_max_rnorm": 0.4947388163878617
+      },
+      "max_action_seconds": 0.6777521729995897,
+      "peak_rss_bytes": 1071505408
+    },
+    {
+      "card_id": "native_N16_B26_Red_S1a_normal",
+      "variant": "S1a",
+      "opponent": "B26",
+      "color": "Red",
+      "score": 0.75,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2286.526272627548,
+      "cruise_median": null,
+      "low_cruise_median": 420.0051530783107,
+      "first_striker_MWS_t": null,
+      "first_escort_launch": {
+        "t": 504.0,
+        "distance": 42051.77691460078,
+        "altitude": 2273.447867355975,
+        "striker": true,
+        "forced": false
+      },
+      "escort_launches": 3,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 647,
+        "intervened": 189,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.7385325499999453,
+      "peak_rss_bytes": 1057808384
+    },
+    {
+      "card_id": "native_N17_B26_Blue_S1a_normal",
+      "variant": "S1a",
+      "opponent": "B26",
+      "color": "Blue",
+      "score": 0.1875000000000001,
+      "end_reason": "ELIMINATION",
+      "striker_altitude_median_before_MWS": 2516.993749292418,
+      "cruise_median": null,
+      "low_cruise_median": 419.52487782377017,
+      "first_striker_MWS_t": 270.0,
+      "first_escort_launch": null,
+      "escort_launches": 0,
+      "forced_escort_launches": 0,
+      "S2_rules": {
+        "rows": 533,
+        "intervened": 161,
+        "pitch_changed": 0,
+        "pitch_kept_by_table": 0,
+        "shot_forced": 0,
+        "shot_candidates": 0,
+        "forced_min_rnorm": null,
+        "forced_max_rnorm": null
+      },
+      "max_action_seconds": 0.6462895360000402,
+      "peak_rss_bytes": 1054777344
+    }
+  ],
+  "scores_are_diagnostic_only": true,
+  "performance_samples_added": 0,
+  "criterion": "design.md section 3-2 (fixed before first POST)"
+}
