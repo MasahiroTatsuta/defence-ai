@@ -109,6 +109,8 @@ def _force_escort_shot(agent, p_idx, my_motion, snapshot, copied):
     if index is None:
         return dict(record, reason='no escort track now')
     record['track_index'] = index
+    if index >= int(agent.maxEnemyNum):
+        return dict(record, reason='escort track beyond the target action range')
     record['gap_ok'] = s2.gap_allows(t, agent._s2_last_forced_t)
     if not record['gap_ok']:
         return dict(record, reason='within minimum gap')

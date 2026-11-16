@@ -29,6 +29,7 @@ ARMS = dict(S1a=dict(ALTITUDE_HOLD=False, HOLD_ALTITUDE_M=None, FORCE_ESCORT_SHO
             S2d=dict(ALTITUDE_HOLD=False, HOLD_ALTITUDE_M=None, FORCE_ESCORT_SHOT=True))
 SHOT_KEYS = ('target', 'shotInterval', 'shotThreshold')
 FORCED_SHOT = dict(shotInterval=0, shotThreshold=5)  # 表 [5,10,20,40,80] の最小と [0,.1,.2,.3,.4,.5] の最大
+MAX_ENEMY_NUM = 5  # agent_config.json の maxEnemyNum（target行動は 0〜5）
 
 
 class Violation(AssertionError):
@@ -90,8 +91,9 @@ def check_match(rows, arm):
         _need(record is not None, 'missing s2_shot record', row)
         index = None if sw.memory is None else s2.escort_track_index(enemies, sw.escort_at(t), is_escort_track)
         _need(record.get('track_index') == index, '(a) escort track index differs from the reference', row)
-        gap_ok = index is not None and s2.gap_allows(t, last_forced.get(own))
-        if index is not None:
+        in_range = index is not None and index < MAX_ENEMY_NUM
+        gap_ok = in_range and s2.gap_allows(t, last_forced.get(own))
+        if in_range:
             _need(record.get('gap_ok') == gap_ok, '(d) gap flag differs from the reference', row)
         out['shot_candidates'] += bool(gap_ok)
         launchable, rnorm = record.get('launchable'), record.get('rnorm')

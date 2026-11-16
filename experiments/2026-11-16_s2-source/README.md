@@ -15,10 +15,12 @@
 
 | 腕 | 保つ高度 | 護衛への射撃 | 候補ZIPのSHA |
 |---|---|---|---|
-| S2a | 12,000m | なし | d950ac74b72028d3ddb029642ef49df5b5d3b27fe2ee0ff19989e0470c1f8022 |
-| S2b | 12,000m | あり | c8bb526c7066edbf15e8f8562da3e0d6bdb72f4f943dfdf2fd92adbbd581c270 |
-| S2c | 9,000m | あり | 2a6fc937b717a4d32a49e4d2c8f0b20a5397b217a6b4445de502ac0eede1d471 |
-| S2d | 変えない（NNのまま） | あり | 2519a632f044a52b2b87eff5f3ab4fe844c99c5b2bfeaee34225a2d07c5fd90b |
+| S2a | 12,000m | なし | 7436656a9927a70c0c55e4d3639932a8d93b765d15b32bd61e2be953ba32f072 |
+| S2b | 12,000m | あり | 8433ac64fb5bc34ce3682337b9d8e33f8a0baeeaffc9fa83dc94115e76713764 |
+| S2c | 9,000m | あり | 60fc7ffb846aebbc6e1e46fefe5f71e6ba3bd818e86b1224b561f889703d3c6b |
+| S2d | 変えない（NNのまま） | あり | d404dcd67cd4e4b2df00e8ca3ba9ead1225034f620f562d9a118df63475f241e |
+
+2026-11-17（POST前）：護衛航跡の番号が target 行動の範囲（`maxEnemyNum`=5、番号0〜4）を超える時刻は差し替えない、という番人を adapter と `verify_reference.py` に追加して候補を作り直した（相手は最大5機なので通常は起きない。超えると既存コードの `last_action_obs` が範囲外になるため）。上の SHA は作り直した後の値。
 
 nativeで直す必要が出たら、どのPOSTよりも前に候補ZIPを作り直してSHAを記録し直す（POST後は変えない）。作り直すときは既存の候補ZIPと `candidate_manifest.json` を消してから `.venv/bin/python -B package.py`。
 

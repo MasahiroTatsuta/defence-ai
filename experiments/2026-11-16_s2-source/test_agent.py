@@ -82,7 +82,7 @@ def agent(own='F4',alt=10000.,angle=0,ammo=None,pitch_deg=PITCH_DEG):
   actionInfos={own:types.SimpleNamespace(velRecovery=False,lastShotTimes={})},mws=[[] for n in names],use_action_mask=False,
   use_override_evasion=True,last_action_dim=10,no_vertical_maneuver=False,use_altitude_command=False,pitchTable=RuntimeTable(math.radians(x) for x in pitch_deg),
   always_maxAB=True,minimumV=150,minimumRecoveryV=180,minimumRecoveryDstV=200,use_Rmax_fire=True,shotIntervalTable=RuntimeTable([5,10,20,40,80]),shotThresholdTable=RuntimeTable([0,.1,.2,.3,.4,.5]),maxSimulShot=4,observables={own:{}},
-  evasion_turnTable=RuntimeTable(math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15,30,45)))
+  evasion_turnTable=RuntimeTable(math.radians(x) for x in (-45,-30,-15,-10,-5,0,5,10,15,30,45)),maxEnemyNum=5)
  for f in ('extractFriendObservables','extractFriendMissileObservables','extractEnemyMissileObservables'):setattr(a,f,lambda:None)
  return a,own,raw
 
@@ -210,6 +210,13 @@ def main():
   if kind=='no_pitch_entry':assert r['pitch']==2 and not d['s2_altitude']['applied'] and d['s2_shot']['forced']
   else:assert r['pitch']==EXPECTED_PITCH[10000.] and (r['target'],r['shotInterval'],r['shotThreshold'])==(0,3,2) and not d['s2_shot']['forced'] and a._s2_last_forced_t is None
  RANGE.update(value=.1,error=None);LAUNCH.update(value=True,error=None)
+ # target行動の範囲外（航跡の番号が5以上）の護衛航跡では差し替えない
+ set_arm(True,True,9000.);RANGE.update(value=.2,error=None);LAUNCH.update(value=True,error=None)
+ a,name,raw=agent('F4');a.lastTrackInfo=[Track(*FIGHTER)]*5+[Track(*ESCORT)]
+ r=adapter.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],[],dict(turn=5,pitch=4,target=1,shotInterval=3,shotThreshold=2))
+ assert a._s1_last_decision['s2_shot']['track_index']==5 and not a._s1_last_decision['s2_shot']['forced'] and r['target']==1 and a._s2_last_forced_t is None
+ a.maxEnemyNum=6;r=adapter.apply_turn(a,0,name,a.ourMotion[0],a.ourObservables[0],[],dict(turn=5,pitch=4,target=1,shotInterval=3,shotThreshold=2))
+ assert a._s1_last_decision['s2_shot']['forced'] and r['target']==6
  # 交代：先頭順位F4が弾切れならF3が突破役になり、F3にだけ高度保持が掛かる
  set_arm(True,True,9000.)
  for own,expect in (('F4',False),('F3',True)):
