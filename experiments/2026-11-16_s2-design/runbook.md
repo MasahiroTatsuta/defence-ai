@@ -19,7 +19,7 @@
 1. 新しい実行dirを作る（例 `experiments/2026-11-17_s2-native/`）。S1のSource作成手順で `s2_source.zip` を作る。中身はS2a・S2b・S2cのagent一式（`../2026-11-16_s2-source/` の候補と同じbytes）と、基準のS1a（`s1_source.zip` SHA 74d36505… のS1aをそのまま）。
 2. 相手にS1aを使えるようにする。提出用ZIP `submissions/learnerr0_s1a_v120_20261115_experimental.zip`（SHA b54bfbec6a562176768a6f1d6ef79d99e62396101415c2fd66a68fb077b72943）を展開した16ファイルを相手モジュールとして置き、job内でSHAを確認する。S1a実ZIP7の「自己対戦」の置き方を流用する。
 3. 計測の記録（`s1_legal.jsonl.xz`）へ、`decision['s2_altitude']` と `decision['s2_shot']`（adapterが既に作る）、`pitchTable` を足す。
-4. Host検査（`verify.py`）を直す：介入時刻のpitchは `s2_reference.pitch_index` の再計算と一致、S2aの射撃3項目はNNと一致、S2b・S2cの差し替えは記録上 (a)〜(d) がすべて真の時刻だけ、非介入時刻はNN行動と厳密一致。
+4. Host検査（`verify.py`）を直す：S2の規則は `../2026-11-16_s2-source/verify_reference.py` の `check_match(rows, arm)` をそのまま呼ぶ（介入時刻のpitchは参照と一致、S2aの射撃3項目はNNと一致、S2b・S2cの差し替えは (a)〜(d) がすべて成立した時刻だけ、非介入時刻はNN行動と厳密一致）。turnの検査は既存のS1検査のまま。基準のS1aは `check_match(rows, 'S1a')`。
 5. seedを監査して予約する（設計4章の案：native 28090001、探索 28091001〜020 と 28092001〜020、追試 28093001〜045 と 28094001〜045、実ZIP7 28096001〜007）。S1a実ZIP7の `seed_audit.py` を流用。
 6. native18を実行：{S2a, S2b, S2c}×{B26, A25, S1a}×{赤, 青}。先頭1戦の全回収・検査のあと残り。
 7. 合格条件は設計3-2の1〜4。**4番（高度7,000m以上からの対護衛発射の距離の中央値が50km以上、該当5回以上）を満たさなければ探索へ進まず、結果を記録してユーザーへ報告する。** 5番（巡航速度）は記録するだけ。

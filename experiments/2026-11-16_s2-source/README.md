@@ -30,6 +30,15 @@ nativeで直す必要が出たら、どのPOSTよりも前に候補ZIPを作り�
 - importは `math` と `sys` だけ。`track.truth` を参照していない。
 - ローカルの合格はnative互換性の保証ではない。
 
+## Host検査の規則（`verify_reference.py`、`.venv/bin/python -B test_verify_reference.py`）
+
+Kaggleで記録した1試合ぶんの行から、差し替えが設計どおりにだけ起きたかを再計算で確かめる純粋関数 `check_match(rows, arm)`。Kaggle用の `verify.py` へ組み込んで使う（turnの検査は既存のS1検査のまま）。
+
+- 非介入時刻はNN行動と完全一致。介入時刻のpitchは高度保持の参照と一致（表に値が無い時刻はNNのまま）。射撃なしの腕は射撃3項目がNNと一致。
+- 射撃ありの腕は、(a) 護衛航跡の番号を参照で再計算して一致、(d) 20秒の間隔を検査側の状態で再計算して一致、(b)(c) は記録された発射可否とRNormを使い、「(a)〜(d)がすべて成立」と「差し替えた」がちょうど一致すること、差し替えた値が（護衛の番号・最小間隔・最大閾値）であること。
+- 検査の検査：stubでadapterを時系列に動かした記録は4腕とも通り、記録を1か所書き換えた11通りと腕の取り違え3通りはすべて違反として検出。
+- 記録に足す項目は `pitch_table`（既存の `turn_table` と同じ形）だけ。`s2_altitude`・`s2_shot` はadapterが `decision` に入れている。
+
 ## 既存記録の開ループ再生（`replay_legal.py` → `legal_replay.json`、約2分半）
 
 S1a追試180戦の自軍側の合法入力へ当てた。元の軌跡はS2に従っていないので性能の証拠にはしない。
