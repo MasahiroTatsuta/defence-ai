@@ -7,16 +7,20 @@
        decision=dict(mode, intervenes, ..., s2_altitude=dict(...), s2_shot=dict(...)), pitch_table=[ラジアン])
 行は1機ぶんずつ時刻順に全deployを含むこと（突破役でない時刻も）。
 turnの検査（S1の参照との一致・機体基準への変換）は既存のS1検査に任せ、ここでは扱わない。"""
-import math
 import sys
-import types
 from pathlib import Path
 
+# 参照2モジュールは、同じ場所（Kaggleのhelpers）か、helpers/（このdir）に置く。どちらもstdlibだけの単独モジュール。
 HERE = Path(__file__).resolve().parent
-if 's2_verify' not in sys.modules:
-    package = types.ModuleType('s2_verify'); package.__path__ = [str(HERE/'helpers')]; sys.modules['s2_verify'] = package
-import s2_verify.s2_reference as s2
-from s2_verify.s1_reference import Aircraft, StrikerSwitch, is_escort_track
+for _place in (HERE, HERE/'helpers'):
+    if (_place/'s2_reference.py').exists() and (_place/'s1_reference.py').exists():
+        if str(_place) not in sys.path:
+            sys.path.insert(0, str(_place))
+        break
+else:
+    raise ImportError('s1_reference.py and s2_reference.py must sit next to verify_reference.py or in helpers/')
+import s2_reference as s2
+from s1_reference import Aircraft, StrikerSwitch, is_escort_track
 
 ARMS = dict(S1a=dict(ALTITUDE_HOLD=False, HOLD_ALTITUDE_M=None, FORCE_ESCORT_SHOT=False),
             S2a=dict(ALTITUDE_HOLD=True, HOLD_ALTITUDE_M=12000.0, FORCE_ESCORT_SHOT=False),
