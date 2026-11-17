@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-18 05:19 JST S2探索720完了・判定 `stop_S2`（S2打ち切り）**: [結果](../experiments/2026-11-17_s2-exploration/result.md)。720戦error0・retry0、全20job全回収・独立検査。S1aとの直接対決は4腕とも有意に正ではない（S2a −.035 t−1.32、S2b −.023 t−0.76、S2c −.046 t−1.54、S2d −.041 t−2.48）。高度保持で最初の対護衛発射は早く遠く（35km→75〜90km）なったが、得点は上がらなかった。controller/監視は終了済み。提出候補はS1a／R0のまま。次は手順書6章：最終チェック2枠はS1a対R0の公開比較で決め、残り時間は創意工夫レポートへ（凍結12/15）。新しい案は新しい設計票・新seedが必要。
+
 **2026-11-17 23:38 JST S2探索を再開**: 空き容量不足（起動前チェック12GiB）で新しいjobの起動が止まっていたが、macOS 15.8.3を適用してOS更新スナップショットが消え、空きが21GiBに戻った。exploration_0〜11の12jobは全回収・検査済み。controllerを再開し、exploration_12（defence-ai771）から残り8jobを進めている。記録は[disk_incident](../experiments/2026-11-17_s2-exploration/disk_incident/README.md)。期限は11/20 23:59 JST。
 
 **2026-11-17 公開同時比較パッチ回収（18:39まで）**: [結果](../experiments/2026-11-17_public-compare-patch/result.md)。S1a 1597.61（33戦・勝率52%）、R0 1567.70（28戦・29%）、差+29.9。S1aは30戦到達、R0は未到達で判定保留。
