@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-17 公開同時比較パッチ回収**: [結果](../experiments/2026-11-17_public-compare-patch/result.md)。S1a 1579.19（28戦・勝率46%）、R0 1555.96（23戦・30%）、差+23.2。両者30戦未満で判定保留。
+
 **2026-11-17 17:00 JST S2探索 先頭job合格・残り19jobを起動中**: 先頭job（defence-ai759、36戦error0）はHost検査の照合許容（数値誤差の見積もりのmacOS/Linux差1.17e-15＞1e-15）だけで止まったため、許容を1e-14に直して再検査し合格（[判断ログ](decision_log.md)）。controllerを再開し残り19jobを最大5並列で進行中（2本目defence-ai760）。
 
 **2026-11-17 14:03 JST S2探索720を起動（先頭job defence-ai759 受付済み）**: [実行dir](../experiments/2026-11-17_s2-exploration/README.md)。20job×36戦（G＝s_j×B26/A25×赤青×S1a/S2a〜S2d、H＝{s_j,u_j}×S2a〜S2d×赤青で相手S1a）。先頭job全回収・検査→残り19jobを最大5並列、controller（`python3 -B control.py`、独立セッションで起動）が自動処理。所要は約13時間の見込み。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`A:<腕>`／`B:<腕>`→追試540、`stop_S2`→打ち切り）。異常は`live/error.json` / `post_error.json`。止まっていたら同コマンドで再開（POST済みは再POSTしない）。提出の選択は不変。
