@@ -16,7 +16,9 @@ def same_probe_report(host,saved):
  assert host.keys()==saved.keys()
  for key in host:
   if key in ('max_body_conversion_error','max_actual_last_action_error'):
-   assert math.isfinite(host[key]) and math.isfinite(saved[key]) and abs(host[key]-saved[key])<=1e-15
+   # 2026-11-17 exploration_0：HostのmacOSとKaggleのLinuxでは三角関数の丸めが数ulp違い、誤差の見積もりどうしの差が1.17e-15になった（他の全項目は完全一致）。
+   # 照合の許容を1e-15→1e-14に直す。誤差そのものの上限（下の2e-11／5e-7）は変えない。修正前の判定票は runs/exploration_0_01/recovery_done_tolerance_1e-15.json に保存。
+   assert math.isfinite(host[key]) and math.isfinite(saved[key]) and abs(host[key]-saved[key])<=1e-14
    limit=2e-11 if key=='max_body_conversion_error' else 5e-7
    assert 0<=host[key]<limit and 0<=saved[key]<limit
   else:assert host[key]==saved[key],key

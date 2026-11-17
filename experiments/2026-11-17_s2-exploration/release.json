@@ -34,10 +34,21 @@
     "test_projection.py": "49f0f1aff908f351e45aa82a5856ed452c3f7a5a4670512855ef33ba43ec682b",
     "test_verify_structure.py": "32a1e191786ef1d464774d384aa86aa3e18803069df06457127b5004505f08b0",
     "transport.py": "7b29b292ef3182927e052e116a4cfcc35ec021a65d28aef5af6f2bfd001c6022",
-    "verify.py": "9407fd86004270321844424fe7f0cbb76564f835b1a343b57efbd01adc7831fb",
+    "verify.py": "5717c743daa44cc73db2534a3d006f0faa547a7d530a0ede0fe21c060b337b83",
     "wait_event.py": "15532d6a8413b8d39a11ec4293ff960a8210afe8b7fc771a4f18c78924bb0dfe",
-    "watch_utils.py": "8c351c4ff07342751df7e080c0d38fcc743a0e8508257609c9326dde17bed83a"
+    "watch_utils.py": "8c351c4ff07342751df7e080c0d38fcc743a0e8508257609c9326dde17bed83a",
+    "test_tolerance.py": "8fff8d601b558fcce0080f3e139ce57a4227ab893c22527e21a10f590b445e8b"
   },
   "derived_from": "experiments/2026-11-17_s2-native runner (common/transport/platform_api/bootstrap_control/recover/follow/watch_utils/wait_event/partial_recovery/control/launch identical; s2_source.zip, s2_native_helpers.zip, source_manifest.json, s2_seed_binding.json, helpers/ byte-identical; build.py only the output prefix/cell id/docstring; verify.py phase checks rewritten as job_structure; make_plan/analyze rewritten for exploration)",
-  "design": "experiments/2026-11-16_s2-design/design.md section 3-3"
+  "design": "experiments/2026-11-16_s2-design/design.md section 3-3",
+  "amendments": [
+    {
+      "at": "2026-11-17T08:00Z",
+      "files": [
+        "verify.py",
+        "test_tolerance.py"
+      ],
+      "reason": "exploration_0 Host re-verification failed only on host/Kaggle agreement of max_body_conversion_error (1.17e-15 > 1e-15, macOS vs Linux libm ulps); agreement tolerance 1e-15 -> 1e-14; error limits 2e-11/5e-7, all exact-match keys, seeds, cards, arms and judge unchanged; failed receipt kept as runs/exploration_0_01/recovery_done_tolerance_1e-15.json"
+    }
+  ]
 }
