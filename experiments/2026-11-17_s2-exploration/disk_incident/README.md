@@ -30,3 +30,8 @@
 1. exploration_11 の回収・検査が終わると、draining中のcontrollerは `live/error.json` を書いて終了する（実行中jobは0になる）。
 2. その後にユーザーが macOS アップデートを適用（再起動）。実行中jobがない状態で再起動するので、監視の途切れによる誤った「300秒無応答」上げ直しは起きない。
 3. 再起動後、`live/post_error.json` / `live/error.json` / `live/state.json` を日時付きの名前へ退避し、空き≥12GiBを確認して `python3 -B control.py`（独立セッション）で再開。残り exploration_12〜19 を最大5並列。
+
+## アップデート適用後の確認と再開（2026-11-17 14:38 UTC）
+- macOS 15.8.3（24H241）へ更新済み。System volumeのスナップショットは新OSの封印1件だけになり、MSUPrepareUpdateは解消（[snapshots_after_update_20261117.txt](snapshots_after_update_20261117.txt)）。空き21GiB（≥12GiB）。
+- drain完了時点で exploration_0〜11 の12jobすべて `all_raw_independently_verified`、実行中0、retry使用0。
+- `live/error.json` / `post_error.json` / `state.json` を `*_20261117T1438_*` へ退避し、`python3 -B control.py` で再開（残り exploration_12〜19、最大5並列）。条件・seed・判定は不変、期限 11/20 14:59 UTC。
