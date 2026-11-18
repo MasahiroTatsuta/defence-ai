@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-18 22:57 JST F1探索540完了・判定 `stop_F1`（F1打ち切り）**: [結果](../experiments/2026-11-18_f1-exploration/result.md)。540戦error0・retry0、全15job全回収・独立検査。M +.0009（t0.08）、95%下限−.0221（基準−0.02にわずかに届かず）。命中率の差Kは+.0545（t7.7）で、発射は約30%減ったが命中数・勝率は増えなかった。独立追試720は起動しない。controller/監視は終了済み。提出は①S1a②R0のまま。残り時間は創意工夫レポート（骨子の「執筆前に埋めるもの」）へ。
+
 **2026-11-18 21:09 JST 公開同時比較パッチ回収2**: [結果](../experiments/2026-11-18_public-compare-patch-2/result.md)。S1a 1610.81（48戦・勝率52.1%）、R0 1544.84（43戦・30.2%）、差+66.0（勝率差約2.2SE）。2枠①S1a②R0を維持。F1探索540は実行中。
 
 **2026-11-18 12:24 JST F1 native10合格（`explore`）・探索540を起動（先頭job defence-ai781 受付済み）**: [native結果](../experiments/2026-11-18_f1-native/result.md) / [探索dir](../experiments/2026-11-18_f1-exploration/README.md)。10戦error0、取り消し126回（突破役50・支援機76）、評価の例外0、1手最大0.857秒。探索は15job×36戦、先頭job全回収・検査後に残り14jobを最大5並列、約10時間の見込み。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→独立追試720［`experiments/2026-11-18_f1-confirmation` 準備済み、plan未作成］、`stop_F1`→打ち切り）。異常は`live/error.json`/`post_error.json`。止まっていたら同コマンドで再開（POST済みは再POSTしない）。提出の選択は不変。
