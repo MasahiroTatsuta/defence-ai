@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-18 11:31 JST 新しい案F1（射撃規律）を設計・実装し、native10を起動（先頭job defence-ai779 受付済み）**: [設計・判定式](../experiments/2026-11-18_f1-design/design.md) / [実装・ローカル検査](../experiments/2026-11-18_f1-source/) / [native実行dir](../experiments/2026-11-18_f1-native/README.md)。S1aは勝った試合で11.5発撃って2.5発しか当たらず（命中率.244、勝ちの点.773）、外れの多くは味方の弾がすでに向かっている相手戦闘機への重ね撃ち（v1.1.0真値で命中.092、1発目は.296）。F1＝S1aに「相手戦闘機の航跡に味方の誘導弾が飛んでいる間は撃たない（targetを0）、自チーム座標x≥90kmの航跡は相手護衛かもしれないので例外」を足した1因子。判定は1単位＝G4組（対B26/A25、F1−S1a）＋H4戦（F1対S1a、−0.5）の平均Mで、superior（t≥2.015）／noninferior（95%下限≥−0.02）／stop、どちらも命中率の差K>0（t≥2.015）と部分群の歯止めが必要。native10→探索540（45単位、`experiments/2026-11-18_f1-exploration` は準備済み・plan未作成）→独立追試720→実ZIP7→公開でS1aと同時比較。seed 218個を監査・予約。controller（`python3 -B control.py`）が先頭1戦の全回収・検査後に残り9戦を自動処理。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`explore`／`review_required`）。提出枠の提案（ユーザー判断）：評価期間は選んだ2つの高い方で決まるので、F1がnoninferior以上なら2枠を①S1a②F1（R0と入れ替え）。提出の選択は今は不変。
+
 **2026-11-18 創意工夫レポートの骨子を5軸に組み直し**: [骨子](report_outline.md)。説明資料p.5〜6で様式（A4・5ページ以下、個人特定情報なし）と採点（5軸×20点、MLなしで軸1・2、RLなしで軸3が0点）を確認し、章を軸に対応させた。薄いのは軸2（NN本体はサンプル構成）と軸3（新報酬での勝ち実績なし）。次は骨子末尾の「執筆前に埋めるもの」1〜5（既存記録の再集計のみ、新対戦0）→下書きの並べ替え。
 
 **2026-11-18 公開同時比較の判定**: [結果](../experiments/2026-11-18_public-compare-patch/result.md)。両者30戦到達。S1a 1609.24（43戦・勝率53.5%）、R0 1539.48（38戦・28.9%）、差+69.8（勝率差約2.3SE）。S1aはR0を下回らず、最終チェック2枠①S1a②R0を維持。
