@@ -1,0 +1,149 @@
+"""F1 探索・独立追試（native10と同一の f1_source.zip・helpers・source_manifest.json をbytesのまま複製して使う。freezeはnative dirで実施済みで、ここでは再実行しない）。
+native10の説明：F1と基準S1aのAgent bytesを f1_source.zip に固定し、計測器と一緒にNotebookへ埋め込む（新Source kernelのPOSTはしない）。
+相手S1aは、提出用ZIP（learnerr0_s1a_v120_20261115_experimental.zip）をKaggle側で同一SHAに再現し、その展開物だけを使う。
+計測・検査の流れはS2 native18（experiments/2026-11-17_s2-native）と同じ。変えたのは腕の組（S1a・F1）と、F1の記録・検査だけ。"""
+import ast,base64,gzip,hashlib,json,zipfile
+from pathlib import Path
+from common import HERE,ROOT,read,save,sha
+BASE=ROOT/'experiments/2026-11-06_v120-native-source'
+PARENT=ROOT/'experiments/2026-11-15_g1-exploration'
+S1SRC=ROOT/'experiments/2026-11-14_s1-source'
+F1SRC=ROOT/'experiments/2026-11-18_f1-source'
+S1A_ACTUAL=ROOT/'experiments/2026-11-15_s1a-zip7/actual_zip.json'
+S1A_SUBMISSION=ROOT/'submissions/learnerr0_s1a_v120_20261115_experimental.zip'
+ARMS=('S1a','F1')
+SHARED=('R8ContestPyAgentSample01.py','s1_reference.py')
+OWN_FILES={'S1a':['s1_adapter.py','s1_arm.py'],'F1':['f1_reference.py','s1_adapter.py','s1_arm.py']}
+from stage import PHASE
+PREFIX={'exploration':'f1e_','confirmation':'f1c_'}[PHASE]
+
+
+def template(name):
+ t=ast.parse((BASE/'build.py').read_text())
+ return next(ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and any(isinstance(a,ast.Name) and a.id==name for a in n.targets))
+
+
+def candidate_members():
+ s1=read(S1SRC/'candidate_manifest.json');f1=read(F1SRC/'candidate_manifest.json')
+ assert read(S1SRC/'local_checks.json')['status']=='passed' and read(F1SRC/'local_checks.json')['status']=='passed'
+ assert s1['base_members_sha256']==f1['base_members_sha256'] and s1['base_zip_sha256']==f1['base_zip_sha256']
+ arms={'S1a':dict(strikers=1,flags=dict(FIRE_DISCIPLINE=None),zip=S1SRC/'S1a_candidate.zip',info=s1['arms']['S1a']),
+       'F1':dict(strikers=1,flags=f1['arms']['F1']['flags'],zip=F1SRC/'F1_candidate.zip',info=f1['arms']['F1'])}
+ return arms,s1
+
+
+def freeze():
+ """S1aとF1の候補ZIPを読み、共通のagent本体とs1_reference、腕ごとのファイルを f1_source.zip へ固定する。"""
+ assert read(HERE/'f1_seed_binding.json')['status']=='audited_reserved'
+ arms,s1=candidate_members();files={};arm_files={}
+ for arm,a in arms.items():
+  assert sha(a['zip'])==a['info']['sha256']
+  with zipfile.ZipFile(a['zip']) as zz:
+   m={n:zz.read(n) for n in zz.namelist()};assert {n:hashlib.sha256(b).hexdigest() for n,b in m.items()}==a['info']['members_sha256']
+  for n in SHARED:assert files.setdefault('agent/'+n,m[n])==m[n],(arm,n)
+  own=[n for n in m if n not in s1['base_members_sha256'] and n not in SHARED]
+  assert sorted(own)==OWN_FILES[arm],(arm,own)
+  for n in own:files['arms/'+arm+'/'+n]=m[n]
+  arm_files[arm]=sorted(own)
+ # 基準S1aは提出用ZIPと同じ16ファイル
+ actual=read(S1A_ACTUAL);assert actual['members_sha256']==arms['S1a']['info']['members_sha256'] and sha(S1A_SUBMISSION)==actual['zip_sha256']
+ target=HERE/'f1_source.zip';assert not target.exists()
+ with zipfile.ZipFile(target,'x',compression=zipfile.ZIP_DEFLATED) as z:
+  for name,b in sorted(files.items()):
+   zi=zipfile.ZipInfo(name,date_time=(2026,11,18,0,0,0));zi.compress_type=zipfile.ZIP_DEFLATED;z.writestr(zi,b)
+ data={p.name:p.read_bytes() for p in (HERE/'helpers').glob('*.py')};helpers=HERE/'f1_native_helpers.zip';assert not helpers.exists()
+ with zipfile.ZipFile(helpers,'x',compression=zipfile.ZIP_DEFLATED) as z:
+  for name,b in sorted(data.items()):z.writestr(name,b)
+ g1=read(PARENT/'source_manifest.json')['G1']
+ F1=dict(status='F1_and_S1a_candidates_embedded_in_Notebook',sha256=sha(target),bytes=target.stat().st_size,members={n:hashlib.sha256(b).hexdigest() for n,b in files.items()},
+  candidate=dict(arms={a:dict(strikers=v['strikers'],flags=v['flags'],members_sha256=v['info']['members_sha256'],zip_sha256=v['info']['sha256'],arm_files=arm_files[a]) for a,v in arms.items()},
+   base_members_sha256=s1['base_members_sha256'],base_zip_sha256=s1['base_zip_sha256']),
+  base=g1['base'],origin=['experiments/2026-11-14_s1-source (S1a)','experiments/2026-11-18_f1-source (F1)'])
+ save(HERE/'source_manifest.json',dict(status='fixed_F1_Agent_plus_Notebook_measurement_only',F1=F1,S1a_actual=actual,helpers_SHA256=sha(helpers),helpers_bytes=helpers.stat().st_size,
+  helpers_members={n:hashlib.sha256(b).hexdigest() for n,b in data.items()},seed_binding_SHA256=sha(HERE/'f1_seed_binding.json')))
+
+
+def notebook(job,dest):
+ fixed=read(HERE/'source_manifest.json')
+ base=fixed['F1']['base'];spec=dict(base['spec']);spec['kernel_inputs']=spec['kernel_inputs']+['masahirotatsuta/defence-ai531']
+ first=template('FIRST').replace("'v120n_'","'"+PREFIX+"'")
+ addition="""
+helper_blob=base64.b64decode(HELPER_B64);assert hashlib.sha256(helper_blob).hexdigest()==FIXED['helpers_SHA256']
+from io import BytesIO
+with zipfile.ZipFile(BytesIO(helper_blob)) as z:
+ assert set(z.namelist())==set(FIXED['helpers_members']) and len(z.namelist())==len(FIXED['helpers_members'])
+ for n,h in FIXED['helpers_members'].items():
+  assert Path(n).name==n and hashlib.sha256(z.read(n)).hexdigest()==h
+  (HELPERS/n).write_bytes(z.read(n))
+f1_blob=base64.b64decode(F1_B64);assert hashlib.sha256(f1_blob).hexdigest()==FIXED['F1']['sha256']
+F1AGENT={};F1ARMS={}
+with zipfile.ZipFile(BytesIO(f1_blob)) as z:
+ assert set(z.namelist())==set(FIXED['F1']['members']) and len(z.namelist())==len(FIXED['F1']['members'])
+ for n,h in FIXED['F1']['members'].items():
+  b=z.read(n);assert hashlib.sha256(b).hexdigest()==h
+  parts=n.split('/')
+  if parts[0]=='agent':F1AGENT[parts[1]]=b
+  else:F1ARMS.setdefault(parts[1],{})[parts[2]]=b
+save(OUT/'fixed_F1_Source_binding.json',FIXED)
+"""
+ first=first.replace("assert SPEC==SOURCE['spec']","assert SPEC==SOURCE['spec']\n"+addition)
+ first=first.replace("project(JOB['cards'][0]['variant'])","project('R0')\nshutil.copytree(REPO/'SubmissionAgent',REPO/'BaseR0')")
+ start=first.index("op=SPEC['bindings']['opponents']['B26'];");end=first.index("state['status']='inputs_checked'",start)
+ projection="""
+from projection import opponent
+import io
+candidate=FIXED['F1']['candidate']
+def make_actual(members):
+ output=io.BytesIO()
+ with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_STORED,allowZip64=False) as z:
+  for name,data in sorted(members.items()):
+   assert name and '/' not in name and name not in ('.','..')
+   info=zipfile.ZipInfo(name,date_time=tuple(ACTUAL['date_time']));info.create_system=3
+   info.external_attr=0o100644<<16;info.compress_type=zipfile.ZIP_STORED;z.writestr(info,data)
+ return output.getvalue()
+def assemble(arm,target):
+ assert arm in ('S1a','F1')
+ if target.exists():shutil.rmtree(target)
+ shutil.copytree(REPO/'BaseR0',target)
+ for n,b in F1AGENT.items():(target/n).write_bytes(b)
+ assert sorted(F1ARMS[arm])==candidate['arms'][arm]['arm_files']
+ for n,b in F1ARMS[arm].items():(target/n).write_bytes(b)
+ pins=candidate['arms'][arm]['members_sha256']
+ assert {p.name for p in target.iterdir() if p.is_file()}==set(pins) and all(p.is_file() for p in target.iterdir())
+ for n,h in pins.items():assert sha(target/n)==h,n
+ return pins
+def project(arm):return assemble(arm,REPO/'SubmissionAgent')
+
+def select_opponent(card):
+ if card['opponent']!='S1a':return opponent('/kaggle/input',REPO,SOURCE,EXTENSION,card['opponent'])
+ # 相手S1a：提出用ZIPのbytesをHostと同じ手順で作り、SHA一致を確認してから、そのZIPを展開した一式だけを相手にする
+ build=REPO/'S1aBuild';pins=assemble('S1a',build);assert pins==ACTUAL['members_sha256']
+ data=make_actual({p.name:p.read_bytes() for p in build.iterdir() if p.is_file()});shutil.rmtree(build)
+ assert hashlib.sha256(data).hexdigest()==ACTUAL['zip_sha256'] and len(data)==ACTUAL['bytes']
+ target=REPO/'OpponentAgent'
+ if target.exists():shutil.rmtree(target)
+ target.mkdir();actual=REPO/'opponent_S1a_submission.zip';actual.write_bytes(data)
+ with zipfile.ZipFile(actual) as z:
+  names=z.namelist();assert z.testzip() is None and sorted(names)==sorted(pins) and len(names)==len(set(names)) and all(Path(n).name==n for n in names)
+  for n in names:(target/n).write_bytes(z.read(n))
+ assert {p.name for p in target.iterdir()}==set(pins)
+ for n,h in pins.items():assert sha(target/n)==h,n
+ save(OUT/'opponent_S1a_binding.json',dict(status='OpponentAgent_extracted_from_S1a_submission_ZIP_bytes',zip_sha256=ACTUAL['zip_sha256'],bytes=len(data),members_sha256=pins,zip_copied_to_output=False))
+ return 'OpponentAgent'
+"""
+ first=first[:start]+projection+first[end:]
+ third=template('THIRD').replace("project(card['variant']);dest=","began=time.monotonic();project(card['variant']);op_module=select_opponent(card);dest=")
+ third=third.replace("native_worker.py","s1_worker.py").replace("'OpponentAgent'","op_module").replace("'replay.py'","'d1_replay.py'").replace("'calls.jsonl.gz'","'calls.jsonl.xz'")
+ third=third.replace('  assert sum(',"  run([PY,'-B',str(HELPERS/'s1_check.py'),str(dest)],dest/'s1_check.log',timeout=300,deadline=DEADLINE,cwd=REPO,env=e)\n  save(dest/'timing.json',dict(all_case_seconds=time.monotonic()-began))\n  assert sum(")
+ third=third.replace('<=8*1024**2','<=4*1024**2')
+ fourth=template('FOURTH').replace("state['status']='complete_pending_api_recovery'","save(OUT/'job_timing.json',dict(notebook_wall_seconds=time.monotonic()-STARTED))\nstate['status']='complete_pending_api_recovery'")
+ actual=fixed['S1a_actual'];assert sha(S1A_SUBMISSION)==actual['zip_sha256'] and actual['members_sha256']==fixed['F1']['candidate']['arms']['S1a']['members_sha256']
+ payload=dict(JOB=job,ACTUAL=actual,CLOCK=read(HERE/'clock.json'),SOURCE=base,FIXED=fixed,EXTENSION=read(ROOT/'experiments/2026-11-06_v120-resource-performance/extension_spec.json'),HELPER_B64=base64.b64encode((HERE/'f1_native_helpers.zip').read_bytes()).decode(),F1_B64=base64.b64encode((HERE/'f1_source.zip').read_bytes()).decode())
+ packed=base64.b64encode(gzip.compress(json.dumps(payload).encode(),mtime=0)).decode()
+ cells=["import base64,gzip,json\nglobals().update(json.loads(gzip.decompress(base64.b64decode("+repr(packed)+"))))\n"+first,template('SECOND'),third,fourth]
+ for c in cells:ast.parse(c,feature_version=(3,10))
+ dest=Path(dest);dest.mkdir(parents=True,exist_ok=False);save(dest/'spec.json',spec);save(dest/'job.json',job)
+ save(dest/'notebook.ipynb',dict(nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(display_name='Python 3',language='python',name='python3')),cells=[dict(cell_type='code',id=PREFIX.replace('_','-')+str(i),metadata={},execution_count=None,outputs=[],source=c) for i,c in enumerate(cells)]))
+ return spec
+
+if __name__=='__main__':raise SystemExit('freeze was done in experiments/2026-11-18_f1-native; copied bytes are used here')
