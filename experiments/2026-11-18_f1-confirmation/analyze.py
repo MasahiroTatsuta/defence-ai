@@ -1,0 +1,77 @@
+"""F1 探索・独立追試の判定（design.md 3-3・3-4、初回POST前に固定）。全jobの受理（全回収・Host独立検査合格）の後に実行する。
+判定の計算は書き直さず、受理済みの試合を judge.py の記録形式へ並べて experiments/2026-11-18_f1-design/judge.py の judge_stage(records, 段階) を呼ぶだけ。
+命中率は各試合の validation_results.json の diagnostics（公式得点と同じ「Hitイベント数÷全戦闘機の発射数」）から読む。
+補助集計（design.md 3-6）は判定に使わない。"""
+import json,statistics as st,sys
+from pathlib import Path
+from common import HERE,ROOT,read,save,sha
+from stage import PHASE,UNITS,PREVIOUS
+sys.path.insert(0,str(ROOT/'experiments/2026-11-18_f1-design'))
+import judge
+JUDGE_SHA256='0d0e19f9c4529b68de7c47c00e7e2e1ceeb5d7681154326a333a3b55f3ba1b32'  # 2026-11-18に固定したjudge.py（初回POST前に照合）
+
+
+def collect(plan,reports):
+    """受理票の各カードを judge.py の記録へ。カード・検査票の不一致、欠損、重複は例外。"""
+    out=[];seen=set();aux=[]
+    for job in plan['jobs']:
+        rep=reports[job['id']];assert rep['status']=='all_raw_independently_verified' and rep['verified_matches']==len(job['cards'])==len(rep['checks'])
+        for card,check,probe in zip(job['cards'],rep['checks'],rep['probes']):
+            assert check['status']=='passed' and check['card']==card and probe['status']=='passed' and probe['F1_rules'] is not None
+            assert card['card_id'] not in seen;seen.add(card['card_id'])
+            d=read(Path(rep['output_root'])/'matches'/card['card_id']/'0/validation_results.json')['details']['0']
+            g=d['diagnostics'];own=card['color'];opp='Blue' if own=='Red' else 'Red'
+            assert check['scores']==d['scores']
+            for side in (own,opp):  # 公式の命中率＝Hit数÷発射数（発射0なら0）を数え直して照合
+                assert g['hit_rates'][side]==(g['hit_counts'][side]/g['launched_missiles'][side] if g['launched_missiles'][side]>0 else 0.0)
+            out.append(dict(block=card['block'],unit=card['unit'],slot=card['slot'],seed=card['seed'],opponent=card['opponent'],color=own,variant=card['variant'],
+                            score=check['scores'][own],hit_rate=g['hit_rates'][own],opponent_hit_rate=g['hit_rates'][opp]))
+            aux.append(dict(card=card,score=check['scores'][own],win=check['scores'][own]>.5,draw=check['scores'][own]==.5,launched=g['launched_missiles'][own],hits=g['hit_counts'][own],
+                            hit_rate=g['hit_rates'][own],opp_launched=g['launched_missiles'][opp],opp_hits=g['hit_counts'][opp],spent_time=g['spent_time'],
+                            F1_rules=probe['F1_rules'],max_action_seconds=max(check['max_action_seconds'].values()),peak_rss_bytes=check['peak_rss_bytes']))
+    assert len(out)==plan['matches']==12*UNITS
+    return out,aux
+
+
+def mean(x):return st.mean(x) if x else None
+
+
+def auxiliary(aux):
+    """判定に使わない補助集計（design.md 3-6）。"""
+    groups={}
+    for a in aux:groups.setdefault((a['card']['block'],a['card']['opponent'],a['card']['variant']),[]).append(a)
+    by={}
+    for (block,opp,var),xs in sorted(groups.items()):
+        w=[x for x in xs if x['win']]
+        by[f'{block}/{opp}/{var}']=dict(matches=len(xs),wins=len(w),draws=sum(x['draw'] for x in xs),mean_score=mean([x['score'] for x in xs]),
+            launches_per_match=mean([x['launched'] for x in xs]),hits_per_match=mean([x['hits'] for x in xs]),hit_rate=mean([x['hit_rate'] for x in xs]),
+            win_score=mean([x['score'] for x in w]),win_hit_rate=mean([x['hit_rate'] for x in w]),win_launches=mean([x['launched'] for x in w]),
+            win_end_time_median=st.median([x['spent_time'] for x in w]) if w else None,
+            loss_opponent_hit_rate=mean([x['opp_hits']/x['opp_launched'] if x['opp_launched'] else 0. for x in xs if not x['win'] and not x['draw']]))
+    f1=[a for a in aux if a['card']['variant']=='F1']
+    keys=('candidates','exempt','no_target','vetoed','vetoed_by_striker','vetoed_by_support','invalid','inflight_listed','same_listed')
+    rules={k:sum(a['F1_rules'][k] for a in f1) for k in keys}
+    return dict(by_block_opponent_variant=by,F1_rule_totals=rules,F1_vetoes_per_match=rules['vetoed']/len(f1),
+                official_limits=dict(max_action_seconds=max(a['max_action_seconds'] for a in aux),peak_rss_bytes=max(a['peak_rss_bytes'] for a in aux)),
+                notes='判定に使わない（design.md 3-6）。H（相手S1a）の行は F1 側の値。')
+
+
+def analyze():
+    plan=read(HERE/'plan.json');assert (HERE/'all_cases_completion.json').exists() and sha(ROOT/'experiments/2026-11-18_f1-design/judge.py')==JUDGE_SHA256
+    assert plan['previous_gate']['SHA256']==sha(ROOT/plan['previous_gate']['path'])
+    reports={job['id']:read(HERE/'accepted'/(job['id']+'.json')) for job in plan['jobs']}
+    records,aux=collect(plan,reports)
+    result=judge.judge_stage(records,PHASE)
+    # 独立追試では、最終の判定＝探索と追試の弱いほう（design.md 3-4、judge.final_label）
+    final=judge.final_label(read(ROOT/PREVIOUS['path'])['verdict'],result['verdict']) if PHASE=='confirmation' else None
+    save(HERE/'records.json',records)
+    out=dict(status='analyzed',stage=PHASE,verdict=result['verdict'],final_label=final,judge=result,auxiliary=auxiliary(aux),matches=len(records),
+             records_SHA256=sha(HERE/'records.json'),judge_SHA256=JUDGE_SHA256,
+             criterion='design.md 3-3/3-4 (fixed 2026-11-18 before the first POST); computed only by judge.judge_stage')
+    save(HERE/'analysis.json',out);return out
+
+
+if __name__=='__main__':
+    o=analyze();j=o['judge']
+    print(json.dumps(dict(stage=o['stage'],verdict=o['verdict'],final_label=o['final_label'],M={k:round(v,4) for k,v in j['M'].items()},lower_95=round(j['lower_95'],4),
+        K={k:round(v,4) for k,v in j['K'].items()},guard_ok=j['guard_ok'],limits=o['auxiliary']['official_limits'],F1_vetoes_per_match=round(o['auxiliary']['F1_vetoes_per_match'],2)),indent=1,ensure_ascii=False))

@@ -5,7 +5,7 @@
 import json,statistics as st,sys
 from pathlib import Path
 from common import HERE,ROOT,read,save,sha
-from stage import PHASE,UNITS
+from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-11-18_f1-design'))
 import judge
 JUDGE_SHA256='0d0e19f9c4529b68de7c47c00e7e2e1ceeb5d7681154326a333a3b55f3ba1b32'  # 2026-11-18に固定したjudge.py（初回POST前に照合）
@@ -62,8 +62,10 @@ def analyze():
     reports={job['id']:read(HERE/'accepted'/(job['id']+'.json')) for job in plan['jobs']}
     records,aux=collect(plan,reports)
     result=judge.judge_stage(records,PHASE)
+    # 独立追試では、最終の判定＝探索と追試の弱いほう（design.md 3-4、judge.final_label）
+    final=judge.final_label(read(ROOT/PREVIOUS['path'])['verdict'],result['verdict']) if PHASE=='confirmation' else None
     save(HERE/'records.json',records)
-    out=dict(status='analyzed',stage=PHASE,verdict=result['verdict'],judge=result,auxiliary=auxiliary(aux),matches=len(records),
+    out=dict(status='analyzed',stage=PHASE,verdict=result['verdict'],final_label=final,judge=result,auxiliary=auxiliary(aux),matches=len(records),
              records_SHA256=sha(HERE/'records.json'),judge_SHA256=JUDGE_SHA256,
              criterion='design.md 3-3/3-4 (fixed 2026-11-18 before the first POST); computed only by judge.judge_stage')
     save(HERE/'analysis.json',out);return out
@@ -71,5 +73,5 @@ def analyze():
 
 if __name__=='__main__':
     o=analyze();j=o['judge']
-    print(json.dumps(dict(stage=o['stage'],verdict=o['verdict'],M={k:round(v,4) for k,v in j['M'].items()},lower_95=round(j['lower_95'],4),
+    print(json.dumps(dict(stage=o['stage'],verdict=o['verdict'],final_label=o['final_label'],M={k:round(v,4) for k,v in j['M'].items()},lower_95=round(j['lower_95'],4),
         K={k:round(v,4) for k,v in j['K'].items()},guard_ok=j['guard_ok'],limits=o['auxiliary']['official_limits'],F1_vetoes_per_match=round(o['auxiliary']['F1_vetoes_per_match'],2)),indent=1,ensure_ascii=False))
