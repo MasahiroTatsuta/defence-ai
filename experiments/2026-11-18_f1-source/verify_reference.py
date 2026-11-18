@@ -85,7 +85,7 @@ def check_match(rows, arm):
                 if same:
                     out['same_listed'] += 1
                     if p.get('target_p') is not None and all(math.isfinite(x) for x in p['target_p']):
-                        d = math.dist(p['target_p'], enemies[k][0])
+                        d = round(math.dist(p['target_p'], enemies[k][0]), 3)  # 診断値。HostとKaggleで同じ値になるようmm単位
                         m = out['max_same_target_distance_m']
                         out['max_same_target_distance_m'] = d if m is None else max(m, d)
         _need(applied['target'] == (0 if veto else nn['target']), 'applied target does not follow the F1 rule', row)
