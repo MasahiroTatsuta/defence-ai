@@ -95,3 +95,5 @@
 2026-11-12 半減候補比較: R0、実ZIP7合格、learnerr0_v120_20261112_ready.zip、SHA 62b9283d7465cc70175bfecbb5f1aa99dbe0b3988e50a354f824d40d5a77ee13。競技投稿なし。
 
 2026-11-15 S1a（突破役K=1、R0のNN＋水平旋回の差替え）: 探索240・独立追試360通過、v1.2.0実ZIP7戦合格、learnerr0_s1a_v120_20261115_experimental.zip、SHA b54bfbec6a562176768a6f1d6ef79d99e62396101415c2fd66a68fb077b72943、4551655bytes/16flat。公開枠でR0と同時比較するための実験版。最終提出の選択はR0のまま。競技投稿は未実施（投稿はユーザー操作）。
+
+2026-11-20 P1（S1a＋通過阻止：自陣へ侵入する相手機に最寄りの支援機1機がtargetとturnを向ける）: 探索540 noninferior・独立追試720 superior（最終noninferior）、v1.2.0実ZIP7戦合格、learnerr0_p1_v120_20261120_experimental.zip、SHA 082d7788f52462612583def85bf0ec995e5b6c3108b40fb5153b88bc6b57b61d、4560350bytes/17flat。提出2枠の案は①S1a②P1（R0と入れ替え、ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。

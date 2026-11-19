@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-20 00:52 JST P1実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-20_p1-zip7/result.md)。`learnerr0_p1_v120_20261120_experimental.zip`（SHA 082d7788…b61d、4,560,350bytes/17flat）。7戦error0、1手最大.660秒/RSS1.08GB、P1規則全行合格。提出2枠の案：①S1a②P1（R0と入れ替え、ユーザー判断・投稿もユーザー）。ユーザーが切り替えるまで2枠は①S1a②R0のまま。次はW1（土台P1）の実装・seed監査・探索540。
+
 **2026-11-20 00:15 JST P1実ZIP7を起動（先頭job defence-ai831 受付済み）**: [設計・合否](../experiments/2026-11-20_p1-zip7/design.md)。提出用ZIP `experiments/2026-11-20_p1-zip7/learnerr0_p1_v120_20261120_candidate.zip`（SHA 082d7788…b61d、4,560,350bytes/17flat、Git対象外）。7条件（H4/BenchMark/C0×赤青＋自己対戦）、seed 28126001〜007（予約済み）、1戦→6戦、40〜60分見込み。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`（submissions/・Desktopへ複製）→提出2枠①S1a②P1の提案。止まっていたら`python3 -B control.py`で再開。
 
 **2026-11-20 00:02 JST P1独立追試720完了・追試 `superior`、最終 `noninferior`（P1通過）**: [結果](../experiments/2026-11-19_p1-confirmation/result.md)。720戦error0・retry0、全20job全回収・独立検査。M +.0258（t2.97）、下限+.0084、歯止め全成立（A25 +.025、Blue +.032で探索の懸念は再現せず）、差し替え23.3行/試合。次はP1実ZIP7→合格なら提出2枠①S1a②P1の提案（ユーザー判断）。W1の土台はP1に決定。
