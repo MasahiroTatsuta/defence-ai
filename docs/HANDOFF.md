@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-20 00:02 JST P1独立追試720完了・追試 `superior`、最終 `noninferior`（P1通過）**: [結果](../experiments/2026-11-19_p1-confirmation/result.md)。720戦error0・retry0、全20job全回収・独立検査。M +.0258（t2.97）、下限+.0084、歯止め全成立（A25 +.025、Blue +.032で探索の懸念は再現せず）、差し替え23.3行/試合。次はP1実ZIP7→合格なら提出2枠①S1a②P1の提案（ユーザー判断）。W1の土台はP1に決定。
+
 **2026-11-19 次の案W1（突破役の弾温存）を設計（新対戦0）**: [設計](../experiments/2026-11-19_w1-design/design.md)。P1探索で対A25青だけ負けに変わった6組は、突破役が中盤に相手戦闘機へ撃ち切り、護衛40km圏で弾が無かった。全540戦でも突破役の発射の約3/4は戦闘機向け、到達前の弾切れは対A25 P1負けの9/11・引き分け9/15。W1＝突破役は残り2発以下なら護衛と識別できない航跡へのtargetを0にする（撃たない方向だけ）。土台はP1追試の最終判定で決める（通過→P1、stop→S1a）。測り方はP1と同じ（仕組みの確認は差し替え3行/試合以上）。次は追試判定→W1実装（`experiments/2026-11-20_w1-source`）・seed監査→探索540。
 
 **2026-11-19 10:31 JST P1探索540完了・判定 `noninferior`（探索通過）→ 独立追試720を起動**: [結果](../experiments/2026-11-19_p1-exploration/result.md) / [追試dir](../experiments/2026-11-19_p1-confirmation/README.md)。540戦error0・retry0、全15job全回収・独立検査。M +.0164（t1.70、superior未達）、95%下限−.0031（≥−0.02で非劣性）。対S1a直接対決+.045（t2.80、104勝71敗5分）、対B26+.004、対A25−.029（t−1.95、歯止め内だが余裕小）、Red+.040/Blue−.007。差し替え25.1行/試合、評価の例外0。追試720は20job×36戦・新seed28123001〜/28124001〜、先頭job合格後に残り19jobを最大5並列、約13時間、期限11/23 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`（最終＝探索と追試の弱いほう。`superior`／`noninferior`→実ZIP7→2枠①S1a②P1の提案、`stop_P1`→次の案）。止まっていたら`python3 -B control.py`で再開。提出の選択は不変。
