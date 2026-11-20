@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-20 23:35 JST W1実ZIP7を起動（先頭job defence-ai868 受付済み）**: [設計・合否](../experiments/2026-11-20_w1-zip7/design.md)。提出用ZIP `experiments/2026-11-20_w1-zip7/learnerr0_w1_v120_20261121_candidate.zip`（SHA 54d7eebd…6679、4,565,467bytes/18flat、Git対象外）。7条件、seed 28136001〜007、1戦→6戦、40〜60分。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`→提出枠②をP1→W1に替える案。
+
 **2026-11-20 23:3x JST W1独立追試720完了・追試 `superior`、最終 `noninferior`（W1通過）**: [結果](../experiments/2026-11-20_w1-confirmation/result.md)。720戦error0・retry0。M +.0246（t3.44）、下限+.0103、歯止め全成立（A25 +.054 t3.2、H対P1 +.025 t2.95、B26 −.006）、差し替え14.3行/試合。次はW1実ZIP7→合格なら提出枠②をP1→W1に替える案（ユーザー判断）。
 
 **2026-11-20 11:23 JST W1探索540完了・判定 `noninferior`（探索通過）→ 独立追試720を起動**: [結果](../experiments/2026-11-20_w1-exploration/result.md) / [追試dir](../experiments/2026-11-20_w1-confirmation/README.md)。540戦error0・retry0。M +.0112（t1.62）、下限−.0028、歯止め全成立（全部の部分群で正だが小さい）、差し替え13.4行/試合、例外0。1手最大2.075秒は1戦だけの外れ値（Kaggle側の遅れと読む、3秒内）。追試720は20job、新seed 28133001〜/28134001〜、約13時間、期限11/24。完了は`all_cases_completion.json`→`python3 -B analyze.py`。
