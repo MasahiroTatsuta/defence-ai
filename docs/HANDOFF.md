@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-20 11:23 JST W1探索540完了・判定 `noninferior`（探索通過）→ 独立追試720を起動**: [結果](../experiments/2026-11-20_w1-exploration/result.md) / [追試dir](../experiments/2026-11-20_w1-confirmation/README.md)。540戦error0・retry0。M +.0112（t1.62）、下限−.0028、歯止め全成立（全部の部分群で正だが小さい）、差し替え13.4行/試合、例外0。1手最大2.075秒は1戦だけの外れ値（Kaggle側の遅れと読む、3秒内）。追試720は20job、新seed 28133001〜/28134001〜、約13時間、期限11/24。完了は`all_cases_completion.json`→`python3 -B analyze.py`。
+
 **2026-11-20 公開P1／S1a同時比較の初期値（ユーザー報告）**: [記録](../experiments/2026-11-20_public-compare-p1/result.md)。P1 1595.79、S1a 1583.99（S1aは11/15からの累積）。戦数未照合のため判定せず、P1投稿以降で各30戦以上たまったらパッチ回収で比べる。
 
 **2026-11-20 W1探索540を起動**: [設計・判定式](../experiments/2026-11-19_w1-design/design.md)（7章で固定、judge.py SHA 2fea700f…）/ [実装・ローカル検査](../experiments/2026-11-20_w1-source/) / [探索dir](../experiments/2026-11-20_w1-exploration/README.md)。W1＝P1＋突破役の弾温存（残り2発以下なら護衛と識別できない航跡へのtargetを0）。G＝{P1,W1}×B26/A25×赤青、H＝W1対P1（P1提出ZIPをKaggle側で再現）。seed 217個を175,360ファイル・ZIP内12,703項目で監査・予約（探索28131001〜/28132001〜）。仕組みの確認はW1の差し替え3行/試合以上（P1実記録での見込み11.0行）。先頭job合格後に残り14jobを最大5並列、約10時間。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→追試720、`stop_W1`→次の案）。公開ではP1・S1aの同時比較を、両者30戦以上たまったらパッチ回収で行う。
