@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-22 9〜10月の生データをGitHub Releaseへ退避（ユーザー指示）**: [台帳・seed索引](../experiments/2026-11-21_cold-archive/README.md)。Git対象外の9月160・10月52,662ファイル（旧v1.1.0配布ZIP含む、計14.4GiB）を12分割で非公開Release `archive-2026-09`/`archive-2026-10` へ上げ、取り直して全memberのSHAを照合してから手元を削除。空きは33GiB。消したファイルの設定seedは `archived_seed_index.json` に残し、以後のseed監査が自動で読む（10月の338区間はD2監査の既知範囲と一致）。以後は一区切りごとにcommit＋push、大きいデータは2GB未満ZIPでRelease（AGENTS.md）。
+
 **2026-11-21 再学習R1の設計案**: [設計案](../experiments/2026-11-21_gpu-retrain/design.md)（未固定）。過去のオンライン学習は1回で83〜236試合しか使えなかった。手元の探索・追試4,601試合（約2.3GB）にはNNの入力・行動・勝敗が全部残っているので、これを使うオフラインの微調整（勝ちの手を強め負けの手を弱める、R0からの距離に上限）をGPU 1回で行い、W1のmodel.pthだけを差し替えた候補を同じ作法で評価する。ディスク空き13.5GiB（投入チェック12GiB）に注意。次は実装（データ抽出・学習コード・ローカル検査）。
 
 **2026-11-21 GPU再学習を承認（ユーザー）・D2探索540を起動**: [承認票](../experiments/2026-11-21_gpu-retrain/approval.json)。規則側はD2（W1＋通過阻止の担当を侵入航跡ごとに近い順2機）：[設計・判定式](../experiments/2026-11-21_d2-design/design.md)（judge.py SHA 39383b42…）/ [実装](../experiments/2026-11-21_d2-source/) / [探索dir](../experiments/2026-11-21_d2-exploration/README.md)。G＝{W1,D2}×B26/A25×赤青、H＝D2対W1（W1提出ZIPを再現）。seed 217個を191,457ファイル・ZIP内12,819項目で監査・予約（28141001〜）。仕組みの確認はD2で増えた担当2行/試合以上（W1実記録で5.1行）。並行して再学習の設計を `experiments/2026-11-21_gpu-retrain/` に作る。
