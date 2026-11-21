@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-21 19:02 公開同時比較パッチ回収（W1／S1a）**: [結果](../experiments/2026-11-21_public-compare-patch-2/result.md)。公開2枠はユーザーがP1→W1に入れ替え。W1 1626.50（5勝7敗1分・13戦）、S1a 1579.12（37勝55敗1分・93戦）、差+47.4。同期間はW1 1勝4敗・S1a 0勝5敗。W1は30戦未満で判定保留、下回る兆候なし。
+
 **2026-11-21 公開同時比較パッチ回収（P1／S1a）**: [結果](../experiments/2026-11-21_public-compare-patch/result.md)。P1 1658.37（7勝10敗1分・18戦）、S1a 1575.61（34勝48敗1分・83戦）、差+82.8。同期間（11/20 10:18〜11/21 00:54）はP1 4勝6敗・S1a 3勝7敗。P1は30戦未満で判定保留、下回る兆候なし。
 
 **2026-11-21 W1実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-20_w1-zip7/result.md)。`learnerr0_w1_v120_20261121_experimental.zip`（SHA 54d7eebd…6679、4,565,467bytes/18flat）。7戦error0、1手最大.700秒/RSS1.10GB、P1・W1規則全行合格。提出枠の案：①S1a②W1（P1から入れ替え、ユーザー判断）。次は突破役の撃墜による負けの分析から次の案。
