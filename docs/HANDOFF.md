@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-22 06:05 JST D2探索：exploration_2のHost検査が照合の許容で停止→直して再開**: 変換誤差の見積もりの照合が、Hostで再計算した方位の許容差（2e-12）を含めていなかった。許容を2e-12＋1e-14に直し、同じ回収物を再検査して36/36合格。controllerを再開し、10/15job合格・exploration_10受付。[判断ログ](decision_log.md)。完了は`all_cases_completion.json`→`python3 -B analyze.py`。
+
 **2026-11-22 9〜10月の生データをGitHub Releaseへ退避（ユーザー指示）**: [台帳・seed索引](../experiments/2026-11-21_cold-archive/README.md)。Git対象外の9月160・10月52,662ファイル（旧v1.1.0配布ZIP含む、計14.4GiB）を12分割で非公開Release `archive-2026-09`/`archive-2026-10` へ上げ、取り直して全memberのSHAを照合してから手元を削除。空きは33GiB。消したファイルの設定seedは `archived_seed_index.json` に残し、以後のseed監査が自動で読む（10月の338区間はD2監査の既知範囲と一致）。以後は一区切りごとにcommit＋push、大きいデータは2GB未満ZIPでRelease（AGENTS.md）。
 
 **2026-11-21 再学習R1の設計案**: [設計案](../experiments/2026-11-21_gpu-retrain/design.md)（未固定）。過去のオンライン学習は1回で83〜236試合しか使えなかった。手元の探索・追試4,601試合（約2.3GB）にはNNの入力・行動・勝敗が全部残っているので、これを使うオフラインの微調整（勝ちの手を強め負けの手を弱める、R0からの距離に上限）をGPU 1回で行い、W1のmodel.pthだけを差し替えた候補を同じ作法で評価する。ディスク空き13.5GiB（投入チェック12GiB）に注意。次は実装（データ抽出・学習コード・ローカル検査）。
