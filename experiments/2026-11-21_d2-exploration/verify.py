@@ -17,8 +17,11 @@ def same_probe_report(host,saved):
  assert host.keys()==saved.keys()
  for key in host:
   if key in ('max_body_conversion_error','max_actual_last_action_error'):
-   # S2探索で確認したとおり、HostのmacOSとKaggleのLinuxでは三角関数の丸めが数ulp違うので、見積もりどうしの照合は1e-14（誤差そのものの上限は下のまま）
-   assert math.isfinite(host[key]) and math.isfinite(saved[key]) and abs(host[key]-saved[key])<=1e-14
+   # S2探索で確認したとおり、HostのmacOSとKaggleのLinuxでは三角関数の丸めが数ulp違うので、見積もりどうしの照合は1e-14（誤差そのものの上限は下のまま）。
+   # D2探索exploration_2（2026-11-22）：Hostの機体基準変換の誤差は、Hostが計算し直した突破役の方位を使う。その方位はKaggleの記録と2e-12未満の差を
+   # 許している（s1_check.py、別のassert）ので、変換誤差の見積もりどうしの照合もその分（2e-12）を足す。誤差そのものの上限2e-11は変えない。
+   gap=2e-12+1e-14 if key=='max_body_conversion_error' else 1e-14
+   assert math.isfinite(host[key]) and math.isfinite(saved[key]) and abs(host[key]-saved[key])<=gap
    limit=2e-11 if key=='max_body_conversion_error' else 5e-7
    assert 0<=host[key]<limit and 0<=saved[key]<limit
   else:assert host[key]==saved[key],key
