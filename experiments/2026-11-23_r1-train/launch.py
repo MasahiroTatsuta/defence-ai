@@ -5,7 +5,7 @@ from common import HERE,ROOT,OWNER,read,save,sha,stamp
 from platform_api import live_slots,listing,query,input_status
 from transport import API,get,token,open_api
 from bootstrap_control import failure_details
-import build
+import build,build_gpu
 RUNS=HERE/'runs'
 
 def free_slots(active):return 5-sum(not r.get('reserved_cpu_only',False) for r in active)
@@ -20,8 +20,10 @@ def post(job,serial=1):
     attempt=RUNS/f"{job['id']}_{serial:02d}";assert not attempt.exists()
     credential=token();snap=HERE/'live/prepost'/f"{job['id']}_{serial}_{datetime.now(timezone.utc).strftime('%H%M%S')}"
     rows,active=live_slots(credential,snap/'slots')
-    if free_slots(active)<=0:raise BlockingIOError('CPU slots full')
-    spec=build.notebook(job,attempt)
+    if job.get('gpu'):
+        if sum(bool(r.get('enableGpu')) or r.get('unknown_hardware',False) for r in active)>=2:raise BlockingIOError('GPU slots full')  # GPU枠は最大2（CPUの5枠とは別）
+    elif free_slots([r for r in active if not r.get('enableGpu')])<=0:raise BlockingIOError('CPU slots full')
+    spec=(build_gpu if job.get('gpu') else build).notebook(job,attempt)
     save(attempt/'job.json',dict(job,serial=serial));folder=attempt/'job01';folder.mkdir()
     shutil.move(str(snap/'slots'),str(folder/'slots'))
     for ref in spec['dataset_inputs']:
@@ -36,7 +38,7 @@ def post(job,serial=1):
     used+=[int(read(p)['slug'].removeprefix('defence-ai')) for p in RUNS.glob('*/job01/execution.json')]
     slug='defence-ai'+str(max(used)+1)
     request=dict(id=0,slug=OWNER+'/'+slug,newTitle=slug,text=json.dumps(read(attempt/'notebook.ipynb'),ensure_ascii=False),language='python',kernelType='notebook',
-        isPrivate=True,enableGpu=False,enableTpu=False,enableInternet=False,datasetDataSources=spec['dataset_inputs'],kernelDataSources=spec['kernel_inputs'],competitionDataSources=[],modelDataSources=[],
+        isPrivate=True,enableGpu=bool(spec.get('gpu')),enableTpu=False,enableInternet=bool(spec.get('internet')),datasetDataSources=spec['dataset_inputs'],kernelDataSources=spec['kernel_inputs'],competitionDataSources=[],modelDataSources=[],
         sessionTimeoutSeconds=job['session_seconds'],dockerImage=spec['docker_image'],dockerImagePinningType='original')
     save(folder/'execution.json',dict(slug=slug,version=1,started_utc=stamp(),all_raw_cap_bytes=job['all_raw_cap_bytes']))
     save(folder/'request.json',request)

@@ -1,0 +1,125 @@
+{
+  "status": "all_raw_independently_verified",
+  "job_id": "cpu_dryrun_0",
+  "phase": "r1_cpu_dryrun",
+  "at": "2026-11-22T15:31:28.758845+00:00",
+  "kernel_ref": "masahirotatsuta/defence-ai910",
+  "inventory_sha256": "a0f06e81e6c8e14fbde7431b69ac13c4cfa50c70817d3b38a987ffb86cd7850c",
+  "raw_files": 23,
+  "raw_bytes": 4434368,
+  "output_root": "/Users/masahiro/dev/defence-ai/experiments/2026-11-23_r1-train/runs/cpu_dryrun_0_01/job01/recovered/files/r1t_cpu_dryrun_0_20261122T150944Z_8005c6",
+  "train": {
+    "status": "trained",
+    "args": {
+      "index": "/kaggle/input/datasets/masahirotatsuta/defence-ai-r1-data/r1_data_part01/index.json",
+      "data": [
+        "/kaggle/input/datasets/masahirotatsuta/defence-ai-r1-data/r1_data_part01",
+        "/kaggle/input/datasets/masahirotatsuta/defence-ai-r1-data/r1_data_part02"
+      ],
+      "package": "SubmissionAgent",
+      "model_config": "/tmp/r1t_cpu_dryrun_0_20261122T150944Z_8005c6/SubmissionAgent/model_config.json",
+      "weight": "/tmp/r1t_cpu_dryrun_0_20261122T150944Z_8005c6/SubmissionAgent/model.pth",
+      "out": "/kaggle/working/r1t_cpu_dryrun_0_20261122T150944Z_8005c6/train",
+      "device": "cpu",
+      "beta": 0.1,
+      "w_max": 20.0,
+      "kappa": 0.05,
+      "kl_coef": 1.0,
+      "lr": 1e-05,
+      "epochs": 1,
+      "clip": 1.0,
+      "matches_per_batch": 8,
+      "seed": 0,
+      "log_every": 1,
+      "workers": 3,
+      "limit_matches": 32,
+      "max_seconds": 4800.0
+    },
+    "train_sides": 32,
+    "holdout_sides": 8,
+    "steps": 4,
+    "model_sha256": "b4380cd8175a0e9174ab2e20e4d50224dac8c95297965b381280e2830e3498d1",
+    "seconds": 518.335734128952,
+    "baseline_kinds": {
+      "variant_opponent_color_mean": 4547,
+      "R0_lineage_opponent_half": 6,
+      "opponent_color_mean": 18
+    },
+    "log": [
+      {
+        "stage": "before",
+        "holdout": {
+          "matches": 8,
+          "P": 1.6793620656463452e-11,
+          "se": 3.944065596581923e-11,
+          "t": 0.4257946589685892,
+          "kl_per_step": -1.1084626954213427e-09
+        },
+        "at": 63.2770562171936
+      },
+      {
+        "stage": "train",
+        "epoch": 0,
+        "step": 1,
+        "nll": 1.224474310874939,
+        "kl": 9.02829921933801e-10,
+        "lam": 0.6666666666666666,
+        "at": 136.09124732017517
+      },
+      {
+        "stage": "train",
+        "epoch": 0,
+        "step": 2,
+        "nll": 3.1805837154388428,
+        "kl": 0.0001929565769387409,
+        "lam": 0.4444444444444444,
+        "at": 212.3472979068756
+      },
+      {
+        "stage": "train",
+        "epoch": 0,
+        "step": 3,
+        "nll": 0.5845853686332703,
+        "kl": 0.00018461348372511566,
+        "lam": 0.2962962962962963,
+        "at": 367.25411438941956
+      },
+      {
+        "stage": "train",
+        "epoch": 0,
+        "step": 4,
+        "nll": 1.6184055805206299,
+        "kl": 4.283224552636966e-05,
+        "lam": 0.19753086419753085,
+        "at": 438.39322113990784
+      },
+      {
+        "stage": "epoch_end",
+        "epoch": 0,
+        "step": 4,
+        "holdout": {
+          "matches": 8,
+          "P": 1.5111795608418402e-05,
+          "se": 6.983159100414443e-06,
+          "t": 2.164034270323518,
+          "kl_per_step": 7.741720338974917e-05
+        },
+        "at": 518.2730119228363
+      }
+    ]
+  },
+  "load_check": {
+    "status": "passed",
+    "tensors": 315,
+    "changed_tensors": 225,
+    "model_sha256": "b4380cd8175a0e9174ab2e20e4d50224dac8c95297965b381280e2830e3498d1",
+    "policy_steps": 588,
+    "max_step_seconds": 0.15916983600004642,
+    "mean_step_seconds": 0.015375913454075315,
+    "loaded_as": "getUserPolicy (CpuPolicy, strict load, checkpoint SHA check)"
+  },
+  "verified_matches": 1,
+  "checks": [],
+  "probes": [],
+  "performance_samples_added": 0
+}

@@ -4,24 +4,41 @@
   "README.md": "b24f22c24ae0424ab9eba3b33e64ed9fa44bebe3dd1c1a87039c4f1093a2eba9",
   "bootstrap_control.py": "267bbc18ccf709640b206d067e164f27a2ff270a35cc921ac77373bd9f9b0440",
   "build.py": "ea755b99d3458a8c46f54cfb408a553e3fd0edb48dea738d0163fa73bd127e7b",
+  "build_gpu.py": "33f8458e899fc0a2053fa7a9c90360824e3806d81b4f906b07d74b42190b673c",
   "clock.json": "42fbfc9bbcba315ff2fe5a263181b2cc4a3a295ea6a3c6012197a8dc5f5f6f37",
   "common.py": "742359cb5475fa141cf064cd0f2198756bc282dedfa9baeb7a4d6989b27caefb",
   "control.py": "c88ea3e9cab172f8ba53e52e9af58b168fef56263294237cc8b3f2c3cd3509bf",
   "decompressed_sha256.json": "f8d7ad343a3f757c7baa54cdeab6ed6e1029acf04a69bc2ad59358f33119d9c5",
   "follow.py": "70edf752608b37805a346c36e574573242e159c56487a83fda481ea74134acd2",
+  "gate.py": "fa7d2d11b640141a5b8aca8b3ddb1bc9f780df2cdd3d674fc51f75eaa355d22f",
   "helpers/r1_load_check.py": "43c51307a489276ef1ded2210f1b6df5bdcdda3cee048dbe36d5c4cc63e7c89a",
   "helpers/r1lib.py": "835f0b2884e7c1e9c435b2e7ac2093f67b2d07f0344ad2b91c13bb40888a6bd3",
   "helpers/train_r1.py": "52d3c957d65e1458be4a399757f1ef6092864ddeda00aeec19d91836352aba4b",
-  "launch.py": "cfa5c1d39641340fba4d111959594d4df2c4eae8fb579fc72beac9ca87981590",
+  "launch.py": "f996fdc5495a7356093f45d05f1c2c8de9662b96122d05dd1892e3e9e05cc872",
   "partial_recovery.py": "9bc4d0a22e1a6fb2f3898deecaae459358ef33d6fa792c518dcce2ef29f690e1",
-  "plan.json": "f0dd111290ae24c84caa0fd4305a2f6a48caa0d84db9c0ac19367980626424cf",
+  "plan.json": "d3ebd399cf0c5a9d94ec433d69fb8ee3431a011ba5366208ce5f46241d4de68a",
   "platform_api.py": "10124118dbfbdd14c261248d98805204d1d2bf686fc74261b38c220dab4a9a7f",
   "recover.py": "e5141ea230d09ceb455bac3310a6ae97003d14f07bbfe88a144372983ad49863",
+  "result_cpu_dryrun.md": "1a596e294d489f058db6fbc9f499565499705a17297164612820927b7f9b4b66",
   "samples.json": "03baf0ad0c2d4135387b1cfa26cca8e45407f8ed27d97185b7e79514b1465d07",
   "transport.py": "7b29b292ef3182927e052e116a4cfcc35ec021a65d28aef5af6f2bfd001c6022",
-  "verify.py": "78f4d802edb07e51997045b2cc0148b50636d3060faac215a412a14d82b124cd",
+  "verify.py": "212ff650bc9f265fccb0e814a51f5b5dd56c8c3a3d22a893bbf5dce6b3f4e90c",
   "wait_event.py": "15532d6a8413b8d39a11ec4293ff960a8210afe8b7fc771a4f18c78924bb0dfe",
   "watch_utils.py": "8c351c4ff07342751df7e080c0d38fcc743a0e8508257609c9326dde17bed83a"
  },
- "design": "experiments/2026-11-21_gpu-retrain/design.md section 7"
+ "design": "experiments/2026-11-21_gpu-retrain/design.md section 7",
+ "amendments": [
+  {
+   "at": "2026-11-23",
+   "reason": "add (b) GPU training job after (a) passed: build_gpu.py, gate.py, launch GPU/Internet flags and GPU slot check, verify GPU branch, plan job gpu_train_0. (a) code and its accepted result unchanged.",
+   "changed": [
+    "build_gpu.py",
+    "gate.py",
+    "launch.py",
+    "plan.json",
+    "result_cpu_dryrun.md",
+    "verify.py"
+   ]
+  }
+ ]
 }
