@@ -39,7 +39,7 @@ with zipfile.ZipFile(BytesIO(helper_blob)) as z:
  for n,h in HELPER_MEMBERS.items():
   assert Path(n).name==n and hashlib.sha256(z.read(n)).hexdigest()==h
   (HELPERS/n).write_bytes(z.read(n))
-save(OUT/'pack_manifest.json',PACK_MANIFEST);save(OUT/'samples.json',SAMPLES)
+save(OUT/'pack_manifest.json',PACK_MANIFEST);save(OUT/'samples.json',SAMPLES);save(OUT/'decompressed_sha256.json',DECOMPRESSED)
 """
  first=first.replace("assert SPEC==SOURCE['spec']","assert SPEC==SOURCE['spec']\n"+addition)
  first=first.replace("project(JOB['cards'][0]['variant'])","project('R0')")
@@ -52,7 +52,7 @@ try:
   if 'r1_data_part01.zip' in names or Path(d).name=='r1_data_part01':roots.add(str(Path(d).parent if Path(d).name=='r1_data_part01' else Path(d)));dirs[:]=[]
  assert len(roots)==1,roots
  dest=OUT/'r1_check';dest.mkdir();state.update(status='checking',data_root=sorted(roots)[0]);save(OUT/'summary.json',state)
- run([PY,'-B',str(HELPERS/'r1_check.py'),sorted(roots)[0],str(OUT/'pack_manifest.json'),str(OUT/'samples.json'),str(REPO/'SubmissionAgent'),str(dest/'r1_check.json')],dest/'r1_check.log',timeout=5400,deadline=DEADLINE,cwd=REPO,env=env)
+ run([PY,'-B',str(HELPERS/'r1_check.py'),sorted(roots)[0],str(OUT/'pack_manifest.json'),str(OUT/'samples.json'),str(REPO/'SubmissionAgent'),str(dest/'r1_check.json'),str(OUT/'decompressed_sha256.json')],dest/'r1_check.log',timeout=5400,deadline=DEADLINE,cwd=REPO,env=env)
  state['completed']=[dict(card_id=c['card_id'],module=c['module']) for c in JOB['cards']];state['status']='native_checked'
 except BaseException as exc:
  state.update(status='failed',error_type=type(exc).__name__);raise
@@ -61,7 +61,7 @@ print('OUT',datetime.now(timezone.utc).isoformat(),'R1 consistency check done',f
 """
  fourth=template('FOURTH').replace("state['status']='complete_pending_api_recovery'","save(OUT/'job_timing.json',dict(notebook_wall_seconds=time.monotonic()-STARTED))\nstate['status']='complete_pending_api_recovery'")
  payload=dict(JOB=job,CLOCK=read(HERE/'clock.json'),SOURCE=base,HELPER_B64=base64.b64encode(blob).decode(),HELPER_SHA256=hashlib.sha256(blob).hexdigest(),HELPER_MEMBERS=members,
-              PACK_MANIFEST=read(MANIFEST),SAMPLES=read(HERE/'samples.json'))
+              PACK_MANIFEST=read(MANIFEST),SAMPLES=read(HERE/'samples.json'),DECOMPRESSED=read(HERE/'decompressed_sha256.json')['members'])
  packed=base64.b64encode(gzip.compress(json.dumps(payload).encode(),mtime=0)).decode()
  cells=["import base64,gzip,json\nglobals().update(json.loads(gzip.decompress(base64.b64decode("+repr(packed)+"))))\n"+first,template('SECOND'),third,fourth]
  for c in cells:ast.parse(c,feature_version=(3,10))

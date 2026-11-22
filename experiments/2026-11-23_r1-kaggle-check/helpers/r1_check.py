@@ -19,8 +19,8 @@ def sha_stream(f):
 
 class Data:
     """Datasetは、無圧縮ZIPのまま置かれる場合と、Kaggleが展開した場合の両方を受け付ける。どちらでも全memberのSHAを照合する。"""
-    def __init__(self,root,manifest):
-        self.zips={};self.files={}
+    def __init__(self,root,manifest,decompressed=None):
+        self.zips={};self.files={};self.decompressed=dict(decompressed or {})
         want={n:h for p in manifest['parts'] for n,h in p['members_sha256'].items()}
         zips=[p for p in Path(root).rglob('r1_data_part*.zip')]
         if zips:
@@ -34,12 +34,21 @@ class Data:
             for p in Path(root).rglob('*'):
                 if p.is_file():index.setdefault(p.name,[]).append(p)
             for n in want:
-                parts=Path(n).parts;cands=[p for p in index.get(parts[-1],[]) if p.parts[-len(parts):]==parts];assert len(cands)==1,n
+                parts=Path(n).parts;cands=[p for p in index.get(parts[-1],[]) if p.parts[-len(parts):]==parts]
+                if not cands and n in self.decompressed:
+                    # Kaggleは取り込み時に .gz を展開して置く（index.json.gz → index.json）。展開後の中身のSHA（Hostで計算）で照合する
+                    plain=Path(n).with_suffix('').parts;cands=[p for p in index.get(plain[-1],[]) if p.parts[-len(plain):]==plain]
+                assert len(cands)==1,n
                 found[n]=cands[0]
             self.files=found
         self.checked=0
+        self.checked_decompressed=0
         for n,h in want.items():
-            with self.open(n) as f:assert sha_stream(f)==h,n
+            if self.files and self.files[n].name!=Path(n).name:
+                with self.open(n) as f:assert sha_stream(f)==self.decompressed[n],n
+                self.checked_decompressed+=1
+            else:
+                with self.open(n) as f:assert sha_stream(f)==h,n
             self.checked+=1
         self.layout='zip' if self.zips else 'extracted'
     def open(self,n):
@@ -79,7 +88,7 @@ def policy_path(module_pkg,spaces,rows,header_args):
     return shas,logits
 
 
-def main(root,manifest_path,samples_path,package,dest):
+def main(root,manifest_path,samples_path,package,dest,decompressed_path=None):
     import numpy as np,torch
     torch.set_num_threads(1)
     started=time.monotonic()
@@ -87,7 +96,7 @@ def main(root,manifest_path,samples_path,package,dest):
     import importlib,r1lib
     from codec import pack,digest
     manifest=json.loads(Path(manifest_path).read_text());samples=json.loads(Path(samples_path).read_text())['samples']
-    data=Data(root,manifest);sha_seconds=time.monotonic()-started
+    data=Data(root,manifest,json.loads(Path(decompressed_path).read_text()) if decompressed_path else None);sha_seconds=time.monotonic()-started
     module=importlib.import_module(Path(package).name+'.R8ContestTorchNNSampleForHandyRL')
     cfg=json.loads((Path(package)/'model_config.json').read_text());weight=Path(package)/'model.pth'
     model=None;report=[];batch_pool=[];worst_batched=0.;exact=0;total=0
@@ -131,7 +140,7 @@ def main(root,manifest_path,samples_path,package,dest):
         with torch.no_grad():o=r1lib.sequence_outputs(model,seqlist,'cpu')
         for bi,(q,ref) in enumerate(zip(seqlist,refs)):multi=max(multi,float((o['logp'][bi,:len(q['obs'])]-torch.tensor(ref)).abs().max()))
     passed=exact==total and worst_batched<=1e-4 and multi<=1e-4 and all(r['all_logp_finite'] for r in report)
-    out=dict(status='passed' if passed else 'failed',dataset_layout=data.layout,dataset_members_sha_verified=data.checked,dataset_sha_seconds=sha_seconds,
+    out=dict(status='passed' if passed else 'failed',dataset_layout=data.layout,dataset_members_sha_verified=data.checked,dataset_members_verified_by_decompressed_sha=data.checked_decompressed,dataset_sha_seconds=sha_seconds,
              samples=len(samples),rows=total,b1_nn_sha256_exact_rows=exact,side_batched_max_abs_logp_diff=worst_batched,multi_match_batched_max_abs_logp_diff=multi,tolerance=1e-4,
              torch_version=torch.__version__,numpy_version=np.__version__,threads=torch.get_num_threads(),wall_seconds=time.monotonic()-started,per_sample=report)
     Path(dest).write_text(json.dumps(out,indent=1)+'\n')
@@ -139,4 +148,4 @@ def main(root,manifest_path,samples_path,package,dest):
     assert passed,'R1 consistency check failed (all evidence saved)'
 
 
-if __name__=='__main__':main(*sys.argv[1:6])
+if __name__=='__main__':main(*sys.argv[1:7])

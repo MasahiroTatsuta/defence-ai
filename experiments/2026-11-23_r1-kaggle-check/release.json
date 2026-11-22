@@ -3,13 +3,14 @@
  "files_sha256": {
   "README.md": "b22fd986f361c1f87d065e1eb714bfd755e3f6d01e4575b1b6efca7f5e57c411",
   "bootstrap_control.py": "267bbc18ccf709640b206d067e164f27a2ff270a35cc921ac77373bd9f9b0440",
-  "build.py": "2dff9218925c26ce9c552a4ca65f46eec76d573497fcb6a6c77a193cf7da01da",
+  "build.py": "ad664fc03d3464a72280137d0f5f4c026c814476d2c5013e06c9b317f4c14cb0",
   "clock.json": "08da256dea7a6fc5cdd01ef7aadc59cd2913596823c2e122f0ced99cd29157b3",
   "common.py": "742359cb5475fa141cf064cd0f2198756bc282dedfa9baeb7a4d6989b27caefb",
   "control.py": "c88ea3e9cab172f8ba53e52e9af58b168fef56263294237cc8b3f2c3cd3509bf",
   "dataset_io.py": "cfe3f20c8bed6f5ee9a8002d458a80bdb122026b49f8894a70c3a412bfdc3f5d",
+  "decompressed_sha256.json": "f8d7ad343a3f757c7baa54cdeab6ed6e1029acf04a69bc2ad59358f33119d9c5",
   "follow.py": "70edf752608b37805a346c36e574573242e159c56487a83fda481ea74134acd2",
-  "helpers/r1_check.py": "ad0b4463ae593d0a648f058dd54bc45528d27941af771b7c334902286cd568bd",
+  "helpers/r1_check.py": "af8cb0afe9f2d579e9e1e940ef393de0a433f13fd564ccf4c9cddec212e1187d",
   "helpers/r1lib.py": "835f0b2884e7c1e9c435b2e7ac2093f67b2d07f0344ad2b91c13bb40888a6bd3",
   "launch.py": "38fef1cf21c8291ccb42b4252e444c3d1c680d4aa6113190e5c314c5a8ae5d83",
   "partial_recovery.py": "9bc4d0a22e1a6fb2f3898deecaae459358ef33d6fa792c518dcce2ef29f690e1",
@@ -18,11 +19,24 @@
   "recover.py": "e5141ea230d09ceb455bac3310a6ae97003d14f07bbfe88a144372983ad49863",
   "samples.json": "03baf0ad0c2d4135387b1cfa26cca8e45407f8ed27d97185b7e79514b1465d07",
   "transport.py": "7b29b292ef3182927e052e116a4cfcc35ec021a65d28aef5af6f2bfd001c6022",
-  "verify.py": "93bd85cb1e5438159bd306c50302e549b50045db389fb6bb450441fc293fc484",
+  "verify.py": "051dbc0f8f754bd2b258270331feebff6aecc08acae8569bdd8213b5a5e62a29",
   "wait_event.py": "15532d6a8413b8d39a11ec4293ff960a8210afe8b7fc771a4f18c78924bb0dfe",
   "watch_utils.py": "8c351c4ff07342751df7e080c0d38fcc743a0e8508257609c9326dde17bed83a"
  },
  "derived_from": "experiments/2026-11-21_d2-exploration (controller/launch/recover) and experiments/2026-11-06_v120-native-source (FIRST/SECOND/FOURTH cells)",
  "dataset": "masahirotatsuta/defence-ai-r1-data v1",
- "criterion": "verify.py"
+ "criterion": "verify.py",
+ "amendments": [
+  {
+   "at": "2026-11-22T14:40:00+00:00",
+   "reason": "serial 1 (Kaggle) failed before any NN check: Kaggle stores the pinned member index.json.gz decompressed as index.json, so the extracted-layout lookup found no file. Fix: compare that member against the SHA of its decompressed bytes (decompressed_sha256.json, computed on the Host from the pinned file). Criteria, samples, tolerances unchanged.",
+   "failed_attempt": "runs/r1_check_0_01 (recovery_done.json failed_all_raw_recovered; live/incident_serial1)",
+   "changed": [
+    "build.py",
+    "decompressed_sha256.json",
+    "helpers/r1_check.py",
+    "verify.py"
+   ]
+  }
+ ]
 }

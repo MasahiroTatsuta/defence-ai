@@ -42,6 +42,7 @@ def verify(attempt):
  assert environment['distribution_version']=='1.2.0' and {n:v['sha256'] for n,v in environment['installed_wheels'].items()}==base['spec']['distribution']['wheels']
  assert read(out/'pack_manifest.json')==read(MANIFEST) and read(out/'samples.json')==read(HERE/'samples.json')
  r=read(out/'r1_check/r1_check.json');samples=read(HERE/'samples.json')['samples'];m=read(MANIFEST)
+ assert read(out/'decompressed_sha256.json')==read(HERE/'decompressed_sha256.json')['members']
  assert r['status']=='passed' and r['dataset_members_sha_verified']==sum(len(p['members_sha256']) for p in m['parts'])
  assert [x['sample'] for x in r['per_sample']]==samples and r['samples']==len(samples)
  rows=[local_rows(s) for s in samples]
