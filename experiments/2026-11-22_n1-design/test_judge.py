@@ -47,13 +47,13 @@ def records(n, effect=0.0, hr_effect=0.1, noise=0.06, seed=1, drop=None, sub_shi
             for c in judge.COLORS:
                 shift = (sub_shift or {}).get(o, 0.0) + (sub_shift or {}).get(c, 0.0)
                 e = rng.gauss(0, noise)
-                out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='W1', score=base, hit_rate=0.25))
+                out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='D2', score=base, hit_rate=0.25))
                 out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='N1', score=base + effect + shift + e,
                                 hit_rate=0.25 + hr_effect + rng.gauss(0, 0.05)))
         for slot, seed_value in (('S', s), ('U', w)):
             for c in judge.COLORS:
                 shift = (sub_shift or {}).get('H', 0.0) + (sub_shift or {}).get(c, 0.0)
-                out.append(dict(block='H', unit=u, slot=slot, seed=seed_value, opponent='W1', color=c, variant='N1',
+                out.append(dict(block='H', unit=u, slot=slot, seed=seed_value, opponent='D2', color=c, variant='N1',
                                 score=0.5 + effect + shift + rng.gauss(0, noise), hit_rate=0.3 + hr_effect, opponent_hit_rate=0.3))
     if drop is not None:
         out.pop(drop)
@@ -68,11 +68,11 @@ def exact(n, mean, spread):
         s, w = 1000 + u, 5000 + u
         for o in judge.G_OPPONENTS:
             for c in judge.COLORS:
-                out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='W1', score=0.6, hit_rate=0.25))
+                out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='D2', score=0.6, hit_rate=0.25))
                 out.append(dict(block='G', unit=u, slot='S', seed=s, opponent=o, color=c, variant='N1', score=0.6 + m, hit_rate=0.35 + 0.01 * (u % 3)))
         for slot, seed_value in (('S', s), ('U', w)):
             for c in judge.COLORS:
-                out.append(dict(block='H', unit=u, slot=slot, seed=seed_value, opponent='W1', color=c, variant='N1', score=0.5 + m,
+                out.append(dict(block='H', unit=u, slot=slot, seed=seed_value, opponent='D2', color=c, variant='N1', score=0.5 + m,
                                 hit_rate=0.4 + 0.01 * (u % 3), opponent_hit_rate=0.3))
     return out
 
@@ -131,7 +131,7 @@ def main():
         if x['unit'] == 1:
             x['seed'] = {'S': 1000, 'U': 5000}[x['slot']]   # unit 0 と同じseed
     assert raises(lambda: judge.judge_stage(rec, 'exploration', 400.0, 9000.0)); n += 1
-    rec = records(45); rec[0]['variant'] = 'D2'
+    rec = records(45); rec[0]['variant'] = 'W1'
     assert raises(lambda: judge.judge_stage(rec, 'exploration', 400.0, 9000.0)); n += 1
     rec = [x for x in records(45) if x['block'] == 'G']
     assert raises(lambda: judge.judge_stage(rec, 'exploration', 400.0, 9000.0)); n += 1

@@ -9,7 +9,7 @@ from common import HERE,ROOT,read,save,sha
 from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-11-22_n1-design'))
 import judge
-JUDGE_SHA256='d909be67a67731821475add94ef2bd54de22f44d6396684738af90c0b8f93317'  # 2026-11-23に固定したjudge.py（初回POST前に照合）
+JUDGE_SHA256='bbdc2ffa104585ce4c17cbcf87a986d59d67575812e1696a2803322a4791d6b1'  # 2026-11-23に固定したjudge.py（初回POST前に照合）
 
 
 def collect(plan,reports):

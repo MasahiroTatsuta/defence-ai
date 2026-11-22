@@ -1,13 +1,13 @@
 """N1の事前固定判定（design.md 3章。2026-11-22、探索の初回POSTの前に固定し、以後は閾値・戦数・式を変えない）。stdlibのみ。
-D2の judge.py（experiments/2026-11-21_d2-design）と同じ単位・同じMの式で、比べる組だけが変わる：土台W1と、W1の支援機に高度保持（pitchだけ）を足したN1。
+D2の judge.py（experiments/2026-11-21_d2-design）と同じ単位・同じMの式で、比べる組だけが変わる：土台D2と、D2の支援機に高度保持（pitchだけ）を足したN1。
 仕組みの確認は2つ：(1) N1の高度保持の差し替え行（Host検査 n1_verify が数えた n1 の applied 行）が1試合あたり100行以上、
 (2) N1のGブロックの各試合の「290〜310秒の支援機の高度の中央値」の中央値が5,000m以上。Kは記録するが判定に使わない。
 
 入力は試合記録のlist。1試合が1件：
-  dict(block='G'|'H', unit=int, slot='S'|'U', seed=int, opponent='B26'|'A25'|'W1', color='Red'|'Blue',
-       variant='W1'|'N1', score=自軍の得点, hit_rate=自軍の命中率, opponent_hit_rate=相手の命中率)
-- Gブロック（unitごとにseed s_u）：s_u × {B26, A25} × {赤, 青} × {W1, N1}。同じ相手・同じ色の（N1−W1）を4組。
-- Hブロック（unitごとにseed s_u と u_u）：{s_u, u_u} × {赤, 青}、N1が相手W1（W1の提出用ZIPと同一bytes）と対戦。（N1の得点−0.5）を4戦。
+  dict(block='G'|'H', unit=int, slot='S'|'U', seed=int, opponent='B26'|'A25'|'D2', color='Red'|'Blue',
+       variant='D2'|'N1', score=自軍の得点, hit_rate=自軍の命中率, opponent_hit_rate=相手の命中率)
+- Gブロック（unitごとにseed s_u）：s_u × {B26, A25} × {赤, 青} × {D2, N1}。同じ相手・同じ色の（N1−D2）を4組。
+- Hブロック（unitごとにseed s_u と u_u）：{s_u, u_u} × {赤, 青}、N1が相手D2（D2の提出用ZIPと同一bytes）と対戦。（N1の得点−0.5）を4戦。
 1 unit = 12戦。単位の値は上の8つの値の平均。errorや欠損のある試合は入れない。揃っていなければ例外を出し、判定しない。"""
 import math
 import statistics as st
@@ -20,8 +20,8 @@ UNITS = dict(exploration=45, confirmation=60)
 T_975 = {44: 2.0154, 59: 2.0010}
 MARGIN = 0.02    # 非劣性の許容幅（得点）。W1のR0に対する改善（+0.1225）の約1/6
 GUARD_SE = 2.0   # 部分群の歯止め：平均 > −2SE
-SUBGROUPS = ('B26', 'A25', 'H_vs_W1', 'Red', 'Blue')
-MIN_HOLD_ROWS_PER_MATCH = 100.0    # 仕組みの確認(1)：N1の高度保持の差し替え行（N1の全試合の平均）。W1の実記録での対象行の見込み444行/試合（最小227）の約1/4
+SUBGROUPS = ('B26', 'A25', 'H_vs_D2', 'Red', 'Blue')
+MIN_HOLD_ROWS_PER_MATCH = 100.0    # 仕組みの確認(1)：N1の高度保持の差し替え行（N1の全試合の平均）。D2探索の実記録にN1の規則を当てた見込み449行/試合（最小252）の約1/4
 MIN_SUPPORT_ALTITUDE_300S_M = 5000.0  # 仕組みの確認(2)：N1のG試合の300秒前後の支援機の高度（試合ごとの中央値の中央値）。W1の実記録では2,237m
 VERDICTS = ('stop_N1', 'noninferior', 'superior')
 
@@ -48,11 +48,11 @@ def _check(r):
     _finite(r['score'], 'score', r)
     _finite(r['hit_rate'], 'hit_rate', r)
     if r['block'] == 'G':
-        if r['opponent'] not in G_OPPONENTS or r['variant'] not in ('W1', 'N1') or r['slot'] != 'S':
-            raise ValueError('G block is s_u x B26/A25 x W1/N1: %r' % (r,))
+        if r['opponent'] not in G_OPPONENTS or r['variant'] not in ('D2', 'N1') or r['slot'] != 'S':
+            raise ValueError('G block is s_u x B26/A25 x D2/N1: %r' % (r,))
     else:
-        if r['opponent'] != 'W1' or r['variant'] != 'N1':
-            raise ValueError('H block is N1 against W1: %r' % (r,))
+        if r['opponent'] != 'D2' or r['variant'] != 'N1':
+            raise ValueError('H block is N1 against D2: %r' % (r,))
         _finite(r['opponent_hit_rate'], 'opponent_hit_rate', r)
 
 
@@ -85,7 +85,7 @@ def unit_table(records, n_units):
         gd, gk, hv, hk, by_color = {}, {}, {}, {}, {c: [] for c in COLORS}
         for o in G_OPPONENTS:
             for c in COLORS:
-                a, b = G.get((u, o, c, 'N1')), G.get((u, o, c, 'W1'))
+                a, b = G.get((u, o, c, 'N1')), G.get((u, o, c, 'D2'))
                 if a is None or b is None:
                     raise ValueError('missing G pair: unit %r %s %s' % (u, o, c))
                 gd[(o, c)] = a['score'] - b['score']
@@ -102,7 +102,7 @@ def unit_table(records, n_units):
         values = list(gd.values()) + list(hv.values())
         table.append(dict(unit=u, M=st.mean(values), K=st.mean(list(gk.values()) + list(hk.values())),
                           sub=dict(B26=st.mean(gd[('B26', c)] for c in COLORS), A25=st.mean(gd[('A25', c)] for c in COLORS),
-                                   H_vs_W1=st.mean(hv.values()), Red=st.mean(by_color['Red']), Blue=st.mean(by_color['Blue']))))
+                                   H_vs_D2=st.mean(hv.values()), Red=st.mean(by_color['Red']), Blue=st.mean(by_color['Blue']))))
     return table
 
 

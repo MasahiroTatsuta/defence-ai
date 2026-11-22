@@ -1,6 +1,6 @@
 # N1 探索540（2026-11-23準備）
 
-[設計・判定式](../2026-11-22_n1-design/design.md)（judge.py SHA d909be67…、初回POST前に固定）。土台D2（[D2独立追試](../2026-11-21_d2-confirmation/result.md)、[D2実ZIP7](../2026-11-22_d2-zip7/README.md)）の支援機に高度9,000m保持（pitchだけ）を足したN1を、D2と比べる。
+[設計・判定式](../2026-11-22_n1-design/design.md)（judge.py SHA bbdc2ffa…、初回POST前に固定）。土台D2（[D2独立追試](../2026-11-21_d2-confirmation/result.md)、[D2実ZIP7](../2026-11-22_d2-zip7/README.md)）の支援機に高度9,000m保持（pitchだけ）を足したN1を、D2と比べる。
 
 - Agent・計測：D2探索dir（experiments/2026-11-21_d2-exploration）のコードを複製し、腕の組（D2・N1）、N1の記録・検査（`helpers/n1_verify.check_match`：高度保持の全行再計算、土台D2の担当・W1の弾温存は pitch をNNに戻した行で再計算）、deployが実際に使ったpitchの全行照合（`s1_check`）、Hの相手（D2）だけを変えた。`python3 -B build.py` でN1と土台D2のAgent bytesを `n1_source.zip`、計測helpersを `n1_helpers.zip` に固定。相手D2はD2実ZIP7で合格した提出用ZIPをKaggle側で同一bytesに再現して展開したものだけを使う。
 - カード：15job×36戦＝540戦。seed s_u＝28151001+u、u_u＝28152001+u（POST前に監査・予約、`n1_seed_binding.json`）。G＝s_u×{B26,A25}×{赤,青}×{D2,N1}、H＝{s_u,u_u}×{赤,青}でN1対D2。
