@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 00時40分 JST 更新**: N1探索の先頭job（defence-ai909）実行中。R1は (a) CPU通し確認に合格し、(b) GPU学習 `gpu_train_0` を serial 1・2 の2本で実行中（[dir](../experiments/2026-11-23_r1-train/README.md)、serial 2 は30秒進捗行つき）。完了は`all_cases_completion.json`→`python3 -B gate.py`（設計7-2：`evaluate`ならR1探索540の準備、`stop_R1`なら打ち切り）。止まっていたら`python3 -B control.py`（再試行枠は使い切り）。D2の提出（②W1→D2）はユーザー判断。
+
 **2026-11-23 00時台 JST 実行中の2本（再開手順）**:
 - N1探索540（[dir](../experiments/2026-11-23_n1-exploration/README.md)、土台D2、judge SHA bbdc2ffa…、seed 28151001〜/28152001〜を167,916ファイルで監査・予約）：先頭job POST前。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→追試720、`stop_N1`→次の案）。止まっていたら`python3 -B control.py`。judgeは初版が土台W1のままだったのを、POST前の手元検査で見つけてD2へ直した（式・閾値は不変）。
 - R1 (a) CPU通し確認（[dir](../experiments/2026-11-23_r1-train/README.md)）：Kaggle CPUで train_r1 を32試合・1 epoch通し、出来た重みを提出Policyとして読込。合格・時間を見てGPU学習（b）のjobを作る（[設計7章](../experiments/2026-11-21_gpu-retrain/design.md)で設定・関門・予算を固定済み）。
