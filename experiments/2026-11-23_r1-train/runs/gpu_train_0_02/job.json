@@ -1,0 +1,55 @@
+{
+  "id": "gpu_train_0",
+  "requires": [
+    "cpu_dryrun_0"
+  ],
+  "cards": [
+    {
+      "card_id": "train_r1_gpu"
+    }
+  ],
+  "phase": "r1_gpu_train",
+  "gpu": true,
+  "session_seconds": 21600,
+  "train_timeout": 19800,
+  "all_raw_cap_bytes": 104857600,
+  "output_cap_bytes": 94371840,
+  "train_args": [
+    "--device",
+    "cuda",
+    "--beta",
+    "0.1",
+    "--w-max",
+    "20",
+    "--kappa",
+    "0.05",
+    "--kl-coef",
+    "1",
+    "--lr",
+    "1e-05",
+    "--clip",
+    "1",
+    "--epochs",
+    "2",
+    "--matches-per-batch",
+    "8",
+    "--seed",
+    "0",
+    "--workers",
+    "3",
+    "--log-every",
+    "10",
+    "--max-seconds",
+    "17000"
+  ],
+  "load_sample": [
+    "2026-11-14_s1-native",
+    "native_N0_A25_Blue_R0_normal"
+  ],
+  "pip": [
+    "torch==2.7.0",
+    "numpy==1.26.4",
+    "gymnasium==1.0.0"
+  ],
+  "serial": 2
+}
