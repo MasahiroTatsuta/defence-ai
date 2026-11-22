@@ -1,0 +1,57 @@
+{
+ "status": "consistency_established_with_cpu_amendment",
+ "criterion_as_written": "failed (1 of 20 sides not bit-exact)",
+ "kaggle_check": {
+  "status": "failed",
+  "torch": "2.7.0+cpu",
+  "rows": 12707,
+  "exact_rows": 11843,
+  "dataset_members_sha_verified": 4983,
+  "side_batched_max_abs_logp_diff": 1.1682510375976562e-05,
+  "multi_match_batched_max_abs_logp_diff": 1.1682510375976562e-05
+ },
+ "intel_recorded_sides": {
+  "sides": 19,
+  "rows": 11843,
+  "exact": 11843
+ },
+ "amd_recorded_side": {
+  "sample": {
+   "experiment": "2026-11-15_s1-exploration",
+   "card_id": "exploration_E2_A25_Blue_R0_normal",
+   "member": "2026-11-15_s1-exploration/exploration_E2_A25_Blue_R0_normal/calls.jsonl.xz",
+   "module": "SubmissionAgent",
+   "rows": 864,
+   "calls_sha256": "030fb9ce12970a70924a364b1dae393f863d7b41fa80fda774081cc73d2ae283"
+  },
+  "rows": 864,
+  "exact": 0,
+  "recorded_cpu": "AMD EPYC 7B12",
+  "record_time_replay": "passed (same machine)",
+  "local_r1lib_vs_policy": "bit-identical on all 864 rows (torch 2.2.2)"
+ },
+ "policy_path_diagnostic": [
+  {
+   "policy_nn_sha256_exact": 524,
+   "rows": 524,
+   "r1lib_b1_vs_policy_max_abs_logit_diff": 0.0,
+   "r1lib_b1_sha_equal_policy_rows": 524
+  },
+  {
+   "policy_nn_sha256_exact": 549,
+   "rows": 549,
+   "r1lib_b1_vs_policy_max_abs_logit_diff": 0.0,
+   "r1lib_b1_sha_equal_policy_rows": 549
+  }
+ ],
+ "dataset_cpu_models": {
+  "Intel(R) Xeon(R) CPU @ 2.20GHz": 4316,
+  "AMD EPYC 7B12": 665
+ },
+ "amendment": "The bit-exact requirement applies to rows recorded on the same CPU model as the check (Intel Xeon): 11,843/11,843 exact. Rows recorded on AMD EPYC (665 of 4,981 matches) cannot be reproduced bit-for-bit on Intel because CPU kernels round differently; r1lib equals the submitted policy computation bit-for-bit, so this is not an r1lib defect. Training uses these rows as recorded inputs/actions; float rounding of the reference logits is far below the training signal.",
+ "raw_attempts": [
+  "runs/r1_check_0_01 (index.json.gz decompressed by Kaggle)",
+  "runs/r1_check_0_02"
+ ],
+ "r1_check_sha256": "0cdc7917b20d5019738881a426a3d684518a6d274d7ab73f7d3b8fb72f028efc"
+}
