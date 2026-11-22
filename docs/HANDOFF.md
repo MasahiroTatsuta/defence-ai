@@ -4,6 +4,11 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 00時台 JST 実行中の2本（再開手順）**:
+- N1探索540（[dir](../experiments/2026-11-23_n1-exploration/README.md)、土台D2、judge SHA bbdc2ffa…、seed 28151001〜/28152001〜を167,916ファイルで監査・予約）：先頭job POST前。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→追試720、`stop_N1`→次の案）。止まっていたら`python3 -B control.py`。judgeは初版が土台W1のままだったのを、POST前の手元検査で見つけてD2へ直した（式・閾値は不変）。
+- R1 (a) CPU通し確認（[dir](../experiments/2026-11-23_r1-train/README.md)）：Kaggle CPUで train_r1 を32試合・1 epoch通し、出来た重みを提出Policyとして読込。合格・時間を見てGPU学習（b）のjobを作る（[設計7章](../experiments/2026-11-21_gpu-retrain/design.md)で設定・関門・予算を固定済み）。
+- R1一致検査：完了（[結果](../experiments/2026-11-23_r1-kaggle-check/result.md)、Intel記録は全行bit一致、AMD記録はCPU機種の丸め差と特定し条件を書き直し）。
+
 **2026-11-23 D2実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-22_d2-zip7/result.md)。`learnerr0_d2_v120_20261122_experimental.zip`（SHA 6e06408b…83a7、4,571,494bytes/19flat）。7戦error0、1手最大.680秒/RSS 1.08GB、規則全行合格。提出枠の案：①S1a ②W1→D2（ユーザー判断、W1の公開比較は28戦で保留）。次はN1探索540（seed監査→凍結→起動）。
 
 **2026-11-22 23時台 JST 実行中の3本（再開手順）**:
