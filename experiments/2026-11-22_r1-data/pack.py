@@ -52,10 +52,10 @@ def main():
         src = where[(m['experiment'], m['card']['card_id'])]; digest = m['files_sha256']['calls.jsonl.xz']
         assert sha(src) == digest, src
         n = src.stat().st_size
-        if size + n + 1024 > PART_LIMIT:
+        if size + n + 1024 + 1_000_000 > PART_LIMIT:  # 1MBの余白（中央目録の分）
             z = open_part()
         arc = f"{m['experiment']}/{m['card']['card_id']}/calls.jsonl.xz"
-        z.write(src, arc); parts[-1]['members'][arc] = digest; size += n + 200
+        z.write(src, arc); parts[-1]["members"][arc] = digest; size += n + 2 * (110 + len(arc))  # ローカルヘッダと中央目録（zip64の追加欄込み）
     current.close()
     out = []
     for p in parts:
