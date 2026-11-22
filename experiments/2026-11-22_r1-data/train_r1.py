@@ -60,7 +60,7 @@ def side_samples(index, min_group=10):
 class Source:
     """calls.jsonl.xz を、展開済みdirまたはZIPのmemberから読む"""
     def __init__(self, roots):
-        self.files = {}; self.zips = {}
+        self.roots = list(roots); self.files = {}; self.zips = {}
         for r in roots:
             r = Path(r)
             if r.suffix == '.zip':
@@ -89,21 +89,48 @@ def load_side(source, sample):
     return spaces, seqs
 
 
+_WORKER_SOURCE = None
+
+
+def _init_worker(roots):
+    global _WORKER_SOURCE
+    _WORKER_SOURCE = Source(roots)
+
+
+def _load_worker(sample):
+    return load_side(_WORKER_SOURCE, sample)
+
+
 def batches(samples, source, matches_per_batch, rng, workers=0):
+    """workers>0 なら、試合の読み込み（xzの展開と観測の復元）を別プロセスで先読みする。順序・中身は workers=0 と同じ。"""
     order = list(samples); rng.shuffle(order)
-    for i in range(0, len(order), matches_per_batch):
-        chunk = order[i:i + matches_per_batch]; seqs = []; spaces = None; ids = []
-        for j, smp in enumerate(chunk):
-            spaces, ss = load_side(source, smp)
-            for s in ss: s['cluster'] = i + j; s['weight'] = smp.get('weight', 1.0)
-            seqs += ss; ids.append(smp)
-        yield spaces, seqs, ids
+    chunks = [order[i:i + matches_per_batch] for i in range(0, len(order), matches_per_batch)]
+    pool = None
+    if workers > 0:
+        import concurrent.futures as cf, multiprocessing as mp
+        pool = cf.ProcessPoolExecutor(workers, mp_context=mp.get_context('spawn'), initializer=_init_worker, initargs=(source.roots,))
+        pending = [pool.submit(_load_worker, smp) for smp in chunks[0]] if chunks else []
+    try:
+        for c, chunk in enumerate(chunks):
+            if pool is not None:
+                loaded = [f.result() for f in pending]
+                pending = [pool.submit(_load_worker, smp) for smp in chunks[c + 1]] if c + 1 < len(chunks) else []
+            else:
+                loaded = [load_side(source, smp) for smp in chunk]
+            i = c * matches_per_batch; seqs = []; spaces = None; ids = []
+            for j, (smp, (spaces, ss)) in enumerate(zip(chunk, loaded)):
+                for s in ss: s['cluster'] = i + j; s['weight'] = smp.get('weight', 1.0)
+                seqs += ss; ids.append(smp)
+            yield spaces, seqs, ids
+    finally:
+        if pool is not None: pool.shutdown(cancel_futures=True)
 
 
 def run(args):
     import torch
     torch.manual_seed(args.seed); rng = random.Random(args.seed)
-    index = json.load(gzip.open(args.index, 'rt')); samples = side_samples(index)
+    index = json.load(gzip.open(args.index, 'rt') if str(args.index).endswith('.gz') else open(args.index))  # Kaggleは index.json.gz を展開して置く
+    samples = side_samples(index)
     train = [s for s in samples if not s['holdout']]; hold = [s for s in samples if s['holdout']]
     if args.limit_matches:
         train = train[:args.limit_matches]; hold = hold[:max(1, args.limit_matches // 4)]
@@ -123,7 +150,7 @@ def run(args):
     def evaluate(rows):
         model.eval(); per = defaultdict(lambda: [0.0, 0, 0.0]); kl_sum = 0.0; kl_n = 0
         with torch.no_grad():
-            for _, seqs, ids in batches(rows, source, args.matches_per_batch, random.Random(0)):
+            for _, seqs, ids in batches(rows, source, args.matches_per_batch, random.Random(0), args.workers):
                 out = r1lib.sequence_outputs(model, seqs, device, reference)
                 d = (out['logp'] - out['ref_logp']) * out['train']
                 for b, s in enumerate(seqs):
@@ -136,7 +163,7 @@ def run(args):
     log.append(dict(stage='before', holdout=evaluate(hold), at=time.time() - started)); print(json.dumps(log[-1]), flush=True)
     step = 0
     for epoch in range(args.epochs):
-        for _, seqs, ids in batches(train, source, args.matches_per_batch, rng):
+        for _, seqs, ids in batches(train, source, args.matches_per_batch, rng, args.workers):
             out = r1lib.sequence_outputs(model, seqs, device, reference)
             w = torch.tensor([s['weight'] for s in seqs], device=device, dtype=torch.float32)  # 機体の系列ごと（同じ陣営の機体は同じ重み）
             tr = out['train'].float()
@@ -174,7 +201,7 @@ def main():
     ap.add_argument('--kappa', type=float, default=0.05); ap.add_argument('--kl-coef', type=float, default=1.0)
     ap.add_argument('--lr', type=float, default=1e-5); ap.add_argument('--epochs', type=int, default=1); ap.add_argument('--clip', type=float, default=1.0)
     ap.add_argument('--matches-per-batch', type=int, default=8); ap.add_argument('--seed', type=int, default=0)
-    ap.add_argument('--log-every', type=int, default=20); ap.add_argument('--limit-matches', type=int, default=0); ap.add_argument('--max-seconds', type=float, default=0)
+    ap.add_argument('--log-every', type=int, default=20); ap.add_argument('--workers', type=int, default=0); ap.add_argument('--limit-matches', type=int, default=0); ap.add_argument('--max-seconds', type=float, default=0)
     print(json.dumps(run(ap.parse_args()))[:2000])
 
 
