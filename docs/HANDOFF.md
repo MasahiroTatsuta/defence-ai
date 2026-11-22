@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 07:47 公開同時比較パッチ回収（W1／S1a、W1が30戦到達）**: [結果](../experiments/2026-11-23_public-compare-patch/result.md)。W1 1602.97（13勝23敗2分・38戦）、S1a 1593.74（48勝69敗1分・118戦）、差+9.2（前回+14.0）。同期間はW1 2勝8敗・S1a 6勝4敗、W1投稿以降の勝率はW1 34.2%・S1a 40.0%（−0.5SE）。差は判定できる大きさではなく、W1がS1aを明らかに下回るとも上回るとも言えない。①S1a維持、②W1→D2の入れ替えを妨げる材料なし（ユーザー判断）。
+
 **2026-11-23 07時台 JST W2の実装・探索の準備（土台D2版）・N1の判定スクリプトの不具合（POST前の照合で止まる側）**: [W2 source](../experiments/2026-11-23_w2-source/README.md)（手元検査合格）/ [W2探索dir](../experiments/2026-11-23_w2-exploration/README.md)（土台D2版、seed 2816xxxx 217個を監査・予約、判定式 `experiments/2026-11-23_w2-design/judge.py` 検査31項目、実記録での検査器の照合に合格、見込み17.4行/試合）。未凍結・POST0。N1が `stop_N1` ならこの版で凍結→起動、通過なら土台N1で作り直す。
 - **N1の `analyze.py` の不具合**：判定式の照合が `experiments/2026-11-21_d2-design/judge.py`（D2の判定式）のSHAを、N1の判定式のSHA（bbdc2ffa…）と比べているので、N1完了時に照合で止まる（呼ぶ判定式はN1のもので正しい。誤った判定は出ない）。release.jsonがanalyze.pyのSHAを固定しており、今直すと残りjobの起動が止まるので、**全15jobの起動後・analyze実行前に、照合のパスだけ `2026-11-22_n1-design/judge.py` に直し、release.jsonにamendmentを記録する**。
 
