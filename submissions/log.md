@@ -99,3 +99,5 @@
 2026-11-20 P1（S1a＋通過阻止：自陣へ侵入する相手機に最寄りの支援機1機がtargetとturnを向ける）: 探索540 noninferior・独立追試720 superior（最終noninferior）、v1.2.0実ZIP7戦合格、learnerr0_p1_v120_20261120_experimental.zip、SHA 082d7788f52462612583def85bf0ec995e5b6c3108b40fb5153b88bc6b57b61d、4560350bytes/17flat。提出2枠の案は①S1a②P1（R0と入れ替え、ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
 
 2026-11-21 W1（P1＋突破役の弾温存：S1の突破役は残り2発以下なら護衛と識別できない航跡へ撃たない）: 探索540 noninferior・独立追試720 superior（最終noninferior、対P1）、v1.2.0実ZIP7戦合格、learnerr0_w1_v120_20261121_experimental.zip、SHA 54d7eebd43f46bf05f3740a616348d7e3cfeb53208b6764d10f43063d1716679、4565467bytes/18flat。提出枠②をP1からW1に替える案（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
+
+2026-11-22 D2（W1＋通過阻止の担当を侵入航跡ごとに近い順2機）: 探索540 noninferior・独立追試720 superior（最終noninferior、対W1）、v1.2.0実ZIP7戦合格、learnerr0_d2_v120_20261122_experimental.zip、SHA 6e06408b4386ddbbb245ef177041a6bb1fee3bdceea58847c7f01568c47983a7、4571494bytes/19flat。提出枠②をW1からD2に替える案（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。

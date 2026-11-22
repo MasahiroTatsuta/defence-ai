@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 D2実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-22_d2-zip7/result.md)。`learnerr0_d2_v120_20261122_experimental.zip`（SHA 6e06408b…83a7、4,571,494bytes/19flat）。7戦error0、1手最大.680秒/RSS 1.08GB、規則全行合格。提出枠の案：①S1a ②W1→D2（ユーザー判断、W1の公開比較は28戦で保留）。次はN1探索540（seed監査→凍結→起動）。
+
 **2026-11-22 23時台 JST 実行中の3本（再開手順）**:
 - D2実ZIP7（[dir](../experiments/2026-11-22_d2-zip7/README.md)、提出用ZIP `learnerr0_d2_v120_20261122_candidate.zip` SHA 6e06408b…83a7、19flat）：先頭1戦合格、残り6戦実行中。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`。止まっていたら`python3 -B control.py`。
 - R1一致検査（[dir](../experiments/2026-11-23_r1-kaggle-check/README.md)）：非公開Dataset `masahirotatsuta/defence-ai-r1-data` を作成済み（ready、2ZIPをKaggleが展開）。Kaggle CPUで全member SHA・B=1のNN出力SHA一致・バッチのlog π一致を検査中。合格したらGPU学習の判定式・予算を固定。
