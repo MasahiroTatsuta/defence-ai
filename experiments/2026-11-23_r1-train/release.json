@@ -4,7 +4,7 @@
   "README.md": "b24f22c24ae0424ab9eba3b33e64ed9fa44bebe3dd1c1a87039c4f1093a2eba9",
   "bootstrap_control.py": "267bbc18ccf709640b206d067e164f27a2ff270a35cc921ac77373bd9f9b0440",
   "build.py": "ea755b99d3458a8c46f54cfb408a553e3fd0edb48dea738d0163fa73bd127e7b",
-  "build_gpu.py": "33f8458e899fc0a2053fa7a9c90360824e3806d81b4f906b07d74b42190b673c",
+  "build_gpu.py": "bdf09e4bd9629b4f63ac2e729d2ffb222dc3d63dbf23d7861901e1b8e63dfe93",
   "clock.json": "42fbfc9bbcba315ff2fe5a263181b2cc4a3a295ea6a3c6012197a8dc5f5f6f37",
   "common.py": "742359cb5475fa141cf064cd0f2198756bc282dedfa9baeb7a4d6989b27caefb",
   "control.py": "c88ea3e9cab172f8ba53e52e9af58b168fef56263294237cc8b3f2c3cd3509bf",
@@ -38,6 +38,13 @@
     "plan.json",
     "result_cpu_dryrun.md",
     "verify.py"
+   ]
+  },
+  {
+   "at": "2026-11-23T15:45:00+00:00",
+   "reason": "gpu_train_0 serial 1 (accepted 15:37:44 UTC) runs its long cells without stdout, so the 300-second no-response rule would require a re-post that would go silent again. Fix: the notebook run() prints a progress line every 30 s like the standard runtime.run. Post the fixed notebook as serial 2 (the one allowed retry); keep serial 1 monitored to terminal and fully recovered. Training settings, data, gate unchanged; the controller accepts the earliest attempt whose full recovery passes.",
+   "changed": [
+    "build_gpu.py"
    ]
   }
  ]

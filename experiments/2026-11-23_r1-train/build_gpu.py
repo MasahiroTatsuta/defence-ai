@@ -65,9 +65,18 @@ def unpack(b64,pins,target,want_sha=None):
    assert not Path(n).is_absolute() and '..' not in Path(n).parts;b=z.read(n);assert hashlib.sha256(b).hexdigest()==h,n
    p=Path(target)/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
 def run(cmd,log,timeout,env=None,cwd=None):
- left=DEADLINE-time.monotonic();assert left>60,'deadline'
- with open(log,'w') as f:r=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=min(timeout,left),env=env,cwd=cwd)
- assert r.returncode==0,(cmd[:3],r.returncode,Path(log).read_text()[-3000:])
+ # 標準の runtime.run と同じく30秒ごとに進捗行を出す（300秒無応答の検出は保存版ログの新しい行で判断するため）
+ left=DEADLINE-time.monotonic();assert left>60,'deadline';limit=time.monotonic()+min(timeout,left);began=time.monotonic()
+ print('開始: '+Path(log).name,flush=True)
+ with open(log,'w') as f:
+  proc=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT,env=env,cwd=cwd)
+  while True:
+   try:code=proc.wait(timeout=30);break
+   except subprocess.TimeoutExpired:
+    if time.monotonic()>limit:proc.kill();proc.wait();raise TimeoutError(Path(log).name)
+    print(Path(log).name+' 実行中 / 経過 %.1f 分'%((time.monotonic()-began)/60),flush=True)
+ print('完了: '+Path(log).name,flush=True)
+ assert code==0,(cmd[:3],code,Path(log).read_text()[-3000:])
 state=dict(status='preparing',performance_samples_added=0);save(OUT/'summary.json',state);save(OUT/'job.json',JOB)
 HELPERS=REPO/'helpers';unpack(HELPER_B64,HELPER_MEMBERS,HELPERS,HELPER_SHA256)
 SHIM=REPO/'shim';unpack(SHIM_B64,SHIM_MEMBERS,SHIM,SHIM_SHA256)
