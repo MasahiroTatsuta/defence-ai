@@ -1,0 +1,57 @@
+"""Notebookに埋め込む提出用ZIPの再現・展開（project）と相手の選択（select_opponent）を、Hostのファイルで実行して確かめる。Kaggle入力は使わない。
+加えて、全7カードのNotebookを生成し、各セルが Python 3.10 として構文解析できることを確かめる。"""
+import ast,hashlib,json,shutil,tempfile,zipfile
+from pathlib import Path
+import build
+from common import HERE,ROOT,read,save,sha
+
+def main():
+ plan=read(HERE/'plan.json');actual=read(HERE/'actual_zip.json')
+ for job in plan['jobs']:
+  nb=Path(tempfile.mkdtemp())/'nb';build.notebook(job,nb)
+  for c in read(nb/'notebook.ipynb')['cells']:ast.parse(c['source'],feature_version=(3,10))
+ job=plan['jobs'][0];nb=Path(tempfile.mkdtemp())/'nb';build.notebook(job,nb)
+ cells=read(nb/'notebook.ipynb')['cells'];first=cells[0]['source']
+ assert 'D2Build' in first and 'actual_ZIP_binding.json' in first and "card['opponent']=='self'" in first
+ start=first.index('from projection import opponent');end=first.index("state['status']='inputs_checked'",start);code=first[start:end].replace('from projection import opponent\n','')
+ fixed=read(HERE/'source_manifest.json');repo=Path(tempfile.mkdtemp());out=Path(tempfile.mkdtemp())
+ with zipfile.ZipFile(ROOT/'submissions/learnerr0_v120_20261112_ready.zip') as z:
+  (repo/'BaseR0').mkdir()
+  for n in z.namelist():(repo/'BaseR0'/n).write_bytes(z.read(n))
+ agent={};arms={}
+ with zipfile.ZipFile(HERE/'d2_source.zip') as z:
+  for n in z.namelist():
+   parts=n.split('/')
+   if parts[0]=='agent':agent[parts[1]]=z.read(n)
+   else:arms.setdefault(parts[1],{})[parts[2]]=z.read(n)
+ called=[]
+ def run(job_):
+  ns=dict(FIXED=fixed,ACTUAL=actual,JOB=job_,REPO=repo,OUT=out,D2AGENT=agent,D2ARMS=arms,shutil=shutil,zipfile=zipfile,hashlib=hashlib,Path=Path,sha=sha,
+   save=lambda p,v:Path(p).write_text(json.dumps(v)),opponent=lambda *a:called.append(a[-1]) or 'OpponentAgent',SOURCE=None,EXTENSION=None)
+  exec(code,ns);return ns
+ ns=run(job)
+ pins=ns['project']('D2');assert {p.name:sha(p) for p in (repo/'SubmissionAgent').iterdir()}==pins==actual['members_sha256']
+ assert (repo/'actual_submission.zip').read_bytes()==(HERE/actual['name']).read_bytes()
+ b=json.loads((out/'actual_ZIP_binding.json').read_text());assert b==dict(status='SubmissionAgent_extracted_from_actual_ZIP_bytes',zip_sha256=actual['zip_sha256'],bytes=actual['bytes'],members_sha256=actual['members_sha256'],zip_copied_to_output=False)
+ for bad in ('W1','R0'):
+  try:ns['project'](bad)
+  except AssertionError:pass
+  else:raise SystemExit('project accepted '+bad)
+ # 実ZIP以外の段階では使わない
+ try:run(dict(job,phase='exploration'))['project']('D2')
+ except AssertionError:pass
+ else:raise SystemExit('project accepted a non actual_ZIP phase')
+ assert ns['select_opponent'](dict(opponent='self'))=='OpponentAgent' and {p.name:sha(p) for p in (repo/'OpponentAgent').iterdir()}==actual['members_sha256']
+ for o in ('H4','BenchMark','C0'):assert ns['select_opponent'](dict(opponent=o))=='OpponentAgent'
+ assert called==['H4','BenchMark','C0']
+ for o in ('W1','B26'):
+  try:ns['select_opponent'](dict(opponent=o))
+  except AssertionError:pass
+  else:raise SystemExit('unexpected opponent accepted '+o)
+ # ZIPの改変は拒否
+ ns2=run(job);ns2['ACTUAL']=dict(actual,zip_sha256='0'*64)
+ try:ns2['project']('D2')
+ except AssertionError:pass
+ else:raise SystemExit('wrong ZIP SHA accepted')
+ print('projection test passed: Kaggle-side ZIP rebuild is byte-identical to',actual['name'],'and only its extraction is used; self opponent copies it; 2 notebooks parse')
+if __name__=='__main__':main()
