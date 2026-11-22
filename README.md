@@ -15,7 +15,8 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 
 - **提出2枠の案：** ①S1a ②W1（投稿と枠の選択はユーザーが行う）。
 - **実行中：** D2（P1の迎撃担当を近い順2機に）の独立追試720。探索540は `noninferior`（W1比 +.003、ほぼ0）。[設計](experiments/2026-11-21_d2-design/design.md) / [探索結果](experiments/2026-11-21_d2-exploration/result.md) / [追試dir](experiments/2026-11-21_d2-confirmation/README.md)
-- **並行：** 再学習R1（手元の4,601試合の記録を使うオフライン微調整、GPU利用はユーザー承認済み）。[設計案](experiments/2026-11-21_gpu-retrain/design.md)
+- **並行：** 再学習R1（手元の4,981試合・334万手番の記録を使うオフライン微調整、GPU利用はユーザー承認済み）。台帳・学習コード・手元の小さな検査まで。[設計案](experiments/2026-11-21_gpu-retrain/design.md) / [データ台帳](experiments/2026-11-22_r1-data/README.md)
+- **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。次の規則案は、乱択のまま残る支援機の高度保持・位置取り。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
 - **見通し：** 規則の1段は公開で+15〜30点程度。1800点以上はNN側の改善が要る。[見積もり](experiments/2026-11-21_next-design/design.md)
 
 ## 再開するとき
