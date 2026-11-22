@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "deploy": {
+    "N1_base": {
+      "cases": 7520,
+      "assigned_target_incoming": 720,
+      "changed": 1208,
+      "changed_under_mws": 640,
+      "kept_escort": 296,
+      "kept_incoming": 416,
+      "kept_assigned": 720,
+      "strikers": 1504,
+      "reaches_output": 1208
+    },
+    "D2_base": {
+      "cases": 7520,
+      "assigned_target_incoming": 720,
+      "changed": 1208,
+      "changed_under_mws": 640,
+      "kept_escort": 296,
+      "kept_incoming": 416,
+      "kept_assigned": 720,
+      "strikers": 1504,
+      "reaches_output": 1208
+    }
+  },
+  "mutants": {
+    "RESERVE=1": "detected",
+    "RESERVE=3": "detected",
+    "no escort exemption": "detected",
+    "no incoming exemption": "detected"
+  },
+  "equivalent_mutant_note": "ignoring the D2 assignment is equivalent: a D2 target is always an incoming track (checked per case), which W2 already exempts",
+  "flag_off_equal_to_N1_adapter_cases": 3840,
+  "reference_unit_checks": 21,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "s1_p1_w1_d2_n1_reference_bytes_equal_N1": true,
+  "track_truth_not_referenced_in_submission_modules": true,
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "a7decf94a84f0a7e15587e57a8da1d5b24fd4323d59fa8710f09f72dd4160adc",
+    "test_agent.py": "acc05b9682f8268b6e13d5f56fdad7060cc3fc4b094571deb600298b2624bbad",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278",
+    "helpers/s1_adapter.py": "4f9c7dafab0ca773b447e011e29d0e240bb6e836c50b8088f943a906c03c1d35",
+    "helpers/s1_arm.py": "0ba898ca5f7dcd60364b180c743ce2a47b615057d4917a3814f8d567773cfff6"
+  }
+}
