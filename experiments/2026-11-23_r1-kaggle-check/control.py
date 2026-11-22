@@ -72,7 +72,7 @@ def main():
     if halt or expired:raise RuntimeError('unresolved error or deadline; every started attempt recovered and preserved')
     if len(accepted)==len(jobs):
      save(HERE/'all_cases_completion.json',dict(status=plan['completion_status'],at=stamp(),matches=sum(len(j['cards']) for j in jobs),jobs=sorted(accepted),new_GPU=0))
-     print('OUT D2 '+plan['completion_status'],flush=True);return
+     print('OUT R1 '+plan['completion_status'],flush=True);return
    time.sleep(30)
  finally:
   if awake:awake.terminate()

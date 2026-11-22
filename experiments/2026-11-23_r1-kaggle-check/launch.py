@@ -1,4 +1,4 @@
-"""D2 探索/追試の起動（S1・S2・W1と同一手順）。POST前にfreezeコミットとlockを残す。"""
+"""R1 一致検査の起動（D2探索と同一手順）。POST前にfreezeコミットとlockを残す。"""
 from datetime import datetime,timezone
 import gzip,json,re,shutil,subprocess,urllib.request
 from common import HERE,ROOT,OWNER,read,save,sha,stamp
@@ -46,7 +46,7 @@ def post(job,serial=1):
     keep=[attempt/'job.json',attempt/'spec.json',folder/'execution.json']
     paths=[str(p.relative_to(ROOT)) for p in keep]
     subprocess.run(['git','add','-f','--',*paths],cwd=ROOT,check=True)
-    subprocess.run(['git','-c','gc.auto=0','commit','--quiet','-m','Freeze D2 '+job['id']+f' serial {serial} before POST','--',*paths],cwd=ROOT,check=True)
+    subprocess.run(['git','-c','gc.auto=0','commit','--quiet','-m','Freeze R1 check '+job['id']+f' serial {serial} before POST','--',*paths],cwd=ROOT,check=True)
     (folder/'post_once.lock').write_text(stamp()+'\n');save(folder/'post.json',dict(status='acceptance_unknown',at=stamp()))
     req=urllib.request.Request(API+'/kernels/push',data=json.dumps(request,ensure_ascii=False).encode(),method='POST',headers={'Authorization':'Bearer '+credential,'Content-Type':'application/json'})
     try:
