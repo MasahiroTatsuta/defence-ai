@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-22 22時 JST D2独立追試720完了・追試 `superior`、最終 `noninferior`（D2通過）**: [結果](../experiments/2026-11-21_d2-confirmation/result.md)。720戦すべて合格・再試行0。M +.0175（t2.31）、下限+.0023、歯止め全成立（H対W1 +.025、Red +.032、Blue +.003）、D2で増えた担当8.57行/試合、例外0。1手最大1.007秒/RSS 1.10GB。次はD2実ZIP7→合格なら提出枠②をW1→D2に替える案（ユーザー判断、W1の公開比較と合わせて）。N1の土台はD2に決定（通過した案を土台にする先例どおり）。
+
 **2026-11-22 20時 公開同時比較パッチ回収（W1／S1a）**: [結果](../experiments/2026-11-22_public-compare-patch/result.md)。W1 1599.79（11勝15敗2分・28戦）、S1a 1585.75（42勝65敗1分・108戦）、差+14.0（前回+47.4から縮小）。前回以降の同期間はW1 6勝8敗1分・S1a 5勝10敗。W1は30戦未満で判定保留、下回る兆候なし。
 
 **2026-11-22 R1データをGitHub Releaseへ・次の規則案N1の設計案**: R1の学習データ（4,981試合、ZIP 2つ・計2.44GB）を非公開Release `r1-data-v1` へ上げ、取り直してSHAを照合（[台帳](../experiments/2026-11-22_r1-data/README.md)）。次の規則案 [N1設計案](../experiments/2026-11-22_n1-design/design.md)（未固定）：突破役以外の機体のpitchだけを、自機MWSが無い間、高度9,000m保持に差し替える（S2の高度保持の部品を流用）。土台はD2追試の最終判定で決める。D2独立追試720は実行中（defence-ai885〜）。
