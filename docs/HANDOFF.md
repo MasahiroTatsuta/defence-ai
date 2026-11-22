@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 06時 JST R1 GPU学習完了・判定 `stop_R1`（R1打ち切り）**: [結果](../experiments/2026-11-23_r1-train/result.md)。serial 3（defence-ai913）を全回収・検査。保留分 P −2.6e-6（t −0.94）、KL 0.0004/手（下限0.005に届かず）で関門7-2の1・2が不成立、評価の対戦は行わない。学習率1e-5・616更新（2 epoch目は事前の時間打ち切りで100更新目まで）ではほぼ一様な乱択から動かず、動いた向きも保留分で良くなっていない。GPU消費は計約5.6時間。N1探索540は5/15job合格、controller（pid 55920）が残りを自動処理中。完了は`all_cases_completion.json`→`python3 -B analyze.py`。次の規則案は支援機の既定の位置取り（診断の候補2）をN1判定と並行して設計。D2の提出（②W1→D2）はユーザー判断。
+
 **2026-11-23 00時40分 JST 更新**: N1探索の先頭job（defence-ai909）実行中。R1は (a) CPU通し確認に合格し、(b) GPU学習 `gpu_train_0` を serial 1・2 の2本で実行中（[dir](../experiments/2026-11-23_r1-train/README.md)、serial 2 は30秒進捗行つき）。完了は`all_cases_completion.json`→`python3 -B gate.py`（設計7-2：`evaluate`ならR1探索540の準備、`stop_R1`なら打ち切り）。止まっていたら`python3 -B control.py`（再試行枠は使い切り）。D2の提出（②W1→D2）はユーザー判断。
 
 **2026-11-23 00時台 JST 実行中の2本（再開手順）**:
