@@ -13,7 +13,7 @@
   "gate.py": "fa7d2d11b640141a5b8aca8b3ddb1bc9f780df2cdd3d674fc51f75eaa355d22f",
   "helpers/r1_load_check.py": "43c51307a489276ef1ded2210f1b6df5bdcdda3cee048dbe36d5c4cc63e7c89a",
   "helpers/r1lib.py": "835f0b2884e7c1e9c435b2e7ac2093f67b2d07f0344ad2b91c13bb40888a6bd3",
-  "helpers/train_r1.py": "52d3c957d65e1458be4a399757f1ef6092864ddeda00aeec19d91836352aba4b",
+  "helpers/train_r1.py": "8d014224ba8a4902dc8713a3e83dcdb100860d71f99cea67cc779bb74da2d4bc",
   "launch.py": "f996fdc5495a7356093f45d05f1c2c8de9662b96122d05dd1892e3e9e05cc872",
   "partial_recovery.py": "9bc4d0a22e1a6fb2f3898deecaae459358ef33d6fa792c518dcce2ef29f690e1",
   "plan.json": "d3ebd399cf0c5a9d94ec433d69fb8ee3431a011ba5366208ce5f46241d4de68a",
@@ -45,6 +45,18 @@
    "reason": "gpu_train_0 serial 1 (accepted 15:37:44 UTC) runs its long cells without stdout, so the 300-second no-response rule would require a re-post that would go silent again. Fix: the notebook run() prints a progress line every 30 s like the standard runtime.run. Post the fixed notebook as serial 2 (the one allowed retry); keep serial 1 monitored to terminal and fully recovered. Training settings, data, gate unchanged; the controller accepts the earliest attempt whose full recovery passes.",
    "changed": [
     "build_gpu.py"
+   ]
+  },
+  {
+   "at": "2026-11-23T16:00:00+00:00",
+   "reason": "gpu_train_0 serial 1 and 2 both stopped at the first backward with \"cudnn RNN backward can only be called in training mode\" (the model stays in eval() by design so BatchNorm statistics are unchanged). The CPU dry run could not reveal it (no cuDNN on CPU). Fix: disable cuDNN when the device is CUDA (native LSTM supports backward in eval; the 1-layer LSTM dropout has no effect either way). Code defect, not infrastructure; no training step had completed. Post one corrected attempt (serial 3). Settings, data, gate unchanged.",
+   "failed_attempts": [
+    "runs/gpu_train_0_01",
+    "runs/gpu_train_0_02"
+   ],
+   "gpu_seconds_used_estimate": 2040,
+   "changed": [
+    "helpers/train_r1.py"
    ]
   }
  ]

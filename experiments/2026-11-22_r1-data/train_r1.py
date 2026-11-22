@@ -129,6 +129,9 @@ def batches(samples, source, matches_per_batch, rng, workers=0):
 def run(args):
     import torch
     torch.manual_seed(args.seed); rng = random.Random(args.seed)
+    if str(args.device).startswith('cuda'):
+        # 学習もeval()のまま（BN統計は推論と同じ）。cuDNNのLSTMはeval中のbackwardを拒むので、PyTorch本体のLSTM実装を使う（1層なのでLSTMのdropout設定は元々効かない）
+        torch.backends.cudnn.enabled = False
     index = json.load(gzip.open(args.index, 'rt') if str(args.index).endswith('.gz') else open(args.index))  # Kaggleは index.json.gz を展開して置く
     samples = side_samples(index)
     train = [s for s in samples if not s['holdout']]; hold = [s for s in samples if s['holdout']]
