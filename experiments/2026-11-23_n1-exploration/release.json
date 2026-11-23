@@ -59,5 +59,15 @@
   "path": "experiments/2026-11-22_n1-source/local_checks.json",
   "SHA256": "e5875bf31c4d8180aea36978cf28b0e38640e141e70a632e9a4ccac29edb5c31",
   "value": "passed"
- }
+ },
+ "amendments": [
+  {
+   "at": "2026-11-23T01:50Z (after all 15 jobs launched and recovered, before the first analyze run)",
+   "file": "analyze.py",
+   "old_sha256": "aa2702102237e0cb878e246d6922de36092f337f94a0a88e9b15fe30f751f14b",
+   "new_sha256": "05063bdf727c2bb50fd04bafbd5db00c5fce3583433735b87a4c969da59b1a48",
+   "change": "judge SHA check path: experiments/2026-11-21_d2-design/judge.py -> experiments/2026-11-22_n1-design/judge.py (the imported judge was already the N1 one; JUDGE_SHA256, formula, thresholds and records unchanged)",
+   "reason": "the check compared the D2 judge file against the N1 judge SHA and would always fail; found 2026-11-23 07時台 (HANDOFF) and deferred because release.json pins analyze.py for launches"
+  }
+ ]
 }

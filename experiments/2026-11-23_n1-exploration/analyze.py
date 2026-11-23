@@ -65,7 +65,7 @@ def auxiliary(aux):
 
 
 def analyze():
-    plan=read(HERE/'plan.json');assert (HERE/'all_cases_completion.json').exists() and sha(ROOT/'experiments/2026-11-21_d2-design/judge.py')==JUDGE_SHA256
+    plan=read(HERE/'plan.json');assert (HERE/'all_cases_completion.json').exists() and sha(ROOT/'experiments/2026-11-22_n1-design/judge.py')==JUDGE_SHA256
     assert plan['previous_gate']['SHA256']==sha(ROOT/plan['previous_gate']['path'])
     reports={job['id']:read(HERE/'accepted'/(job['id']+'.json')) for job in plan['jobs']}
     records,aux=collect(plan,reports)

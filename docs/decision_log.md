@@ -1,3 +1,5 @@
+**2026-11-23 10時 JST N1 `stop_N1`・analyze.pyの照合パスの修正**: 判定は設計3章の judge.py の出力だけ（M −.0468 t −3.06、歯止めA25・Red・Blue不成立）。analyze.py の判定式ファイルの照合がD2の判定式を指していたのは、照合で止まる側の不具合（呼ぶjudgeはN1のもの、誤判定は出ない）。release.json が analyze.py のSHAを固定しlaunchが毎回照合するので、直すと残りjobの起動が止まる。全15jobの起動・回収の後、初回のanalyze実行の前に、照合パスの1行だけを直し、release.json の amendments に旧新SHA・理由を記録した（式・閾値・記録・JUDGE_SHA256は不変）。土台は先例どおりD2、次はW2（土台D2版）。
+
 **2026-11-23 06時 JST R1 `stop_R1`**: 関門7-2（初回GPU POST前に固定）を `gate.py` で当てた結果のみ。P t −0.94・KL 0.0004（下限0.005）で不成立。2 epoch目が `--max-seconds 17000` で100/516更新で止まったのは事前に決めた6時間枠に合わせた打ち切りで、1 epoch目の終わりでも同じく不成立（P t −0.80、KL 0.0005）なので、打ち切りが判定を変えたとは読まない。学習率を上げての回し直しは「1設定だけ」の設計の外で、保留分で向きの信号も無いので行わない。規則側（N1、次は支援機の位置取り）を続ける。
 
 **2026-11-23 01時 JST R1 GPU学習の2本が最初の更新で停止（cuDNNのLSTMはeval中のbackward不可）→直して1本だけ再投稿**: 設計どおりモデルはeval()のまま学習する（BN統計を変えない）が、GPUのcuDNN LSTMはeval中のbackwardを拒む（`cudnn RNN backward can only be called in training mode`）。CPUの通し確認ではcuDNNを使わないので出なかった。学習前の保留分の評価（448陣営、T4で約11分、P≈4e-12・KL≈1.5e-10）までは正常。CUDAのときだけcuDNNを切る（PyTorch本体のLSTMはeval中でもbackward可、1層なのでLSTMのdropoutは元々効かない）。設定・データ・関門は不変。インフラ起因ではなくコードの欠陥で、学習は1更新も済んでいないので、直した1本（serial 3）を出す。GPUの消費は2本で約35分。
