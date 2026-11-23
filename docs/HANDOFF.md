@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-23 21時台 JST W2探索540完了・判定 `noninferior`（探索通過）→ 独立追試720へ**: [結果](../experiments/2026-11-23_w2-exploration/result.md)。540戦全回収・検査合格・再試行0。M +.0040（t0.58）、下限−.0100、歯止め全成立、温存17.2行/試合、例外0、1手最大1.157秒。手元の得点はほぼ不変（見込みどおり）、発射−0.9発/試合。次は独立追試720（seed 28163001〜/28164001〜）。
+
 **2026-11-23 10時台 JST W2探索540を凍結・起動（土台D2）**: [設計（固定）](../experiments/2026-11-23_w2-design/design.md)・[探索dir](../experiments/2026-11-23_w2-exploration/README.md)。judge SHA 4563f34c…、release.json で全51ファイルを固定、test_projection合格（D2・W2Dが候補ZIPと一致、相手D2は提出用ZIPと同一bytes）。controller（`python3 -B control.py`）が先頭job exploration_0 の全回収・検査（W2の24試合で温存5行/試合以上）後に残り14jobを最大5並列。期限11/28 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→独立追試720［seed 28163001〜/28164001〜］、`stop_W2`→次の案）。止まっていたら同コマンドで再開（POST済みは再POSTしない）。
 
 **2026-11-23 10時台 JST N1探索540完了・判定 `stop_N1`（N1打ち切り）**: [結果](../experiments/2026-11-23_n1-exploration/result.md)。540戦全回収・検査合格・再試行0。M −.0468（t −3.06）、下限−.0776、歯止めA25 −.112（t −3.64）・Red・Blueが不成立。仕組みは働いた（保持420行/試合、300秒の支援機高度8,911m）が、高い支援機は遠くから多く撃って当たらず（発射11.7→16.4/試合、命中率.216→.118）、撃たれやすくもなった。analyze.pyの照合パスは全job回収後・初回analyze前に直しrelease.jsonにamendmentを記録。追試は行わない。次：W2を土台D2で凍結・探索540起動。
