@@ -9,7 +9,7 @@ from common import HERE,ROOT,read,save,sha
 from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-11-23_w2-design'))
 import judge
-JUDGE_SHA256='TO_BE_FIXED'  # W2のjudge.pyを固定したときに書く（初回POST前に照合）
+JUDGE_SHA256='4563f34c9289fef587d86ad0ccdbafe1321c4841a26fcce54a96c80c6adb0c15'  # 2026-11-23に固定したW2のjudge.py（初回POST前に照合）
 
 
 def collect(plan,reports):
