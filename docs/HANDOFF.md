@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-25 03:05 JST Q1追試 先頭job合格（defence-ai980）**: 36戦全回収（631原票・25.5MB）・Host独立検査合格（36戦・36規則検査すべてpassed）。Q1差し替え83.6行/試合（Q1の24試合、基準15、最小15、探索の先頭jobは61.2）、うちD2担当37.6・離れていく航跡40.9・自機MWS中6.9、護衛で残した48.1行/試合。invalid・boundary 0（全規則）、1手最大.625秒、RSS 1.09GB、Notebook 5,342秒。controllerが残り19jobを最大5並列で自動処理中（confirmation_1受付待ち）。
+
 **2026-11-25 01時台 JST Q1探索540完了・判定 `noninferior`（探索通過）→ 独立追試720を凍結・起動**: [結果](../experiments/2026-11-24_q1-exploration/result.md) / [追試dir](../experiments/2026-11-24_q1-confirmation/README.md)。540戦全回収・検査合格・再試行0。M +.0063（t0.66）、下限−.0129、歯止め全成立（B26 +.021、A25 −.006、H対W2 +.005）、Q1差し替え61.6行/試合、例外0、1手最大1.166秒。発射−1.5発/試合、命中率+.03（K +.0253 t5.09）、勝ちの数は同じ。追試は探索dirと同一コード・同一凍結ZIP（46ファイルをcmp）、違うのは stage.py（confirmation、60unit、20job）・clock.json（12/01 23:59 JST）・README・plan だけ。seed 28173001〜/28174001〜。controller（`python3 -B control.py`）が先頭job confirmation_0 合格後に残り19jobを最大5並列、約14時間。完了は`all_cases_completion.json`→`python3 -B analyze.py`（最終＝探索と追試の弱いほう。`superior`／`noninferior`→Q1実ZIP7［seed 28176001〜007］、`stop_Q1`→次の案）。止まっていたら同コマンドで再開。
 
 **2026-11-24 19:15 公開同時比較パッチ回収（W2／S1a、W2投稿後の初回）**: [結果](../experiments/2026-11-24_public-compare-w2-patch/result.md)。W2 1677.16（6勝2敗・8戦）、S1a 1607.70（60勝77敗1分・138戦）、差+69.5。前回以降のS1aは+5戦で2勝3敗。W2の掲載明細の長い試合（≥300 step）は5勝3敗（D2期は8勝12敗）。W2は30戦未満で判定保留、下回る兆候なし。
