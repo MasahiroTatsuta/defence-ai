@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-24 10時台 JST W2実ZIP7を起動（先頭job defence-ai963 受付済み）**: [設計・合否](../experiments/2026-11-24_w2-zip7/design.md)。提出用ZIP `experiments/2026-11-24_w2-zip7/learnerr0_w2_v120_20261124_candidate.zip`（SHA dd6683f4…、4,583,799bytes/21flat、Git対象外。D2提出ZIPとの差は s1_adapter/s1_arm と n1_reference（旗off）・w2_reference の追加）。7条件、seed 28166001〜007、1戦→6戦、期限11/27 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`→公開比較・提出枠の候補（ユーザー判断）。止まっていたら`python3 -B control.py`で再開。
+
 **2026-11-24 10時台 JST W2独立追試720完了・追試 `noninferior`、最終 `noninferior`（W2通過）**: [結果](../experiments/2026-11-23_w2-confirmation/result.md)。720戦全回収・検査合格・再試行0。M +.0065（t1.32）、下限−.0034、歯止め全成立（H対D2 +.015）、温存16.7行/試合、1手最大1.135秒。次はW2実ZIP7（seed 28166001〜007）。
 
 **2026-11-23 21時台 JST W2独立追試720を凍結・起動**: [追試dir](../experiments/2026-11-23_w2-confirmation/README.md)。探索dirと同一コード・同一凍結ZIP（cmpで確認）、違うのは stage.py（confirmation、60unit、20job）・clock.json（11/30 23:59 JST）・README・plan だけ。seed 28163001〜/28164001〜。controller（`python3 -B control.py`）が先頭job confirmation_0 合格後に残り19jobを最大5並列、約13時間。完了は`all_cases_completion.json`→`python3 -B analyze.py`（最終＝探索と追試の弱いほう。`superior`／`noninferior`→W2実ZIP7［seed 28166001〜007］、`stop_W2`→次の案）。止まっていたら同コマンドで再開。
