@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "deploy": {
+    "W2_base": {
+      "cases": 8480,
+      "changed": 1966,
+      "changed_under_mws": 694,
+      "changed_assigned": 820,
+      "changed_after_w2_kept": 1966,
+      "kept_escort": 472,
+      "kept_fast": 554,
+      "kept_after_w2_hold": 1376,
+      "closing_bins": {
+        "<0": 504,
+        "0-150": 870,
+        "150-300": 592,
+        "300-450": 282,
+        ">=450": 272
+      },
+      "strikers": 1696,
+      "reaches_output": 1966
+    },
+    "W2_with_N1_hold_flag": {
+      "cases": 8480,
+      "changed": 1966,
+      "changed_under_mws": 694,
+      "changed_assigned": 820,
+      "changed_after_w2_kept": 1966,
+      "kept_escort": 472,
+      "kept_fast": 554,
+      "kept_after_w2_hold": 1376,
+      "closing_bins": {
+        "<0": 504,
+        "0-150": 870,
+        "150-300": 592,
+        "300-450": 282,
+        ">=450": 272
+      },
+      "strikers": 1696,
+      "reaches_output": 1966
+    }
+  },
+  "mutants": {
+    "CLOSING_MIN=150": "detected",
+    "CLOSING_MIN=450": "detected",
+    "no escort exemption": "detected",
+    "strikers too": "detected",
+    "horizontal closing": "detected",
+    "skip D2 assigned": "detected"
+  },
+  "flag_off_equal_to_W2_adapter_cases": 4224,
+  "reference_unit_checks": 21,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "s1_p1_w1_d2_n1_w2_reference_bytes_equal_W2": true,
+  "track_truth_not_referenced_in_submission_modules": true,
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "a0a2ec7d8b9c550ad6f17fc0f0fb1602df25fd9c3b39b376e63f8438b088c070",
+    "test_agent.py": "ae4ea8a4fd067af7e4e3c1abde099e5e4d5dd831663dc6cb8fb5a36d4171548d",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/s1_adapter.py": "e5a3ecdad687b7dcd607ddf060b523147c9c91247d9a73244cd41bcfe0b942a2",
+    "helpers/s1_arm.py": "f0d1b575c89a3a2456f33824123c44707518c4a72d3d9d68642a107f42bb8162"
+  }
+}
