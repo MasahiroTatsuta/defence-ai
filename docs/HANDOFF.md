@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-24 15時 JST Q1探索540を凍結・起動（土台W2）**: [設計（固定）](../experiments/2026-11-24_q1-design/design.md)・[実装](../experiments/2026-11-24_q1-source/README.md)・[探索dir](../experiments/2026-11-24_q1-exploration/README.md)。Q1＝W2＋支援機は、護衛でない航跡への接近速度（3次元）が300m/s未満なら target を0（D2担当でも）。根拠：支援機のその区分の弾は命中.000〜.002（4,195発）、40km未満でも.020対.254。護衛の航跡は遅くても.35当たるので例外。見込み差し替え59.9行/試合・直後の弾2.4発/試合。judge SHA 9af41679…（検査31項目）、仕組みの確認15行/試合。seed 28171001〜/28172001〜（217個、193,641ファイルで監査・予約）。手元検査：deploy 8,480通り×2・変異6種検出、実記録の検査器照合（違反8種拒否、見込み65.5行/試合）、projection合格、release.json 53ファイル。controller（`python3 -B control.py`）が先頭job exploration_0 合格後に残り14jobを最大5並列。期限11/29 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→独立追試720［seed 28173001〜/28174001〜］、`stop_Q1`→次の案）。止まっていたら同コマンドで再開。
+
 **2026-11-24 13:50 JST 提出枠②をD2→W2へ入れ替え（ユーザー投稿）**: [記録](../experiments/2026-11-24_public-compare-w2/result.md)。公開2枠は①S1a ②W2。W2が30戦以上たまったらパッチ回収で同期間のS1aと比べる。
 
 **2026-11-24 公開同時比較パッチ回収（D2／S1a、ユーザーが②をW1→D2へ入れ替え後の初回）**: [結果](../experiments/2026-11-24_public-compare-patch/result.md)。D2 1619.94（8勝9敗1分・18戦）、S1a 1612.82（58勝74敗1分・133戦）、差+7.1。同期間の勝率はD2 44.4%・S1a 66.7%（S1aは前回以降+15戦、−1.3SE）。D2は30戦未満で判定保留。掲載明細のD2長い試合（≥300step）8勝12敗はW2の狙いと同じ型。②をD2→W2へ替える時期はユーザー判断。
