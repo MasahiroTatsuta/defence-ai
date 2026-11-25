@@ -103,3 +103,5 @@
 2026-11-22 D2（W1＋通過阻止の担当を侵入航跡ごとに近い順2機）: 探索540 noninferior・独立追試720 superior（最終noninferior、対W1）、v1.2.0実ZIP7戦合格、learnerr0_d2_v120_20261122_experimental.zip、SHA 6e06408b4386ddbbb245ef177041a6bb1fee3bdceea58847c7f01568c47983a7、4571494bytes/19flat。提出枠②をW1からD2に替える案（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
 
 2026-11-24 W2（D2＋支援機の弾温存：担当でない間、残り2発以下なら護衛でも侵入航跡でもない航跡へ撃たない）: 探索540 noninferior・独立追試720 noninferior（最終noninferior、対D2）、v1.2.0実ZIP7戦合格、learnerr0_w2_v120_20261124_experimental.zip、SHA dd6683f4da3409c076f73f61b46c6750b4e2bc84b6739fc948b36dc0949b05ec、4583799bytes/21flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
+
+2026-11-25 Q1（W2＋支援機の接近速度の規律：護衛でない航跡への接近が300m/s未満なら撃たない）: 探索540 noninferior・独立追試720 noninferior（最終noninferior、対W2）、v1.2.0実ZIP7戦合格、learnerr0_q1_v120_20261125_experimental.zip、SHA 5a4cd865f78d0647f683228d3a2348d18d0d2899cdb69035c467767728bb00a1、4589913bytes/22flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。

@@ -4,6 +4,10 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-25 14:15 JST Q1実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-25_q1-zip7/result.md)。`learnerr0_q1_v120_20261125_experimental.zip`（SHA 5a4cd865…00a1、4,589,913bytes/22flat）。7戦error0、1手最大.609秒/RSS 1.09GB、規則全行合格（Q1差し替え448行）。提出枠の案（ユーザー判断）：②W2→Q1（W2の公開30戦を待つ案Aか、すぐ替える案B）。
+
+**2026-11-25 14時 JST 次の案の診断：負け試合で自軍護衛の周りに誰もいない（新対戦0）**: [診断](../experiments/2026-11-25_late-defense-diagnostic/README.md)。2,520陣営試合。支援機は時間とともに前へ出る（護衛から最寄り85km→208km（600〜900秒）、x≈+98km、残弾2）。600秒以上の負け233のうち65%は最後の180秒に護衛近くの相手を一度も観測せず、弾のある支援機が護衛60km以内にいたのは11%。勝ち試合でも5〜7%。戻すのでは間に合わない（200km≈11分）ので、1機を護衛の前方に留める守りを設計する。手元は900秒以上が約4%なので、規則を絞るか長い試合の相手を加えるかを設計で決める。
+
 **2026-11-25 13:43 JST Q1実ZIP7を起動（先頭job defence-ai1000 受付済み）**: [設計・合否](../experiments/2026-11-25_q1-zip7/design.md)。提出用ZIP `experiments/2026-11-25_q1-zip7/learnerr0_q1_v120_20261125_candidate.zip`（SHA 5a4cd865…、4,589,913bytes/22flat、Git対象外。W2提出ZIPとの差は s1_adapter/s1_arm と q1_reference の追加）。q1_source.zipは探索・追試とbytes一致。7条件、seed 28176001〜007、1戦→6戦、期限11/28 23:59 JST。手元検査 test_projection・test_analyze（17項目）合格、release.json 52ファイル。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`→公開比較・提出枠の候補（ユーザー判断）。止まっていたら`python3 -B control.py`で再開。
 
 **2026-11-25 13:30 JST Q1独立追試720完了・追試 `noninferior`、最終 `noninferior`（Q1通過）→ Q1実ZIP7へ**: [結果](../experiments/2026-11-24_q1-confirmation/result.md)。720戦全回収・検査合格・再試行0。M +.0034（t0.46）、下限−.0116、歯止め全成立（B26 +.009、A25 −.007、H対W2 +.006）、Q1差し替え65.4行/試合、例外0、1手最大1.034秒。発射−1.9発/試合、命中率+.03〜.04（K +.0365 t9.36）、勝ちの数はほぼ同じ（A25 −4）。長い試合は少なく効果は手元で見えない。次はQ1実ZIP7（seed 28176001〜007）。
