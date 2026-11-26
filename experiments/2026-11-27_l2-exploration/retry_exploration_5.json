@@ -1,0 +1,37 @@
+{
+ "status": "same_conditions_retry_after_platform_stall",
+ "job": "exploration_5",
+ "failed_attempt": "runs/exploration_5_01",
+ "kernel": "masahirotatsuta/defence-ai1022",
+ "remote_status": "error",
+ "failed_match": "exploration_J05_U16_G_S_B26_Red_L2_normal",
+ "cause": {
+  "step": 11,
+  "elapsed_time_s": 30.0,
+  "red_team_action_seconds": 3.0004670540001825,
+  "usual_seconds": "0.17-0.24 in the same match; 0.17 for the paired Q1 match at the same step",
+  "chain": "policy step exceeded the official 3.0 s → fight.py step_foward TimeOut fallback samples the action space (numpy int64) → s1_probe.clone json.dumps TypeError → agent.deploy failed → simulator std::exception → Notebook error"
+ },
+ "L2_logic_involved": false,
+ "reasons": [
+  "the paired Q1 and L2 legal rows are identical up to t=27 s (40 rows); before 630 s L2 only compares the elapsed time",
+  "accepted 144 matches (4 jobs) max action 0.904 s; earlier experiments had single-step outliers 1.98-2.36 s",
+  "12 matches of unit 15 completed before the failure but are not counted: the whole job is re-run with the same cards/seeds and accepted only as a full job"
+ ],
+ "not_changed": [
+  "Agent/candidate ZIP bytes",
+  "Notebook/measurement code (release.json)",
+  "seeds 28191016/28192016-18",
+  "3.0 s / 7.5 GiB limits",
+  "judge"
+ ],
+ "retry_budget": {
+  "max_retries": 2,
+  "used_after_this": 1
+ },
+ "evidence_sha256": {
+  "exploration_J05_U16_G_S_B26_Red_L2_normal/match.log": "237c2d81d1a5a2ee431d334c446c959c55c5cb46fdd80a842584efb8cecfabc3",
+  "exploration_J05_U16_G_S_B26_Red_L2_normal/metrics.json": "9b7b45e8633b916eba283f44a8943b9d63ce84aa9c89bd974e46e059b67e6e53",
+  "exploration_J05_U16_G_S_B26_Red_Q1_normal/metrics.json": "0badcb6ad38ef5612e208c05fd60397c30c305406b59f1793159a32246fe4a53"
+ }
+}
