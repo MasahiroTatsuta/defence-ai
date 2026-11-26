@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-26 L1探索540を凍結・起動（土台Q1）**: [設計（固定）](../experiments/2026-11-25_l1-design/design.md)・[実装](../experiments/2026-11-26_l1-source/README.md)・[探索dir](../experiments/2026-11-26_l1-exploration/README.md)。L1＝Q1＋弾のある支援機のうち自軍護衛＋(40km,0)に最も近い1機（守り役）は、そこから15km超ならturnをそこへ向ける（D2担当・自機MWS中は変えない）。judge SHA 841c2527…（検査38項目）、仕組みの確認は差し替え10行/試合以上と300秒以降の最寄り距離の中央値30km以下（土台107km）。seed 28181001〜/28182001〜（217個、209,819ファイルで監査・予約）。手元検査：deploy 16,632通り×2・変異10種検出、実記録の検査器照合（違反12種拒否、見込み150行/試合）、projection合格、release.json 54ファイル。controller（`python3 -B control.py`）が先頭job exploration_0 合格後に残り14jobを最大5並列。期限12/02 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→独立追試720［seed 28183001〜/28184001〜］、`stop_L1`→次の案）。止まっていたら同コマンドで再開。
+
 **2026-11-26 提出枠②をW2→Q1へ入れ替え（ユーザー投稿）・Q1の公開初回値**: [記録](../experiments/2026-11-26_public-compare-q1/result.md)。Q1の最初のLB 1709.73（戦数未照合、投稿直後の値は±100程度揺れるので判定に使わない）。②をQ1にする根拠は手元の探索・追試（W2に対しnoninferior）。Q1が30戦以上たまったらパッチ回収で同期間のS1aと比べる。
 
 **2026-11-26 公開同時比較パッチ回収（W2／S1a、09:04 JSTまで、W2投稿後の3回目）**: [結果](../experiments/2026-11-26_public-compare-w2-patch/result.md)。W2 1625.06（11勝17敗・28戦）、S1a 1605.24（65勝91敗2分・158戦）、差+19.8（前回+26.1）。前回以降の10戦はW2 2勝8敗・S1a 1勝9敗（両方とも負け越し）。掲載明細の長い試合（≥300 step、5回分50件）はW2・S1aとも12勝26敗。W2は30戦まであと2戦で判定保留、下回る兆候なし。
