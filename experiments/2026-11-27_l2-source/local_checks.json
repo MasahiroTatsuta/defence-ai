@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "sweep": {
+    "Q1_base": {
+      "cases": 133056,
+      "before": 66528,
+      "after": 66528,
+      "l1_applied_after": 2352,
+      "turn_changed_after": 1712,
+      "before_kept": 66528
+    },
+    "Q1_with_N1_hold_flag": {
+      "cases": 133056,
+      "before": 66528,
+      "after": 66528,
+      "l1_applied_after": 2352,
+      "turn_changed_after": 1712,
+      "before_kept": 66528
+    }
+  },
+  "deploy": {
+    "cases": 144,
+    "changed_reaches_output": 12,
+    "changed": 12
+  },
+  "mutants": {
+    "switch at 627 s": "detected",
+    "switch at 633 s": "detected",
+    "no time gate": "detected",
+    "gate reversed": "detected",
+    "strict at 630 s": "detected",
+    "always before": "detected"
+  },
+  "flag_equal_cases": {
+    "GUARD_AFTER_S=None equals L1": 19008,
+    "GUARD_STATION=false equals Q1": 19008
+  },
+  "reference_unit_checks": 12,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "s1_p1_w1_d2_n1_w2_q1_reference_bytes_equal_Q1": true,
+  "l1_reference_bytes_equal_L1": true,
+  "track_truth_not_referenced_in_submission_modules": true,
+  "enemy_tracks_not_used_by_L2_gate": true,
+  "switch_time_s": 630.0,
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "cdb644bf4f6bdc5233292fce95237e5faec5f4a567e983e214d32291ba274d18",
+    "test_agent.py": "98604727ab88900aebfe71b533881d44412d03b8815d7e9b00ab153dc0b0b573",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/s1_adapter.py": "071d13f9da702a5f95102d98b6e723e120890e5e4d6921f28f52280dd099ab55",
+    "helpers/s1_arm.py": "e418be344a3897bd7d805ecab62bdbcaead4938ac74a408716713c74799a50a3"
+  }
+}

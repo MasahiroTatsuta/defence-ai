@@ -84,7 +84,7 @@ def main():
         b=analyze.auxiliary(far);assert b['mechanism_by_arm']['L2']['closing_median_km']==5.0 and not analyze.judge.judge_stage(records,PHASE,mech(b))['mechanism_closing_ok']
         assert raises(analyze.judge.judge_stage,records,PHASE,mech(a,1))   # Gの組の切り替え前の食い違い → 判定しない
         early=copy.deepcopy(aux)
-        for x in early[:1]:x['rules']['l2_applied_before_switch']=1
+        next(x for x in early if x['card']['variant']=='L2')['rules']['l2_applied_before_switch']=1
         assert raises(analyze.judge.judge_stage,records,PHASE,mech(analyze.auxiliary(early)))
         broken=copy.deepcopy(reports);broken[jobs[0]['id']]['checks'][0]['scores']={'Red':0.5,'Blue':0.5}
         assert raises(analyze.collect,plan,broken)
