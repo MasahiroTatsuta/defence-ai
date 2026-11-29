@@ -14,13 +14,13 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 | W1 | 突破役は残り2発以下なら護衛以外を撃たない | +.025（[追試](experiments/2026-11-20_w1-confirmation/result.md)） | `learnerr0_w1_v120_20261121_experimental.zip` | 1603（38戦） |
 | D2 | 迎撃の担当を侵入航跡ごとに近い順2機に | +.018（[追試](experiments/2026-11-21_d2-confirmation/result.md)、探索は +.003） | `learnerr0_d2_v120_20261122_experimental.zip` | 1620（18戦） |
 | W2 | 支援機も担当でない間は残り2発以下で護衛以外を撃たない | +.007（[追試](experiments/2026-11-23_w2-confirmation/result.md)） | `learnerr0_w2_v120_20261124_experimental.zip` | 1625（28戦） |
-| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1642（58戦） |
+| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1642（63戦） |
 | L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1601（28戦） |
-| E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1568（初回値・戦数未照合） |
+| E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1519（8戦、[回収](experiments/2026-11-30_public-compare-e1-patch/result.md)） |
 
 - 判定はすべて最終 `noninferior` 以上（S1aは経路A）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
 - 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
-- **提出2枠：** ユーザーが11/30にE1を投稿（案どおりなら①E1 ②Q1、未照合）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる。投稿と枠の選択はユーザーが行う。
+- **提出2枠：** ①E1 ②Q1（ユーザーが11/30に①L2をE1へ替えたことをパッチ回収の原票で確認）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる。投稿と枠の選択はユーザーが行う。
 - **実行中：** Q2（E1＋突破役も、護衛でない航跡への接近速度が300m/s未満なら撃たない）の探索540。先頭job exploration_0 は 11/30 06:05 JST に全回収・独立検査に合格（Q2差し替え24.2行/試合、基準5、例外0、1手最大.711秒）。残り14jobをcontrollerが最大5並列で処理中、期限12/06 23:59 JST。[診断](experiments/2026-11-30_e1-shot-diagnostic/README.md) / [設計](experiments/2026-11-30_q2-design/design.md) / [実装](experiments/2026-11-30_q2-source/README.md) / [探索dir](experiments/2026-11-30_q2-exploration/README.md)
 - **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
 - **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
