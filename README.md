@@ -2,22 +2,29 @@
 
 ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開リポジトリ）。最終ZIPの凍結は2026-12-15 23:59、締切は12/18 23:59。
 
-## 現在地（2026-11-22）
+## 現在地（2026-11-30）
 
-学習済みのNN（R0）を土台に、合法な観測だけを使う規則を1つずつ足し、毎回「探索540戦 → 独立追試720戦 → 実ZIP7戦」の同じ作法で確かめてから採用しています。
+学習済みのNN（R0）を土台に、合法な観測だけを使う規則を1つずつ足し、毎回「探索540戦 → 独立追試720戦 → 実ZIP7戦」の同じ作法で確かめてから採用しています。各段は1つ上の段に規則を1つ足したものです。
 
-| 段 | 中身 | 手元の判定 | 提出用ZIP（`submissions/`） | 公開の点（ユーザー提供） |
+| 段 | 足した規則 | 手元の判定（1つ上の段との差、追試） | 提出用ZIP（`submissions/`） | 公開の点（ユーザー提供・パッチ回収） |
 |---|---|---|---|---|
 | R0 | 学習済みNNのみ | 基準 | `learnerr0_v120_20261112_ready.zip` | 約1545 |
-| S1a | 突破役1機を相手護衛の予測会合点へ向ける | R0比 +.12（[追試](experiments/2026-11-15_s1-confirmation/result.md)） | `learnerr0_s1a_v120_20261115_experimental.zip` | 1579（93戦） |
-| P1 | 自陣へ入る相手機ごとに最寄りの支援機1機が迎撃 | S1a比 +.026（[追試](experiments/2026-11-19_p1-confirmation/result.md)） | `learnerr0_p1_v120_20261120_experimental.zip` | 1658（18戦） |
-| W1 | 突破役は残り2発以下なら護衛以外を撃たない | P1比 +.025（[追試](experiments/2026-11-20_w1-confirmation/result.md)、[実ZIP7](experiments/2026-11-20_w1-zip7/result.md)） | `learnerr0_w1_v120_20261121_experimental.zip` | 1627（13戦、[比較](experiments/2026-11-21_public-compare-patch-2/result.md)） |
+| S1a | 突破役1機を相手護衛の予測会合点へ向ける | +.12（[追試](experiments/2026-11-15_s1-confirmation/result.md)） | `learnerr0_s1a_v120_20261115_experimental.zip` | 1593（188戦） |
+| P1 | 自陣へ入る相手機ごとに最寄りの支援機1機が迎撃 | +.026（[追試](experiments/2026-11-19_p1-confirmation/result.md)） | `learnerr0_p1_v120_20261120_experimental.zip` | 1658（18戦） |
+| W1 | 突破役は残り2発以下なら護衛以外を撃たない | +.025（[追試](experiments/2026-11-20_w1-confirmation/result.md)） | `learnerr0_w1_v120_20261121_experimental.zip` | 1603（38戦） |
+| D2 | 迎撃の担当を侵入航跡ごとに近い順2機に | +.018（[追試](experiments/2026-11-21_d2-confirmation/result.md)、探索は +.003） | `learnerr0_d2_v120_20261122_experimental.zip` | 1620（18戦） |
+| W2 | 支援機も担当でない間は残り2発以下で護衛以外を撃たない | +.007（[追試](experiments/2026-11-23_w2-confirmation/result.md)） | `learnerr0_w2_v120_20261124_experimental.zip` | 1625（28戦） |
+| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1642（58戦） |
+| L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1601（28戦） |
+| E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1568（初回値・戦数未照合） |
 
-- **提出2枠の案：** ①S1a ②W1（投稿と枠の選択はユーザーが行う）。
-- **実行中：** D2（P1の迎撃担当を近い順2機に）の独立追試720。探索540は `noninferior`（W1比 +.003、ほぼ0）。[設計](experiments/2026-11-21_d2-design/design.md) / [探索結果](experiments/2026-11-21_d2-exploration/result.md) / [追試dir](experiments/2026-11-21_d2-confirmation/README.md)
-- **並行：** 再学習R1（手元の4,981試合・334万手番の記録を使うオフライン微調整、GPU利用はユーザー承認済み）。台帳・学習コード・手元の小さな検査まで。[設計案](experiments/2026-11-21_gpu-retrain/design.md) / [データ台帳](experiments/2026-11-22_r1-data/README.md)
-- **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。次の規則案は、乱択のまま残る支援機の高度保持・位置取り。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
-- **見通し：** 規則の1段は公開で+15〜30点程度。1800点以上はNN側の改善が要る。[見積もり](experiments/2026-11-21_next-design/design.md)
+- 判定はすべて最終 `noninferior` 以上（S1aは経路A）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
+- 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
+- **提出2枠：** ユーザーが11/30にE1を投稿（案どおりなら①E1 ②Q1、未照合）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる。投稿と枠の選択はユーザーが行う。
+- **実行中：** Q2（E1＋突破役も、護衛でない航跡への接近速度が300m/s未満なら撃たない）の探索540。先頭job exploration_0 は 11/30 06:05 JST に全回収・独立検査に合格（Q2差し替え24.2行/試合、基準5、例外0、1手最大.711秒）。残り14jobをcontrollerが最大5並列で処理中、期限12/06 23:59 JST。[診断](experiments/2026-11-30_e1-shot-diagnostic/README.md) / [設計](experiments/2026-11-30_q2-design/design.md) / [実装](experiments/2026-11-30_q2-source/README.md) / [探索dir](experiments/2026-11-30_q2-exploration/README.md)
+- **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
+- **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
+- **見通し：** 規則の1段は手元で+.003〜+.03、公開ではぶれの中。1800点以上はNN側の改善が要る見込み。[見積もり](experiments/2026-11-21_next-design/design.md)
 
 ## 再開するとき
 
@@ -48,6 +55,8 @@ python3 tools/handoff_status.py --verify-local
 | `kaggle_nb/` / `tools/` | Kaggleの実行・監視・回収、状態確認・退避の道具 |
 | `submissions/` | 提出用ZIP（Git対象外、SHAは各実験の `result.md` と `submissions/log.md`） |
 | GitHub Release `archive-2026-09` / `archive-2026-10` | 9〜10月の回収原票（Git対象外、約14.4GiB）。台帳とseed索引は[experiments/2026-11-21_cold-archive](experiments/2026-11-21_cold-archive/README.md) |
+| GitHub Release `runs-2026-11-24` / `runs-2026-11-26` | N1・W2・Q1・L1の回収原票・凍結ZIP・提出ZIP（台帳は[11-24](experiments/2026-11-24_run-archive/README.md)・[11-26](experiments/2026-11-26_run-archive/README.md)） |
+| GitHub Release `r1-data-v1` | R1の学習データ（4,981試合、台帳は[experiments/2026-11-22_r1-data](experiments/2026-11-22_r1-data/README.md)） |
 
 - 重み・提出ZIP・回収原票などの大きいファイルはGitに入れない。2GB未満のZIPに分けてGitHub Releaseへ置き、SHAの台帳だけをGitに入れる（`tools/cold_archive.py`）。
 - 実装・試験・提出ZIP作成などの一区切りごとに、commitしてpushする（[AGENTS.md](AGENTS.md)）。APIトークンなどの秘密情報はコミットしない。
