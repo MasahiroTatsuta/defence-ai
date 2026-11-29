@@ -4,6 +4,8 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-11-30 公開同時比較パッチ回収（L2／Q1、01:48 JSTまで、L2投稿後の3・4回目）**: [結果](../experiments/2026-11-30_public-compare-l2-patch/result.md)。L2 1600.61（13勝15敗・28戦）、Q1 1641.52（30勝28敗・58戦）、差−40.9（前回−72.3）。同じ期間（11/29 10:25→11/30 01:48）はL2 4勝6敗・Q1 3勝7敗、L2投稿以降の20戦ずつではL2 8勝12敗・Q1 9勝11敗でほぼ同じ。掲載明細の300 step以上はL2 4勝12敗（長い試合の負けは減っていない）。L2は30戦まであと2戦で判定保留。E1はまだ未投稿と読む。枠の案は不変（①L2→E1、②Q1、ユーザー判断）。
+
 **2026-11-30 00:26 JST E1実ZIP7合格・提出用ZIPをsubmissions/とDesktopへ複製**: [結果](../experiments/2026-11-29_e1-zip7/result.md)。`learnerr0_e1_v120_20261129_experimental.zip`（SHA e1dc7aa3…2c9c、4,605,776bytes/25flat）。7戦error0、1手最大.865秒/RSS 1.10GB、規則全行合格（E1差し替え591行）。提出枠の案（ユーザー判断）：①L2をE1に替え、2枠をE1とQ1にする（E1はL2＋1規則で手元ではL2以上、L2は公開18戦でQ1を上回る兆候なし）。次は次の改善案の診断・設計（凍結12/15まで改善を続ける）。
 
 **2026-11-30 00時台 JST E1実ZIP7を凍結・起動**: [設計・合否](../experiments/2026-11-29_e1-zip7/design.md)。提出用ZIP `experiments/2026-11-29_e1-zip7/learnerr0_e1_v120_20261129_candidate.zip`（SHA e1dc7aa3…2c9c、4,605,776bytes/25flat、Git対象外。L2提出ZIPとの差は s1_adapter・s1_arm と e1_reference の追加）。e1_source.zipは探索・追試とbytes一致。7条件、seed 28206001〜007、1戦→6戦、期限12/04 23:59 JST。手元検査 test_projection・test_analyze（22項目）合格、release.json 57ファイル。先頭job actual_ZIP_0 は defence-ai1090 として 11/29 23:49 JST に受付。完了は`all_cases_completion.json`→`python3 -B analyze.py`→合格なら`python3 -B export.py`→提出枠の案（ユーザー判断）。止まっていたら`python3 -B control.py`。
