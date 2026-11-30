@@ -21,7 +21,7 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 - 判定はすべて最終 `noninferior` 以上（S1aは経路A）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
 - 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
 - **提出2枠：** ①E1 ②Q1（ユーザーが11/30に①L2をE1へ替えたことをパッチ回収の原票で確認）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる。投稿と枠の選択はユーザーが行う。
-- **実行中：** Q2（E1＋突破役も、護衛でない航跡への接近速度が300m/s未満なら撃たない）の独立追試720。探索540は `noninferior`（E1比 +.003、ほぼ0、下限−.011）。期限12/08 23:59 JST。[診断](experiments/2026-11-30_e1-shot-diagnostic/README.md) / [設計](experiments/2026-11-30_q2-design/design.md) / [探索結果](experiments/2026-11-30_q2-exploration/result.md) / [追試dir](experiments/2026-11-30_q2-confirmation/README.md)
+- **実行中：** Q2（E1＋突破役も、護衛でない航跡への接近速度が300m/s未満なら撃たない）の実ZIP7。探索 `noninferior`（+.003）・追試 `noninferior`（−.003、下限−.017）で最終 `noninferior`、手元の効果はほぼ0。[診断](experiments/2026-11-30_e1-shot-diagnostic/README.md) / [設計](experiments/2026-11-30_q2-design/design.md) / [探索結果](experiments/2026-11-30_q2-exploration/result.md) / [追試結果](experiments/2026-11-30_q2-confirmation/result.md)
 - **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
 - **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
 - **見通し：** 規則の1段は手元で+.003〜+.03、公開ではぶれの中。1800点以上はNN側の改善が要る見込み。[見積もり](experiments/2026-11-21_next-design/design.md)
