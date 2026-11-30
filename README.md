@@ -17,11 +17,12 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 | Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1642（63戦） |
 | L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1601（28戦） |
 | E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1519（8戦、[回収](experiments/2026-11-30_public-compare-e1-patch/result.md)） |
+| Q2 | 突破役も接近速度300m/s未満の航跡（護衛を除く）を撃たない | −.003（[追試](experiments/2026-11-30_q2-confirmation/result.md)、探索は +.003） | `learnerr0_q2_v120_20261130_experimental.zip` | 未投稿（控え） |
 
 - 判定はすべて最終 `noninferior` 以上（S1aは経路A）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
 - 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
 - **提出2枠：** ①E1 ②Q1（ユーザーが11/30に①L2をE1へ替えたことをパッチ回収の原票で確認）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる。投稿と枠の選択はユーザーが行う。
-- **実行中：** Q2（E1＋突破役も、護衛でない航跡への接近速度が300m/s未満なら撃たない）の実ZIP7。探索 `noninferior`（+.003）・追試 `noninferior`（−.003、下限−.017）で最終 `noninferior`、手元の効果はほぼ0。[診断](experiments/2026-11-30_e1-shot-diagnostic/README.md) / [設計](experiments/2026-11-30_q2-design/design.md) / [探索結果](experiments/2026-11-30_q2-exploration/result.md) / [追試結果](experiments/2026-11-30_q2-confirmation/result.md)
+- **次：** 次の改善案の診断・設計。Q2は実ZIP7まで合格したが手元の効果はほぼ0（[実ZIP7](experiments/2026-11-30_q2-zip7/result.md)）。Q1以降の4段（L2・E1・Q2）は手元の差がどれもほぼ0なので、次は勝ちの数を動かす別の型を探す。
 - **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
 - **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
 - **見通し：** 規則の1段は手元で+.003〜+.03、公開ではぶれの中。1800点以上はNN側の改善が要る見込み。[見積もり](experiments/2026-11-21_next-design/design.md)
