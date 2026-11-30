@@ -8,3 +8,8 @@
 - 進め方：先頭job `exploration_0` の全回収・Host独立検査（規則の全行再計算、例外0、Q2の24試合で差し替え平均5行以上）に合格してから、残り14jobを最大5並列。期限12/06 23:59 JST。
 - 判定（`analyze.py`）：`judge_stage(records,'exploration',Q2の差し替え行/試合)`。補助集計：公式の発射数・命中数・命中率、勝ちの点、900秒以上の試合、Q2の差し替え（離れていく航跡・自機MWS中）、E1・Q1の差し替え。
 - 実行・再開：`python3 -B control.py`（POST済みは再POSTしない）。完了は `all_cases_completion.json` → `python3 -B analyze.py`（`superior`／`noninferior` → 独立追試720、`stop_Q2` → 次の案）。異常は `live/error.json`／`post_error.json`。回収の停止は凍結外の `tools/recovery_stall_watch.py` でも見張る。
+
+## exploration_11 の回収の停止と取り直し（2026-11-30）
+- 回収が 11/30 03:09 UTC に631原票のうち80ファイルで止まった。原因はE1探索 exploration_4 と同じで、Kaggleの metadata の `lastRunTime` が保存済みの値と違い `refuse overwrite of original API snapshot` で止まった。凍結外の見張り `tools/recovery_stall_watch.py` が30分で通知した。
+- 途中の原票は消さずに `runs/exploration_11_01/job01/recovered_interrupted_20261130T0309Z` へ退避した（エラー記録は `recovery_error_lastRunTime_20261130T0309Z.json`）。controllerが同じ版を取り直し、全631原票を回収、Host独立検査に合格した（03:46 UTC）。
+- 照合（`compare_interrupted.py` → `runs/exploration_11_01/job01/interrupted_recovery_compare.json`）：退避した75ファイルはすべて取り直し側とbytes一致、API snapshot は `lastRunTime` 以外の全項目一致、取り直し側は掲載626ファイルすべて。対戦の再POST・seed・コードの変更はない。

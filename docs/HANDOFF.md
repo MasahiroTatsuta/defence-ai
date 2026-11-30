@@ -6,7 +6,7 @@
 
 **2026-11-30 公開同時比較パッチ回収（E1／Q1、07:36 JSTまで、E1投稿後の初回）**: [結果](../experiments/2026-11-30_public-compare-e1-patch/result.md)。原票がE1・Q1なので2枠は①E1 ②Q1と確認（投稿時刻未照合）。E1 1519.16（4勝4敗・8戦）、Q1 1642.00（33勝30敗・63戦）、差−122.8。前回以降のQ1は+5戦で3勝2敗。掲載明細の300 step以上はE1 0勝4敗・Q1 5勝5敗。E1は30戦未満で判定保留（投稿直後の揺れの範囲）。
 
-**2026-11-30 06:05 JST Q2探索 先頭job合格（defence-ai1092）**: 36戦全回収（631原票）・Host独立検査合格。Q2差し替え24.2行/試合（Q2の24試合、基準5、見込み19.9〜21.5）、q2_invalid 0、1手最大.711秒、RSS 1.08GB、Notebook 8,121秒。controllerが残り14jobを最大5並列で自動処理中（exploration_1〜5受付済み）。
+**2026-11-30 06:05 JST Q2探索 先頭job合格（defence-ai1092）**: 36戦全回収（631原票）・Host独立検査合格。Q2差し替え24.2行/試合（Q2の24試合、基準5、見込み19.9〜21.5）、q2_invalid 0、1手最大.711秒、RSS 1.08GB、Notebook 8,121秒。controllerが残り14jobを最大5並列で自動処理中（exploration_1〜5受付済み）。 11/30 12:09 JST に exploration_11 の回収が `lastRunTime` の食い違いで止まった（E1 exploration_4 と同じ）。原票を退避して同じ版を取り直し、退避分75ファイルのbytes一致・snapshotは lastRunTime 以外一致を照合（再POST0）。12:46 JST時点で13/15job合格。
 
 **2026-11-30 Q2（突破役の接近速度の射撃規律）を設計・実装し、探索540を凍結・起動**: [設計（固定）](../experiments/2026-11-30_q2-design/design.md)・[実装](../experiments/2026-11-30_q2-source/README.md)・[探索dir](../experiments/2026-11-30_q2-exploration/README.md)。Q2＝土台E1＋突破役は、相手護衛でない航跡への接近速度が300m/s未満なら target を0（Q1の規則を突破役へ）。judge SHA bb0bc3c6…（検査31項目）、仕組みの確認は差し替え5行/試合以上（E1の記録への見込み19.9行）。候補ZIP SHA abca4d29…（E1提出ZIPとの差は s1_adapter・s1_arm・q2_reference）。手元検査：adapter 27,264通り×2一致・変異7種検出・旗offでE1と一致、Host検査器はE1実記録の変換で合格・違反12種拒否（見込み21.5行/試合）。seed 28211001〜/28212001〜（217個、249,593ファイル・ZIP内8,395項目で衝突0、監査・予約）。release.json 59ファイル。controller（`python3 -B control.py`）が先頭job合格後に残り14jobを最大5並列。期限12/06 23:59 JST。完了は`all_cases_completion.json`→`python3 -B analyze.py`（`superior`／`noninferior`→独立追試720［seed 28213001〜/28214001〜］、`stop_Q2`→次の案）。止まっていたら同コマンドで再開。
 
