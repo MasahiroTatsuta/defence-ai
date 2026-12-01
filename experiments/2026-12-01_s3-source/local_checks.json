@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "sweep": {
+    "Q2_base": {
+      "cases": 95424,
+      "b_escort_rows": 14896,
+      "b_kept_high": 1000,
+      "b_changed": 1000,
+      "b_boundary_60": 16,
+      "b_boundary_40": 16,
+      "b_support_changed": 320,
+      "a_applied": 11928,
+      "a_changed": 10224,
+      "a_kept_not_striker": 71568,
+      "a_kept_not_intervening": 11928,
+      "a_under_mws": 0,
+      "a_supports": 0,
+      "a_by_command": {
+        "-10.0": 1704,
+        "-5.0": 1704,
+        "0.0": 1704,
+        "5.0": 1704,
+        "10.0": 5112
+      },
+      "with_l2_turn": 2016,
+      "q2_applied": 5868
+    },
+    "Q2_with_N1_hold_flag": {
+      "cases": 40896,
+      "b_escort_rows": 6384,
+      "b_kept_high": 400,
+      "b_changed": 400,
+      "b_boundary_60": 16,
+      "b_boundary_40": 16,
+      "b_support_changed": 128,
+      "a_applied": 5112,
+      "a_changed": 3408,
+      "a_kept_not_striker": 30672,
+      "a_kept_not_intervening": 5112,
+      "a_under_mws": 0,
+      "a_supports": 0,
+      "a_by_command": {
+        "-5.0": 1704,
+        "10.0": 3408
+      },
+      "with_l2_turn": 864,
+      "q2_applied": 2484
+    }
+  },
+  "deploy": {
+    "cases": 936,
+    "changed": 172,
+    "changed_reaches_output": 172,
+    "target_changed": 24,
+    "pitch_changed": 156
+  },
+  "mutants": {
+    "(a) hold 11,000 m": "detected",
+    "(a) hold 13,000 m": "detected",
+    "(a) small band 500 m": "detected",
+    "(a) large band 1,000 m": "detected",
+    "(a) angles 10/15": "detected",
+    "(a) supports instead of the striker": "detected",
+    "(a) every fighter regardless of S1 intervention": "detected",
+    "(a) also when S1 does not intervene": "detected",
+    "(a) also under own MWS": "detected",
+    "(b) altitude threshold 9,000 m": "detected",
+    "(b) altitude threshold 11,000 m": "detected",
+    "(b) exactly 10,000 m is low": "detected",
+    "(b) high limit 50 km": "detected",
+    "(b) high limit 70 km": "detected",
+    "(b) low limit 50 km": "detected",
+    "(b) exactly the limit held": "detected",
+    "(b) horizontal range": "detected",
+    "(b) altitude ignored (E1 40 km)": "detected",
+    "(b) strikers only (supports keep 40 km)": "detected"
+  },
+  "flag_equalities": {
+    "both_off": 6816,
+    "b_only": 6816,
+    "a_only": 6816
+  },
+  "reference_unit_checks": 54,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "s1_p1_w1_d2_n1_w2_q1_l1_l2_e1_q2_reference_bytes_equal_Q2": true,
+  "track_truth_not_referenced_in_submission_modules": true,
+  "constants": {
+    "HOLD_ALTITUDE_M": 12000.0,
+    "HIGH_ALTITUDE_M": 10000.0,
+    "HIGH_RANGE_M": 60000.0,
+    "LOW_RANGE_M": 40000.0
+  },
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "e2ae3d1c5365148f7f9c896751a53e56ca59ca0336c68c71791f96d3e0ecb7ba",
+    "test_agent.py": "b8fb070a643393425d0dac9ca747aaeb748b7054623901067ab3370abe67a0c3",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/s1_adapter.py": "8e8477b34497fd0e70cec173f2e0bc2c0fbc9146e8c1d81311595e23ae45d1b9",
+    "helpers/s1_arm.py": "d31e68545adf3abfd33bca3a3df5b142c8e916ed5e2db32ac73e7d24d4236fd0"
+  }
+}

@@ -13,4 +13,6 @@
 
 ## 手元検査（POST前）
 - `test_check_local.py`：Q2探索で記録されたQ2の試合（Gブロック）で、Notebook内の検査（`s1_check` → `s3_verify`）を手元実行。Q2の記録は土台Q2として合格。同じ記録をS3の形へ変換（(b)の上限→Q2を当て直し→(a)、deployが使うpitchも差し替え）すると合格し、差し替え行が一致。違反18種（S3の記録をQ2として検査、介入していない行・支援機のpitch変更、記録の高度・nn_pitch・上限の改変、deployのpitchが古いまま、s3の記録の欠落、上限の記録が無いE1、低空で40〜60kmの護衛を残した記録、保持高度11km／13km・区切り500m／1,000m・上限の高度0m／2,000mで作った記録など）をすべて拒否。Q2の実記録に(a)を当てた見込みは **191.6行/試合**（36試合、最小75、最大396。基準40）。実際のS3では突破役が高く飛ぶので(b)の行も変わる（Q2の記録では高度10,000m以上で上限60kmになる行は試合の始めの16行だけ）。
-- `test_local.py`・`test_projection.py`：結果は下に追記。
+- `test_local.py`：全15jobのカード構造を通し、欠け・seed違い・相手違い・腕違い等10種を拒否。analyze → judge の流れ（仕組みの確認(1)(2)のどちらかが欠けると mechanism_ok が偽）と、得点・命中率の不一致・重複の拒否を合成データで確認。
+- `test_projection.py`：Notebookの組立てで、Q2・S3の腕が候補ZIPのmembersと一致し、相手Q2のZIPがQ2の提出用ZIPとbytes一致。`test_tolerance.py` 合格。
+- 凍結：`s3_source.zip`（SHA b1121b07…5d4c）・`s3_helpers.zip`・`source_manifest.json`・`plan.json`、全ファイルのSHAは `release.json`。
