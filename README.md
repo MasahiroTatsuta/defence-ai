@@ -14,14 +14,14 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 | W1 | 突破役は残り2発以下なら護衛以外を撃たない | +.025（[追試](experiments/2026-11-20_w1-confirmation/result.md)） | `learnerr0_w1_v120_20261121_experimental.zip` | 1603（38戦） |
 | D2 | 迎撃の担当を侵入航跡ごとに近い順2機に | +.018（[追試](experiments/2026-11-21_d2-confirmation/result.md)、探索は +.003） | `learnerr0_d2_v120_20261122_experimental.zip` | 1620（18戦） |
 | W2 | 支援機も担当でない間は残り2発以下で護衛以外を撃たない | +.007（[追試](experiments/2026-11-23_w2-confirmation/result.md)） | `learnerr0_w2_v120_20261124_experimental.zip` | 1625（28戦） |
-| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1643（83戦、[回収](experiments/2026-12-01_public-compare-e1-patch-3/result.md)） |
+| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1644（88戦、[回収](experiments/2026-12-02_public-compare-e1-patch-4/result.md)） |
 | L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1601（28戦） |
-| E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1572（28戦、[回収](experiments/2026-12-01_public-compare-e1-patch-3/result.md)） |
+| E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1579（33戦、[回収](experiments/2026-12-02_public-compare-e1-patch-4/result.md)） |
 | Q2 | 突破役も接近速度300m/s未満の航跡（護衛を除く）を撃たない | −.003（[追試](experiments/2026-11-30_q2-confirmation/result.md)、探索は +.003） | `learnerr0_q2_v120_20261130_experimental.zip` | 未投稿（控え） |
 
 - 判定はすべて最終 `noninferior` 以上（S1aは経路A）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
 - 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
-- **提出2枠：** ①E1 ②Q1（ユーザーが11/30に①L2をE1へ替えたことをパッチ回収の原票で確認）。E1が30戦以上たまったらパッチ回収で同じ期間のQ1と比べる（12/01 20:48時点でE1 28戦、同じ期間の勝率はQ1と同じ〈20戦ずつ8勝〉、掲載明細の1秒相手との試合はE1 3勝19敗2分・Q1 17勝23敗）。投稿と枠の選択はユーザーが行う。
+- **提出2枠：** ①E1 ②Q1（ユーザーが11/30に①L2をE1へ替えたことをパッチ回収の原票で確認）。12/02 01:54時点でE1 33戦。同じ期間（25戦ずつ）の勝率はE1 40%・Q1 50%（約−0.7SE）、点は−65で、E1が下回る向きだがはっきりしない。案A（推奨）は枠を維持し、S3が実ZIP7まで通れば①をE1→S3、案Bは①E1→L2。投稿と枠の選択はユーザーが行う。
 - **実行中：** S3（高く速い突破役：突破役を高度12,000mで飛ばし、相手護衛へは高さに見合った60km以内で撃つ）の探索540（12/01 20:25 JST起動、期限12/07）。[診断](experiments/2026-12-01_public-opponent-diagnostic/README.md)・[設計](experiments/2026-12-01_s3-design/design.md)・[実装](experiments/2026-12-01_s3-source/README.md)・[探索](experiments/2026-12-01_s3-exploration/README.md)。
 - **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
 - **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
