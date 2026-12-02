@@ -1,0 +1,111 @@
+{
+ "status": "prepared_S3_actual_ZIP7",
+ "jobs": [
+  {
+   "id": "actual_ZIP_0",
+   "requires": [],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z0_H4_Red_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z0",
+     "opponent": "H4",
+     "color": "Red",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226001
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  },
+  {
+   "id": "actual_ZIP_1",
+   "requires": [
+    "actual_ZIP_0"
+   ],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z1_H4_Blue_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z1",
+     "opponent": "H4",
+     "color": "Blue",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226002
+    },
+    {
+     "card_id": "actual_ZIP_Z2_BenchMark_Red_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z2",
+     "opponent": "BenchMark",
+     "color": "Red",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226003
+    },
+    {
+     "card_id": "actual_ZIP_Z3_BenchMark_Blue_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z3",
+     "opponent": "BenchMark",
+     "color": "Blue",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226004
+    },
+    {
+     "card_id": "actual_ZIP_Z4_C0_Red_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z4",
+     "opponent": "C0",
+     "color": "Red",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226005
+    },
+    {
+     "card_id": "actual_ZIP_Z5_C0_Blue_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z5",
+     "opponent": "C0",
+     "color": "Blue",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226006
+    },
+    {
+     "card_id": "actual_ZIP_Z6_self_Red_S3_normal",
+     "phase": "actual_ZIP",
+     "seed_slot": "Z6",
+     "opponent": "self",
+     "color": "Red",
+     "variant": "S3",
+     "mode": "normal",
+     "seed": 28226007
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  }
+ ],
+ "matches": 7,
+ "max_parallel": 5,
+ "max_retries": 1,
+ "completion_status": "S3_actual_ZIP7_all_recovered_verified",
+ "s3_seed_binding_SHA256": "f61da4dadc7fbd6af2502a2361998fa65a327ecbd8dffc079894c186cc2e2c93",
+ "actual_zip_SHA256": "f8150fcb4b536ffe614a6277ad5a5b0cc9ac1f0eff901cd7e955143e1dd92880",
+ "previous_gate": {
+  "path": "experiments/2026-12-02_s3-confirmation/analysis.json",
+  "SHA256": "3718756c76e0a3ffaaa810a613ffa2c6afa5250e1330da80fc82ba76b9338848",
+  "value": "superior"
+ },
+ "criterion": "analyze.py (design.md section 2, fixed before first POST)"
+}
