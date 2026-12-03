@@ -1,7 +1,9 @@
 """V2の判定（design.md 4章、初回POST前に固定）。stdlibのみ。
 記録 1件＝1試合：unit（0〜11）、arm（7腕）、opponent（HS3・HK2）、color（Red・Blue）、score（こちらの公式得点）、result（Win・Lose・Draw）、
 end_time（秒）、end_reason（ELIMINATION・TIMEUP など）。各 (unit, arm, opponent, color) はちょうど1件。
-(A) 較正：相手ごとに C1 水準・C2 時刻・C3 並び。そろった相手を「公開と合う相手」とする。
+(A) 較正：相手ごとに C1 水準・C2 時刻・C3 並び（S1a−R0 の向き）。そろった相手を「公開と合う相手」とする。
+   C3 を t≥2.201 にしないのは検出力のため（12 unit で SE 約.08 に対し、公開の差から見込む得点の差は約.09、t≥2.201 の検出力は約2割）。
+   Q1−E1 は公開でも28戦（p≈.06）で確かな並びでないので使わない（2026-12-03、初回POST前・V2のデータ0件の時点で改めた）。
 (B) 選び直し：合う相手をすべて合わせて、L1−Q1・S3G−S3・S3−Q1 を unit の対で比べる（t の自由度11、境 2.201）。
 (C) 判断：route を返す。"""
 import math,statistics as st
@@ -62,10 +64,10 @@ def calibrate(records,c,h):
     order1=paired(c,'S1a','R0',(h,));order2=paired(c,'Q1','E1',(h,))
     C1=LEVEL[0]<=level<=LEVEL[1]
     C2=timing is not None and TIMING[0]<=timing<=TIMING[1]
-    C3=order1['mean']>0 and order1['t']>=T_CRIT and order2['mean']>=0
+    C3=order1['mean']>0
     return dict(C1_level=dict(S1a_Q1_win_rate=level,n=len(lv),range=list(LEVEL),holds=C1),
                 C2_timing=dict(median_escort_lost_s=timing,n_losses=len(losses),range=list(TIMING),holds=C2),
-                C3_order=dict(S1a_minus_R0={k:order1[k] for k in ('mean','se','t')},Q1_minus_E1={k:order2[k] for k in ('mean','se','t')},holds=C3),
+                C3_order=dict(S1a_minus_R0={k:order1[k] for k in ('mean','se','t')},holds=C3,Q1_minus_E1_reference_only={k:order2[k] for k in ('mean','se','t')}),
                 consistent=C1 and C2 and C3)
 
 
@@ -141,6 +143,9 @@ def _self_test():
     # 並びが合わない（S1a≦R0）
     r=judge(make(0.0,dict(HS3=0.38,HK2=0.38),470,-0.2,0.05))
     assert r['decision']['route']=='no_consistent_hunter'
+    # Q1−E1 は参考だけ（E1がQ1より上でも較正は変わらない）
+    r=judge(make(0.0,dict(HS3=0.38,HK2=0.38),470,0.25,-0.3))
+    assert r['consistent_hunters']==['HS3','HK2'] and r['calibration']['HS3']['C3_order']['Q1_minus_E1_reference_only']['mean']<0
     # 合う相手があり、守りは効かない
     r=judge(make(0.0,dict(HS3=0.38,HK2=0.38),470,0.25,0.05))
     assert r['decision']['route']=='guard_no_help',r['selection']
