@@ -9,7 +9,7 @@ from common import HERE,ROOT,read,save,sha
 from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-12-03_g2-design'))
 import judge
-JUDGE_SHA256=None  # 初回POST前に固定する（g2_config.json を決めた後、judge.py の CONFIG は使わず analyze が渡す）
+JUDGE_SHA256="52f4919f9a5cb9306df9e0ee890be22dfd6ad18019bc8c3d614f35e53e2bfe02"  # 初回POST前に固定（2026-12-03 23時台、g2_config.json 決定後）
 
 
 def collect(plan,reports):

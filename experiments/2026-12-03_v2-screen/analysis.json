@@ -1,0 +1,904 @@
+{
+  "status": "V2_screen_judged",
+  "judge": {
+    "path": "experiments/2026-12-03_v2-design/judge.py",
+    "SHA256": "5785b7f20953bff30919d26f8746cd48eb7ad9ef2a0f9530e081a74ba7f37e1a"
+  },
+  "records_SHA256": "3ebebe83a5206589ac6ff7c06075422af2274619976e76096bc72ac89fb39b99",
+  "route": "guard_no_help",
+  "decision": {
+    "route": "guard_no_help",
+    "next_base": null,
+    "S3_hurts_vs_consistent_hunters": false
+  },
+  "calibration": {
+    "HS3": {
+      "C1_level": {
+        "S1a_Q1_win_rate": 0.3333333333333333,
+        "n": 48,
+        "range": [
+          0.2,
+          0.55
+        ],
+        "holds": true
+      },
+      "C2_timing": {
+        "median_escort_lost_s": 495.0,
+        "n_losses": 95,
+        "range": [
+          400.0,
+          560.0
+        ],
+        "holds": true
+      },
+      "C3_order": {
+        "S1a_minus_R0": {
+          "mean": 0.1386871675581041,
+          "se": 0.05626079657759703,
+          "t": 2.465076500771216
+        },
+        "holds": true,
+        "Q1_minus_E1_reference_only": {
+          "mean": 0.0,
+          "se": 0.0,
+          "t": 0.0
+        }
+      },
+      "consistent": true
+    },
+    "HK2": {
+      "C1_level": {
+        "S1a_Q1_win_rate": 0.4166666666666667,
+        "n": 48,
+        "range": [
+          0.2,
+          0.55
+        ],
+        "holds": true
+      },
+      "C2_timing": {
+        "median_escort_lost_s": 447.0,
+        "n_losses": 87,
+        "range": [
+          400.0,
+          560.0
+        ],
+        "holds": true
+      },
+      "C3_order": {
+        "S1a_minus_R0": {
+          "mean": 0.15017670544324954,
+          "se": 0.06619167713028994,
+          "t": 2.2688155362440163
+        },
+        "holds": true,
+        "Q1_minus_E1_reference_only": {
+          "mean": 0.0009277332144979241,
+          "se": 0.0016827763634540216,
+          "t": 0.551311056326988
+        }
+      },
+      "consistent": true
+    }
+  },
+  "consistent_hunters": [
+    "HS3",
+    "HK2"
+  ],
+  "selection": {
+    "B1_L1_minus_Q1": {
+      "a": "L1",
+      "b": "Q1",
+      "opponents": [
+        "HS3",
+        "HK2"
+      ],
+      "mean": -0.013616723038743153,
+      "se": 0.08109206787128098,
+      "t": -0.16791683078494488,
+      "n_units": 12,
+      "diffs": [
+        0.029504662004662036,
+        0.44042613636363626,
+        -0.5693759549274254,
+        -0.40593561340620155,
+        -0.03640281770602974,
+        -0.008961038961038947,
+        -0.1525661838161838,
+        0.1622097902097902,
+        0.02043269230769229,
+        0.16363003663003664,
+        -0.11471665589312649,
+        0.3083542707292707
+      ],
+      "verdict": "unclear"
+    },
+    "B2_S3G_minus_S3": {
+      "a": "S3G",
+      "b": "S3",
+      "opponents": [
+        "HS3",
+        "HK2"
+      ],
+      "mean": -0.03398221570096569,
+      "se": 0.028560804692280447,
+      "t": -1.189819967157668,
+      "n_units": 12,
+      "diffs": [
+        -0.11563852813852812,
+        -0.004613095238095222,
+        -0.0042992424242424,
+        0.005987762237762206,
+        -0.15094155844155838,
+        -0.009821428571428537,
+        0.18130952380952375,
+        0.03695887445887447,
+        -0.08270833333333333,
+        0.02790313852813847,
+        -0.16515422077922073,
+        -0.12676948051948045
+      ],
+      "verdict": "unclear"
+    },
+    "B3_S3_minus_Q1": {
+      "a": "S3",
+      "b": "Q1",
+      "opponents": [
+        "HS3",
+        "HK2"
+      ],
+      "mean": 0.03391698355286782,
+      "se": 0.03930053747636599,
+      "t": 0.8630157685060755,
+      "n_units": 12,
+      "diffs": [
+        0.14920163170163164,
+        0.2751041666666666,
+        -0.14730614973262035,
+        -0.13797857044915862,
+        -0.03379865103936308,
+        0.11767857142857135,
+        -0.03016774891774887,
+        0.13958333333333328,
+        0.06626602564102557,
+        -0.13912753912753908,
+        0.006748949579831881,
+        0.14079978354978348
+      ],
+      "verdict": "unclear"
+    }
+  },
+  "descriptive": {
+    "B1_L1_minus_Q1": {
+      "HS3": {
+        "a": "L1",
+        "b": "Q1",
+        "opponents": [
+          "HS3"
+        ],
+        "mean": 0.03697152909440061,
+        "se": 0.11467208188010258,
+        "t": 0.32241089974329445,
+        "n_units": 12
+      },
+      "HK2": {
+        "a": "L1",
+        "b": "Q1",
+        "opponents": [
+          "HK2"
+        ],
+        "mean": -0.06420497517188692,
+        "se": 0.09014088434641769,
+        "t": -0.7122736329626269,
+        "n_units": 12
+      },
+      "both": {
+        "a": "L1",
+        "b": "Q1",
+        "opponents": [
+          "HS3",
+          "HK2"
+        ],
+        "mean": -0.013616723038743153,
+        "se": 0.08109206787128098,
+        "t": -0.16791683078494488,
+        "n_units": 12
+      }
+    },
+    "B2_S3G_minus_S3": {
+      "HS3": {
+        "a": "S3G",
+        "b": "S3",
+        "opponents": [
+          "HS3"
+        ],
+        "mean": -0.035172709235209224,
+        "se": 0.036277751477358566,
+        "t": -0.9695393954380273,
+        "n_units": 12
+      },
+      "HK2": {
+        "a": "S3G",
+        "b": "S3",
+        "opponents": [
+          "HK2"
+        ],
+        "mean": -0.03279172216672215,
+        "se": 0.04703359575249434,
+        "t": -0.6971978570229367,
+        "n_units": 12
+      },
+      "both": {
+        "a": "S3G",
+        "b": "S3",
+        "opponents": [
+          "HS3",
+          "HK2"
+        ],
+        "mean": -0.03398221570096569,
+        "se": 0.028560804692280447,
+        "t": -1.189819967157668,
+        "n_units": 12
+      }
+    },
+    "B3_S3_minus_Q1": {
+      "HS3": {
+        "a": "S3",
+        "b": "Q1",
+        "opponents": [
+          "HS3"
+        ],
+        "mean": 0.034377772156893645,
+        "se": 0.06048882703139622,
+        "t": 0.568332597010852,
+        "n_units": 12
+      },
+      "HK2": {
+        "a": "S3",
+        "b": "Q1",
+        "opponents": [
+          "HK2"
+        ],
+        "mean": 0.03345619494884199,
+        "se": 0.06627379470714448,
+        "t": 0.5048178559365838,
+        "n_units": 12
+      },
+      "both": {
+        "a": "S3",
+        "b": "Q1",
+        "opponents": [
+          "HS3",
+          "HK2"
+        ],
+        "mean": 0.03391698355286782,
+        "se": 0.03930053747636599,
+        "t": 0.8630157685060755,
+        "n_units": 12
+      }
+    }
+  },
+  "levels": {
+    "R0|HS3": {
+      "n": 24,
+      "win": 0,
+      "lose": 24,
+      "draw": 0,
+      "score_mean": 0.2248123649226591,
+      "win_rate": 0.0,
+      "escort_lost_time_median": 498.0
+    },
+    "R0|HK2": {
+      "n": 24,
+      "win": 2,
+      "lose": 22,
+      "draw": 0,
+      "score_mean": 0.28248570873570883,
+      "win_rate": 0.08333333333333333,
+      "escort_lost_time_median": 456.0
+    },
+    "S1a|HS3": {
+      "n": 24,
+      "win": 6,
+      "lose": 18,
+      "draw": 0,
+      "score_mean": 0.3634995324807631,
+      "win_rate": 0.25,
+      "escort_lost_time_median": 445.5
+    },
+    "S1a|HK2": {
+      "n": 24,
+      "win": 8,
+      "lose": 16,
+      "draw": 0,
+      "score_mean": 0.43266241417895834,
+      "win_rate": 0.3333333333333333,
+      "escort_lost_time_median": 427.5
+    },
+    "Q1|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "score_mean": 0.46562222784310636,
+      "win_rate": 0.4166666666666667,
+      "escort_lost_time_median": 543.0
+    },
+    "Q1|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "score_mean": 0.5273780402603933,
+      "win_rate": 0.5,
+      "escort_lost_time_median": 445.5
+    },
+    "E1|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "score_mean": 0.46562222784310636,
+      "win_rate": 0.4166666666666667,
+      "escort_lost_time_median": 543.0
+    },
+    "E1|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "score_mean": 0.5264503070458953,
+      "win_rate": 0.5,
+      "escort_lost_time_median": 445.5
+    },
+    "S3|HS3": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "score_mean": 0.5,
+      "win_rate": 0.5,
+      "escort_lost_time_median": 469.5
+    },
+    "S3|HK2": {
+      "n": 24,
+      "win": 13,
+      "lose": 10,
+      "draw": 1,
+      "score_mean": 0.5608342352092351,
+      "win_rate": 0.5625,
+      "escort_lost_time_median": 468.0
+    },
+    "L1|HS3": {
+      "n": 24,
+      "win": 11,
+      "lose": 13,
+      "draw": 0,
+      "score_mean": 0.502593756937507,
+      "win_rate": 0.4583333333333333,
+      "escort_lost_time_median": 459.0
+    },
+    "L1|HK2": {
+      "n": 24,
+      "win": 9,
+      "lose": 15,
+      "draw": 0,
+      "score_mean": 0.46317306508850625,
+      "win_rate": 0.375,
+      "escort_lost_time_median": 426.0
+    },
+    "S3G|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "score_mean": 0.4648272907647908,
+      "win_rate": 0.4166666666666667,
+      "escort_lost_time_median": 496.5
+    },
+    "S3G|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "score_mean": 0.528042513042513,
+      "win_rate": 0.5,
+      "escort_lost_time_median": 433.5
+    }
+  },
+  "public_one_second": {
+    "R0": {
+      "win": 32,
+      "lose": 116,
+      "draw": 3
+    },
+    "S1a": {
+      "win": 71,
+      "lose": 123,
+      "draw": 0
+    },
+    "Q1": {
+      "win": 45,
+      "lose": 65,
+      "draw": 0
+    },
+    "E1": {
+      "win": 6,
+      "lose": 22,
+      "draw": 0
+    },
+    "S3": {
+      "win": 0,
+      "lose": 6,
+      "draw": 0
+    },
+    "note": "S1a以降の規則の段の公開明細（1秒ごとの相手、全滅判定）。R0は12/01の診断の値（TIMEUPの分けを含む）",
+    "loss_time_median_s": 460,
+    "rule_era_win_rate": 0.359
+  },
+  "limits": {
+    "max_action_seconds": 1.1374261890000525,
+    "peak_rss_bytes": 1109233664
+  },
+  "auxiliary": {
+    "R0|HS3": {
+      "n": 24,
+      "win": 0,
+      "lose": 24,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        435.0,
+        498.0,
+        534.0
+      ],
+      "win_time_quartiles": [],
+      "own_fighters_alive_mean": 2.4583333333333335,
+      "opp_fighters_alive_mean": 2.6666666666666665,
+      "shots_per_match": 7.833333333333333,
+      "hits_per_match": 1.3333333333333333,
+      "opp_shots_per_match": 10.791666666666666,
+      "opp_hits_per_match": 2.5
+    },
+    "R0|HK2": {
+      "n": 24,
+      "win": 2,
+      "lose": 22,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        409.5,
+        456.0,
+        547.5
+      ],
+      "win_time_quartiles": [
+        534.8,
+        622.5,
+        710.2
+      ],
+      "own_fighters_alive_mean": 2.625,
+      "opp_fighters_alive_mean": 1.9166666666666667,
+      "shots_per_match": 6.625,
+      "hits_per_match": 2.0833333333333335,
+      "opp_shots_per_match": 11.833333333333334,
+      "opp_hits_per_match": 2.3333333333333335
+    },
+    "R0|pooled": {
+      "n": 48,
+      "win": 2,
+      "lose": 46,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        417.8,
+        487.5,
+        540.8
+      ],
+      "win_time_quartiles": [
+        534.8,
+        622.5,
+        710.2
+      ],
+      "own_fighters_alive_mean": 2.5416666666666665,
+      "opp_fighters_alive_mean": 2.2916666666666665,
+      "shots_per_match": 7.229166666666667,
+      "hits_per_match": 1.7083333333333333,
+      "opp_shots_per_match": 11.3125,
+      "opp_hits_per_match": 2.4166666666666665
+    },
+    "S1a|HS3": {
+      "n": 24,
+      "win": 6,
+      "lose": 18,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        420.0,
+        445.5,
+        501.8
+      ],
+      "win_time_quartiles": [
+        497.2,
+        552.0,
+        687.8
+      ],
+      "own_fighters_alive_mean": 2.1666666666666665,
+      "opp_fighters_alive_mean": 2.2916666666666665,
+      "shots_per_match": 9.625,
+      "hits_per_match": 1.9583333333333333,
+      "opp_shots_per_match": 11.666666666666666,
+      "opp_hits_per_match": 2.5833333333333335
+    },
+    "S1a|HK2": {
+      "n": 24,
+      "win": 8,
+      "lose": 16,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        383.2,
+        427.5,
+        480.0
+      ],
+      "win_time_quartiles": [
+        550.5,
+        613.5,
+        699.8
+      ],
+      "own_fighters_alive_mean": 2.6666666666666665,
+      "opp_fighters_alive_mean": 1.6666666666666667,
+      "shots_per_match": 7.875,
+      "hits_per_match": 2.7083333333333335,
+      "opp_shots_per_match": 11.541666666666666,
+      "opp_hits_per_match": 1.9583333333333333
+    },
+    "S1a|pooled": {
+      "n": 48,
+      "win": 14,
+      "lose": 34,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        406.5,
+        441.0,
+        487.5
+      ],
+      "win_time_quartiles": [
+        528.0,
+        609.0,
+        683.2
+      ],
+      "own_fighters_alive_mean": 2.4166666666666665,
+      "opp_fighters_alive_mean": 1.9791666666666667,
+      "shots_per_match": 8.75,
+      "hits_per_match": 2.3333333333333335,
+      "opp_shots_per_match": 11.604166666666666,
+      "opp_hits_per_match": 2.2708333333333335
+    },
+    "Q1|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        440.2,
+        543.0,
+        621.0
+      ],
+      "win_time_quartiles": [
+        533.2,
+        582.0,
+        640.5
+      ],
+      "own_fighters_alive_mean": 2.2083333333333335,
+      "opp_fighters_alive_mean": 1.8333333333333333,
+      "shots_per_match": 9.875,
+      "hits_per_match": 2.5833333333333335,
+      "opp_shots_per_match": 11.375,
+      "opp_hits_per_match": 2.375
+    },
+    "Q1|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        412.5,
+        445.5,
+        540.0
+      ],
+      "win_time_quartiles": [
+        513.0,
+        588.0,
+        680.2
+      ],
+      "own_fighters_alive_mean": 2.7083333333333335,
+      "opp_fighters_alive_mean": 1.125,
+      "shots_per_match": 9.583333333333334,
+      "hits_per_match": 3.4583333333333335,
+      "opp_shots_per_match": 11.833333333333334,
+      "opp_hits_per_match": 1.7916666666666667
+    },
+    "Q1|pooled": {
+      "n": 48,
+      "win": 22,
+      "lose": 26,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        428.2,
+        505.5,
+        567.8
+      ],
+      "win_time_quartiles": [
+        525.0,
+        588.0,
+        651.0
+      ],
+      "own_fighters_alive_mean": 2.4583333333333335,
+      "opp_fighters_alive_mean": 1.4791666666666667,
+      "shots_per_match": 9.729166666666666,
+      "hits_per_match": 3.0208333333333335,
+      "opp_shots_per_match": 11.604166666666666,
+      "opp_hits_per_match": 2.0833333333333335
+    },
+    "E1|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        440.2,
+        543.0,
+        621.0
+      ],
+      "win_time_quartiles": [
+        533.2,
+        582.0,
+        636.0
+      ],
+      "own_fighters_alive_mean": 2.2083333333333335,
+      "opp_fighters_alive_mean": 1.8333333333333333,
+      "shots_per_match": 9.875,
+      "hits_per_match": 2.5833333333333335,
+      "opp_shots_per_match": 11.375,
+      "opp_hits_per_match": 2.375
+    },
+    "E1|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        412.5,
+        445.5,
+        540.0
+      ],
+      "win_time_quartiles": [
+        518.2,
+        588.0,
+        680.2
+      ],
+      "own_fighters_alive_mean": 2.7083333333333335,
+      "opp_fighters_alive_mean": 1.125,
+      "shots_per_match": 9.416666666666666,
+      "hits_per_match": 3.4166666666666665,
+      "opp_shots_per_match": 11.833333333333334,
+      "opp_hits_per_match": 1.7916666666666667
+    },
+    "E1|pooled": {
+      "n": 48,
+      "win": 22,
+      "lose": 26,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        428.2,
+        505.5,
+        567.8
+      ],
+      "win_time_quartiles": [
+        528.8,
+        588.0,
+        651.0
+      ],
+      "own_fighters_alive_mean": 2.4583333333333335,
+      "opp_fighters_alive_mean": 1.4791666666666667,
+      "shots_per_match": 9.645833333333334,
+      "hits_per_match": 3.0,
+      "opp_shots_per_match": 11.604166666666666,
+      "opp_hits_per_match": 2.0833333333333335
+    },
+    "S3|HS3": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        440.2,
+        469.5,
+        636.0
+      ],
+      "win_time_quartiles": [
+        440.2,
+        469.5,
+        636.0
+      ],
+      "own_fighters_alive_mean": 1.8333333333333333,
+      "opp_fighters_alive_mean": 1.8333333333333333,
+      "shots_per_match": 8.5,
+      "hits_per_match": 2.6666666666666665,
+      "opp_shots_per_match": 8.5,
+      "opp_hits_per_match": 2.6666666666666665
+    },
+    "S3|HK2": {
+      "n": 24,
+      "win": 13,
+      "lose": 10,
+      "draw": 1,
+      "own_escort_lost_time_quartiles": [
+        402.0,
+        468.0,
+        574.5
+      ],
+      "win_time_quartiles": [
+        429.0,
+        516.0,
+        579.0
+      ],
+      "own_fighters_alive_mean": 1.6666666666666667,
+      "opp_fighters_alive_mean": 1.1666666666666667,
+      "shots_per_match": 8.375,
+      "hits_per_match": 3.375,
+      "opp_shots_per_match": 9.75,
+      "opp_hits_per_match": 2.75
+    },
+    "S3|pooled": {
+      "n": 48,
+      "win": 25,
+      "lose": 22,
+      "draw": 1,
+      "own_escort_lost_time_quartiles": [
+        435.0,
+        468.0,
+        597.8
+      ],
+      "win_time_quartiles": [
+        433.5,
+        486.0,
+        595.5
+      ],
+      "own_fighters_alive_mean": 1.75,
+      "opp_fighters_alive_mean": 1.5,
+      "shots_per_match": 8.4375,
+      "hits_per_match": 3.0208333333333335,
+      "opp_shots_per_match": 9.125,
+      "opp_hits_per_match": 2.7083333333333335
+    },
+    "L1|HS3": {
+      "n": 24,
+      "win": 11,
+      "lose": 13,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        411.0,
+        459.0,
+        582.0
+      ],
+      "win_time_quartiles": [
+        534.0,
+        729.0,
+        822.0
+      ],
+      "own_fighters_alive_mean": 2.8333333333333335,
+      "opp_fighters_alive_mean": 1.5833333333333333,
+      "shots_per_match": 9.583333333333334,
+      "hits_per_match": 2.7916666666666665,
+      "opp_shots_per_match": 10.125,
+      "opp_hits_per_match": 1.6666666666666667
+    },
+    "L1|HK2": {
+      "n": 24,
+      "win": 9,
+      "lose": 15,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        402.0,
+        426.0,
+        462.0
+      ],
+      "win_time_quartiles": [
+        505.5,
+        603.0,
+        640.5
+      ],
+      "own_fighters_alive_mean": 2.8333333333333335,
+      "opp_fighters_alive_mean": 1.5416666666666667,
+      "shots_per_match": 8.833333333333334,
+      "hits_per_match": 2.8333333333333335,
+      "opp_shots_per_match": 11.583333333333334,
+      "opp_hits_per_match": 1.75
+    },
+    "L1|pooled": {
+      "n": 48,
+      "win": 20,
+      "lose": 28,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        402.0,
+        430.5,
+        530.2
+      ],
+      "win_time_quartiles": [
+        522.8,
+        621.0,
+        751.5
+      ],
+      "own_fighters_alive_mean": 2.8333333333333335,
+      "opp_fighters_alive_mean": 1.5625,
+      "shots_per_match": 9.208333333333334,
+      "hits_per_match": 2.8125,
+      "opp_shots_per_match": 10.854166666666666,
+      "opp_hits_per_match": 1.7083333333333333
+    },
+    "S3G|HS3": {
+      "n": 24,
+      "win": 10,
+      "lose": 14,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        446.2,
+        496.5,
+        540.0
+      ],
+      "win_time_quartiles": [
+        445.5,
+        531.0,
+        573.0
+      ],
+      "own_fighters_alive_mean": 2.4583333333333335,
+      "opp_fighters_alive_mean": 2.0833333333333335,
+      "shots_per_match": 8.375,
+      "hits_per_match": 2.375,
+      "opp_shots_per_match": 7.791666666666667,
+      "opp_hits_per_match": 2.0416666666666665
+    },
+    "S3G|HK2": {
+      "n": 24,
+      "win": 12,
+      "lose": 12,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        382.5,
+        433.5,
+        447.8
+      ],
+      "win_time_quartiles": [
+        456.8,
+        535.5,
+        643.5
+      ],
+      "own_fighters_alive_mean": 2.2916666666666665,
+      "opp_fighters_alive_mean": 1.5,
+      "shots_per_match": 7.583333333333333,
+      "hits_per_match": 3.0416666666666665,
+      "opp_shots_per_match": 9.333333333333334,
+      "opp_hits_per_match": 2.2083333333333335
+    },
+    "S3G|pooled": {
+      "n": 48,
+      "win": 22,
+      "lose": 26,
+      "draw": 0,
+      "own_escort_lost_time_quartiles": [
+        413.2,
+        453.0,
+        526.5
+      ],
+      "win_time_quartiles": [
+        452.2,
+        531.0,
+        573.0
+      ],
+      "own_fighters_alive_mean": 2.375,
+      "opp_fighters_alive_mean": 1.7916666666666667,
+      "shots_per_match": 7.979166666666667,
+      "hits_per_match": 2.7083333333333335,
+      "opp_shots_per_match": 8.5625,
+      "opp_hits_per_match": 2.125
+    }
+  },
+  "performance_samples_added": 0
+}
