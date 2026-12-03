@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "sweep": {
+    "G2H": {
+      "cases": 15792,
+      "applied": 1128,
+      "changed": 1002,
+      "kept_not_guard": 11280,
+      "kept_no_guard": 2256,
+      "kept_mws": 1128,
+      "kept_striker_rows": 2256,
+      "applied_D2_assigned": 284,
+      "applied_within_leash": 318,
+      "applied_returning": 526,
+      "applied_before_switch": 0,
+      "guard_rows_before_switch": 0,
+      "by_command": {
+        "-10.0": 188,
+        "-5.0": 126,
+        "0.0": 118,
+        "5.0": 180,
+        "10.0": 516
+      },
+      "guards": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "S3_plus_hold": {
+      "cases": 15792,
+      "applied": 564,
+      "changed": 501,
+      "kept_not_guard": 5640,
+      "kept_no_guard": 9024,
+      "kept_mws": 564,
+      "kept_striker_rows": 2256,
+      "applied_D2_assigned": 142,
+      "applied_within_leash": 159,
+      "applied_returning": 263,
+      "applied_before_switch": 0,
+      "guard_rows_before_switch": 1128,
+      "by_command": {
+        "-10.0": 94,
+        "-5.0": 63,
+        "0.0": 59,
+        "5.0": 90,
+        "10.0": 258
+      },
+      "guards": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "L1H": {
+      "cases": 15792,
+      "applied": 1128,
+      "changed": 1002,
+      "kept_not_guard": 11280,
+      "kept_no_guard": 2256,
+      "kept_mws": 1128,
+      "kept_striker_rows": 2256,
+      "applied_D2_assigned": 284,
+      "applied_within_leash": 318,
+      "applied_returning": 526,
+      "applied_before_switch": 0,
+      "guard_rows_before_switch": 0,
+      "by_command": {
+        "-10.0": 188,
+        "-5.0": 126,
+        "0.0": 118,
+        "5.0": 180,
+        "10.0": 516
+      },
+      "guards": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    },
+    "G2H_with_N1_flag": {
+      "cases": 7896,
+      "applied": 1128,
+      "changed": 746,
+      "kept_not_guard": 3384,
+      "kept_no_guard": 2256,
+      "kept_mws": 1128,
+      "kept_striker_rows": 2256,
+      "applied_D2_assigned": 284,
+      "applied_within_leash": 318,
+      "applied_returning": 526,
+      "applied_before_switch": 0,
+      "guard_rows_before_switch": 0,
+      "by_command": {
+        "-5.0": 382,
+        "10.0": 746
+      },
+      "guards": [
+        "F1",
+        "F2",
+        "F3"
+      ]
+    }
+  },
+  "deploy": {
+    "cases": 1680,
+    "changed": 280,
+    "changed_reaches_output": 280,
+    "pitch_changed": 280
+  },
+  "mutants": {
+    "hold 11,000 m": "detected",
+    "hold 13,000 m": "detected",
+    "small band 500 m": "detected",
+    "large band 1,000 m": "detected",
+    "angles 10/15": "detected",
+    "also under own MWS": "detected",
+    "every armed support": "detected",
+    "the guard and the striker": "detected",
+    "guard = support nearest to the escort": "detected",
+    "ignoring the L2 switch time": "detected",
+    "not while D2-assigned": "detected",
+    "only outside the leash": "detected"
+  },
+  "flag_equalities": {
+    "G2H": 3168,
+    "S3_plus_hold": 3168,
+    "L1H": 3168
+  },
+  "reference_unit_checks": 33,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "reference_bytes_equal_S3": [
+    "s1_reference.py",
+    "p1_reference.py",
+    "w1_reference.py",
+    "d2_reference.py",
+    "n1_reference.py",
+    "w2_reference.py",
+    "q1_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "e1_reference.py",
+    "q2_reference.py",
+    "s3_reference.py"
+  ],
+  "track_truth_not_referenced_in_submission_modules": true,
+  "adapter_lines_removed_from_S3": [
+    "- どちらも false/None（またはs1_armに定数が無い）ならQ2のadapterと同じ行動・判断を返す。\"\"\""
+  ],
+  "constants": {
+    "HOLD_ALTITUDE_M": 12000.0
+  },
+  "configs": {
+    "G2H": {
+      "INCOMING_RETARGET": true,
+      "AMMO_RESERVE": true,
+      "DUAL_ENGAGE": true,
+      "SUPPORT_ALTITUDE_HOLD": false,
+      "SUPPORT_AMMO_RESERVE": true,
+      "SUPPORT_CLOSING_DISCIPLINE": true,
+      "GUARD_STATION": true,
+      "GUARD_AFTER_S": 0.0,
+      "ESCORT_RANGE_HOLD": true,
+      "STRIKER_CLOSING_DISCIPLINE": true,
+      "ESCORT_RANGE_BY_ALTITUDE": true,
+      "STRIKER_HOLD_ALTITUDE_M": 12000.0
+    },
+    "S3_plus_hold": {
+      "INCOMING_RETARGET": true,
+      "AMMO_RESERVE": true,
+      "DUAL_ENGAGE": true,
+      "SUPPORT_ALTITUDE_HOLD": false,
+      "SUPPORT_AMMO_RESERVE": true,
+      "SUPPORT_CLOSING_DISCIPLINE": true,
+      "GUARD_STATION": true,
+      "GUARD_AFTER_S": 630.0,
+      "ESCORT_RANGE_HOLD": true,
+      "STRIKER_CLOSING_DISCIPLINE": true,
+      "ESCORT_RANGE_BY_ALTITUDE": true,
+      "STRIKER_HOLD_ALTITUDE_M": 12000.0
+    },
+    "L1H": {
+      "INCOMING_RETARGET": true,
+      "AMMO_RESERVE": true,
+      "DUAL_ENGAGE": true,
+      "SUPPORT_ALTITUDE_HOLD": false,
+      "SUPPORT_AMMO_RESERVE": true,
+      "SUPPORT_CLOSING_DISCIPLINE": true,
+      "GUARD_STATION": true,
+      "GUARD_AFTER_S": null,
+      "ESCORT_RANGE_HOLD": false,
+      "STRIKER_CLOSING_DISCIPLINE": false,
+      "ESCORT_RANGE_BY_ALTITUDE": false,
+      "STRIKER_HOLD_ALTITUDE_M": null
+    }
+  },
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "91a11bec79bf7cb04a3888f5d08ac403fe97b6525ce4ca26b86b58d120a096ca",
+    "test_agent.py": "b5a214f97d0f8b8f671da5b24bcb0e2029c427c119a2f7fccc9ef573d7523a69",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/g2_reference.py": "5ee56a720bc89d07d21fa38b802aa246bf9391779aa626c0990b4a0cef26adb7",
+    "helpers/s1_adapter.py": "ee3c6683ec42ff9499484b229f79788714d8414e04ab544eec2454b6f2aea362",
+    "helpers/s1_arm.py": "b72a765e8ed02400e4fd0e3c5b58de5cc2f07ece5595d27802c528a75886e65e"
+  }
+}
