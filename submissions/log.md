@@ -111,3 +111,5 @@
 2026-11-29 E1（L2＋相手護衛と識別できる航跡を狙う行で3次元距離40km超なら撃たない）: 探索540 superior・独立追試720 noninferior（最終noninferior、対L2）、v1.2.0実ZIP7戦合格、learnerr0_e1_v120_20261129_experimental.zip、SHA e1dc7aa3b3b5c1c68e5d2521591ee7214dd9cc14208c3f7713a13e00af892c9c、4605776bytes/25flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
 
 2026-12-01 Q2（E1＋突破役は相手護衛でない航跡への接近速度が300m/s未満なら撃たない）: 探索540 noninferior・独立追試720 noninferior（最終noninferior、対E1）、v1.2.0実ZIP7戦合格、learnerr0_q2_v120_20261130_experimental.zip、SHA adb786d8095c51447e6a38a94089b8fdc7cf6661daf05c76ef89e731bd321c36、4612191bytes/26flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
+
+2026-12-02 S3（Q2＋S1が介入中の突破役のpitchを高度12,000m保持＋相手護衛へ撃てる距離の上限を自機の高度10,000m以上で60km）: 探索540 superior・独立追試720 superior（最終superior、対Q2）、v1.2.0実ZIP7戦合格、learnerr0_s3_v120_20261202_experimental.zip、SHA f8150fcb4b536ffe614a6277ad5a5b0cc9ac1f0eff901cd7e955143e1dd92880、4623024bytes/27flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
