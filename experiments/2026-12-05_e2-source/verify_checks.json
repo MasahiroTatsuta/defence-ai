@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "real_record_transform": {
+    "matches": 80,
+    "rows": 55430,
+    "e2_applied": 7016,
+    "by_opponent": {
+      "BMR": {
+        "matches": 32,
+        "e2_applied": 3231,
+        "band_30_40": 127,
+        "striker_applied": 1120,
+        "escort_target_rows": 3337,
+        "kept_within": 106,
+        "e2_applied_per_match": 100.96875,
+        "band_30_40_per_match": 3.96875,
+        "striker_applied_per_match": 35.0,
+        "escort_target_rows_per_match": 104.28125,
+        "kept_within_per_match": 3.3125
+      },
+      "B26": {
+        "matches": 12,
+        "e2_applied": 1167,
+        "band_30_40": 39,
+        "striker_applied": 415,
+        "escort_target_rows": 1214,
+        "kept_within": 47,
+        "e2_applied_per_match": 97.25,
+        "band_30_40_per_match": 3.25,
+        "striker_applied_per_match": 34.583333333333336,
+        "escort_target_rows_per_match": 101.16666666666667,
+        "kept_within_per_match": 3.9166666666666665
+      },
+      "A25": {
+        "matches": 12,
+        "e2_applied": 949,
+        "band_30_40": 39,
+        "striker_applied": 313,
+        "escort_target_rows": 999,
+        "kept_within": 50,
+        "e2_applied_per_match": 79.08333333333333,
+        "band_30_40_per_match": 3.25,
+        "striker_applied_per_match": 26.083333333333332,
+        "escort_target_rows_per_match": 83.25,
+        "kept_within_per_match": 4.166666666666667
+      },
+      "H_vs_Q1": {
+        "matches": 24,
+        "e2_applied": 1669,
+        "band_30_40": 63,
+        "striker_applied": 752,
+        "escort_target_rows": 1718,
+        "kept_within": 49,
+        "e2_applied_per_match": 69.54166666666667,
+        "band_30_40_per_match": 2.625,
+        "striker_applied_per_match": 31.333333333333332,
+        "escort_target_rows_per_match": 71.58333333333333,
+        "kept_within_per_match": 2.0416666666666665
+      }
+    }
+  },
+  "mutants_rejected": {
+    "E2 applied to a non-escort track": "E2 record differs from the pure reference: {'applied': True, 'nn_target': 1, 'applied_target': 0, 'range': None, 'escort_track': False, 'reason': 'hold fire on ",
+    "E2 applied to an escort within 30 km": "E2 record differs from the pure reference: {'applied': True, 'nn_target': 1, 'applied_target': 0, 'range': 29613.744637761483, 'escort_track': True, 'reason': '",
+    "E2 missing on an escort beyond 30 km": "E2 record differs from the pure reference: {'applied': False, 'nn_target': 1, 'applied_target': 1, 'range': 152465.01298457995, 'escort_track': True, 'reason': ",
+    "applied target differs from the e1 record": "applied target differs from the e1 record (t=429.0 own='Red/RedF2')",
+    "limit 40 km recorded": "e1 limit differs from 30 km (t=150.0 own='Red/RedF4')",
+    "missing e1 record": "missing e1 record (t=150.0 own='Red/RedF4')",
+    "nn_target altered (E2 input is not the L2 output)": "e1 nn_target differs from the Q1 applied target (t=150.0 own='Red/RedF4')",
+    "range altered": "E2 record differs from the pure reference: {'applied': True, 'nn_target': 1, 'applied_target': 0, 'range': 152515.01298457995, 'escort_track': True, 'reason': '",
+    "escort flag altered": "E2 record differs from the pure reference: {'applied': False, 'nn_target': 1, 'applied_target': 1, 'range': None, 'escort_track': True, 'reason': 'not an escort",
+    "reason altered": "E2 record differs from the pure reference: {'applied': True, 'nn_target': 1, 'applied_target': 0, 'range': 152465.01298457995, 'escort_track': True, 'reason': '",
+    "invalid record that still changes the target": "invalid E2 evaluation must keep the base target (t=429.0 own='Red/RedF2')",
+    "S3 altitude key in the record": "e1 record keys differ from E2 (t=150.0 own='Red/RedF4')",
+    "turn changed on an E2 row": "applied turn differs from the l1 record (t=429.0 own='Red/RedF2')",
+    "limit recorded as True": "e1 limit differs from 30 km (t=150.0 own='Red/RedF4')"
+  },
+  "mutant_card": "screen_J00_U00_V_BMR_Red_L2_normal",
+  "note": "実記録は L2（V3：相手BMR、L2探索：相手B26・A25とHの相手Q1）。当てはめは s3_reference.decide_escort（上限30km）で作り、独立の式と全行で一致を確かめた。",
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_verify.py": "7e93be9b299800ae4f98d514ee2459853ae3f1f988cf8780816a720c86719896",
+    "verify/e2_verify.py": "0718c97f137f0637eb66317c4edcbd6258a5d9bb0748726a1ce743ddaaa9bb7e",
+    "verify/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "verify/l2_verify.py": "6a3f3c72cde175a63b54bcb4664ff57e13154ca91d23418b089a05c4d0904d0f"
+  }
+}

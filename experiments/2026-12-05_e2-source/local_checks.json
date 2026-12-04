@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "flag_equalities": 1780,
+  "sweep": {
+    "cases": 14976,
+    "applied": 6468,
+    "striker_applied": 1620,
+    "support_applied": 4848,
+    "kept_within": 108,
+    "escort_rows": 6576,
+    "band_30_40": 312,
+    "mws_rows": 9984,
+    "by_reason": {
+      "no target": 5424,
+      "hold fire on a distant escort track": 6468,
+      "not an escort track": 2976,
+      "escort within range": 108
+    }
+  },
+  "mutants": {
+    "limit 29 km": "detected",
+    "limit 31 km": "detected",
+    "limit 40 km (E1)": "detected",
+    "horizontal distance": "detected",
+    "escort test removed": "detected",
+    "strikers only": "detected",
+    "supports only": "detected"
+  },
+  "failure_isolation_checked": true,
+  "limit_m": 30000.0,
+  "helpers_bytes_equal_EV1": [
+    "d2_reference.py",
+    "e1_reference.py",
+    "ev1_reference.py",
+    "g2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "q2_reference.py",
+    "s1_arm.py",
+    "s1_reference.py",
+    "s3_reference.py",
+    "t1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "adapter_lines_removed_from_EV1": [
+    "- false（またはs1_armに定数が無い）ならT1のadapter（旗の値ごと）と同じ行動・判断を返す。\"\"\""
+  ],
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "647856766f6ea103c79fa9bddf5ebf8e68d014c6def4687d13cf2926e60346c7",
+    "test_agent.py": "9f20d5dd0a290120e528d407c8695b41363b7f55d77ac476bf8cfaa8829ee579",
+    "E2L_candidate.zip": "83466e4e4d1bf274c84d3165704b824888a051e8a8f2fa644742a117c4fd3a84",
+    "E2V_candidate.zip": "63de5ea3e5bc1ac2b604dadac53180b82ee1bb9d80c8bc103d7ae8dd36f22c29",
+    "helpers/s1_adapter.py": "6aa4e286df0bb39c75b10b6e3b6e4000a10ec5f6ce68ff402a23931451e1613d"
+  }
+}
