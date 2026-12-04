@@ -58,12 +58,17 @@ def set_flags(d,value):
 
 
 def set_card(d,**kw):
-    c=read(d/'card.json');c.update(kw);(d/'card.json').write_text(json.dumps(c));return c
+    """写しのカードを書き換える。check.json に埋め込まれたカードも合わせる（拒否の検査が、カードの写し忘れでなく中身の検査で落ちるように）"""
+    c=read(d/'card.json');c.update(kw);(d/'card.json').write_text(json.dumps(c))
+    if (d/'check.json').exists():
+        k=read(d/'check.json');assert 'card' in k;k['card']=c;(d/'check.json').write_text(json.dumps(k))
+    return c
 
 
 def rejected(d,card,fixed):
+    """拒否されたら理由の文字列（空にならない）、通ってしまったら False"""
     try:verify.verify_case(d,card,fixed);return False
-    except (AssertionError,KeyError,ValueError,TypeError):return True
+    except (AssertionError,KeyError,ValueError,TypeError) as e:return ('%s: %s'%(type(e).__name__,e))[:300]
 
 
 def ang(x):return math.atan2(math.sin(x),math.cos(x))
@@ -125,7 +130,6 @@ def main():
     m,=find('experiments/2026-11-27_l2-exploration',lambda c:c['variant']=='L2' and c['block']=='H',1)
     d=copy_case(m,'evl_H_'+m.name);(d/'opponent_binding.json').write_text(json.dumps(dict(opponent='L2',members_sha256=l2_pins)));set_flags(d,None)
     a,ch=to_evl(d);card=set_card(d,opponent='L2',card_id=read(d/'card.json')['card_id'].replace('_Q1_','_L2_'))
-    c0=read(d/'check.json');c0['card']=card;(d/'check.json').write_text(json.dumps(c0))   # 写しのカードを変えたので check.json のカードも合わせる（相手の型は同じR0系）
     c,p,size,sec=verify.verify_case(d,card,fixed)
     assert p['rules']['ev1_applied']==a and card['block']=='H'
     out['evl'].append(dict(case=m.name,opponent='L2 (H, the Q1 record relabelled)',records=p['records'],ev1_applied=a,ev1_changed=ch))
@@ -145,12 +149,14 @@ def main():
     d=copy_case(bmr_l2,'evl_not_deployed');to_evl(d,move_deploy=False);s=SCRATCH/('evl_'+out['l2'][0]['case'])
     (d/'s1_check.json').write_bytes((s/'s1_check.json').read_bytes())
     out['rejections']['EV1 turn not reaching the deploy output']=rejected(d,read(d/'card.json'),fixed)
-    # EV1 の記録の改変：前から来た行で当てていない
+    # EV1 の記録の改変：前から来た行で当てていない（その行は deploy の方位も NN の turn へ戻し、飛び方とは食い違わない形にする。EV1の再計算だけが見つけられる）
     def skip_first(rs):
         r=next(r for r in rs if r['decision']['ev1']['applied'] and r['decision']['ev1']['applied_turn']!=r['decision']['ev1']['nn_turn'])
-        b=r['decision']['ev1']['nn_turn'];r['decision']['ev1'].update(applied=False,applied_turn=b,reason='missile not from the front')
+        a=r['decision']['ev1']['applied_turn'];b=r['decision']['ev1']['nn_turn'];r['decision']['ev1'].update(applied=False,applied_turn=b,reason='missile not from the front')
         r['applied_action']['turn']=b;r['decision']['applied_turn']=b
-    d=copy_case(bmr_l2,'evl_skipped');to_evl(d,move_deploy=False,tamper=skip_first);(d/'s1_check.json').write_bytes((s/'s1_check.json').read_bytes())
+        delta=r['evasion_turn_table'][b]-r['evasion_turn_table'][a];r['last_action_obs'][0]=ang(r['last_action_obs'][0]+delta)
+        x,y,z=r['dstDir'];r['dstDir']=[x*math.cos(delta)-y*math.sin(delta),x*math.sin(delta)+y*math.cos(delta),z]
+    d=copy_case(bmr_l2,'evl_skipped');to_evl(d,tamper=skip_first);(d/'s1_check.json').write_bytes((s/'s1_check.json').read_bytes())
     out['rejections']['EV1 record altered (front missile kept)']=rejected(d,read(d/'card.json'),fixed)
     assert all(out['rejections'].values()),out['rejections']
     # 速攻型：相手のmemberの照合だけ（L2・EVLの実記録が無い）

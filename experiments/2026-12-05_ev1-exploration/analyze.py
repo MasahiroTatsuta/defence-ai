@@ -9,7 +9,7 @@ from common import HERE,ROOT,read,save,sha
 from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-12-05_ev1-design'))
 import judge
-JUDGE_SHA256=None  # 初回POST前に固定する（design.md 3章の判定式 judge.py のSHA）
+JUDGE_SHA256='a08828e78fcb9c9cb2f1c8c06c5adee65484388c19a705dddd4794a28a846829'  # 初回POST前に固定した（design.md 3章の判定式 judge.py のSHA）
 
 
 def result_of(score):

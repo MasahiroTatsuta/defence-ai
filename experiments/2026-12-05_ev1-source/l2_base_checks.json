@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "flag_off_equal_L2": {
+    "cases": 54000,
+    "applied": 0,
+    "changed": 0,
+    "guard_rows": 108,
+    "mws_rows": 50400,
+    "by_reason": {}
+  },
+  "flag_on": {
+    "cases": 54000,
+    "applied": 21600,
+    "changed": 14400,
+    "guard_rows": 108,
+    "mws_rows": 50400,
+    "by_reason": {
+      "no own MWS": 3600,
+      "front missile: evade toward the nose": 21600,
+      "missile not from the front": 25200,
+      "degenerate MWS direction": 3600
+    }
+  },
+  "deploy": {
+    "cases": 1344,
+    "changed": 384,
+    "changed_reaches_output": 384
+  },
+  "L2_flags": {
+    "STRIKERS": 1,
+    "INCOMING_RETARGET": true,
+    "AMMO_RESERVE": true,
+    "DUAL_ENGAGE": true,
+    "SUPPORT_ALTITUDE_HOLD": false,
+    "SUPPORT_AMMO_RESERVE": true,
+    "SUPPORT_CLOSING_DISCIPLINE": true,
+    "GUARD_STATION": true,
+    "GUARD_AFTER_S": 630.0
+  },
+  "EVL_flags": {
+    "STRIKERS": 1,
+    "INCOMING_RETARGET": true,
+    "AMMO_RESERVE": true,
+    "DUAL_ENGAGE": true,
+    "SUPPORT_ALTITUDE_HOLD": false,
+    "SUPPORT_AMMO_RESERVE": true,
+    "SUPPORT_CLOSING_DISCIPLINE": true,
+    "GUARD_STATION": true,
+    "GUARD_AFTER_S": 630.0,
+    "EVASION_TOWARD_NOSE": true
+  },
+  "later_flag_defaults": {
+    "DUAL_ENGAGE": false,
+    "SUPPORT_ALTITUDE_HOLD": false,
+    "SUPPORT_AMMO_RESERVE": false,
+    "SUPPORT_CLOSING_DISCIPLINE": false,
+    "GUARD_STATION": false,
+    "GUARD_AFTER_S": null,
+    "ESCORT_RANGE_HOLD": false,
+    "STRIKER_CLOSING_DISCIPLINE": false,
+    "ESCORT_RANGE_BY_ALTITUDE": false,
+    "STRIKER_HOLD_ALTITUDE_M": null,
+    "GUARD_HOLD_ALTITUDE_M": null,
+    "STRIKER_THREAT_DESCENT": false,
+    "EVASION_TOWARD_NOSE": false
+  },
+  "L2_zip_sha256": "42157d50946da9f0e9930f3e623acd6e4e9945fbaf7070bcc317e772bdd97bc4",
+  "EVL_zip_sha256": "9ec34534f3cae56dac837a57726a91162d5313b7a330a99774aef47aeb8426d8",
+  "L2_modules_read": [
+    "d2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "s1_adapter.py",
+    "s1_arm.py",
+    "s1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_l2_base.py": "696c04a08690d1d8a001e8d8777c53dd2d9ec1d55458c8df03bdc266b7ee7ef1",
+    "test_agent.py": "706f204ae40b51244384c460def79b20403b03a44e330664a7035210fdf43c33",
+    "helpers/s1_adapter.py": "022f4a5af39411f9d0df029b0c6d8a24f90365769f1faf159d71d1d72fe985f9",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492"
+  }
+}

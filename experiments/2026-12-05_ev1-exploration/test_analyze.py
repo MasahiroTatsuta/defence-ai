@@ -57,10 +57,11 @@ def main():
     assert rejects(lambda r:r[jid]['checks'][0]['card'].update(color='Blue' if r[jid]['checks'][0]['card']['color']=='Red' else 'Red'));n+=1
     assert rejects(lambda r:r[jid]['checks'][0].update(scores={k:.5 for k in r[jid]['checks'][0]['scores']}));n+=1
     assert rejects(lambda r:r[jid]['probes'][0].update(rules=None));n+=1
+    card0=plan['jobs'][0]['cards'][0];vpath=Path(reports[jid]['output_root'])/'matches'/card0['card_id']/'0/validation_results.json';original=vpath.read_text()
     def bad_rate(r):
-        card=plan['jobs'][0]['cards'][0];p=Path(r[jid]['output_root'])/'matches'/card['card_id']/'0/validation_results.json'
-        v=json.loads(p.read_text());g=v['details']['0']['diagnostics'];g['hit_rates'][card['color']]+=.01;p.write_text(json.dumps(v))
+        v=json.loads(original);g=v['details']['0']['diagnostics'];g['hit_rates'][card0['color']]+=.01;vpath.write_text(json.dumps(v))
     assert rejects(bad_rate);n+=1
+    vpath.write_text(original);analyze.collect(plan,reports)   # 書き換えたファイルを戻す（以後の拒否の検査が別の理由で落ちないように）
     # L2 の試合に EV1 の集計がある・EVL の試合に無い
     i_l2=next(i for i,c in enumerate(plan['jobs'][0]['cards']) if c['variant']=='L2');i_ev=next(i for i,c in enumerate(plan['jobs'][0]['cards']) if c['variant']=='EVL' and c['block']=='G')
     assert rejects(lambda r:r[jid]['probes'][i_l2]['rules'].update(ev1_applied=3),'aux');n+=1

@@ -1,0 +1,90 @@
+{
+  "l2": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "bytes": 504928
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "bytes": 497870
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "bytes": 689655
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "bytes": 555338
+    }
+  ],
+  "evl": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "ev1_applied": 5,
+      "ev1_changed": 5,
+      "actual_turn_changes": 231
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "ev1_applied": 2,
+      "ev1_changed": 1,
+      "actual_turn_changes": 243
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "ev1_applied": 2,
+      "ev1_changed": 1,
+      "actual_turn_changes": 202
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "ev1_applied": 7,
+      "ev1_changed": 7,
+      "actual_turn_changes": 129
+    },
+    {
+      "case": "exploration_J00_U00_H_S_Q1_Blue_L2_normal",
+      "opponent": "L2 (H, the Q1 record relabelled)",
+      "records": 496,
+      "ev1_applied": 3,
+      "ev1_changed": 3
+    }
+  ],
+  "rejections": {
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "BMR record labelled HS3": "AssertionError: ('screen_J00_U00_V_BMR_Blue_L2_normal', 'opponent bytes')",
+    "L2 record labelled EVL": "Violation: missing ev1 record (t=0.0 own='Blue/BlueF4')",
+    "EVL record labelled L2": "AssertionError: ",
+    "NN opponent record labelled BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent config')",
+    "EV1 turn not reaching the deploy output": "AssertionError: (1.047197547831523, 1.3305367231369019, 2.377734270968425)",
+    "EV1 record altered (front missile kept)": "Violation: EV1 record differs from the pure reference: {'applied': False, 'nn_turn': 2, 'applied_turn': 2, 'away': -3.0824081082619603, 'tracks': 1, 'reason': 'missile not from the front'} vs {'applied': True, 'applied_turn': 10, 'away': -3.0824081082619603, 'tracks': 1, 'reason': 'front missile: ev"
+  },
+  "hunter_pins": {
+    "HS3": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    },
+    "HK2": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    }
+  },
+  "status": "passed",
+  "note": "V3・L2探索の実記録は外部traceが EV1 等の旗の名前を持たないため、写しの arm_flags にだけ値を足した（L2は None、EVLは EVASION_TOWARD_NOSE=True）。opponent_binding.json が無いため写しへ凍結した相手のmemberを書いた。EVLの記録は実記録へ EV1 をこの検査の中で当てはめたもの（Kaggleでの実動作は先頭jobで確かめる）。H は L2探索の H（相手 Q1、同じR0系）の記録を相手 L2 として写したもの。"
+}

@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "sweep": {
+    "cases": 34560,
+    "mws_rows": 32256,
+    "applied": 13824,
+    "changed": 10368,
+    "kept_not_front": 16128,
+    "kept_degenerate": 2304,
+    "kept_no_mws": 2304,
+    "by_index": {
+      "0": 4608,
+      "10": 9216
+    },
+    "s1_modes": {
+      "R0_SUPPORT": 24192,
+      "R0_EVADE": 8064
+    }
+  },
+  "deploy": {
+    "cases": 1344,
+    "changed": 432,
+    "changed_reaches_output": 432,
+    "applied_unchanged": 144
+  },
+  "mutants": {
+    "front 130 deg": "detected",
+    "front 137 deg": "detected",
+    "all MWS rows (front 0 deg)": "detected",
+    "offset 30 deg": "detected",
+    "offset 15 deg": "detected",
+    "first track only": "detected",
+    "ignore the body yaw": "detected",
+    "toward the missile": "detected",
+    "away from the nose (sign flipped)": "detected"
+  },
+  "flag_equalities": 3840,
+  "reference_unit_checks": 37,
+  "failure_isolation_checked": true,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "reference_bytes_equal_T1": [
+    "d2_reference.py",
+    "e1_reference.py",
+    "g2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "q2_reference.py",
+    "s1_arm.py",
+    "s1_reference.py",
+    "s3_reference.py",
+    "t1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "track_truth_not_referenced_in_submission_modules": true,
+  "adapter_lines_removed_from_T1": [
+    "- false（またはs1_armに定数が無い）ならG2Hのadapterと同じ行動・判断を返す。\"\"\""
+  ],
+  "constants": {
+    "FRONT_DEG": 135.0,
+    "OFFSET_DEG": 45.0
+  },
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "f5d79b41b5e6cb0046b9f2693252070b94503ab6656914b2ced034cbf88744e3",
+    "test_agent.py": "706f204ae40b51244384c460def79b20403b03a44e330664a7035210fdf43c33",
+    "EVG_candidate.zip": "cb2360ea1f253483e33cefebaad07b71bff2e0cfba91916f75a537094ec78b4d",
+    "EVT_candidate.zip": "a9eb2823cf0a6bac0166e18a2bf11becc8ca6a9359b2b7b2025bab85ef99b1ec",
+    "EVL_candidate.zip": "9ec34534f3cae56dac837a57726a91162d5313b7a330a99774aef47aeb8426d8",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492",
+    "helpers/g2_reference.py": "5ee56a720bc89d07d21fa38b802aa246bf9391779aa626c0990b4a0cef26adb7",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/s1_adapter.py": "022f4a5af39411f9d0df029b0c6d8a24f90365769f1faf159d71d1d72fe985f9",
+    "helpers/s1_arm.py": "b72a765e8ed02400e4fd0e3c5b58de5cc2f07ece5595d27802c528a75886e65e",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/t1_reference.py": "a50e1fa07bfde775002929330c2d46bc021f56d3e6d5dcbcdcc8fdaaaddd3817",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278"
+  }
+}
