@@ -68,7 +68,8 @@ def sweep(l2_adapter,ev1_on):
 
 def deploy_check(l2_adapter,functions):
     set_flags(l2_adapter,True);n=dict(cases=0,changed=0,changed_reaches_output=0)
-    for layout,own,mws,scene,yaw,t in itertools.product(('A','D'),('F1','F4'),T.MWS_SETS,(0,3),(.7,-2.5),(0.,700.)):
+    # 方向の和が0の組（symmetric_side）は R0 の deploy 自体が正規化で0除算になる（numpy なら NaN）。EV1は当てないので deploy の照合から外す
+    for layout,own,mws,scene,yaw,t in itertools.product(('A','D'),('F1','F4'),[m for m in T.MWS_SETS if m!='symmetric_side'],(0,3),(.7,-2.5),(0.,700.)):
         T.LAYOUT['name']=layout;T.ALT['v']=None;T.AMMO['v']=4;T.AMMO['zero']=None
         for turn in (0,5,10):
             incoming=dict(turn=turn,pitch=4,target=0,shotInterval=3,shotThreshold=2)

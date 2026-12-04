@@ -236,7 +236,8 @@ def sweep(mutate=False,yaws=YAW_VALUES,t1_values=(True,False)):
 
 def deploy_check(functions):
  set_flags(True,True);n=dict(cases=0,changed=0,changed_reaches_output=0,applied_unchanged=0)
- for layout,own,mws,scene,yaw in itertools.product(('A','D'),('F1','F4'),MWS_SETS,(0,3,17),(.7,-2.5)):
+ # 方向の和が0の組（symmetric_side）は R0 の deploy 自体が正規化で0除算になる（numpy なら NaN）。EV1は当てないので deploy の照合から外す
+ for layout,own,mws,scene,yaw in itertools.product(('A','D'),('F1','F4'),[m for m in MWS_SETS if m!='symmetric_side'],(0,3,17),(.7,-2.5)):
   LAYOUT['name']=layout;ALT['v']=None;AMMO['v']=4;AMMO['zero']=None
   for turn in TURNS:
    incoming=dict(turn=turn,pitch=4,target=0,shotInterval=3,shotThreshold=2)
