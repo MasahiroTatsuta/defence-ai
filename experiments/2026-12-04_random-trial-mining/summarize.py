@@ -79,9 +79,9 @@ def main():
     et = R.get('evasion_team')
     if et:
         print()
-        print(f"陣営試合の結果（各機体の最初の区間の toward の合計、n={et['team_matches']}、平均区間数 {et['mean_eps']}）:")
+        print(f"陣営試合の結果（各機体の最初の区間の toward の合計、n={et['team_matches']}、平均区間数 {et['mean_first_episodes']}、うち前方 {et['mean_front']}、高高度 {et['mean_high']}）:")
         for y in ('win', 'score', 'alive'):
-            print(f"- {y}: sum_tn {fmt(et[y]['sum_tn'])}、sum_pitch {fmt(et[y]['sum_ps'])}")
+            print(f"- {y}（平均 {et[y]['_mean']}、層 {et[y]['_strata']}）: 前方の toward 和 {fmt(et[y]['tn_front'])}、それ以外の toward 和 {fmt(et[y]['tn_other'])}、高高度の pitch {fmt(et[y]['p_high'])}、低高度の pitch {fmt(et[y]['p_low'])}")
     print()
     print('## 待機中の支援機（直前30秒の pitch の和100°あたり・|turn| の和100°あたり）')
     ids = R['idle_support']

@@ -50,6 +50,8 @@ def accepted_matches(d):
     for a in acc:
         j = json.loads(a.read_text())
         r = j.get('output_root')
+        if r and not Path(r).is_absolute():
+            r = str(base / r)   # 古いdirの受理票は実行dirからの相対パス（2026-11-21_d2-exploration の exploration_2）
         if r and Path(r).exists():
             roots.append(Path(r))
     if not roots:
