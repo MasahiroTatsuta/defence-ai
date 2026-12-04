@@ -2,9 +2,11 @@
 EVL探索（experiments/2026-12-05_ev1-exploration）と並行して動くので、次の2点だけEVLの起動と違う。
 - slugは別の接頭辞（探索 defence-ai-e2x<番号>、追試 defence-ai-e2c<番号>）。EVLのcontrollerの番号の取り方（defence-ai<数字>）と重ならない。
 - ほかの実行dirの controller が動いていて（controller.lock を握っている）、まだ起動していない job があるあいだは、空き枠が2以上のときだけ起動する
-  （最後の1枠を先に動いている実験へ譲り、同時のPOSTで同時5枠を越えるのを避ける）。どちらの値も job01/slot_policy.json に残す。"""
+  （最後の1枠を先に動いている実験へ譲り、同時のPOSTで同時5枠を越えるのを避ける）。どちらの値も job01/slot_policy.json に残す。
+- POST前のfreezeコミットは、ほかのcontroller（や手元の作業）のgitと同時になって index.lock で失敗したときだけ、3秒おきに20回まで同じコマンドをやり直す
+  （コミットの中身・順序は変えない。ほかの理由の失敗はそのまま止まる）。"""
 from datetime import datetime,timezone
-import fcntl,gzip,json,re,shutil,subprocess,urllib.request
+import fcntl,gzip,json,re,shutil,subprocess,time,urllib.request
 from common import HERE,ROOT,OWNER,read,save,sha,stamp
 from platform_api import live_slots,listing,query,input_status
 from transport import API,get,token,open_api
@@ -15,6 +17,15 @@ RUNS=HERE/'runs'
 SLUG_PREFIX={'exploration':'defence-ai-e2x','confirmation':'defence-ai-e2c'}[PHASE]
 
 def free_slots(active):return 5-sum(not r.get('reserved_cpu_only',False) for r in active)
+
+
+def git(*args):
+    """git を実行する。ほかのgitが index.lock を握っていて失敗したときだけ、3秒おきに20回までやり直す。"""
+    for k in range(20):
+        r=subprocess.run(['git',*args],cwd=ROOT,capture_output=True,text=True)
+        if r.returncode==0:return
+        if 'index.lock' not in (r.stderr or '') or k==19:raise subprocess.CalledProcessError(r.returncode,['git',*args],r.stdout,r.stderr)
+        time.sleep(3)
 
 
 def others_waiting():
@@ -74,8 +85,8 @@ def post(job,serial=1):
             p.with_suffix('.json.gz').write_bytes(gzip.compress(p.read_bytes(),mtime=0));p.unlink()
     keep=[attempt/'job.json',attempt/'spec.json',folder/'execution.json']
     paths=[str(p.relative_to(ROOT)) for p in keep]
-    subprocess.run(['git','add','-f','--',*paths],cwd=ROOT,check=True)
-    subprocess.run(['git','-c','gc.auto=0','commit','--quiet','-m','Freeze E2E '+job['id']+f' serial {serial} before POST','--',*paths],cwd=ROOT,check=True)
+    git('add','-f','--',*paths)
+    git('-c','gc.auto=0','commit','--quiet','-m','Freeze E2E '+job['id']+f' serial {serial} before POST','--',*paths)
     (folder/'post_once.lock').write_text(stamp()+'\n');save(folder/'post.json',dict(status='acceptance_unknown',at=stamp()))
     req=urllib.request.Request(API+'/kernels/push',data=json.dumps(request,ensure_ascii=False).encode(),method='POST',headers={'Authorization':'Bearer '+credential,'Content-Type':'application/json'})
     try:

@@ -13,6 +13,7 @@ EVL探索（[ev1-exploration](../2026-12-05_ev1-exploration/README.md)、実行�
 - **EVLとの並行**（`launch.py`）：
   - slugは別の接頭辞 `defence-ai-e2x<番号>`（追試は `defence-ai-e2c<番号>`）。EVLのcontrollerの番号の取り方（`defence-ai<数字>`）と重ならない。
   - ほかの実行dirのcontrollerが動いていて（`controller.lock` が握られている）、まだ起動していないjobがあるあいだは、空き枠が2以上のときだけ起動する（最後の1枠はEVLへ譲る）。判断は各起動の `job01/slot_policy.json` に残す。
+  - POST前のfreezeコミットが、ほかのcontroller・手元の作業のgitと同時になって `index.lock` で失敗したときだけ、3秒おきに20回まで同じコマンドをやり直す（ほかの理由の失敗はそのまま止まる）。
 - 完了は `all_cases_completion.json` → `python3 -B analyze.py`（`judge.judge_stage`）。`superior`／`noninferior` → 独立追試880（40 unit）、`stop_E2L` → 次の案。止まっていたら `python3 -B control.py`（POST済みのjobは再POSTしない）。回収の停止は `tools/recovery_stall_watch.py` でも見張る。
 
 凍結の手順：`seed_audit.py`（済み）→ `build.py` → `make_plan.py` → `analyze.py` の `JUDGE_SHA256`（固定済み）→ `test_check.py`（`check_test.json`）→ `test_projection.py`（`local_checks.json`）→ `test_analyze.py` → `make_release.py`（`release.json`）→ commit・push → `control.py`。
