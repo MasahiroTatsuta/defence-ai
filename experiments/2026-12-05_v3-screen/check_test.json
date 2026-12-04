@@ -1,0 +1,105 @@
+{
+ "L2_real": [
+  {
+   "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+   "records": 447,
+   "l1_applied": 0,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "exploration_J00_U00_G_S_A25_Red_L2_normal",
+   "records": 728,
+   "l1_applied": 0,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+   "records": 618,
+   "l1_applied": 0,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "exploration_J00_U00_G_S_B26_Red_L2_normal",
+   "records": 487,
+   "l1_applied": 0,
+   "keys_only_in_one": []
+  }
+ ],
+ "G2H_real": [
+  {
+   "case": "confirmation_J00_U00_G_S_HK2_Blue_G2H_normal",
+   "records": 614,
+   "g2_applied": 211,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HK2_Red_G2H_normal",
+   "records": 848,
+   "g2_applied": 212,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HS3_Blue_G2H_normal",
+   "records": 497,
+   "g2_applied": 111,
+   "keys_only_in_one": []
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HS3_Red_G2H_normal",
+   "records": 547,
+   "g2_applied": 172,
+   "keys_only_in_one": []
+  }
+ ],
+ "T1_synthetic": [
+  {
+   "case": "confirmation_J00_U00_G_S_HK2_Blue_G2H_normal",
+   "t1_applied": 40,
+   "t1_changed": 40,
+   "max_pitch_applied_error": 2.1855695031547384e-08
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HK2_Red_G2H_normal",
+   "t1_applied": 27,
+   "t1_changed": 27,
+   "max_pitch_applied_error": 2.1855695031547384e-08
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HS3_Blue_G2H_normal",
+   "t1_applied": 23,
+   "t1_changed": 18,
+   "max_pitch_applied_error": 2.1855695031547384e-08
+  },
+  {
+   "case": "confirmation_J00_U00_G_S_HS3_Red_G2H_normal",
+   "t1_applied": 26,
+   "t1_changed": 26,
+   "max_pitch_applied_error": 2.1855695031547384e-08
+  }
+ ],
+ "L1H_synthetic": [
+  {
+   "case": "screen_J00_U00_W_HK2_Blue_L1_normal",
+   "g2_applied": 129
+  },
+  {
+   "case": "screen_J00_U00_W_HK2_Red_L1_normal",
+   "g2_applied": 146
+  },
+  {
+   "case": "screen_J00_U00_W_HS3_Blue_L1_normal",
+   "g2_applied": 125
+  }
+ ],
+ "mixups": {
+  "G2H real as T1": "Violation: missing t1 record (t=0.0 own='Blue/BlueF4')",
+  "G2H real as L2": "AssertionError: ",
+  "T1 synthetic as G2H": "AssertionError: t1 record outside the T1 arm",
+  "L1H synthetic as L2": "AssertionError: ",
+  "L1H synthetic as T1": "Violation: missing t1 record (t=0.0 own='Blue/BlueF4')",
+  "L2 real as G2H": "Violation: missing g2 record (t=0.0 own='Blue/BlueF4')"
+ },
+ "rule_checks_all_four_arms": true,
+ "status": "passed",
+ "performance_claimed": false
+}
