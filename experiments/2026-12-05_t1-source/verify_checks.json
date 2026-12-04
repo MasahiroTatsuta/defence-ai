@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "real_record_transform": {
+    "matches": 40,
+    "rows": 24180,
+    "t1_applied": 829,
+    "t1_changed": 801,
+    "by_opponent": {
+      "HS3": {
+        "matches": 8,
+        "t1_applied": 218,
+        "t1_applied_per_match": 27.25
+      },
+      "HK2": {
+        "matches": 8,
+        "t1_applied": 261,
+        "t1_applied_per_match": 32.625
+      },
+      "B26": {
+        "matches": 8,
+        "t1_applied": 80,
+        "t1_applied_per_match": 10.0
+      },
+      "A25": {
+        "matches": 8,
+        "t1_applied": 11,
+        "t1_applied_per_match": 1.375
+      },
+      "S3G": {
+        "matches": 8,
+        "t1_applied": 259,
+        "t1_applied_per_match": 32.375
+      }
+    }
+  },
+  "mutants_rejected": {
+    "descent where S3(a) did not apply": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 1, 'threats': 1, 'nearest_range': None, 'nearest_altitude': None, 'altitude': None",
+    "descent without a high threat": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 4, 'threats': 1, 'nearest_range': None, 'nearest_altitude': None, 'altitude': 6251",
+    "missing descent under a high threat": "T1 record differs from the pure reference: {'applied': False, 'applied_pitch': 5, 'command_deg': -30.0, 'reason': 'no high threat', 'threats': 1, 'nearest_range",
+    "wrong command (-10 deg)": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 3, 'command_deg': -10.0, 'reason': 'striker descends under a high threat', 'threat",
+    "threat count off by one": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 1, 'command_deg': -30.0, 'reason': 'striker descends under a high threat', 'threat",
+    "applied pitch differs from the t1 record": "applied pitch differs from the t1 record (t=174.0 own='Red/RedF3')",
+    "g2 input is not the T1 output": "g2 record does not hold the pitch after T1 (t=174.0 own='Red/RedF3')",
+    "missing t1 record": "missing t1 record (t=0.0 own='Red/RedF3')",
+    "s3_pitch differs from S3(a)": "t1 record does not hold the pitch after S3(a) (t=0.0 own='Red/RedF3')",
+    "descent outside the pitch table": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 9, 'command_deg': -30.0, 'reason': 'striker descends under a high threat', 'threat",
+    "nearest range altered": "T1 record differs from the pure reference: {'applied': True, 'applied_pitch': 1, 'command_deg': -30.0, 'reason': 'striker descends under a high threat', 'threat",
+    "target changed on a T1 row": "applied target differs from the q2 record (t=174.0 own='Red/RedF3')",
+    "descent recorded under own MWS": "descent outside the rows where S3(a) holds the striker (t=174.0 own='Red/RedF3')"
+  },
+  "mutant_card": "confirmation_J00_U00_G_S_HS3_Red_G2H_normal",
+  "unit_checks": 7,
+  "v1_S3_projection_not_a_criterion": {
+    "BMF": {
+      "matches": 24,
+      "s3_rows": 3604,
+      "t1_rows": 1731,
+      "s3_rows_per_match": 150.16666666666666,
+      "t1_rows_per_match": 72.125,
+      "t1_rows_per_match_min": 39,
+      "t1_rows_per_match_median": 75.0,
+      "matches_below_10": 0
+    },
+    "BMR": {
+      "matches": 24,
+      "s3_rows": 3748,
+      "t1_rows": 1413,
+      "s3_rows_per_match": 156.16666666666666,
+      "t1_rows_per_match": 58.875,
+      "t1_rows_per_match_min": 31,
+      "t1_rows_per_match_median": 54.0,
+      "matches_below_10": 0
+    },
+    "BMA": {
+      "matches": 24,
+      "s3_rows": 3595,
+      "t1_rows": 1584,
+      "s3_rows_per_match": 149.79166666666666,
+      "t1_rows_per_match": 66.0,
+      "t1_rows_per_match_min": 32,
+      "t1_rows_per_match_median": 70.0,
+      "matches_below_10": 0
+    }
+  },
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_verify.py": "b00c360441d533a7ba29d76da83d98eeea4fdff8b165d8fdc60e4e2d066ac37a",
+    "verify/t1_verify.py": "2d97d8d7ae22872a655e1051048214303afcfa211cfa67b2ae772f5fe746fb53",
+    "verify/t1_reference.py": "a50e1fa07bfde775002929330c2d46bc021f56d3e6d5dcbcdcc8fdaaaddd3817",
+    "verify/g2_verify.py": "cf502d877a474c3bf51965638325fff740edd8029cead030f0a1296f99dc5c9f"
+  }
+}
