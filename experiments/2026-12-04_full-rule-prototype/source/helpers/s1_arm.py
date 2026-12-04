@@ -1,0 +1,20 @@
+"""FR1 arm constants: the G2H rules (S1a striker, P1 with D2, W1, N1 off, W2, Q1, E1 with the S3b altitude-dependent escort range, Q2, the S3a striker altitude hold, the L1 guard from the start and its G2H 12,000 m hold), then FULL_RULE: every remaining dimension (turn, pitch, target, shotInterval, shotThreshold) by the deterministic role rules of fr1_reference."""
+STRIKERS = 1
+INCOMING_RETARGET = True
+AMMO_RESERVE = True
+DUAL_ENGAGE = True
+SUPPORT_ALTITUDE_HOLD = False
+SUPPORT_AMMO_RESERVE = True
+SUPPORT_CLOSING_DISCIPLINE = True
+GUARD_STATION = True
+GUARD_AFTER_S = 0.0
+ESCORT_RANGE_HOLD = True
+STRIKER_CLOSING_DISCIPLINE = True
+ESCORT_RANGE_BY_ALTITUDE = True
+STRIKER_HOLD_ALTITUDE_M = 12000.0
+GUARD_HOLD_ALTITUDE_M = 12000.0
+FULL_RULE = True
+FR1_FIRE = True
+FR1_MANEUVER = True
+FR1_ALTITUDE = True
+FR1_EVADE = True
