@@ -1,0 +1,70 @@
+"""analyze.py の集計（collect・auxiliary）と judge.judge_stage への受け渡しを、模擬の受理票と試合記録で確かめる。新しい対戦0。
+plan.json（凍結したもの）からカードを読み、各カードに模擬の validation_results.json・検査票・規則の集計を作る。
+- 記録の形（block・unit・seed・opponent・color・variant・score・hit_rate・opponent_hit_rate）がカードと公式の集計どおり。
+- 仕組みの確認の値（EV1が当たった行/GブロックのEVLの試合）が規則の集計から計算どおり（HブロックのEVLの行は入れない）。
+- 欠け・重複・カードの食い違い・公式の命中率の食い違い・L2の試合にEV1の集計があることを拒否する。"""
+import copy,json,random,statistics as st,tempfile
+from pathlib import Path
+import analyze
+from common import HERE,read
+
+
+def fake(plan,seed=1):
+    rnd=random.Random(seed);root=Path(tempfile.mkdtemp());reports={};truth=dict(g_rows=[],h_rows=[])
+    for job in plan['jobs']:
+        checks=[];probes=[]
+        for card in job['cards']:
+            own=card['color'];opp='Blue' if own=='Red' else 'Red'
+            s=round(rnd.choice((rnd.uniform(.6,.95),rnd.uniform(.05,.4),.5)),6);scores={own:s,opp:round(1-s,6)}
+            lo,ho=rnd.randint(4,14),rnd.randint(4,14);hl,hh=rnd.randint(0,lo),rnd.randint(0,ho)
+            g=dict(launched_missiles={own:lo,opp:ho},hit_counts={own:hl,opp:hh},hit_rates={own:hl/lo,opp:hh/ho},spent_time=rnd.uniform(300,1200))
+            d=root/'out'/job['id']/'matches'/card['card_id']/'0';d.mkdir(parents=True)
+            (d/'validation_results.json').write_text(json.dumps(dict(details={'0':dict(scores=scores,diagnostics=g,endReason='ELIMINATION',numAlives={own:2,opp:2})})))
+            rules=dict(rows=600,l1_applied=rnd.randint(0,30))
+            if card['variant']=='EVL':
+                n=rnd.randint(0,9);rules.update(ev1_applied=n,ev1_changed=rnd.randint(0,n),ev1_mws_rows=rnd.randint(20,70),ev1_front_episodes=rnd.randint(0,n))
+                (truth['g_rows'] if card['block']=='G' else truth['h_rows']).append(n)
+            checks.append(dict(status='passed',card=card,scores=scores,max_action_seconds={own:.5,opp:.4},peak_rss_bytes=1.1e9))
+            probes.append(dict(status='passed',rules=rules))
+        reports[job['id']]=dict(status='all_raw_independently_verified',verified_matches=len(job['cards']),checks=checks,probes=probes,output_root=str(root/'out'/job['id']))
+    return reports,truth
+
+
+def main():
+    plan=read(HERE/'plan.json');n=0
+    reports,truth=fake(plan)
+    records,aux=analyze.collect(plan,reports);assert len(records)==plan['matches']==22*analyze.UNITS;n+=1
+    for r,a in zip(records,aux):
+        c=a['card'];assert (r['block'],r['unit'],r['seed'],r['opponent'],r['color'],r['variant'])==(c['block'],c['unit'],c['seed'],c['opponent'],c['color'],c['variant'])
+    n+=1
+    x=analyze.auxiliary(aux)
+    assert len(truth['g_rows'])==x['EV1_G_matches']==10*analyze.UNITS and abs(x['EV1_rows_per_match']-st.mean(truth['g_rows']))<1e-12;n+=1
+    assert len(truth['h_rows'])==2*analyze.UNITS   # HブロックのEVLの行は仕組みの確認に入れない（上の平均はGだけ）
+    by=x['by_block_opponent_variant'];assert by['G/BMR/L2']['ev1_rows_per_match'] is None and by['G/BMR/EVL']['ev1_rows_per_match'] is not None and 'H/L2/EVL' in by;n+=1
+    j=analyze.judge.judge_stage(records,analyze.PHASE,x['EV1_rows_per_match'])
+    assert j['verdict'] in analyze.judge.VERDICTS and j['units']==analyze.UNITS and j['mechanism_ok']==(x['EV1_rows_per_match']>=1.5);n+=1
+    # 拒否：欠け・重複・カードの食い違い・公式の命中率の食い違い
+    def rejects(mut,stage='collect'):
+        r=copy.deepcopy(reports);mut(r)
+        try:
+            rec,ax=analyze.collect(plan,r)
+            if stage=='aux':analyze.auxiliary(ax)
+            return False
+        except (AssertionError,KeyError,ValueError,TypeError):return True
+    jid=plan['jobs'][0]['id']
+    assert rejects(lambda r:r[jid]['checks'].pop());n+=1
+    assert rejects(lambda r:r[jid].update(status='partial'));n+=1
+    assert rejects(lambda r:r[jid]['checks'][0]['card'].update(color='Blue' if r[jid]['checks'][0]['card']['color']=='Red' else 'Red'));n+=1
+    assert rejects(lambda r:r[jid]['checks'][0].update(scores={k:.5 for k in r[jid]['checks'][0]['scores']}));n+=1
+    assert rejects(lambda r:r[jid]['probes'][0].update(rules=None));n+=1
+    def bad_rate(r):
+        card=plan['jobs'][0]['cards'][0];p=Path(r[jid]['output_root'])/'matches'/card['card_id']/'0/validation_results.json'
+        v=json.loads(p.read_text());g=v['details']['0']['diagnostics'];g['hit_rates'][card['color']]+=.01;p.write_text(json.dumps(v))
+    assert rejects(bad_rate);n+=1
+    # L2 の試合に EV1 の集計がある・EVL の試合に無い
+    i_l2=next(i for i,c in enumerate(plan['jobs'][0]['cards']) if c['variant']=='L2');i_ev=next(i for i,c in enumerate(plan['jobs'][0]['cards']) if c['variant']=='EVL' and c['block']=='G')
+    assert rejects(lambda r:r[jid]['probes'][i_l2]['rules'].update(ev1_applied=3),'aux');n+=1
+    assert rejects(lambda r:r[jid]['probes'][i_ev]['rules'].pop('ev1_applied'),'aux');n+=1
+    print(json.dumps(dict(status='passed',checks=n,verdict_on_random_scores=j['verdict'],mechanism=round(x['EV1_rows_per_match'],3))))
+
+if __name__=='__main__':main()

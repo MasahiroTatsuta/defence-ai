@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "real_record_transform": {
+    "matches": 80,
+    "rows": 55430,
+    "ev1_applied": 351,
+    "ev1_changed": 318,
+    "by_opponent": {
+      "BMR": {
+        "matches": 32,
+        "ev1_applied": 155,
+        "ev1_changed": 138,
+        "mws_rows": 2020,
+        "front_episodes": 122,
+        "ev1_applied_per_match": 4.84375,
+        "ev1_changed_per_match": 4.3125,
+        "mws_rows_per_match": 63.125,
+        "front_episodes_per_match": 3.8125
+      },
+      "B26": {
+        "matches": 12,
+        "ev1_applied": 56,
+        "ev1_changed": 49,
+        "mws_rows": 647,
+        "front_episodes": 42,
+        "ev1_applied_per_match": 4.666666666666667,
+        "ev1_changed_per_match": 4.083333333333333,
+        "mws_rows_per_match": 53.916666666666664,
+        "front_episodes_per_match": 3.5
+      },
+      "A25": {
+        "matches": 12,
+        "ev1_applied": 35,
+        "ev1_changed": 35,
+        "mws_rows": 401,
+        "front_episodes": 31,
+        "ev1_applied_per_match": 2.9166666666666665,
+        "ev1_changed_per_match": 2.9166666666666665,
+        "mws_rows_per_match": 33.416666666666664,
+        "front_episodes_per_match": 2.5833333333333335
+      },
+      "H_vs_Q1": {
+        "matches": 24,
+        "ev1_applied": 105,
+        "ev1_changed": 96,
+        "mws_rows": 966,
+        "front_episodes": 75,
+        "ev1_applied_per_match": 4.375,
+        "ev1_changed_per_match": 4.0,
+        "mws_rows_per_match": 40.25,
+        "front_episodes_per_match": 3.125
+      }
+    }
+  },
+  "mutants_rejected": {
+    "EV1 applied without own MWS": "EV1 record differs from the pure reference: {'applied': True, 'nn_turn': 3, 'applied_turn': 0, 'away': None, 'tracks': 0, 'reason': 'front missile: evade toward",
+    "EV1 applied to a missile from the side or rear": "EV1 record differs from the pure reference: {'applied': True, 'nn_turn': 4, 'applied_turn': 0, 'away': 2.1674619843688756, 'tracks': 1, 'reason': 'front missile",
+    "EV1 missing on a front missile": "EV1 record differs from the pure reference: {'applied': False, 'nn_turn': 10, 'applied_turn': 10, 'away': 3.112106559290048, 'tracks': 1, 'reason': 'missile not",
+    "offset toward the missile (wrong end)": "EV1 record differs from the pure reference: {'applied': True, 'nn_turn': 10, 'applied_turn': 10, 'away': 3.112106559290048, 'tracks': 1, 'reason': 'front missil",
+    "applied turn differs from the ev1 record": "applied turn differs from the ev1 record (t=309.0 own='Red/RedF1')",
+    "decision applied_turn differs from the ev1 record": "decision applied_turn differs from the ev1 record (t=309.0 own='Red/RedF1')",
+    "missing ev1 record": "missing ev1 record (t=204.0 own='Red/RedF4')",
+    "nn_turn altered (EV1 input is not the L2 output)": "applied turn differs from the l1 record (t=204.0 own='Red/RedF4')",
+    "away altered": "EV1 record differs from the pure reference: {'applied': True, 'nn_turn': 10, 'applied_turn': 0, 'away': 3.1221065592900477, 'tracks': 1, 'reason': 'front missil",
+    "track count altered": "EV1 record differs from the pure reference: {'applied': True, 'nn_turn': 10, 'applied_turn': 0, 'away': 3.112106559290048, 'tracks': 2, 'reason': 'front missile",
+    "unknown reason": "EV1 record differs from the pure reference: {'applied': False, 'nn_turn': 3, 'applied_turn': 3, 'away': None, 'tracks': 0, 'reason': 'other'} vs {'applied': Fal",
+    "legal own_mws flag disagrees with the MWS directions": "MWS directions disagree with the legal own_mws flag (t=309.0 own='Red/RedF1')",
+    "target changed on an EV1 row": "applied target differs from the q1 record (t=309.0 own='Red/RedF1')",
+    "invalid record that still changes the turn": "invalid EV1 evaluation must keep the previous turn (t=309.0 own='Red/RedF1')",
+    "nn_turn outside the table": "ev1 nn_turn outside the table (t=0.0 own='Red/RedF4')"
+  },
+  "mutant_card": "screen_J00_U00_V_BMR_Red_L2_normal",
+  "unit_checks": 10,
+  "note": "実記録は L2（V3：相手BMR、L2探索：相手B26・A25とHの相手Q1）。速攻型の相手（HS3・HK2）の見込みは調査Bと同じ当てはめで V2 の Q1・E1・L1 の記録から 3.0〜4.6行/試合（design.md 3章）。",
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_verify.py": "44155061b864971ce0357a5196de57303c872e80a37eaa9d2356e7085d67602e",
+    "verify/ev1_verify.py": "d8994cc8ae8616772bc5c169eb6ef8899aba558a04ddaefbae63f060b20b3a6a",
+    "verify/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492",
+    "verify/l2_verify.py": "6a3f3c72cde175a63b54bcb4664ff57e13154ca91d23418b089a05c4d0904d0f",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492"
+  }
+}
