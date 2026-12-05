@@ -1,0 +1,91 @@
+{
+  "l2": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "bytes": 504952
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "bytes": 497894
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "bytes": 689679
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "bytes": 555362
+    }
+  ],
+  "e2l": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "e2_applied": 80,
+      "e2_band_30_40": 2,
+      "e2_kept_within": 6
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "e2_applied": 67,
+      "e2_band_30_40": 1,
+      "e2_kept_within": 2
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "e2_applied": 33,
+      "e2_band_30_40": 0,
+      "e2_kept_within": 2
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "e2_applied": 39,
+      "e2_band_30_40": 3,
+      "e2_kept_within": 7
+    },
+    {
+      "case": "exploration_J00_U00_H_S_Q1_Blue_L2_normal",
+      "opponent": "L2 (H, the Q1 record relabelled)",
+      "records": 496,
+      "e2_applied": 8
+    }
+  ],
+  "rejections": {
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "BMR record labelled HS3": "AssertionError: ('screen_J00_U00_V_BMR_Blue_L2_normal', 'opponent bytes')",
+    "L2 record labelled E2L": "Violation: missing e1 record (t=0.0 own='Blue/BlueF4')",
+    "E2L record labelled L2": "AssertionError: e1 record in the L2 arm",
+    "NN opponent record labelled BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent config')",
+    "E2 record altered (escort beyond 30 km kept)": "Violation: E2 record differs from the pure reference: {'applied': False, 'nn_target': 2, 'applied_target': 2, 'range': 115099.91853419325, 'escort_track': True, 'reason': 'escort within range', 'limit': 30000.0} vs {'applied': True, 'applied_target': 0, 'range': 115099.91853419325, 'escort_track': T",
+    "E2 applied to an escort within 30 km": "Violation: E2 record differs from the pure reference: {'applied': True, 'nn_target': 1, 'applied_target': 0, 'range': 29996.309858678695, 'escort_track': True, 'reason': 'hold fire on a distant escort track', 'limit': 30000.0} vs {'applied': False, 'applied_target': 1, 'range': 29996.309858678695, '",
+    "limit recorded as 40 km (E1)": "Violation: e1 limit differs from 30 km (t=0.0 own='Blue/BlueF4')",
+    "applied target differs from the e2 record": "Violation: applied target differs from the e1 record (t=450.0 own='Blue/BlueF4')"
+  },
+  "hunter_pins": {
+    "HS3": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    },
+    "HK2": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    }
+  },
+  "status": "passed",
+  "note": "V3・L2探索の実記録は外部traceが E1 以降の旗・E2の定数の名前を持たないため、写しの arm_flags にだけ値を足した（L2は None、E2Lは ESCORT_RANGE_HOLD=True・ESCORT_RANGE_M=30000.0）。opponent_binding.json が無いため写しへ凍結した相手のmemberを書いた。E2Lの記録は実記録へ E2 をこの検査の中で当てはめたもの（Kaggleでの実動作は先頭jobで確かめる）。H は L2探索の H（相手 Q1、同じR0系）の記録を相手 L2 として写したもの。"
+}
