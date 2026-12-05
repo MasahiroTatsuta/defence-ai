@@ -1,0 +1,319 @@
+{
+  "status": "passed",
+  "at": "2026-12-05T13:37:34.015935+00:00",
+  "trials": {
+    "EVF": {
+      "status": "passed",
+      "evl_verdict": "noninferior",
+      "pair": {
+        "base": "EVL",
+        "cand": "EVF"
+      },
+      "steps": {
+        "build": "frozen",
+        "make_plan": "plan written",
+        "test_check": "{\"status\": \"passed\", \"pair\": {\"base\": \"EVL\", \"cand\": \"EVF\"}, \"base\": 5, \"cand\": 6, \"rejections\": 15, \"early_applied\": [7, 14, 12, 10, 17, 10], \"max_deploy_dev\": 1.1102230246251565e-16}",
+        "test_projection": "EVF local checks passed: 7 {'base': 'EVL', 'cand': 'EVF'}",
+        "test_analyze": "{\"status\": \"passed\", \"checks\": 15, \"pair\": {\"base\": \"EVL\", \"cand\": \"EVF\"}, \"verdict_on_random_scores\": \"stop_EVF\", \"mechanism\": 2.043}",
+        "make_release": "release.json written: 76 files"
+      },
+      "check_test": {
+        "base": [
+          {
+            "case": "exploration_J00_U00_G_S_HS3_Blue_EVL_normal",
+            "opponent": "HS3",
+            "records": 675,
+            "bytes": 667362,
+            "ev1_applied": 4
+          },
+          {
+            "case": "exploration_J00_U00_G_S_HK2_Blue_EVL_normal",
+            "opponent": "HK2",
+            "records": 553,
+            "bytes": 565507,
+            "ev1_applied": 4
+          },
+          {
+            "case": "exploration_J00_U00_G_S_BMR_Blue_EVL_normal",
+            "opponent": "BMR",
+            "records": 681,
+            "bytes": 510671,
+            "ev1_applied": 7
+          },
+          {
+            "case": "exploration_J00_U00_G_S_B26_Blue_EVL_normal",
+            "opponent": "B26",
+            "records": 580,
+            "bytes": 738429,
+            "ev1_applied": 6
+          },
+          {
+            "case": "exploration_J00_U00_G_S_A25_Blue_EVL_normal",
+            "opponent": "A25",
+            "records": 617,
+            "bytes": 681495,
+            "ev1_applied": 5
+          }
+        ],
+        "cand": [
+          {
+            "case": "exploration_J00_U00_G_S_HS3_Blue_EVL_normal",
+            "opponent": "HS3",
+            "control_rows": 79,
+            "deploy_tick": 24,
+            "update": 48,
+            "early_first": 5,
+            "early_applied": 7,
+            "ev1_changed_early": 3,
+            "corrected": 7,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 2.220446049250313e-16
+          },
+          {
+            "case": "exploration_J00_U00_G_S_HK2_Blue_EVL_normal",
+            "opponent": "HK2",
+            "control_rows": 185,
+            "deploy_tick": 57,
+            "update": 114,
+            "early_first": 9,
+            "early_applied": 14,
+            "ev1_changed_early": 4,
+            "corrected": 20,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_BMR_Blue_EVL_normal",
+            "opponent": "BMR",
+            "control_rows": 177,
+            "deploy_tick": 55,
+            "update": 110,
+            "early_first": 8,
+            "early_applied": 12,
+            "ev1_changed_early": 6,
+            "corrected": 16,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_B26_Blue_EVL_normal",
+            "opponent": "B26",
+            "control_rows": 127,
+            "deploy_tick": 39,
+            "update": 78,
+            "early_first": 8,
+            "early_applied": 10,
+            "ev1_changed_early": 5,
+            "corrected": 14,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_A25_Blue_EVL_normal",
+            "opponent": "A25",
+            "control_rows": 170,
+            "deploy_tick": 51,
+            "update": 102,
+            "early_first": 9,
+            "early_applied": 17,
+            "ev1_changed_early": 4,
+            "corrected": 16,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 2.220446049250313e-16
+          },
+          {
+            "case": "exploration_J00_U00_H_S_L2_Blue_EVL_normal",
+            "opponent": "EVL exploration H (EVL vs L2) relabelled as EVF vs EVL",
+            "control_rows": 85,
+            "early_applied": 10,
+            "max_deploy_dev": 5.551115123125783e-17
+          }
+        ],
+        "rejections": {
+          "base record labelled candidate": true,
+          "candidate record labelled base": true,
+          "candidate without control rows": true,
+          "control rows in a base record": true,
+          "control stream changed after the manifest": true,
+          "RNG checks differ from control calls": true,
+          "hook flag false in a candidate": true,
+          "applied at a deploy tick": true,
+          "direction off by 1e-9": true,
+          "kind relabelled (update as early_first)": true,
+          "EV1 record dropped on the first early row": true,
+          "Kaggle-side evf_max_dev beyond the tolerance": true,
+          "opponent bytes mismatch": true,
+          "BMR record labelled HS3": true,
+          "NN opponent record labelled BMR": true
+        }
+      },
+      "local_checks": [
+        "THIRD cell: s1_worker + check_result + d1_replay + s1_check (full rule recomputation: deploy rows via l2_verify / ev1_verify, control rows via evf_verify), 4 MiB case cap, per-match opponent binding saved after the opponent is assembled",
+        "helpers (s1_check, evf_verify, evf_reference, ev1_verify, ev1_reference, l2_verify, s1_probe) and EVF source unpacked with SHA checks; S1Code is an empty package; arms EVL/EVF, hunters HS3/HK2",
+        "EVL and EVF assembled from the R0 13 files plus own files equal their ZIP members; EVL equals the ev1-source candidate ZIP; EVF equals the evf-source candidate ZIP; weights identical; the members that differ are the expected ones",
+        "arm constants parsed from each frozen s1_arm.py equal the probe expectations; EVF = EVL + EVASION_FAST; only EVF has the control hook",
+        "opponents: HS3/HK2 with V2 members, BMR = distributed BenchMark with args type Random (V1/V3 bytes), H opponent = EVL members, B26/A25 via the projection; others rejected",
+        "cards of all 15 jobs match the independent job_structure; seed binding and the EVL exploration verdict (pair rule) fixed; judge.py and design.md SHA fixed and test_judge.py passes",
+        "check_test.json (real EVL exploration records, synthetic control rows, rejections) and the evf-source / ev1-source local/L2-base/verify checks passed; Host verifiers equal the tested bytes; evf_reference and s1_adapter equal the candidate members"
+      ],
+      "release_files": 76
+    },
+    "LF": {
+      "status": "passed",
+      "evl_verdict": "stop_EVL",
+      "pair": {
+        "base": "L2",
+        "cand": "LF"
+      },
+      "steps": {
+        "build": "frozen",
+        "make_plan": "plan written",
+        "test_check": "{\"status\": \"passed\", \"pair\": {\"base\": \"L2\", \"cand\": \"LF\"}, \"base\": 5, \"cand\": 6, \"rejections\": 15, \"early_applied\": [10, 13, 11, 8, 9, 8], \"max_deploy_dev\": 2.220446049250313e-16}",
+        "test_projection": "EVF local checks passed: 7 {'base': 'L2', 'cand': 'LF'}",
+        "test_analyze": "{\"status\": \"passed\", \"checks\": 15, \"pair\": {\"base\": \"L2\", \"cand\": \"LF\"}, \"verdict_on_random_scores\": \"stop_EVF\", \"mechanism\": 2.007}",
+        "make_release": "release.json written: 76 files"
+      },
+      "check_test": {
+        "base": [
+          {
+            "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+            "opponent": "HS3",
+            "records": 1320,
+            "bytes": 942157,
+            "ev1_applied": null
+          },
+          {
+            "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+            "opponent": "HK2",
+            "records": 402,
+            "bytes": 508521,
+            "ev1_applied": null
+          },
+          {
+            "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+            "opponent": "BMR",
+            "records": 471,
+            "bytes": 377104,
+            "ev1_applied": null
+          },
+          {
+            "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+            "opponent": "B26",
+            "records": 700,
+            "bytes": 703800,
+            "ev1_applied": null
+          },
+          {
+            "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+            "opponent": "A25",
+            "records": 684,
+            "bytes": 697113,
+            "ev1_applied": null
+          }
+        ],
+        "cand": [
+          {
+            "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+            "opponent": "HS3",
+            "control_rows": 160,
+            "deploy_tick": 50,
+            "update": 100,
+            "early_first": 7,
+            "early_applied": 10,
+            "ev1_changed_early": 0,
+            "corrected": 18,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+            "opponent": "HK2",
+            "control_rows": 106,
+            "deploy_tick": 31,
+            "update": 62,
+            "early_first": 8,
+            "early_applied": 13,
+            "ev1_changed_early": 0,
+            "corrected": 11,
+            "max_deploy_dev": 2.220446049250313e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+            "opponent": "BMR",
+            "control_rows": 149,
+            "deploy_tick": 46,
+            "update": 92,
+            "early_first": 7,
+            "early_applied": 11,
+            "ev1_changed_early": 0,
+            "corrected": 13,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 5.551115123125783e-17
+          },
+          {
+            "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+            "opponent": "B26",
+            "control_rows": 167,
+            "deploy_tick": 53,
+            "update": 106,
+            "early_first": 7,
+            "early_applied": 8,
+            "ev1_changed_early": 0,
+            "corrected": 13,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 5.551115123125783e-17
+          },
+          {
+            "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+            "opponent": "A25",
+            "control_rows": 81,
+            "deploy_tick": 24,
+            "update": 48,
+            "early_first": 5,
+            "early_applied": 9,
+            "ev1_changed_early": 0,
+            "corrected": 7,
+            "max_deploy_dev": 1.1102230246251565e-16,
+            "max_dev": 0.0
+          },
+          {
+            "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+            "opponent": "EVL exploration G (L2 vs B26) relabelled as H, LF vs L2",
+            "control_rows": 167,
+            "early_applied": 8,
+            "max_deploy_dev": 1.1102230246251565e-16
+          }
+        ],
+        "rejections": {
+          "base record labelled candidate": true,
+          "candidate record labelled base": true,
+          "candidate without control rows": true,
+          "control rows in a base record": true,
+          "control stream changed after the manifest": true,
+          "RNG checks differ from control calls": true,
+          "hook flag false in a candidate": true,
+          "applied at a deploy tick": true,
+          "direction off by 1e-9": true,
+          "kind relabelled (update as early_first)": true,
+          "EV1 record added to an LF row": true,
+          "Kaggle-side evf_max_dev beyond the tolerance": true,
+          "opponent bytes mismatch": true,
+          "BMR record labelled HS3": true,
+          "NN opponent record labelled BMR": true
+        }
+      },
+      "local_checks": [
+        "THIRD cell: s1_worker + check_result + d1_replay + s1_check (full rule recomputation: deploy rows via l2_verify / ev1_verify, control rows via evf_verify), 4 MiB case cap, per-match opponent binding saved after the opponent is assembled",
+        "helpers (s1_check, evf_verify, evf_reference, ev1_verify, ev1_reference, l2_verify, s1_probe) and EVF source unpacked with SHA checks; S1Code is an empty package; arms L2/LF, hunters HS3/HK2",
+        "L2 and LF assembled from the R0 13 files plus own files equal their ZIP members; L2 rebuilds to the exact submission ZIP SHA (42157d50…); LF equals the evf-source candidate ZIP; weights identical; the members that differ are the expected ones",
+        "arm constants parsed from each frozen s1_arm.py equal the probe expectations; LF = L2 + EVASION_FAST; only LF has the control hook",
+        "opponents: HS3/HK2 with V2 members, BMR = distributed BenchMark with args type Random (V1/V3 bytes), H opponent = L2 members, B26/A25 via the projection; others rejected",
+        "cards of all 15 jobs match the independent job_structure; seed binding and the EVL exploration verdict (pair rule) fixed; judge.py and design.md SHA fixed and test_judge.py passes",
+        "check_test.json (real EVL exploration records, synthetic control rows, rejections) and the evf-source / ev1-source local/L2-base/verify checks passed; Host verifiers equal the tested bytes; evf_reference and s1_adapter equal the candidate members"
+      ],
+      "release_files": 76
+    }
+  },
+  "note": "trial copies removed; nothing from the trials is used by the real freeze"
+}

@@ -3,9 +3,9 @@
 deploy と同じ式で計算し直す（EVF）」が設計どおりにだけ起きたかを再計算で確かめる（experiments/2026-12-05_evf-design/design.md 4章）。
 deploy の行そのもの（行動・判断）は、土台と同じ検査器（EVL は ev1_verify→l2_verify、L2 は l2_verify）が別に検査する。
 
-control の行の形（外部traceが1行に1機ぶん）：dict(kind='evf_control', agent, team, record, post_dir, command_dir)。
+control の行の形（外部traceが1行に1機ぶん）：dict(kind='evf_control', agent, team, record, post_dir)。
 record は s1_adapter._evf_one の記録：parent, t, kind, applied, reason, tracks, directions, body_yaw, memory, turn, pitch, ev1, dst_dir, before_dir, away_azimuth。
-post_dir は control が終わった後の actionInfo.dstDir（戦域逸脱・高度の補正の後）、command_dir は機体への指令（parent座標系、診断のみ）。
+post_dir は control が終わった後の actionInfo.dstDir（戦域逸脱・高度の補正の後）。機体への指令（agent.commands、C++のjson）は記録しない。
 
 確かめること（1つでも欠ければ AssertionError）：
 - 記録の kind は deploy_tick・update・early_first・early_cont だけ（invalid・no_deploy・deploy_tick_mismatch は0）。
@@ -95,7 +95,7 @@ def check_match(deploys, controls, toward_nose):
              reached=0, corrected=0, consecutive_checked=0, max_dev=0.0, max_deploy_dev=0.0, max_turn_change_deg=0.0, fighters=0)
     by_fighter = {}
     for row in controls:
-        assert row.get('kind') == 'evf_control', row.get('kind')
+        assert row.get('kind') == 'evf_control' and set(row) == {'kind', 'agent', 'team', 'record', 'post_dir'}, (row.get('kind'), sorted(row))
         rec = row['record']
         assert rec['parent'] is not None and rec['t'] is not None, ('invalid control row', rec.get('reason'))
         by_fighter.setdefault(rec['parent'], []).append(row)
@@ -188,7 +188,6 @@ def check_match(deploys, controls, toward_nose):
                         held[td] = (turn, t)
                         c['ev1_changed_early'] += turn != want_memory['nn_turn']
             _vec(row['post_dir'], 'post_dir')
-            _vec(row['command_dir'], 'command_dir')
             c['rows'] += 1
             previous = row
     # deploy の刻みで自機MWSがあった機体には、その時刻の deploy_tick の記録がある

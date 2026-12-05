@@ -32,7 +32,7 @@ EVF は、`control`（1秒ごと）で自機MWSがある機体の回避の向き
 - `helpers/s1_adapter.py`：E2 の adapter に EVF（`control_evasion`、`_evf_one`、`_evf_remember`）を足したもの。E2 から消した行は docstring の末尾1行だけ。
 - `helpers/s1_arm.py`：手元の既定（L2 の旗＋`EVASION_TOWARD_NOSE`＋`EVASION_FAST`）。ほかの helpers は E2 と同一bytes。
 - `verify/evf_verify.py`：Host 検査器（control の記録 `evf_control.jsonl.xz` を、同じ試合の deploy の記録と突き合わせて全行を再計算）。
-- `test_agent.py` → `local_checks.json`、`test_verify.py` → `verify_checks.json`。
+- `test_agent.py` → `local_checks.json`、`test_l2_base.py` → `l2_base_checks.json`、`test_verify.py` → `verify_checks.json`。
 
 ## 手元検査の結果
 
@@ -43,10 +43,19 @@ EVF は、`control`（1秒ごと）で自機MWSがある機体の回避の向き
 - 変異13種をすべて検出（deploy の時刻にも当てる、更新の行に NN の turn、早まった turn を毎行決め直す、最初の行に EV1 を当てない、turn を保たない、警報の無い行にも当てる、機首の方位0、ずらしの符号、pitch 0、誘導弾へ向かう、最初の航跡だけ、hook を戦域逸脱の補正の後に置く ほか）。失敗の扱い13項目、参照の単体22項目。
 - 提出用モジュールは航跡の真値を参照しない。import は stdlib（math）だけ。
 
+**`test_l2_base.py`（`l2_base_checks.json`、合格）**
+- LF の旗を置いた adapter の deploy（行動・判断・EVF の記憶）が、L2 の提出ZIPの adapter（ZIPから読んだbytes）と 19,008 通りで完全に一致（守りの切り替え630秒の前後、高度2,000m、自機MWSあり・なし）。
+- 実R0の deploy（ast で取り出した関数）を L2・LF の Agent で動かして 720 通りで出力が一致。
+- 候補ZIPの旗（LF＝L2＋`EVASION_FAST`、EVF＝L2＋`EVASION_TOWARD_NOSE`＋`EVASION_FAST`）、adapter・reference が helpers と同じbytes、LF・EVF の Agent は同じbytesで、L2 の Agent に control の hook とその import を足したもの。
+
 **`test_verify.py`（`verify_checks.json`、合格）**
 - V3 の L2×BMR の実記録32試合：自機MWSがあった deploy 2,020 行で、EVF の参照の式が Kaggle の実際の `deploy` の `dstDir` を最大 3.9e-16 で再現（検査器の許容は 1e-9）。
 - この実記録の deploy の行から独立に作った control の記録（合成、6,434 行）を、LF・EVF（EV1 を独立に当てた写し）の両方で検査器が合格させる。
 - 違反35種を拒否（向きの 1e-9 のずれ、kind の付け替え、deploy の時刻に当てる、記憶の食い違い、保つ turn の食い違い、deploy の時刻の行の欠け、invalid、`before_dir` の食い違い、時刻のずれ、退化の偽り、`deploy` の記録の `dstDir` の食い違い、行の重複、Agent の取り違え、EV1 の記録の食い違い・欠け ほか）。
+
+## 凍結前の変更（12/05 22時台）
+
+- 探索dirの外部trace（`s1_probe`）と検査器 `evf_verify` から、機体への指令（`command_dir`、`agent.commands` から読む値、診断のみ）を外しました。`agent.commands` はシミュレータの C++ の json で、`get(key)` は中身が object のときだけ使え、そうでないと TypeError になり試合が止まるためです。検査器は control の行の項目が `kind・agent・team・record・post_dir` だけであることを確かめます。`test_verify.py` を流し直して合格（違反35種拒否、実記録の deploy の再現 3.9e-16）。候補ZIPの中身は変わりません。
 
 ## 主張しないこと
 

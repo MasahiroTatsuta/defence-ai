@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "LF_deploy_equal_L2": {
+    "cases": 19008,
+    "mws_cases": 12672,
+    "guard_rows": 228,
+    "memory_checked": 19008,
+    "low_altitude_cases": 9504
+  },
+  "actual_R0_deploy_equal": {
+    "cases": 720
+  },
+  "L2_flags": {
+    "STRIKERS": 1,
+    "INCOMING_RETARGET": true,
+    "AMMO_RESERVE": true,
+    "DUAL_ENGAGE": true,
+    "SUPPORT_ALTITUDE_HOLD": false,
+    "SUPPORT_AMMO_RESERVE": true,
+    "SUPPORT_CLOSING_DISCIPLINE": true,
+    "GUARD_STATION": true,
+    "GUARD_AFTER_S": 630.0
+  },
+  "candidate_flags": {
+    "LF": {
+      "STRIKERS": 1,
+      "INCOMING_RETARGET": true,
+      "AMMO_RESERVE": true,
+      "DUAL_ENGAGE": true,
+      "SUPPORT_ALTITUDE_HOLD": false,
+      "SUPPORT_AMMO_RESERVE": true,
+      "SUPPORT_CLOSING_DISCIPLINE": true,
+      "GUARD_STATION": true,
+      "GUARD_AFTER_S": 630.0,
+      "EVASION_FAST": true
+    },
+    "EVF": {
+      "STRIKERS": 1,
+      "INCOMING_RETARGET": true,
+      "AMMO_RESERVE": true,
+      "DUAL_ENGAGE": true,
+      "SUPPORT_ALTITUDE_HOLD": false,
+      "SUPPORT_AMMO_RESERVE": true,
+      "SUPPORT_CLOSING_DISCIPLINE": true,
+      "GUARD_STATION": true,
+      "GUARD_AFTER_S": 630.0,
+      "EVASION_TOWARD_NOSE": true,
+      "EVASION_FAST": true
+    }
+  },
+  "evf_flag_defaults": {
+    "EVASION_FAST": false,
+    "EVASION_TOWARD_NOSE": false
+  },
+  "L2_zip_sha256": "42157d50946da9f0e9930f3e623acd6e4e9945fbaf7070bcc317e772bdd97bc4",
+  "LF_zip_sha256": "15c10a950f7c8b7fd999d83c1158b7103d9908bff4cb2c0d674063a3a63297a6",
+  "EVF_zip_sha256": "677c7990077d30e34d8676ec9ff358b36b7c07e842854cb890dceea9bfe39c89",
+  "L2_modules_read": [
+    "d2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "s1_adapter.py",
+    "s1_arm.py",
+    "s1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "note": "EVF changes only control(); the deploy of LF equals the deploy of the L2 submission ZIP. EVF vs EVL deploy equality is in local_checks.json (E2 adapter with the EVL flags).",
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_l2_base.py": "d33a5af1bc44419dad67a30e14a71b0cc84d7d1a2dcf9419dbd4ca33984342ee",
+    "test_agent.py": "2027e6ed2e2584eee2c0df5cb98c2de301266a1321d0550605b929ec7c10295b",
+    "helpers/s1_adapter.py": "b9c49d22fb89b58fa81f8b434cf3269a65cc004f1e62e8ea881795566c026661",
+    "package.py": "ed8e4102101dadc2001867cec86372235173a0add415be2aab338451237a3f81"
+  }
+}

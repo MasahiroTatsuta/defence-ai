@@ -71,7 +71,7 @@ def synth(deploys,ev1_on):
                 c,s=math.cos(math.radians(3.)),math.sin(math.radians(3.));post=[c*dst[0]-s*dst[1],s*dst[0]+c*dst[1],dst[2]]   # 戦域逸脱の補正が効いた行の代わり
             row=dict(kind='evf_control',agent=d['agent'],team=d['team'],record=dict(parent=name,t=t,kind=kind,applied=applied,reason=reason,tracks=len(dirs),
                      directions=[list(x) for x in dirs],body_yaw=float(yaw),memory=dict(memory),turn=turn,pitch=pitch,ev1=ev1,dst_dir=None if dst is None else list(dst),
-                     before_dir=before,away_azimuth=None),post_dir=post,command_dir=list(post))
+                     before_dir=before,away_azimuth=None),post_dir=post)
             out.append(row);last=row;k+=1
         for i,d in enumerate(ds):
             td=d['input']['t'];nxt=ds[i+1] if i+1<len(ds) and abs(ds[i+1]['input']['t']-td-3.)<1e-9 else None
