@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "sweep": {
+    "cases": 82944,
+    "applied": 12240,
+    "changed": 9296,
+    "by_reason": {
+      "no recent own launch": 22464,
+      "drag after own launch": 12240,
+      "own MWS": 19872,
+      "turn set by another rule": 5808,
+      "target above own position": 1824,
+      "striker": 20736
+    },
+    "by_base": {
+      "L2": 20736,
+      "EVL": 20736,
+      "E2L": 20736,
+      "EVF": 20736
+    }
+  },
+  "deploy": {
+    "cases": 432,
+    "changed": 198,
+    "changed_reaches_output": 198,
+    "applied_unchanged": 54
+  },
+  "mutants": {
+    "window 14.9 s": "detected",
+    "window 15.1 s": "detected",
+    "toward the target": "detected",
+    "y sign flipped": "detected",
+    "oldest recent missile": "detected",
+    "ignore other rules": "detected",
+    "apply under own MWS": "detected",
+    "apply to strikers": "detected",
+    "count dead missiles": "detected",
+    "no extrapolation": "detected",
+    "parent frame target": "detected",
+    "all friendly missiles": "detected"
+  },
+  "flag_off_equalities": 4608,
+  "reference_unit_checks": 25,
+  "failure_isolation": {
+    "Time": "invalid: native Time failed",
+    "Track3D": "invalid: native Track3D failed",
+    "missing": "invalid: own missiles missing",
+    "nan": "invalid: non-finite own missile",
+    "absolute": "invalid: PD requires the frozen R0 body-relative action contract"
+  },
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "lazy_native_imports": [
+    [
+      "s1_adapter.py",
+      "_own_missiles",
+      "ASRCAISim1.core",
+      [
+        "Time",
+        "Track3D"
+      ]
+    ]
+  ],
+  "reference_bytes_equal_EVF": [
+    "d2_reference.py",
+    "e1_reference.py",
+    "ev1_reference.py",
+    "evf_reference.py",
+    "g2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "q2_reference.py",
+    "s1_reference.py",
+    "s3_reference.py",
+    "t1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "track_truth_not_referenced_in_submission_modules": true,
+  "adapter_lines_removed_from_EVF": [
+    "- false（またはs1_armに定数が無い）なら control_evasion は何もせず、apply_turn は E2 の adapter（旗の値ごと）と同じ行動・判断を返す。\"\"\""
+  ],
+  "constants": {
+    "WINDOW_S": 15.0
+  },
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "da10cb2f73f07e4e58b04d41da5d5e48fa290ba0a0d64678697c709a34cddd31",
+    "test_agent.py": "ff94c1f3bab8d4145c9e3b17c98b9b1cbb24c7c85f97a3009f5e5e735e65f709",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492",
+    "helpers/evf_reference.py": "4eec797450b27c3b74da7300fa6396e1736d5e5e0bf4ad1ed95f610a69e7f701",
+    "helpers/g2_reference.py": "5ee56a720bc89d07d21fa38b802aa246bf9391779aa626c0990b4a0cef26adb7",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/pd_reference.py": "8451743fa151c4379d56818f2938a31585dcd3eb2a46f882adaedcf4e8687f48",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/s1_adapter.py": "c2485f14b6314274d6e67cb5b67e7bafe7d06cdbdc019df735102af8b12c9b7d",
+    "helpers/s1_arm.py": "f37a2af162b5e5e773c915d51eeba8dcdbb648c96f916c970580ad3c0ddfaee9",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/t1_reference.py": "a50e1fa07bfde775002929330c2d46bc021f56d3e6d5dcbcdcc8fdaaaddd3817",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "counts": {
+    "matches": 300,
+    "intervals": 57904,
+    "launches": 2778,
+    "launches_exactly_at_the_next_deploy": 725,
+    "equal": 57903,
+    "intervals_with_a_friendly_loss_skipped": 465,
+    "drop_exceeds_seen_launches": 1
+  },
+  "examples": [
+    {
+      "match": "exploration_J04_U09_G_S_BMR_Red_L2_normal",
+      "a": 213.0,
+      "b": 216.0,
+      "drop": 2,
+      "launched": 1,
+      "at_b": 0,
+      "kind": "drop_exceeds_seen_launches"
+    }
+  ],
+  "note": "team ammunition drop between consecutive deploys equals the number of team launches in [a, b) read from the NN friend_missile input; a one-step lag between remMsls and hasLaunched would show as a launch at b counted in the drop",
+  "source": "EVL exploration G block L2 matches",
+  "files_sha256": {
+    "test_ammo.py": "f3aae25f8ab5da7607f2619bb9527296a9676cfdc14bbb2ab0dcab8f750b7528",
+    "test_verify.py": "e27a80cb9a87ff0f1f29a0fc0ddd0152a43a91ed18f1bd29242456125120cc7a"
+  }
+}
