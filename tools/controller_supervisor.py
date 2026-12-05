@@ -12,6 +12,9 @@
    - post_error.json の時刻から --backoff 秒（既定180秒）が過ぎた。同じ実行dirの自動再開が直近1時間に --max-per-hour 回（既定6回）未満。
    再開の前に live/incident_<UTC>_listing_error_auto/ へ controller.out の写し・error.json・post_error.json・state.json・listing_retry.json と README.json を残す。
    その実行dirで python3 -B control.py を起動する（POST済みは再POSTしない）。
+   1b. 空き枠を見つけて attempt dir を作った後、POST前の入力の確認（launch.post → platform_api.listing／transport.get／platform_api.input_status）が
+   通信の失敗で止まった場合（12/06 08:37 JST に E2 で確認）：その attempt dir に job01/post_once.lock（POSTの直前に書く）・execution.json・request.json・post.json が無く、
+   git に凍結の commit も無いことを確かめてから、その dir を記録へ unposted_attempt_<名前> として移し、同じ serial で作り直せるようにして再開する（POSTしていないので再試行の枠は使わない）。
 2. 後から起動する controller（--deferred DIR=AFTER1,AFTER2）
    指定の実行dir（AFTER）がどれも、未起動の job を持たなくなった（plan.json の全 job に attempt がある）か完了したら、DIR の controller を起動する。
    一覧を取る controller を同時に2つまでにして 429 を減らすため（RC は 08:00 JST に起動し、08:21 に止めた。POST 0）。起動の後は 1. の対象になる。
@@ -92,25 +95,52 @@ def unlaunched(d):
     return jobs - launched
 
 
+def unposted(d):
+    """runs/ の下の、POSTの直前に書く job01/post_once.lock が無い attempt dir。"""
+    return sorted(p for p in (d / 'runs').glob('*') if p.is_dir() and not (p / 'job01/post_once.lock').exists())
+
+
+def never_posted(attempt):
+    """attempt dir が POST の手前（凍結の commit の前）で止まったか。POST・commit の印が1つでもあれば False。"""
+    folder = attempt / 'job01'
+    if any((folder / n).exists() for n in ('post_once.lock', 'execution.json', 'request.json', 'post.json', 'response.json', 'acceptance.json', 'post_exception.json')):
+        return False
+    if not (attempt / 'job.json').exists():
+        return False
+    r = subprocess.run(['git', 'log', '--format=%h', '--', str(attempt.relative_to(ROOT))], cwd=ROOT, capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() == ''
+
+
 def benign(d):
-    """止まった controller が「一覧の失敗だけで止まった」か。戻り値 (True, post_error) か (False, 理由)。"""
+    """止まった controller が「POST前の通信の失敗だけで止まった」か。戻り値 (True, (post_error, 退避する attempt dir か None)) か (False, 理由)。"""
     pe, er, st = d / 'live/post_error.json', d / 'live/error.json', d / 'live/state.json'
     if not (pe.exists() and er.exists() and st.exists()):
         return False, 'stopped without live/post_error.json, error.json and state.json'
     post, err, state = read(pe), read(er), read(st)
     if post.get('error_type') not in NETWORK_ERRORS:
         return False, 'post error %r is not a network error' % post.get('error_type')
-    frames = [(f.get('file'), f.get('function')) for f in post.get('frames', [])]
-    want = [('control.py', 'main'), ('launch.py', 'post'), ('platform_api.py', 'live_slots'), ('platform_api.py', 'listing')]
-    if frames[:4] != want:
-        return False, 'post error frames differ from control.main -> launch.post -> live_slots -> listing: %r' % frames[:5]
-    if any(f not in AFTER_LISTING_FILES for f, _ in frames[4:]):
-        return False, 'post error went past the listing into %r' % [f for f, _ in frames[4:] if f not in AFTER_LISTING_FILES]
     if err.get('error_type') != 'RuntimeError' or [(f.get('file'), f.get('function')) for f in err.get('frames', [])] != [('control.py', '<module>'), ('control.py', 'main')]:
         return False, 'error.json is not the drain-then-stop RuntimeError'
     if state.get('status') != 'draining_review_required' or state.get('pending') or state.get('failed_jobs'):
         return False, 'state.json has pending or failed jobs: %r' % {k: state.get(k) for k in ('status', 'pending', 'failed_jobs')}
-    return True, post
+    frames = [(f.get('file'), f.get('function')) for f in post.get('frames', [])]
+    loose = unposted(d)
+    if frames[:4] == [('control.py', 'main'), ('launch.py', 'post'), ('platform_api.py', 'live_slots'), ('platform_api.py', 'listing')]:
+        # 1. 空き枠の確認の一覧（attempt dir を作る前）
+        if any(f not in AFTER_LISTING_FILES for f, _ in frames[4:]):
+            return False, 'post error went past the listing into %r' % [f for f, _ in frames[4:] if f not in AFTER_LISTING_FILES]
+        if loose:
+            return False, 'an attempt dir without post_once.lock exists after a slot-listing failure: %r' % [p.name for p in loose]
+        return True, (post, None)
+    if frames[:2] == [('control.py', 'main'), ('launch.py', 'post')] and len(frames) >= 3 and frames[2] in (
+            ('platform_api.py', 'listing'), ('transport.py', 'get'), ('platform_api.py', 'input_status')):
+        # 1b. attempt dir を作った後、POST前の入力の確認（データセット・kernel の入力）
+        if any(f not in AFTER_LISTING_FILES | {'platform_api.py'} for f, _ in frames[3:]):
+            return False, 'post error went past the input checks into %r' % [f for f, _ in frames[3:] if f not in AFTER_LISTING_FILES | {'platform_api.py'}]
+        if len(loose) != 1 or not never_posted(loose[0]):
+            return False, 'input-check failure without exactly one never-posted attempt dir: %r' % [p.name for p in loose]
+        return True, (post, loose[0])
+    return False, 'post error frames are not a pre-POST network failure: %r' % frames[:5]
 
 
 def start(d, record_dir, record):
@@ -126,7 +156,8 @@ def start(d, record_dir, record):
     return proc
 
 
-def restart(d, post, history):
+def restart(d, info, history):
+    post, attempt = info
     state = read(d / 'live/state.json')
     at = datetime.fromisoformat(post['at'])
     base = d / 'live' / ('incident_%s_listing_error_auto' % at.strftime('%Y%m%dT%H%M%SZ'))
@@ -142,15 +173,21 @@ def restart(d, post, history):
     for n in ('state.json', 'listing_retry.json'):
         if (d / 'live' / n).exists():
             shutil.copy2(d / 'live' / n, record_dir / n)
-    record = dict(status='controller_auto_restarted_after_listing_error', supervisor='tools/controller_supervisor.py',
-                  cause='the owner kernel listing before POST (launch.post -> live_slots -> listing, before any attempt dir) raised %s at %s; '
-                        'the controller stopped new launches, recovered and verified every started job, and exited' % (post['error_type'], post['at']),
+    moved = None
+    if attempt is not None:
+        moved = 'unposted_attempt_' + attempt.name
+        shutil.move(str(attempt), str(record_dir / moved))
+    record = dict(status='controller_auto_restarted_after_listing_error', supervisor='tools/controller_supervisor.py', moved_unposted_attempt=moved,
+                  cause=('the owner kernel listing before POST (launch.post -> live_slots -> listing, before any attempt dir)' if attempt is None else
+                         'a pre-POST input check (launch.post -> %s) after the attempt dir %s was prepared (no post_once.lock, no freeze commit, never posted)'
+                         % (post['frames'][2].get('function'), attempt.name))
+                        + ' raised %s at %s; the controller stopped new launches, recovered and verified every started job, and exited' % (post['error_type'], post['at']),
                   posts_made_by_the_failed_call=0, accepted_at_stop=state.get('accepted'), pending_at_stop=state.get('pending'),
                   failed_jobs=state.get('failed_jobs'), retries_used=state.get('retries_used'),
                   unchanged='code, seeds, cards, judge, retry budget and limits are unchanged; the same command (python3 -B control.py) is restarted')
     proc = start(d, record_dir, record)
     history.setdefault(d.name, []).append(time.time())
-    log('restarted', d.name, 'pid', proc.pid, 'after', post['error_type'], post['at'][11:19], 'record', record_dir.name)
+    log('restarted', d.name, 'pid', proc.pid, 'after', post['error_type'], post['at'][11:19], 'record', record_dir.name, 'moved', moved)
 
 
 def main():
@@ -218,7 +255,7 @@ def main():
             if expired(d):
                 log('STOP', d.name, 'deadline passed')
                 return 2
-            age = (now() - datetime.fromisoformat(info['at'])).total_seconds()
+            age = (now() - datetime.fromisoformat(info[0]['at'])).total_seconds()
             if age < args.backoff:
                 continue
             recent = [t for t in history.get(d.name, []) if time.time() - t < 3600]

@@ -25,13 +25,27 @@
    - 15分より前の写し1,125回分（1.03GB）を、8つの tar.xz（合わせて0.61MB）にまとめた。
    - archive を読み直して、全ファイルが同じ名前・bytes数・SHA-256で入っていることを確かめてから、元を消した。
    - 空きは 12.50GiB から 13.47GiB になった。台帳は [prepost_archives.json](prepost_archives.json)、archive は各実行dirの `live/prepost_archive/`（Git対象外）。
-3. **見張り `tools/controller_supervisor.py`**（08:34 起動、ログは `experiments/2026-12-06_lc-design/supervisor.log`）。
+3. **見張り `tools/controller_supervisor.py`**（08:34 起動、08:39 に入れ直し。ログは `experiments/2026-12-06_api-429/supervisor.log`）。
    - 一覧の失敗だけで止まった controller（E2・EVF・PD）を、止まってから300秒あけて同じコマンドで再開する。再開の前に `live/incident_<UTC>_listing_error_auto/` へ記録を残す。
      「一覧の失敗だけ」かどうかは、`post_error.json` の呼び出しの並び（POST前・attempt dir を作る前の一覧）、`error.json`、pending と failed_jobs が空であることで確かめる。
      それ以外の理由で止まったときと、1時間に6回を超えたときは、再開せずに1行出して終わる。
    - RC の controller は、E2・EVF がどちらも全 job を起動し終えたら起動する（一覧を取る controller を2つまでにするため）。
    - 30分ごとに一覧の写しを圧縮する（上の 2.）。
    - 08:34 に E2 の controller を再開した（pid 24734）。
+
+## 08:37 の停止（attempt dir を作った後の429）と見張りの追加
+
+- 08:34 に見張りが再開した E2 の controller は、08:37 に空き枠を見つけて `runs/exploration_12_01` を作った（spec・notebook・job.json・job01/slots・slot_policy）。
+  その後、POST前の入力の確認（データセットの一覧）で 429 を受けて止まった。
+- この dir には、POSTの直前に書く `job01/post_once.lock` も `execution.json`・`request.json` も無く、git に凍結の commit も無い。POSTはしていない。
+- そのままでは、再開しても同じ serial 1 の dir を作れずに止まる（`assert not attempt.exists()`）。そこで、この dir を記録
+  `live/incident_20261205T233718Z_datasets_listing_error/unposted_attempt_exploration_12_01/` へ移し、08:38 に同じコマンドで再開した。
+  POSTしていないので、再試行の枠は使っていない。
+- 見張りにもこの場合（1b）を足して、08:39 に入れ直した（ログは `experiments/2026-12-06_api-429/supervisor.log`、Git対象外）。
+  再開する前に次を確かめる。どれか1つでも合わなければ再開しない。
+  - 止まった場所が POST前の入力の確認（`launch.post` → `listing`・`get`・`input_status`）であること。
+  - POSTの印の無い attempt dir がちょうど1つあり、その dir に `post_once.lock`・`execution.json`・`request.json`・`post.json` が無いこと。
+  - git に凍結の commit が無いこと。
 
 ## 残る危険
 
