@@ -1,0 +1,253 @@
+"""controller の見張り（2026-12-06 追加）。次の3つだけを行う。どれも凍結したコード・seed・条件は変えない。
+
+1. 一覧の失敗で止まった controller の再開（--restart）
+   Kaggle の一覧API（POST前の空き枠の確認）は、一覧を取る controller が重なると 429（Too Many Requests）を返す（12/06 08:17 JST に確認）。
+   E2 の launch.py は一覧の失敗のやり直しを持たないので1回で止まり、EVF・PD・RC の launch.py も20回続くと止まる。
+   止まった controller は、起動済みの job を全回収・検査してから終わる（POST済みの job は失わない）。手順書の「止まっていたら同じコマンドで再開」を、
+   次の条件が全部そろったときだけ自動で行う。どれか1つでも合わなければ再開せず、1行出して終わる（モデルを起こす）。
+   - controller が動いていない（control.py の lock を取れる）。all_cases_completion.json が無い。clock.json の期限の前。
+   - live/post_error.json：通信の失敗（HTTPError など）で、呼び出しの並びが control.main → launch.post → platform_api.live_slots → platform_api.listing、
+     listing より先は transport.py と標準ライブラリ（urllib・http・socket・ssl・json）だけ（POST前・attempt dir を作る前の一覧の失敗。保存の失敗〈ディスク〉などは含めない）。
+   - live/error.json：drain の後の停止（control.py の RuntimeError）。live/state.json：pending が空、failed_jobs が空。
+   - post_error.json の時刻から --backoff 秒（既定180秒）が過ぎた。同じ実行dirの自動再開が直近1時間に --max-per-hour 回（既定6回）未満。
+   再開の前に live/incident_<UTC>_listing_error_auto/ へ controller.out の写し・error.json・post_error.json・state.json・listing_retry.json と README.json を残す。
+   その実行dirで python3 -B control.py を起動する（POST済みは再POSTしない）。
+2. 後から起動する controller（--deferred DIR=AFTER1,AFTER2）
+   指定の実行dir（AFTER）がどれも、未起動の job を持たなくなった（plan.json の全 job に attempt がある）か完了したら、DIR の controller を起動する。
+   一覧を取る controller を同時に2つまでにして 429 を減らすため（RC は 08:00 JST に起動し、08:21 に止めた。POST 0）。起動の後は 1. の対象になる。
+3. 一覧の写しの圧縮（--compact、30分ごと）：tools/compact_prepost.py（15分より前の写しを tar.xz にまとめ、全ファイルを照合してから元を消す）。
+使い方：python3 -B tools/controller_supervisor.py --restart DIR ... --deferred DIR=AFTER,... --compact DIR ...（DIR は experiments/ からの名前）
+"""
+import argparse
+import fcntl
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / 'experiments'
+sys.path.insert(0, str(ROOT / 'tools'))
+import compact_prepost
+
+NETWORK_ERRORS = {'HTTPError', 'URLError', 'TimeoutError', 'timeout', 'ConnectionResetError', 'ConnectionAbortedError', 'ConnectionRefusedError',
+                  'ConnectionError', 'RemoteDisconnected', 'IncompleteRead', 'SSLError', 'SSLEOFError', 'SSLZeroReturnError', 'JSONDecodeError',
+                  'ValueError', 'BrokenPipeError'}
+AFTER_LISTING_FILES = {'transport.py', 'request.py', 'client.py', 'socket.py', 'ssl.py', 'decoder.py', '__init__.py'}
+PYTHON = shutil.which('python3')
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def log(*parts):
+    print(now().astimezone().strftime('%m/%d %H:%M:%S'), *parts, flush=True)
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def save(path, value):
+    path = Path(path)
+    tmp = path.with_name(path.name + '.saving')
+    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=1) + '\n')
+    tmp.replace(path)
+
+
+def lock_name(d):
+    names = sorted(set(re.findall(r"with \(HERE/'(controller[a-z0-9_]*\.lock)'\)\.open\('a'\) as lock:", (d / 'control.py').read_text())))
+    if len(names) != 1:
+        raise RuntimeError('cannot tell the controller lock of %s: %r' % (d.name, names))
+    return names[0]
+
+
+def running(d):
+    with (d / lock_name(d)).open('a') as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+
+
+def complete(d):
+    return (d / 'all_cases_completion.json').exists()
+
+
+def expired(d):
+    return now() >= datetime.fromisoformat(read(d / 'clock.json')['deadline_utc'])
+
+
+def unlaunched(d):
+    jobs = {j['id'] for j in read(d / 'plan.json')['jobs']}
+    launched = {read(p)['id'] for p in (d / 'runs').glob('*/job.json')}
+    return jobs - launched
+
+
+def benign(d):
+    """止まった controller が「一覧の失敗だけで止まった」か。戻り値 (True, post_error) か (False, 理由)。"""
+    pe, er, st = d / 'live/post_error.json', d / 'live/error.json', d / 'live/state.json'
+    if not (pe.exists() and er.exists() and st.exists()):
+        return False, 'stopped without live/post_error.json, error.json and state.json'
+    post, err, state = read(pe), read(er), read(st)
+    if post.get('error_type') not in NETWORK_ERRORS:
+        return False, 'post error %r is not a network error' % post.get('error_type')
+    frames = [(f.get('file'), f.get('function')) for f in post.get('frames', [])]
+    want = [('control.py', 'main'), ('launch.py', 'post'), ('platform_api.py', 'live_slots'), ('platform_api.py', 'listing')]
+    if frames[:4] != want:
+        return False, 'post error frames differ from control.main -> launch.post -> live_slots -> listing: %r' % frames[:5]
+    if any(f not in AFTER_LISTING_FILES for f, _ in frames[4:]):
+        return False, 'post error went past the listing into %r' % [f for f, _ in frames[4:] if f not in AFTER_LISTING_FILES]
+    if err.get('error_type') != 'RuntimeError' or [(f.get('file'), f.get('function')) for f in err.get('frames', [])] != [('control.py', '<module>'), ('control.py', 'main')]:
+        return False, 'error.json is not the drain-then-stop RuntimeError'
+    if state.get('status') != 'draining_review_required' or state.get('pending') or state.get('failed_jobs'):
+        return False, 'state.json has pending or failed jobs: %r' % {k: state.get(k) for k in ('status', 'pending', 'failed_jobs')}
+    return True, post
+
+
+def start(d, record_dir, record):
+    out = (d / 'controller.out').open('ab')
+    proc = subprocess.Popen([PYTHON, '-B', 'control.py'], cwd=d, stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    out.close()
+    for _ in range(30):
+        time.sleep(1)
+        if proc.poll() is not None or running(d):
+            break
+    record.update(started_pid=proc.pid, started_at=now().isoformat(), python=PYTHON, alive_after_start=proc.poll() is None)
+    save(record_dir / 'README.json', record)
+    return proc
+
+
+def restart(d, post, history):
+    state = read(d / 'live/state.json')
+    at = datetime.fromisoformat(post['at'])
+    base = d / 'live' / ('incident_%s_listing_error_auto' % at.strftime('%Y%m%dT%H%M%SZ'))
+    record_dir, k = base, 1
+    while record_dir.exists():
+        k += 1
+        record_dir = Path('%s_%d' % (base, k))
+    record_dir.mkdir()
+    if (d / 'controller.out').exists():
+        shutil.copy2(d / 'controller.out', record_dir / 'controller_out_before_restart.txt')
+    for n in ('error.json', 'post_error.json'):
+        shutil.move(str(d / 'live' / n), str(record_dir / n))
+    for n in ('state.json', 'listing_retry.json'):
+        if (d / 'live' / n).exists():
+            shutil.copy2(d / 'live' / n, record_dir / n)
+    record = dict(status='controller_auto_restarted_after_listing_error', supervisor='tools/controller_supervisor.py',
+                  cause='the owner kernel listing before POST (launch.post -> live_slots -> listing, before any attempt dir) raised %s at %s; '
+                        'the controller stopped new launches, recovered and verified every started job, and exited' % (post['error_type'], post['at']),
+                  posts_made_by_the_failed_call=0, accepted_at_stop=state.get('accepted'), pending_at_stop=state.get('pending'),
+                  failed_jobs=state.get('failed_jobs'), retries_used=state.get('retries_used'),
+                  unchanged='code, seeds, cards, judge, retry budget and limits are unchanged; the same command (python3 -B control.py) is restarted')
+    proc = start(d, record_dir, record)
+    history.setdefault(d.name, []).append(time.time())
+    log('restarted', d.name, 'pid', proc.pid, 'after', post['error_type'], post['at'][11:19], 'record', record_dir.name)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--restart', nargs='*', default=[])
+    ap.add_argument('--deferred', nargs='*', default=[])
+    ap.add_argument('--compact', nargs='*', default=[])
+    ap.add_argument('--backoff', type=float, default=180.0)
+    ap.add_argument('--max-per-hour', type=int, default=6)
+    ap.add_argument('--compact-every', type=float, default=1800.0)
+    ap.add_argument('--interval', type=float, default=60.0)
+    args = ap.parse_args()
+    supervised = [EXP / n for n in args.restart]
+    deferred = {}
+    for spec in args.deferred:
+        name, after = spec.split('=')
+        deferred[EXP / name] = [EXP / a for a in after.split(',')]
+    compact_dirs = [EXP / n for n in args.compact]
+    for d in supervised + list(deferred) + [a for v in deferred.values() for a in v] + compact_dirs:
+        assert (d / 'control.py').exists() or (d / 'live').exists(), d
+    for d in supervised + list(deferred):
+        lock_name(d)
+    log('supervising restart=%s deferred=%s compact=%s backoff=%ss max/h=%d' % (
+        [d.name for d in supervised], {d.name: [a.name for a in v] for d, v in deferred.items()}, [d.name for d in compact_dirs], args.backoff, args.max_per_hour))
+    history = {}
+    last_compact = 0.0
+    while True:
+        # 2. 後から起動する controller
+        for d, after in list(deferred.items()):
+            if complete(d):
+                del deferred[d]
+                continue
+            if running(d):
+                del deferred[d]
+                supervised.append(d)
+                log('deferred', d.name, 'is already running; supervising it')
+                continue
+            if any((d / 'live' / n).exists() for n in ('error.json', 'post_error.json')):
+                log('STOP deferred', d.name, 'has error files; needs review')
+                return 2
+            if expired(d):
+                log('STOP deferred', d.name, 'deadline passed before its start')
+                return 2
+            if all(complete(a) or not unlaunched(a) for a in after):
+                record_dir = d / 'live' / ('start_%s_deferred' % now().strftime('%Y%m%dT%H%M%SZ'))
+                record_dir.mkdir()
+                proc = start(d, record_dir, dict(status='deferred_controller_started', supervisor='tools/controller_supervisor.py',
+                                                 reason='every one of %s has launched all its jobs or completed; at most two controllers list the owner kernels at a time'
+                                                        % [a.name for a in after]))
+                del deferred[d]
+                supervised.append(d)
+                log('started deferred', d.name, 'pid', proc.pid)
+        # 1. 一覧の失敗で止まった controller の再開
+        for d in list(supervised):
+            if complete(d):
+                supervised.remove(d)
+                log('complete', d.name)
+                continue
+            if running(d):
+                continue
+            ok, info = benign(d)
+            if not ok:
+                log('STOP', d.name, 'stopped for a reason this supervisor does not handle:', info)
+                return 2
+            if expired(d):
+                log('STOP', d.name, 'deadline passed')
+                return 2
+            age = (now() - datetime.fromisoformat(info['at'])).total_seconds()
+            if age < args.backoff:
+                continue
+            recent = [t for t in history.get(d.name, []) if time.time() - t < 3600]
+            if len(recent) >= args.max_per_hour:
+                log('STOP', d.name, 'restarted %d times in the last hour; needs review' % len(recent))
+                return 2
+            restart(d, info, history)
+        # 3. 一覧の写しの圧縮
+        if compact_dirs and time.time() - last_compact >= args.compact_every:
+            last_compact = time.time()
+            before = shutil.disk_usage(ROOT).free
+            for d in compact_dirs:
+                try:
+                    rec = compact_prepost.compact(d, 15.0)
+                    if rec.get('status') == 'compacted_and_verified':
+                        log('compacted', d.name, rec['snapshot_dirs'], 'snapshots', rec['original_bytes'], '->', rec['archive_bytes'], 'bytes')
+                except BaseException:
+                    log('compaction failed for', d.name, traceback.format_exc().splitlines()[-1])
+            log('free %.3f -> %.3f GiB' % (before / 1024 ** 3, shutil.disk_usage(ROOT).free / 1024 ** 3))
+        if not supervised and not deferred and not compact_dirs:
+            log('nothing left to supervise')
+            return 0
+        time.sleep(args.interval)
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception:
+        log('STOP supervisor error', traceback.format_exc().splitlines()[-1])
+        traceback.print_exc()
+        sys.exit(3)
