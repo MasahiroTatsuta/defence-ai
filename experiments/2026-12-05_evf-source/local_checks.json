@@ -1,0 +1,89 @@
+{
+  "status": "passed",
+  "deploy_flag_equalities": 7680,
+  "control_sweep": {
+    "scenarios": 43200,
+    "deploy_tick": 40320,
+    "update": 59136,
+    "early_first": 2688,
+    "early_cont": 1536,
+    "degenerate": 7200,
+    "no_mws": 18720,
+    "ev1_changed_early": 504,
+    "deploys": 960
+  },
+  "actual_R0_control": {
+    "cases": 1152,
+    "applied_rows": 1632,
+    "reach_output": 1632,
+    "flag_off_equal": 1152,
+    "deploy_tick_equal": 1152
+  },
+  "mutants": {
+    "also at the deploy tick": "detected",
+    "update rows use the NN turn": "detected",
+    "early turn decided every row": "detected",
+    "no EV1 on the first early row": "detected",
+    "early turn not held": "detected",
+    "early rows use the rule turn": "detected",
+    "also rows without own MWS": "detected",
+    "body yaw 0": "detected",
+    "offset sign flipped": "detected",
+    "pitch 0": "detected",
+    "toward the missile": "detected",
+    "first track only": "detected",
+    "hook after the theater-boundary correction": "detected"
+  },
+  "failure_checks": 13,
+  "reference_unit_checks": 22,
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "helpers_bytes_equal_E2": [
+    "d2_reference.py",
+    "e1_reference.py",
+    "ev1_reference.py",
+    "g2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "q2_reference.py",
+    "s1_reference.py",
+    "s3_reference.py",
+    "t1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "adapter_lines_removed_from_E2": [
+    "- None（またはs1_armに定数が無い）ならEV1のadapter（旗の値ごと）と同じ行動・判断を返す。\"\"\""
+  ],
+  "track_truth_not_referenced_in_submission_modules": true,
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "ed8e4102101dadc2001867cec86372235173a0add415be2aab338451237a3f81",
+    "test_agent.py": "2027e6ed2e2584eee2c0df5cb98c2de301266a1321d0550605b929ec7c10295b",
+    "EVF_candidate.zip": "677c7990077d30e34d8676ec9ff358b36b7c07e842854cb890dceea9bfe39c89",
+    "LF_candidate.zip": "15c10a950f7c8b7fd999d83c1158b7103d9908bff4cb2c0d674063a3a63297a6",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492",
+    "helpers/evf_reference.py": "4eec797450b27c3b74da7300fa6396e1736d5e5e0bf4ad1ed95f610a69e7f701",
+    "helpers/g2_reference.py": "5ee56a720bc89d07d21fa38b802aa246bf9391779aa626c0990b4a0cef26adb7",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/s1_adapter.py": "b9c49d22fb89b58fa81f8b434cf3269a65cc004f1e62e8ea881795566c026661",
+    "helpers/s1_arm.py": "ea1290c9b90f720177fd616d924058407ef7ab82228f608b540eae4f84bcb18a",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/t1_reference.py": "a50e1fa07bfde775002929330c2d46bc021f56d3e6d5dcbcdcc8fdaaaddd3817",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278"
+  }
+}
