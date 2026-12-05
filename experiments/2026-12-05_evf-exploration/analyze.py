@@ -9,7 +9,7 @@ from common import HERE,ROOT,read,save,sha
 from stage import PHASE,UNITS,PREVIOUS
 sys.path.insert(0,str(ROOT/'experiments/2026-12-05_evf-design'))
 import judge
-JUDGE_SHA256=''  # 初回POST前に固定する（design.md 3章の判定式 judge.py のSHA）
+JUDGE_SHA256='ebe0298454659262d1ac96f120fdd92d50766dccfd892541a66c48686668d512'  # 初回POST前に固定した（design.md 3章の判定式 judge.py のSHA）
 PAIR=read(HERE/'pair.json') if (HERE/'pair.json').exists() else dict(base=None,cand=None)
 BASE,CAND=PAIR['base'],PAIR['cand']
 

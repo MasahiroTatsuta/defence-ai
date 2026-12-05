@@ -1,0 +1,137 @@
+{
+  "pair": {
+    "base": "L2",
+    "cand": "LF"
+  },
+  "base": [
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+      "opponent": "HS3",
+      "records": 1320,
+      "bytes": 942157,
+      "ev1_applied": null
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+      "opponent": "HK2",
+      "records": 402,
+      "bytes": 508521,
+      "ev1_applied": null
+    },
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 471,
+      "bytes": 377104,
+      "ev1_applied": null
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 700,
+      "bytes": 703800,
+      "ev1_applied": null
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 684,
+      "bytes": 697113,
+      "ev1_applied": null
+    }
+  ],
+  "cand": [
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+      "opponent": "HS3",
+      "control_rows": 160,
+      "deploy_tick": 50,
+      "update": 100,
+      "early_first": 7,
+      "early_applied": 10,
+      "ev1_changed_early": 0,
+      "corrected": 18,
+      "max_deploy_dev": 1.1102230246251565e-16,
+      "max_dev": 0.0
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+      "opponent": "HK2",
+      "control_rows": 106,
+      "deploy_tick": 31,
+      "update": 62,
+      "early_first": 8,
+      "early_applied": 13,
+      "ev1_changed_early": 0,
+      "corrected": 11,
+      "max_deploy_dev": 2.220446049250313e-16,
+      "max_dev": 0.0
+    },
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "control_rows": 149,
+      "deploy_tick": 46,
+      "update": 92,
+      "early_first": 7,
+      "early_applied": 11,
+      "ev1_changed_early": 0,
+      "corrected": 13,
+      "max_deploy_dev": 1.1102230246251565e-16,
+      "max_dev": 5.551115123125783e-17
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "control_rows": 167,
+      "deploy_tick": 53,
+      "update": 106,
+      "early_first": 7,
+      "early_applied": 8,
+      "ev1_changed_early": 0,
+      "corrected": 13,
+      "max_deploy_dev": 1.1102230246251565e-16,
+      "max_dev": 5.551115123125783e-17
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "control_rows": 81,
+      "deploy_tick": 24,
+      "update": 48,
+      "early_first": 5,
+      "early_applied": 9,
+      "ev1_changed_early": 0,
+      "corrected": 7,
+      "max_deploy_dev": 1.1102230246251565e-16,
+      "max_dev": 0.0
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "EVL exploration G (L2 vs B26) relabelled as H, LF vs L2",
+      "control_rows": 167,
+      "early_applied": 8,
+      "max_deploy_dev": 1.1102230246251565e-16
+    }
+  ],
+  "rejections": {
+    "base record labelled candidate": "AssertionError: ",
+    "candidate record labelled base": "AssertionError: ('control rows in a base arm', 'L2', 149)",
+    "candidate without control rows": "AssertionError: ('missing deploy-tick control row', 'Blue/BlueF4', 195.0)",
+    "control rows in a base record": "AssertionError: ('control rows in a base arm', 'L2', 106)",
+    "control stream changed after the manifest": "AssertionError: ",
+    "RNG checks differ from control calls": "AssertionError: ",
+    "hook flag false in a candidate": "AssertionError: ",
+    "applied at a deploy tick": "AssertionError: ('deploy tick', 'Blue/BlueF4', 195.0, 'deploy_tick')",
+    "direction off by 1e-9": "AssertionError: ('direction', 'Blue/BlueF4', 194.0, 9.999999994736442e-10)",
+    "kind relabelled (update as early_first)": "AssertionError: ('control row kind', 'Blue/BlueF4', 196.0, 'early_first', 'update')",
+    "EV1 record added to an LF row": "AssertionError: ('EV1 record without EV1', 'Blue/BlueF4', 194.0)",
+    "Kaggle-side evf_max_dev beyond the tolerance": "AssertionError: evf_max_dev",
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "BMR record labelled HS3": "AssertionError: ('exploration_J00_U00_G_S_BMR_Blue_LF_normal', 'opponent bytes')",
+    "NN opponent record labelled BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent config')"
+  },
+  "source_run": "experiments/2026-12-05_ev1-exploration (accepted jobs)",
+  "status": "passed",
+  "note": "EVL探索の実記録は外部traceが EVF の旗・control の記録を持たないため、写しにだけ足した（土台は行0、候補はこの検査の中で独立に合成した control の行）。deploy の行は実記録のまま。Kaggle上の control の hook の実動作（native）は先頭jobで確かめる。H は相手を土台として写したもの。"
+}
