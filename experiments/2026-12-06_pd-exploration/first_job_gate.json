@@ -1,0 +1,576 @@
+{
+  "status": "first_job_gate_failed_implementation_defect",
+  "at": "2026-12-05T23:50:53.356281+00:00",
+  "job": "exploration_0",
+  "kernel": "defence-ai-pdx1",
+  "matches": 44,
+  "pdl_matches": 24,
+  "scores_read": false,
+  "failed_condition": "verify.rule_checks (design.md section 4): every PDL row evaluated without exceptions (pd_invalid == 0 and pd_nn_rows == rows)",
+  "totals": {
+    "pd_records": 16684,
+    "pd_invalid": 6135,
+    "pd_nn_rows": 10549,
+    "pd_applied": 158
+  },
+  "invalid_share": 0.3677,
+  "reasons": {
+    "no recent own launch": 7273,
+    "striker": 2884,
+    "turn set by another rule": 125,
+    "own MWS": 109,
+    "drag after own launch": 158,
+    "invalid: 'hasLaunched'": 6135
+  },
+  "g_block_pd_applied": {
+    "matches": 20,
+    "rows": 137,
+    "mean": 6.85,
+    "threshold": 5.0
+  },
+  "cause": "helpers/s1_adapter.py _own_missiles reads m.at('hasLaunched') first for every entry of /weapon/missiles. A missile whose flight has ended is killed, and Asset::kill (simulator/src/Asset.cpp line 225; Missile::kill keeps spec) replaces its observables with fullName, isAlive=false and spec only, so the read raises KeyError('hasLaunched'). From the first end of an own missile on, every row of that fighter is invalid and PD keeps the base turn. The R0 Agent reads isAlive first, so the NN input friend_missile is not affected.",
+  "missed_locally": "the local stub kept hasLaunched, launchedT and target on dead missiles (MSETS dead_recent); it did not copy the native shape of a killed missile",
+  "not_affected": "RCL (RC exploration): the same function is present but runs only when POST_LAUNCH_DRAG is on (off in RCL; rc-source helpers/s1_adapter.py line 707); E2L, LF and L2 have no PD stage or keep it off",
+  "seeds_used": "28311001-28311002 (the 2 units of the first job); 28311003-030, confirmation 28312001-040 and real-ZIP7 28316001-007 stay unused and are not reused",
+  "per_match": [
+    {
+      "card_id": "exploration_J00_U00_G_S_HS3_Red_PDL_normal",
+      "block": "G",
+      "opponent": "HS3",
+      "color": "Red",
+      "rows": 823,
+      "pd_invalid": 414,
+      "pd_nn_rows": 409,
+      "pd_applied": 8,
+      "reasons": {
+        "no recent own launch": 296,
+        "striker": 88,
+        "turn set by another rule": 13,
+        "own MWS": 4,
+        "drag after own launch": 8,
+        "invalid: 'hasLaunched'": 414
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF3": 225.0,
+        "Red/RedF1": 363.0,
+        "Red/RedF4": 375.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_HS3_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "HS3",
+      "color": "Blue",
+      "rows": 624,
+      "pd_invalid": 157,
+      "pd_nn_rows": 467,
+      "pd_applied": 7,
+      "reasons": {
+        "no recent own launch": 349,
+        "striker": 94,
+        "turn set by another rule": 13,
+        "own MWS": 4,
+        "drag after own launch": 7,
+        "invalid: 'hasLaunched'": 157
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 282.0,
+        "Blue/BlueF3": 318.0,
+        "Blue/BlueF1": 339.0,
+        "Blue/BlueF4": 462.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_HK2_Red_PDL_normal",
+      "block": "G",
+      "opponent": "HK2",
+      "color": "Red",
+      "rows": 796,
+      "pd_invalid": 314,
+      "pd_nn_rows": 482,
+      "pd_applied": 9,
+      "reasons": {
+        "no recent own launch": 257,
+        "striker": 199,
+        "turn set by another rule": 13,
+        "drag after own launch": 9,
+        "invalid: 'hasLaunched'": 314,
+        "own MWS": 4
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF1": 231.0,
+        "Red/RedF4": 270.0,
+        "Red/RedF3": 348.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_HK2_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "HK2",
+      "color": "Blue",
+      "rows": 547,
+      "pd_invalid": 95,
+      "pd_nn_rows": 452,
+      "pd_applied": 5,
+      "reasons": {
+        "no recent own launch": 264,
+        "striker": 168,
+        "invalid: 'hasLaunched'": 95,
+        "drag after own launch": 5,
+        "own MWS": 5,
+        "turn set by another rule": 10
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 189.0,
+        "Blue/BlueF4": 264.0,
+        "Blue/BlueF1": 354.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_BMR_Red_PDL_normal",
+      "block": "G",
+      "opponent": "BMR",
+      "color": "Red",
+      "rows": 918,
+      "pd_invalid": 416,
+      "pd_nn_rows": 502,
+      "pd_applied": 1,
+      "reasons": {
+        "no recent own launch": 344,
+        "striker": 138,
+        "own MWS": 14,
+        "turn set by another rule": 5,
+        "invalid: 'hasLaunched'": 416,
+        "drag after own launch": 1
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF1": 303.0,
+        "Red/RedF3": 321.0,
+        "Red/RedF4": 468.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_BMR_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "BMR",
+      "color": "Blue",
+      "rows": 708,
+      "pd_invalid": 255,
+      "pd_nn_rows": 453,
+      "pd_applied": 7,
+      "reasons": {
+        "no recent own launch": 256,
+        "striker": 177,
+        "drag after own launch": 7,
+        "own MWS": 13,
+        "invalid: 'hasLaunched'": 255
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF4": 234.0,
+        "Blue/BlueF3": 246.0,
+        "Blue/BlueF1": 348.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_B26_Red_PDL_normal",
+      "block": "G",
+      "opponent": "B26",
+      "color": "Red",
+      "rows": 764,
+      "pd_invalid": 363,
+      "pd_nn_rows": 401,
+      "pd_applied": 7,
+      "reasons": {
+        "no recent own launch": 287,
+        "striker": 99,
+        "drag after own launch": 7,
+        "own MWS": 8,
+        "invalid: 'hasLaunched'": 363
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 231.0,
+        "Red/RedF1": 279.0,
+        "Red/RedF2": 297.0,
+        "Red/RedF3": 396.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_B26_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "B26",
+      "color": "Blue",
+      "rows": 584,
+      "pd_invalid": 72,
+      "pd_nn_rows": 512,
+      "pd_applied": 0,
+      "reasons": {
+        "no recent own launch": 436,
+        "striker": 76,
+        "invalid: 'hasLaunched'": 72
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 222.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_A25_Red_PDL_normal",
+      "block": "G",
+      "opponent": "A25",
+      "color": "Red",
+      "rows": 700,
+      "pd_invalid": 289,
+      "pd_nn_rows": 411,
+      "pd_applied": 14,
+      "reasons": {
+        "no recent own launch": 297,
+        "striker": 99,
+        "drag after own launch": 14,
+        "own MWS": 1,
+        "invalid: 'hasLaunched'": 289
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 291.0,
+        "Red/RedF2": 297.0,
+        "Red/RedF1": 321.0,
+        "Red/RedF3": 324.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_G_S_A25_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "A25",
+      "color": "Blue",
+      "rows": 572,
+      "pd_invalid": 177,
+      "pd_nn_rows": 395,
+      "pd_applied": 7,
+      "reasons": {
+        "no recent own launch": 293,
+        "striker": 87,
+        "drag after own launch": 7,
+        "turn set by another rule": 6,
+        "invalid: 'hasLaunched'": 177,
+        "own MWS": 2
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 261.0,
+        "Blue/BlueF1": 285.0,
+        "Blue/BlueF4": 303.0,
+        "Blue/BlueF3": 336.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_H_S_L2_Red_PDL_normal",
+      "block": "H",
+      "opponent": "L2",
+      "color": "Red",
+      "rows": 549,
+      "pd_invalid": 188,
+      "pd_nn_rows": 361,
+      "pd_applied": 7,
+      "reasons": {
+        "no recent own launch": 241,
+        "striker": 101,
+        "drag after own launch": 7,
+        "turn set by another rule": 9,
+        "own MWS": 3,
+        "invalid: 'hasLaunched'": 188
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF3": 237.0,
+        "Red/RedF1": 246.0,
+        "Red/RedF4": 297.0,
+        "Red/RedF2": 303.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U00_H_S_L2_Blue_PDL_normal",
+      "block": "H",
+      "opponent": "L2",
+      "color": "Blue",
+      "rows": 568,
+      "pd_invalid": 93,
+      "pd_nn_rows": 475,
+      "pd_applied": 5,
+      "reasons": {
+        "no recent own launch": 329,
+        "striker": 132,
+        "turn set by another rule": 4,
+        "own MWS": 5,
+        "invalid: 'hasLaunched'": 93,
+        "drag after own launch": 5
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 270.0,
+        "Blue/BlueF1": 306.0,
+        "Blue/BlueF3": 360.0,
+        "Blue/BlueF4": 489.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_HS3_Red_PDL_normal",
+      "block": "G",
+      "opponent": "HS3",
+      "color": "Red",
+      "rows": 604,
+      "pd_invalid": 166,
+      "pd_nn_rows": 438,
+      "pd_applied": 0,
+      "reasons": {
+        "no recent own launch": 327,
+        "striker": 96,
+        "turn set by another rule": 6,
+        "own MWS": 9,
+        "invalid: 'hasLaunched'": 166
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 279.0,
+        "Red/RedF3": 288.0,
+        "Red/RedF2": 294.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_HS3_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "HS3",
+      "color": "Blue",
+      "rows": 696,
+      "pd_invalid": 325,
+      "pd_nn_rows": 371,
+      "pd_applied": 11,
+      "reasons": {
+        "no recent own launch": 264,
+        "striker": 90,
+        "drag after own launch": 11,
+        "own MWS": 6,
+        "invalid: 'hasLaunched'": 325
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 234.0,
+        "Blue/BlueF3": 270.0,
+        "Blue/BlueF4": 279.0,
+        "Blue/BlueF1": 330.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_HK2_Red_PDL_normal",
+      "block": "G",
+      "opponent": "HK2",
+      "color": "Red",
+      "rows": 656,
+      "pd_invalid": 141,
+      "pd_nn_rows": 515,
+      "pd_applied": 0,
+      "reasons": {
+        "no recent own launch": 315,
+        "striker": 164,
+        "turn set by another rule": 32,
+        "invalid: 'hasLaunched'": 141,
+        "own MWS": 4
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 285.0,
+        "Red/RedF2": 348.0,
+        "Red/RedF1": 420.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_HK2_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "HK2",
+      "color": "Blue",
+      "rows": 417,
+      "pd_invalid": 64,
+      "pd_nn_rows": 353,
+      "pd_applied": 0,
+      "reasons": {
+        "no recent own launch": 274,
+        "striker": 74,
+        "invalid: 'hasLaunched'": 64,
+        "turn set by another rule": 5
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF1": 222.0,
+        "Blue/BlueF2": 402.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_BMR_Red_PDL_normal",
+      "block": "G",
+      "opponent": "BMR",
+      "color": "Red",
+      "rows": 1116,
+      "pd_invalid": 565,
+      "pd_nn_rows": 551,
+      "pd_applied": 9,
+      "reasons": {
+        "no recent own launch": 303,
+        "striker": 233,
+        "drag after own launch": 9,
+        "own MWS": 6,
+        "invalid: 'hasLaunched'": 565
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 282.0,
+        "Red/RedF2": 288.0,
+        "Red/RedF1": 384.0,
+        "Red/RedF3": 699.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_BMR_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "BMR",
+      "color": "Blue",
+      "rows": 662,
+      "pd_invalid": 269,
+      "pd_nn_rows": 393,
+      "pd_applied": 5,
+      "reasons": {
+        "no recent own launch": 237,
+        "striker": 151,
+        "drag after own launch": 5,
+        "invalid: 'hasLaunched'": 269
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 270.0,
+        "Blue/BlueF1": 453.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_B26_Red_PDL_normal",
+      "block": "G",
+      "opponent": "B26",
+      "color": "Red",
+      "rows": 972,
+      "pd_invalid": 482,
+      "pd_nn_rows": 490,
+      "pd_applied": 16,
+      "reasons": {
+        "no recent own launch": 367,
+        "striker": 98,
+        "drag after own launch": 16,
+        "own MWS": 2,
+        "invalid: 'hasLaunched'": 482,
+        "turn set by another rule": 7
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF3": 294.0,
+        "Red/RedF4": 309.0,
+        "Red/RedF2": 315.0,
+        "Red/RedF1": 552.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_B26_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "B26",
+      "color": "Blue",
+      "rows": 620,
+      "pd_invalid": 183,
+      "pd_nn_rows": 437,
+      "pd_applied": 9,
+      "reasons": {
+        "no recent own launch": 334,
+        "striker": 88,
+        "drag after own launch": 9,
+        "invalid: 'hasLaunched'": 183,
+        "own MWS": 5,
+        "turn set by another rule": 1
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF4": 264.0,
+        "Blue/BlueF3": 264.0,
+        "Blue/BlueF2": 381.0,
+        "Blue/BlueF1": 402.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_A25_Red_PDL_normal",
+      "block": "G",
+      "opponent": "A25",
+      "color": "Red",
+      "rows": 745,
+      "pd_invalid": 335,
+      "pd_nn_rows": 410,
+      "pd_applied": 10,
+      "reasons": {
+        "no recent own launch": 315,
+        "striker": 84,
+        "drag after own launch": 10,
+        "own MWS": 1,
+        "invalid: 'hasLaunched'": 335
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF4": 252.0,
+        "Red/RedF3": 252.0,
+        "Red/RedF1": 480.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_G_S_A25_Blue_PDL_normal",
+      "block": "G",
+      "opponent": "A25",
+      "color": "Blue",
+      "rows": 682,
+      "pd_invalid": 200,
+      "pd_nn_rows": 482,
+      "pd_applied": 12,
+      "reasons": {
+        "no recent own launch": 371,
+        "striker": 96,
+        "drag after own launch": 12,
+        "invalid: 'hasLaunched'": 200,
+        "own MWS": 3
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF4": 282.0,
+        "Blue/BlueF3": 288.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_H_S_L2_Red_PDL_normal",
+      "block": "H",
+      "opponent": "L2",
+      "color": "Red",
+      "rows": 721,
+      "pd_invalid": 316,
+      "pd_nn_rows": 405,
+      "pd_applied": 0,
+      "reasons": {
+        "no recent own launch": 256,
+        "striker": 139,
+        "turn set by another rule": 1,
+        "own MWS": 9,
+        "invalid: 'hasLaunched'": 316
+      },
+      "first_invalid_time_by_fighter": {
+        "Red/RedF2": 261.0,
+        "Red/RedF4": 291.0,
+        "Red/RedF1": 417.0
+      }
+    },
+    {
+      "card_id": "exploration_J00_U01_H_S_L2_Blue_PDL_normal",
+      "block": "H",
+      "opponent": "L2",
+      "color": "Blue",
+      "rows": 640,
+      "pd_invalid": 256,
+      "pd_nn_rows": 384,
+      "pd_applied": 9,
+      "reasons": {
+        "no recent own launch": 261,
+        "striker": 113,
+        "drag after own launch": 9,
+        "own MWS": 1,
+        "invalid: 'hasLaunched'": 256
+      },
+      "first_invalid_time_by_fighter": {
+        "Blue/BlueF2": 246.0,
+        "Blue/BlueF4": 306.0,
+        "Blue/BlueF1": 339.0
+      }
+    }
+  ]
+}

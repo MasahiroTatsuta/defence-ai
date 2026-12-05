@@ -457,6 +457,14 @@
 **R0/R1 CPU初回3戦を295 v1へ接続（2026-10-20、監視中）**: 凍結済みC0/R0/R1のH4赤/seed26110101だけをCPU/offline/Private/固定image/Input226・270・294 v1で起動。接続回帰3件＋既存軽量13件合格、ソースd82ffdaf/実行661c7062、実4セルとmetadata照合済み。30秒GET/SSE/300秒無応答検出/caffeinateとCodexで終了・全回収・独立監査まで継続。API runningだけでは実開始未確認。残21疎通/性能1770/投稿へ進めない。監視中にDownloads最新A25/B26原本2本5382bytes/20明細を回収・比較、error0、Public A1562.321720191183（+21.672513356936）/B1537.5682939078404（+0.2228252275261）。旧A/Bと新R0/R1を混同せず性能加算0。最新はcpu-first/watch_state.json・job01回収票。
 [初回CPU実行](../experiments/2026-10-20_reward-r1-cpu-first/result.md) / [Downloads比較](../experiments/2026-10-20_public-batch-recovery/result.md)。
 
+## 2026-12-06 PD探索を先頭jobの関門で終える（実装の欠陥）・PD2で測り直す
+
+- 先頭job（defence-ai-pdx1）の Host 独立検査で、PDL の行の36.8%が評価の例外（`invalid: 'hasLaunched'`）だった。飛び終わった弾の observables に `hasLaunched` が無い（kill で置き換わる）のに、adapter が先に読んでいた。
+- 設計4章の関門（評価の例外0）は native の代わりとして置いたもので、まさにこの種の欠陥を捕まえるためにあった。条件を緩めず、PD探索は判定なしで終える。
+- 同じ凍結bytesの再試行は同じ所で止まるだけなので行わない。直した候補は bytes が変わるので、PD探索の続きにはせず、新しい seed・新しい実行dir（PD2）で測る。判定式（judge.py）は同一bytesを使う。
+- 先頭jobの得点は読まない（欠陥のある候補の得点で次の判断を動かさないため）。仕組みの数（行の数・理由）だけを記録した。
+- 教訓：stub は native の observables の形（kill 後の弾など）を写すこと。PD2 では stub の飛び終わった弾を native の形にし、元の adapter がそこで invalid になることも検査に入れる。
+
 ## 2026-10-20 R0/R1 CPU公平比較の準備と計時ゲートの事前固定
 
 ユーザーは準備を指示。変更前を空コミットで保存し、既存Agent/原票/設計を変えず別cpu-prepareへ実装。294の確定重み2本をC0ベースpackageへbind、元1770カード/seed/2SE境界は不変。まず新24疎通のH4赤3者1組のみNotebook接続し、初回全API回収後に残21を接続する。後続/性能への入口は未解放。新coldゲートは公式応答と各陣営Policy factory＋初回公式応答を3秒未満、RSS7.5GiB/CPU4/warmupなし。reset/次step等の旧重複上限は診断のまま保持し、旧274を新基準で追認しない。全出力監査器・資源/段階/重み投影・境界等の軽量13件合格、native/ML/Ray/API起動0。24疎通後に固定件数が予算内へ収まるか判定してから性能実行と集計器の原票接続へ進む。監視段階でDownloads最新パッチ結果を確認する追加指示を手順へ保存、今回は未実施。[準備結果](../experiments/2026-10-20_reward-r1-cpu-prepare/result.md)。
