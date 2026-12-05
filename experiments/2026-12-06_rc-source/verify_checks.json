@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "matches": 80,
+  "rows": 50543,
+  "rc_applied_rows": 1789,
+  "rc_rows_per_match": 22.3625,
+  "rc_rows_per_match_by_opponent": {
+    "A25": {
+      "matches": 16,
+      "mean": 39.3125,
+      "min": 23,
+      "max": 57
+    },
+    "B26": {
+      "matches": 16,
+      "mean": 31.3125,
+      "min": 11,
+      "max": 73
+    },
+    "BMR": {
+      "matches": 16,
+      "mean": 4.875,
+      "min": 0,
+      "max": 23
+    },
+    "HK2": {
+      "matches": 16,
+      "mean": 13.0,
+      "min": 3,
+      "max": 24
+    },
+    "HS3": {
+      "matches": 16,
+      "mean": 23.3125,
+      "min": 7,
+      "max": 44
+    }
+  },
+  "rc_rows_per_match_mean_over_opponents": 22.3625,
+  "blocked_rows_per_match_by_opponent": {
+    "A25": {
+      "matches": 16,
+      "mean": 4.9375,
+      "min": 0,
+      "max": 10
+    },
+    "B26": {
+      "matches": 16,
+      "mean": 3.8125,
+      "min": 1,
+      "max": 10
+    },
+    "BMR": {
+      "matches": 16,
+      "mean": 0.75,
+      "min": 0,
+      "max": 5
+    },
+    "HK2": {
+      "matches": 16,
+      "mean": 2.125,
+      "min": 0,
+      "max": 6
+    },
+    "HS3": {
+      "matches": 16,
+      "mean": 3.875,
+      "min": 1,
+      "max": 7
+    }
+  },
+  "blocked_launches_per_match_by_opponent": {
+    "A25": {
+      "matches": 16,
+      "mean": 3.8125,
+      "min": 0,
+      "max": 8
+    },
+    "B26": {
+      "matches": 16,
+      "mean": 3.0625,
+      "min": 1,
+      "max": 6
+    },
+    "BMR": {
+      "matches": 16,
+      "mean": 0.625,
+      "min": 0,
+      "max": 4
+    },
+    "HK2": {
+      "matches": 16,
+      "mean": 1.8125,
+      "min": 0,
+      "max": 4
+    },
+    "HS3": {
+      "matches": 16,
+      "mean": 3.0,
+      "min": 1,
+      "max": 6
+    }
+  },
+  "real_launch_rows": 836,
+  "totals": {
+    "rc_applied": 1789,
+    "rc_blocked_rows": 248,
+    "rc_no_target": 35078,
+    "rc_outside": 0,
+    "rc_escort": 6448,
+    "rc_high": 3352,
+    "rc_within": 3876,
+    "rc_nonfinite": 0,
+    "rc_launch_rows": 133,
+    "launch_rows_checked": 639,
+    "blocked_launches": 197
+  },
+  "rejections": {
+    "undo applied": "rejected: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 5, 'applied_threshold': 5, 'target': 1, 'a",
+    "cap a high target": "rejected: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 4, 'applied_threshold': 3, 'target': 5, 'al",
+    "cap to .2": "rejected: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 5, 'applied_threshold': 2, 'target': 1, 'al",
+    "keep a blocked launch": "rejected: launch with the target RNorm above the applied threshold (t=156.0 own='Red/RedF3')",
+    "launch above the applied threshold": "rejected: launch with the target RNorm above the applied threshold (t=189.0 own='Red/RedF2')",
+    "missing rc record": "rejected: missing rc record (t=228.0 own='Red/RedF2')",
+    "extra record key": "rejected: rc record keys differ: ['altitude', 'applied', 'applied_threshold', 'escort_track', 'nn_threshold', 'note', 'reason', 't",
+    "record target differs": "rejected: rc target differs from the final target (t=156.0 own='Red/RedF3')",
+    "nn threshold differs": "rejected: rc nn_threshold differs from the NN shot threshold (t=0.0 own='Red/RedF4')",
+    "threshold changed without RC": "rejected: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 4, 'applied_threshold': 5, 'target': 5, 'a",
+    "invalid but capped": "rejected: invalid RC evaluation must keep the NN threshold (t=156.0 own='Red/RedF3')",
+    "altitude differs": "rejected: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 5, 'applied_threshold': 3, 'target': 1, 'al",
+    "escort flag on a capped row": "rejected: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 5, 'applied_threshold': 3, 'target': 1, 'al",
+    "NN rows misaligned": "rejected: NN friend_enemy_relative rows do not align with the legal rows",
+    "shot interval changed": "rejected: shotInterval changed (t=156.0 own='Red/RedF3')",
+    "base W1 target": "rejected: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 4, 'applied_threshold': 4, 'target': 1, 'a",
+    "target RNorm missing": "rejected: RC row without the NN RNorm of its target (t=156.0 own='Red/RedF3')",
+    "non-deploy row": "rejected: only deploy rows are expected (t=0.0 own='Red/RedF1')"
+  },
+  "note": "RC applied to real L2 records (EVL exploration G block) assuming the NN actions continue; blocked launches are real L2 launches the cap would have cancelled",
+  "source_matches_sha256": {
+    "exploration_J00_U00_G_S_A25_Blue_L2_normal": "acbe7c09d09e78bafba09dafdf3f7defb0dc30e128ee3e40db7e08159b7b53e3",
+    "exploration_J00_U00_G_S_A25_Red_L2_normal": "806a67861ee20419200bdf00f7bb88825fdc825a30fe2437a8b83f5d7e5078b8",
+    "exploration_J00_U00_G_S_B26_Blue_L2_normal": "96b95ffb533b2452d3fdf583b2fbab500419621a169d5fd8b452ca6f2e21cf6d",
+    "exploration_J00_U00_G_S_B26_Red_L2_normal": "4ac45ad79fc4216658d8cc8c19ca05f2bded3b903902d485e685d188b217f9e7",
+    "exploration_J00_U00_G_S_BMR_Blue_L2_normal": "65868e4b777e6f5026ed07d8c5de52ea81a66447846e343d8f155c7bb4761e16",
+    "exploration_J00_U00_G_S_BMR_Red_L2_normal": "8e96e7b285a70cc130f4d93fbe59e24ccc10d5421741d0fbeffd969955c0fcf9",
+    "exploration_J00_U00_G_S_HK2_Blue_L2_normal": "31511eac3be9a29c7bb836d4e035b641121f7c19d635550a5952cbbcba0ca128",
+    "exploration_J00_U00_G_S_HK2_Red_L2_normal": "41f1801e1953842b629eba153c8e9c90507716183e0b9e4f32da80016823a006",
+    "exploration_J00_U00_G_S_HS3_Blue_L2_normal": "35be1018cd6b4a189c5e88c602124b19da8657dfb863ea1f02d1b8f6ac6410f5",
+    "exploration_J00_U00_G_S_HS3_Red_L2_normal": "987cea66f9b48281d6e1514a828f4ecadcdff9601e869e79d3b4ca700b93c9f6",
+    "exploration_J00_U01_G_S_A25_Blue_L2_normal": "9f3ded7c7d9637ec6b7f938e3b7c7492805d12dccba8ce9e3fa2460c82c886f2",
+    "exploration_J00_U01_G_S_A25_Red_L2_normal": "482c761213d4f804bdcc092bad0766c9a791acbf99dfd76f3cf876668a35857f",
+    "exploration_J00_U01_G_S_B26_Blue_L2_normal": "11a0980474f40c22702a3db1416136e26ff21d614699de54918047417a56be7e",
+    "exploration_J00_U01_G_S_B26_Red_L2_normal": "366260c20cd2491bb1e14de7281f23f0cabc999d0871c8507502cd0a4c8c3a52",
+    "exploration_J00_U01_G_S_BMR_Blue_L2_normal": "c62577f22d2a19ddd8d5270280491ea0a8a95db1788466ec95e924c900cf6f45",
+    "exploration_J00_U01_G_S_BMR_Red_L2_normal": "a1dddce47c2a045e11a29b9eec221bf6d54be2585fce7309bb4b0749df928470",
+    "exploration_J00_U01_G_S_HK2_Blue_L2_normal": "9aa189aba1501934d682cc88a8de91cb808d8f7536f303b578d0af416535cea1",
+    "exploration_J00_U01_G_S_HK2_Red_L2_normal": "ecfd34ffd75e1ac92995ce6a1751c079c8e0b4229c3d801dd8971c203d79c886",
+    "exploration_J00_U01_G_S_HS3_Blue_L2_normal": "880b95e458072b7d6c46dcdd14fddf610ec9793c5dfd433d7b527115a7d4a987",
+    "exploration_J00_U01_G_S_HS3_Red_L2_normal": "d9b2fa2ad7ea829606eb71c6b8e4e4c9f2e32063c8bcec291246b218b05c1736",
+    "exploration_J10_U20_G_S_A25_Blue_L2_normal": "817422ff5a2621ef4f7c357b629f6034d442c809b0e61303bd1a56bcf37e5350",
+    "exploration_J10_U20_G_S_A25_Red_L2_normal": "da9217bb7fa2c6ce16be8067545f75e2a8d3b1a5a3e186908fb6652881477514",
+    "exploration_J10_U20_G_S_B26_Blue_L2_normal": "e6b1f3c222bad1631d7b45c70c67ecc5133307bc570b5be334e546e2f30ff12b",
+    "exploration_J10_U20_G_S_B26_Red_L2_normal": "4929229b7c00e06678188704584ccdef02e961b62c5853f4fd5a127aba1674c7",
+    "exploration_J10_U20_G_S_BMR_Blue_L2_normal": "e76a14a8b173d0cf6f150405c8fae32271a75a70f7c3da8e97e2e85c4acd38a0",
+    "exploration_J10_U20_G_S_BMR_Red_L2_normal": "d4b93709608902482751b5a4df27b574256880613fd60fa4527be4af65400b64",
+    "exploration_J10_U20_G_S_HK2_Blue_L2_normal": "13e79ad5bdcbe97e4ba27035bf5ee5b0eb9490981f022c575e51402cee6688fd",
+    "exploration_J10_U20_G_S_HK2_Red_L2_normal": "bee4fdb9e5601a593ba3440bd81df709c841128d0bff90513ae2229a87ea94a3",
+    "exploration_J10_U20_G_S_HS3_Blue_L2_normal": "a392c41f7a5c85ba8bb9f737c284a62ce24a255984a52f31ebc61c86cfad4f67",
+    "exploration_J10_U20_G_S_HS3_Red_L2_normal": "3512714a0d6abe90ba4e1ee69f335cd811cdf36bfc30d03f215e87c6ad982964",
+    "exploration_J10_U21_G_S_A25_Blue_L2_normal": "1c0f8e7b473dfcbae9e0429f671766d2b01c74a283ad6c28e74cfc5c2fafebcd",
+    "exploration_J10_U21_G_S_A25_Red_L2_normal": "08cbd7d8676c703b5c322c2e4dd9eefd9fd2164209d855c83dba65a500174eb9",
+    "exploration_J10_U21_G_S_B26_Blue_L2_normal": "1ff4a97af659945596fb9c540224d8eeca1775836b9034d033079d23acab6197",
+    "exploration_J10_U21_G_S_B26_Red_L2_normal": "15831a02100295bc8cbd604c6ddc0eb4bde87b2f699a80b4c37315fc47016d5b",
+    "exploration_J10_U21_G_S_BMR_Blue_L2_normal": "289c6450899e309411513fe2a0f6b28f8b9c41dbb107ccb9a2acc71fb70bf33d",
+    "exploration_J10_U21_G_S_BMR_Red_L2_normal": "b216f94ae724654ffd04b25206b15c8244b58649093d674c75d4142c25c7ed97",
+    "exploration_J10_U21_G_S_HK2_Blue_L2_normal": "9d0e7359278310f252372ea15cad412fa0f4d95fe58e01104273b089439b45ec",
+    "exploration_J10_U21_G_S_HK2_Red_L2_normal": "289d0bdc84d8d11062eda4847be7e349ed79cd1869936b404a7f87f1702d0b66",
+    "exploration_J10_U21_G_S_HS3_Blue_L2_normal": "0f6ce5b3046cc5285c2a462a5446f2bac69ddb626fcafd82e9e8dff116521b09",
+    "exploration_J10_U21_G_S_HS3_Red_L2_normal": "ab9e2b9d664f0f47a797c1ffdb77d32168c9c66d806d2da115b57d0f05cfa562",
+    "exploration_J11_U22_G_S_A25_Blue_L2_normal": "951f6b7da45b2d01be87209cd0585c99fd71e5326b3fe0fb86fef5e925f1b985",
+    "exploration_J11_U22_G_S_A25_Red_L2_normal": "1e8bb9f919b43e11942b2d269e187eca53a26a74f3bec03423ab4af6f35df55b",
+    "exploration_J11_U22_G_S_B26_Blue_L2_normal": "c47cfdfa31910c1c25856e474a476468f4dc3b5d5b0493f24f8f504270248933",
+    "exploration_J11_U22_G_S_B26_Red_L2_normal": "136384f7a822252f0533a1129543128235273444f27722cd519e88b20f3dfaf9",
+    "exploration_J11_U22_G_S_BMR_Blue_L2_normal": "d7201529ed452fa23fa921568cfb11496ddaa8ac0c1fe22177a862d86ecbaffe",
+    "exploration_J11_U22_G_S_BMR_Red_L2_normal": "330e1ff4a1ea18c9fbaf12eb94fc4eb9debf4594a3508034fd8c558bed91420e",
+    "exploration_J11_U22_G_S_HK2_Blue_L2_normal": "bc0529e96b5dab2414bfe3bd655787acf646a37acf54df62e638707246df8eb5",
+    "exploration_J11_U22_G_S_HK2_Red_L2_normal": "fab8a06b2c0d961628594f26c443354164d3a724c57fbb7a4ba0d44da7ac4831",
+    "exploration_J11_U22_G_S_HS3_Blue_L2_normal": "ced8a419a7c4f9cb56fe0f2743fe1db69d98986ccc1ac75cabfe4b11bb7a7950",
+    "exploration_J11_U22_G_S_HS3_Red_L2_normal": "8c7f6456e8fc6e5297d02f041fcd7fe8a52eb4341c27abdf9232c4bda91d6420",
+    "exploration_J11_U23_G_S_A25_Blue_L2_normal": "7214d2b2366f3904983d7c1d1b403d8ae965f29eb897db9e8b2242fe49197997",
+    "exploration_J11_U23_G_S_A25_Red_L2_normal": "cef40ea94b27f7ac00b35c9f088db0d79f5ce63a7a4c4232dfc0f29244a8fb53",
+    "exploration_J11_U23_G_S_B26_Blue_L2_normal": "50e68086a0ad1e5a89622c53583215dce0d4922d5db691a0e9341dbe53798eaa",
+    "exploration_J11_U23_G_S_B26_Red_L2_normal": "19403b238a604c382fb7aef9bdfa156d9c8858c31b47a39f11632209c6926e10",
+    "exploration_J11_U23_G_S_BMR_Blue_L2_normal": "5b866044b693608ffafac508889dd27b5a67ebb79fd009800156db7dcba71e17",
+    "exploration_J11_U23_G_S_BMR_Red_L2_normal": "6d1a8dcbae1aa766f02eea51bb6a4f56a404527082ea4e4cb2dae3937d23dafa",
+    "exploration_J11_U23_G_S_HK2_Blue_L2_normal": "6ca368d6610a950b75d49b9ffe7aa2dd4390d889cad49e06026a48a104e0f3f6",
+    "exploration_J11_U23_G_S_HK2_Red_L2_normal": "bc55cd88765ac4faec8feaf0b3b5d8e9c2b091e3899e268a29f25d77ded2fc72",
+    "exploration_J11_U23_G_S_HS3_Blue_L2_normal": "b16f80c78a9098864b0e1cf38100573403c226b8c69ec248e9eb71350048160a",
+    "exploration_J11_U23_G_S_HS3_Red_L2_normal": "f8f3f9ea427e888ac3d5fa2c35c877ed0bd4ee5bf22d0d9291b84e943039060d",
+    "exploration_J12_U24_G_S_A25_Blue_L2_normal": "60cdf6503fc13105570ebcc5cc35dbf35006852053de7cb2627af7d25e2c89e9",
+    "exploration_J12_U24_G_S_A25_Red_L2_normal": "0d3a815ea1e9a0b6cc5c724aed477108f003992e7a5eefb1b16ba622919caee2",
+    "exploration_J12_U24_G_S_B26_Blue_L2_normal": "150f244ab23aad216df3b26c6b87c53b7b97ebfde6ea9d8d6ef325994f7f0e24",
+    "exploration_J12_U24_G_S_B26_Red_L2_normal": "e45175ce7a78f3e142cf17d35a139f0859dfad1378ce9206bdb13eca68862f64",
+    "exploration_J12_U24_G_S_BMR_Blue_L2_normal": "ea58719c3fd0a8108c668b51960ccc10210e286242a26cc179d05ee7c0b4ecca",
+    "exploration_J12_U24_G_S_BMR_Red_L2_normal": "86881f4e4660a07de5e7f3f7504e2e749a68fd8967ffe4fc868c0a520bc4a5ba",
+    "exploration_J12_U24_G_S_HK2_Blue_L2_normal": "559c52aa193426c59d8308309c243db6130a0fead227853a8ecc944dda5395fb",
+    "exploration_J12_U24_G_S_HK2_Red_L2_normal": "3a5fa4677adf90d6dd92d28d13e87d9d1a13a2f22e1cb9a60cf3b4decf084c52",
+    "exploration_J12_U24_G_S_HS3_Blue_L2_normal": "c1af6fcae089217d8a37cd2c484ec552d4276d47438be3a9d0187e4d592bc9db",
+    "exploration_J12_U24_G_S_HS3_Red_L2_normal": "fde2fcfa1d47d3944c39a3434243d762ab735cb82c325082cc8927a71de67845",
+    "exploration_J12_U25_G_S_A25_Blue_L2_normal": "4ee2236dbebacfdbe01837c7ae5f3e009730acd9c8646ce1beec6c136c6c45c2",
+    "exploration_J12_U25_G_S_A25_Red_L2_normal": "aee090d4ef43a35a86af742a85b95ad360e2feec65133ace811922ed53d5daff",
+    "exploration_J12_U25_G_S_B26_Blue_L2_normal": "39f5d2d1a11f2f287813fd8b3582c0d83cddaa043780b51859a993796810612a",
+    "exploration_J12_U25_G_S_B26_Red_L2_normal": "9190abd663a924ab94479e73a74a56d3c559730ded3ece2fe0c0bf3aed108856",
+    "exploration_J12_U25_G_S_BMR_Blue_L2_normal": "5ff5c071153a5155f7de258572a6fb75c59f08f2564b0b2dac23be2634813d93",
+    "exploration_J12_U25_G_S_BMR_Red_L2_normal": "0b8144040feb7a0d853029bf20ffc1349ea798497c12d1bf8735b0f2cf6f1d67",
+    "exploration_J12_U25_G_S_HK2_Blue_L2_normal": "5aedefd06af4749f62ae43e4da7d49743de1972ffe67e3445b62c743c27c2113",
+    "exploration_J12_U25_G_S_HK2_Red_L2_normal": "b5608486b374c357dcacd365d5aa85c2243e505283559cb9c49615738826ee27",
+    "exploration_J12_U25_G_S_HS3_Blue_L2_normal": "ed9df61b1fa9f8502e017390a0b0bbb707227cc39aaa2cc4f3ac7d72ed990f96",
+    "exploration_J12_U25_G_S_HS3_Red_L2_normal": "5fa92cec6e15a971cfbb242504f8e1134a02c17639cc20d653b2eed887387a07"
+  },
+  "files_sha256": {
+    "test_verify.py": "29587e9b9520223e26f53756427fdf733a0cd0189ffa1b1c2a695d4338453297",
+    "verify/rc_verify.py": "1e79b04d8c0664bc505da8a456c4a0f4f73ae1c8284c16239ba093a94481e132",
+    "verify/rc_reference.py": "df71d42e0ac0d73cefe4f08da26e1fde7052edcba08a215a5f9a3c3365a2e5c3"
+  }
+}

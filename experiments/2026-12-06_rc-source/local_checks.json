@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "sweep": {
+    "cases": 82080,
+    "applied": 7780,
+    "by_reason": {
+      "no target": 33732,
+      "threshold within the cap": 15560,
+      "cap the shot threshold on a low fighter track": 7780,
+      "high target": 13680,
+      "escort track": 9168,
+      "non-finite target track": 2160
+    },
+    "by_base": {
+      "L2": 16416,
+      "E2L": 16416,
+      "EVL": 16416,
+      "PDL": 32832
+    },
+    "final_target_differs_from_nn": 12132,
+    "applied_where_nn_target_would_differ": 2300
+  },
+  "deploy": {
+    "cases": 9720,
+    "applied": 1224,
+    "output_changed": 408,
+    "applied_without_effect": 816,
+    "fired_without_rc": 1980,
+    "fired_with_rc": 1572
+  },
+  "mutants": {
+    "cap .2": "detected",
+    "cap .4": "detected",
+    "altitude limit 7,000 m": "detected",
+    "altitude limit 9,000 m": "detected",
+    "8,000 m inclusive": "detected",
+    "cap escort tracks too": "detected",
+    "threshold to zero": "detected",
+    "decide on the NN target": "detected",
+    "also change the shot interval": "detected",
+    "altitude from a shifted frame": "detected"
+  },
+  "flag_off_equalities": 7296,
+  "reference_unit_checks": 36,
+  "failure_isolation": {
+    "table without .3": "invalid: shotThresholdTable must hold the cap exactly once",
+    "non-finite table": "invalid: shotThresholdTable must be finite and non-empty",
+    "threshold outside the table": "invalid: shot threshold action outside the table",
+    "use_Rmax_fire off": "shot threshold not used",
+    "no snapshot": "no legal snapshot"
+  },
+  "stdlib_only_imports": [
+    "math"
+  ],
+  "lazy_native_imports": [
+    [
+      "s1_adapter.py",
+      "_own_missiles",
+      "ASRCAISim1.core",
+      [
+        "Time",
+        "Track3D"
+      ]
+    ]
+  ],
+  "reference_bytes_equal_PD": [
+    "d2_reference.py",
+    "e1_reference.py",
+    "ev1_reference.py",
+    "evf_reference.py",
+    "g2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "pd_reference.py",
+    "q1_reference.py",
+    "q2_reference.py",
+    "s1_reference.py",
+    "s3_reference.py",
+    "t1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "track_truth_not_referenced_in_submission_modules": true,
+  "adapter_lines_removed_from_PD": [
+    "- applied なら decision['applied_turn'] も更新する。false（またはs1_armに定数が無い）なら EVF の adapter（旗の値ごと）と同じ行動・判断を返す。\"\"\""
+  ],
+  "constants": {
+    "CAP": 0.3,
+    "ALT_MAX_M": 8000.0
+  },
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "package.py": "15f57e0ba892c1f65795b193003357c44804b5d635e29d93317246321ae8f943",
+    "test_agent.py": "7ba01c4c8dd8a65a2550c3a6ccd010dee0b5e0be4e10d383d01ad69cd1a5c296",
+    "RCL_candidate.zip": "aea4151811fd3a76760ed8e0d2bd6052ca20ff3f78645c5a7153ad4cfc7c2d9d",
+    "helpers/d2_reference.py": "cb02d684c36a6c8e3fb91e7773c78a8c7d0c082114a2901ee5c752fab030de58",
+    "helpers/e1_reference.py": "2d6ed689d517d49c9b8e8b0ac5066c4cc45dde2326da03f6f349e526c24d79c7",
+    "helpers/ev1_reference.py": "d1e58503134fe38db59dc314d7bed1c8171b58097933e5f355d6c29c40ee0492",
+    "helpers/evf_reference.py": "4eec797450b27c3b74da7300fa6396e1736d5e5e0bf4ad1ed95f610a69e7f701",
+    "helpers/g2_reference.py": "5ee56a720bc89d07d21fa38b802aa246bf9391779aa626c0990b4a0cef26adb7",
+    "helpers/l1_reference.py": "168083ce27b27e8ed3c1faf700782ae0bfc3f6c856573a216ae5494704708dc3",
+    "helpers/l2_reference.py": "b655d8b9dfd99eec200e175a3ab418b792be031be9946e795c7b10eb58e20567",
+    "helpers/n1_reference.py": "871b94a51f79500301fc3f85b06b71d547af2c0f201fdff93a7685407899b559",
+    "helpers/p1_reference.py": "c3355ac22594b6ad4c0ab40264464f89f599f1931deab345c80a60fde7dd021e",
+    "helpers/pd_reference.py": "8451743fa151c4379d56818f2938a31585dcd3eb2a46f882adaedcf4e8687f48",
+    "helpers/q1_reference.py": "d69e58e164e3d7495072fab4fdf54500b07c7c92bd89268078c39a84082f810c",
+    "helpers/q2_reference.py": "4a288b08f58334dc563395832980a129936f8a4d41204fa973aa156b5b941ec8",
+    "helpers/rc_reference.py": "df71d42e0ac0d73cefe4f08da26e1fde7052edcba08a215a5f9a3c3365a2e5c3",
+    "helpers/s1_adapter.py": "d3696785d26c259db13d92b59ef86e521620158ff4d09e6ab442d0426667e3ee",
+    "helpers/s1_arm.py": "f37a2af162b5e5e773c915d51eeba8dcdbb648c96f916c970580ad3c0ddfaee9",
+    "helpers/s1_reference.py": "18e59b80cd679c6b3f63b60d3807dadb42d2d78c60f4de2be1b636a946f99350",
+    "helpers/s3_reference.py": "6545ab77bfb5ae424f0d50cbacd0336a102220d3c332c237ed745a7ff4e4743a",
+    "helpers/t1_reference.py": "a50e1fa07bfde775002929330c2d46bc021f56d3e6d5dcbcdcc8fdaaaddd3817",
+    "helpers/w1_reference.py": "301830920b3e9cdbeb2a662f89ba6b199c782ae94ce9cdc60db13d3b549edd03",
+    "helpers/w2_reference.py": "41494433060e6d0f69da35577bd4bb3be47fb4bf670744e5457b4cc98002b278"
+  }
+}
