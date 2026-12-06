@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "composition_sweep": {
+    "inputs": 12288,
+    "cases": 196608,
+    "e2_boundary": 1024,
+    "by_subset": {
+      "L2": 12288,
+      "E2": 12288,
+      "EVF": 12288,
+      "E2+EVF": 12288,
+      "PD": 12288,
+      "E2+PD": 12288,
+      "EVF+PD": 12288,
+      "E2+EVF+PD": 12288,
+      "RC": 12288,
+      "E2+RC": 12288,
+      "EVF+RC": 12288,
+      "E2+EVF+RC": 12288,
+      "PD+RC": 12288,
+      "E2+PD+RC": 12288,
+      "EVF+PD+RC": 12288,
+      "E2+EVF+PD+RC": 12288
+    },
+    "applied": {
+      "E2": 3632,
+      "PD": 1312,
+      "RC": 1576
+    },
+    "evf_memory_with_mws": 6144,
+    "e2_then_rc_no_target": 3632,
+    "rc_on_e2_kept_target": 1576,
+    "pd_and_rc_same_row": 174,
+    "e2_and_pd_same_row": 460,
+    "all_three_same_row": 0,
+    "rc_would_differ_on_pre_e2_target": 0
+  },
+  "evf_control_equal_LF": {
+    "cases": 2016,
+    "applied_controls": 1152
+  },
+  "actual_R0_deploy_all_four": {
+    "cases": 3648,
+    "output_changed": 1122,
+    "changed_by": {
+      "E2": 396,
+      "PD": 734,
+      "RC": 322
+    }
+  },
+  "mutants": {
+    "RC decides on the target before E2": "detected",
+    "E2 off whenever RC is on": "detected",
+    "PD off whenever E2 is on": "detected",
+    "E2 puts the NN turn back": "detected",
+    "EVF keeps the turn before PD": "detected"
+  },
+  "killed_missile_regression": {
+    "no recent own launch": 4,
+    "drag after own launch": 4,
+    "striker": 4
+  },
+  "subsets": [
+    "L2",
+    "E2",
+    "EVF",
+    "E2+EVF",
+    "PD",
+    "E2+PD",
+    "EVF+PD",
+    "E2+EVF+PD",
+    "RC",
+    "E2+RC",
+    "EVF+RC",
+    "E2+EVF+RC",
+    "PD+RC",
+    "E2+PD+RC",
+    "EVF+PD+RC",
+    "E2+EVF+PD+RC"
+  ],
+  "L2_flags": {
+    "STRIKERS": 1,
+    "INCOMING_RETARGET": true,
+    "AMMO_RESERVE": true,
+    "DUAL_ENGAGE": true,
+    "SUPPORT_ALTITUDE_HOLD": false,
+    "SUPPORT_AMMO_RESERVE": true,
+    "SUPPORT_CLOSING_DISCIPLINE": true,
+    "GUARD_STATION": true,
+    "GUARD_AFTER_S": 630.0
+  },
+  "L2_zip_sha256": "42157d50946da9f0e9930f3e623acd6e4e9945fbaf7070bcc317e772bdd97bc4",
+  "L2_modules_read": [
+    "d2_reference.py",
+    "l1_reference.py",
+    "l2_reference.py",
+    "n1_reference.py",
+    "p1_reference.py",
+    "q1_reference.py",
+    "s1_adapter.py",
+    "s1_arm.py",
+    "s1_reference.py",
+    "w1_reference.py",
+    "w2_reference.py"
+  ],
+  "adapter_sha256": "7dd1262fb97de1d003baf600819d69d360ca1f5b36de2bbf2771a19728af9d33",
+  "native_compatibility_claimed": false,
+  "performance_claimed": false,
+  "files_sha256": {
+    "test_agent.py": "2953471817cf5f9b50fe0514de08c05ab81a0e0822808e5f7d138c0f133ba4ad",
+    "package.py": "4a2e605c346586f962a5d538e9effeb2db1ab6bd10389ed8c70d58feab104bfd",
+    "helpers/s1_adapter.py": "7dd1262fb97de1d003baf600819d69d360ca1f5b36de2bbf2771a19728af9d33"
+  }
+}
