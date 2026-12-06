@@ -233,7 +233,7 @@ def main():
                 return 2
             if all(complete(a) or not unlaunched(a) for a in after):
                 record_dir = d / 'live' / ('start_%s_deferred' % now().strftime('%Y%m%dT%H%M%SZ'))
-                record_dir.mkdir()
+                record_dir.mkdir(parents=True)
                 proc = start(d, record_dir, dict(status='deferred_controller_started', supervisor='tools/controller_supervisor.py',
                                                  reason='every one of %s has launched all its jobs or completed; at most two controllers list the owner kernels at a time'
                                                         % [a.name for a in after]))
