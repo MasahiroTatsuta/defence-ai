@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "pair": {
+    "base": "L2",
+    "cand": "LF"
+  },
+  "checks": [
+    "THIRD cell: s1_worker + check_result + d1_replay + s1_check (full rule recomputation: deploy rows via l2_verify / ev1_verify, control rows via evf_verify), 4 MiB case cap, per-match opponent binding saved after the opponent is assembled",
+    "helpers (s1_check, evf_verify, evf_reference, ev1_verify, ev1_reference, l2_verify, s1_probe) and EVF source unpacked with SHA checks; S1Code is an empty package; arms L2/LF, hunters HS3/HK2",
+    "L2 and LF assembled from the R0 13 files plus own files equal their ZIP members; L2 rebuilds to the exact submission ZIP SHA (42157d50…); LF equals the evf-source candidate ZIP; weights identical; the members that differ are the expected ones",
+    "arm constants parsed from each frozen s1_arm.py equal the probe expectations; LF = L2 + EVASION_FAST; only LF has the control hook",
+    "opponents: HS3/HK2 with V2 members, BMR = distributed BenchMark with args type Random (V1/V3 bytes), H opponent = L2 members, B26/A25 via the projection; others rejected",
+    "cards of all 20 jobs match the independent job_structure; seed binding and the EVL exploration verdict (pair rule) fixed; judge.py and design.md SHA fixed and test_judge.py passes",
+    "check_test.json (real EVL exploration records, synthetic control rows, rejections) and the evf-source / ev1-source local/L2-base/verify checks passed; Host verifiers equal the tested bytes; evf_reference and s1_adapter equal the candidate members"
+  ],
+  "source_manifest_SHA256": "4118e55f31534685b0455a1ac0397c12196f83b9f1a5107f0a4ae74f6933a09e",
+  "evf_opponents_SHA256": "9b6651ea67f644a853e7611932a09d5478d07b4b0b1ade30868a2d9512870ea3",
+  "check_test_SHA256": "62970c986ec54347bfb549ce8d1c8914a425f87b76b0453884fd1ee41d6b9151",
+  "plan_SHA256": "9f4ca9c26fc0d9be632f0568ff459152fc331e8cff61b0f95187221e521f3e59",
+  "pair_SHA256": "f41ae2033d499e5e7217d81f42c7287b656fba6a0aa9178d7855efc88df19456"
+}
