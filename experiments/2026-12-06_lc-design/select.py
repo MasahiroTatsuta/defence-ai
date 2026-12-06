@@ -10,7 +10,9 @@ ROOT=HERE.parents[1]
 FACTORS=(  # 因子, 探索dir, 候補の腕, 候補の旗（L2の旗に足すもの）, 仕組みの確認の基準（各探索の先頭jobの関門と同じ値）, その数を持つ judge の欄
     ('E2','experiments/2026-12-05_e2-exploration','E2L',dict(ESCORT_RANGE_HOLD=True,ESCORT_RANGE_M=30000.0),20.0,'e2_rows_per_match'),
     ('EVF','experiments/2026-12-05_evf-exploration','LF',dict(EVASION_FAST=True),1.0,'early_per_match'),
-    ('PD','experiments/2026-12-06_pd-exploration','PDL',dict(POST_LAUNCH_DRAG=True),5.0,'pd_rows_per_match'),
+    # 2026-12-06 の直し（4つの探索のどの判定も出る前）：PD探索は先頭jobの関門で終わり（候補の adapter の欠陥、判定なし）、
+    # 直した候補の PD2 探索（同じ規則・同じ判定式・新しい seed）の判定で読む。experiments/2026-12-06_pd2-design/design.md 4章
+    ('PD','experiments/2026-12-06_pd2-exploration','PDL',dict(POST_LAUNCH_DRAG=True),5.0,'pd_rows_per_match'),
     ('RC','experiments/2026-12-06_rc-exploration','RCL',dict(SHOT_RANGE_CAP=True),10.0,'rc_rows_per_match'),
 )
 L2_FLAGS=dict(STRIKERS=1,INCOMING_RETARGET=True,AMMO_RESERVE=True,DUAL_ENGAGE=True,SUPPORT_ALTITUDE_HOLD=False,SUPPORT_AMMO_RESERVE=True,

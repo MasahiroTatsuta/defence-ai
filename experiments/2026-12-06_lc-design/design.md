@@ -19,7 +19,7 @@ LC の判定式・seed・実行dirは、選んだ後、LC探索の初回POSTの�
 |---|---|---|---|---|---|
 | E2 | [e2-exploration](../2026-12-05_e2-exploration/README.md) | E2L | `ESCORT_RANGE_HOLD=True`・`ESCORT_RANGE_M=30000.0` | 相手護衛を狙う行の target（30km超なら0） | E2が当たった行 20行/試合以上 |
 | EVF | [evf-exploration](../2026-12-05_evf-exploration/README.md) | LF | `EVASION_FAST=True` | 自機MWS中の回避の向き（1秒ごとの control） | 早まった行 1.0行/試合以上 |
-| PD | [pd-exploration](../2026-12-06_pd-exploration/README.md) | PDL | `POST_LAUNCH_DRAG=True` | 撃った支援機の turn（15秒間、目標に背を向ける） | PDが当たった行 5行/試合以上 |
+| PD | [pd2-exploration](../2026-12-06_pd2-exploration/README.md)（直し：下の注） | PDL | `POST_LAUNCH_DRAG=True` | 撃った支援機の turn（15秒間、目標に背を向ける） | PDが当たった行 5行/試合以上 |
 | RC | [rc-exploration](../2026-12-06_rc-exploration/README.md) | RCL | `SHOT_RANGE_CAP=True` | 低い相手戦闘機を狙う行の射撃閾値（.4・.5→.3） | RCが当たった行 10行/試合以上 |
 
 - 対象にしないもの：EV1（EVL探索は `stop_EVL`）、S3 系統（S3・G2H・T1。V3で公開の1秒相手の代わりBMRに崩れた）、これまで打ち切った案（G1・F1・N1・L1・PD以前の stop）。
@@ -58,3 +58,10 @@ LC の判定式・seed・実行dirは、選んだ後、LC探索の初回POSTの�
 
 - この文書は選び方を決めるだけで、LC の効果は未確認です。因子ごとの効果が足し算になるとは仮定していません（それを確かめるのが LC の探索です）。
 - どの因子も、公開の相手に効くかは未確認です。
+
+## 直し（2026-12-06、4つの探索のどの判定も出る前）
+
+- PD探索（[pd-exploration](../2026-12-06_pd-exploration/result.md)）は、先頭jobの関門（評価の例外0）で不合格になり、判定なしで終わった。候補の adapter の欠陥による。
+- PD の因子は、直した候補 PD2 の探索（[pd2-design](../2026-12-06_pd2-design/design.md)、同じ規則・同じ判定式・新しい seed）の判定で読む（`select.py` の PD の行）。選び方の規則（3章）は変えない。
+- PD を LC に入れるときの adapter は、RCL の adapter に PD2 と同じ直し（`_own_missiles` で先に `isAlive` を読む）を入れたものにする。
+

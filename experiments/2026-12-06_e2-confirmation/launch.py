@@ -1,8 +1,9 @@
 """E2追試の起動（RC探索〈experiments/2026-12-06_rc-exploration〉の起動と同一手順）。POST前にfreezeコミットとlockを残す。
 探索dir（experiments/2026-12-05_e2-exploration）の launch.py との違いは、次の2点だけ（POST以降の手順・コミットの中身は同じ）。
 - 先に動いている実験へ枠を譲る：ほかの実行dirの controller が動いていて（controller.lock・controller_evf.lock・controller_pd.lock・controller_rc.lock・
-  controller_lc.lock のどれかを握っている）、まだ起動していない job がある実行dirの数を k とすると、空き枠が 1+k 以上のときだけ起動する。
-  この追試の controller は controller_e2c.lock を使うので、ほかの探索（E2・EVF・PD・RC）と LC の起動からは見えず、どれもこの追試より先に枠を取る。
+  controller_pd2.lock・controller_lc.lock のどれかを握っている）、まだ起動していない job がある実行dirの数を k とすると、空き枠が 1+k 以上のときだけ起動する。
+  この追試の controller は controller_e2c.lock を使うので、ほかの探索（E2・EVF・PD・RC・PD2）と LC の起動からは見えず、どれもこの追試より先に枠を取る。
+  （controller_pd2.lock は 12/06、凍結の前に足した。PD探索が先頭jobで終わり、直した PD2 探索〈experiments/2026-12-06_pd2-exploration〉が代わりに走るため）
   値は job01/slot_policy.json に残す。
 - 空き枠の確認（自分の kernel の一覧、POST前・attempt dir を作る前）が通信の失敗（HTTPError などの OSError・一覧の不完全）で落ちたときは、
   20回続くまでは「枠が無い」と同じ扱いで次の周回（30秒後）にやり直す（live/listing_retry.json に記録）。12/06 05:22 JST に E2 探索の controller が
@@ -18,7 +19,7 @@ import build
 from stage import PHASE
 RUNS=HERE/'runs'
 SLUG_PREFIX={'exploration':'defence-ai-e2x','confirmation':'defence-ai-e2c'}[PHASE]
-LOCK_NAMES=('controller.lock','controller_evf.lock','controller_pd.lock','controller_rc.lock','controller_lc.lock')
+LOCK_NAMES=('controller.lock','controller_evf.lock','controller_pd.lock','controller_rc.lock','controller_pd2.lock','controller_lc.lock')
 LISTING_RETRY_LIMIT=20
 LISTING_FAILURES=[0]   # 一覧の失敗が続いた回数（成功で0に戻す）
 
