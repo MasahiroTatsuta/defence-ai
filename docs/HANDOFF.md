@@ -4,6 +4,12 @@
 
 **2026-11-14 18:18 JST（09:18 UTC）にClaude Codeが引継ぎ確認。元期限11/14 02:57:41 UTCと17h票の準備開始最終時刻11/13 09:57:41 UTCは経過済みで、G1探索160は起動していない（POST0）。** `handoff_status.py --verify-local`はpassed/issues0、`admission.py`はlaunch_ready=false・selected=unchanged_R0。提出選択は同一R0 `submissions/learnerr0_v120_20261112_ready.zip`（SHA62b9283d…ee13を再確認）。ただしDesktopのコピーは今回見当たらない。旧494/495監視プロセスは稼働なし（state最終poll 11/13 14:13 UTC）。次の研究は新しい期限・予算の設定から始め、旧票の期限を取り直さない。
 
+**2026-12-06 19時台 JST EVF探索 `noninferior` → EVFC（独立追試880）を凍結／見張りを入れ直し**: [EVF結果](../experiments/2026-12-05_evf-exploration/result.md)・[EVFC](../experiments/2026-12-06_evf-confirmation/README.md)。
+- **EVF探索660**（L2 対 LF）：M +.0183（SE .0122、t 1.50）、下限 −.0067、歯止め6つ成立、1手最大1.622秒。生き残りは全相手で増えたが、勝ちは BMR・A25・B26 だけ増え、速攻型は変わらない。
+- **EVFC**（seed 28302001〜040、slug `defence-ai-fc<番号>`、lock `controller_evfc.lock`、期限 12/13 23:59 JST）：release.json 76ファイルで凍結（f6f824416）。見張りが RC・PD2・E2C の全job起動の後に起動する。完了は `all_cases_completion.json` → `python3 -B analyze.py`（最終＝探索と追試の弱いほう。`superior`／`noninferior` → LF実ZIP7〈seed 28306001〜007〉）。
+- 19:12時点：EVF 完了、RC・PD2 は先頭jobの関門を実行中（どちらも 1/15 起動）、E2C・EVFC は見張りの起動待ち。LC は RC・PD2 の判定が出たら `select.py`（E2 `superior`・EVF `noninferior` は確定）。
+- **見張りが止まっていたら**（repo root）：`nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_rc-exploration 2026-12-06_pd2-exploration --deferred 2026-12-06_e2-confirmation=2026-12-06_rc-exploration,2026-12-06_pd2-exploration 2026-12-06_evf-confirmation=2026-12-06_rc-exploration,2026-12-06_pd2-exploration,2026-12-06_e2-confirmation --compact 2026-12-06_rc-exploration 2026-12-06_pd2-exploration 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（起動済みの deferred dir は自動で見張りの対象になる。止めるときは `kill <pid>`）。
+
 **2026-12-06 13時台 JST E2L探索 `superior` → E2C（独立追試880）を凍結／PD2を凍結／見張りを nohup で切り離して入れ直し**: [E2L結果](../experiments/2026-12-05_e2-exploration/result.md)・[E2C](../experiments/2026-12-06_e2-confirmation/README.md)・[PD2設計](../experiments/2026-12-06_pd2-design/design.md)・[PD2実装](../experiments/2026-12-06_pd2-source/README.md)・[PD2探索dir](../experiments/2026-12-06_pd2-exploration/README.md)。
 - **E2L探索660**：M +.0145（SE .0035、t 4.19）、下限 +.0074、歯止め6つ成立、E2の行76.2/試合、1手最大1.345秒。Gの300組中200組は得点が同じで、勝敗が変わった7組はすべて良くなる向き。伸びは主に命中率。速攻型への勝ちは動かない。
 - exploration_13 の回収が途中で途切れ、`lastRunTime` の食い違いで止まった。原票を2回退避し、同じ版のファイルだけを取り直して（807、失敗0）退避分と bytes 一致を確かめてから入れた。記録・inventory・Host検査は controller が行い合格（再POST 0、`runs/exploration_13_01/job01/interrupted_recovery_compare_*.json`）。
