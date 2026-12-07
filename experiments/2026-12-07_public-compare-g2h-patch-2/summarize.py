@@ -8,7 +8,7 @@ for p in sorted(glob.glob(str(HERE.parent / '*public*' / 'recovered' / '*.txt'))
     for d in json.load(open(p))[1:]:
         earlier.setdefault(json.dumps(d, sort_keys=True), p)
 out = {}; seen = set(earlier)
-order = ['g2h_3', 'q1_6', 'g2h_4', 'q1_7', 'g2h_5', 'q1_8']
+order = ['g2h_3', 'q1_6', 'g2h_4', 'q1_7', 'g2h_5', 'q1_8', 'g2h_6', 'q1_9']
 for name in order:
     p = HERE / 'recovered' / f'{name}.txt'; raw = p.read_bytes(); j = json.loads(raw)
     head, rows = j[0], j[1:]
