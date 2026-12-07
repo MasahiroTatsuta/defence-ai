@@ -3,7 +3,7 @@
 更新: 2026-12-06 19時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
-- 公開2枠（ユーザーが投稿・操作）：①G2H ②Q1。12/07 11時の回収で G2H は33戦 12勝21敗（.364）・1633.66、同じ期間の Q1 は 14勝26敗（.350）・1628.17 で、①を L2 に戻す条件に当たらず現状維持（[結果](../experiments/2026-12-07_public-compare-g2h-patch-2/result.md)）。
+- 公開2枠（ユーザーが投稿・操作）：12/08 の回収で ①L2 ②Q1 に戻っていた（L2 1631.48・32勝39敗2分、Q1 1618.04、[結果](../experiments/2026-12-08_public-compare-l2-return/result.md)）。G2H の最終は 14勝24敗（[記録](../experiments/2026-12-07_public-compare-g2h-patch-2/result.md)）。
 - 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。最終ZIPの凍結は 12/15 23:59 JST。
 
 ## 測り方（L2 土台の候補、判定J3）
