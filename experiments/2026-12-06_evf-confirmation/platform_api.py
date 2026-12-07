@@ -21,7 +21,8 @@ def listing(kind,credential,dest):
     raise ValueError('owner listing incomplete')
 
 def live_slots(credential,dest,*,reserve_default_rows=False):
-    rows=listing('kernels',credential,dest);cachepath=HERE/'terminal_cache.json'
+    import slot_gate  # 12/08：一覧は120秒の共有の写しを使い回し、429は全 controller で待つ（slot_gate.py）
+    rows=slot_gate.shared_kernel_listing(credential,dest,listing);cachepath=HERE/'terminal_cache.json'
     from restart_policy import anonymous_idle,baseline_idle,policy
     receipt=policy(POLICY_ROOT)  # 旧POST原本のSHAは1つの一覧snapshotにつき1回検査。
     baseline_anonymous=anonymous_idle(rows,POLICY_ROOT,receipt=receipt)

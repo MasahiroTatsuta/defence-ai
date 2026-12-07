@@ -13,3 +13,14 @@
 - **並行**：slug は `defence-ai-e2c<番号>`。この追試の controller は `controller_e2c.lock` を使い、ほかの実行dirの controller（`controller.lock`・`controller_evf.lock`・`controller_pd.lock`・`controller_rc.lock`・`controller_pd2.lock`・`controller_lc.lock`）が動いていて未起動の job がある実行dirの数を k とすると、空き枠が 1+k 以上のときだけ起動する（探索と LC が先に枠を取る。[LC の事前登録](../2026-12-06_lc-design/design.md)）。POST前の空き枠の確認（一覧）の通信の失敗は、20回続くまでは「枠が無い」と同じ扱いで次の周回にやり直す（`live/listing_retry.json`）。
 - 凍結の手順：`make_plan.py` → `test_projection.py`（`local_checks.json`）→ `test_analyze.py` → `make_release.py`（`release.json`）→ commit・push → 最新の実行dirから `terminal_cache.json` を写す → `python3 -B control.py`。
 - 実行・再開：`python3 -B control.py`（POST済みは再POSTしない）。完了は `all_cases_completion.json` → `python3 -B analyze.py`。異常は `live/error.json`／`post_error.json`。回収の停止は `tools/recovery_stall_watch.py` でも見張る。
+
+## 12/08 凍結し直し：空き枠の確認の呼び出しを減らす（slot_gate、初回POSTの前）
+
+- 一覧API（自分の kernel 約1,200件、12〜13ページ）の 429 で controller が20回連続の失敗に達し、回収待ち→再開をくり返して、同時5枠のうち2枠ほどしか使えていなかった（12/06〜08 に見張りの自動再開21回）。
+- `slot_gate.py`（正本 [api-429/slot_gate.py](../2026-12-06_api-429/slot_gate.py)）を足し、`launch.py`・`platform_api.py` から数行で呼ぶ。対戦・seed・判定・POST以降の手順は変えない。
+  1. 手元の数え：lock を握られた実行dirの POST済み・未回収の attempt を数え、数＋要る枠が5を超えるなら一覧を取らない（「枠が無い」と同じ扱い、一覧の失敗に数えない）。
+  2. 一覧の共有：120秒以内で、写しの後にどこでもPOSTが無ければ、共有の写し（`experiments/2026-12-06_api-429/shared_listing/`、Git対象外）を使う。
+  3. 429の共有：一覧が429なら Retry-After（最短120秒）まで、どの controller も一覧を取らない。
+- 手元検査 `test_slot_gate.py`（`slot_gate_checks.json`）：数え方・429の共有・写しの使い回しと取り直し・launch.post と live_slots への組み込み。わざと壊した版3つ（launch の呼び出しを外す・回収済みを数える・POST後も写しを使う）をすべて検出。
+- 前の `release.json` は `release_before_slot_gate_20261208.json` に名前を変えて残し、`make_release.py` で凍結し直した（POSTはそれまで0）。
+- 見張り `tools/controller_supervisor.py` も、`live_slots → slot_gate.shared_kernel_listing → listing` の並びを一覧の失敗と認めるように直した。

@@ -8,6 +8,7 @@
    - controller が動いていない（control.py の lock を取れる）。all_cases_completion.json が無い。clock.json の期限の前。
    - live/post_error.json：通信の失敗（HTTPError など）で、呼び出しの並びが control.main → launch.post → platform_api.live_slots → platform_api.listing、
      listing より先は transport.py と標準ライブラリ（urllib・http・socket・ssl・json）だけ（POST前・attempt dir を作る前の一覧の失敗。保存の失敗〈ディスク〉などは含めない）。
+     （12/08 から E2C・EVFC は live_slots → slot_gate.shared_kernel_listing → listing。間の slot_gate の1段だけを除いて同じ判定にする）
    - live/error.json：drain の後の停止（control.py の RuntimeError）。live/state.json：pending が空、failed_jobs が空。
    - post_error.json の時刻から --backoff 秒（既定180秒）が過ぎた。同じ実行dirの自動再開が直近1時間に --max-per-hour 回（既定6回）未満。
    再開の前に live/incident_<UTC>_listing_error_auto/ へ controller.out の写し・error.json・post_error.json・state.json・listing_retry.json と README.json を残す。
@@ -124,6 +125,8 @@ def benign(d):
     if state.get('status') != 'draining_review_required' or state.get('pending') or state.get('failed_jobs'):
         return False, 'state.json has pending or failed jobs: %r' % {k: state.get(k) for k in ('status', 'pending', 'failed_jobs')}
     frames = [(f.get('file'), f.get('function')) for f in post.get('frames', [])]
+    if frames[2:4] == [('platform_api.py', 'live_slots'), ('slot_gate.py', 'shared_kernel_listing')]:
+        frames = frames[:3] + frames[4:]   # 12/08：E2C・EVFC は一覧を slot_gate の共有の写し経由で取る。間の1段を除いて同じ判定（slot_gate の中の失敗は listing に届かないので当たらない）
     loose = unposted(d)
     if frames[:4] == [('control.py', 'main'), ('launch.py', 'post'), ('platform_api.py', 'live_slots'), ('platform_api.py', 'listing')]:
         # 1. 空き枠の確認の一覧（attempt dir を作る前）

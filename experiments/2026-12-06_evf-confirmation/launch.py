@@ -15,6 +15,7 @@ from common import HERE,ROOT,OWNER,read,save,sha,stamp
 from platform_api import live_slots,listing,query,input_status
 from transport import API,get,token,open_api
 from bootstrap_control import failure_details
+import slot_gate
 import build
 from stage import PHASE
 RUNS=HERE/'runs'
@@ -62,6 +63,7 @@ def post(job,serial=1):
     assert shutil.disk_usage(HERE).free>=12*1024**3
     if job['requires']:assert all((HERE/'accepted'/(n+'.json')).exists() for n in job['requires'])
     attempt=RUNS/f"{job['id']}_{serial:02d}";assert not attempt.exists()
+    gate=slot_gate.precheck(1+len(others_waiting()))   # 12/08：手元で数えて枠が足りない・共有の429待ちなら一覧を取らない（BlockingIOError、一覧の失敗に数えない）
     credential=token();snap=HERE/'live/prepost'/f"{job['id']}_{serial}_{datetime.now(timezone.utc).strftime('%H%M%S')}"
     try:rows,active=live_slots(credential,snap/'slots')
     except (OSError,ValueError) as exc:   # POST前・attempt dir を作る前の一覧の失敗（HTTPError は OSError）
@@ -75,7 +77,7 @@ def post(job,serial=1):
     spec=build.notebook(job,attempt)
     save(attempt/'job.json',dict(job,serial=serial));folder=attempt/'job01';folder.mkdir()
     shutil.move(str(snap/'slots'),str(folder/'slots'))
-    save(folder/'slot_policy.json',dict(free_slots=free,needed=need,others_waiting=others,slug_prefix=SLUG_PREFIX,at=stamp()))
+    save(folder/'slot_policy.json',dict(free_slots=free,needed=need,others_waiting=others,slug_prefix=SLUG_PREFIX,slot_gate=gate,at=stamp()))
     for ref in spec['dataset_inputs']:
         ready=get(API+'/datasets/status/'+ref,credential);assert (ready if isinstance(ready,str) else ready['status'])=='ready'
         found=[r for r in listing('datasets',credential,folder/'datasets') if r['ref']==ref]

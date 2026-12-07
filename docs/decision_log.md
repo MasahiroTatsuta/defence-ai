@@ -461,6 +461,13 @@
 **R0/R1 CPU初回3戦を295 v1へ接続（2026-10-20、監視中）**: 凍結済みC0/R0/R1のH4赤/seed26110101だけをCPU/offline/Private/固定image/Input226・270・294 v1で起動。接続回帰3件＋既存軽量13件合格、ソースd82ffdaf/実行661c7062、実4セルとmetadata照合済み。30秒GET/SSE/300秒無応答検出/caffeinateとCodexで終了・全回収・独立監査まで継続。API runningだけでは実開始未確認。残21疎通/性能1770/投稿へ進めない。監視中にDownloads最新A25/B26原本2本5382bytes/20明細を回収・比較、error0、Public A1562.321720191183（+21.672513356936）/B1537.5682939078404（+0.2228252275261）。旧A/Bと新R0/R1を混同せず性能加算0。最新はcpu-first/watch_state.json・job01回収票。
 [初回CPU実行](../experiments/2026-10-20_reward-r1-cpu-first/result.md) / [Downloads比較](../experiments/2026-10-20_public-batch-recovery/result.md)。
 
+
+## 2026-12-08 09時台 JST 空き枠の確認の呼び出しを減らす slot_gate を E2C・EVFC に組み込み、凍結し直した
+
+- ユーザー「これ以上kaggleで並列で回すことはできませんか」→ 上限は Kaggle の CPU同時5セッション（6つ目の投稿は「Maximum batch CPU session count of 5 reached」で拒否済み）。ただし一覧APIの429で controller が回収待ちに入り、5枠のうち2枠ほどしか使えていなかった。直す案にユーザー「はい」。
+- 足したのは起動の手順だけ（対戦・seed・判定・POST以降は不変）：手元の数えで5枠が埋まっていれば一覧を取らない／一覧を120秒共有（POSTがあれば取り直す）／429を全 controller で待つ（一覧の失敗に数えない）。[api-429](../experiments/2026-12-06_api-429/README.md)。
+- 組み込みはまだPOSTしていない E2C・EVFC だけ。前の release.json は名前を変えて残した。手元検査と変異3種の検出に合格。見張りも slot_gate 経由の一覧の失敗を認めるように直した。
+- E2C は RC・PD2 の全job起動を待たずに起動する（EVFC は E2C の全job起動の後）。
 ## 2026-12-06 PD探索を先頭jobの関門で終える（実装の欠陥）・PD2で測り直す
 
 - 先頭job（defence-ai-pdx1）の Host 独立検査で、PDL の行の36.8%が評価の例外（`invalid: 'hasLaunched'`）だった。飛び終わった弾の observables に `hasLaunched` が無い（kill で置き換わる）のに、adapter が先に読んでいた。
