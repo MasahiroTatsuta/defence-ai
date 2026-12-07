@@ -3,7 +3,7 @@
 更新: 2026-12-06 19時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
-- 公開2枠（ユーザーが投稿・操作）：記録上の推奨は ①L2 ②Q1。12/06 03時の回収では ①G2H ②Q1 で、G2H は3秒相手に弱く（[結果](../experiments/2026-12-06_public-compare-g2h-patch/result.md)）、①を L2 に戻す案を出している（ユーザー判断）。
+- 公開2枠（ユーザーが投稿・操作）：①G2H ②Q1。12/07 11時の回収で G2H は33戦 12勝21敗（.364）・1633.66、同じ期間の Q1 は 14勝26敗（.350）・1628.17 で、①を L2 に戻す条件に当たらず現状維持（[結果](../experiments/2026-12-07_public-compare-g2h-patch-2/result.md)）。
 - 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。最終ZIPの凍結は 12/15 23:59 JST。
 
 ## 測り方（L2 土台の候補、判定J3）
@@ -30,7 +30,7 @@
 ## 次の作業
 1. RC・PD2 の判定が出たら result.md を書き、`experiments/2026-12-06_lc-design` で `python3 -B select.py`（E2 `superior`・EVF `noninferior` は確定）→ LC の組み立て・手元検査・seed監査・凍結・探索（[lc-source](../experiments/2026-12-06_lc-source/) は手元検査合格済み）。
 2. 速攻型（HS3・HK2、公開の1秒相手の代わり）への勝ちが .22〜.38 で、E2・EVF でも動かない。次の案 HG（高く速い相手航跡を見たら守り役を早く高く置く）のメモ：[hg-notes](../experiments/2026-12-06_hg-notes/README.md)。設計・実装は未着手。
-3. 公開パッチ回収（ユーザーが枠を替えたら、30戦たまった後に同じ期間で比べる）。
+3. 公開パッチ回収（ユーザーが原票を置いたら集計して記録する）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
 - seed・比較条件・3秒/7.5GiB・全回収/独立検査を緩めない。予約済み・未使用のseed（T1 2827xxxx、EVL追試 28282001〜/28286001〜、PD 28311003〜/28312001〜/28316001〜）は流用しない。
