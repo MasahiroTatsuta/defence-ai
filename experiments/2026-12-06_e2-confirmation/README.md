@@ -24,9 +24,3 @@
 - 手元検査 `test_slot_gate.py`（`slot_gate_checks.json`）：数え方・429の共有・写しの使い回しと取り直し・launch.post と live_slots への組み込み。わざと壊した版3つ（launch の呼び出しを外す・回収済みを数える・POST後も写しを使う）をすべて検出。
 - 前の `release.json` は `release_before_slot_gate_20261208.json` に名前を変えて残し、`make_release.py` で凍結し直した（POSTはそれまで0）。
 - 見張り `tools/controller_supervisor.py` も、`live_slots → slot_gate.shared_kernel_listing → listing` の並びを一覧の失敗と認めるように直した。
-
-## 途中の出来事（条件・seed・再試行枠は不変、対戦の再POSTは0）
-- 12/08 21:58〜22:36 JST：confirmation_10（defence-ai-e2c11）の回収が途中（252/807ファイル）で途切れ、その後は Kaggle の `lastRunTime`（照会のたびに変わる）が保存済みの metadata と食い違って `refuse overwrite of original API snapshot` がくり返された（E2L・RC の exploration_13 と同じ型）。
-  - 同じ版の807ファイルを別の置き場へ取り直した（GETのみ、1回の一覧で失敗0、`runs/confirmation_10_01/job01/refetch_log_20261208T133015Z.json`）。途中の252ファイルと bytes が全て一致することを確かめた。
-  - controller（POSTの途中かもしれないので止めずに、1秒未満だけ一時停止）の間に、途中の原票を消さずに `recovered_interrupted_20261208T1335Z/` へ移し、取り直した分を `recovered/files` に入れた。記録（metadata 等）・inventory・Host独立検査は controller 自身の回収が行い、合格した（`all_raw_independently_verified`、44戦）。
-  - 退避分との照合 `interrupted_recovery_compare_20261208T1335Z.json`：metadata の違いは `lastRunTime` だけ、ファイルの食い違い0。
