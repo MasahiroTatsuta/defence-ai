@@ -33,7 +33,7 @@
 
 ## 次の作業
 1. LC：探索は12/08 18:20に起動済み（上の表）。判定が出たら analyze → result.md、通れば LC追試の dir を探索dirの写しから作る（stage.py だけ変える）。
-2. 速攻型（HS3・HK2、公開の1秒相手の代わり）への勝ちが .22〜.38 で、E2・EVF でも動かない。次の案 HG（高く速い相手航跡を見たら守り役を早く高く置く）のメモ：[hg-notes](../experiments/2026-12-06_hg-notes/README.md)。設計・実装は未着手。
+2. **HG**（速攻型の相手を見たら守り役を早めに高く置く）：[設計](../experiments/2026-12-08_hg-design/design.md) と判定式（judge.py SHA 74c7f209…、検査60項目合格）を12/08に固定。引き金＝300秒までに「相手護衛でない高く速い航跡」と「同じ行に低い航跡2つ以上」（L2の記録で HS3 98%・HK2 85%・BMR 20%・B26 22%・A25 0%）。次は [hg-source](../experiments/2026-12-08_hg-source/README.md) で adapter・候補ZIP・手元検査・Host検査器 `hg_verify` → 探索dir（RCC の写し、ロック名 `controller.lock` で追試4本より先、LC には譲る）→ seed 28351001〜 の監査 → 凍結・起動（期限：探索12/12・追試12/15・実ZIP7 12/16）。
 3. 公開パッチ回収（ユーザーが原票を置いたら集計して記録する）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
