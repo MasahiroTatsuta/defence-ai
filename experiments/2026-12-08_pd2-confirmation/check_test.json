@@ -1,0 +1,117 @@
+{
+  "l2": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "bytes": 505000
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "bytes": 497942
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "bytes": 689727
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "bytes": 555410
+    }
+  ],
+  "pdl": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "pd_applied": 11,
+      "pd_changed": 10,
+      "pd_nn_matched": 83,
+      "pd_recent_rows": 25,
+      "actual_turn_changes": 236
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "pd_applied": 5,
+      "pd_changed": 3,
+      "pd_nn_matched": 75,
+      "pd_recent_rows": 25,
+      "actual_turn_changes": 245
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "pd_applied": 4,
+      "pd_changed": 4,
+      "pd_nn_matched": 120,
+      "pd_recent_rows": 15,
+      "actual_turn_changes": 205
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "pd_applied": 9,
+      "pd_changed": 9,
+      "pd_nn_matched": 141,
+      "pd_recent_rows": 10,
+      "actual_turn_changes": 131
+    },
+    {
+      "case": "exploration_J00_U00_H_S_Q1_Red_L2_normal",
+      "opponent": "L2 (H, the Q1 record relabelled)",
+      "records": 493,
+      "pd_applied": 13,
+      "pd_changed": 10,
+      "pd_nn_matched": 65
+    }
+  ],
+  "rejections": {
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "BMR record labelled HS3": "AssertionError: ('screen_J00_U00_V_BMR_Blue_L2_normal', 'opponent bytes')",
+    "L2 record labelled PDL": "Violation: missing pd record (t=0.0 own='Blue/BlueF4')",
+    "PDL record labelled L2": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_1:Agent_0:Policy_0', 351.0)",
+    "NN opponent record labelled BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent config')",
+    "PD record undone (turn and deploy output restored)": "Violation: PD record differs from the pure reference: {'applied': False, 'nn_turn': 0, 'applied_turn': 0, 'flight_time': 13.00000011920929, 'target_p': [-35722.98288345337, 19432.030618190765, -8263.851404190063], 'bearing': None, 'reason': 'no recent own launch', 'missiles': [[13.00000011920929, [-",
+    "PD applied with a missile older than 15 s": "Violation: PD record differs from the pure reference: {'applied': True, 'nn_turn': 10, 'applied_turn': 10, 'flight_time': 15.5, 'target_p': [-35824.304819107056, 18183.07489156723, -8900.736570358276], 'bearing': -3.078036047583231, 'reason': 'drag after own launch', 'missiles': [[15.5, [-35824.3048",
+    "own missile not in the NN friend_missile input (target shifted 1 km)": "Violation: own missile (10.000000298023224, (-34824.304819107056, 18183.07489156723, -8900.736570358276)) not in the NN friend_missile input (t=348.0 own='Blue/BlueF1')",
+    "launched differs from carried minus remaining": "Violation: launched missiles differ from the carried minus the remaining ammunition (t=252.0 own='Blue/BlueF1')",
+    "turn changed on a row without PD (deploy output aligned)": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_3:Agent_0:Policy_0', 0.0)"
+  },
+  "rule_check_rejections": {
+    "PD record undone (turn and deploy output restored)": "AssertionError: PD record differs from the pure reference: {'applied': False, 'nn_turn': 0, 'applied_turn': 0, 'flight_time': 13.00000011920929, 'target_p': [-35722.98288345337, 19432.030618190765, -8263.851404190063], 'bearing': None, 'reason': 'no recent own launch', 'missiles': [[13.0000001192092",
+    "PD applied with a missile older than 15 s": "AssertionError: PD record differs from the pure reference: {'applied': True, 'nn_turn': 10, 'applied_turn': 10, 'flight_time': 15.5, 'target_p': [-35824.304819107056, 18183.07489156723, -8900.736570358276], 'bearing': -3.078036047583231, 'reason': 'drag after own launch', 'missiles': [[15.5, [-35824",
+    "own missile not in the NN friend_missile input (target shifted 1 km)": "AssertionError: own missile (10.000000298023224, (-34824.304819107056, 18183.07489156723, -8900.736570358276)) not in the NN friend_missile input (t=348.0 own='Blue/BlueF1')",
+    "launched differs from carried minus remaining": "AssertionError: launched missiles differ from the carried minus the remaining ammunition (t=252.0 own='Blue/BlueF1')",
+    "turn changed on a row without PD (deploy output aligned)": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_3:Agent_0:Policy_0', 0.0)"
+  },
+  "hunter_pins": {
+    "HS3": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    },
+    "HK2": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    }
+  },
+  "h_records_skipped_without_pd_rows": [
+    "exploration_J00_U00_H_S_Q1_Blue_L2_normal"
+  ],
+  "status": "passed",
+  "note": "V3・L2探索の実記録は外部traceが E1 以降の旗・PDの定数の名前を持たないため、写しの arm_flags にだけ値を足した（L2は None、PDLは POST_LAUNCH_DRAG=True）。opponent_binding.json が無いため写しへ凍結した相手のmemberを書いた。PDLの記録は実記録へ PD をこの検査の中で当てはめたもの（Kaggleでの実動作は先頭jobで確かめる）。PDが turn を変えた行は deploy の出力も適用した turn へ書き直した（Hostの検査が照合するため）。H は L2探索の H（相手 Q1、同じR0系）の記録を相手 L2 として写したもの（並び順で最初の、支援機が撃っていて PD が当たる試合。飛ばした試合は h_records_skipped_without_pd_rows）。",
+  "files_sha256": {
+    "test_verify.py": "e27a80cb9a87ff0f1f29a0fc0ddd0152a43a91ed18f1bd29242456125120cc7a",
+    "verify/pd_verify.py": "4b907b775a7291d0a15a7fbc7b6d07b4a6c872af62f309f29fce29b86db03417",
+    "verify/pd_reference.py": "8451743fa151c4379d56818f2938a31585dcd3eb2a46f882adaedcf4e8687f48"
+  }
+}
