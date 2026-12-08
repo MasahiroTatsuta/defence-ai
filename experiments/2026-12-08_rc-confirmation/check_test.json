@@ -1,0 +1,120 @@
+{
+  "l2": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "bytes": 505024
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "bytes": 497966
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "bytes": 689751
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "bytes": 555434
+    }
+  ],
+  "rcl": [
+    {
+      "case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 729,
+      "rc_applied": 10,
+      "rc_blocked_rows": 3,
+      "blocked_launches": 2,
+      "rc_high": 117,
+      "launch_rows_checked": 10
+    },
+    {
+      "case": "screen_J00_U00_V_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 715,
+      "rc_applied": 12,
+      "rc_blocked_rows": 2,
+      "blocked_launches": 0,
+      "rc_high": 102,
+      "launch_rows_checked": 8
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 618,
+      "rc_applied": 52,
+      "rc_blocked_rows": 10,
+      "blocked_launches": 6,
+      "rc_high": 9,
+      "launch_rows_checked": 5
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 447,
+      "rc_applied": 30,
+      "rc_blocked_rows": 6,
+      "blocked_launches": 3,
+      "rc_high": 7,
+      "launch_rows_checked": 7
+    },
+    {
+      "case": "exploration_J00_U00_H_S_Q1_Blue_L2_normal",
+      "opponent": "L2 (H, the Q1 record relabelled)",
+      "records": 496,
+      "rc_applied": 32,
+      "rc_blocked_rows": 3,
+      "blocked_launches": 1
+    }
+  ],
+  "rejections": {
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "BMR record labelled HS3": "AssertionError: ('screen_J00_U00_V_BMR_Blue_L2_normal', 'opponent bytes')",
+    "L2 record labelled RCL": "Violation: missing rc record (t=0.0 own='Blue/BlueF4')",
+    "RCL record labelled L2": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_1:Agent_0:Policy_0', 237.0)",
+    "NN opponent record labelled BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent config')",
+    "RC row undone (threshold restored)": "Violation: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 5, 'applied_threshold': 5, 'target': 3, 'altitude': 7956.92461592789, 'escort_track': False, 'reason': 'threshold within the cap'} vs {'applied': True, 'applied_threshold': 3, 'altitude': 7956.92461592789, 'esco",
+    "RC applied to a high target": "Violation: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 4, 'applied_threshold': 3, 'target': 1, 'altitude': 10523.648322218995, 'escort_track': False, 'reason': 'cap the shot threshold on a low fighter track'} vs {'applied': False, 'applied_threshold': 4, 'altitude': ",
+    "cap at .2 instead of .3": "Violation: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 5, 'applied_threshold': 2, 'target': 3, 'altitude': 7956.92461592789, 'escort_track': False, 'reason': 'cap the shot threshold on a low fighter track'} vs {'applied': True, 'applied_threshold': 3, 'altitude': 795",
+    "launch kept on an RC row with the NN target RNorm above .3 (last_action_obs aligned)": "Violation: launch with the target RNorm above the applied threshold (t=237.0 own='Blue/BlueF1')",
+    "threshold changed on a row without RC": "Violation: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 1, 'applied_threshold': 2, 'target': 1, 'altitude': 9821.914308742926, 'escort_track': False, 'reason': 'high target'} vs {'applied': False, 'applied_threshold': 1, 'altitude': 9821.914308742926, 'escort_track':",
+    "rc record missing": "Violation: missing rc record (t=288.0 own='Blue/BlueF2')",
+    "shot interval changed on an RC row": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_1:Agent_0:Policy_0', 237.0)"
+  },
+  "rule_check_rejections": {
+    "RC row undone (threshold restored)": "AssertionError: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 5, 'applied_threshold': 5, 'target': 3, 'altitude': 7956.92461592789, 'escort_track': False, 'reason': 'threshold within the cap'} vs {'applied': True, 'applied_threshold': 3, 'altitude': 7956.92461592789, ",
+    "RC applied to a high target": "AssertionError: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 4, 'applied_threshold': 3, 'target': 1, 'altitude': 10523.648322218995, 'escort_track': False, 'reason': 'cap the shot threshold on a low fighter track'} vs {'applied': False, 'applied_threshold': 4, 'altitu",
+    "cap at .2 instead of .3": "AssertionError: RC record differs from the pure reference: {'applied': True, 'nn_threshold': 5, 'applied_threshold': 2, 'target': 3, 'altitude': 7956.92461592789, 'escort_track': False, 'reason': 'cap the shot threshold on a low fighter track'} vs {'applied': True, 'applied_threshold': 3, 'altitude'",
+    "launch kept on an RC row with the NN target RNorm above .3 (last_action_obs aligned)": "AssertionError: launch with the target RNorm above the applied threshold (t=237.0 own='Blue/BlueF1')",
+    "threshold changed on a row without RC": "AssertionError: RC record differs from the pure reference: {'applied': False, 'nn_threshold': 1, 'applied_threshold': 2, 'target': 1, 'altitude': 9821.914308742926, 'escort_track': False, 'reason': 'high target'} vs {'applied': False, 'applied_threshold': 1, 'altitude': 9821.914308742926, 'escort_tr",
+    "rc record missing": "AssertionError: missing rc record (t=288.0 own='Blue/BlueF2')",
+    "shot interval changed on an RC row": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Blue_0_1:Agent_0:Policy_0', 237.0)"
+  },
+  "hunter_pins": {
+    "HS3": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    },
+    "HK2": {
+      "members": 27,
+      "model_pth": "c4bf2f5d791814fd50f697bad49e3bee3588fcfd690ae33cfa547533d6de6b14"
+    }
+  },
+  "h_records_skipped_without_rc_rows": [],
+  "tamper_base_case": "screen_J00_U00_V_BMR_Blue_L2_normal",
+  "status": "passed",
+  "note": "V3・L2探索の実記録は外部traceが E1 以降の旗・RCの定数の名前を持たないため、写しの arm_flags にだけ値を足した（L2は None、RCLは SHOT_RANGE_CAP=True）。opponent_binding.json が無いため写しへ凍結した相手のmemberを書いた。RCLの記録は実記録へ RC をこの検査の中で当てはめたもの（Kaggleでの実動作は先頭jobで確かめる）。RCが当たり NN の入力の標的の RNorm が .3 を超える実際の発射は、撃たなかったことにした（launch_flag と last_action_obs）。H は L2探索の H（相手 Q1、同じR0系）の記録を相手 L2 として写したもの（並び順で最初の、RC が当たる試合。飛ばした試合は h_records_skipped_without_rc_rows）。",
+  "files_sha256": {
+    "test_verify.py": "29587e9b9520223e26f53756427fdf733a0cd0189ffa1b1c2a695d4338453297",
+    "verify/rc_verify.py": "1e79b04d8c0664bc505da8a456c4a0f4f73ae1c8284c16239ba093a94481e132",
+    "verify/rc_reference.py": "df71d42e0ac0d73cefe4f08da26e1fde7052edcba08a215a5f9a3c3365a2e5c3"
+  }
+}

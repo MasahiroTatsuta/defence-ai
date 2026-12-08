@@ -21,7 +21,7 @@ SHARED_MAX_AGE=120
 BACKOFF_DEFAULT=120
 SESSION_MARGIN=3600
 ALL_LOCK_NAMES=('controller.lock','controller_evf.lock','controller_pd.lock','controller_rc.lock','controller_pd2.lock','controller_lc.lock',
-                'controller_e2c.lock','controller_evfc.lock','controller_pd2c.lock')
+                'controller_e2c.lock','controller_evfc.lock','controller_pd2c.lock','controller_rcc.lock','controller_lcc.lock')
 EXPERIMENTS=ROOT/'experiments'
 SHARED=ROOT/'experiments/2026-12-06_api-429/shared_listing'
 
