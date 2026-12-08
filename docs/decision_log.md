@@ -4873,3 +4873,6 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 凍結losses.pyの実UPGO/TD関数をscalar演算スタブで実行し、values1.5、二値終局1とraw終局0.5では非終局の有効actor行のUPGO advantageが一致しても、TD目標は変わる反例を確認。これは検査の「必ずactor変化」の前提が過剰だったことを示す。具体的な実batchの変化有無は次の参照比較で記録する。
 新Source v2では同じraw batchを凍結原版compute_lossへも投入し、candidateの全損失/勾配/clip/Adam/RNG/目標/priorityを厳密比較する。critic TD目標の有効行での変化を必須化、自然caseのactor変化有無は真値を記録。正の範囲外caseはactor変化とcritic/policyの非ゼロ勾配を引き続き必須とし、負を含む全人工caseでcritic非ゼロ勾配と厳密な原版一致を要求。schema v2と相互整合したフラグ/実測表を要求する。学習Source/訓練条件/教師係数/seed/採否2SE/p/公式制限は変更しない。
 使用済みsmoke seedの同条件retryと記録し、未使用seedの新規試験とは主張しない。main seedは未実行の予約を継承。旧Source/470/4片側試合は保持し成功pairへ混ぜない。13hに旧消費+新4500+main24400+検査1800=44738.54秒で予約、余白2061.46秒。旧失敗出力も再試行保持poolへ計上。新正本: experiments/2026-10-29_o1-raw-live-v2/。
+
+
+**完全締切の確認（2026-12-08）**: ユーザーから「完全締切は2026.12.18 23:59（JST）」と連絡。[最終期計画](../experiments/2026-11-14_final-phase-plan/plan.md)の前提（12/18）と一致し、前倒しは不要。凍結 12/15 23:59 と予備 12/16〜18 は現時点で変更しない（凍結を遅らせるかはユーザー判断）。

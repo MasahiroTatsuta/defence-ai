@@ -4,7 +4,7 @@
 
 ## 提出
 - 公開2枠（ユーザーが投稿・操作）：12/08 の回収で ①L2 ②Q1 に戻っていた（L2 1631.48・32勝39敗2分、Q1 1618.04、[結果](../experiments/2026-12-08_public-compare-l2-return/result.md)）。G2H の最終は 14勝24敗（[記録](../experiments/2026-12-07_public-compare-g2h-patch-2/result.md)）。
-- 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。最終ZIPの凍結は 12/15 23:59 JST。
+- 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。最終ZIPの凍結は 12/15 23:59 JST。**完全締切は 2026-12-18 23:59 JST**（12/08 ユーザー確認。12/16〜18 は計画上レポート仕上げ・提出確認の予備）。
 
 ## 測り方（L2 土台の候補、判定J3）
 - M＝.32×速攻型（HS3・HK2）の差＋.32×BMRの差＋.36×遅い相手（B26・A25）の差。1 unit＝22戦（G：{土台,候補}×5相手×両色＋H：候補対土台×両色）。
