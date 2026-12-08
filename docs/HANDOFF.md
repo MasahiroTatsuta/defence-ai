@@ -23,6 +23,7 @@
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、E2C は 12/08 から RC・PD2 を待たずに動き、EVFC は E2C の全job起動後に起動する（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
   `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_rc-exploration 2026-12-06_pd2-exploration 2026-12-06_e2-confirmation --deferred 2026-12-06_evf-confirmation=2026-12-06_e2-confirmation --compact 2026-12-06_rc-exploration 2026-12-06_pd2-exploration 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`
+- **空き枠の数え方（12/08）**：一覧の匿名行がちょうど3つで、どれも一度も実行されていない印なら空きと扱う（ユーザー確認、[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json)）。12/06 15:50〜12/08 09:50 は3つとも実行中と数えて最大2枠だった。匿名行が4つ以上になったら、また最大1〜2枠に落ちるので、ユーザーに実行中の件数を確かめてもらう。
 - controller が個別に止まっていたら、その dir で `python3 -B control.py`（POST済みは再POSTしない）。
 - **回収が `lastRunTime` の食い違いで止まったら**：原票を消さずに `recovered_interrupted_<UTC>/` へ退避 → 同じ版のファイルだけを別の置き場へ取り直す → 退避分と bytes 一致を確かめて `recovered/files` に入れる → controller 自身の回収に記録・Host検査をさせる（例：[E2L result.md](../experiments/2026-12-05_e2-exploration/result.md)「途中の出来事」）。
 - 空き容量：約12.7GiB（起動前の確認は12GiB）。消せる候補は Release へ退避済みの原票 2.51GB（`experiments/2026-12-02_local-prune`、ユーザーの指示待ち）。
