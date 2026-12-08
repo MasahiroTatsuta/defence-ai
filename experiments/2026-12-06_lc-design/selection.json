@@ -1,0 +1,112 @@
+{
+ "status": "selected",
+ "rule": "design.md section 3 (fixed 2026-12-06 before any of the four verdicts)",
+ "factors": [
+  {
+   "factor": "E2",
+   "dir": "experiments/2026-12-05_e2-exploration",
+   "cand": "E2L",
+   "verdict": "superior",
+   "M": {
+    "n": 30,
+    "mean": 0.014481919324712666,
+    "se": 0.003459239503906618,
+    "t": 4.186445982811488
+   },
+   "lower_95": 0.007407082691322851,
+   "flags": {
+    "ESCORT_RANGE_HOLD": true,
+    "ESCORT_RANGE_M": 30000.0
+   },
+   "mechanism_threshold": 20.0,
+   "mechanism_value": 76.17,
+   "chosen": true,
+   "analysis_SHA256": "9da52091809e747f242f6771ce5c3abf67f582fb8ad021fb9cf4f67b525f9e42"
+  },
+  {
+   "factor": "EVF",
+   "dir": "experiments/2026-12-05_evf-exploration",
+   "cand": "LF",
+   "verdict": "noninferior",
+   "M": {
+    "n": 30,
+    "mean": 0.01827471187190762,
+    "se": 0.01221080802742129,
+    "t": 1.496601357655356
+   },
+   "lower_95": -0.006698832705774399,
+   "flags": {
+    "EVASION_FAST": true
+   },
+   "mechanism_threshold": 1.0,
+   "mechanism_value": 6.726666666666667,
+   "chosen": true,
+   "analysis_SHA256": "62406899ef4e1159e593b053516ca6a9943b45a7e2d6506aaa6c2f098ec1b64c"
+  },
+  {
+   "factor": "PD",
+   "dir": "experiments/2026-12-06_pd2-exploration",
+   "cand": "PDL",
+   "verdict": "noninferior",
+   "M": {
+    "n": 30,
+    "mean": 0.006786482227250873,
+    "se": 0.011007531073873571,
+    "t": 0.6165308261866843
+   },
+   "lower_95": -0.015726120325035352,
+   "flags": {
+    "POST_LAUNCH_DRAG": true
+   },
+   "mechanism_threshold": 5.0,
+   "mechanism_value": 10.596666666666666,
+   "chosen": true,
+   "analysis_SHA256": "d9b755d4a7bdcfafe93aff00dfa05cd042ae15e955c32e762e4d760eabc5635a"
+  },
+  {
+   "factor": "RC",
+   "dir": "experiments/2026-12-06_rc-exploration",
+   "cand": "RCL",
+   "verdict": "noninferior",
+   "M": {
+    "n": 30,
+    "mean": 0.01754005208726403,
+    "se": 0.008645391806369694,
+    "t": 2.0288325248996797
+   },
+   "lower_95": -0.00014150323512326576,
+   "flags": {
+    "SHOT_RANGE_CAP": true
+   },
+   "mechanism_threshold": 10.0,
+   "mechanism_value": 22.616666666666667,
+   "chosen": true,
+   "analysis_SHA256": "827da5e293f1e4c8589c7041715f60ee73bdac70cf98261cb70cfab425e61c80"
+  }
+ ],
+ "chosen": [
+  "E2",
+  "EVF",
+  "PD",
+  "RC"
+ ],
+ "lc_flags": {
+  "STRIKERS": 1,
+  "INCOMING_RETARGET": true,
+  "AMMO_RESERVE": true,
+  "DUAL_ENGAGE": true,
+  "SUPPORT_ALTITUDE_HOLD": false,
+  "SUPPORT_AMMO_RESERVE": true,
+  "SUPPORT_CLOSING_DISCIPLINE": true,
+  "GUARD_STATION": true,
+  "GUARD_AFTER_S": 630.0,
+  "ESCORT_RANGE_HOLD": true,
+  "ESCORT_RANGE_M": 30000.0,
+  "EVASION_FAST": true,
+  "POST_LAUNCH_DRAG": true,
+  "SHOT_RANGE_CAP": true
+ },
+ "next": "build LC = L2 + the chosen factors; exploration 660 with new seeds (design.md 4)",
+ "design_SHA256": "6546a7fb6a373c752d494f62ae2d630f3f7d3c654f3977bdade8bc48528fd290",
+ "select_SHA256": "065a0778d392c0a66648311e3699a88452f4b3e80af44bc6cbdd5daf66a37126"
+}
