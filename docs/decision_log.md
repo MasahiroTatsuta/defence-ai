@@ -462,6 +462,12 @@
 [初回CPU実行](../experiments/2026-10-20_reward-r1-cpu-first/result.md) / [Downloads比較](../experiments/2026-10-20_public-batch-recovery/result.md)。
 
 
+
+## 2026-12-08 09時台 JST 一覧の匿名行3つを空きと扱う（ユーザー確認）：12/06 15:50 から空き枠が最大2だった原因
+
+- 一覧に中身の無い行（[Private Notebook]・lastRunTime 2010-04-01・版番号なし）が3つあり、基準（11/04 ユーザー確認の2つ）と数が違うので、全 controller が3つとも実行中と数え、5−3＝2枠しか使えていなかった。3つ目は 12/06 15:50 JST に Kaggle が拒否した RC の投稿 rcx1 の時刻の位置に現れた。
+- ユーザーに Kaggle の実行中を確かめてもらい「2件だけ（pdy13・pdy14）」。[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json) に質問・回答・一覧のSHA・根拠を残し、restart_policy.anonymous_idle が「ちょうど3つで、どれも一度も実行されていない印」のときだけ空きと扱うようにした（4つ目以上は従来どおり実行中）。fresh_id_restart.json は不変。検査 test_restart_policy.py に5項目を足して合格。
+- 新しい基準を読むため RC・E2C の controller を入れ直す（古い基準では空き0で、POSTの途中ではない）。PD2 は回収待ちのまま、見張りの再開で新しい基準になる。
 ## 2026-12-08 09時台 JST 空き枠の確認の呼び出しを減らす slot_gate を E2C・EVFC に組み込み、凍結し直した
 
 - ユーザー「これ以上kaggleで並列で回すことはできませんか」→ 上限は Kaggle の CPU同時5セッション（6つ目の投稿は「Maximum batch CPU session count of 5 reached」で拒否済み）。ただし一覧APIの429で controller が回収待ちに入り、5枠のうち2枠ほどしか使えていなかった。直す案にユーザー「はい」。

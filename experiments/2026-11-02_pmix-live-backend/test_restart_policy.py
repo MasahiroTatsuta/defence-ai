@@ -17,6 +17,15 @@ with tempfile.TemporaryDirectory() as d:
  assert not p.baseline_idle({'ref':'owner/old','currentVersionNumber':2,'lastRunTime':'then'})
  row={'id':0,'ref':'','currentVersionNumber':0,'hasEnableGpu':False,'hasEnableTpu':False,'hasCurrentVersionNumber':False};assert p.anonymous_idle([row,row]) and not p.anonymous_idle([row,row,row])
  assert not p.anonymous_idle([row,dict(row,hasEnableGpu=True)])
+ # 12/08 addendum：匿名行3つは、ユーザー確認の記録があり、どれも一度も実行されていない印のときだけ空き。4つ目・別の形・記録なしは実行中と数える
+ ghost=dict(row,title='[Private Notebook]',lastRunTime='2010-04-01T00:00:00Z');assert not p.anonymous_idle([ghost]*3)
+ save(p.HERE/p.ADDENDUM,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':['defence-ai-pdy13','defence-ai-pdy14'],'anonymous_idle_count':3,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ assert p.anonymous_idle([ghost]*3) and p.anonymous_idle([ghost]*2) and not p.anonymous_idle([ghost]*4)
+ assert not p.anonymous_idle([ghost,ghost,dict(ghost,lastRunTime='2026-12-08T00:00:00Z')]) and not p.anonymous_idle([ghost,ghost,dict(ghost,hasEnableGpu=True)])
+ save(p.HERE/p.ADDENDUM,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':['x'],'anonymous_idle_count':3,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ try:p.anonymous_idle([ghost]*3);raise AssertionError('invalid addendum accepted')
+ except ValueError:pass
+ (p.HERE/p.ADDENDUM).unlink()
  ledger={'bookings':[{'execution':str(p.HERE/'runs'/p.NAMES[0]/'job01/execution.json')},{'execution':str(p.HERE/'runs/new_gpu/job01/execution.json')}]}
  assert len(p.accounted_bookings(ledger))==1
  a=p.HERE/'runs'/p.NAMES[0];save(a/'job01/request.json',{'enableGpu':True})

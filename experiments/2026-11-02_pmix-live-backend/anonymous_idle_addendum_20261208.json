@@ -1,0 +1,68 @@
+{
+ "schema": "pmix-anonymous-idle-addendum-v1",
+ "created_utc": "2026-12-08T00:58:17.290278+00:00",
+ "user_question": "Kaggleで、今実行中のNotebook（セッション）が何件か確かめてもらえますか？ 私の記録では、実行中は PD2 の defence-ai-pdy13 と defence-ai-pdy14 の2件だけのはずです。2件だけなら、一覧の中身の無い3行（12/06 15:50に拒否された投稿の跡とみられるものを含む）を「空き」として扱います。そうすると、5枠すべてを使えるようになります。",
+ "user_answer": "2件だけ（pdy13・pdy14）",
+ "user_confirmed_running": [
+  "defence-ai-pdy13",
+  "defence-ai-pdy14"
+ ],
+ "anonymous_idle_count": 3,
+ "never_run_sentinel": "2010-04-01T00:00:00Z",
+ "listing": {
+  "path": "experiments/2026-12-06_api-429/shared_listing (gitignored)",
+  "fetched_at_utc": "2026-12-08T00:52:50.923640+00:00",
+  "fetched_by": "experiments/2026-12-06_e2-confirmation",
+  "rows": 1100,
+  "pages_sha256": {
+   "kernels-page1.json": "f074143e25e31031580b284ec264cdfabd06c004f3ad4a8833639987a4e9529e",
+   "kernels-page2.json": "1a6680c7c74c1555e92c3ad2727656abb50d324f08e61399bac73714d774151e",
+   "kernels-page3.json": "eb3944908afdc613f52a274e36b7982607ba2eebacc8e9fb1435224c062d6631",
+   "kernels-page4.json": "d33f6841ba5a53f1d43e20c5f0f4741c09ea7551dda4ba267fd45b2521c9f074",
+   "kernels-page5.json": "791bc22f3ae858ba62cb1f6746b8938f71c079b763f56e974fc0cb2ba1dc0133",
+   "kernels-page6.json": "3490c4bebff1e070dd4215a2e477a990fca920e63db2de8569e9e9957dab7f74",
+   "kernels-page7.json": "597823984a372d0bcfb2a889d04ebdb6935ef52389b7b9786a5e730670b9f7dc",
+   "kernels-page8.json": "d92739e62514870a0edaaba2628f8bacb3975d011f21d8293c6c263e4419635f",
+   "kernels-page9.json": "387e3f86be332849e38c320ec8fe835dfd53270ba3c48e6e0c67e9d9b90128a6",
+   "kernels-page10.json": "31ee9c8f0bae183745ebae2302f65cf69bb0b2e82c38646b5e049d8fcd533d2a",
+   "kernels-page11.json": "9ddf7dad33f2d0f7e9714a0f16415be066aa8a99691c8e591bd9502622a0c429",
+   "kernels-page12.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+ },
+ "anonymous_rows": [
+  {
+   "index": 38,
+   "title": "[Private Notebook]",
+   "lastRunTime": "2010-04-01T00:00:00Z",
+   "prev": "masahirotatsuta/defence-ai-pdy1",
+   "prev_lastRunTime": "2026-12-06T10:01:49.123Z",
+   "next": "masahirotatsuta/defence-ai-fx15",
+   "next_lastRunTime": "2026-12-06T06:49:17.62Z"
+  },
+  {
+   "index": 824,
+   "title": "[Private Notebook]",
+   "lastRunTime": "2010-04-01T00:00:00Z",
+   "prev": "masahirotatsuta/defence-ai496",
+   "prev_lastRunTime": "2026-11-02T08:55:47.253Z",
+   "next": "(anonymous)",
+   "next_lastRunTime": "2010-04-01T00:00:00Z"
+  },
+  {
+   "index": 825,
+   "title": "[Private Notebook]",
+   "lastRunTime": "2010-04-01T00:00:00Z",
+   "prev": "(anonymous)",
+   "prev_lastRunTime": "2010-04-01T00:00:00Z",
+   "next": "masahirotatsuta/defence-ai493",
+   "next_lastRunTime": "2026-10-29T17:35:03.907Z"
+  }
+ ],
+ "evidence": [
+  "11/02 からの匿名行2つ（defence-ai496 と defence-ai493 の間）は fresh_id_restart.json の anonymous_idle_count=2（11/04 ユーザーの No Active Events 確認）",
+  "3つ目は defence-ai-pdy1（12/06 10:01 UTC）と defence-ai-fx15（12/06 06:49 UTC）の間：12/06 06:50 UTC（15:50 JST）に Kaggle が「Maximum batch CPU session count of 5 reached」で拒否した RC の投稿 rcx1（experiments/2026-12-06_rc-exploration/runs/exploration_0_01/recovery_done.json、never_created_rejected_by_platform）の時刻と合う",
+  "3行とも lastRunTime が既定値 2010-04-01（一度も実行されていない）、版番号なし、GPU/TPU の値なし",
+  "12/06 15:50 JST 以降、全 controller が3行すべてを実行中と数え、空き枠が最大2になっていた（RC・PD2 の slot_policy.json の free_slots）"
+ ],
+ "scope": "匿名行がちょうど3つで、どれも同じ一度も実行されていない印のときだけ空きと扱う（restart_policy.anonymous_idle）。4つ目以上・別の形の行は従来どおり実行中と数える。fresh_id_restart.json は変えない。"
+}
