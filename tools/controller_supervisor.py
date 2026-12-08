@@ -112,18 +112,39 @@ def never_posted(attempt):
     return r.returncode == 0 and r.stdout.strip() == ''
 
 
+DISK_RESUME_BYTES = int(12.25 * 1024 ** 3)   # 空き容量の確認で止まった controller は、空きがこれ以上に戻ってから再開する
+
+
+def disk_check_line(d):
+    """launch.py の起動前の空き容量の確認（12GiB の assert）の行番号。無ければ None。"""
+    try:
+        lines = (d / 'launch.py').read_text().splitlines()
+    except OSError:
+        return None
+    hits = [i + 1 for i, line in enumerate(lines) if line.strip() == 'assert shutil.disk_usage(HERE).free>=12*1024**3']
+    return hits[0] if len(hits) == 1 else None
+
+
 def benign(d):
     """止まった controller が「POST前の通信の失敗だけで止まった」か。戻り値 (True, (post_error, 退避する attempt dir か None)) か (False, 理由)。"""
     pe, er, st = d / 'live/post_error.json', d / 'live/error.json', d / 'live/state.json'
     if not (pe.exists() and er.exists() and st.exists()):
         return False, 'stopped without live/post_error.json, error.json and state.json'
     post, err, state = read(pe), read(er), read(st)
-    if post.get('error_type') not in NETWORK_ERRORS:
+    disk_stop = post.get('error_type') == 'AssertionError' and disk_check_line(d) is not None and [
+        (f.get('file'), f.get('function'), f.get('line')) for f in post.get('frames', [])] == [
+        ('control.py', 'main', post['frames'][0].get('line')), ('launch.py', 'post', disk_check_line(d))]
+    if post.get('error_type') not in NETWORK_ERRORS and not disk_stop:
         return False, 'post error %r is not a network error' % post.get('error_type')
     if err.get('error_type') != 'RuntimeError' or [(f.get('file'), f.get('function')) for f in err.get('frames', [])] != [('control.py', '<module>'), ('control.py', 'main')]:
         return False, 'error.json is not the drain-then-stop RuntimeError'
     if state.get('status') != 'draining_review_required' or state.get('pending') or state.get('failed_jobs'):
         return False, 'state.json has pending or failed jobs: %r' % {k: state.get(k) for k in ('status', 'pending', 'failed_jobs')}
+    if disk_stop:
+        # 12/09：起動前の空き容量の確認（12GiB、launch.post の assert、attempt dir を作る前）で止まった。POSTの前。
+        if unposted(d):
+            return False, 'disk-check stop with an attempt dir without post_once.lock: %r' % [p.name for p in unposted(d)]
+        return True, (post, None)
     frames = [(f.get('file'), f.get('function')) for f in post.get('frames', [])]
     if frames[2:4] == [('platform_api.py', 'live_slots'), ('slot_gate.py', 'shared_kernel_listing')]:
         frames = frames[:3] + frames[4:]   # 12/08：E2C・EVFC は一覧を slot_gate の共有の写し経由で取る。間の1段を除いて同じ判定（slot_gate の中の失敗は listing に届かないので当たらない）
@@ -163,7 +184,8 @@ def restart(d, info, history):
     post, attempt = info
     state = read(d / 'live/state.json')
     at = datetime.fromisoformat(post['at'])
-    base = d / 'live' / ('incident_%s_listing_error_auto' % at.strftime('%Y%m%dT%H%M%SZ'))
+    disk = post.get('error_type') == 'AssertionError'
+    base = d / 'live' / ('incident_%s_%s_auto' % (at.strftime('%Y%m%dT%H%M%SZ'), 'disk_check' if disk else 'listing_error'))
     record_dir, k = base, 1
     while record_dir.exists():
         k += 1
@@ -180,8 +202,9 @@ def restart(d, info, history):
     if attempt is not None:
         moved = 'unposted_attempt_' + attempt.name
         shutil.move(str(attempt), str(record_dir / moved))
-    record = dict(status='controller_auto_restarted_after_listing_error', supervisor='tools/controller_supervisor.py', moved_unposted_attempt=moved,
-                  cause=('the owner kernel listing before POST (launch.post -> live_slots -> listing, before any attempt dir)' if attempt is None else
+    record = dict(status='controller_auto_restarted_after_disk_check' if disk else 'controller_auto_restarted_after_listing_error', supervisor='tools/controller_supervisor.py', moved_unposted_attempt=moved,
+                  cause=('the free-disk check before POST (launch.post asserts at least 12 GiB free, before any attempt dir); resumed after free space was back at %.2f GiB or more' % (DISK_RESUME_BYTES / 1024 ** 3) if disk else
+                         'the owner kernel listing before POST (launch.post -> live_slots -> listing, before any attempt dir)' if attempt is None else
                          'a pre-POST input check (launch.post -> %s) after the attempt dir %s was prepared (no post_once.lock, no freeze commit, never posted)'
                          % (post['frames'][2].get('function'), attempt.name))
                         + ' raised %s at %s; the controller stopped new launches, recovered and verified every started job, and exited' % (post['error_type'], post['at']),
@@ -261,6 +284,8 @@ def main():
             age = (now() - datetime.fromisoformat(info[0]['at'])).total_seconds()
             if age < args.backoff:
                 continue
+            if info[0].get('error_type') == 'AssertionError' and shutil.disk_usage(ROOT).free < DISK_RESUME_BYTES:
+                continue   # 空き容量が戻るまで待つ（再開の回数には数えない）
             recent = [t for t in history.get(d.name, []) if time.time() - t < 3600]
             if len(recent) >= args.max_per_hour:
                 log('STOP', d.name, 'restarted %d times in the last hour; needs review' % len(recent))
