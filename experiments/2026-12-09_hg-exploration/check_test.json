@@ -1,0 +1,138 @@
+{
+  "l2": [
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+      "opponent": "HS3",
+      "records": 344,
+      "bytes": 466737,
+      "would_trigger": true
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+      "opponent": "HK2",
+      "records": 462,
+      "bytes": 511467,
+      "would_trigger": true
+    },
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 543,
+      "bytes": 433868,
+      "would_trigger": false
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 567,
+      "bytes": 677735,
+      "would_trigger": false
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 1043,
+      "bytes": 947857,
+      "would_trigger": false
+    }
+  ],
+  "hgl": [
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Blue_L2_normal",
+      "opponent": "HS3",
+      "records": 344,
+      "triggered": true,
+      "trigger_time": 186.0,
+      "active_rows": 96,
+      "early_l1_applied": 22,
+      "hold_rows": 26
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Blue_L2_normal",
+      "opponent": "HK2",
+      "records": 462,
+      "triggered": true,
+      "trigger_time": 189.0,
+      "active_rows": 210,
+      "early_l1_applied": 80,
+      "hold_rows": 83
+    },
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Blue_L2_normal",
+      "opponent": "BMR",
+      "records": 543,
+      "triggered": false,
+      "trigger_time": null,
+      "active_rows": 0,
+      "early_l1_applied": 0,
+      "hold_rows": 0
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_L2_normal",
+      "opponent": "B26",
+      "records": 567,
+      "triggered": false,
+      "trigger_time": null,
+      "active_rows": 0,
+      "early_l1_applied": 0,
+      "hold_rows": 0
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Blue_L2_normal",
+      "opponent": "A25",
+      "records": 1043,
+      "triggered": false,
+      "trigger_time": null,
+      "active_rows": 0,
+      "early_l1_applied": 0,
+      "hold_rows": 0
+    },
+    {
+      "case": "exploration_J00_U00_H_S_Q1_Blue_L2_normal",
+      "opponent": "L2 (H, the Q1 record relabelled)",
+      "records": 496,
+      "triggered": true,
+      "hold_rows": 99
+    }
+  ],
+  "rejections": {
+    "opponent bytes mismatch": "AssertionError: ('exploration_J00_U00_G_S_B26_Blue_L2_normal', 'opponent bytes')",
+    "HS3 record labelled HK2": "AssertionError: ('exploration_J00_U00_G_S_HS3_Blue_L2_normal', 'opponent bytes')",
+    "L2 record labelled HGL": "Violation: missing hg record (t=0.0 own='Blue/BlueF4')",
+    "HGL record labelled L2": "AssertionError: ",
+    "trigger time shifted by 3 s": "Violation: hg record differs from the replay: {'active': True, 'trigger_time': 189.0, 'high_time': 159.0, 'low_time': 186.0, 'high': 1, 'low': 2, 'reason': 'evaluated'} vs {'active': True, 'trigger_time': 186.0, 'high_time': 159.0, 'low_time': 186.0, 'high': 1, 'low': 2} (t=186.0 own='Blue/BlueF4')",
+    "pitch changed on a row where HG is not active": "Violation: pitch changed while HG is not active (t=0.0 own='Blue/BlueF4')",
+    "altitude hold dropped on an active guard row": "Violation: G2H record differs from the pure reference: {'applied': False, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'not the guard', 'nn_pitch': 8, 'guard': 'Blue/BlueF2', 'altitude': 2940.2857067650903} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guard altitude",
+    "hg record missing": "Violation: missing hg record (t=129.0 own='Blue/BlueF4')",
+    "early L1 turn dropped before 630 s": "AssertionError: ",
+    "hold pitch moved off the G2H command": "Violation: G2H record differs from the pure reference: {'applied': True, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'guard altitude hold', 'nn_pitch': 7, 'guard': 'Blue/BlueF2', 'altitude': 2739.2578279827767} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guard alt",
+    "inactive row recorded as active": "Violation: hg record differs from the replay: {'active': True, 'trigger_time': None, 'high_time': None, 'low_time': None, 'high': 0, 'low': 0, 'reason': 'evaluated'} vs {'active': False, 'trigger_time': None, 'high_time': None, 'low_time': None, 'high': 0, 'low': 0} (t=0.0 own='Blue/BlueF4')"
+  },
+  "rule_check_rejections": {
+    "trigger time shifted by 3 s": "AssertionError: hg record differs from the replay: {'active': True, 'trigger_time': 189.0, 'high_time': 159.0, 'low_time': 186.0, 'high': 1, 'low': 2, 'reason': 'evaluated'} vs {'active': True, 'trigger_time': 186.0, 'high_time': 159.0, 'low_time': 186.0, 'high': 1, 'low': 2} (t=186.0 own='Blue/Blue",
+    "pitch changed on a row where HG is not active": "AssertionError: pitch changed while HG is not active (t=0.0 own='Blue/BlueF4')",
+    "altitude hold dropped on an active guard row": "AssertionError: G2H record differs from the pure reference: {'applied': False, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'not the guard', 'nn_pitch': 8, 'guard': 'Blue/BlueF2', 'altitude': 2940.2857067650903} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guard alt",
+    "hg record missing": "AssertionError: missing hg record (t=129.0 own='Blue/BlueF4')",
+    "early L1 turn dropped before 630 s": "AssertionError: ",
+    "hold pitch moved off the G2H command": "AssertionError: G2H record differs from the pure reference: {'applied': True, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'guard altitude hold', 'nn_pitch': 7, 'guard': 'Blue/BlueF2', 'altitude': 2739.2578279827767} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guar",
+    "inactive row recorded as active": "AssertionError: hg record differs from the replay: {'active': True, 'trigger_time': None, 'high_time': None, 'low_time': None, 'high': 0, 'low': 0, 'reason': 'evaluated'} vs {'active': False, 'trigger_time': None, 'high_time': None, 'low_time': None, 'high': 0, 'low': 0} (t=0.0 own='Blue/BlueF4')"
+  },
+  "h_records_skipped_without_trigger": [],
+  "mechanism_on_these_records": {
+    "hunter_trigger_rate": 1.0,
+    "hold_rows_per_triggered": 54.5,
+    "hold_altitude_median_m": 3531.0236866753976,
+    "parts": {
+      "trigger": true,
+      "rows": true,
+      "altitude": false
+    }
+  },
+  "status": "passed",
+  "note": "RC探索の L2 の実記録は外部traceが RAID_GUARD の名前を持たないため、写しの arm_flags にだけ値を足した（L2は None、HGLは True）。HGLの記録は実記録へ HG をこの検査の中で当てはめたもの（軌跡は変わらない。Kaggleでの実動作は先頭jobで確かめる）。deploy の pitch は当てはめた値へそろえた。H は L2探索の H（相手 Q1、同じR0系）の記録を相手 L2 として写したもの。",
+  "files_sha256": {
+    "test_verify.py": "75468b206a13ac98f2d5d16e21fc346d8c3c2342eeea7c663f26af9c121634f8",
+    "verify/hg_verify.py": "d5fbc1a605ff15e64eada8636e7c08d35084ca4182b1f858525c773aabd77bdd",
+    "verify/hg_reference.py": "c703930ed0eddcdbe0182e7fa0d06ad186ede88b9c0d7a9f73748c6dc73f87ba"
+  }
+}
