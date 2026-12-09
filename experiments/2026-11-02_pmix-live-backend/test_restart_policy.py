@@ -26,9 +26,17 @@ with tempfile.TemporaryDirectory() as d:
  try:p.anonymous_idle([ghost]*3);raise AssertionError('invalid addendum accepted')
  except ValueError:pass
  (p.HERE/p.ADDENDUM).unlink()
+ # 12/09 addendum2：匿名行4つは、ユーザー確認（lcy1 だけ）の記録があるときだけ空き。5つは実行中と数える
+ save(p.HERE/p.ADDENDUM2,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':['defence-ai-lcy1'],'anonymous_idle_count':4,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ assert p.anonymous_idle([ghost]*4) and not p.anonymous_idle([ghost]*5)
+ save(p.HERE/p.ADDENDUM2,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':['x'],'anonymous_idle_count':4,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ try:p.anonymous_idle([ghost]*4);raise AssertionError('invalid addendum2 accepted')
+ except ValueError:pass
+ (p.HERE/p.ADDENDUM2).unlink()
  ledger={'bookings':[{'execution':str(p.HERE/'runs'/p.NAMES[0]/'job01/execution.json')},{'execution':str(p.HERE/'runs/new_gpu/job01/execution.json')}]}
  assert len(p.accounted_bookings(ledger))==1
  a=p.HERE/'runs'/p.NAMES[0];save(a/'job01/request.json',{'enableGpu':True})
  try:p.policy();raise AssertionError('changed original accepted')
  except ValueError:pass
 print('fresh-ID policy: pinned CPU originals delegated; new GPU retained; changed original/new listing not exempted')
+

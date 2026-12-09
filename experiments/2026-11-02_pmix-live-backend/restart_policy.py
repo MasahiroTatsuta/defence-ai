@@ -48,16 +48,26 @@ def baseline_idle(row,root=None,*,receipt=None):
  return [row.get('ref'),row.get('currentVersionNumber'),row.get('lastRunTime')] in p['idle_listing_keys']
 
 ADDENDUM='anonymous_idle_addendum_20261208.json'
+ADDENDUM2='anonymous_idle_addendum_20261209.json'
+# ユーザーが確かめた「実行中の件数」と、そのとき一覧にあった匿名行の数（どれも一度も実行されていない印）
+ADDENDA={ADDENDUM:(['defence-ai-pdy13','defence-ai-pdy14'],3),ADDENDUM2:(['defence-ai-lcy1'],4)}
+
+def anonymous_addenda(root=None):
+ """2026-12-08 ユーザー確認（実行中は pdy13・pdy14 の2件だけ）のとき匿名行3つ。2026-12-09 ユーザー確認（「lcy1しかkaggleで回っていません」）のとき匿名行4つ。
+ 匿名行の数がどれかの記録と同じで、どれも一度も実行されていない印（title '[Private Notebook]'・lastRunTime が既定値）なら空きと扱う。記録より多い・別の形の行は従来どおり実行中と数える。"""
+ out=[]
+ for name,(running,count) in ADDENDA.items():
+  path=(Path(root) if root is not None else HERE)/name
+  if not path.exists():continue
+  a=read(path)
+  if a.get('schema')!='pmix-anonymous-idle-addendum-v1' or a.get('user_confirmed_running')!=running or a.get('anonymous_idle_count')!=count or not a.get('never_run_sentinel'):
+   raise ValueError('invalid anonymous idle addendum '+name)
+  out.append(a)
+ return out
 
 def anonymous_addendum(root=None):
- """2026-12-08 ユーザー確認（実行中は defence-ai-pdy13・pdy14 の2件だけ）のとき一覧にあった匿名行3つ（11/02 からの2つ＋12/06 15:50 JST に拒否された rcx1 の投稿の跡）。
- 匿名行が3つで、どれも一度も実行されていない印（title '[Private Notebook]'・lastRunTime が既定値）なら空きと扱う。4つ目以上や別の形の行は従来どおり実行中と数える。"""
- path=(Path(root) if root is not None else HERE)/ADDENDUM
- if not path.exists():return None
- a=read(path)
- if a.get('schema')!='pmix-anonymous-idle-addendum-v1' or a.get('user_confirmed_running')!=['defence-ai-pdy13','defence-ai-pdy14'] or a.get('anonymous_idle_count')!=3 or not a.get('never_run_sentinel'):
-  raise ValueError('invalid anonymous idle addendum')
- return a
+ a=anonymous_addenda(root)
+ return a[0] if a else None
 
 def anonymous_idle(rows,root=None,*,receipt=None):
  p=receipt if receipt is not None else policy(root)
@@ -65,5 +75,4 @@ def anonymous_idle(rows,root=None,*,receipt=None):
  empty=[x for x in rows if x.get('id')==0 and x.get('ref')=='' and x.get('currentVersionNumber')==0]
  if not all(x.get('hasEnableGpu') is False and x.get('hasCurrentVersionNumber') is False and x.get('hasEnableTpu') is False for x in empty):return False
  if len(empty)==p.get('anonymous_idle_count'):return True
- a=anonymous_addendum(root)
- return bool(a) and len(empty)==a['anonymous_idle_count'] and all(x.get('title')=='[Private Notebook]' and x.get('lastRunTime')==a['never_run_sentinel'] for x in empty)
+ return any(len(empty)==a['anonymous_idle_count'] and all(x.get('title')=='[Private Notebook]' and x.get('lastRunTime')==a['never_run_sentinel'] for x in empty) for a in anonymous_addenda(root))
