@@ -1,0 +1,167 @@
+{
+  "l2": [
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Red_L2_normal",
+      "opponent": "BMR",
+      "records": 465,
+      "bytes": 369968
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Red_L2_normal",
+      "opponent": "B26",
+      "records": 449,
+      "bytes": 985154
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Red_L2_normal",
+      "opponent": "A25",
+      "records": 812,
+      "bytes": 805318
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Red_L2_normal",
+      "opponent": "HS3",
+      "records": 956,
+      "bytes": 779753
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Red_L2_normal",
+      "opponent": "HK2",
+      "records": 749,
+      "bytes": 639233
+    }
+  ],
+  "lc": [
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Red_LF_normal",
+      "opponent": "BMR",
+      "block": "G",
+      "records": 1318,
+      "bytes": 955135,
+      "e2_applied": 197,
+      "pd_applied": 10,
+      "rc_applied": 16,
+      "evf_rows": 187,
+      "evf_early_applied": 10,
+      "compose_counts": {
+        "e2": 197,
+        "pd": 10,
+        "rc_applied": 16,
+        "rc_blocked_launches": 3,
+        "turn_rewritten": 9
+      }
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Red_LF_normal",
+      "opponent": "B26",
+      "block": "G",
+      "records": 432,
+      "bytes": 930148,
+      "e2_applied": 5,
+      "pd_applied": 22,
+      "rc_applied": 27,
+      "evf_rows": 110,
+      "evf_early_applied": 8,
+      "compose_counts": {
+        "e2": 5,
+        "pd": 22,
+        "rc_applied": 27,
+        "rc_blocked_launches": 3,
+        "turn_rewritten": 22
+      }
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Red_LF_normal",
+      "opponent": "A25",
+      "block": "G",
+      "records": 708,
+      "bytes": 750095,
+      "e2_applied": 71,
+      "pd_applied": 29,
+      "rc_applied": 54,
+      "evf_rows": 145,
+      "evf_early_applied": 7,
+      "compose_counts": {
+        "e2": 71,
+        "pd": 29,
+        "rc_applied": 54,
+        "rc_blocked_launches": 7,
+        "turn_rewritten": 27
+      }
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Red_LF_normal",
+      "opponent": "HS3",
+      "block": "G",
+      "records": 762,
+      "bytes": 665574,
+      "e2_applied": 124,
+      "pd_applied": 5,
+      "rc_applied": 33,
+      "evf_rows": 154,
+      "evf_early_applied": 7,
+      "compose_counts": {
+        "e2": 124,
+        "pd": 5,
+        "rc_applied": 33,
+        "rc_blocked_launches": 2,
+        "turn_rewritten": 3
+      }
+    },
+    {
+      "case": "exploration_J00_U00_H_S_L2_Red_LF_normal",
+      "opponent": "L2",
+      "block": "H",
+      "records": 654,
+      "bytes": 633782,
+      "e2_applied": 102,
+      "pd_applied": 30,
+      "rc_applied": 43,
+      "evf_rows": 78,
+      "evf_early_applied": 2,
+      "compose_counts": {
+        "e2": 102,
+        "pd": 30,
+        "rc_applied": 43,
+        "rc_blocked_launches": 6,
+        "turn_rewritten": 25
+      }
+    }
+  ],
+  "rejections": {
+    "opponent bytes changed": "AssertionError: ('exploration_J00_U00_G_S_BMR_Red_LF_normal', 'opponent bytes')",
+    "BMR record as HS3": "AssertionError: ('exploration_J00_U00_G_S_BMR_Red_LF_normal', 'opponent bytes')",
+    "L2 record as LC": "Violation: e1 record missing in the LC arm (chosen ('E2', 'EVF', 'PD', 'RC'), t=0.0 own='Red/RedF4')",
+    "LC record as L2": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Red_0_1:Agent_0:Policy_0', 279.0)",
+    "NN opponent record as BMR": "AssertionError: ('exploration_J00_U00_G_S_B26_Red_LF_normal', 'opponent config')",
+    "E2 target undone (old s1_check.json)": "Violation: rc target differs from the final target (t=324.0 own='Red/RedF2')",
+    "e1 record missing (old s1_check.json)": "Violation: e1 record missing in the LC arm (chosen ('E2', 'EVF', 'PD', 'RC'), t=324.0 own='Red/RedF2')",
+    "PD turn undone (old s1_check.json)": "AssertionError: ",
+    "pd record missing (old s1_check.json)": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Red_0_1:Agent_0:Policy_0', 198.0)",
+    "RC threshold undone (old s1_check.json)": "Violation: applied shot threshold differs from the rc record (t=165.0 own='Red/RedF3')",
+    "rc record missing (old s1_check.json)": "Violation: rc record missing in the LC arm (chosen ('E2', 'EVF', 'PD', 'RC'), t=165.0 own='Red/RedF3')",
+    "EVF applied at a deploy tick (old s1_check.json)": "AssertionError: ('deploy tick', 'Red/RedF1', 237.0, 'deploy_tick')",
+    "EVF direction off by 1e-9 (old s1_check.json)": "AssertionError: ('direction', 'Red/RedF1', 235.0, 9.999999717180685e-10)",
+    "EVF kind relabelled (update as early_first) (old s1_check.json)": "AssertionError: ('control row kind', 'Red/RedF1', 238.0, 'early_first', 'update')"
+  },
+  "rule_check_rejections": {
+    "E2 target undone": "Violation: rc target differs from the final target (t=324.0 own='Red/RedF2')",
+    "e1 record missing": "Violation: e1 record missing in the LC arm (chosen ('E2', 'EVF', 'PD', 'RC'), t=324.0 own='Red/RedF2')",
+    "PD turn undone": "AssertionError: ",
+    "pd record missing": "AssertionError: ('action changed (other than target) on a row without an applied turn rule', 'Red_0_1:Agent_0:Policy_0', 198.0)",
+    "RC threshold undone": "Violation: applied shot threshold differs from the rc record (t=165.0 own='Red/RedF3')",
+    "rc record missing": "Violation: rc record missing in the LC arm (chosen ('E2', 'EVF', 'PD', 'RC'), t=165.0 own='Red/RedF3')",
+    "EVF applied at a deploy tick": "AssertionError: ('deploy tick', 'Red/RedF1', 237.0, 'deploy_tick')",
+    "EVF direction off by 1e-9": "AssertionError: ('direction', 'Red/RedF1', 235.0, 9.999999717180685e-10)",
+    "EVF kind relabelled (update as early_first)": "AssertionError: ('control row kind', 'Red/RedF1', 238.0, 'early_first', 'update')"
+  },
+  "hunter_pins": {
+    "HS3": true,
+    "HK2": true,
+    "BMR": true,
+    "B26": true,
+    "A25": true
+  },
+  "status": "passed",
+  "source_cases": "experiments/2026-12-05_evf-exploration"
+}
