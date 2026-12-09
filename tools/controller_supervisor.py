@@ -9,6 +9,7 @@
    - live/post_error.json：通信の失敗（HTTPError など）で、呼び出しの並びが control.main → launch.post → platform_api.live_slots → platform_api.listing、
      listing より先は transport.py と標準ライブラリ（urllib・http・socket・ssl・json）だけ（POST前・attempt dir を作る前の一覧の失敗。保存の失敗〈ディスク〉などは含めない）。
      （12/08 から E2C・EVFC は live_slots → slot_gate.shared_kernel_listing → listing。間の slot_gate の1段だけを除いて同じ判定にする）
+     12/09 から、一覧の後の状態の確認の失敗（live_slots 自身が ConnectionError、呼び出しの並びが control.main → launch.post → live_slots だけ）も同じに扱う。
    - live/error.json：drain の後の停止（control.py の RuntimeError）。live/state.json：pending が空、failed_jobs が空。
    - post_error.json の時刻から --backoff 秒（既定180秒）が過ぎた。同じ実行dirの自動再開が直近1時間に --max-per-hour 回（既定6回）未満。
    再開の前に live/incident_<UTC>_listing_error_auto/ へ controller.out の写し・error.json・post_error.json・state.json・listing_retry.json と README.json を残す。
@@ -155,6 +156,12 @@ def benign(d):
             return False, 'post error went past the listing into %r' % [f for f, _ in frames[4:] if f not in AFTER_LISTING_FILES]
         if loose:
             return False, 'an attempt dir without post_once.lock exists after a slot-listing failure: %r' % [p.name for p in loose]
+        return True, (post, None)
+    if frames == [('control.py', 'main'), ('launch.py', 'post'), ('platform_api.py', 'live_slots')] and post.get('error_type') == 'ConnectionError':
+        # 1c. 12/09（HG で確認）：一覧の後、実行中に見える行の状態の確認（kernels/status）が429などで通らず、live_slots 自身が ConnectionError を出した。
+        # attempt dir を作る前で、POSTの前。1. と同じ扱い。
+        if loose:
+            return False, 'an attempt dir without post_once.lock exists after a live-status failure: %r' % [p.name for p in loose]
         return True, (post, None)
     if frames[:2] == [('control.py', 'main'), ('launch.py', 'post')] and len(frames) >= 3 and frames[2] in (
             ('platform_api.py', 'listing'), ('transport.py', 'get'), ('platform_api.py', 'input_status')):
