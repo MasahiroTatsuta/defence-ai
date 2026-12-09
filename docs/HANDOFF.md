@@ -24,9 +24,10 @@
 | [EVFC](../experiments/2026-12-06_evf-confirmation/README.md)（seed 28302001〜040、期限12/13） | 12/08 に slot_gate を入れて凍結し直し、10:45 に先頭jobを起動 | 通れば LF実ZIP7（seed 28306001〜007） |
 | [LC探索](../experiments/2026-12-08_lc-exploration/result.md) | 完了 **`superior`**（M +.068, t 4.64、速攻型 31→49勝/120） | LCC の結果待ち |
 | [LCC](../experiments/2026-12-09_lc-confirmation/README.md)（seed 28332001〜040、期限12/13） | 12/09 11:08 に凍結・起動。lock `controller_lc.lock`（追試4本・HG が譲る） | 通れば LC実ZIP7（seed 28336001〜007）→ 提出候補 |
+| [HG探索](../experiments/2026-12-09_hg-exploration/README.md)（L2 対 HGL、seed 28351001〜030、期限12/12） | 12/09 11:12 に凍結・起動。lock `controller.lock`（追試4本が譲る）、LC・LCC にだけ譲る | 先頭jobの関門（仕組みの確認 (a)〜(c)）→ 残り14job → `superior`／`noninferior` なら HG追試（28352001〜）|
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
-  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation --compact 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`
+  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation 2026-12-09_hg-exploration --compact 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation 2026-12-09_hg-exploration --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`
 - **空き容量で止まったら（12/09）**：起動前の確認（空き12GiB、POSTの前）で止まった controller は、見張りが空き12.25GiB以上に戻るのを待って自動で再開する（`incident_*_disk_check_auto`）。空きはメモリ不足のスワップで12.0〜13.3GiBを揺れる。
 - **空き枠の数え方（12/08）**：一覧の匿名行がちょうど3つで、どれも一度も実行されていない印なら空きと扱う（ユーザー確認、[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json)）。12/06 15:50〜12/08 09:50 は3つとも実行中と数えて最大2枠だった。匿名行が4つ以上になったら、また最大1〜2枠に落ちるので、ユーザーに実行中の件数を確かめてもらう。
 - controller が個別に止まっていたら、その dir で `python3 -B control.py`（POST済みは再POSTしない）。
@@ -35,7 +36,7 @@
 
 ## 次の作業
 1. LCC：12/09 11:08 起動（上の表）。判定が出たら analyze → result.md、通れば LC実ZIP7。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**
-2. **HG**（速攻型の相手を見たら守り役を早めに高く置く）：[設計](../experiments/2026-12-08_hg-design/design.md) と判定式（judge.py SHA 74c7f209…、検査60項目合格）を12/08に固定。引き金＝300秒までに「相手護衛でない高く速い航跡」と「同じ行に低い航跡2つ以上」（L2の記録で HS3 98%・HK2 85%・BMR 20%・B26 22%・A25 0%）。次は [hg-source](../experiments/2026-12-08_hg-source/README.md) で adapter・候補ZIP・手元検査・Host検査器 `hg_verify` → 探索dir（RCC の写し、ロック名 `controller.lock` で追試4本より先、LC には譲る）→ seed 28351001〜 の監査 → 凍結・起動（期限：探索12/12・追試12/15・実ZIP7 12/16）。
+2. **HG**：探索を12/09 11:12に起動（上の表）。判定が出たら analyze → result.md、通れば HG追試の dir を探索dirの写しから作る（stage.py・clock.json・make_release/test_projection の段階ごとの関門）。
 3. 公開パッチ回収（ユーザーが原票を置いたら集計して記録する）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
