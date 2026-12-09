@@ -32,7 +32,7 @@
 - **空き枠の数え方（12/08）**：一覧の匿名行がちょうど3つで、どれも一度も実行されていない印なら空きと扱う（ユーザー確認、[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json)）。12/06 15:50〜12/08 09:50 は3つとも実行中と数えて最大2枠だった。匿名行が4つ以上になったら、また最大1〜2枠に落ちるので、ユーザーに実行中の件数を確かめてもらう。
 - controller が個別に止まっていたら、その dir で `python3 -B control.py`（POST済みは再POSTしない）。
 - **回収が `lastRunTime` の食い違いで止まったら**：原票を消さずに `recovered_interrupted_<UTC>/` へ退避 → 同じ版のファイルだけを別の置き場へ取り直す → 退避分と bytes 一致を確かめて `recovered/files` に入れる → controller 自身の回収に記録・Host検査をさせる（例：[E2L result.md](../experiments/2026-12-05_e2-exploration/result.md)「途中の出来事」）。
-- 空き容量：約12.7GiB（起動前の確認は12GiB）。消せる候補は Release へ退避済みの原票 2.51GB（`experiments/2026-12-02_local-prune`、ユーザーの指示待ち）。
+- 空き容量：12/09 16:40 に約23GiB（起動前の確認は12GiB）。判定が出た探索6つの原票 2.64GB は Release `runs-2026-12-09` へ退避・照合して手元から消した（[記録](../experiments/2026-12-09_run-archive/README.md)）。次に足りなくなったら、判定が出た追試の原票を同じ手順で退避する（消すのはユーザーの了承後）。
 
 ## 次の作業
 1. LCC：12/09 11:08 起動（上の表）。判定が出たら analyze → result.md、通れば LC実ZIP7。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**
