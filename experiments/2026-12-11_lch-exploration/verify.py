@@ -183,7 +183,7 @@ def verify(attempt):
     invs=list((arc/'files').rglob('evidence_inventory.json'));assert len(invs)==1;out=invs[0].parent;proof=read(invs[0])
     assert set(proof)=={str(p.relative_to(out)) for p in out.rglob('*') if p.is_file() and p.name!='evidence_inventory.json'}
     for n,pin in proof.items():assert sha(out/n)==pin['sha256'] and (out/n).stat().st_size==pin['bytes']
-    assert read(out/'summary.json')['status']=='complete_pending_api_recovery' and read(out/'fixed_LC_Source_binding.json')==fixed
+    assert read(out/'summary.json')['status']=='complete_pending_api_recovery' and read(out/'fixed_LCH_Source_binding.json')==fixed
     assert read(out/'lch_opponents.json')==read(HERE/'lch_opponents.json')
     environment=read(out/'environment.json');base=fixed['LCH']['base']
     assert environment['distribution_version']=='1.2.0' and {n:v['sha256'] for n,v in environment['installed_wheels'].items()}==base['spec']['distribution']['wheels']
