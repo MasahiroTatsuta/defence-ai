@@ -24,7 +24,7 @@
 | [EVFC](../experiments/2026-12-06_evf-confirmation/README.md)（seed 28302001〜040、期限12/13） | 12/08 に slot_gate を入れて凍結し直し、10:45 に先頭jobを起動 | 通れば LF実ZIP7（seed 28306001〜007） |
 | [LC探索](../experiments/2026-12-08_lc-exploration/result.md) | 完了 **`superior`**（M +.068, t 4.64、速攻型 31→49勝/120） | LCC の結果待ち |
 | [LCC](../experiments/2026-12-09_lc-confirmation/result.md)（seed 28332001〜040） | 完了 **`superior`**（M +.0505, t 4.33）。最終 superior | LC実ZIP7 |
-| [LC実ZIP7](../experiments/2026-12-10_lc-zip7/README.md)（`learnerr0_lc_v120_20261210_candidate.zip` SHA 27f0919d…、seed 28336001〜007、期限12/14） | 12/10 11:35 に凍結・起動。lock `controller_lc.lock`（HG・追試4本が譲る） | 合格なら `export.py` → 提出枠の案（②Q1→LC を提案、投稿はユーザー） |
+| [LC実ZIP7](../experiments/2026-12-10_lc-zip7/README.md)（`learnerr0_lc_v120_20261210_candidate.zip` SHA 27f0919d…、seed 28336001〜007、期限12/14） | 12/10 14:30 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .689秒、RSS 1.12GB）。`submissions/learnerr0_lc_v120_20261210_experimental.zip` | 提出枠の案 ②Q1→LC（投稿はユーザー） |
 | [HG探索](../experiments/2026-12-09_hg-exploration/README.md)（L2 対 HGL、seed 28351001〜030、期限12/12） | 12/09 11:12 に凍結・起動。lock `controller.lock`（追試4本が譲る）、LC・LCC にだけ譲る | 先頭jobの関門（仕組みの確認 (a)〜(c)）→ 残り14job → `superior`／`noninferior` なら HG追試（28352001〜）|
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
@@ -36,7 +36,7 @@
 - 空き容量：12/09 16:40 に約23GiB（起動前の確認は12GiB）。判定が出た探索6つの原票 2.64GB は Release `runs-2026-12-09` へ退避・照合して手元から消した（[記録](../experiments/2026-12-09_run-archive/README.md)）。次に足りなくなったら、判定が出た追試の原票を同じ手順で退避する（消すのはユーザーの了承後）。
 
 ## 次の作業
-1. **LC実ZIP7**：12/10 11:35 起動（上の表）。合格したら analyze → result.md → export.py → 提出枠の案（ユーザー判断）。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**
+1. **LC実ZIP7は合格**（[結果](../experiments/2026-12-10_lc-zip7/result.md)）。ユーザーが ②Q1→LC を投稿したら、公開パッチ回収で L2 と同じ期間で比べる。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**
 2. **HG**：探索を12/09 11:12に起動（上の表）。判定が出たら analyze → result.md、通れば HG追試の dir を探索dirの写しから作る（stage.py・clock.json・make_release/test_projection の段階ごとの関門）。
 3. 公開パッチ回収（ユーザーが原票を置いたら集計して記録する）。
 

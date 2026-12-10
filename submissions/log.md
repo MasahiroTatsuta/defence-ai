@@ -115,3 +115,5 @@
 2026-12-02 S3（Q2＋S1が介入中の突破役のpitchを高度12,000m保持＋相手護衛へ撃てる距離の上限を自機の高度10,000m以上で60km）: 探索540 superior・独立追試720 superior（最終superior、対Q2）、v1.2.0実ZIP7戦合格、learnerr0_s3_v120_20261202_experimental.zip、SHA f8150fcb4b536ffe614a6277ad5a5b0cc9ac1f0eff901cd7e955143e1dd92880、4623024bytes/27flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
 
 2026-12-04 G2H（S3＋開始から守り役〈S3G〉＋守り役は自機MWSが無い間pitchを高度12,000m保持）: 探索540 superior・独立追試720 superior（最終superior、対S3G、判定J2＝.64×速攻型＋.36×B26・A25）、v1.2.0実ZIP7戦合格、learnerr0_g2h_v120_20261204_experimental.zip、SHA a5a5dacef070d6dde28083086e53752245af9dfc68648da58902abfdc0734e2c、4629901bytes/28flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
+
+2026-12 LC（L2＋E2・EVF・PD・RC）: 探索660 superior（M +.068）・独立追試880 superior（M +.0505）、v1.2.0実ZIP7戦合格、learnerr0_lc_v120_20261210_experimental.zip、SHA 27f0919d95baf153a5022017bd161145de480430a912ccce386c4b05c12fc525、4677309bytes/33flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。
