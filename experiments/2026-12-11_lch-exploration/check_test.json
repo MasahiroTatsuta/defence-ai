@@ -1,0 +1,142 @@
+{
+  "lc": [
+    {
+      "case": "confirmation_J00_U00_G_S_BMR_Red_LC_normal",
+      "opponent": "BMR",
+      "records": 874,
+      "bytes": 653881
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_B26_Red_LC_normal",
+      "opponent": "B26",
+      "records": 587,
+      "bytes": 693564
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_A25_Red_LC_normal",
+      "opponent": "A25",
+      "records": 588,
+      "bytes": 645981
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HS3_Red_LC_normal",
+      "opponent": "HS3",
+      "records": 726,
+      "bytes": 598076
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HK2_Red_LC_normal",
+      "opponent": "HK2",
+      "records": 458,
+      "bytes": 480287
+    }
+  ],
+  "lch": [
+    {
+      "case": "confirmation_J00_U00_G_S_BMR_Red_LC_normal",
+      "opponent": "BMR",
+      "records": 874,
+      "bytes": 659526,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 14,
+      "counts": {
+        "triggered": false
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_B26_Red_LC_normal",
+      "opponent": "B26",
+      "records": 587,
+      "bytes": 708404,
+      "hg_triggered": true,
+      "g2_applied": 115,
+      "hg_l1_early_applied": 115,
+      "pd_applied": 4,
+      "counts": {
+        "active_rows": 307,
+        "hold_rows": 115,
+        "early_l1_applied": 115,
+        "pd_dropped": 12,
+        "triggered": true,
+        "turn_rewritten": 106,
+        "pitch_rewritten": 109
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_A25_Red_LC_normal",
+      "opponent": "A25",
+      "records": 588,
+      "bytes": 649779,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 4,
+      "counts": {
+        "triggered": false
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HS3_Red_LC_normal",
+      "opponent": "HS3",
+      "records": 726,
+      "bytes": 618639,
+      "hg_triggered": true,
+      "g2_applied": 154,
+      "hg_l1_early_applied": 148,
+      "pd_applied": 8,
+      "counts": {
+        "active_rows": 478,
+        "hold_rows": 154,
+        "early_l1_applied": 148,
+        "pd_dropped": 2,
+        "triggered": true,
+        "turn_rewritten": 138,
+        "pitch_rewritten": 135
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HK2_Red_LC_normal",
+      "opponent": "HK2",
+      "records": 458,
+      "bytes": 486299,
+      "hg_triggered": true,
+      "g2_applied": 26,
+      "hg_l1_early_applied": 15,
+      "pd_applied": 16,
+      "counts": {
+        "active_rows": 170,
+        "hold_rows": 26,
+        "early_l1_applied": 15,
+        "pd_dropped": 0,
+        "triggered": true,
+        "turn_rewritten": 14,
+        "pitch_rewritten": 25
+      }
+    }
+  ],
+  "rejections": {
+    "opponent bytes changed": "AssertionError: ('confirmation_J00_U00_G_S_HS3_Red_LC_normal', 'opponent bytes')",
+    "HS3 record as HK2": "AssertionError: ('confirmation_J00_U00_G_S_HS3_Red_LC_normal', 'opponent bytes')",
+    "LC record as LCH": "Violation: hg record missing in the LCH arm (t=0.0 own='Red/RedF4')",
+    "LCH record as LC": "AssertionError: ",
+    "hg trigger time (old s1_check.json)": "Violation: hg record differs from the replay: {'active': True, 'trigger_time': 187.0, 'high_time': 168.0, 'low_time': 186.0, 'high': 1, 'low': 2, 'reason': 'evaluated'} vs {'active': True, 'trigger_time': 186.0, 'high_time': 168.0, 'low_time': 186.0, 'high': 1, 'low': 2} (t=186.0 own='Red/RedF4')",
+    "g2 pitch (old s1_check.json)": "Violation: G2H record differs from the pure reference: {'applied': True, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'guard altitude hold', 'nn_pitch': 6, 'guard': 'Red/RedF3', 'altitude': 2306.174945384855} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guard altitu",
+    "hg record removed (old s1_check.json)": "Violation: hg record missing in the LCH arm (t=186.0 own='Red/RedF4')"
+  },
+  "rule_check_rejections": {
+    "hg trigger time": "Violation: hg record differs from the replay: {'active': True, 'trigger_time': 187.0, 'high_time': 168.0, 'low_time': 186.0, 'high': 1, 'low': 2, 'reason': 'evaluated'} vs {'active': True, 'trigger_time': 186.0, 'high_time': 168.0, 'low_time': 186.0, 'high': 1, 'low': 2} (t=186.0 own='Red/RedF4')",
+    "g2 pitch": "Violation: G2H record differs from the pure reference: {'applied': True, 'applied_pitch': 8, 'command_deg': 10.0, 'reason': 'guard altitude hold', 'nn_pitch': 6, 'guard': 'Red/RedF3', 'altitude': 2306.174945384855} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'guard altitu",
+    "hg record removed": "Violation: hg record missing in the LCH arm (t=186.0 own='Red/RedF4')"
+  },
+  "hunter_pins": {
+    "HS3": true,
+    "HK2": true,
+    "BMR": true,
+    "B26": true,
+    "A25": true
+  },
+  "status": "passed",
+  "source_cases": "experiments/2026-12-09_lc-confirmation"
+}
