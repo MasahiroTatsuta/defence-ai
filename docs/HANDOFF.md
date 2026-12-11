@@ -20,7 +20,7 @@
 | [RCC](../experiments/2026-12-08_rc-confirmation/README.md)（seed 28322001〜040、期限12/13） | 12/08 13:30 に凍結・起動。ほかのどの controller にも枠を譲る | 通れば RCL実ZIP7（seed 28326001〜007） |
 | [PD2探索](../experiments/2026-12-06_pd2-exploration/result.md) | 完了 `noninferior`（M +.0068, t 0.62） | PD2C の結果待ち |
 | [PD2C](../experiments/2026-12-08_pd2-confirmation/README.md)（seed 28342001〜040、期限12/13） | 12/08 13:08 に凍結・起動。ほかのどの controller にも枠を譲る | 通れば PDL実ZIP7（seed 28346001〜007） |
-| [E2C](../experiments/2026-12-06_e2-confirmation/README.md)（seed 28292001〜040、期限12/13） | 12/08 に slot_gate を入れて凍結し直し、09:53 に先頭jobを起動 | 通れば E2L実ZIP7（seed 28296001〜007） |
+| [E2C](../experiments/2026-12-06_e2-confirmation/result.md)（seed 28292001〜040） | 12/11 19:20 完了 **`superior`**（M +.0118, t 2.64）。最終 `superior` | E2 は LC に含まれるので E2L 単独の実ZIP7 は行わない（seed 28296001〜007 は未使用のまま） |
 | [EVFC](../experiments/2026-12-06_evf-confirmation/README.md)（seed 28302001〜040、期限12/13） | 12/08 に slot_gate を入れて凍結し直し、10:45 に先頭jobを起動 | 通れば LF実ZIP7（seed 28306001〜007） |
 | [LC探索](../experiments/2026-12-08_lc-exploration/result.md) | 完了 **`superior`**（M +.068, t 4.64、速攻型 31→49勝/120） | LCC の結果待ち |
 | [LCC](../experiments/2026-12-09_lc-confirmation/result.md)（seed 28332001〜040） | 完了 **`superior`**（M +.0505, t 4.33）。最終 superior | LC実ZIP7 |
@@ -40,7 +40,6 @@
 ## 次の作業
 1. **LCR探索**（12/11 起動）：先頭jobの関門（4因子＋HR の仕組みの確認 (a)〜(c)）の結果を確かめる。判定が出たら `python3 -B analyze.py` → result.md。通れば LCR追試の dir を探索dirの写しから作る（stage.py・clock.json・make_release/test_projection の段階ごとの関門）。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**新しい dir の初回は terminal_cache が無いので、最初の投稿まで約25分かかる。
 2. 公開パッチ回収（①L2 ②LC。LC が30戦たまったら同じ期間の L2 と比べる）。
-3. E2C（予備、残り1job）：完了したら analyze して記録する（提出候補は LC のまま）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
 - seed・比較条件・3秒/7.5GiB・全回収/独立検査を緩めない。予約済み・未使用のseed（T1 2827xxxx、EVL追試 28282001〜/28286001〜、PD 28311003〜/28312001〜/28316001〜）は流用しない。
