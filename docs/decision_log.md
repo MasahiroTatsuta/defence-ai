@@ -4885,3 +4885,7 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 - LCC（L2 対 LC、seed 28332001〜040）：M +.0505（SE .0117、t 4.33）、歯止め6つ・4因子の仕組みとも成立 → `superior`。探索（+.068）と合わせた最終も `superior`。結果は experiments/2026-12-09_lc-confirmation/result.md。
 - 回収の停止（08:35〜）：confirmation_17〜19 と HG exploration_3・4 が `lastRunTime` の食い違いで止まった。同じ版を取り直して照合する道具 `tools/refetch_interrupted.py` を作って直した（途中の原票は退避、照合は controller 自身）。confirmation_19 では途中の1ファイルが接続の途中切れで切れたまま置かれていた（取り直した分の先頭と一致）。回収のコードが途中切れを失敗と見なさない穴だが、Host独立検査が壊れたファイルを通さないので判定に影響はない。
 - LC実ZIP7（experiments/2026-12-10_lc-zip7）を、LC追試の dir と L2実ZIP7 の作り方を合わせて凍結・起動（提出用ZIP SHA 27f0919d…、33flat、seed 28336001〜007、期限12/14）。合格したら提出枠の案として ②Q1 → LC を出す（投稿はユーザー）。
+
+
+## 2026-12-11 LCH探索 stop
+- LC 対 LCH（LC＋HG）660戦：M −.0032（t −0.28）で `stop_LCH`。HG は L2 の上では速攻型に効いた（41→61勝/120）が、LC の上では 47→48勝/120 で上乗せが無い。LC の4因子と効き目が重なると読む。提出候補は LC（実ZIP7 合格）のまま。LCH 追試・実ZIP7 の予約 seed は流用しない。[結果](../experiments/2026-12-11_lch-exploration/result.md)
