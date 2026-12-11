@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "THIRD cell: s1_worker + check_result + d1_replay + s1_check (full rule recomputation via l2_verify / lc_verify chain RC->PD->E2->L2 with the NN input cross-checks, and evf_verify on the control trace), 4 MiB case cap, per-match opponent binding saved after the opponent is assembled",
+    "helpers (s1_check, lc_verify, e2/evf/pd/rc verifiers and references, l2_verify, s1_probe) and LC source unpacked with SHA checks; S1Code is an empty package; arms L2/LC, hunters HS3/HK2",
+    "LC and LCR assembled from the R0 13 files plus own files equal their ZIP members; LC rebuilds to the exact submission ZIP SHA (27f0919d…); LCR equals the lch-source candidate ZIP and differs from LC only in s1_adapter, s1_arm and hg_reference",
+    "arm constants parsed from each frozen s1_arm.py equal the probe expectations; LCR = LC + HG (RAID_GUARD) + HR (RAID_STRIKER, deadline 240 s); EVF control hook in both arms",
+    "opponents: HS3/HK2 with V2 members, BMR = distributed BenchMark with args type Random (V1/V3 bytes), H opponent = L2 members, B26/A25 via the projection; others rejected",
+    "cards of all 15 jobs match the independent job_structure; seed binding and the HG exploration gate fixed; judge.py and design.md SHA fixed and test_judge.py passes",
+    "check_test.json and the lcr-source local/verify checks passed; Host verifiers equal the tested bytes (all of lcr-source/verify); the factor references, s1_adapter and s1_arm equal the candidate members; first-job thresholds equal judge.MIN_ROWS_PER_MATCH"
+  ],
+  "source_manifest_SHA256": "7a9b84824a74e650e5f4f07fdf1eb48083ae62553c12df078b73d0d95f965b08",
+  "lcr_opponents_SHA256": "9b6651ea67f644a853e7611932a09d5478d07b4b0b1ade30868a2d9512870ea3",
+  "check_test_SHA256": "8ada2e8d1ea2ad66f2c9bca171c7b398a2a722a3de26213293b9a0e92596b7dd",
+  "plan_SHA256": "a0d1890b007ca9441fa27a0f523be4119ad854fde4219232d256c6f0c317c9e8"
+}
