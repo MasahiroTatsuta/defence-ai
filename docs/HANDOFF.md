@@ -27,9 +27,10 @@
 | [LC実ZIP7](../experiments/2026-12-10_lc-zip7/README.md)（`learnerr0_lc_v120_20261210_candidate.zip` SHA 27f0919d…、seed 28336001〜007、期限12/14） | 12/10 14:30 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .689秒、RSS 1.12GB）。`submissions/learnerr0_lc_v120_20261210_experimental.zip` | 提出枠の案 ②Q1→LC（投稿はユーザー） |
 | [HG探索](../experiments/2026-12-09_hg-exploration/result.md) | 完了 **`superior`**（M +.0338, t 3.36、速攻型 41→61勝/120） | HG追試 または LCH（ユーザー判断） |
 | [LCH探索](../experiments/2026-12-11_lch-exploration/result.md)（LC 対 LC＋HG） | 12/11 09:10 完了 **`stop_LCH`**（M −.0032, t −0.28。速攻型 47→48勝/120 で上乗せ無し）。EVFC・PD2C・RCC は 12/10 にユーザー判断で打ち切り | 提出候補は LC のまま。次の改善案を設計する |
+| [LCR探索](../experiments/2026-12-11_lcr-exploration/README.md)（LC 対 LC＋HG＋HR、seed 28371001〜030、期限12/13 23:59） | 12/11 17:24 に凍結・起動（[設計](../experiments/2026-12-11_lcr-design/design.md)：速攻型と分かった機体の突破役を12kmに上げ、相手護衛を60kmまで狙う）。初回は kernel の状態を全件確かめるので最初の投稿まで約25分 | 通れば LCR追試（seed 28372001〜040、期限12/15）→ 実ZIP7（28376001〜007、期限12/16） |
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
-  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation 2026-12-09_hg-exploration --compact 2026-12-06_e2-confirmation 2026-12-06_evf-confirmation 2026-12-08_pd2-confirmation 2026-12-08_rc-confirmation 2026-12-09_lc-confirmation 2026-12-09_hg-exploration --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`
+  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-06_e2-confirmation 2026-12-11_lcr-exploration --compact 2026-12-06_e2-confirmation 2026-12-11_lcr-exploration --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/11 17:35 から E2C〈残り1job〉と LCR探索だけを見る）
 - **空き容量で止まったら（12/09）**：起動前の確認（空き12GiB、POSTの前）で止まった controller は、見張りが空き12.25GiB以上に戻るのを待って自動で再開する（`incident_*_disk_check_auto`）。空きはメモリ不足のスワップで12.0〜13.3GiBを揺れる。
 - **空き枠の数え方（12/08）**：一覧の匿名行がちょうど3つで、どれも一度も実行されていない印なら空きと扱う（ユーザー確認、[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json)）。12/06 15:50〜12/08 09:50 は3つとも実行中と数えて最大2枠だった。12/09 17:50 に匿名行が4つに増え、4つとも実行中と数えて lcy1 の1件しか動かなくなった。ユーザーの「lcy1しか回っていない」で [addendum2](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261209.json) を足し、ちょうど4つも空きと扱う。**5つ以上になったら**、また枠が減るので、ユーザーに実行中の件数を確かめてもらう。数え方を変えたら、動いている controller を入れ直す（古いコードのまま数えるため）。
 - controller が個別に止まっていたら、その dir で `python3 -B control.py`（POST済みは再POSTしない）。
@@ -37,9 +38,9 @@
 - 空き容量：12/09 16:40 に約23GiB（起動前の確認は12GiB）。判定が出た探索6つの原票 2.64GB は Release `runs-2026-12-09` へ退避・照合して手元から消した（[記録](../experiments/2026-12-09_run-archive/README.md)）。次に足りなくなったら、判定が出た追試の原票を同じ手順で退避する（消すのはユーザーの了承後）。
 
 ## 次の作業
-1. **LC実ZIP7は合格**（[結果](../experiments/2026-12-10_lc-zip7/result.md)）。ユーザーが ②Q1→LC を投稿したら、公開パッチ回収で L2 と同じ期間で比べる。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**
-2. **HG**：探索を12/09 11:12に起動（上の表）。判定が出たら analyze → result.md、通れば HG追試の dir を探索dirの写しから作る（stage.py・clock.json・make_release/test_projection の段階ごとの関門）。
-3. 公開パッチ回収（ユーザーが原票を置いたら集計して記録する）。
+1. **LCR探索**（12/11 起動）：先頭jobの関門（4因子＋HR の仕組みの確認 (a)〜(c)）の結果を確かめる。判定が出たら `python3 -B analyze.py` → result.md。通れば LCR追試の dir を探索dirの写しから作る（stage.py・clock.json・make_release/test_projection の段階ごとの関門）。**一度も起動していない dir は見張りが起動しないので、先に `python3 -B control.py` を切り離して起動してから見張りに入れる。**新しい dir の初回は terminal_cache が無いので、最初の投稿まで約25分かかる。
+2. 公開パッチ回収（①L2 ②LC。LC が30戦たまったら同じ期間の L2 と比べる）。
+3. E2C（予備、残り1job）：完了したら analyze して記録する（提出候補は LC のまま）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
 - seed・比較条件・3秒/7.5GiB・全回収/独立検査を緩めない。予約済み・未使用のseed（T1 2827xxxx、EVL追試 28282001〜/28286001〜、PD 28311003〜/28312001〜/28316001〜）は流用しない。
