@@ -1,0 +1,186 @@
+{
+  "lc": [
+    {
+      "case": "confirmation_J00_U00_G_S_BMR_Red_LC_normal",
+      "opponent": "BMR",
+      "records": 874,
+      "bytes": 653936
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_B26_Red_LC_normal",
+      "opponent": "B26",
+      "records": 587,
+      "bytes": 693619
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_A25_Red_LC_normal",
+      "opponent": "A25",
+      "records": 588,
+      "bytes": 646036
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HS3_Red_LC_normal",
+      "opponent": "HS3",
+      "records": 726,
+      "bytes": 598131
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HK2_Red_LC_normal",
+      "opponent": "HK2",
+      "records": 458,
+      "bytes": 480342
+    }
+  ],
+  "lcr": [
+    {
+      "case": "confirmation_J00_U00_G_S_BMR_Red_LC_normal",
+      "opponent": "BMR",
+      "records": 874,
+      "bytes": 669229,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 14,
+      "hr_gated_rows": 0,
+      "hr_hold_applied": 0,
+      "hr_hold_changed": 0,
+      "hr_high_limit_rows": 0,
+      "counts": {
+        "triggered": false,
+        "hr_gated_rows": 0
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_B26_Red_LC_normal",
+      "opponent": "B26",
+      "records": 587,
+      "bytes": 717252,
+      "hg_triggered": true,
+      "g2_applied": 115,
+      "hg_l1_early_applied": 115,
+      "pd_applied": 4,
+      "hr_gated_rows": 307,
+      "hr_hold_applied": 100,
+      "hr_hold_changed": 88,
+      "hr_high_limit_rows": 1,
+      "counts": {
+        "active_rows": 307,
+        "hold_rows": 115,
+        "early_l1_applied": 115,
+        "pd_dropped": 12,
+        "triggered": true,
+        "hr_gated_rows": 307,
+        "hr_high_rows": 1,
+        "hr_hold": 100,
+        "hr_hold_changed": 88,
+        "hr_hold_after_trigger_180": 54,
+        "turn_rewritten": 106,
+        "pitch_rewritten": 197
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_A25_Red_LC_normal",
+      "opponent": "A25",
+      "records": 588,
+      "bytes": 656862,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 4,
+      "hr_gated_rows": 0,
+      "hr_hold_applied": 0,
+      "hr_hold_changed": 0,
+      "hr_high_limit_rows": 0,
+      "counts": {
+        "triggered": false,
+        "hr_gated_rows": 0
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HS3_Red_LC_normal",
+      "opponent": "HS3",
+      "records": 726,
+      "bytes": 630173,
+      "hg_triggered": true,
+      "g2_applied": 154,
+      "hg_l1_early_applied": 148,
+      "pd_applied": 8,
+      "hr_gated_rows": 478,
+      "hr_hold_applied": 136,
+      "hr_hold_changed": 119,
+      "hr_high_limit_rows": 6,
+      "counts": {
+        "active_rows": 478,
+        "hold_rows": 154,
+        "early_l1_applied": 148,
+        "pd_dropped": 2,
+        "triggered": true,
+        "hr_gated_rows": 478,
+        "hr_hold": 136,
+        "hr_hold_changed": 119,
+        "hr_high_rows": 6,
+        "hr_hold_after_trigger_180": 94,
+        "turn_rewritten": 138,
+        "pitch_rewritten": 254
+      }
+    },
+    {
+      "case": "confirmation_J00_U00_G_S_HK2_Red_LC_normal",
+      "opponent": "HK2",
+      "records": 458,
+      "bytes": 493292,
+      "hg_triggered": true,
+      "g2_applied": 26,
+      "hg_l1_early_applied": 15,
+      "pd_applied": 16,
+      "hr_gated_rows": 170,
+      "hr_hold_applied": 86,
+      "hr_hold_changed": 79,
+      "hr_high_limit_rows": 0,
+      "counts": {
+        "active_rows": 170,
+        "hold_rows": 26,
+        "early_l1_applied": 15,
+        "pd_dropped": 0,
+        "triggered": true,
+        "hr_gated_rows": 170,
+        "hr_hold": 86,
+        "hr_hold_changed": 79,
+        "hr_hold_after_trigger_180": 43,
+        "turn_rewritten": 14,
+        "pitch_rewritten": 104
+      }
+    }
+  ],
+  "rejections": {
+    "opponent bytes changed": "AssertionError: ('confirmation_J00_U00_G_S_HS3_Red_LC_normal', 'opponent bytes')",
+    "HS3 record as HK2": "AssertionError: ('confirmation_J00_U00_G_S_HS3_Red_LC_normal', 'opponent bytes')",
+    "LC record as LCR": "Violation: hg record missing in the LCR arm (t=0.0 own='Red/RedF4')",
+    "LCR record as LC": "AssertionError: ",
+    "hg trigger time (old s1_check.json)": "Violation: hr gate differs from the pure reference: {'gated': True, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 187.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=186.0 own='Red/RedF4')",
+    "g2 pitch (old s1_check.json)": "Violation: hr_hold nn_pitch differs from the pitch after the HG hold (t=186.0 own='Red/RedF3')",
+    "hg record removed (old s1_check.json)": "Violation: hg record missing in the LCR arm (t=186.0 own='Red/RedF4')",
+    "hr gate flipped (old s1_check.json)": "Violation: hr gate differs from the pure reference: {'gated': False, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=186.0 own='Red/RedF4')",
+    "hr_hold pitch (old s1_check.json)": "Violation: HR(a) record differs from the pure reference: {'applied': True, 'nn_pitch': 3, 'applied_pitch': 8, 'altitude': 9945.36690591383, 'command_deg': 10.0, 'reason': 'striker altitude hold'} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=186.",
+    "hr record removed (old s1_check.json)": "Violation: hr record missing in the LCR arm (t=186.0 own='Red/RedF4')",
+    "60 km limit without the gate (old s1_check.json)": "Violation: e1 limit differs from the HR rule: 60000.0 vs 30000.0 (t=0.0 own='Red/RedF4')"
+  },
+  "rule_check_rejections": {
+    "hg trigger time": "Violation: hr gate differs from the pure reference: {'gated': True, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 187.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=186.0 own='Red/RedF4')",
+    "g2 pitch": "Violation: hr_hold nn_pitch differs from the pitch after the HG hold (t=186.0 own='Red/RedF3')",
+    "hg record removed": "Violation: hg record missing in the LCR arm (t=186.0 own='Red/RedF4')",
+    "hr gate flipped": "Violation: hr gate differs from the pure reference: {'gated': False, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 186.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=186.0 own='Red/RedF4')",
+    "hr_hold pitch": "Violation: HR(a) record differs from the pure reference: {'applied': True, 'nn_pitch': 3, 'applied_pitch': 8, 'altitude': 9945.36690591383, 'command_deg': 10.0, 'reason': 'striker altitude hold'} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=186.",
+    "hr record removed": "Violation: hr record missing in the LCR arm (t=186.0 own='Red/RedF4')",
+    "60 km limit without the gate": "Violation: e1 limit differs from the HR rule: 60000.0 vs 30000.0 (t=0.0 own='Red/RedF4')"
+  },
+  "hunter_pins": {
+    "HS3": true,
+    "HK2": true,
+    "BMR": true,
+    "B26": true,
+    "A25": true
+  },
+  "status": "passed",
+  "source_cases": "experiments/2026-12-09_lc-confirmation"
+}
