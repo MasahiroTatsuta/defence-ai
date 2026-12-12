@@ -1,0 +1,525 @@
+{
+  "status": "analyzed",
+  "stage": "confirmation",
+  "verdict": "noninferior",
+  "final_label": "noninferior",
+  "judge": {
+    "stage": "confirmation",
+    "units": 40,
+    "base": "LC",
+    "cand": "LCR",
+    "opponents": [
+      "HS3",
+      "HK2",
+      "BMR",
+      "B26",
+      "A25"
+    ],
+    "weights": {
+      "hunters": 0.32,
+      "bmr": 0.32,
+      "slow": 0.36
+    },
+    "t_critical": 2.0227,
+    "margin": 0.02,
+    "M": {
+      "n": 40,
+      "mean": 0.013258379013809546,
+      "se": 0.010150945931301907,
+      "t": 1.3061225134620629
+    },
+    "lower_95": -0.007273939321434822,
+    "K_diagnostic": {
+      "n": 40,
+      "mean": -0.028051139295431092,
+      "se": 0.007337995350345393,
+      "t": -3.8227251389728325
+    },
+    "mechanism": {
+      "hunter_gate_rate": 0.84375,
+      "hold_rows_per_gated": 99.84615384615384,
+      "striker_altitude_median_m": 11791.502630462855
+    },
+    "mechanism_parts": {
+      "gate": true,
+      "rows": true,
+      "altitude": true
+    },
+    "mechanism_ok": true,
+    "guards": {
+      "hunters": {
+        "n": 40,
+        "mean": 0.0633839358783631,
+        "se": 0.027687284811418317,
+        "t": 2.2892795848375638
+      },
+      "BMR": {
+        "n": 40,
+        "mean": -0.008697965922965917,
+        "se": 0.006793216750528079,
+        "t": -1.2803898716009274
+      },
+      "B26_A25": {
+        "n": 40,
+        "mean": -0.011780920477548765,
+        "se": 0.007799442406790531,
+        "t": -1.5104823990099328
+      },
+      "H_vs_base": {
+        "n": 40,
+        "mean": -0.00682738095238095,
+        "se": 0.008372845397665044,
+        "t": -0.8154194456146198
+      },
+      "Red": {
+        "n": 40,
+        "mean": 0.008837070693754131,
+        "se": 0.013692228136124954,
+        "t": 0.6454077894333943
+      },
+      "Blue": {
+        "n": 40,
+        "mean": 0.017679687333864966,
+        "se": 0.014301699524560854,
+        "t": 1.2361948524721111
+      }
+    },
+    "guard_ok": {
+      "hunters": true,
+      "BMR": true,
+      "B26_A25": true,
+      "H_vs_base": true,
+      "Red": true,
+      "Blue": true
+    },
+    "superior": false,
+    "noninferior": true,
+    "verdict": "noninferior"
+  },
+  "auxiliary": {
+    "by_block_opponent_variant": {
+      "G/A25/LC": {
+        "matches": 80,
+        "wins": 76,
+        "draws": 1,
+        "losses": 3,
+        "mean_score": 0.7810397352647352,
+        "own_fighters_alive_mean": 3.0625,
+        "opp_fighters_alive_mean": 2.4875,
+        "launches_per_match": 7.625,
+        "hits_per_match": 2.4625,
+        "hit_rate": 0.34970189532689533,
+        "opp_hits_per_match": 0.8875,
+        "own_escort_lost_time_quartiles": [
+          528.0,
+          561.0,
+          672.0
+        ],
+        "win_time_quartiles": [
+          525.0,
+          561.0,
+          642.0
+        ],
+        "hg_triggered_matches": null,
+        "e2_applied_per_match": 102.325,
+        "evf_early_applied_per_match": 4.35,
+        "pd_applied_per_match": 8.575,
+        "rc_applied_per_match": 38.4375,
+        "hg_trigger_time_quartiles": null,
+        "hold_rows_per_match": null,
+        "hr_hold_matches": null,
+        "hr_hold_applied_per_match": null,
+        "hr_high_limit_rows_per_match": null,
+        "hr_target_restored_per_match": null,
+        "hr_restored_launch_rows_per_match": null
+      },
+      "G/A25/LCR": {
+        "matches": 80,
+        "wins": 76,
+        "draws": 1,
+        "losses": 3,
+        "mean_score": 0.7811611927546137,
+        "own_fighters_alive_mean": 3.0375,
+        "opp_fighters_alive_mean": 2.4625,
+        "launches_per_match": 7.7,
+        "hits_per_match": 2.4875,
+        "hit_rate": 0.35010675362649046,
+        "opp_hits_per_match": 0.9125,
+        "own_escort_lost_time_quartiles": [
+          528.0,
+          561.0,
+          672.0
+        ],
+        "win_time_quartiles": [
+          525.0,
+          561.0,
+          642.0
+        ],
+        "hg_triggered_matches": 1,
+        "e2_applied_per_match": 102.6125,
+        "evf_early_applied_per_match": 4.275,
+        "pd_applied_per_match": 8.7,
+        "rc_applied_per_match": 38.25,
+        "hg_trigger_time_quartiles": [
+          165.0
+        ],
+        "hold_rows_per_match": 2.725,
+        "hr_hold_matches": 1,
+        "hr_hold_applied_per_match": 2.6125,
+        "hr_high_limit_rows_per_match": 4.425,
+        "hr_target_restored_per_match": 0.15,
+        "hr_restored_launch_rows_per_match": 0.0625
+      },
+      "G/B26/LC": {
+        "matches": 80,
+        "wins": 76,
+        "draws": 0,
+        "losses": 4,
+        "mean_score": 0.7865806573940765,
+        "own_fighters_alive_mean": 2.9,
+        "opp_fighters_alive_mean": 2.2625,
+        "launches_per_match": 7.65,
+        "hits_per_match": 2.65,
+        "hit_rate": 0.3751486881174381,
+        "opp_hits_per_match": 1.05,
+        "own_escort_lost_time_quartiles": [
+          561.0,
+          684.0,
+          723.8
+        ],
+        "win_time_quartiles": [
+          546.0,
+          607.5,
+          660.0
+        ],
+        "hg_triggered_matches": null,
+        "e2_applied_per_match": 110.4625,
+        "evf_early_applied_per_match": 6.125,
+        "pd_applied_per_match": 7.525,
+        "rc_applied_per_match": 35.7,
+        "hg_trigger_time_quartiles": null,
+        "hold_rows_per_match": null,
+        "hr_hold_matches": null,
+        "hr_hold_applied_per_match": null,
+        "hr_high_limit_rows_per_match": null,
+        "hr_target_restored_per_match": null,
+        "hr_restored_launch_rows_per_match": null
+      },
+      "G/B26/LCR": {
+        "matches": 80,
+        "wins": 73,
+        "draws": 0,
+        "losses": 7,
+        "mean_score": 0.7628973589491004,
+        "own_fighters_alive_mean": 2.7875,
+        "opp_fighters_alive_mean": 2.325,
+        "launches_per_match": 7.7625,
+        "hits_per_match": 2.5375,
+        "hit_rate": 0.3575819493006993,
+        "opp_hits_per_match": 1.175,
+        "own_escort_lost_time_quartiles": [
+          642.0,
+          690.0,
+          1254.0
+        ],
+        "win_time_quartiles": [
+          528.0,
+          606.0,
+          657.0
+        ],
+        "hg_triggered_matches": 18,
+        "e2_applied_per_match": 102.625,
+        "evf_early_applied_per_match": 5.875,
+        "pd_applied_per_match": 7.1125,
+        "rc_applied_per_match": 34.1,
+        "hg_trigger_time_quartiles": [
+          179.2,
+          186.0,
+          204.0
+        ],
+        "hold_rows_per_match": 23.075,
+        "hr_hold_matches": 16,
+        "hr_hold_applied_per_match": 18.7125,
+        "hr_high_limit_rows_per_match": 24.7375,
+        "hr_target_restored_per_match": 1.1,
+        "hr_restored_launch_rows_per_match": 0.375
+      },
+      "G/BMR/LC": {
+        "matches": 80,
+        "wins": 75,
+        "draws": 0,
+        "losses": 5,
+        "mean_score": 0.7710339514706643,
+        "own_fighters_alive_mean": 2.85,
+        "opp_fighters_alive_mean": 1.7375,
+        "launches_per_match": 9.8375,
+        "hits_per_match": 3.2,
+        "hit_rate": 0.3473568027152586,
+        "opp_hits_per_match": 0.975,
+        "own_escort_lost_time_quartiles": [
+          503.0,
+          604.0,
+          685.5
+        ],
+        "win_time_quartiles": [
+          610.0,
+          690.0,
+          746.0
+        ],
+        "hg_triggered_matches": null,
+        "e2_applied_per_match": 108.9875,
+        "evf_early_applied_per_match": 8.875,
+        "pd_applied_per_match": 11.1625,
+        "rc_applied_per_match": 6.7,
+        "hg_trigger_time_quartiles": null,
+        "hold_rows_per_match": null,
+        "hr_hold_matches": null,
+        "hr_hold_applied_per_match": null,
+        "hr_high_limit_rows_per_match": null,
+        "hr_target_restored_per_match": null,
+        "hr_restored_launch_rows_per_match": null
+      },
+      "G/BMR/LCR": {
+        "matches": 80,
+        "wins": 74,
+        "draws": 0,
+        "losses": 6,
+        "mean_score": 0.7623359855476984,
+        "own_fighters_alive_mean": 2.825,
+        "opp_fighters_alive_mean": 1.8375,
+        "launches_per_match": 9.8125,
+        "hits_per_match": 3.0875,
+        "hit_rate": 0.335870858104314,
+        "opp_hits_per_match": 1.0125,
+        "own_escort_lost_time_quartiles": [
+          503.5,
+          615.0,
+          724.0
+        ],
+        "win_time_quartiles": [
+          609.8,
+          684.5,
+          750.8
+        ],
+        "hg_triggered_matches": 15,
+        "e2_applied_per_match": 108.325,
+        "evf_early_applied_per_match": 8.5625,
+        "pd_applied_per_match": 10.775,
+        "rc_applied_per_match": 6.4125,
+        "hg_trigger_time_quartiles": [
+          240.0,
+          267.0,
+          288.0
+        ],
+        "hold_rows_per_match": 14.6,
+        "hr_hold_matches": 4,
+        "hr_hold_applied_per_match": 5.55,
+        "hr_high_limit_rows_per_match": 6.825,
+        "hr_target_restored_per_match": 0.2375,
+        "hr_restored_launch_rows_per_match": 0.075
+      },
+      "G/HK2/LC": {
+        "matches": 80,
+        "wins": 32,
+        "draws": 1,
+        "losses": 47,
+        "mean_score": 0.494828373770837,
+        "own_fighters_alive_mean": 2.925,
+        "opp_fighters_alive_mean": 1.3,
+        "launches_per_match": 7.45,
+        "hits_per_match": 3.0875,
+        "hit_rate": 0.4271808746808747,
+        "opp_hits_per_match": 1.55,
+        "own_escort_lost_time_quartiles": [
+          411.0,
+          456.0,
+          507.0
+        ],
+        "win_time_quartiles": [
+          573.8,
+          631.5,
+          696.0
+        ],
+        "hg_triggered_matches": null,
+        "e2_applied_per_match": 80.325,
+        "evf_early_applied_per_match": 6.3625,
+        "pd_applied_per_match": 6.2875,
+        "rc_applied_per_match": 13.325,
+        "hg_trigger_time_quartiles": null,
+        "hold_rows_per_match": null,
+        "hr_hold_matches": null,
+        "hr_hold_applied_per_match": null,
+        "hr_high_limit_rows_per_match": null,
+        "hr_target_restored_per_match": null,
+        "hr_restored_launch_rows_per_match": null
+      },
+      "G/HK2/LCR": {
+        "matches": 80,
+        "wins": 41,
+        "draws": 2,
+        "losses": 37,
+        "mean_score": 0.5433622243565258,
+        "own_fighters_alive_mean": 2.6,
+        "opp_fighters_alive_mean": 1.1625,
+        "launches_per_match": 9.275,
+        "hits_per_match": 3.3625,
+        "hit_rate": 0.38486373001998003,
+        "opp_hits_per_match": 1.8125,
+        "own_escort_lost_time_quartiles": [
+          421.5,
+          459.0,
+          529.5
+        ],
+        "win_time_quartiles": [
+          507.0,
+          561.0,
+          640.5
+        ],
+        "hg_triggered_matches": 66,
+        "e2_applied_per_match": 65.0125,
+        "evf_early_applied_per_match": 5.9,
+        "pd_applied_per_match": 6.15,
+        "rc_applied_per_match": 11.65,
+        "hg_trigger_time_quartiles": [
+          179.2,
+          192.0,
+          211.5
+        ],
+        "hold_rows_per_match": 73.2125,
+        "hr_hold_matches": 58,
+        "hr_hold_applied_per_match": 66.8875,
+        "hr_high_limit_rows_per_match": 76.8625,
+        "hr_target_restored_per_match": 3.125,
+        "hr_restored_launch_rows_per_match": 1.05
+      },
+      "G/HS3/LC": {
+        "matches": 80,
+        "wins": 30,
+        "draws": 0,
+        "losses": 50,
+        "mean_score": 0.46214297161172163,
+        "own_fighters_alive_mean": 2.6375,
+        "opp_fighters_alive_mean": 1.6625,
+        "launches_per_match": 7.3875,
+        "hits_per_match": 2.6875,
+        "hit_rate": 0.39407595876345874,
+        "opp_hits_per_match": 1.7875,
+        "own_escort_lost_time_quartiles": [
+          460.5,
+          516.0,
+          608.2
+        ],
+        "win_time_quartiles": [
+          545.2,
+          613.5,
+          676.5
+        ],
+        "hg_triggered_matches": null,
+        "e2_applied_per_match": 79.5875,
+        "evf_early_applied_per_match": 5.6375,
+        "pd_applied_per_match": 7.2,
+        "rc_applied_per_match": 23.775,
+        "hg_trigger_time_quartiles": null,
+        "hold_rows_per_match": null,
+        "hr_hold_matches": null,
+        "hr_hold_applied_per_match": null,
+        "hr_high_limit_rows_per_match": null,
+        "hr_target_restored_per_match": null,
+        "hr_restored_launch_rows_per_match": null
+      },
+      "G/HS3/LCR": {
+        "matches": 80,
+        "wins": 45,
+        "draws": 0,
+        "losses": 35,
+        "mean_score": 0.5403769927827591,
+        "own_fighters_alive_mean": 2.4375,
+        "opp_fighters_alive_mean": 1.45,
+        "launches_per_match": 10.075,
+        "hits_per_match": 3.075,
+        "hit_rate": 0.32478523207528626,
+        "opp_hits_per_match": 2.0125,
+        "own_escort_lost_time_quartiles": [
+          471.0,
+          534.0,
+          624.0
+        ],
+        "win_time_quartiles": [
+          513.0,
+          582.0,
+          633.0
+        ],
+        "hg_triggered_matches": 78,
+        "e2_applied_per_match": 63.9375,
+        "evf_early_applied_per_match": 4.9625,
+        "pd_applied_per_match": 7,
+        "rc_applied_per_match": 20.4375,
+        "hg_trigger_time_quartiles": [
+          170.2,
+          184.5,
+          192.0
+        ],
+        "hold_rows_per_match": 100.4,
+        "hr_hold_matches": 77,
+        "hr_hold_applied_per_match": 100.9375,
+        "hr_high_limit_rows_per_match": 122.3125,
+        "hr_target_restored_per_match": 4.5375,
+        "hr_restored_launch_rows_per_match": 1.4875
+      },
+      "H/LC/LCR": {
+        "matches": 80,
+        "wins": 39,
+        "draws": 0,
+        "losses": 41,
+        "mean_score": 0.49317261904761905,
+        "own_fighters_alive_mean": 2.0875,
+        "opp_fighters_alive_mean": 2.0375,
+        "launches_per_match": 8.3,
+        "hits_per_match": 2.375,
+        "hit_rate": 0.320827210983461,
+        "opp_hits_per_match": 2.3625,
+        "own_escort_lost_time_quartiles": [
+          544.5,
+          615.0,
+          669.0
+        ],
+        "win_time_quartiles": [
+          546.0,
+          606.0,
+          669.0
+        ],
+        "hg_triggered_matches": 4,
+        "e2_applied_per_match": 67.5375,
+        "evf_early_applied_per_match": 5.7,
+        "pd_applied_per_match": 9.1125,
+        "rc_applied_per_match": 39.3125,
+        "hg_trigger_time_quartiles": [
+          172.5,
+          180.0,
+          183.0
+        ],
+        "hold_rows_per_match": 5.975,
+        "hr_hold_matches": 4,
+        "hr_hold_applied_per_match": 5.2625,
+        "hr_high_limit_rows_per_match": 6.8,
+        "hr_target_restored_per_match": 0.125,
+        "hr_restored_launch_rows_per_match": 0.05
+      }
+    },
+    "mechanism": {
+      "hunter_gate_rate": 0.84375,
+      "hold_rows_per_gated": 99.84615384615384,
+      "striker_altitude_median_m": 11791.502630462855
+    },
+    "LCR_G_matches": 400,
+    "official_limits": {
+      "max_action_seconds": 1.4102582220000386,
+      "peak_rss_bytes": 1132482560
+    },
+    "notes": "判定に使わない（design.md 3章）。仕組みの確認の値（mechanism）だけ judge へ渡す。H（相手＝土台LC）の行はLCR側の値。"
+  },
+  "matches": 880,
+  "records_SHA256": "5d7dc837efd44a8d600adcb998b86cb71c93362191e75114a41746df15f24268",
+  "judge_SHA256": "e0aede1ee770b7daba9940c412c78d7f38d4ed8af6033197711e039637edae2d",
+  "criterion": "experiments/2026-12-11_lcr-design/design.md section 3 (fixed before the first POST); computed only by judge.judge_stage"
+}
