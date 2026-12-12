@@ -4898,3 +4898,7 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 ## 2026-12-12 LCR探索 noninferior → 独立追試へ
 - LC 対 LCR 660戦：M +.0139（SE .0114、t 1.23、下限 −.0093）で `noninferior`。悪化の歯止め6つ・仕組みの確認3つ（HR(a) の割合 .908、行 97.7/試合、突破役の高度の中央値 11,792m）を満たす。速攻型 54→65勝/120、B26 51→55勝/60、BMR・A25 は HR がほとんど働かず差ほぼ0。速攻型では自機の被撃墜が増えた（残る自機 −0.35〜0.39機）が、相手の護衛を先に落とせて勝ちが増えた。[結果](../experiments/2026-12-11_lcr-exploration/result.md)。
 - 手順どおり独立追試880（seed 28372001〜040、期限12/15 23:59）を12/12 05:27 に凍結・起動。最終の判定は最もよくて noninferior。E2C（予備）は `superior`（M +.0118）で完了、E2 は LC に含まれるので単独の実ZIP7 はしない。
+
+## 2026-12-12 LCR追試 noninferior（最終 noninferior）→ LCR実ZIP7
+- LC 対 LCR 880戦：M +.0133（SE .0102、t 1.31、下限 −.0073）で `noninferior`。最終（探索との弱いほう）も `noninferior`。歯止め6つ・仕組みの確認3つ（.844・99.8行・11,792m）を満たす。速攻型 62→86勝/160（HS3 30→45、HK2 32→41）、B26 76→73勝/80・BMR 75→74勝/80 と小さな負。[結果](../experiments/2026-12-12_lcr-confirmation/result.md)。
+- 手順どおり LCR実ZIP7（提出用ZIP `learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、35flat、seed 28376001〜007、期限12/16 23:59）を凍結・起動。コードは LCR追試の dir に LC実ZIP7 の変更を 3-way で合わせた（[README](../experiments/2026-12-12_lcr-zip7/README.md)）。提出を LC から替えるかは、最終が noninferior なので実ZIP7と公開比較を見てユーザーと決める。
