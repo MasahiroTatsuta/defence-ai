@@ -1,0 +1,125 @@
+{
+ "status": "prepared_LCR_actual_ZIP7",
+ "jobs": [
+  {
+   "id": "actual_ZIP_0",
+   "index": 0,
+   "requires": [],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z0_H4_Red_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z0",
+     "opponent": "H4",
+     "color": "Red",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376001
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  },
+  {
+   "id": "actual_ZIP_1",
+   "index": 1,
+   "requires": [
+    "actual_ZIP_0"
+   ],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z1_H4_Blue_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z1",
+     "opponent": "H4",
+     "color": "Blue",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376002
+    },
+    {
+     "card_id": "actual_ZIP_Z2_BenchMark_Red_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z2",
+     "opponent": "BenchMark",
+     "color": "Red",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376003
+    },
+    {
+     "card_id": "actual_ZIP_Z3_BenchMark_Blue_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z3",
+     "opponent": "BenchMark",
+     "color": "Blue",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376004
+    },
+    {
+     "card_id": "actual_ZIP_Z4_C0_Red_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z4",
+     "opponent": "C0",
+     "color": "Red",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376005
+    },
+    {
+     "card_id": "actual_ZIP_Z5_C0_Blue_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z5",
+     "opponent": "C0",
+     "color": "Blue",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376006
+    },
+    {
+     "card_id": "actual_ZIP_Z6_self_Red_LCR_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z6",
+     "opponent": "self",
+     "color": "Red",
+     "variant": "LCR",
+     "mode": "normal",
+     "seed": 28376007
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  }
+ ],
+ "matches": 7,
+ "max_parallel": 5,
+ "max_retries": 1,
+ "completion_status": "LCR_actual_ZIP7_all_recovered_verified",
+ "lcr_seed_binding_SHA256": "fe50264828f6eef5b03e85e71110b58c246f3e725c4e2a29f9cc81264581e42c",
+ "actual_zip_SHA256": "14f6caec59e383fed5c129b26125622bcd93c4ff33a23944a2a8d7ba6b64e49d",
+ "previous_gate": {
+  "path": "experiments/2026-12-12_lcr-confirmation/analysis.json",
+  "SHA256": "3ccc88bff9877bc0731d8cbbeccd3bb333c2c775ff3e89fea2df2e69c6bc6c3c",
+  "value": "noninferior"
+ },
+ "exploration_gate": {
+  "path": "experiments/2026-12-11_lcr-exploration/analysis.json",
+  "SHA256": "bd772e04f53432e2aa961bba5bffb537ff450ea7947a2a940c7d8a2ab3674327",
+  "value": "noninferior"
+ },
+ "criterion": "analyze.py (design.md section 2, fixed before first POST)"
+}
