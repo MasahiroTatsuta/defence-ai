@@ -1,6 +1,6 @@
 # 現在地・再開手順
 
-更新: 2026-12-06 19時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
+更新: 2026-12-13 00時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
 - 公開2枠（ユーザーが投稿・操作）：12/10 夜に ①L2 ②LC（12/11 06:51 の回収で L2 1629.71・49勝61敗3分、LC 1609.15・7勝6敗、[結果](../experiments/2026-12-11_public-compare-lc/result.md)）。LC が30戦たまったら同じ期間の L2 と比べる。
@@ -30,9 +30,10 @@
 | [LCR探索](../experiments/2026-12-11_lcr-exploration/result.md)（LC 対 LC＋HG＋HR） | 12/12 05:24 完了 **`noninferior`**（M +.0139, t 1.23。速攻型 54→65勝/120、仕組みの確認3つとも満たす） | LCR追試へ |
 | [LCR追試](../experiments/2026-12-12_lcr-confirmation/result.md)（seed 28372001〜040） | 12/12 21:16 完了 **`noninferior`**（M +.0133, t 1.31。速攻型 62→86勝/160、B26 76→73勝/80）。最終 `noninferior` | LCR実ZIP7 |
 | [LCR実ZIP7](../experiments/2026-12-12_lcr-zip7/result.md)（`learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、seed 28376001〜007） | 12/12 22:03 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .654秒、RSS 1.10GB。HG は7戦とも働かず LC と同じ動き）。`submissions/learnerr0_lcr_v120_20261212_experimental.zip` | 公開比較の案（LC から替えるかはユーザー判断） |
+| [LCD探索](../experiments/2026-12-13_lcd-exploration/README.md)（LC 対 LCD＝LCR＋上昇の遅れ60秒、seed 28381001〜030、期限12/14 23:59） | 12/13 00:01 に凍結・起動（先頭jobの関門：4因子の行と仕組みの確認 (a)〜(d)）。[設計](../experiments/2026-12-13_lcd-design/design.md)・[診断](../experiments/2026-12-13_lcr-diagnostic/README.md) | 通れば LCD追試（seed 28382001〜040、期限12/16）→ 実ZIP7（28386001〜007、期限12/17） |
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
-  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-12_lcr-zip7 --compact 2026-12-12_lcr-zip7 --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/12 21:24 から LCR実ZIP7だけを見る）
+  `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-13_lcd-exploration --compact 2026-12-13_lcd-exploration --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/13 00:02 から LCD探索だけを見る。controller の起動と同時に立てると state.json が無くて止まるので、controller の受理の後に立てる）
 - **空き容量で止まったら（12/09）**：起動前の確認（空き12GiB、POSTの前）で止まった controller は、見張りが空き12.25GiB以上に戻るのを待って自動で再開する（`incident_*_disk_check_auto`）。空きはメモリ不足のスワップで12.0〜13.3GiBを揺れる。
 - **空き枠の数え方（12/08）**：一覧の匿名行がちょうど3つで、どれも一度も実行されていない印なら空きと扱う（ユーザー確認、[addendum](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261208.json)）。12/06 15:50〜12/08 09:50 は3つとも実行中と数えて最大2枠だった。12/09 17:50 に匿名行が4つに増え、4つとも実行中と数えて lcy1 の1件しか動かなくなった。ユーザーの「lcy1しか回っていない」で [addendum2](../experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261209.json) を足し、ちょうど4つも空きと扱う。**5つ以上になったら**、また枠が減るので、ユーザーに実行中の件数を確かめてもらう。数え方を変えたら、動いている controller を入れ直す（古いコードのまま数えるため）。
 - controller が個別に止まっていたら、その dir で `python3 -B control.py`（POST済みは再POSTしない）。
@@ -40,7 +41,8 @@
 - 空き容量：12/09 16:40 に約23GiB（起動前の確認は12GiB）。判定が出た探索6つの原票 2.64GB は Release `runs-2026-12-09` へ退避・照合して手元から消した（[記録](../experiments/2026-12-09_run-archive/README.md)）。次に足りなくなったら、判定が出た追試の原票を同じ手順で退避する（消すのはユーザーの了承後）。
 
 ## 次の作業
-1. **LCR の公開比較**（投稿はユーザー）：最終の判定は `noninferior`。公開2枠の案は ①L2 ②LCR か ①LC ②LCR。並行して、LCR の弱点（速攻型で自機の被撃墜が増える、B26・BMR で小さく負けが増えた）から次の改善案を設計する（凍結 12/18 12:00 まで、探索〜実ZIP7 に約2.5日）。
+1. **LCD（最後の案）を見届ける**：探索の判定 → 通れば追試・実ZIP7。controller と見張りに任せ、完了・停止で記録する。最終の候補は LC・LCR・LCD を同じ物差し（土台 LC の M）と公開の成績で選ぶ（凍結 12/18 12:00）。
+1b. **LCR の公開比較**（投稿はユーザー）：提案は ①L2 → LCR（①LCR ②LC）。
 2. 公開パッチ回収（①L2 ②LC。12/12 15:52 で LC 13勝15敗・L2 同じ期間 11勝13敗1分、ほぼ同じ）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
