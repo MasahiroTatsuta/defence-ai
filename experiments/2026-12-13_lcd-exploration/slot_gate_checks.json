@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": {
+    "local_count": {
+      "counted": 3,
+      "excluded": [
+        "recovered",
+        "not_posted",
+        "past_session",
+        "dir_without_live_controller"
+      ]
+    },
+    "shared_429": "skip_listing_until_not_before",
+    "shared_listing": {
+      "fetches": 5,
+      "copies": 2,
+      "refetch_after": [
+        "post_once.lock",
+        "120s"
+      ],
+      "errors": [
+        "500 no backoff",
+        "429 backoff"
+      ]
+    },
+    "launch_post": "skip_before_listing_without_counting_a_failure; reaches live_slots when locally free",
+    "platform_live_slots": "uses shared_kernel_listing"
+  },
+  "slot_gate_sha256": "d7d5d7b2229465b68b852d97be47c1735a28262541ab29177d8fc7badd4481b7",
+  "launch_sha256": "fa3d5ff9b7000d9968b92774b8ab3c1935cffa340d4388ed9ff4933ec941736d",
+  "platform_api_sha256": "5f70f3ec09e762a89b921e77459cb94dfb8cef0e0b2296fb48ae0dc8f0d28ec6",
+  "test_sha256": "2be87d0a5a0c48872340cfb737b5d2ab26451534ad6de9e1789cd0b684398411",
+  "posts": 0,
+  "network_calls": 0
+}
