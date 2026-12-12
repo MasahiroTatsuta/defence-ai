@@ -117,3 +117,5 @@
 2026-12-04 G2H（S3＋開始から守り役〈S3G〉＋守り役は自機MWSが無い間pitchを高度12,000m保持）: 探索540 superior・独立追試720 superior（最終superior、対S3G、判定J2＝.64×速攻型＋.36×B26・A25）、v1.2.0実ZIP7戦合格、learnerr0_g2h_v120_20261204_experimental.zip、SHA a5a5dacef070d6dde28083086e53752245af9dfc68648da58902abfdc0734e2c、4629901bytes/28flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー操作）。
 
 2026-12 LC（L2＋E2・EVF・PD・RC）: 探索660 superior（M +.068）・独立追試880 superior（M +.0505）、v1.2.0実ZIP7戦合格、learnerr0_lc_v120_20261210_experimental.zip、SHA 27f0919d95baf153a5022017bd161145de480430a912ccce386c4b05c12fc525、4677309bytes/33flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。
+
+2026-12 LCR（LC＋HG＋HR）: 探索660 noninferior（M +.0139）・独立追試880 noninferior（M +.0133、速攻型 62→86勝/160）、v1.2.0実ZIP7戦合格、learnerr0_lcr_v120_20261212_experimental.zip、SHA 14f6caec59e383fed5c129b26125622bcd93c4ff33a23944a2a8d7ba6b64e49d、4697143bytes/35flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。

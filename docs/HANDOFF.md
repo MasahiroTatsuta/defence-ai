@@ -29,7 +29,7 @@
 | [LCH探索](../experiments/2026-12-11_lch-exploration/result.md)（LC 対 LC＋HG） | 12/11 09:10 完了 **`stop_LCH`**（M −.0032, t −0.28。速攻型 47→48勝/120 で上乗せ無し）。EVFC・PD2C・RCC は 12/10 にユーザー判断で打ち切り | 提出候補は LC のまま。次の改善案を設計する |
 | [LCR探索](../experiments/2026-12-11_lcr-exploration/result.md)（LC 対 LC＋HG＋HR） | 12/12 05:24 完了 **`noninferior`**（M +.0139, t 1.23。速攻型 54→65勝/120、仕組みの確認3つとも満たす） | LCR追試へ |
 | [LCR追試](../experiments/2026-12-12_lcr-confirmation/result.md)（seed 28372001〜040） | 12/12 21:16 完了 **`noninferior`**（M +.0133, t 1.31。速攻型 62→86勝/160、B26 76→73勝/80）。最終 `noninferior` | LCR実ZIP7 |
-| [LCR実ZIP7](../experiments/2026-12-12_lcr-zip7/README.md)（`learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、seed 28376001〜007、期限12/16 23:59） | 12/12 21:24 に凍結・起動 | 合格なら `python3 -B export.py` → 公開比較（LC から替えるかはユーザー判断） |
+| [LCR実ZIP7](../experiments/2026-12-12_lcr-zip7/result.md)（`learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、seed 28376001〜007） | 12/12 22:03 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .654秒、RSS 1.10GB。HG は7戦とも働かず LC と同じ動き）。`submissions/learnerr0_lcr_v120_20261212_experimental.zip` | 公開比較の案（LC から替えるかはユーザー判断） |
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
   `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-12_lcr-zip7 --compact 2026-12-12_lcr-zip7 --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/12 21:24 から LCR実ZIP7だけを見る）
@@ -40,7 +40,7 @@
 - 空き容量：12/09 16:40 に約23GiB（起動前の確認は12GiB）。判定が出た探索6つの原票 2.64GB は Release `runs-2026-12-09` へ退避・照合して手元から消した（[記録](../experiments/2026-12-09_run-archive/README.md)）。次に足りなくなったら、判定が出た追試の原票を同じ手順で退避する（消すのはユーザーの了承後）。
 
 ## 次の作業
-1. **LCR実ZIP7**（12/12 21:24 起動）：完了したら `python3 -B analyze.py` → 合格なら `python3 -B export.py` → result.md。最終の判定は `noninferior` なので、公開2枠の案（①L2 ②LCR か ①LC ②LCR）をユーザーに出す（投稿はユーザー）。並行して、LCR の弱点（速攻型で自機の被撃墜が増える、B26 で負けが増えた）から次の改善案を設計する。
+1. **LCR の公開比較**（投稿はユーザー）：最終の判定は `noninferior`。公開2枠の案は ①L2 ②LCR か ①LC ②LCR。並行して、LCR の弱点（速攻型で自機の被撃墜が増える、B26・BMR で小さく負けが増えた）から次の改善案を設計する（凍結 12/18 12:00 まで、探索〜実ZIP7 に約2.5日）。
 2. 公開パッチ回収（①L2 ②LC。12/12 15:52 で LC 13勝15敗・L2 同じ期間 11勝13敗1分、ほぼ同じ）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
