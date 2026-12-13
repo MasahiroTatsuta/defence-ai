@@ -1,6 +1,6 @@
 # 現在地・再開手順
 
-更新: 2026-12-13 00時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
+更新: 2026-12-13 13時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
 - 公開2枠（ユーザーが投稿・操作）：12/10 夜に ①L2 ②LC（12/11 06:51 の回収で L2 1629.71・49勝61敗3分、LC 1609.15・7勝6敗、[結果](../experiments/2026-12-11_public-compare-lc/result.md)）。LC が30戦たまったら同じ期間の L2 と比べる。
@@ -30,7 +30,7 @@
 | [LCR探索](../experiments/2026-12-11_lcr-exploration/result.md)（LC 対 LC＋HG＋HR） | 12/12 05:24 完了 **`noninferior`**（M +.0139, t 1.23。速攻型 54→65勝/120、仕組みの確認3つとも満たす） | LCR追試へ |
 | [LCR追試](../experiments/2026-12-12_lcr-confirmation/result.md)（seed 28372001〜040） | 12/12 21:16 完了 **`noninferior`**（M +.0133, t 1.31。速攻型 62→86勝/160、B26 76→73勝/80）。最終 `noninferior` | LCR実ZIP7 |
 | [LCR実ZIP7](../experiments/2026-12-12_lcr-zip7/result.md)（`learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、seed 28376001〜007） | 12/12 22:03 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .654秒、RSS 1.10GB。HG は7戦とも働かず LC と同じ動き）。`submissions/learnerr0_lcr_v120_20261212_experimental.zip` | 公開比較の案（LC から替えるかはユーザー判断） |
-| [LCD探索](../experiments/2026-12-13_lcd-exploration/README.md)（LC 対 LCD＝LCR＋上昇の遅れ60秒、seed 28381001〜030、期限12/14 23:59） | 12/13 00:01 に凍結・起動（先頭jobの関門：4因子の行と仕組みの確認 (a)〜(d)）。[設計](../experiments/2026-12-13_lcd-design/design.md)・[診断](../experiments/2026-12-13_lcr-diagnostic/README.md) | 通れば LCD追試（seed 28382001〜040、期限12/16）→ 実ZIP7（28386001〜007、期限12/17） |
+| [LCD探索](../experiments/2026-12-13_lcd-exploration/result.md)（LC 対 LCD＝LCR＋上昇の遅れ60秒、seed 28381001〜030、期限12/14 23:59） | 12/13 12:41 完了 **`superior`**（M +.0381, t 2.72。速攻型 42→70勝/120、相手の命中は減った）。[設計](../experiments/2026-12-13_lcd-design/design.md)・[診断](../experiments/2026-12-13_lcr-diagnostic/README.md) | LCD追試（seed 28382001〜040、期限12/16）→ 実ZIP7（28386001〜007、期限12/17） |
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
   `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-13_lcd-exploration --compact 2026-12-13_lcd-exploration --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/13 00:02 から LCD探索だけを見る。controller の起動と同時に立てると state.json が無くて止まるので、controller の受理の後に立てる）
