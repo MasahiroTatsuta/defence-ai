@@ -33,6 +33,14 @@ with tempfile.TemporaryDirectory() as d:
  try:p.anonymous_idle([ghost]*4);raise AssertionError('invalid addendum2 accepted')
  except ValueError:pass
  (p.HERE/p.ADDENDUM2).unlink()
+ # 12/14 addendum3：匿名行5つは、ユーザー確認（実行中0件）の記録があるときだけ空き。6つは実行中と数える
+ assert not p.anonymous_idle([ghost]*5)
+ save(p.HERE/p.ADDENDUM3,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':[],'anonymous_idle_count':5,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ assert p.anonymous_idle([ghost]*5) and not p.anonymous_idle([ghost]*6) and not p.anonymous_idle([ghost]*4+[dict(ghost,lastRunTime='2026-12-13T00:00:00Z')])
+ save(p.HERE/p.ADDENDUM3,{'schema':'pmix-anonymous-idle-addendum-v1','user_confirmed_running':['x'],'anonymous_idle_count':5,'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ try:p.anonymous_idle([ghost]*5);raise AssertionError('invalid addendum3 accepted')
+ except ValueError:pass
+ (p.HERE/p.ADDENDUM3).unlink()
  ledger={'bookings':[{'execution':str(p.HERE/'runs'/p.NAMES[0]/'job01/execution.json')},{'execution':str(p.HERE/'runs/new_gpu/job01/execution.json')}]}
  assert len(p.accounted_bookings(ledger))==1
  a=p.HERE/'runs'/p.NAMES[0];save(a/'job01/request.json',{'enableGpu':True})

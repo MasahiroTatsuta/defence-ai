@@ -49,11 +49,12 @@ def baseline_idle(row,root=None,*,receipt=None):
 
 ADDENDUM='anonymous_idle_addendum_20261208.json'
 ADDENDUM2='anonymous_idle_addendum_20261209.json'
+ADDENDUM3='anonymous_idle_addendum_20261214.json'
 # ユーザーが確かめた「実行中の件数」と、そのとき一覧にあった匿名行の数（どれも一度も実行されていない印）
-ADDENDA={ADDENDUM:(['defence-ai-pdy13','defence-ai-pdy14'],3),ADDENDUM2:(['defence-ai-lcy1'],4)}
+ADDENDA={ADDENDUM:(['defence-ai-pdy13','defence-ai-pdy14'],3),ADDENDUM2:(['defence-ai-lcy1'],4),ADDENDUM3:([],5)}
 
 def anonymous_addenda(root=None):
- """2026-12-08 ユーザー確認（実行中は pdy13・pdy14 の2件だけ）のとき匿名行3つ。2026-12-09 ユーザー確認（「lcy1しかkaggleで回っていません」）のとき匿名行4つ。
+ """2026-12-08 ユーザー確認（実行中は pdy13・pdy14 の2件だけ）のとき匿名行3つ。2026-12-09 ユーザー確認（「lcy1しかkaggleで回っていません」）のとき匿名行4つ。2026-12-14 ユーザー確認（実行中0件）のとき匿名行5つ。
  匿名行の数がどれかの記録と同じで、どれも一度も実行されていない印（title '[Private Notebook]'・lastRunTime が既定値）なら空きと扱う。記録より多い・別の形の行は従来どおり実行中と数える。"""
  out=[]
  for name,(running,count) in ADDENDA.items():

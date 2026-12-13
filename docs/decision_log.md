@@ -4927,3 +4927,9 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
   検査器の連鎖（LCD 探索の実記録 6,713行の写し、改ざん7種）、試験 dir の test_check（拒否12）・test_projection・test_analyze・slot_gate・launch_retry、判定式の test_judge（67項目）。
   seed 28391001〜030／28392001〜040（予約だけ）／28396001〜007 を監査（355,930ファイル、衝突0）。
 - 12/13 17:29 に試験の controller を起動（slug `defence-ai-spx`）。LCD 追試と5枠を分け合う。提出用ZIP `learnerr0_spr_v120_20261213_candidate.zip`（SHA 93a1b595…）は作成済み（[実ZIP7](../experiments/2026-12-13_spr-zip7/README.md)）。
+
+## 2026-12-14 00時 JST 匿名行5つで LCD追試・SPR が止まっていた → addendum3 で再開
+
+- SPR 先頭job serial 1（spx1、12/13 19:18 JST）が「Maximum batch CPU session count of 5 reached.」で拒否され、一覧の匿名行が5つに。12/13 22:20 JST 以降、LCD追試（10/20 job 完了）と SPR が5枠とも実行中と数えて止まった（約1時間45分、動いていた job 0）。
+- ユーザー確認「実行中0件」で `anonymous_idle_addendum_20261214.json`（ちょうど5つは空き、6つ以上は実行中）と restart_policy の ADDENDUM3・テストを足し、両 controller を入れ直した。LCD confirmation_10（ldy11）と SPR exploration_0 serial 2（spx2、再試行 1/2）が受理。spx1 は never_created_rejected_by_platform。コード・seed・判定は不変。
+- 12/11 から残っていた e2c19（拒否済み）の follow プロセスも止めた。

@@ -1,0 +1,6 @@
+{
+ "at": "2026-12-13T15:05:51.127914+00:00",
+ "what": "exploration_0 serial 1 (defence-ai-spx1, 2026-12-13 19:18 JST) was refused by the platform: \"Maximum batch CPU session count of 5 reached.\", kernelId 0, versionNumber 0. No kernel was created; the controller kept it as acceptance_unknown (follow HTTP 404).",
+ "then": "The rejected POST left a 5th never-run anonymous row in the owner listing; from 12/13 22:20 JST both LCD confirmation and SPR counted 5 occupied slots and stopped posting (the 300 s same-conditions retry was blocked by 'CPU slots full').",
+ "action": "User confirmed 0 running sessions (12/14 00 JST) -> experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261214.json (exactly 5 never-run anonymous rows = idle). Both controllers restarted to load it (state_before_restart_20261214.json). The SPR controller re-posted exploration_0 as serial 2 (defence-ai-spx2, retry 1 of 2) under the frozen 300 s rule; accepted. serial 1 recorded as never_created_rejected_by_platform (same as rc-exploration 12/06, e2-confirmation 12/11). Code, seeds, conditions unchanged. No result was read."
+}
