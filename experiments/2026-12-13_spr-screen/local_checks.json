@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "THIRD cell: s1_worker + check_result + d1_replay + s1_check (full rule recomputation via l2_verify / lc_verify chain RC->PD->E2->L2 with the NN input cross-checks, and evf_verify on the control trace), 4 MiB case cap, per-match opponent binding saved after the opponent is assembled",
+    "helpers (s1_check, lc_verify, e2/evf/pd/rc verifiers and references, l2_verify, s1_probe) and LC source unpacked with SHA checks; S1Code is an empty package; arms L2/LC, hunters HS3/HK2",
+    "LC and SPR assembled from the R0 13 files plus own files equal their ZIP members; LC rebuilds to the exact submission ZIP SHA (27f0919d…); SPR equals the spr-source candidate ZIP and differs from LC only in s1_adapter, s1_arm, spr_reference, hg_reference",
+    "arm constants parsed from each frozen s1_arm.py equal the probe expectations; SPR = LC + HG (RAID_GUARD) + HR (RAID_STRIKER, deadline 240 s) + the climb delay (60 s) + SPRINT; EVF control hook in both arms",
+    "opponents: HS3/HK2 with V2 members, BMR = distributed BenchMark with args type Random (V1/V3 bytes), H opponent = L2 members, B26/A25 via the projection; others rejected",
+    "cards of all 15 jobs match the independent job_structure; seed binding and the LCD exploration gate fixed; judge.py and design.md SHA fixed and test_judge.py passes",
+    "check_test.json and the spr-source local/verify checks passed; Host verifiers equal the tested bytes (all of spr-source/verify); the factor references, s1_adapter and s1_arm equal the candidate members; first-job thresholds equal judge.MIN_ROWS_PER_MATCH"
+  ],
+  "source_manifest_SHA256": "98300f7e1d4073413b134394789a141800964fadf8c9c9f82e226305efe2cb88",
+  "spr_opponents_SHA256": "9b6651ea67f644a853e7611932a09d5478d07b4b0b1ade30868a2d9512870ea3",
+  "check_test_SHA256": "91226e1d8031a9bac9e30e20c7daed93b6babc03bbf9c667007f229873d2c13a",
+  "plan_SHA256": "868a029d5348d1c7fe1559a94a3a55fbeb7990e4bcd8b739ea49241e19cf3d58"
+}
