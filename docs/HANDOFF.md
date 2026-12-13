@@ -31,8 +31,8 @@
 | [LCR追試](../experiments/2026-12-12_lcr-confirmation/result.md)（seed 28372001〜040） | 12/12 21:16 完了 **`noninferior`**（M +.0133, t 1.31。速攻型 62→86勝/160、B26 76→73勝/80）。最終 `noninferior` | LCR実ZIP7 |
 | [LCR実ZIP7](../experiments/2026-12-12_lcr-zip7/result.md)（`learnerr0_lcr_v120_20261212_candidate.zip` SHA 14f6caec…、seed 28376001〜007） | 12/12 22:03 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .654秒、RSS 1.10GB。HG は7戦とも働かず LC と同じ動き）。`submissions/learnerr0_lcr_v120_20261212_experimental.zip` | 公開比較の案（LC から替えるかはユーザー判断） |
 | [LCD探索](../experiments/2026-12-13_lcd-exploration/result.md)（LC 対 LCD＝LCR＋上昇の遅れ60秒、seed 28381001〜030、期限12/14 23:59） | 12/13 12:41 完了 **`superior`**（M +.0381, t 2.72。速攻型 42→70勝/120、相手の命中は減った）。[設計](../experiments/2026-12-13_lcd-design/design.md)・[診断](../experiments/2026-12-13_lcr-diagnostic/README.md) | LCD追試へ |
-
 | [LCD追試](../experiments/2026-12-13_lcd-confirmation/README.md)（seed 28382001〜040、slug `defence-ai-ldy`、期限12/16 23:59） | 12/13 12:47 に凍結・起動（先頭jobの関門は探索と同じ） | 通れば LCD実ZIP7（seed 28386001〜007、期限12/17 23:59） |
+
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
   `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-13_lcd-confirmation --compact 2026-12-13_lcd-confirmation --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/13 12:57 から LCD追試だけを見る。controller の起動と同時に立てると state.json が無くて止まるので、controller の受理の後に立てる）
 - **空き容量で止まったら（12/09）**：起動前の確認（空き12GiB、POSTの前）で止まった controller は、見張りが空き12.25GiB以上に戻るのを待って自動で再開する（`incident_*_disk_check_auto`）。空きはメモリ不足のスワップで12.0〜13.3GiBを揺れる。
