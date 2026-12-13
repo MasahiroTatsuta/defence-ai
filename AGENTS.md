@@ -18,6 +18,7 @@
 - push前に、未送信分に秘密情報（APIトークン・`.env`・`kaggle.json`等）と100MB超のファイルが無いことを確かめる。
 - Git対象外の大きいデータ（回収原票・重み・提出ZIP等）は2GB未満（目安1.5GB）のZIPに分けて同リポジトリのGitHub Releaseへ上げ、SHAの台帳だけをGitに入れる（`tools/cold_archive.py`、例：`experiments/2026-11-21_cold-archive/`）。手元から消すのはユーザーが指示した範囲だけ。
 - 競技への投稿・提出枠の操作はこれまでどおりユーザーが行う。
+- 2026-12-13追加：ユーザー「更新push時にはreadmeも随時更新してほしい」。push の前に、リポジトリ直下の [README.md](README.md) の「現在地」（公開の2枠・実行中・最終候補）と段の記録が古くなっていないかを確かめ、変わっていれば同じ push に含める。凍結前の実行 dir の README も同じく最新にする。凍結済み（`release.json` で SHA を照合する）dir の README は書き換えず、`incidents.md`・`result.md` に書く。
 
 ## 次のプロンプトのモデル指定（ユーザー指定、2026-09-23）
 

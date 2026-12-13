@@ -1,10 +1,25 @@
 # 第5回 空戦AIチャレンジ — オープン部門
 
-ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開リポジトリ）。最終ZIPの凍結は2026-12-15 23:59、締切は12/18 23:59。
+ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開リポジトリ）。最終ZIPの凍結は **2026-12-18 12:00 JST**、完全締切は12/18 23:59、入賞候補の提出物（レポート等）の締切は2027-01-06です。
 
-## 現在地（2026-12-03）
+## 現在地（2026-12-13 13時台 JST）
 
-学習済みのNN（R0）を土台に、合法な観測だけを使う規則を1つずつ足し、毎回「探索540戦 → 独立追試720戦 → 実ZIP7戦」の同じ作法で確かめてから採用しています。各段は1つ上の段に規則を1つ足したものです。
+- **公開の2枠（投稿はユーザー）：①L2 ②LC**（12/10 夜から）。12/12 22:40 の回収で、LC は1643点（投稿から33戦で16勝17敗）、L2 は1616点（同じ期間で13勝16敗1分）。差は30戦ほどの揺れの範囲です（[回収](experiments/2026-12-11_public-compare-lc/result.md)）。
+- **実行中：LCD の独立追試880**（12/13 12:47 起動、判定は12/14朝の見込み）。通れば実ZIP7（[準備済み](experiments/2026-12-13_lcd-zip7/README.md)）へ進みます。
+- **最終の提出**：LC・LCR・LCD から、手元の判定（土台 LC との差 M）と公開の成績で、12/18 12:00 までに選びます。
+- 細かい状態と再開の手順は [HANDOFF](docs/HANDOFF.md) にあります。
+
+## 測り方
+
+学習済みのNN（R0）を土台に、合法な観測だけを使う規則を足し、毎回同じ作法で確かめてから採用しています。
+
+- **12/05 から（判定J3）**：M＝.32×速攻型の相手（HS3・HK2）での差＋.32×BMRでの差＋.36×遅い相手（B26・A25）での差。探索660戦 → 通れば独立追試880戦 → 実ZIP7戦（提出ZIPそのものの検査）。最終の判定は、探索と追試の弱いほうです。
+- 12/04 までは、B26・A25 での差を見て、探索540戦 → 独立追試720戦 → 実ZIP7戦でした（G2 は速攻型の相手も見る判定J2）。
+- `superior`＝上回る、`noninferior`＝下回らない（悪化の歯止めつき）、`stop`＝打ち切り。差は得点（0〜1）の平均差です。どの提出用ZIPも、実ZIP7で1手3秒・7.5GiB以内を確かめています。
+
+## 段の記録
+
+### 12/03 まで（1つ上の段に規則を1つずつ足す）
 
 | 段 | 足した規則 | 手元の判定（1つ上の段との差、追試） | 提出用ZIP（`submissions/`） | 公開の点（ユーザー提供・パッチ回収） |
 |---|---|---|---|---|
@@ -14,22 +29,42 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 | W1 | 突破役は残り2発以下なら護衛以外を撃たない | +.025（[追試](experiments/2026-11-20_w1-confirmation/result.md)） | `learnerr0_w1_v120_20261121_experimental.zip` | 1603（38戦） |
 | D2 | 迎撃の担当を侵入航跡ごとに近い順2機に | +.018（[追試](experiments/2026-11-21_d2-confirmation/result.md)、探索は +.003） | `learnerr0_d2_v120_20261122_experimental.zip` | 1620（18戦） |
 | W2 | 支援機も担当でない間は残り2発以下で護衛以外を撃たない | +.007（[追試](experiments/2026-11-23_w2-confirmation/result.md)） | `learnerr0_w2_v120_20261124_experimental.zip` | 1625（28戦） |
-| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1638（113戦、[回収](experiments/2026-12-03_public-compare-s3-patch-2/result.md)） |
-| L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1643（43戦、[回収](experiments/2026-12-03_public-compare-s3/result.md)） |
+| Q1 | 支援機は接近速度300m/s未満の航跡（護衛を除く）を撃たない | +.003（[追試](experiments/2026-11-24_q1-confirmation/result.md)） | `learnerr0_q1_v120_20261125_experimental.zip` | 1598（213戦、12/10 に枠から外す、[回収](experiments/2026-12-08_public-compare-l2-return/result.md)） |
+| L2 | 630秒以降、支援機1機を自軍護衛の前方に留める | −.003（[追試](experiments/2026-11-27_l2-confirmation/result.md)） | `learnerr0_l2_v120_20261128_experimental.zip` | 1616（133戦、12/12 22:40、[回収](experiments/2026-12-11_public-compare-lc/result.md)） |
 | E1 | 相手護衛へは3次元距離40km以内でしか撃たない | +.005（[追試](experiments/2026-11-29_e1-confirmation/result.md)、探索は +.010） | `learnerr0_e1_v120_20261129_experimental.zip` | 1579（33戦、[回収](experiments/2026-12-02_public-compare-e1-patch-4/result.md)） |
 | Q2 | 突破役も接近速度300m/s未満の航跡（護衛を除く）を撃たない | −.003（[追試](experiments/2026-11-30_q2-confirmation/result.md)、探索は +.003） | `learnerr0_q2_v120_20261130_experimental.zip` | 未投稿（控え） |
-| S3 | 突破役は高度12,000m保持、高度10,000m以上なら相手護衛へ60kmまで撃つ | +.034（[追試](experiments/2026-12-02_s3-confirmation/result.md)、探索は +.037、`superior`） | `learnerr0_s3_v120_20261202_experimental.zip` | 1508（2勝11敗・13戦、[回収](experiments/2026-12-03_public-compare-s3-patch-2/result.md)）→ 枠から外す |
+| S3 | 突破役は高度12,000m保持、高度10,000m以上なら相手護衛へ60kmまで撃つ | +.034（[追試](experiments/2026-12-02_s3-confirmation/result.md)、探索は +.037、`superior`） | `learnerr0_s3_v120_20261202_experimental.zip` | 1508（13戦で2勝11敗）→ 枠から外す |
 
-- 判定はすべて最終 `noninferior` 以上（S1aは経路A、S3は `superior`）。各段の実ZIP7（7戦、1手3秒・7.5GiB内）に合格済み。差は得点（0〜1）の平均差。
-- 公開の点は各段の最新のパッチ回収時点の値で、投稿時期と相手が違うので段どうしを直接比べない。同じ期間の2枠比較は各 `experiments/*_public-compare-*` を参照。
-- **提出2枠：** **①L2 ②Q1**（12/03 21時 ユーザー決定・案A：①S3→L2に戻す。投稿はユーザー）。S3は手元の判定（B26・A25、3秒ごとの学習Agent）では探索・追試とも `superior` だったが、公開では13戦2勝11敗、掲載明細の1秒ごとに行動する相手に通算2勝14敗（Q1は.400、L2は.359）。手元のV1でも、設定を乱択するBenchMark（BMR）にだけS3がQ1より悪く（−.172、高く飛ぶ突破役が続けて落とされる）、同じ向きだった（[回収](experiments/2026-12-03_public-compare-s3-patch-2/result.md)）。それまでの経緯：11/30 ①E1 ②Q1 → 12/02 ①L2 ②Q1 → 12/03 ①S3 ②Q1 → 12/03 21時 ①L2 ②Q1。次のパッチ回収で原票がL2・Q1になったかを確かめる。
-- **V1（完了・判定 `proxy_inconsistent`）：** 公開の約64%を占める1秒ごとの相手を手元で測るため、6腕を配布BenchMarkの設定違い3種と432戦で並べたが、公開の並び（S1a＞R0 等）はどの相手でも再現せず、勝率も.79（公開は.36）で弱すぎた（[結果](experiments/2026-12-03_v1-screen/result.md)）。
-- **V2（完了・`guard_no_help`）：** S3の提出ZIPとその突破役2機版（速攻型の相手）は、公開の1秒ごとの相手の水準・時刻・並びをよく再現した。開始からの守り役（L1・S3G）は効かなかった（[結果](experiments/2026-12-03_v2-screen/result.md)）。
-- **実行中：** G2探索540（守り役を高度12,000mに保つG2H、土台S3G、判定J2＝速攻型の相手での差.64＋B26・A25での差.36）。12/03 23:49 起動（[設計](experiments/2026-12-03_g2-design/design.md)・[実装](experiments/2026-12-03_g2-source/README.md)・[探索dir](experiments/2026-12-04_g2-exploration/README.md)）。守り役が約2,000mにいて、12,000mで来る相手へ撃てていなかった（[守りの診断](experiments/2026-12-03_guard-diagnostic/README.md)）。
-- **打ち切った案：** G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）。各 `experiments/*/result.md` に理由を記録。
-- **発見：** R0のNNは全成分でほぼ一様な乱択（エントロピーが最大値の97〜99.7%）。効いた規則は乱択を目的のある選択に置き換えたもの。[診断](experiments/2026-11-22_n1-diagnostic/README.md)
-- **発見（12/01）：** 公開の試合の約64%は1秒ごとに行動する相手で、勝率35%（3秒ごとの相手には55%）。1秒相手との試合はどちらが先に相手の護衛を落とすかの競争で、こちらは約100秒遅い。手元の判定の相手（B26・A25）は3秒ごとで競争をしないので、ここ数段の手元の差がほぼ0でも公開の負け方は変わらなかった。公開明細の step は1秒相手との試合では1秒（以前の「1 step≈3秒・長い試合で負ける」は訂正）。[診断](experiments/2026-12-01_public-opponent-diagnostic/README.md)
-- **見通し：** 規則の1段は手元で+.003〜+.03、公開ではぶれの中。1800点以上はNN側の改善が要る見込み。[見積もり](experiments/2026-11-21_next-design/design.md)
+### 12/04 から（速攻型の相手への負けを減らす）
+
+| 案 | 中身 | 比べた土台 | 手元の判定（探索 → 追試の M） | 提出用ZIP（`submissions/`） | 公開の点 |
+|---|---|---|---|---|---|
+| G2H | S3G＋守り役を高度12,000mに保つ | S3G | `superior`（+.066 → +.089、[追試](experiments/2026-12-04_g2-confirmation/result.md)） | `learnerr0_g2h_v120_20261204_experimental.zip` | 1618（38戦で14勝24敗）→ 12/08 に枠から外す |
+| **LC** | L2＋E2・EVF・PD・RC（下の表の4つ） | L2 | `superior`（+.068 → +.051、[追試](experiments/2026-12-09_lc-confirmation/result.md)） | `learnerr0_lc_v120_20261210_experimental.zip` | 1643（33戦で16勝17敗） |
+| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 未投稿 |
+| **LCD** | LCR で、突破役が上がり始める時刻を60秒遅らせる | LC | 探索 `superior`（+.038。速攻型 42→70勝/120、[探索](experiments/2026-12-13_lcd-exploration/result.md)）→ 追試は実行中 | 実ZIP7 の後に作る（候補は準備済み） | 未投稿 |
+
+LC にまとめた4つの規則（それぞれ L2 に1つだけ足して測った値）：
+
+| 規則 | 中身 | 判定（M） |
+|---|---|---|
+| E2 | 相手護衛へは30km以内でだけ撃つ | 探索 `superior`（+.015）→ 追試 `superior`（+.012）（[追試](experiments/2026-12-06_e2-confirmation/result.md)） |
+| EVF | ミサイル警報（MWS）のある機体は、回避の向きを1秒ごとに決め直す | 探索 `noninferior`（+.018）（[探索](experiments/2026-12-05_evf-exploration/result.md)） |
+| PD | 支援機は撃ったら背を向ける | 探索 `noninferior`（+.007、欠陥を直した PD2）（[探索](experiments/2026-12-06_pd2-exploration/result.md)） |
+| RC | 低い相手戦闘機へは、相対距離（RNorm）.3以下まで撃たない | 探索 `noninferior`（+.018）（[探索](experiments/2026-12-06_rc-exploration/result.md)） |
+
+- EVF・PD・RC の単独の追試は、4つをまとめた LC が追試でも `superior` になったので、12/10 に打ち切りました（ユーザー判断）。
+- HG は L2 に足すと `superior`（+.034、速攻型 41→61勝/120、[探索](experiments/2026-12-09_hg-exploration/result.md)）でしたが、LC に HG だけを足した LCH は `stop`（−.003、[探索](experiments/2026-12-11_lch-exploration/result.md)）でした。負け方を調べて HR を足したのが LCR、LCR の弱点（上がり始めた突破役が撃たれる）を直したのが LCD です（[診断](experiments/2026-12-13_lcr-diagnostic/README.md)）。
+- **公開の枠の経緯**：11/30 ①E1 ②Q1 → 12/02 ①L2 ②Q1 → 12/03 ①S3 ②Q1 → 12/03 21時 ①L2 ②Q1 → 12/05 ①G2H ②Q1 → 12/08 ①L2 ②Q1 → 12/10 ①L2 ②LC。同じ期間の2枠の比べ方は各 `experiments/*_public-compare-*` にあります。
+- **打ち切った案**：G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）、EVL（回避の turn、`stop_EVL`）、LCH（`stop_LCH`）。T1・L1H は、V3 で G2H が BMR に崩れた（−.183）ので起動しませんでした。各 `experiments/*/result.md` に理由を記録しています。
+
+## わかったこと
+
+- R0のNNは全成分でほぼ一様な乱択です（エントロピーが最大値の97〜99.7%）。効いた規則は、乱択を目的のある選択に置き換えたものでした（[診断](experiments/2026-11-22_n1-diagnostic/README.md)）。
+- 公開の試合の約64%は1秒ごとに行動する相手で、勝率は35%でした（3秒ごとの相手には55%）。1秒相手との試合は、どちらが先に相手の護衛を落とすかの競争です（[診断](experiments/2026-12-01_public-opponent-diagnostic/README.md)）。手元の B26・A25 は3秒ごとで競争をしないので、12/03 までの手元の差では公開の負け方を測れていませんでした。
+- 手元の速攻型の相手（HS3＝S3の提出ZIP、HK2＝その突破役2機版）は、公開の1秒ごとの相手の水準・時刻・並びをよく再現しました（[V2](experiments/2026-12-03_v2-screen/result.md)）。BMR（設定を乱択する BenchMark）は、S3の系統の崩れを再現しました（[V3](experiments/2026-12-05_v3-screen/result.md)）。そこで12/05 から、速攻型・BMR・遅い相手の3つを同じくらいの重みで見る判定J3にしました。
+- 速攻型の相手に負ける原因は、守り役が低くて撃てないこと（HG で改善）と、上がり始めた突破役が撃たれること（LCD で改善）でした。
+- **見通し**：規則を積んだ LC は、手元で L2 より +.05〜.07 上です。公開ではまだ揺れの範囲です（LC 1643 対 L2 1616）。1800点以上には NN 側の改善が要る見込みです（[見積もり](experiments/2026-11-21_next-design/design.md)）。
 
 ## 再開するとき
 
@@ -49,6 +84,7 @@ python3 tools/handoff_status.py --verify-local
 
 - ローカルはIntel Mac・8GB・GPUなし。ローカルではRayやASRCAISim1を起動しない。
 - 実対戦はKaggle CPU、学習はKaggle GPU。評価条件は1手3秒以内・7.5GiB以内で、緩めない。
+- Kaggle の同時実行はCPU 5件まで。止まった controller は見張り（`tools/controller_supervisor.py`）が自動で再開します。
 - 配布は v1.2.0（`zip_data/simulator_dist_v1.2.0.zip`、Git対象外）。
 
 ## 置き場所
@@ -61,7 +97,8 @@ python3 tools/handoff_status.py --verify-local
 | `submissions/` | 提出用ZIP（Git対象外、SHAは各実験の `result.md` と `submissions/log.md`） |
 | GitHub Release `archive-2026-09` / `archive-2026-10` | 9〜10月の回収原票（Git対象外、約14.4GiB）。台帳とseed索引は[experiments/2026-11-21_cold-archive](experiments/2026-11-21_cold-archive/README.md) |
 | GitHub Release `runs-2026-11-24` / `runs-2026-11-26` | N1・W2・Q1・L1の回収原票・凍結ZIP・提出ZIP（台帳は[11-24](experiments/2026-11-24_run-archive/README.md)・[11-26](experiments/2026-11-26_run-archive/README.md)） |
+| GitHub Release `runs-2026-12-09` | E2L・EVF・RC・PD2・EVL・LC の探索の回収原票（台帳は[12-09](experiments/2026-12-09_run-archive/README.md)） |
 | GitHub Release `r1-data-v1` | R1の学習データ（4,981試合、台帳は[experiments/2026-11-22_r1-data](experiments/2026-11-22_r1-data/README.md)） |
 
 - 重み・提出ZIP・回収原票などの大きいファイルはGitに入れない。2GB未満のZIPに分けてGitHub Releaseへ置き、SHAの台帳だけをGitに入れる（`tools/cold_archive.py`）。
-- 実装・試験・提出ZIP作成などの一区切りごとに、commitしてpushする（[AGENTS.md](AGENTS.md)）。APIトークンなどの秘密情報はコミットしない。
+- 実装・試験・提出ZIP作成などの一区切りごとに、commitしてpushする。**push のたびに、この README の「現在地」と段の記録も最新にする**（[AGENTS.md](AGENTS.md)）。APIトークンなどの秘密情報はコミットしない。
