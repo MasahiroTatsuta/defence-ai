@@ -3,7 +3,7 @@
 更新: 2026-12-13 13時台 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
-- 公開2枠（ユーザーが投稿・操作）：12/10 夜に ①L2 ②LC（12/11 06:51 の回収で L2 1629.71・49勝61敗3分、LC 1609.15・7勝6敗、[結果](../experiments/2026-12-11_public-compare-lc/result.md)）。LC が30戦たまったら同じ期間の L2 と比べる。
+- 公開2枠（ユーザーが投稿・操作）：12/13 までに ①L2 → **LCR** に替わり、**①LCR ②LC**（12/13 16:12 の回収で LCR 1647.40・5勝3敗、LC 1648.23・20勝18敗、[結果](../experiments/2026-12-13_public-compare-lcr/result.md)）。LCR が30戦たまったら同じ期間の LC と比べる。
 - 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。**完全締切は 2026-12-18 23:59 JST**、入賞候補の提出物（レポート等）の締切は 2027-01-06（12/08 ユーザー確認）。これに合わせ、**最終ZIPの凍結を 12/15 23:59 → 12/18 12:00 JST へ移した**（残り12時間はユーザーの投稿と、投稿が失敗したときに前のZIPへ戻すための予備）。
 
 ## 測り方（L2 土台の候補、判定J3）

@@ -4,7 +4,7 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 
 ## 現在地（2026-12-13 13時台 JST）
 
-- **公開の2枠（投稿はユーザー）：①L2 ②LC**（12/10 夜から）。12/12 22:40 の回収で、LC は1643点（投稿から33戦で16勝17敗）、L2 は1616点（同じ期間で13勝16敗1分）。差は30戦ほどの揺れの範囲です（[回収](experiments/2026-12-11_public-compare-lc/result.md)）。
+- **公開の2枠（投稿はユーザー）：①LCR ②LC**（12/13 に ①L2 → LCR）。12/13 16:12 の回収で、LCR は1647点（8戦で5勝3敗）、LC は1648点（投稿から38戦で20勝18敗）。LCR が30戦たまったら同じ期間の LC と比べます（[回収](experiments/2026-12-13_public-compare-lcr/result.md)）。
 - **実行中：LCD の独立追試880**（12/13 12:47 起動、判定は12/14朝の見込み）。通れば実ZIP7（[準備済み](experiments/2026-12-13_lcd-zip7/README.md)）へ進みます。
 - **最終の提出**：LC・LCR・LCD から、手元の判定（土台 LC との差 M）と公開の成績で、12/18 12:00 までに選びます。
 - 細かい状態と再開の手順は [HANDOFF](docs/HANDOFF.md) にあります。
@@ -41,7 +41,7 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 |---|---|---|---|---|---|
 | G2H | S3G＋守り役を高度12,000mに保つ | S3G | `superior`（+.066 → +.089、[追試](experiments/2026-12-04_g2-confirmation/result.md)） | `learnerr0_g2h_v120_20261204_experimental.zip` | 1618（38戦で14勝24敗）→ 12/08 に枠から外す |
 | **LC** | L2＋E2・EVF・PD・RC（下の表の4つ） | L2 | `superior`（+.068 → +.051、[追試](experiments/2026-12-09_lc-confirmation/result.md)） | `learnerr0_lc_v120_20261210_experimental.zip` | 1643（33戦で16勝17敗） |
-| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 未投稿 |
+| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 1647（8戦、12/13 16:12） |
 | **LCD** | LCR で、突破役が上がり始める時刻を60秒遅らせる | LC | 探索 `superior`（+.038。速攻型 42→70勝/120、[探索](experiments/2026-12-13_lcd-exploration/result.md)）→ 追試は実行中 | 実ZIP7 の後に作る（候補は準備済み） | 未投稿 |
 
 LC にまとめた4つの規則（それぞれ L2 に1つだけ足して測った値）：
@@ -55,7 +55,7 @@ LC にまとめた4つの規則（それぞれ L2 に1つだけ足して測っ�
 
 - EVF・PD・RC の単独の追試は、4つをまとめた LC が追試でも `superior` になったので、12/10 に打ち切りました（ユーザー判断）。
 - HG は L2 に足すと `superior`（+.034、速攻型 41→61勝/120、[探索](experiments/2026-12-09_hg-exploration/result.md)）でしたが、LC に HG だけを足した LCH は `stop`（−.003、[探索](experiments/2026-12-11_lch-exploration/result.md)）でした。負け方を調べて HR を足したのが LCR、LCR の弱点（上がり始めた突破役が撃たれる）を直したのが LCD です（[診断](experiments/2026-12-13_lcr-diagnostic/README.md)）。
-- **公開の枠の経緯**：11/30 ①E1 ②Q1 → 12/02 ①L2 ②Q1 → 12/03 ①S3 ②Q1 → 12/03 21時 ①L2 ②Q1 → 12/05 ①G2H ②Q1 → 12/08 ①L2 ②Q1 → 12/10 ①L2 ②LC。同じ期間の2枠の比べ方は各 `experiments/*_public-compare-*` にあります。
+- **公開の枠の経緯**：11/30 ①E1 ②Q1 → 12/02 ①L2 ②Q1 → 12/03 ①S3 ②Q1 → 12/03 21時 ①L2 ②Q1 → 12/05 ①G2H ②Q1 → 12/08 ①L2 ②Q1 → 12/10 ①L2 ②LC → 12/13 ①LCR ②LC。同じ期間の2枠の比べ方は各 `experiments/*_public-compare-*` にあります。
 - **打ち切った案**：G1・F1・S2・N1・L1（手元の判定が `stop`）、R1（GPUでのオフライン微調整、NNがほぼ動かず `stop_R1`）、EVL（回避の turn、`stop_EVL`）、LCH（`stop_LCH`）。T1・L1H は、V3 で G2H が BMR に崩れた（−.183）ので起動しませんでした。各 `experiments/*/result.md` に理由を記録しています。
 
 ## わかったこと
