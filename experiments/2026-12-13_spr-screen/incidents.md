@@ -7,3 +7,9 @@
 - 12/14 00時台 ユーザー確認「実行中0件（5つとも空き）」→ `experiments/2026-11-02_pmix-live-backend/anonymous_idle_addendum_20261214.json`（匿名行ちょうど5つ・どれも一度も実行されていない印なら空き。6つ以上は実行中）と `restart_policy.py` の ADDENDUM3・テストを足し、両 controller を入れ直した（`live/state_before_restart_20261214.json`）。
 - 入れ直した controller が凍結の300秒規則どおり serial 2（`defence-ai-spx2`、再試行 1/2）をPOSTし受理（12/14 00:05 JST）。serial 1 は `recovery_done.json` に `never_created_rejected_by_platform`（rc探索 12/06・E2C 12/11 と同じ扱い）。記録は `live/note_20261214_rejected_first_post/README.json`。
 - コード・seed・判定・条件は不変。結果は読んでいない。
+
+## 12/14 02:59 JST 先頭job（spx2）の Host 独立検査が目標点の完全一致だけで不合格 → 許容を直して同じ回収物で合格
+
+- spx2 は Kaggle 上で44試合とも完走し（Kaggle 側の s1_check は合格）、全原票856ファイル 29.4MB を回収。Host の検査で SPR の22試合のうち2試合（HK2 Red t=627、BMR Blue t=357）の1行ずつが `spr_verify.row()` の目標点の完全一致で止まった。ずれは x か y の最下位1桁（約1.5e-11 m、Kaggle〈Linux〉と Host〈macOS〉の三角関数の丸め）。距離（相対1e-6）・方位（2e-12）・ほかの全項目は一致。
+- 2試合とも、試合でも方策でもない計測器の照合値なので、11/17 S2探索の前例と同じく Host 側の照合だけを「座標ごとに相対1e-9」（実測のずれの約1万倍、1 mm のずれは拒否）に直し、回帰検査 `test_target_tolerance.py` を足した。Kaggle へ送る `spr_helpers.zip` は変えない（残りの job も凍結の bytes のまま）。
+- 同じ回収物を検査し直して44試合とも `all_raw_independently_verified`（先頭jobの関門〈4因子・仕組みの確認 (a)〜(d)〉を満たす）。失敗した票は `runs/exploration_0_02/recovery_done_target_exact.json`、停止時の error/state は `live/halt_20261214T0300/`。`release.json` の amendments に前後の SHA を記録し、files_sha256 の `helpers/spr_verify.py` を新しい SHA にした。controller を入れ直して exploration_0 を受理（03:06 JST）。seed・カード・腕・判定は不変。

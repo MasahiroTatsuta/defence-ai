@@ -245,7 +245,7 @@ def select_opponent(card):
  third=third.replace('<=8*1024**2','<=4*1024**2')
  assert third.count('op_module')==2 and 's1_worker.py' in third and 'd1_replay.py' in third and 's1_check.py' in third and 'timing.json' in third and 'opponent_binding.json' in third
  fourth=template('FOURTH').replace("state['status']='complete_pending_api_recovery'","save(OUT/'job_timing.json',dict(notebook_wall_seconds=time.monotonic()-STARTED))\nstate['status']='complete_pending_api_recovery'")
- actual=read(SPR_ACTUAL);assert sha(HERE/actual['name'])==actual['zip_sha256'] and (HERE/actual['name']).stat().st_size==actual['bytes'] and actual['members_sha256']==fixed['SPR']['arms']['LCD']['members_sha256']
+ actual=read(SPR_ACTUAL);assert sha(HERE/actual['name'])==actual['zip_sha256'] and (HERE/actual['name']).stat().st_size==actual['bytes'] and actual['members_sha256']==fixed['SPR']['arms']['SPR']['members_sha256']
  payload=dict(JOB=job,ACTUAL=actual,CLOCK=read(HERE/'clock.json'),SOURCE=base,FIXED=fixed,OPPONENTS_SPEC=opp,EXTENSION=read(ROOT/'experiments/2026-11-06_v120-resource-performance/extension_spec.json'),
   HELPER_B64=base64.b64encode((HERE/'spr_helpers.zip').read_bytes()).decode(),LC_B64=base64.b64encode((HERE/'spr_source.zip').read_bytes()).decode())
  packed=base64.b64encode(gzip.compress(json.dumps(payload).encode(),mtime=0)).decode()

@@ -4933,3 +4933,8 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 - SPR 先頭job serial 1（spx1、12/13 19:18 JST）が「Maximum batch CPU session count of 5 reached.」で拒否され、一覧の匿名行が5つに。12/13 22:20 JST 以降、LCD追試（10/20 job 完了）と SPR が5枠とも実行中と数えて止まった（約1時間45分、動いていた job 0）。
 - ユーザー確認「実行中0件」で `anonymous_idle_addendum_20261214.json`（ちょうど5つは空き、6つ以上は実行中）と restart_policy の ADDENDUM3・テストを足し、両 controller を入れ直した。LCD confirmation_10（ldy11）と SPR exploration_0 serial 2（spx2、再試行 1/2）が受理。spx1 は never_created_rejected_by_platform。コード・seed・判定は不変。
 - 12/11 から残っていた e2c19（拒否済み）の follow プロセスも止めた。
+
+## 2026-12-14 03時 JST SPR 先頭job：Host 検査の目標点の許容を直して受理 → SPR実ZIP7 を凍結・起動
+
+- spx2（44試合完走、Kaggle 側の検査は合格）が Host 検査で2試合1行ずつ、目標点の完全一致だけで不合格（Linux と macOS の丸め、最下位1桁 約1.5e-11 m）。S2 探索（11/17）の前例どおり Host 側の照合を座標ごとに相対1e-9へ直し、回帰検査を足して同じ回収物を再検査 → 44試合合格（関門・仕組みの確認も満たす）。Kaggle へ送る helpers zip・seed・判定は不変。[incidents](../experiments/2026-12-13_spr-screen/incidents.md)。
+- 前段がそろったので SPR実ZIP7（seed 28396001〜007、slug defence-ai-spz、期限 12/17 23:59）を凍結・起動。凍結前の test_projection が build.py の写し残り（候補の腕を 'LCD' で引いていた）を見つけて直した。

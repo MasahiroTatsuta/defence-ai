@@ -10,6 +10,8 @@ EVF の control の行）に通す。deploy が実際に使った方位・pitch�
   turn の番号（S1 と同じ nearest）、pitch（s3_reference.decide_hold。race で上昇の遅れの間〈hr_reference.climb_ready が False〉は高度10,000m未満なら変えない）。
 - 最後の行動の turn・pitch が記録の applied_turn・applied_pitch と同じで、変えた行では decision['applied_turn'] もそれ。"""
 import copy,math
+# 12/14 Host 側だけ：目標点は完全一致→相対1e-9（Kaggle〈Linux〉と Host〈macOS〉の三角関数の丸めで最下位1桁〈約1.5e-11 m〉ずれた2試合、incidents.md）。
+# Kaggle へ送る spr_helpers.zip の写しは完全一致のまま（凍結の bytes を変えない）。
 from collections import Counter
 import spr_reference as spr
 import s3_reference as s3
@@ -67,7 +69,7 @@ class SprCheck:
             mine=[f for f in s['friends'] if f['name']==own_name];assert len(mine)==1
             own_p=tuple(float(x) for x in mine[0]['p']);own_v=tuple(float(x) for x in mine[0]['v'])
             target=tuple(float(x) for x in second['target']);dist=math.hypot(target[0]-own_p[0],target[1]-own_p[1])
-            assert rec['target']==list(target) and abs(rec['target_distance']-dist)<=1e-6*max(1.,dist) and abs(angle(rec['bearing']-second['bearing']))<2e-12
+            assert len(rec['target'])==len(target)==2 and all(math.isfinite(a) and abs(a-b)<=1e-9*max(1.,abs(b)) for a,b in zip(rec['target'],target)) and abs(rec['target_distance']-dist)<=1e-6*max(1.,dist) and abs(angle(rec['bearing']-second['bearing']))<2e-12
             threats=spr.threat_tracks(own_p,[(tuple(p),tuple(v)) for p,v in s['enemies']],is_escort_track)
             avoid=spr.choose_offset(own_p,own_v,float(second['bearing']),dist,threats)
             assert rec['threats']==len(threats) and rec['offset_deg']==avoid['offset_deg'] and rec['avoid_reason']==avoid['reason'],(s['t'],rec,avoid)
