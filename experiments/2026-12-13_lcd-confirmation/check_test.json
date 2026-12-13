@@ -1,0 +1,164 @@
+{
+  "lc": [
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Red_LC_normal",
+      "opponent": "BMR",
+      "records": 740,
+      "bytes": 538249
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Red_LC_normal",
+      "opponent": "B26",
+      "records": 648,
+      "bytes": 620806
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Red_LC_normal",
+      "opponent": "A25",
+      "records": 522,
+      "bytes": 610673
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Red_LC_normal",
+      "opponent": "HS3",
+      "records": 860,
+      "bytes": 748234
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Red_LC_normal",
+      "opponent": "HK2",
+      "records": 492,
+      "bytes": 486576
+    }
+  ],
+  "lcd": [
+    {
+      "case": "exploration_J00_U00_G_S_BMR_Red_LCR_normal",
+      "opponent": "BMR",
+      "records": 740,
+      "bytes": 551422,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 7,
+      "hr_gated_rows": 0,
+      "hr_hold_applied": 0,
+      "hr_hold_delayed": 0,
+      "hr_hold_changed": 0,
+      "hr_high_limit_rows": 0,
+      "counts": {}
+    },
+    {
+      "case": "exploration_J00_U00_G_S_B26_Blue_LCR_normal",
+      "opponent": "B26",
+      "records": 558,
+      "bytes": 588527,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 0,
+      "hr_gated_rows": 0,
+      "hr_hold_applied": 0,
+      "hr_hold_delayed": 0,
+      "hr_hold_changed": 0,
+      "hr_high_limit_rows": 0,
+      "counts": {}
+    },
+    {
+      "case": "exploration_J00_U00_G_S_A25_Red_LCR_normal",
+      "opponent": "A25",
+      "records": 522,
+      "bytes": 620567,
+      "hg_triggered": false,
+      "g2_applied": 0,
+      "hg_l1_early_applied": 0,
+      "pd_applied": 10,
+      "hr_gated_rows": 0,
+      "hr_hold_applied": 0,
+      "hr_hold_delayed": 0,
+      "hr_hold_changed": 0,
+      "hr_high_limit_rows": 0,
+      "counts": {}
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HS3_Blue_LCR_normal",
+      "opponent": "HS3",
+      "records": 481,
+      "bytes": 548534,
+      "hg_triggered": true,
+      "g2_applied": 73,
+      "hg_l1_early_applied": 57,
+      "pd_applied": 0,
+      "hr_gated_rows": 253,
+      "hr_hold_applied": 109,
+      "hr_hold_delayed": 16,
+      "hr_hold_changed": 104,
+      "hr_high_limit_rows": 118,
+      "counts": {
+        "delayed": 16,
+        "delayed_changed": 14,
+        "delayed_59": 0,
+        "hold": 109,
+        "hold_changed": 104,
+        "hold_at_60": 1,
+        "hold_after_240": 58,
+        "pitch_rewritten": 14
+      }
+    },
+    {
+      "case": "exploration_J00_U00_G_S_HK2_Blue_LCR_normal",
+      "opponent": "HK2",
+      "records": 353,
+      "bytes": 453762,
+      "hg_triggered": true,
+      "g2_applied": 41,
+      "hg_l1_early_applied": 26,
+      "pd_applied": 0,
+      "hr_gated_rows": 121,
+      "hr_hold_applied": 28,
+      "hr_hold_delayed": 14,
+      "hr_hold_changed": 25,
+      "hr_high_limit_rows": 18,
+      "counts": {
+        "delayed": 14,
+        "delayed_changed": 12,
+        "delayed_59": 0,
+        "hold": 28,
+        "hold_changed": 25,
+        "hold_at_60": 1,
+        "pitch_rewritten": 12
+      }
+    }
+  ],
+  "rejections": {
+    "opponent bytes changed": "AssertionError: ('exploration_J00_U00_G_S_HS3_Blue_LCR_normal', 'opponent bytes')",
+    "HS3 record as HK2": "AssertionError: ('exploration_J00_U00_G_S_HS3_Blue_LCR_normal', 'opponent bytes')",
+    "LC record as LCD": "Violation: hg record missing in the LCD arm (t=0.0 own='Red/RedF4')",
+    "LCD record as LC": "AssertionError: ",
+    "LCR rows without the delay (old s1_check.json)": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': True, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=171.0 own='Blue/BlueF3')",
+    "climb inside the delay (old s1_check.json)": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': True, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=171.0 own='Blue/BlueF3')",
+    "climb delay after 60 s (old s1_check.json)": "Violation: HR(a) record differs from the pure reference: {'applied': False, 'nn_pitch': 0, 'applied_pitch': 0, 'altitude': 8206.963983470361, 'command_deg': None, 'reason': 'climb delay'} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=231.0 own='B",
+    "pitch changed in the delay (old s1_check.json)": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': False, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': None, 'reason': 'climb delay'} (t=171.0 own='Blue/BlueF3')",
+    "hg trigger time (old s1_check.json)": "Violation: hr gate differs from the pure reference: {'gated': True, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 172.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=171.0 own='Blue/BlueF4')",
+    "hr gate flipped (old s1_check.json)": "Violation: hr gate differs from the pure reference: {'gated': False, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=171.0 own='Blue/BlueF4')",
+    "hr record removed (old s1_check.json)": "Violation: hr record missing in the LCD arm (t=171.0 own='Blue/BlueF4')"
+  },
+  "rule_check_rejections": {
+    "LCR rows without the delay": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': True, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=171.0 own='Blue/BlueF3')",
+    "climb inside the delay": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': True, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=171.0 own='Blue/BlueF3')",
+    "climb delay after 60 s": "Violation: HR(a) record differs from the pure reference: {'applied': False, 'nn_pitch': 0, 'applied_pitch': 0, 'altitude': 8206.963983470361, 'command_deg': None, 'reason': 'climb delay'} vs {'applied': True, 'applied_pitch': 7, 'command_deg': 10.0, 'reason': 'striker altitude hold'} (t=231.0 own='B",
+    "pitch changed in the delay": "Violation: HR(a) before the climb delay must keep the pitch: {'applied': False, 'nn_pitch': 6, 'applied_pitch': 7, 'altitude': 2790.825474435475, 'command_deg': None, 'reason': 'climb delay'} (t=171.0 own='Blue/BlueF3')",
+    "hg trigger time": "Violation: hr gate differs from the pure reference: {'gated': True, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 172.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=171.0 own='Blue/BlueF4')",
+    "hr gate flipped": "Violation: hr gate differs from the pure reference: {'gated': False, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} vs {'gated': True, 'trigger_time': 171.0, 'deadline': 240.0, 'reason': 'trigger by the deadline'} (t=171.0 own='Blue/BlueF4')",
+    "hr record removed": "Violation: hr record missing in the LCD arm (t=171.0 own='Blue/BlueF4')"
+  },
+  "hunter_pins": {
+    "HS3": true,
+    "HK2": true,
+    "BMR": true,
+    "B26": true,
+    "A25": true
+  },
+  "status": "passed",
+  "source_cases": "experiments/2026-12-11_lcr-exploration"
+}
