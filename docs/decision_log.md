@@ -4944,3 +4944,7 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 - 03:20 JST に LCD（ldy19）と SPR（spx3）が8秒差でPOSTし、spx3 が5件上限で拒否。匿名行6つで、LCD の最後の job・SPR の試験・SPR実ZIP7 が約半日止まった。
 - ユーザー回答「0件・今後も一般化」：`anonymous_idle_general_20261214.json` と restart_policy を直し（テスト合格、実一覧6行で空き）、拒否のたびの確認を不要にした。
 - 競合を避けて LCD（ldy20）と SPR実ZIP7（spz1）だけ先に再開。SPR の試験は SPR実ZIP7 の2 job 目のPOSTの後に再開（再試行は残り1）。
+
+## 2026-12-14 16時 JST SPR実ZIP7 合格
+
+- 提出用ZIP（SHA 93a1b595…）の7戦：error0、1手の最大 .751秒、RSS 1.13GB。SPR の段は7戦とも働いた（変更行980）。`export.py` で submissions/・Desktop へ書き出し。投稿はユーザー判断（方針：試験の結果にかかわらず提出してよい）。[結果](../experiments/2026-12-13_spr-zip7/result.md)。

@@ -1,6 +1,6 @@
 # 現在地・再開手順
 
-更新: 2026-12-14 15:40 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
+更新: 2026-12-14 16:05 JST。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
 - 公開2枠（ユーザーが投稿・操作）：12/13 までに ①L2 → **LCR** に替わり、**①LCR ②LC**（12/13 16:12 の回収で LCR 1647.40・5勝3敗、LC 1648.23・20勝18敗、[結果](../experiments/2026-12-13_public-compare-lcr/result.md)）。LCR が30戦たまったら同じ期間の LC と比べる。
@@ -33,7 +33,7 @@
 | [LCD探索](../experiments/2026-12-13_lcd-exploration/result.md)（LC 対 LCD＝LCR＋上昇の遅れ60秒、seed 28381001〜030、期限12/14 23:59） | 12/13 12:41 完了 **`superior`**（M +.0381, t 2.72。速攻型 42→70勝/120、相手の命中は減った）。[設計](../experiments/2026-12-13_lcd-design/design.md)・[診断](../experiments/2026-12-13_lcr-diagnostic/README.md) | LCD追試へ |
 | [LCD追試](../experiments/2026-12-13_lcd-confirmation/README.md)（seed 28382001〜040、slug `defence-ai-ldy`、期限12/16 23:59） | 12/13 12:47 に凍結・起動。12/14 00:05 時点 10/20 job 完了（12/13 22:20〜12/14 00:05 は匿名行5つで停止→addendum3 で再開、[incidents](../experiments/2026-12-13_lcd-confirmation/incidents.md)） | 通れば LCD実ZIP7（seed 28386001〜007、期限12/17 23:59）。[実ZIP7 の dir](../experiments/2026-12-13_lcd-zip7/README.md) は準備済み・未凍結（提出用ZIP SHA 331fbedb…、凍結の手順は README） |
 | [SPR の試験](../experiments/2026-12-13_spr-screen/README.md)（LC 対 SPR＝LCD＋突破役の先行、seed 28391001〜030、slug `defence-ai-spx`、期限12/16 12:00） | 12/13 17:30 に凍結・起動。[設計](../experiments/2026-12-13_spr-design/design.md)・[診断](../experiments/2026-12-13_bold-diagnostic/)。大きく狙う案（ユーザー 12/13「爆死覚悟で」）で判定は参考。先頭job は serial 1（spx1）が Kaggle に拒否され、12/14 00:05 に serial 2（spx2）が受理。Host 検査の目標点の許容を直して 03:06 に先頭jobを受理、残り14 job 実行中（[incidents](../experiments/2026-12-13_spr-screen/incidents.md)） | 試験の判定（参考）。追試用 seed 28392001〜040 は予約だけ |
-| [SPR実ZIP7](../experiments/2026-12-13_spr-zip7/README.md)（`learnerr0_spr_v120_20261213_candidate.zip` SHA 93a1b595…、seed 28396001〜007、slug `defence-ai-spz`、期限12/17 23:59） | 12/14 03:10 に凍結・起動。匿名行6つで半日止まり、15:3x に actual_ZIP_0（spz1）受理 | 合格なら `python3 -B export.py`（提出するかはユーザー） |
+| [SPR実ZIP7](../experiments/2026-12-13_spr-zip7/README.md)（`learnerr0_spr_v120_20261213_candidate.zip` SHA 93a1b595…、seed 28396001〜007、slug `defence-ai-spz`、期限12/17 23:59） | 12/14 15:58 完了 **`actual_ZIP7_passed`**（7戦 error0、最大1手 .751秒、RSS 1.13GB、SPR は7戦とも働いた）。`submissions/learnerr0_spr_v120_20261213_experimental.zip`（[結果](../experiments/2026-12-13_spr-zip7/result.md)） | 公開枠の案（投稿はユーザー） |
 
 - **見張り** `tools/controller_supervisor.py`（nohup で切り離し、ログ `experiments/2026-12-06_api-429/supervisor.log`）：一覧APIの失敗で止まった controller を300秒後に再開し、12/08 10:44 から RC・PD2・E2C・EVFC を同時に動かす（E2C・EVFC は slot_gate で一覧の呼び出しを減らす、[429の記録](../experiments/2026-12-06_api-429/README.md)）。**止めるときは `kill <pid>`**（タスクの停止は子の controller まで止める）。**止まっていたら**（repo root）：
   `nohup python3 -B tools/controller_supervisor.py --restart 2026-12-13_lcd-confirmation 2026-12-13_spr-screen 2026-12-13_spr-zip7 --compact 2026-12-13_lcd-confirmation 2026-12-13_spr-screen 2026-12-13_spr-zip7 --backoff 300 --max-per-hour 6 >> experiments/2026-12-06_api-429/supervisor.log 2>&1 < /dev/null &`（12/14 03時から LCD追試・SPR の試験・SPR実ZIP7 を見る。controller の起動と同時に立てると state.json が無くて止まるので、controller の受理の後に立てる）
@@ -45,7 +45,7 @@
 
 ## 次の作業
 1. **LCD を見届ける**：探索は superior。追試の判定 → 通れば実ZIP7。controller と見張りに任せ、完了・停止で記録する。
-1a. **SPR（大きく狙う最後の案）を見届ける**：試験の先頭jobは受理、SPR実ZIP7 は凍結・起動済み。実ZIP7 の合格で提出可能な形になる。最終の候補は LC・LCR・LCD・SPR を同じ物差し（土台 LC の M）と公開の成績で選ぶ（凍結 12/18 12:00）。
+1a. **SPR（大きく狙う最後の案）**：実ZIP7 合格で提出可能（`submissions/learnerr0_spr_v120_20261213_experimental.zip`）。試験660（参考）の判定を見届ける。最終の候補は LC・LCR・LCD・SPR を同じ物差し（土台 LC の M）と公開の成績で選ぶ（凍結 12/18 12:00）。
 1b. **LCR の公開比較**（投稿はユーザー）：提案は ①L2 → LCR（①LCR ②LC）。
 2. 公開パッチ回収（①L2 ②LC。12/12 15:52 で LC 13勝15敗・L2 同じ期間 11勝13敗1分、ほぼ同じ）。
 

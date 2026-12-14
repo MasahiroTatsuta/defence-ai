@@ -119,3 +119,5 @@
 2026-12 LC（L2＋E2・EVF・PD・RC）: 探索660 superior（M +.068）・独立追試880 superior（M +.0505）、v1.2.0実ZIP7戦合格、learnerr0_lc_v120_20261210_experimental.zip、SHA 27f0919d95baf153a5022017bd161145de480430a912ccce386c4b05c12fc525、4677309bytes/33flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。
 
 2026-12 LCR（LC＋HG＋HR）: 探索660 noninferior（M +.0139）・独立追試880 noninferior（M +.0133、速攻型 62→86勝/160）、v1.2.0実ZIP7戦合格、learnerr0_lcr_v120_20261212_experimental.zip、SHA 14f6caec59e383fed5c129b26125622bcd93c4ff33a23944a2a8d7ba6b64e49d、4697143bytes/35flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。
+
+2026-12 SPR（LCD＋突破役の先行：最初から高く速く・高く速い相手を避ける、大きく狙う案）: 試験660 試験の判定はまだ、v1.2.0実ZIP7戦合格、learnerr0_spr_v120_20261213_experimental.zip、SHA 93a1b595721b4ed77c28f2fc9d64f0ec7ffa8b331689ee1845fb1963a9ee1a32、4715193bytes/36flat。提出するかはユーザー判断。競技投稿は未実施（投稿はユーザー）。
