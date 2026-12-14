@@ -41,6 +41,15 @@ with tempfile.TemporaryDirectory() as d:
  try:p.anonymous_idle([ghost]*5);raise AssertionError('invalid addendum3 accepted')
  except ValueError:pass
  (p.HERE/p.ADDENDUM3).unlink()
+ # 12/14 一般化：記録があれば、一度も実行されていない印の匿名行は何個でも空き。別の形が1つでもあれば実行中、記録が不正なら拒否
+ assert not p.anonymous_idle([ghost]*6)
+ save(p.HERE/p.GENERAL,{'schema':'pmix-anonymous-idle-general-v1','user_confirmed_running':[],'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ assert p.anonymous_idle([ghost]*6) and p.anonymous_idle([ghost]*9) and p.anonymous_idle([])
+ assert not p.anonymous_idle([ghost]*6+[dict(ghost,lastRunTime='2026-12-14T00:00:00Z')]) and not p.anonymous_idle([ghost]*6+[dict(ghost,hasEnableGpu=True)])
+ save(p.HERE/p.GENERAL,{'schema':'pmix-anonymous-idle-general-v1','user_confirmed_running':['x'],'never_run_sentinel':'2010-04-01T00:00:00Z'})
+ try:p.anonymous_idle([ghost]*6);raise AssertionError('invalid general record accepted')
+ except ValueError:pass
+ (p.HERE/p.GENERAL).unlink()
  ledger={'bookings':[{'execution':str(p.HERE/'runs'/p.NAMES[0]/'job01/execution.json')},{'execution':str(p.HERE/'runs/new_gpu/job01/execution.json')}]}
  assert len(p.accounted_bookings(ledger))==1
  a=p.HERE/'runs'/p.NAMES[0];save(a/'job01/request.json',{'enableGpu':True})

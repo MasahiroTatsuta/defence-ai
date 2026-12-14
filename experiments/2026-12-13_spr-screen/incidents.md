@@ -13,3 +13,11 @@
 - spx2 は Kaggle 上で44試合とも完走し（Kaggle 側の s1_check は合格）、全原票856ファイル 29.4MB を回収。Host の検査で SPR の22試合のうち2試合（HK2 Red t=627、BMR Blue t=357）の1行ずつが `spr_verify.row()` の目標点の完全一致で止まった。ずれは x か y の最下位1桁（約1.5e-11 m、Kaggle〈Linux〉と Host〈macOS〉の三角関数の丸め）。距離（相対1e-6）・方位（2e-12）・ほかの全項目は一致。
 - 2試合とも、試合でも方策でもない計測器の照合値なので、11/17 S2探索の前例と同じく Host 側の照合だけを「座標ごとに相対1e-9」（実測のずれの約1万倍、1 mm のずれは拒否）に直し、回帰検査 `test_target_tolerance.py` を足した。Kaggle へ送る `spr_helpers.zip` は変えない（残りの job も凍結の bytes のまま）。
 - 同じ回収物を検査し直して44試合とも `all_raw_independently_verified`（先頭jobの関門〈4因子・仕組みの確認 (a)〜(d)〉を満たす）。失敗した票は `runs/exploration_0_02/recovery_done_target_exact.json`、停止時の error/state は `live/halt_20261214T0300/`。`release.json` の amendments に前後の SHA を記録し、files_sha256 の `helpers/spr_verify.py` を新しい SHA にした。controller を入れ直して exploration_0 を受理（03:06 JST）。seed・カード・腕・判定は不変。
+
+## 12/14 03:20〜15:30 JST exploration_1 serial 1（spx3）の拒否 → 匿名行6つで全 controller が停止
+
+- 03:20:25 UTC+9 に LCD confirmation_18（ldy19）、8秒後に exploration_1（spx3）をPOST。最後の1枠を両方が空きと数え（ldy19 の post_once.lock は spx3 の手元の数えの後に書かれ、一覧にもまだ出ていなかった）、spx3 は「Maximum batch CPU session count of 5 reached.」で拒否（kernelId 0）。
+- 拒否の跡で匿名行が6つになり、LCD の19 job 目の回収後は LCD・SPR・SPR実ZIP7 がすべて満杯と数えて停止（約半日、動いていた job 0）。
+- 12/14 15時台 ユーザー回答「0件・今後も一般化」→ `experiments/2026-11-02_pmix-live-backend/anonymous_idle_general_20261214.json`（一度も実行されていない印の匿名行は数に関係なく空き。別の形が1つでもあれば従来どおり）と restart_policy・テストを足した。
+- 同時POSTの競合を避けるため、SPR の試験の controller は止めたまま、LCD（confirmation_19 → ldy20 受理）と SPR実ZIP7（actual_ZIP_0 → spz1 受理）だけを先に入れ直した。再試行の残りは exploration_1 の出し直しで使い切るので、SPR実ZIP7 の2 job 目のPOSTの後に SPR を再開する（再開すると300秒規則で exploration_1 serial 2 を出す）。spx3 は serial 2 の受理後に never_created_rejected_by_platform として閉じる。
+- 停止前の state は `live/state_before_restart_20261214T1530.json`。コード・seed・判定は不変。

@@ -51,6 +51,7 @@ ADDENDUM='anonymous_idle_addendum_20261208.json'
 ADDENDUM2='anonymous_idle_addendum_20261209.json'
 ADDENDUM3='anonymous_idle_addendum_20261214.json'
 # ユーザーが確かめた「実行中の件数」と、そのとき一覧にあった匿名行の数（どれも一度も実行されていない印）
+GENERAL='anonymous_idle_general_20261214.json'   # 12/14 ユーザー「今後も一般化」：一度も実行されていない印の匿名行は数に関係なく空き
 ADDENDA={ADDENDUM:(['defence-ai-pdy13','defence-ai-pdy14'],3),ADDENDUM2:(['defence-ai-lcy1'],4),ADDENDUM3:([],5)}
 
 def anonymous_addenda(root=None):
@@ -76,4 +77,10 @@ def anonymous_idle(rows,root=None,*,receipt=None):
  empty=[x for x in rows if x.get('id')==0 and x.get('ref')=='' and x.get('currentVersionNumber')==0]
  if not all(x.get('hasEnableGpu') is False and x.get('hasCurrentVersionNumber') is False and x.get('hasEnableTpu') is False for x in empty):return False
  if len(empty)==p.get('anonymous_idle_count'):return True
+ ghosts=all(x.get('title')=='[Private Notebook]' and x.get('lastRunTime')=='2010-04-01T00:00:00Z' for x in empty)
+ g=(Path(root) if root is not None else HERE)/GENERAL
+ if g.exists():
+  a=read(g)
+  if a.get('schema')!='pmix-anonymous-idle-general-v1' or a.get('user_confirmed_running')!=[] or a.get('never_run_sentinel')!='2010-04-01T00:00:00Z':raise ValueError('invalid general anonymous idle record')
+  if ghosts:return True
  return any(len(empty)==a['anonymous_idle_count'] and all(x.get('title')=='[Private Notebook]' and x.get('lastRunTime')==a['never_run_sentinel'] for x in empty) for a in anonymous_addenda(root))

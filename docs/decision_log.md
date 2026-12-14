@@ -4938,3 +4938,9 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 
 - spx2（44試合完走、Kaggle 側の検査は合格）が Host 検査で2試合1行ずつ、目標点の完全一致だけで不合格（Linux と macOS の丸め、最下位1桁 約1.5e-11 m）。S2 探索（11/17）の前例どおり Host 側の照合を座標ごとに相対1e-9へ直し、回帰検査を足して同じ回収物を再検査 → 44試合合格（関門・仕組みの確認も満たす）。Kaggle へ送る helpers zip・seed・判定は不変。[incidents](../experiments/2026-12-13_spr-screen/incidents.md)。
 - 前段がそろったので SPR実ZIP7（seed 28396001〜007、slug defence-ai-spz、期限 12/17 23:59）を凍結・起動。凍結前の test_projection が build.py の写し残り（候補の腕を 'LCD' で引いていた）を見つけて直した。
+
+## 2026-12-14 15時台 JST 匿名行6つで半日停止 → 「一度も実行されていない匿名行は空き」に一般化
+
+- 03:20 JST に LCD（ldy19）と SPR（spx3）が8秒差でPOSTし、spx3 が5件上限で拒否。匿名行6つで、LCD の最後の job・SPR の試験・SPR実ZIP7 が約半日止まった。
+- ユーザー回答「0件・今後も一般化」：`anonymous_idle_general_20261214.json` と restart_policy を直し（テスト合格、実一覧6行で空き）、拒否のたびの確認を不要にした。
+- 競合を避けて LCD（ldy20）と SPR実ZIP7（spz1）だけ先に再開。SPR の試験は SPR実ZIP7 の2 job 目のPOSTの後に再開（再試行は残り1）。
