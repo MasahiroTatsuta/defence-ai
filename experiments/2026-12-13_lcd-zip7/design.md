@@ -1,6 +1,6 @@
 # LCD 実ZIP7 設計（2026-12-13、初回POST前に固定）
 
-[LC実ZIP7](../2026-12-10_lc-zip7/design.md)と同じ作法・同じ合否。前提：LCD探索660 `superior`（M +.0381、速攻型 42→70勝/120、[探索の結果](../2026-12-13_lcd-exploration/result.md)）と、LCD独立追試880 の最終の判定が `superior` か `noninferior`（[追試の結果](../2026-12-13_lcd-confirmation/result.md)）。強さの測定ではない（得点は診断のみ、性能標本へ加算しない）。
+[LC実ZIP7](../2026-12-10_lc-zip7/design.md)と同じ作法・同じ合否。前提：LCD探索660 `superior`（M +.0381、速攻型 42→70勝/120、[探索の結果](../2026-12-13_lcd-exploration/result.md)）と、LCD独立追試880 `superior`（M +.0267、t 3.10、速攻型 68→97勝/160）で最終 `superior`（[追試の結果](../2026-12-13_lcd-confirmation/result.md)）。強さの測定ではない（得点は診断のみ、性能標本へ加算しない）。
 
 ## 1. 目的
 **実際に提出するZIPそのもの**（`learnerr0_lcd_v120_20261213_candidate.zip`、`actual_zip.json`、35 flat）が、評価条件（v1.2.0・CPU・オフライン・行動3秒・メモリ7.5GiB）で、探索・追試にない相手（H4・BenchMark・C0・自己対戦）にも最後まで動くことを確かめる。

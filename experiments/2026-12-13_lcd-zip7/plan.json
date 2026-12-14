@@ -1,0 +1,125 @@
+{
+ "status": "prepared_LCD_actual_ZIP7",
+ "jobs": [
+  {
+   "id": "actual_ZIP_0",
+   "index": 0,
+   "requires": [],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z0_H4_Red_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z0",
+     "opponent": "H4",
+     "color": "Red",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386001
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  },
+  {
+   "id": "actual_ZIP_1",
+   "index": 1,
+   "requires": [
+    "actual_ZIP_0"
+   ],
+   "cards": [
+    {
+     "card_id": "actual_ZIP_Z1_H4_Blue_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z1",
+     "opponent": "H4",
+     "color": "Blue",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386002
+    },
+    {
+     "card_id": "actual_ZIP_Z2_BenchMark_Red_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z2",
+     "opponent": "BenchMark",
+     "color": "Red",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386003
+    },
+    {
+     "card_id": "actual_ZIP_Z3_BenchMark_Blue_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z3",
+     "opponent": "BenchMark",
+     "color": "Blue",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386004
+    },
+    {
+     "card_id": "actual_ZIP_Z4_C0_Red_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z4",
+     "opponent": "C0",
+     "color": "Red",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386005
+    },
+    {
+     "card_id": "actual_ZIP_Z5_C0_Blue_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z5",
+     "opponent": "C0",
+     "color": "Blue",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386006
+    },
+    {
+     "card_id": "actual_ZIP_Z6_self_Red_LCD_normal",
+     "phase": "actual_ZIP",
+     "block": "Z",
+     "seed_slot": "Z6",
+     "opponent": "self",
+     "color": "Red",
+     "variant": "LCD",
+     "mode": "normal",
+     "seed": 28386007
+    }
+   ],
+   "phase": "actual_ZIP",
+   "session_seconds": 10800,
+   "all_raw_cap_bytes": 62914560,
+   "output_cap_bytes": 61865984,
+   "replay_seconds_each": 600
+  }
+ ],
+ "matches": 7,
+ "max_parallel": 5,
+ "max_retries": 1,
+ "completion_status": "LCD_actual_ZIP7_all_recovered_verified",
+ "lcd_seed_binding_SHA256": "933b5aa6a73f16b66c296db27e27fe5af24ee61a08600bc08d615d9e075158a7",
+ "actual_zip_SHA256": "331fbedbddeff978c1540eb25d78f44fbedb69c171d633eb58e1cce57a6bdf9f",
+ "previous_gate": {
+  "path": "experiments/2026-12-13_lcd-confirmation/analysis.json",
+  "SHA256": "fc0e1b960d59935f4d777f21dc1473553be4f13f53f799fb1fc34f274df55acb",
+  "value": "superior"
+ },
+ "exploration_gate": {
+  "path": "experiments/2026-12-13_lcd-exploration/analysis.json",
+  "SHA256": "85b834cc461be1a912ac716469becbc7377512fc7a2e171a20c7d9d1f8dcee24",
+  "value": "superior"
+ },
+ "criterion": "analyze.py (design.md section 2, fixed before first POST)"
+}

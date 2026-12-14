@@ -4948,3 +4948,9 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 ## 2026-12-14 16時 JST SPR実ZIP7 合格
 
 - 提出用ZIP（SHA 93a1b595…）の7戦：error0、1手の最大 .751秒、RSS 1.13GB。SPR の段は7戦とも働いた（変更行980）。`export.py` で submissions/・Desktop へ書き出し。投稿はユーザー判断（方針：試験の結果にかかわらず提出してよい）。[結果](../experiments/2026-12-13_spr-zip7/result.md)。
+
+## 2026-12-14 18時 JST LCD追試 superior → LCD実ZIP7 凍結・起動
+
+- LCD独立追試880：M +.0267（SE .0086、t 3.10）`superior`、歯止め6つ・仕組みの確認4つとも満たす。速攻型 68→97勝/160、BMR・B26・A25 は LC とほぼ同じ。探索 `superior` と合わせて最終 `superior`。[結果](../experiments/2026-12-13_lcd-confirmation/result.md)
+- README の手順どおり LCD実ZIP7 を凍結（plan・テスト4つ合格・release）して起動。
+- 公開の枠：ユーザーが SPR を投稿（16:55:55、最初の点 1673.35）し、②LC → SPR に替えた（①LCR ②SPR）。LCR は SPR の親なので、同じ期間で足した分だけの差を見る。
