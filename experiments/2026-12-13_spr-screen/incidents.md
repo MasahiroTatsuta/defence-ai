@@ -21,3 +21,4 @@
 - 12/14 15時台 ユーザー回答「0件・今後も一般化」→ `experiments/2026-11-02_pmix-live-backend/anonymous_idle_general_20261214.json`（一度も実行されていない印の匿名行は数に関係なく空き。別の形が1つでもあれば従来どおり）と restart_policy・テストを足した。
 - 同時POSTの競合を避けるため、SPR の試験の controller は止めたまま、LCD（confirmation_19 → ldy20 受理）と SPR実ZIP7（actual_ZIP_0 → spz1 受理）だけを先に入れ直した。再試行の残りは exploration_1 の出し直しで使い切るので、SPR実ZIP7 の2 job 目のPOSTの後に SPR を再開する（再開すると300秒規則で exploration_1 serial 2 を出す）。spx3 は serial 2 の受理後に never_created_rejected_by_platform として閉じる。
 - 停止前の state は `live/state_before_restart_20261214T1530.json`。コード・seed・判定は不変。
+- 15:32 JST SPR実ZIP7 の2 job 目（spz2）の受理を待って SPR の試験を再開。exploration_1 serial 2（spx4、再試行2/2）が受理し、spx3 を never_created_rejected_by_platform で閉じた。見張りも3つで立て直した。
