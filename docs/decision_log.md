@@ -4954,3 +4954,9 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 - LCD独立追試880：M +.0267（SE .0086、t 3.10）`superior`、歯止め6つ・仕組みの確認4つとも満たす。速攻型 68→97勝/160、BMR・B26・A25 は LC とほぼ同じ。探索 `superior` と合わせて最終 `superior`。[結果](../experiments/2026-12-13_lcd-confirmation/result.md)
 - README の手順どおり LCD実ZIP7 を凍結（plan・テスト4つ合格・release）して起動。
 - 公開の枠：ユーザーが SPR を投稿（16:55:55、最初の点 1673.35）し、②LC → SPR に替えた（①LCR ②SPR）。LCR は SPR の親なので、同じ期間で足した分だけの差を見る。
+
+## 2026-12-15 04時 JST LCD実ZIP7 合格
+
+- 提出用ZIP（SHA 331fbedb…）の7戦：error0、1手の最大 1.033秒、RSS 1.13GB。HG・HR は BenchMark Blue の1戦で働いた。`export.py` で submissions/・Desktop へ書き出し（log の行の LCR の数字の残りは手で直した）。投稿はユーザー判断。[結果](../experiments/2026-12-13_lcd-zip7/result.md)
+- ldz2 の拒否（5件上限の競合）を controller が見張り続け、19:32 に合格していた ldz3 の後も約9時間完了を書けなかった。前例どおり never_created として閉じた。
+- 手元の判定で最も確かなのは LCD（探索 +.038・追試 +.027 とも superior）。最終の候補は LC・LCR・LCD・SPR から、手元の M と公開の成績で選ぶ（凍結 12/18 12:00）。
