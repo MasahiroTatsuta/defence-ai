@@ -4960,3 +4960,10 @@ Source469は公開全原票8件715564bytesを回収検証。GPU470はCtrainの4�
 - 提出用ZIP（SHA 331fbedb…）の7戦：error0、1手の最大 1.033秒、RSS 1.13GB。HG・HR は BenchMark Blue の1戦で働いた。`export.py` で submissions/・Desktop へ書き出し（log の行の LCR の数字の残りは手で直した）。投稿はユーザー判断。[結果](../experiments/2026-12-13_lcd-zip7/result.md)
 - ldz2 の拒否（5件上限の競合）を controller が見張り続け、19:32 に合格していた ldz3 の後も約9時間完了を書けなかった。前例どおり never_created として閉じた。
 - 手元の判定で最も確かなのは LCD（探索 +.038・追試 +.027 とも superior）。最終の候補は LC・LCR・LCD・SPR から、手元の M と公開の成績で選ぶ（凍結 12/18 12:00）。
+
+## 2026-12-15 13時 JST SPR の試験 stop
+
+- SPR 試験660：M −.0118（SE .0189、t −0.62）`stop_SPR`。B26_A25 の歯止め −.044（t −2.88）。仕組みは4つとも働いた。HS3 23→39勝/60、HK2 30→32、BMR・B26・A25 で失点、H（SPR 対 LC）27勝33敗。突破役を前に出すと速攻型の一部には勝てるが、自機が多く落ちる。[結果](../experiments/2026-12-13_spr-screen/result.md)
+- 最後の job の回収が 665/851 で途切れ、lastRunTime の食い違いで controller が止まった。tools/refetch_interrupted.py で取り直し（bytes 全一致）、controller 自身の検査で合格。
+- 完了待ちの見張りの条件に「controller が止まった」を入れていなかったので9時間気づけなかった。以後の待ちは controller のプロセスが消えたことも条件に入れる。
+- 提案：公開の枠② SPR → LCD（手元の判定で最も確か、LCR の子なので同じ期間の LCR と比べると遅れの分だけの差を見られる）。

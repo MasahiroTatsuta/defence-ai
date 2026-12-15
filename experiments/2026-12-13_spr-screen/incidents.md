@@ -22,3 +22,9 @@
 - 同時POSTの競合を避けるため、SPR の試験の controller は止めたまま、LCD（confirmation_19 → ldy20 受理）と SPR実ZIP7（actual_ZIP_0 → spz1 受理）だけを先に入れ直した。再試行の残りは exploration_1 の出し直しで使い切るので、SPR実ZIP7 の2 job 目のPOSTの後に SPR を再開する（再開すると300秒規則で exploration_1 serial 2 を出す）。spx3 は serial 2 の受理後に never_created_rejected_by_platform として閉じる。
 - 停止前の state は `live/state_before_restart_20261214T1530.json`。コード・seed・判定は不変。
 - 15:32 JST SPR実ZIP7 の2 job 目（spz2）の受理を待って SPR の試験を再開。exploration_1 serial 2（spx4、再試行2/2）が受理し、spx3 を never_created_rejected_by_platform で閉じた。見張りも3つで立て直した。
+
+## 12/15 03:15 〜 13:26 JST exploration_14（spx17）の回収の途切れ
+
+- 03:09 に始まった原票の回収が 665/851 ファイルで途切れた（03:15）。04:17 の再開で、Kaggle の `lastRunTime` の食い違いにより `refuse overwrite of original API snapshot`（`recover.py` 48行）で止まり、controller は「未解決のエラー」で停止。見張りは自分で再開しない種類なので約9時間止まっていた（完了待ちの見張りの条件にこの停止が入っていなかった）。
+- 13:18 に前例（E2L exploration_13）どおり `tools/refetch_interrupted.py` で同じ版の851ファイルを別の置き場へ取り直し、途中の665ファイルと bytes 全一致を確かめて `recovered/files` に入れた（途中分は `recovered_interrupted_20261215T041843Z/`、照合は `interrupted_recovery_compare_20261215T041843Z.json`、止まったときの記録は `recovery_error_lastRunTime_20261215T041843Z.json`）。controller は止まっていたので、道具の一時停止の相手はダミーのプロセスにした。
+- controller を入れ直し、controller 自身の回収が記録・inventory・Host 独立検査を行って合格、13:26 に完了。
