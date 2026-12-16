@@ -123,3 +123,5 @@
 2026-12 SPR（LCD＋突破役の先行：最初から高く速く・高く速い相手を避ける、大きく狙う案）: 試験660 試験の判定はまだ、v1.2.0実ZIP7戦合格、learnerr0_spr_v120_20261213_experimental.zip、SHA 93a1b595721b4ed77c28f2fc9d64f0ec7ffa8b331689ee1845fb1963a9ee1a32、4715193bytes/36flat。12/14 16:55:55 JST にユーザーが投稿、最初の公開点 1673.35（公開の2枠は ①LCR ②LC のまま、SPR は枠に入れていない）。
 
 2026-12 LCD（LCR＋上昇の遅れ60秒＝LC＋HG＋HR＋遅れ）: 探索660 superior（M +.0381）・独立追試880 superior（M +.0267、速攻型 68→97勝/160）、v1.2.0実ZIP7戦合格、learnerr0_lcd_v120_20261213_experimental.zip、SHA 331fbedbddeff978c1540eb25d78f44fbedb69c171d633eb58e1cce57a6bdf9f、4699920bytes/35flat。公開比較・提出枠の候補（ユーザー判断）。競技投稿は未実施（投稿はユーザー）。※ export.py が書いた行は LCR の数字のまま（写したときの残り）だったので、12/15 に手で LCD の数字へ直した。
+
+2026-12-16 公開パッチ回収で、ユーザーが12/15に枠②を SPR → LCD（learnerr0_lcd_v120_20261213_experimental.zip）へ替えたことを確認（投稿時刻は未照合）。公開の2枠は ①LCR ②LCD。
