@@ -7,7 +7,7 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 - **公開の2枠（投稿はユーザー）：①LCR ②LCD**（12/13 に ①L2 → LCR、12/14 夕方に ②LC → SPR、12/15 に ②SPR → LCD）。12/17 21:57 の回収で、LCR は1649点（58戦で31勝27敗、.534）、LCD は1638点（38戦で19勝19敗）。両方が枠にあった 12/15 23:16 からの同じ期間は LCR 14勝16敗・LCD 12勝18敗で、差は 0.5 SE ほどで分けられません。どちらも1秒ごとに動く相手に負けが増えています（[回収](experiments/2026-12-16_public-compare-lcd/result.md)）。
 - **LCD の独立追試880 は `superior`**（12/14 18:12 完了、M +.027・t 3.10、速攻型 68→97勝/160、[結果](experiments/2026-12-13_lcd-confirmation/result.md)）。探索と合わせて最終 `superior`。**LCD実ZIP7 も 12/15 04:20 に合格**（7戦 error0、1手最大 1.03秒、RSS 1.13GB、[結果](experiments/2026-12-13_lcd-zip7/result.md)）。`submissions/learnerr0_lcd_v120_20261213_experimental.zip` として投稿できます。
 - **SPR の試験660 は `stop_SPR`**（12/15 13:26 完了、M −.012・t −0.62、[結果](experiments/2026-12-13_spr-screen/result.md)）。速攻型 HS3 には 23→39勝/60 と勝ちが増えましたが、突破役を前に出すぶん自機が多く落ち、BMR・B26・A25 と LC との直接対戦で点を失いました（B26・A25 の歯止めを満たさない）。実ZIP7 は合格済みで公開の枠②にありますが、手元では LC より上と言えません。
-- **最終の提出**：LC・LCR・LCD・SPR から、手元の判定（土台 LC との差 M）と公開の成績で、12/18 12:00 までに選びます。
+- **最終の提出の案（12/17）**：今の2枠 **①LCR ②LCD** をそのまま残し、1つなら LCD（[案と根拠](experiments/2026-12-17_final-selection/proposal.md)）。手元では LCD だけが2段とも LC より上（`superior`）、LCR は下回らない（`noninferior`）。公開の同じ期間では2つを分けられず、LC・SPR には今の2つより上と言える材料がありません。決めるのはユーザーで、凍結は 12/18 12:00 です。
 - 細かい状態と再開の手順は [HANDOFF](docs/HANDOFF.md) にあります。
 
 ## 測り方
