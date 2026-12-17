@@ -4,7 +4,7 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 
 ## 現在地（2026-12-14 16:05 JST）
 
-- **公開の2枠（投稿はユーザー）：①LCR ②LCD**（12/13 に ①L2 → LCR、12/14 夕方に ②LC → SPR、12/15 に ②SPR → LCD）。12/16 22:46 の回収で、LCR は1649点（43戦で26勝17敗、.605）、LCD は1640点（23戦で12勝11敗）。両方が枠にあった 12/15 23:16 からの同じ期間は LCR 9勝6敗・LCD 5勝10敗で、差は 2 SE に届きません（[回収](experiments/2026-12-16_public-compare-lcd/result.md)）。
+- **公開の2枠（投稿はユーザー）：①LCR ②LCD**（12/13 に ①L2 → LCR、12/14 夕方に ②LC → SPR、12/15 に ②SPR → LCD）。12/17 21:57 の回収で、LCR は1649点（58戦で31勝27敗、.534）、LCD は1638点（38戦で19勝19敗）。両方が枠にあった 12/15 23:16 からの同じ期間は LCR 14勝16敗・LCD 12勝18敗で、差は 0.5 SE ほどで分けられません。どちらも1秒ごとに動く相手に負けが増えています（[回収](experiments/2026-12-16_public-compare-lcd/result.md)）。
 - **LCD の独立追試880 は `superior`**（12/14 18:12 完了、M +.027・t 3.10、速攻型 68→97勝/160、[結果](experiments/2026-12-13_lcd-confirmation/result.md)）。探索と合わせて最終 `superior`。**LCD実ZIP7 も 12/15 04:20 に合格**（7戦 error0、1手最大 1.03秒、RSS 1.13GB、[結果](experiments/2026-12-13_lcd-zip7/result.md)）。`submissions/learnerr0_lcd_v120_20261213_experimental.zip` として投稿できます。
 - **SPR の試験660 は `stop_SPR`**（12/15 13:26 完了、M −.012・t −0.62、[結果](experiments/2026-12-13_spr-screen/result.md)）。速攻型 HS3 には 23→39勝/60 と勝ちが増えましたが、突破役を前に出すぶん自機が多く落ち、BMR・B26・A25 と LC との直接対戦で点を失いました（B26・A25 の歯止めを満たさない）。実ZIP7 は合格済みで公開の枠②にありますが、手元では LC より上と言えません。
 - **最終の提出**：LC・LCR・LCD・SPR から、手元の判定（土台 LC との差 M）と公開の成績で、12/18 12:00 までに選びます。
@@ -42,8 +42,8 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 |---|---|---|---|---|---|
 | G2H | S3G＋守り役を高度12,000mに保つ | S3G | `superior`（+.066 → +.089、[追試](experiments/2026-12-04_g2-confirmation/result.md)） | `learnerr0_g2h_v120_20261204_experimental.zip` | 1618（38戦で14勝24敗）→ 12/08 に枠から外す |
 | **LC** | L2＋E2・EVF・PD・RC（下の表の4つ） | L2 | `superior`（+.068 → +.051、[追試](experiments/2026-12-09_lc-confirmation/result.md)） | `learnerr0_lc_v120_20261210_experimental.zip` | 1643（33戦で16勝17敗） |
-| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 1649（43戦、12/16 22:46） |
-| **LCD** | LCR で、突破役が上がり始める時刻を60秒遅らせる | LC | `superior` → `superior`（+.038 → +.027。速攻型 68→97勝/160、[追試](experiments/2026-12-13_lcd-confirmation/result.md)） | 実ZIP7 合格（[結果](experiments/2026-12-13_lcd-zip7/result.md)）、`learnerr0_lcd_v120_20261213_experimental.zip` | 1640（23戦、12/16 22:46）。枠② |
+| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 1649（58戦、12/17 21:57） |
+| **LCD** | LCR で、突破役が上がり始める時刻を60秒遅らせる | LC | `superior` → `superior`（+.038 → +.027。速攻型 68→97勝/160、[追試](experiments/2026-12-13_lcd-confirmation/result.md)） | 実ZIP7 合格（[結果](experiments/2026-12-13_lcd-zip7/result.md)）、`learnerr0_lcd_v120_20261213_experimental.zip` | 1638（38戦、12/17 21:57）。枠② |
 | **SPR** | LCD＋突破役の先行（最初の200秒〈速攻型を見たら制限なし〉、突破役2機を高度12kmで相手護衛へ。高く速い相手とのすれ違いを最大45°横へ避ける） | LC | 試験660 `stop_SPR`（−.012、HS3 23→39勝/60 だが遅い相手で失点、[結果](experiments/2026-12-13_spr-screen/result.md)） | 実ZIP7 合格（[結果](experiments/2026-12-13_spr-zip7/result.md)）、`learnerr0_spr_v120_20261213_experimental.zip` | 1662（8戦、12/14 22:05）。12/15 に外した |
 
 LC にまとめた4つの規則（それぞれ L2 に1つだけ足して測った値）：

@@ -1,9 +1,9 @@
 # 現在地・再開手順
 
-更新: 2026-12-14 JST（公開パッチ回収）。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
+更新: 2026-12-17 JST（公開パッチ回収）。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
-- 公開2枠（ユーザーが投稿・操作）：12/13 に ①L2 → **LCR**、12/14 夕方に ②LC → SPR、12/15 に ②SPR → **LCD**。いまは **①LCR ②LCD**（12/16 22:46 の回収で LCR 1649.06・26勝17敗、LCD 1639.96・12勝11敗。12/15 23:16 からの同じ期間は LCR 9勝6敗・LCD 5勝10敗、[結果](../experiments/2026-12-16_public-compare-lcd/result.md)）。SPR は外す前 12/14 22:05 に 1661.74・5勝3敗。
+- 公開2枠（ユーザーが投稿・操作）：12/13 に ①L2 → **LCR**、12/14 夕方に ②LC → SPR、12/15 に ②SPR → **LCD**。いまは **①LCR ②LCD**（12/17 21:57 の回収で LCR 1648.74・31勝27敗、LCD 1638.27・19勝19敗。12/15 23:16 からの同じ期間は LCR 14勝16敗・LCD 12勝18敗で分けられない、[結果](../experiments/2026-12-16_public-compare-lcd/result.md)）。SPR は外す前 12/14 22:05 に 1661.74・5勝3敗。
 - 提出用ZIPは `submissions/`（L2: `learnerr0_l2_v120_20261128_experimental.zip` SHA 42157d50…、Q1: `learnerr0_q1_v120_20261125_experimental.zip` SHA 5a4cd865…）。**完全締切は 2026-12-18 23:59 JST**、入賞候補の提出物（レポート等）の締切は 2027-01-06（12/08 ユーザー確認）。これに合わせ、**最終ZIPの凍結を 12/15 23:59 → 12/18 12:00 JST へ移した**（残り12時間はユーザーの投稿と、投稿が失敗したときに前のZIPへ戻すための予備）。
 
 ## 測り方（L2 土台の候補、判定J3）
@@ -48,7 +48,7 @@
 1. **LCD**：探索・追試とも superior、実ZIP7 合格で提出可能（`submissions/learnerr0_lcd_v120_20261213_experimental.zip`）。手元の判定は4候補で最も確か。
 1a. **SPR**：試験660 は `stop_SPR`。公開の枠②にあるが手元では LC より上と言えない。12/15 に枠②を SPR → LCD に替えた（ユーザー）。最終の候補は LC・LCR・LCD・SPR を同じ物差し（土台 LC の M）と公開の成績で選ぶ（凍結 12/18 12:00）。
 1b. **LCR の公開比較**（投稿はユーザー）：提案は ①L2 → LCR（①LCR ②LC）。
-2. 公開パッチ回収（①LCR ②LCD。前回 12/16 22:46 で LCR 26勝17敗・1649点、LCD 12勝11敗・1640点。Downloads の名前は回ごとに _1 から振り直されるので、recovered の番号に続けて保存する）。
+2. 公開パッチ回収（①LCR ②LCD。前回 12/17 21:57 で LCR 31勝27敗・1649点、LCD 19勝19敗・1638点。Downloads の名前は回ごとに _1 から振り直されるので、recovered の番号に続けて保存する）。
 
 ## 守ること（詳細は AGENTS.md・RULES.md）
 - seed・比較条件・3秒/7.5GiB・全回収/独立検査を緩めない。予約済み・未使用のseed（T1 2827xxxx、EVL追試 28282001〜/28286001〜、PD 28311003〜/28312001〜/28316001〜）は流用しない。
