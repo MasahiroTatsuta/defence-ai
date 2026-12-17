@@ -1,6 +1,10 @@
 # 現在地・再開手順
 
-更新: 2026-12-18 JST（凍結前の最後のパッチ回収）。2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
+更新: 2026-12-18 JST（**プロジェクト凍結**）。
+
+> **2026-12-18 凍結（ユーザー指定）**：公開の2枠は ①LCR ②LCD のまま終了。実行中のものは無い。Git 管理外のデータは全部 Release `final-2026-12-18` へ上げて照合し（台帳 [experiments/2026-12-18_final-archive](../experiments/2026-12-18_final-archive/README.md)）、手元の作業フォルダは削除した。残る作業は順位確定後に README へ最終結果を書くことだけ（`git clone` で取り直して行う）。次のプロジェクトへの作業ノウハウは [CLAUDE_KNOWHOW.md](CLAUDE_KNOWHOW.md)。以下は凍結時点の記録。
+
+2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
 ## 提出
 - 公開2枠（ユーザーが投稿・操作）：12/13 に ①L2 → **LCR**、12/14 夕方に ②LC → SPR、12/15 に ②SPR → **LCD**。いまは **①LCR ②LCD**（12/18 04:49 の回収で LCR 1644.22・33勝30敗、LCD 1649.43・23勝20敗。12/15 23:16 からの同じ期間は両方 16勝19敗で分けられない、[結果](../experiments/2026-12-16_public-compare-lcd/result.md)）。SPR は外す前 12/14 22:05 に 1661.74・5勝3敗。

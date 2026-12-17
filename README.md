@@ -1,14 +1,18 @@
 # 第5回 空戦AIチャレンジ — オープン部門
 
-ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開リポジトリ）。最終ZIPの凍結は **2026-12-18 12:00 JST**、完全締切は12/18 23:59、入賞候補の提出物（レポート等）の締切は2027-01-06です。
+ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開リポジトリ）。**2026-12-18 にプロジェクトを凍結しました**（完全締切は12/18 23:59 JST、入賞候補の提出物〈レポート等〉の締切は2027-01-06）。
 
-## 現在地（2026-12-14 16:05 JST）
+## 最終結果
 
-- **公開の2枠（投稿はユーザー）：①LCR ②LCD**（12/13 に ①L2 → LCR、12/14 夕方に ②LC → SPR、12/15 に ②SPR → LCD）。12/18 04:49 の回収で、LCR は1644点（63戦で33勝30敗）、LCD は1649点（43戦で23勝20敗）。両方が枠にあった 12/15 23:16 からの同じ期間は2つとも16勝19敗で、分けられません（[回収](experiments/2026-12-16_public-compare-lcd/result.md)）。
-- **LCD の独立追試880 は `superior`**（12/14 18:12 完了、M +.027・t 3.10、速攻型 68→97勝/160、[結果](experiments/2026-12-13_lcd-confirmation/result.md)）。探索と合わせて最終 `superior`。**LCD実ZIP7 も 12/15 04:20 に合格**（7戦 error0、1手最大 1.03秒、RSS 1.13GB、[結果](experiments/2026-12-13_lcd-zip7/result.md)）。`submissions/learnerr0_lcd_v120_20261213_experimental.zip` として投稿できます。
-- **SPR の試験660 は `stop_SPR`**（12/15 13:26 完了、M −.012・t −0.62、[結果](experiments/2026-12-13_spr-screen/result.md)）。速攻型 HS3 には 23→39勝/60 と勝ちが増えましたが、突破役を前に出すぶん自機が多く落ち、BMR・B26・A25 と LC との直接対戦で点を失いました（B26・A25 の歯止めを満たさない）。実ZIP7 は合格済みで公開の枠②にありますが、手元では LC より上と言えません。
-- **最終の提出の案（12/17）**：今の2枠 **①LCR ②LCD** をそのまま残し、1つなら LCD（[案と根拠](experiments/2026-12-17_final-selection/proposal.md)）。手元では LCD だけが2段とも LC より上（`superior`）、LCR は下回らない（`noninferior`）。公開の同じ期間では2つを分けられず、LC・SPR には今の2つより上と言える材料がありません。決めるのはユーザーで、凍結は 12/18 12:00 です。
-- 細かい状態と再開の手順は [HANDOFF](docs/HANDOFF.md) にあります。
+順位確定後に追記します。
+
+## 凍結時の状態（2026-12-18 JST）
+
+- **公開の2枠：①LCR ②LCD**（ユーザーが投稿・選択。12/13 に ①L2 → LCR、12/14 夕方に ②LC → SPR、12/15 に ②SPR → LCD）。最後の回収（12/18 04:49）で、LCR は1644点（63戦で33勝30敗）、LCD は1649点（43戦で23勝20敗）。両方が枠にあった 12/15 23:16 からの同じ期間は2つとも16勝19敗で、公開の成績では分けられませんでした（[回収](experiments/2026-12-16_public-compare-lcd/result.md)）。
+- **最終候補の案**（[案と根拠](experiments/2026-12-17_final-selection/proposal.md)）：2枠は ①LCR ②LCD のまま、1つなら LCD。手元の判定では LCD だけが探索・追試とも LC より上（`superior`、M +.038 → +.027、速攻型 68→97勝/160）、LCR は下回らない（`noninferior`）。LC・SPR には、この2つより上と言える材料が手元にも公開にもありませんでした。
+- 提出用ZIP（SHA256）：LCD `learnerr0_lcd_v120_20261213_experimental.zip`（`331fbedb…`）、LCR `learnerr0_lcr_v120_20261212_experimental.zip`（`14f6caec…`）。どちらも実ZIP7（提出ZIPそのものの7戦）に合格（error0、1手最大 1.03秒／.654秒、RSS 1.13GB／1.10GB）。ZIP本体は下の Release `final-2026-12-18` にあります。
+- 実行中のものはありません（Kaggle の controller・見張りは停止済み）。**手元のPCからは作業フォルダを削除しました**。データはすべて GitHub（Git と Release）にあります。復元の仕方は「データの置き場所と復元」に書きました。
+- 次のプロジェクトへ持っていく作業ノウハウは [docs/CLAUDE_KNOWHOW.md](docs/CLAUDE_KNOWHOW.md)（同じものを `~/dev/CLAUDE_KNOWHOW.md` にも置いた）。
 
 ## 測り方
 
@@ -41,8 +45,8 @@ ASRCAISim1を使う空戦AIの開発・学習・評価記録です（非公開�
 | 案 | 中身 | 比べた土台 | 手元の判定（探索 → 追試の M） | 提出用ZIP（`submissions/`） | 公開の点 |
 |---|---|---|---|---|---|
 | G2H | S3G＋守り役を高度12,000mに保つ | S3G | `superior`（+.066 → +.089、[追試](experiments/2026-12-04_g2-confirmation/result.md)） | `learnerr0_g2h_v120_20261204_experimental.zip` | 1618（38戦で14勝24敗）→ 12/08 に枠から外す |
-| **LC** | L2＋E2・EVF・PD・RC（下の表の4つ） | L2 | `superior`（+.068 → +.051、[追試](experiments/2026-12-09_lc-confirmation/result.md)） | `learnerr0_lc_v120_20261210_experimental.zip` | 1643（33戦で16勝17敗） |
-| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 1644（63戦、12/18 04:49） |
+| **LC** | L2＋E2・EVF・PD・RC（下の表の4つ） | L2 | `superior`（+.068 → +.051、[追試](experiments/2026-12-09_lc-confirmation/result.md)） | `learnerr0_lc_v120_20261210_experimental.zip` | 1623（48戦で25勝23敗、12/14 04:05）。12/14 に外した |
+| **LCR** | LC＋HG（速攻型を見たら守り役を早く高く置く）＋HR（突破役を高く保つ） | LC | `noninferior`（+.014 → +.013。速攻型 62→86勝/160、[追試](experiments/2026-12-12_lcr-confirmation/result.md)） | `learnerr0_lcr_v120_20261212_experimental.zip` | 1644（63戦、12/18 04:49）。枠① |
 | **LCD** | LCR で、突破役が上がり始める時刻を60秒遅らせる | LC | `superior` → `superior`（+.038 → +.027。速攻型 68→97勝/160、[追試](experiments/2026-12-13_lcd-confirmation/result.md)） | 実ZIP7 合格（[結果](experiments/2026-12-13_lcd-zip7/result.md)）、`learnerr0_lcd_v120_20261213_experimental.zip` | 1649（43戦、12/18 04:49）。枠② |
 | **SPR** | LCD＋突破役の先行（最初の200秒〈速攻型を見たら制限なし〉、突破役2機を高度12kmで相手護衛へ。高く速い相手とのすれ違いを最大45°横へ避ける） | LC | 試験660 `stop_SPR`（−.012、HS3 23→39勝/60 だが遅い相手で失点、[結果](experiments/2026-12-13_spr-screen/result.md)） | 実ZIP7 合格（[結果](experiments/2026-12-13_spr-zip7/result.md)）、`learnerr0_spr_v120_20261213_experimental.zip` | 1662（8戦、12/14 22:05）。12/15 に外した |
 
@@ -66,30 +70,27 @@ LC にまとめた4つの規則（それぞれ L2 に1つだけ足して測っ�
 - 公開の試合の約64%は1秒ごとに行動する相手で、勝率は35%でした（3秒ごとの相手には55%）。1秒相手との試合は、どちらが先に相手の護衛を落とすかの競争です（[診断](experiments/2026-12-01_public-opponent-diagnostic/README.md)）。手元の B26・A25 は3秒ごとで競争をしないので、12/03 までの手元の差では公開の負け方を測れていませんでした。
 - 手元の速攻型の相手（HS3＝S3の提出ZIP、HK2＝その突破役2機版）は、公開の1秒ごとの相手の水準・時刻・並びをよく再現しました（[V2](experiments/2026-12-03_v2-screen/result.md)）。BMR（設定を乱択する BenchMark）は、S3の系統の崩れを再現しました（[V3](experiments/2026-12-05_v3-screen/result.md)）。そこで12/05 から、速攻型・BMR・遅い相手の3つを同じくらいの重みで見る判定J3にしました。
 - 速攻型の相手に負ける原因は、守り役が低くて撃てないこと（HG で改善）と、上がり始めた突破役が撃たれること（LCD で改善）でした。
-- **見通し**：規則を積んだ LC は、手元で L2 より +.05〜.07 上です。公開ではまだ揺れの範囲です（LC 1643 対 L2 1616）。1800点以上には NN 側の改善が要る見込みです（[見積もり](experiments/2026-11-21_next-design/design.md)）。
+- **見通し**：規則を積んだ LC は、手元で L2 より +.05〜.07 上、LCD はさらに LC より +.03 上でした。公開では揺れの範囲を出ませんでした（LC 1623、L2 1616、LCR 1644、LCD 1649）。1800点以上には NN 側の改善が要る見込みです（[見積もり](experiments/2026-11-21_next-design/design.md)）。
 
 ## 再開するとき
+
+作業フォルダは手元から削除済みです。再開するときは `git clone git@github.com:MasahiroTatsuta/defence-ai.git ~/dev/defence-ai` で取り直し、必要なデータを下の Release から戻します。
 
 1. [共通作業指示](AGENTS.md)・[必須ルール](docs/RULES.md)
 2. [現在地と次の作業](docs/HANDOFF.md)
 3. [判断の履歴](docs/decision_log.md)
 4. [別環境への引き継ぎ](docs/AGENT_TRANSFER.md)
 
-Claude Code向けの入口は[CLAUDE.md](CLAUDE.md)です。会話履歴がなくても上記から再開できます。
-状態の確認だけなら次を使います（対戦・学習・POSTはしません）。
-
-```bash
-python3 tools/handoff_status.py --verify-local
-```
+Claude Code向けの入口は[CLAUDE.md](CLAUDE.md)です。
 
 ## 環境
 
 - ローカルはIntel Mac・8GB・GPUなし。ローカルではRayやASRCAISim1を起動しない。
 - 実対戦はKaggle CPU、学習はKaggle GPU。評価条件は1手3秒以内・7.5GiB以内で、緩めない。
-- Kaggle の同時実行はCPU 5件まで。止まった controller は見張り（`tools/controller_supervisor.py`）が自動で再開します。
+- Kaggle の同時実行はCPU 5件まで（2026年当時）。止まった controller は見張り（`tools/controller_supervisor.py`）が再開していました（凍結時は停止済み）。
 - 配布は v1.2.0（`zip_data/simulator_dist_v1.2.0.zip`、Git対象外）。
 
-## 置き場所
+## データの置き場所と復元
 
 | 場所 | 中身 |
 |---|---|
@@ -100,6 +101,7 @@ python3 tools/handoff_status.py --verify-local
 | GitHub Release `archive-2026-09` / `archive-2026-10` | 9〜10月の回収原票（Git対象外、約14.4GiB）。台帳とseed索引は[experiments/2026-11-21_cold-archive](experiments/2026-11-21_cold-archive/README.md) |
 | GitHub Release `runs-2026-11-24` / `runs-2026-11-26` | N1・W2・Q1・L1の回収原票・凍結ZIP・提出ZIP（台帳は[11-24](experiments/2026-11-24_run-archive/README.md)・[11-26](experiments/2026-11-26_run-archive/README.md)） |
 | GitHub Release `runs-2026-12-09` | E2L・EVF・RC・PD2・EVL・LC の探索の回収原票（台帳は[12-09](experiments/2026-12-09_run-archive/README.md)） |
+| **GitHub Release `final-2026-12-18`** | **凍結時に手元にあった Git 管理外のファイル全部**（回収原票・重み `checkpoints/`・提出ZIP `submissions/`・配布 `zip_data/`・`dist/`・`results/` など。`.venv` は除く）。台帳は[experiments/2026-12-18_final-archive](experiments/2026-12-18_final-archive/README.md) |
 | GitHub Release `r1-data-v1` | R1の学習データ（4,981試合、台帳は[experiments/2026-11-22_r1-data](experiments/2026-11-22_r1-data/README.md)） |
 
 - 重み・提出ZIP・回収原票などの大きいファイルはGitに入れない。2GB未満のZIPに分けてGitHub Releaseへ置き、SHAの台帳だけをGitに入れる（`tools/cold_archive.py`）。
