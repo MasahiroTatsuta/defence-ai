@@ -1,8 +1,10 @@
 # 現在地・再開手順
 
-更新: 2026-12-18 JST（**プロジェクト凍結**）。
+更新: 2026-12-26 JST（**プロジェクト終了**）。
 
-> **2026-12-18 凍結（ユーザー指定）**：公開の2枠は ①LCR ②LCD のまま終了。実行中のものは無い。Git 管理外のデータは全部 Release `final-2026-12-18` へ上げて照合し（台帳 [experiments/2026-12-18_final-archive](../experiments/2026-12-18_final-archive/README.md)）、手元の作業フォルダは削除した。残る作業は順位確定後に README へ最終結果を書くことだけ（`git clone` で取り直して行う）。次のプロジェクトへの作業ノウハウは [CLAUDE_KNOWHOW.md](CLAUDE_KNOWHOW.md)。以下は凍結時点の記録。
+> **2026-12-26 終了**：最終結果が確定し、README「最終結果」に記録した（参加名 maaaboo、最終スコア 1627.26311、**232位 / 438**）。README はポートフォリオ向けに「取り組みの要点」「振り返り」を足した完成版。残る作業は無い。
+
+> **2026-12-18 凍結（ユーザー指定）**：公開の2枠は ①LCR ②LCD のまま終了。実行中のものは無い。Git 管理外のデータは全部 Release `final-2026-12-18` へ上げて照合した（台帳 [experiments/2026-12-18_final-archive](../experiments/2026-12-18_final-archive/README.md)）。手元の作業フォルダが無くても `git clone` と Release から復元できる。次のプロジェクトへの作業ノウハウは [CLAUDE_KNOWHOW.md](CLAUDE_KNOWHOW.md)。以下は凍結時点の記録。
 
 2026-11-14〜12-06 の全項目（158項目）は [HANDOFF_HISTORY_20261206.md](HANDOFF_HISTORY_20261206.md)、それ以前は [HANDOFF_HISTORY_20261110.md](HANDOFF_HISTORY_20261110.md)。細かい経緯は [decision_log.md](decision_log.md) と各実行dirの README・result.md を読む（毎回全部は読まない）。
 
